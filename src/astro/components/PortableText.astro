@@ -1,12 +1,14 @@
 ---
 import { toHTML, type PortableTextOptions } from "@portabletext/to-html";
 import { urlFor } from "@/lib/sanity";
+import { blockText, createIdAllocator } from "@/lib/headingIds";
 
 interface Props {
   value: any[];
 }
 
 const { value } = Astro.props;
+const nextH2Id = createIdAllocator();
 
 function escapeHtml(unsafe: string): string {
   return unsafe
@@ -65,8 +67,8 @@ const components: PortableTextOptions["components"] = {
   block: {
     h1: ({ children }) =>
       `<h1 class="mt-14 mb-4" style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; color: #1b411c;">${children}</h1>`,
-    h2: ({ children }) =>
-      `<h2 class="mt-14 mb-4" style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; color: #1b411c; text-wrap: balance;">${children}</h2>`,
+    h2: ({ children, value }) =>
+      `<h2 id="${nextH2Id(blockText(value))}" class="mt-14 mb-4" style="scroll-margin-top: 32px;font-family: 'UDC Working Man Sans', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; color: #1b411c; text-wrap: balance;">${children}</h2>`,
     h3: ({ children }) =>
       `<h3 class="mt-8 mb-3" style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 19px; font-weight: 600; color: #1b411c;">${children}</h3>`,
     normal: ({ children }) => `<p class="mb-6">${children}</p>`,
