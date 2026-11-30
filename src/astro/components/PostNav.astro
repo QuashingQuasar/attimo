@@ -5,7 +5,7 @@
 // opens the full list on tap. Posts without labels keep PostProgress.
 import PostProgress from "@astro/components/PostProgress.astro";
 import { blockText, createIdAllocator } from "@/lib/headingIds";
-import { MIN_SECTIONS, POST_NAV_LABELS } from "@/lib/postNav";
+import { MIN_READ_MINUTES, MIN_SECTIONS, POST_NAV_LABELS } from "@/lib/postNav";
 
 interface Props {
   body: any[];
@@ -25,8 +25,14 @@ const UI = {
 }[lang];
 
 const norm = (s: string) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
-const map = POST_NAV_LABELS[`${lang}/${slug}`] || {};
-const labels = new Map(Object.entries(map).map(([h, l]) => [norm(h), l]));
+const map = POST_NAV_LABELS[`${lang}/${slug}`];
+const labels = map ? new Map(Object.entries(map).map(([h, l]) => [norm(h), l])) : null;
+
+// No labels yet (a new post): use the headings themselves, minus the
+// summary and source-list headings in every locale.
+const SKIP = /^(TL;DR|Kurz gefasst|Kurz gesagt|En bref|L'essentiel|In het kort|Kort fortalt|Kort sagt|I korthet|Sammanfattning|Sources|Quellen|Bronnen|Kilder|Källor|Références)$/i;
+const labelFor = (text: string): string | undefined =>
+  labels ? labels.get(norm(text)) : SKIP.test(norm(text)) ? undefined : text;
 
 // Same allocator order as PortableText, so ids match the rendered H2s.
 const nextId = createIdAllocator();
@@ -34,12 +40,19 @@ const sections = (body || [])
   .filter((b: any) => b?._type === "block" && b.style === "h2")
   .map((b: any) => {
     const text = blockText(b);
-    return { id: nextId(text), label: labels.get(norm(text)) };
+    return { id: nextId(text), label: labelFor(text) };
   })
   .filter((s): s is { id: string; label: string } => !!s.label);
 
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
-const show = sections.length >= MIN_SECTIONS;
+const words = (body || [])
+  .flatMap((b: any) => (b?._type === "block" ? b.children || [] : []))
+  .map((s: any) => s?.text || "")
+  .join(" ")
+  .split(/\s+/)
+  .filter(Boolean).length;
+
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
+const show = sections.length >= MIN_SECTIONS && words / 220 >= MIN_READ_MINUTES;
 ---
 
 {show ? (
@@ -140,6 +153,12 @@ const show = sections.length >= MIN_SECTIONS;
   }
   .post-nav-list a[aria-current="true"] .post-nav-num {
     color: #CDDB2D;
+  }
+  /* Only bites on the heading fallback; labels are one or two words. */
+  .post-nav-label {
+    max-width: 24ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .post-nav-num {
     font-weight: 400;
@@ -319,5 +338,6 @@ const show = sections.length >= MIN_SECTIONS;
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure);
     measure();
+    document.fonts?.ready.then(measure);
   }
 </script>
