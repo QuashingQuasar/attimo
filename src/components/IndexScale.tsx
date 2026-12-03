@@ -178,7 +178,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
   const rawMax = Math.max(1, ...vals, ...(lens === "compounds" ? [SUPERMARKET.compounds] : lens === "total" ? [EU_CLAIM_TOTAL] : []));
   const step = niceStep(rawMax);
   const max = Math.ceil((rawMax * 1.04) / step) * step;
-  const H = Math.max(440, onScale.length * ROW + TOP + BOTTOM + 24);
+  const H = Math.max(470, onScale.length * ROW + TOP + BOTTOM + 24);
   const y = (v: number) => (lowerIsBetter ? TOP + (v / max) * (H - TOP - BOTTOM) : TOP + (1 - v / max) * (H - TOP - BOTTOM));
   const labelY = useMemo(() => {
     const want = onScale.map((o) => y(value(o)!));
@@ -261,7 +261,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
         </div>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)] gap-x-14 gap-y-12 items-start">
+      <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] gap-x-10 gap-y-10 items-stretch">
         {/* ── The scale ── */}
         <div ref={wrap} onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); walk(1); } else if (e.key === "ArrowUp") { e.preventDefault(); walk(-1); } }}>
           <div className="relative" style={{ height: H }}>
@@ -354,10 +354,11 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
         </div>
 
         {/* ── The sheet of the chosen oil, or the comparison ── */}
-        <div className="lg:sticky lg:top-28" id="ix-sheet">
-          {selected && <div key={selected.id} className="ix-in">{Sheet(selected)}</div>}
+        <div id="ix-sheet" className="min-w-0">
+          {selected && <div key={selected.id} className="ix-in h-full">{Sheet(selected, "answer")}</div>}
         </div>
       </div>
+      {selected && <div key={`d-${selected.id}`} className="ix-in mt-3 lg:mt-4">{Sheet(selected, "details")}</div>}
 
       {/* The same harvest as plain text: for readers who want the table, and for anything that reads the HTML. */}
       <details className="mt-14" style={{ borderTop: `1px solid ${fg(0.18)}`, borderBottom: `1px solid ${fg(0.18)}` }}>
@@ -406,7 +407,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
               <span aria-hidden="true" style={{ width: 44, height: 5, borderRadius: 3, backgroundColor: fg(0.22) }} />
               <button type="button" onClick={() => setPanel(false)} aria-label={L.compare.close} style={{ width: 36, height: 36, borderRadius: 999, border: `1px solid ${fg(0.25)}`, background: "none", color: FG, fontFamily: SG, fontSize: "1.1rem", cursor: "pointer" }}>×</button>
             </div>
-            <div key={selected.id} className="ix-in">{Sheet(selected)}</div>
+            <div key={selected.id} className="ix-in grid gap-3">{Sheet(selected, "answer")}{Sheet(selected, "details")}</div>
           </div>
         </div>
       )}
@@ -453,8 +454,11 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
     );
   }
 
-  // The oil's sheet, in three blocks: the answer (bright), the evidence, how to buy.
-  function Sheet(o: BoardOil) {
+  // The oil's profile in two parts. "answer" is the bright tile that sits beside
+  // the scale at the same height: the figure, the two compounds and the way to
+  // the producer. "details" runs under both, across the full width: the
+  // evidence and the buying facts.
+  function Sheet(o: BoardOil, part: "answer" | "details") {
     const r = rankOf(o);
     const other = o.pTotal !== null && o.pCompounds !== null ? Math.max(0, o.pTotal - o.pCompounds) : null;
     const facts = (rows: [string, React.ReactNode][], rule: string, key: string) => (
@@ -468,6 +472,36 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
       </dl>
     );
     const out = (href: string, text: string, own: boolean, color: string) => <a href={href} className="underline underline-offset-4" style={{ fontWeight: 600, color }} {...(own ? {} : { rel: "nofollow noopener", target: "_blank" })}>{text} ↗</a>;
+    const block: React.CSSProperties = { borderRadius: 20, padding: "clamp(20px,2.4vw,30px)" };
+
+    if (part === "details") {
+      return (
+        <div className="grid grid-cols-1 lg:grid-cols-[1.55fr_1fr] gap-3 lg:gap-4">
+          <div style={{ ...block, backgroundColor: fg(0.07), border: `1px solid ${fg(0.14)}`, color: FG }}>
+            <p className="mb-3" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", color: LIME }}>{L.sheet.evidence}</p>
+            <div className={o.note ? "grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-x-10 gap-y-4" : undefined}>
+              {facts([
+                [L.sheet.lab, o.lab ?? L.sheet.labNotNamed],
+                [L.sheet.method, o.methodLine],
+                [L.sheet.harvest, [o.harvest ?? L.harvestNotStated, o.harvestNote].filter(Boolean).join(" · ")],
+                [L.sheet.report, o.reportStatus === "viewable" ? out(o.reportHref, L.sheet.reportView, o.mine, LIME) : o.reportStatus === "pending" ? L.sheet.reportPending : L.sheet.reportNone],
+                ...(o.also.length ? [[L.sheet.also, o.also.join(" · ")] as [string, React.ReactNode]] : []),
+              ], fg(0.14), fg(0.55))}
+              {o.note && <p className="md:pl-8" style={{ fontFamily: SG, fontSize: ".98rem", lineHeight: 1.6, color: fg(0.8), borderLeft: phone ? "none" : `1px solid ${fg(0.14)}` }}>{o.note}</p>}
+            </div>
+          </div>
+          <div style={{ ...block, backgroundColor: CREAM, color: DARK }}>
+            <p className="mb-3" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", color: DARK }}>{L.sheet.buy}</p>
+            {facts([
+              [L.sheet.price, <>{o.price ?? L.sheet.priceNotListed}{o.availability ? ` · ${o.availability}` : ""}</>],
+              ...(o.value !== null ? [[L.sheet.value, `${eur(o.value)} ${L.sheet.valueUnit}`] as [string, React.ReactNode]] : []),
+              [L.sheet.ships, o.regions.length ? o.regions.map((x) => L.regions[x]).join(", ") : L.sheet.shipsNotStated],
+            ], dk(0.14), dk(0.6))}
+          </div>
+        </div>
+      );
+    }
+
     const idx = onScale.findIndex((x) => x.id === o.id);
     const prev = idx > 0 ? onScale[idx - 1] : null, next = idx >= 0 && idx < onScale.length - 1 ? onScale[idx + 1] : null;
     const pager = (x: BoardOil | null, label: string, arrow: string) => {
@@ -475,64 +509,39 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
       return x ? <a {...link(harvest, x.id)} aria-label={`${label}: ${x.brand} ${x.oil}`} title={`${x.brand} ${x.oil}`} style={{ ...st, backgroundColor: DARK, color: LIME }}>{arrow}</a> : <span aria-hidden="true" style={{ ...st, backgroundColor: dk(0.12), color: dk(0.35) }}>{arrow}</span>;
     };
     const domain = o.sourceUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
-    const block: React.CSSProperties = { borderRadius: 20, padding: "clamp(20px,2.4vw,30px)" };
     return (
-      <article className="grid gap-3">
-        {/* 1. The answer */}
-        <div style={{ ...block, backgroundColor: LIME, color: DARK }}>
-          <div className="flex items-start justify-between gap-3">
-            <p style={{ fontFamily: SG, fontSize: ".95rem", fontWeight: 600, color: dk(0.75) }}>{r ? <>{L.sheet.rank} {r.pos} {fill(L.sheet.of, { n: r.of })} · {o.harvest}</> : <>{L.sheet.unranked} · {o.harvest ?? L.harvestNotStated}</>}</p>
-            <div className="flex-shrink-0 -mt-1">{pager(prev, L.nav.previous, "↑")}{pager(next, L.nav.next, "↓")}</div>
-          </div>
-          <h2 className="mt-2" style={{ fontFamily: UDC, fontSize: "clamp(1.7rem,2.6vw,2.3rem)", letterSpacing: "-.025em", lineHeight: 1.05, color: DARK }}>
-            <span style={{ fontWeight: 700 }}>{o.brand}</span> <span style={{ fontWeight: 300 }}>{o.oil}</span>
-          </h2>
-          <p className="mt-1.5 mb-7" style={{ fontFamily: SG, fontSize: "1rem", color: dk(0.72) }}>{o.sub}</p>
+      <article className="h-full flex flex-col" style={{ ...block, backgroundColor: LIME, color: DARK }}>
+        <div className="flex items-start justify-between gap-3">
+          <p style={{ fontFamily: SG, fontSize: ".95rem", fontWeight: 600, color: dk(0.75) }}>{r ? <>{L.sheet.rank} {r.pos} {fill(L.sheet.of, { n: r.of })} · {o.harvest}</> : <>{L.sheet.unranked} · {o.harvest ?? L.harvestNotStated}</>}</p>
+          <div className="flex-shrink-0 -mt-1">{pager(prev, L.nav.previous, "↑")}{pager(next, L.nav.next, "↓")}</div>
+        </div>
+        <h2 className="mt-2" style={{ fontFamily: UDC, fontSize: "clamp(1.7rem,2.6vw,2.4rem)", letterSpacing: "-.025em", lineHeight: 1.05, color: DARK }}>
+          <span style={{ fontWeight: 700 }}>{o.brand}</span> <span style={{ fontWeight: 300 }}>{o.oil}</span>
+        </h2>
+        <p className="mt-1.5" style={{ fontFamily: SG, fontSize: "1rem", color: dk(0.72) }}>{o.sub}</p>
+
+        <div className="my-auto py-7">
           {Figure(L.sheet.total, o.total, o.pTotal !== null ? n(o.pTotal) : null, o.pTotalMethod, SUPERMARKET.total, true, DARK, dk)}
         </div>
 
-        {/* 2. The two compounds and what the total is made of */}
-        <div style={{ ...block, backgroundColor: SOFT, color: DARK }}>
+        <div className="pt-6" style={{ borderTop: `1.5px solid ${dk(0.25)}` }}>
           {Figure(L.sheet.compounds, o.compounds, o.pCompounds !== null ? `${n(o.pOleocanthal!)} + ${n(o.pOleacein!)}` : null, o.method, SUPERMARKET.compounds, false, DARK, dk)}
           {other !== null && o.pTotal! > 0 && (
-            <div className="mt-6">
-              <p style={{ fontFamily: SG, fontSize: ".86rem", fontWeight: 600, color: dk(0.7) }}>{fill(L.sheet.madeOf, { m: o.method })}</p>
-              <div className="mt-2 flex overflow-hidden" style={{ height: 16, borderRadius: 8, backgroundColor: dk(0.14) }}>
+            <div className="mt-5">
+              <div className="flex overflow-hidden" style={{ height: 14, borderRadius: 7, backgroundColor: dk(0.16) }} role="img" aria-label={fill(L.sheet.madeOf, { m: o.method })}>
                 <div style={{ width: `${(o.pOleocanthal! / o.pTotal!) * 100}%`, backgroundColor: DARK }} />
-                <div style={{ width: `${(o.pOleacein! / o.pTotal!) * 100}%`, backgroundColor: GREEN, borderLeft: `2px solid ${SOFT}` }} />
+                <div style={{ width: `${(o.pOleacein! / o.pTotal!) * 100}%`, backgroundColor: GREEN, borderLeft: `2px solid ${LIME}` }} />
               </div>
-              <p className="mt-2" style={{ fontFamily: SG, fontSize: ".88rem", color: dk(0.78) }}>
-                <b style={{ fontWeight: 700, color: DARK }}>{n(o.pOleocanthal!)}</b> {L.sheet.oleocanthal} · <b style={{ fontWeight: 700, color: DARK }}>{n(o.pOleacein!)}</b> {L.sheet.oleacein} · <b style={{ fontWeight: 700, color: DARK }}>{n(other)}</b> {L.sheet.other}
+              <p className="mt-2" style={{ fontFamily: SG, fontSize: ".86rem", lineHeight: 1.45, color: dk(0.78) }}>
+                {fill(L.sheet.madeOf, { m: o.method })}: <b style={{ fontWeight: 700, color: DARK }}>{n(o.pOleocanthal!)}</b> {L.sheet.oleocanthal} · <b style={{ fontWeight: 700, color: DARK }}>{n(o.pOleacein!)}</b> {L.sheet.oleacein} · <b style={{ fontWeight: 700, color: DARK }}>{n(other)}</b> {L.sheet.other}
               </p>
             </div>
           )}
         </div>
 
-        {/* 3. The evidence */}
-        <div style={{ ...block, backgroundColor: fg(0.07), border: `1px solid ${fg(0.14)}`, color: FG }}>
-          <p className="mb-3" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", color: LIME }}>{L.sheet.evidence}</p>
-          {facts([
-            [L.sheet.lab, o.lab ?? L.sheet.labNotNamed],
-            [L.sheet.method, o.methodLine],
-            [L.sheet.harvest, [o.harvest ?? L.harvestNotStated, o.harvestNote].filter(Boolean).join(" · ")],
-            [L.sheet.report, o.reportStatus === "viewable" ? out(o.reportHref, L.sheet.reportView, o.mine, LIME) : o.reportStatus === "pending" ? L.sheet.reportPending : L.sheet.reportNone],
-            ...(o.also.length ? [[L.sheet.also, o.also.join(" · ")] as [string, React.ReactNode]] : []),
-          ], fg(0.14), fg(0.55))}
-          {o.note && <p className="mt-4 pt-4" style={{ fontFamily: SG, fontSize: ".95rem", lineHeight: 1.6, color: fg(0.75), borderTop: `1px solid ${fg(0.14)}` }}>{o.note}</p>}
-        </div>
-
-        {/* 4. To buy */}
-        <div style={{ ...block, backgroundColor: CREAM, color: DARK }}>
-          <p className="mb-3" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", color: DARK }}>{L.sheet.buy}</p>
-          {facts([
-            [L.sheet.price, <>{o.price ?? L.sheet.priceNotListed}{o.availability ? ` · ${o.availability}` : ""}</>],
-            ...(o.value !== null ? [[L.sheet.value, `${eur(o.value)} ${L.sheet.valueUnit}`] as [string, React.ReactNode]] : []),
-            [L.sheet.ships, o.regions.length ? o.regions.map((x) => L.regions[x]).join(", ") : L.sheet.shipsNotStated],
-          ], dk(0.14), dk(0.6))}
-          <div className="mt-5 flex flex-wrap gap-2">
-            <a href={o.sourceUrl} {...(o.mine ? {} : { rel: "nofollow noopener", target: "_blank" })} style={{ backgroundColor: DARK, color: LIME, borderRadius: 999, padding: ".8rem 1.2rem", fontFamily: SG, fontSize: ".95rem", fontWeight: 600, textDecoration: "none" }}>{domain} ↗</a>
-            <button type="button" onClick={() => togglePin(o.id)} disabled={!pinned.includes(o.id) && pinned.length >= 3} style={{ background: pinned.includes(o.id) ? LIME : "none", border: `1.5px solid ${DARK}`, borderRadius: 999, padding: ".8rem 1.2rem", cursor: "pointer", fontFamily: SG, fontSize: ".95rem", fontWeight: 600, color: DARK }}>{pinned.includes(o.id) ? L.sheet.unpin : L.sheet.pin}</button>
-          </div>
+        <div className="mt-7 flex flex-wrap gap-2">
+          <a href={o.sourceUrl} {...(o.mine ? {} : { rel: "nofollow noopener", target: "_blank" })} style={{ backgroundColor: DARK, color: LIME, borderRadius: 999, padding: ".85rem 1.25rem", fontFamily: SG, fontSize: ".95rem", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap" }}>{domain} ↗</a>
+          <button type="button" onClick={() => togglePin(o.id)} disabled={!pinned.includes(o.id) && pinned.length >= 3} style={{ background: pinned.includes(o.id) ? DARK : "none", border: `1.5px solid ${DARK}`, borderRadius: 999, padding: ".85rem 1.25rem", cursor: "pointer", fontFamily: SG, fontSize: ".95rem", fontWeight: 600, color: pinned.includes(o.id) ? LIME : DARK, whiteSpace: "nowrap" }}>{pinned.includes(o.id) ? L.sheet.unpin : L.sheet.pin}</button>
         </div>
       </article>
     );

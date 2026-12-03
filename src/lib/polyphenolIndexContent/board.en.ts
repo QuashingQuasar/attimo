@@ -202,7 +202,7 @@ export const scale = {
     estimatedLine: "Estimated from the {v} mg/kg the lab printed by {m}; most likely between {low} and {high}.",
     printedOnly: "As printed by {m}. No estimate on the scale for this method yet.",
     none: "Not published.",
-    madeOf: "What the total is made of, as printed ({m})",
+    madeOf: "Share of the total, as printed by {m}",
     oleocanthal: "oleocanthal", oleacein: "oleacein", other: "other polyphenols",
     evidence: "The evidence",
     lab: "Lab", labNotNamed: "not named", method: "Method", harvest: "Harvest", report: "Lab report", reportView: "View the report", reportPending: "being added", reportNone: "none published", also: "Also printed",
