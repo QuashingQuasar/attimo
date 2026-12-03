@@ -59,7 +59,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
   // A bottle: the cut-out where there is one, the catalogue photo otherwise.
   const Bottle = (o: BoardOil, h: number | string, extra: React.CSSProperties = {}) => {
     const src = cut[o.id] ?? cut[o.slug];
-    if (src) return <img className="im-b" src={src} alt={`${o.brand} ${o.oil}`} style={{ height: h, width: "auto", maxWidth: "100%", objectFit: "contain", filter: "drop-shadow(0 18px 22px rgba(0,0,0,.5))", ...extra }} />;
+    if (src) return <img className="im-b" src={src} alt={`${o.brand} ${o.oil}`} style={{ height: h, width: "auto", maxWidth: "100%", objectFit: "contain", objectPosition: "center bottom", filter: "drop-shadow(0 18px 22px rgba(0,0,0,.5))", ...extra }} />;
     if (o.image) return <img className="im-b" src={o.image} alt={`${o.brand} ${o.oil}`} style={{ height: h, aspectRatio: "3 / 4", width: "auto", maxWidth: "100%", objectFit: "cover", borderRadius: 10, boxShadow: "0 18px 30px rgba(0,0,0,.45)", ...extra }} />;
     return <span className="im-b" aria-label={`${o.brand} ${o.oil}`} style={{ height: h, aspectRatio: "3 / 4", maxWidth: "100%", display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 10, backgroundColor: GREEN, fontFamily: UDC, fontWeight: 700, fontSize: "2rem", color: fg(0.25), ...extra }}>{o.brand.slice(0, 1)}</span>;
   };
