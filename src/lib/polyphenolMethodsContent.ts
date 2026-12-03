@@ -197,7 +197,7 @@ const en: MethodsContent = {
     eyebrow: "The number to compare",
     h2Lead: "Oleocanthal & oleacein",
     h2Rest: "the main numbers to compare across tests",
-    lead: "Polyphenols are a wide family and most types don't carry strong evidence behind them. Oleocanthal and oleacein do. Both are single molecules, so every laboratory reports them in the same milligrams and their sum survives a change of method.",
+    lead: "Polyphenols are a wide family and most types don't carry strong evidence behind them. Oleocanthal and oleacein do. Both are single molecules. Methods that weigh the molecule itself (IOC Method 2, NMR, mass spectrometry) read them within about 15% of each other, so their sum compares across those methods. Older HPLC reports express them as tyrosol and read lower.",
     oleocanthalBody:
       "The peppery catch at the back of your throat in a fresh oil. It blocks the COX-1 and COX-2 enzymes the same way ibuprofen does, at about a tenth of the strength by weight.",
     oleaceinBody:

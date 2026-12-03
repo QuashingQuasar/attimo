@@ -1,0 +1,138 @@
+---
+// Prototype of the redesigned Polyphenol Index: the scale, an oil's sheet and
+// the "same oil, five lab methods" figure. noindex; replaces nothing.
+import BaseLayout from "@astro/layouts/BaseLayout.astro";
+import { Header } from "@/components/Header";
+import Footer from "@astro/components/Footer.astro";
+import IndexScale from "@/components/IndexScale";
+import { buildBoardPage } from "@/lib/polyphenolIndexPage";
+import { scale as L } from "@/lib/polyphenolIndexContent/board.en";
+import { CONVERSION } from "@/lib/polyphenolStandard";
+import { updatedFor } from "@/lib/polyphenolIndex";
+import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n/dictionaries";
+
+const locale = DEFAULT_LOCALE;
+const t = getDict(locale);
+const page = await buildBoardPage();
+const c = page.content;
+
+const INK = "#10221B", PAPER = "#FFFAEA", LIME = "#CDDB2D";
+const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
+const ink = (a: number) => `rgba(16,34,27,${a})`;
+const fill = (s: string, vars: Record<string, string | number>) => Object.entries(vars).reduce((a, [k, v]) => a.split(`{${k}}`).join(String(v)), s);
+
+// "The same oil, read by five lab methods": what each method would print for
+// an oil that holds BASE mg/kg of the two compounds on the scale. Printed =
+// scale figure / factor. Method 1 uses the mean of its two compound factors
+// (an oil with equal parts of both). The internal method has one observation:
+// ATTIMO Coratina 2025/26, printed 807 where the scale puts it near 570.
+const BASE = 500, AXMAX = 800;
+const r10 = (v: number) => Math.round(v / 10) * 10;
+const inv = (low: number, high: number) => ({ from: r10(BASE / high), to: r10(BASE / low) });
+const k = CONVERSION;
+const m1 = { low: (k["IOC-1"].oleocanthal!.low + k["IOC-1"].oleacein!.low) / 2, high: (k["IOC-1"].oleocanthal!.high + k["IOC-1"].oleacein!.high) / 2 };
+const mine2526 = page.all.find((e) => e.id === "attimo-coratina");
+const internalRatio = mine2526?.std.compounds ? (mine2526.readings.find((r) => r.method === "Internal")?.compounds ?? 0) / mine2526.std.compounds.value : null;
+const rows = [
+  { id: "IOC-2", point: BASE, band: null },
+  { id: "NMR", point: null, band: inv(k.NMR.oleocanthal!.low, k.NMR.oleocanthal!.high) },
+  { id: "LC-MS/MS", point: null, band: inv(k["LC-MS/MS"].oleocanthal!.low, k["LC-MS/MS"].oleocanthal!.high) },
+  { id: "IOC-1", point: null, band: inv(m1.low, m1.high) },
+  ...(internalRatio ? [{ id: "Internal", point: r10(BASE * internalRatio), band: null }] : []),
+] as { id: keyof typeof L.labs.rows; point: number | null; band: { from: number; to: number } | null }[];
+const px = (v: number) => `${((v / AXMAX) * 100).toFixed(2)}%`;
+const axisTicks = [0, 200, 400, 600, 800];
+---
+
+<BaseLayout
+  title={c.meta.title}
+  description={page.description}
+  canonical={page.canonical}
+  bodyStyle={`background-color: ${PAPER};`}
+  noIndex={true}
+  htmlLang="en"
+  announceTier2={t.announce.freeShipping2}
+  announceTier3={t.announce.freeShipping3}
+>
+  <div class="relative min-h-screen" style={`background-color:${PAPER}; color:${INK};`}>
+    <Header client:load locale={locale} forceScrolled={true} />
+
+    <main>
+      <section class="px-5 md:px-8 pt-32 md:pt-40 pb-20 md:pb-28">
+        <div class="mx-auto" style="max-width:1240px;">
+          <p class="flex flex-wrap items-baseline justify-between gap-3" style={`font-family:${SG}; font-size:.95rem; color:${ink(0.6)};`}>
+            <span style={`font-weight:600; color:${INK};`}>{c.hero.eyebrow}</span>
+            <span>{fill(c.hero.updated, { date: updatedFor("en") })}</span>
+          </p>
+          <h1 class="mt-6" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2.3rem,5.2vw,4.9rem); line-height:.98; letter-spacing:-0.04em; max-width:17ch; color:${INK};`}>{c.hero.h1}</h1>
+          <p class="mt-7" style={`font-family:${SG}; font-size:clamp(1.05rem,1.3vw,1.25rem); line-height:1.55; max-width:62ch; color:${ink(0.8)};`}>{page.answer} {page.filling} {c.hero.sub}</p>
+
+          <div class="mt-14 md:mt-16">
+            <IndexScale client:load oils={page.oils} L={L} defaultHarvest={page.defaultHarvest} nextHarvest={page.nextHarvest} />
+          </div>
+        </div>
+      </section>
+
+      <!-- The same oil, read by five lab methods -->
+      <section class="px-5 md:px-8 py-20 md:py-28" style={`background-color:${INK}; color:${PAPER};`}>
+        <div class="mx-auto" style="max-width:1240px;">
+          <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-x-14 gap-y-6 items-end">
+            <h2 style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.6rem); line-height:1; letter-spacing:-0.035em; color:${PAPER}; max-width:14ch;`}>{L.labs.h2}</h2>
+            <p style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.18rem); line-height:1.55; color:rgba(255,250,234,.8);`}>{fill(L.labs.lead, { base: BASE })}</p>
+          </div>
+
+          <div class="mt-14">
+            {rows.map((r, i) => {
+              const copy = L.labs.rows[r.id];
+              const std = r.id === "IOC-2";
+              return (
+                <div class="grid grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)] gap-x-10 gap-y-4 py-7" style="border-top:1px solid rgba(255,250,234,.2);">
+                  <div>
+                    <p style={`font-family:${UDC}; font-weight:700; font-size:1.45rem; letter-spacing:-0.02em; line-height:1.05; color:${std ? LIME : PAPER};`}>{copy.name}</p>
+                    <p class="mt-2" style={`font-family:${SG}; font-size:.92rem; line-height:1.5; color:rgba(255,250,234,.65);`}>{copy.line}</p>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="mb-3" style={`font-family:${SG}; font-size:1.05rem; font-weight:600; color:${std ? LIME : PAPER};`}>{copy.verdict}</p>
+                    <div class="relative" style="height:56px;">
+                      <div class="absolute left-0 right-0" style="top:27px; height:1px; background-color:rgba(255,250,234,.35);"></div>
+                      {axisTicks.map((tk) => <div class="absolute" style={`left:${px(tk)}; top:22px; width:1px; height:11px; background-color:rgba(255,250,234,.45);`}></div>)}
+                      <div class="absolute" style={`left:${px(BASE)}; top:6px; bottom:6px; width:1px; border-left:1px dashed ${LIME}; opacity:${std ? 0 : 0.7};`}></div>
+                      {r.band && (
+                        <>
+                          <div class="absolute rounded-full" style={`left:${px(r.band.from)}; width:calc(${px(r.band.to)} - ${px(r.band.from)}); top:18px; height:20px; background-color:${PAPER};`}></div>
+                          <span class="absolute -translate-x-full pr-2" style={`left:${px(r.band.from)}; top:16px; font-family:${UDC}; font-weight:300; font-size:1.35rem; letter-spacing:-.02em; font-variant-numeric:tabular-nums;`}>{r.band.from}</span>
+                          <span class="absolute pl-2" style={`left:${px(r.band.to)}; top:16px; font-family:${UDC}; font-weight:300; font-size:1.35rem; letter-spacing:-.02em; font-variant-numeric:tabular-nums;`}>{r.band.to}</span>
+                        </>
+                      )}
+                      {r.point !== null && (
+                        <>
+                          <div class="absolute rounded-full" style={`left:${px(r.point)}; top:17px; width:22px; height:22px; margin-left:-11px; ${std ? `background-color:${LIME};` : `border:2px solid ${PAPER}; background-color:${INK};`}`}></div>
+                          <span class="absolute pl-5" style={`left:${px(r.point)}; top:16px; font-family:${UDC}; font-weight:${std ? 700 : 300}; font-size:1.35rem; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:${std ? LIME : PAPER};`}>{r.point}</span>
+                        </>
+                      )}
+                    </div>
+                    {i === rows.length - 1 && (
+                      <div class="relative mt-1" style="height:20px;">
+                        {axisTicks.map((tk) => <span class="absolute -translate-x-1/2" style={`left:${px(tk)}; font-family:${SG}; font-size:.78rem; color:rgba(255,250,234,.55); font-variant-numeric:tabular-nums;`}>{tk}</span>)}
+                        <span class="absolute right-0" style={`top:1.4rem; font-family:${SG}; font-size:.78rem; color:rgba(255,250,234,.55);`}>mg/kg oleocanthal + oleacein, as printed</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div class="mt-12 pt-7 flex flex-wrap items-center justify-between gap-6" style="border-top:1px solid rgba(255,250,234,.2);">
+            <p style={`font-family:${SG}; font-size:.98rem; line-height:1.55; max-width:60ch; color:rgba(255,250,234,.7);`}>{L.labs.foot}</p>
+            <a href={METHODS_SLUGS.en} style={`font-family:${SG}; font-weight:600; font-size:1rem; color:${INK}; background-color:${LIME}; padding:.85rem 1.3rem; border-radius:4px;`}>{L.labs.cta} →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer locale={locale} />
+  </div>
+</BaseLayout>

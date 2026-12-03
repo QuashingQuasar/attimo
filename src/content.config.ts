@@ -137,7 +137,22 @@ const polyphenolIndex = defineCollection({
     total: z.number().nullable(),
     total_secondary: z
       .object({ value: z.number(), method: z.string(), note: z.string().nullable().default(null) })
-      .nullable(),
+      .nullable()
+      .default(null),
+    // The method as the Index's standard view names it, when the legacy
+    // `method` field is too coarse (IOC Method 1 vs Method 2, variant not
+    // stated). Null means: derive it from `method`.
+    index_method: z
+      .enum(["IOC-2", "IOC-1", "IOC", "NMR", "HPLC", "LC-MS/MS", "Folin-Ciocalteu", "Internal", "not stated"])
+      .nullable()
+      .default(null),
+    // Id of the entry this one replaces: the same oil, one harvest earlier.
+    // The Index shows the newer harvest and keeps the older one on its card.
+    // Pages still on the published-figures view (guides, hub) skip entries
+    // that set this.
+    supersedes: z.string().nullable().default(null),
+    // ATTIMO's own oil, for entries not fed from the certificates collection.
+    mine: z.boolean().default(false),
     oleocanthal: z.number().nullable(),
     oleacein: z.number().nullable(),
     // The D1 figure as printed on the certificate, when the lab sums the
@@ -145,7 +160,7 @@ const polyphenolIndex = defineCollection({
     // the printed (rounded) compounds. Null means: use the sum.
     compounds_printed: z.number().nullable().default(null),
     report: z.object({
-      status: z.enum(["viewable", "none"]),
+      status: z.enum(["viewable", "none", "pending"]),
       url: z.string(),
       label: z.string(),
     }),

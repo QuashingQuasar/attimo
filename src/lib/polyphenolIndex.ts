@@ -40,6 +40,9 @@ export const INDEX_VERIFIED = "September 2026";
 /** The verification month in the page's language. */
 export const verifiedFor = (lang: string) =>
   ({ en: "September 2026", de: "September 2026", fr: "septembre 2026", sv: "september 2026", da: "september 2026", nl: "september 2026" } as Record<string, string>)[lang] ?? INDEX_VERIFIED;
+/** Month of the latest change to the index, in the page's language. */
+export const updatedFor = (lang: string) =>
+  ({ en: "December 2026", de: "Dezember 2026", fr: "décembre 2026", sv: "december 2026", da: "december 2026", nl: "december 2026" } as Record<string, string>)[lang] ?? "December 2026";
 export const INDEX_EDITION = "2025/26 harvest";
 export const INDEX_NEXT = "2026/27";
 export const INDEX_UPDATE_NOTE = "Updated regularly as new results and harvests come in";
@@ -48,7 +51,10 @@ export const num = (n: number) =>
   n >= 1000 ? `${String(n).slice(0, -3)},${String(n).slice(-3)}` : String(n);
 
 export async function getIndexEntries(): Promise<{ ranked: IndexEntry[]; unranked: IndexEntry[]; all: IndexEntry[] }> {
-  const raw = await getCollection("polyphenolIndex");
+  // This is the published-figures view (buying guides, the hub). Entries that
+  // replace an earlier harvest belong to the standard view in
+  // polyphenolStandard.ts and are skipped here.
+  const raw = (await getCollection("polyphenolIndex")).filter(({ data }) => data.supersedes === null);
   const certs = await getCertificates();
 
   const entries: Omit<IndexEntry, "rank">[] = raw.map(({ data }) => {

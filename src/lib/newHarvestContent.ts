@@ -70,7 +70,7 @@ const en: NewHarvestContent = {
       caption: "Polyphenols, last season and this season",
       cols: { oil: "Oil", origin: "Origin", taste: "Taste", last: "Polyphenols 25/26", method: "Method 25/26", now: "Polyphenols 26/27" },
       newOil: "New this harvest",
-      note: "Totals measured by different methods cannot be compared with each other. Last season's Coratina also measured 807 mg/kg oleocanthal and oleacein combined.",
+      note: "Totals measured by different methods are not like for like. Coratina 25/26 was measured by IOC Method 1, Coratina 26/27 by IOC Method 2, the International Olive Council's current method.",
       certificates: "Lab certificates",
       methods: "How polyphenols are measured",
     },

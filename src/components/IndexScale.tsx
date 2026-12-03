@@ -1,0 +1,379 @@
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+
+// The Polyphenol Index as one instrument: a graduated scale with every oil of a
+// harvest pinned at its own height. Position is the measurement, so the gaps
+// between oils are true to the numbers. Picking an oil opens its sheet beside
+// the scale: the answer first, then the evidence, then how to buy it.
+
+export type Fig = { v: number; low: number; high: number; est: boolean };
+export type BoardOil = {
+  id: string; harvest: string | null; brand: string; oil: string; sub: string; country: string; variety: string | null;
+  image: string | null; mine: boolean;
+  method: string; methodLine: string; lab: string | null;
+  compounds: Fig | null; oleocanthal: number | null; oleacein: number | null; total: Fig | null;
+  pCompounds: number | null; pOleocanthal: number | null; pOleacein: number | null; pTotal: number | null; pTotalMethod: string;
+  also: string[];
+  harvestNote: string | null; reportHref: string; reportStatus: "viewable" | "none" | "pending"; sourceUrl: string;
+  price: string | null; priceEur500: number | null; value: number | null; valuePrinted: number | null;
+  regions: string[]; availability: string | null; note: string;
+};
+export type ScaleCopy = {
+  harvestNotStated: string; oils: string; oil: string; soFar: string;
+  measure: string; lenses: Record<Lens, string>; axis: Record<Lens, string>;
+  shipsTo: string; anywhere: string; regions: Record<string, string>;
+  supermarket: string; claim: string;
+  measured: string; estimated: string;
+  offScale: Record<Lens, string>;
+  sheet: {
+    rank: string; of: string; unranked: string;
+    compounds: string; total: string; unit: string;
+    times: string; measuredLine: string; estimatedLine: string; printedOnly: string; none: string;
+    madeOf: string; oleocanthal: string; oleacein: string; other: string;
+    evidence: string; lab: string; labNotNamed: string; method: string; harvest: string; report: string; reportView: string; reportPending: string; reportNone: string; also: string;
+    buy: string; price: string; priceNotListed: string; value: string; valueUnit: string; ships: string; shipsNotStated: string; producer: string;
+    pin: string; unpin: string;
+  };
+  compare: { title: string; clear: string; hint: string };
+};
+type Lens = "compounds" | "total" | "value" | "price";
+
+const INK = "#10221B", PAPER = "#FFFAEA", LIME = "#CDDB2D", SAGE = "#9DAE84";
+const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
+const ink = (a: number) => `rgba(16,34,27,${a})`;
+const SUPERMARKET = { compounds: 65, total: 150 };
+const EU_CLAIM_TOTAL = 250;
+const ROW = 54;
+
+const n = (v: number) => Math.round(v).toLocaleString("en-US");
+const eur = (v: number) => `€${v.toFixed(2)}`;
+const fill = (s: string, vars: Record<string, string | number>) => Object.entries(vars).reduce((a, [k, v]) => a.split(`{${k}}`).join(String(v)), s);
+const niceStep = (max: number) => (max > 1600 ? 500 : max > 700 ? 250 : max > 240 ? 100 : max > 80 ? 20 : max > 30 ? 10 : 5);
+
+export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { oils: BoardOil[]; L: ScaleCopy; defaultHarvest: string; nextHarvest: string }) {
+  const harvests = useMemo(() => [...new Set(oils.map((o) => o.harvest))].sort((a, b) => Number(b !== null) - Number(a !== null) || (b ?? "").localeCompare(a ?? "")), [oils]);
+  const [harvest, setHarvest] = useState<string | null>(defaultHarvest);
+  const [lens, setLens] = useState<Lens>("total");
+  const [region, setRegion] = useState<string | null>(null);
+  const [pinned, setPinned] = useState<string[]>([]);
+
+  const value = (o: BoardOil): number | null => (lens === "compounds" ? o.compounds?.v ?? null : lens === "total" ? o.total?.v ?? null : lens === "value" ? o.value : o.priceEur500);
+  const isEst = (o: BoardOil) => (lens === "compounds" ? !!o.compounds?.est : lens === "total" ? !!o.total?.est : false);
+  const lowerIsBetter = lens === "value" || lens === "price";
+  const show = (o: BoardOil) => {
+    const v = value(o);
+    if (v === null) return "–";
+    return lens === "value" || lens === "price" ? eur(v) : `${isEst(o) ? "~" : ""}${n(v)}`;
+  };
+
+  const inHarvest = oils.filter((o) => o.harvest === harvest);
+  const onScale = inHarvest.filter((o) => value(o) !== null).sort((a, b) => (lowerIsBetter ? value(a)! - value(b)! : value(b)! - value(a)!));
+  const offScale = inHarvest.filter((o) => value(o) === null);
+  const dim = (o: BoardOil) => !!region && !o.regions.includes(region);
+
+  const [sel, setSel] = useState<string | null>(null);
+  const selected = inHarvest.find((o) => o.id === sel) ?? onScale[0] ?? inHarvest[0] ?? null;
+
+  // Width decides how much room the annotations left of the axis get.
+  const wrap = useRef<HTMLDivElement>(null);
+  const [narrow, setNarrow] = useState(false);
+  useLayoutEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setNarrow(el.clientWidth < 520));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Geometry. The axis runs top (best) to bottom; labels are pushed apart to
+  // stay readable and a leader line ties each one to its true height.
+  const AX = narrow ? 58 : 132;
+  const TOP = 34, BOTTOM = 30;
+  const vals = onScale.map((o) => value(o)!);
+  const rawMax = Math.max(1, ...vals, ...(lens === "compounds" ? [SUPERMARKET.compounds] : lens === "total" ? [EU_CLAIM_TOTAL] : []));
+  const step = niceStep(rawMax);
+  const max = Math.ceil((rawMax * 1.04) / step) * step;
+  const H = Math.max(440, onScale.length * ROW + TOP + BOTTOM + 24);
+  const y = (v: number) => (lowerIsBetter ? TOP + (v / max) * (H - TOP - BOTTOM) : TOP + (1 - v / max) * (H - TOP - BOTTOM));
+  const labelY = useMemo(() => {
+    const want = onScale.map((o) => y(value(o)!));
+    const out: number[] = [];
+    want.forEach((w, i) => out.push(i === 0 ? Math.max(w, TOP + 6) : Math.max(w, out[i - 1] + ROW)));
+    const floor = H - BOTTOM + 4;
+    for (let i = out.length - 1; i >= 0; i--) {
+      const cap = i === out.length - 1 ? floor : out[i + 1] - ROW;
+      if (out[i] > cap) out[i] = cap;
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [harvest, lens, narrow, oils]);
+
+  const ticks: number[] = [];
+  for (let t = 0; t <= max + 0.001; t += step / 5) ticks.push(Math.round(t * 100) / 100);
+  const marks = lens === "compounds" ? [{ v: SUPERMARKET.compounds, text: L.supermarket }] : lens === "total" ? [{ v: SUPERMARKET.total, text: L.supermarket }, { v: EU_CLAIM_TOTAL, text: L.claim }] : [];
+  const LX = AX + (narrow ? 34 : 58);
+
+  const tab = (active: boolean): React.CSSProperties => ({
+    fontFamily: SG, fontSize: "1rem", fontWeight: active ? 600 : 400, color: active ? INK : ink(0.55), background: "none", border: "none", padding: "0 .1em", cursor: "pointer", whiteSpace: "nowrap",
+    boxShadow: active ? `inset 0 -.55em 0 ${LIME}` : "none", transition: "box-shadow .2s, color .2s",
+  });
+  const quiet: React.CSSProperties = { fontFamily: SG, fontSize: ".86rem", color: ink(0.55) };
+  // On a phone the sheet sits under the scale, so choosing an oil brings it into view.
+  const pick = (id: string) => {
+    setSel(id);
+    if (narrow) requestAnimationFrame(() => { const el = document.getElementById("ix-sheet"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" }); });
+  };
+  const togglePin = (id: string) => setPinned((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length >= 3 ? p : [...p, id]));
+  const pinnedOils = pinned.map((id) => oils.find((o) => o.id === id)).filter((o): o is BoardOil => !!o);
+
+  const rankOf = (o: BoardOil) => {
+    const list = oils.filter((x) => x.harvest === o.harvest && x.total).sort((a, b) => b.total!.v - a.total!.v);
+    const i = list.findIndex((x) => x.id === o.id);
+    return i < 0 ? null : { pos: i + 1, of: list.length };
+  };
+
+  return (
+    <div style={{ color: INK }}>
+      <style>{`.ix-row{transition:top .55s cubic-bezier(.2,.7,.2,1),opacity .2s}.ix-row:hover .ix-name{box-shadow:inset 0 -.5em 0 rgba(205,219,45,.55)}.ix-scroll{scrollbar-width:none}.ix-scroll::-webkit-scrollbar{display:none}`}</style>
+
+      {/* Harvest: rankings never cross harvest years, so this is the first choice. */}
+      <div className="ix-scroll flex items-baseline gap-x-8 gap-y-3 overflow-x-auto md:flex-wrap md:overflow-visible pb-1">
+        {harvests.map((h) => {
+          const active = h === harvest;
+          const c = oils.filter((o) => o.harvest === h).length;
+          return (
+            <button key={h ?? "none"} type="button" onClick={() => { setHarvest(h); setSel(null); }} aria-pressed={active} className="flex-shrink-0 text-left" style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: active ? INK : ink(0.4) }}>
+              <span style={{ fontFamily: UDC, fontWeight: active ? 700 : 300, fontSize: "clamp(1.7rem,3vw,2.6rem)", letterSpacing: "-.03em", lineHeight: 1, boxShadow: active ? `inset 0 -.42em 0 ${LIME}` : "none", transition: "box-shadow .2s" }}>{h ?? L.harvestNotStated}</span>
+              <span className="block mt-2" style={{ ...quiet, color: active ? ink(0.7) : ink(0.45) }}>{c === 1 ? L.oil : fill(L.oils, { n: c })}{h === nextHarvest ? ` ${L.soFar}` : ""}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-9 pt-5 flex flex-wrap items-baseline gap-x-10 gap-y-3" style={{ borderTop: `1px solid ${ink(0.9)}` }}>
+        <div className="ix-scroll flex items-baseline gap-x-5 overflow-x-auto md:flex-wrap max-w-full">
+          <span className="flex-shrink-0" style={quiet}>{L.measure}</span>
+          {(Object.keys(L.lenses) as Lens[]).map((k) => <button key={k} type="button" onClick={() => setLens(k)} aria-pressed={lens === k} style={tab(lens === k)}>{L.lenses[k]}</button>)}
+        </div>
+        <div className="ix-scroll flex items-baseline gap-x-5 overflow-x-auto md:flex-wrap max-w-full">
+          <span className="flex-shrink-0" style={quiet}>{L.shipsTo}</span>
+          <button type="button" onClick={() => setRegion(null)} aria-pressed={!region} style={tab(!region)}>{L.anywhere}</button>
+          {["EU", "UK", "US"].map((r) => <button key={r} type="button" onClick={() => setRegion(region === r ? null : r)} aria-pressed={region === r} style={tab(region === r)}>{L.regions[r]}</button>)}
+        </div>
+      </div>
+
+      <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)] gap-x-14 gap-y-12 items-start">
+        {/* ── The scale ── */}
+        <div ref={wrap}>
+          <div className="relative" style={{ height: H }}>
+            <svg width="100%" height={H} className="absolute inset-0" aria-hidden="true" style={{ overflow: "visible" }}>
+              <line x1={AX} x2={AX} y1={TOP - 14} y2={H - BOTTOM + 8} stroke={INK} strokeWidth={1.5} />
+              {ticks.map((t, i) => {
+                const major = i % 5 === 0;
+                return <line key={t} x1={AX - (major ? 12 : 6)} x2={AX} y1={y(t)} y2={y(t)} stroke={INK} strokeWidth={major ? 1.5 : 1} opacity={major ? 1 : 0.45} />;
+              })}
+              {ticks.filter((t, i) => i % 5 === 0 && (narrow || !marks.some((m) => Math.abs(y(m.v) - y(t)) < 13))).map((t) => (
+                <text key={t} x={AX - 18} y={y(t) + 4} textAnchor="end" style={{ fontFamily: SG, fontSize: 12.5, fill: ink(0.6), fontVariantNumeric: "tabular-nums" }}>{lens === "value" || lens === "price" ? `€${t}` : n(t)}</text>
+              ))}
+              {marks.map((m) => (
+                <line key={m.text} x1={AX - 16} x2={AX + 16} y1={y(m.v)} y2={y(m.v)} stroke={INK} strokeWidth={3} strokeDasharray="2 3" />
+              ))}
+              {onScale.map((o, i) => {
+                const ty = y(value(o)!), ly = labelY[i] ?? ty;
+                const on = selected?.id === o.id;
+                const f = lens === "compounds" ? o.compounds : lens === "total" ? o.total : null;
+                return (
+                  <g key={o.id} opacity={dim(o) ? 0.25 : 1}>
+                    {on && f?.est && <rect x={AX - 4} width={8} y={Math.max(TOP - 14, y(Math.min(f.high, max)))} height={Math.max(2, y(f.low) - Math.max(TOP - 14, y(Math.min(f.high, max))))} rx={4} fill={LIME} />}
+                    <path d={`M${AX + 8},${ty} L${AX + 20},${ty} L${LX - 22},${ly} L${LX - 10},${ly}`} fill="none" stroke={INK} strokeWidth={on ? 1.6 : 1} opacity={on ? 1 : 0.35} />
+                    <circle cx={AX} cy={ty} r={on ? 7 : 5} fill={on ? LIME : isEst(o) ? PAPER : INK} stroke={INK} strokeWidth={1.6} />
+                  </g>
+                );
+              })}
+            </svg>
+
+            <span className="absolute" style={{ ...quiet, fontSize: ".78rem", left: 0, width: AX - 18, textAlign: "right", top: 0 }}>{L.axis[lens]}</span>
+            {!narrow && marks.map((m) => (
+              <span key={m.text} className="absolute text-right" style={{ ...quiet, fontSize: ".74rem", lineHeight: 1, left: 0, width: AX - 22, top: y(m.v) - 6, color: ink(0.7), whiteSpace: "nowrap" }}>{m.text}</span>
+            ))}
+
+            {onScale.map((o, i) => {
+              const on = selected?.id === o.id;
+              return (
+                <button key={o.id} type="button" onClick={() => pick(o.id)} aria-pressed={on} className="ix-row absolute flex items-center gap-3 text-left" style={{ left: LX, right: 0, top: (labelY[i] ?? 0) - ROW / 2 + 3, height: ROW - 6, background: "none", border: "none", padding: 0, cursor: "pointer", color: INK, opacity: dim(o) ? 0.28 : 1 }}>
+                  <span className="flex-shrink-0 text-right" style={{ width: narrow ? 16 : 22, fontFamily: SG, fontSize: ".82rem", color: ink(0.5), fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
+                  {!narrow && (
+                    <span className="flex-shrink-0 overflow-hidden" style={{ width: 30, height: 40, borderRadius: 4, backgroundColor: "#fff", border: `1px solid ${ink(0.12)}` }}>
+                      {o.image && <img src={o.image} alt="" width={60} height={80} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
+                    </span>
+                  )}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate" style={{ fontFamily: UDC, fontSize: narrow ? "1rem" : "1.12rem", letterSpacing: "-.01em", lineHeight: 1.15 }}>
+                      <span className="ix-name" style={{ fontWeight: 700, boxShadow: on ? `inset 0 -.5em 0 ${LIME}` : undefined }}>{o.brand}</span> <span style={{ fontWeight: 300 }}>{o.oil}</span>
+                    </span>
+                    <span className="block truncate mt-0.5" style={{ fontFamily: SG, fontSize: ".8rem", color: ink(0.55) }}>{o.sub}</span>
+                  </span>
+                  <span className="flex-shrink-0 text-right" style={{ fontFamily: UDC, fontWeight: on ? 700 : 300, fontSize: narrow ? "1.3rem" : "1.6rem", letterSpacing: "-.02em", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{show(o)}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="mt-5 flex flex-wrap gap-x-6 gap-y-1" style={quiet}>
+            <span className="inline-flex items-center gap-2"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill={INK} stroke={INK} strokeWidth="1.4" /></svg>{L.measured}</span>
+            <span className="inline-flex items-center gap-2"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill={PAPER} stroke={INK} strokeWidth="1.4" /></svg>{L.estimated}</span>
+            {marks.map((m) => <span key={m.text} className="inline-flex items-center gap-2"><svg width="16" height="12"><line x1="0" x2="16" y1="6" y2="6" stroke={INK} strokeWidth="3" strokeDasharray="2 3" /></svg>{m.text}, {n(m.v)}</span>)}
+          </p>
+
+          {offScale.length > 0 && (
+            <div className="mt-8 pt-5" style={{ borderTop: `1px solid ${ink(0.18)}` }}>
+              <p className="mb-3" style={quiet}>{L.offScale[lens]}</p>
+              <p style={{ fontFamily: UDC, fontSize: "1.05rem", lineHeight: 1.9 }}>
+                {offScale.map((o, i) => (
+                  <span key={o.id}>
+                    {i > 0 && <span style={{ color: ink(0.3) }}> · </span>}
+                    <button type="button" onClick={() => setSel(o.id)} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: INK, font: "inherit", opacity: dim(o) ? 0.3 : 1 }}>
+                      <span className="ix-name" style={{ fontWeight: 700, boxShadow: selected?.id === o.id ? `inset 0 -.5em 0 ${LIME}` : undefined }}>{o.brand}</span> <span style={{ fontWeight: 300 }}>{o.oil}</span>
+                    </button>
+                  </span>
+                ))}
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* ── The sheet of the chosen oil, or the comparison ── */}
+        <div className="lg:sticky lg:top-28" id="ix-sheet">
+          {pinnedOils.length >= 2 ? Compare() : selected && Sheet(selected)}
+        </div>
+      </div>
+    </div>
+  );
+
+  function Figure(title: string, f: Fig | null, printed: string | null, printedMethod: string, base: number, big: boolean) {
+    return (
+      <div>
+        <p style={quiet}>{title}</p>
+        <p className="mt-1 flex items-baseline gap-2" style={{ fontVariantNumeric: "tabular-nums" }}>
+          <span style={{ fontFamily: UDC, fontWeight: 300, fontSize: big ? "clamp(3.4rem,6vw,5.2rem)" : "clamp(2rem,3vw,2.6rem)", lineHeight: 0.95, letterSpacing: "-.04em", color: f ? INK : ink(0.3) }}>{f ? `${f.est ? "~" : ""}${n(f.v)}` : printed ?? "–"}</span>
+          <span style={{ fontFamily: SG, fontSize: big ? "1rem" : ".9rem", color: ink(0.6) }}>{L.sheet.unit}</span>
+        </p>
+        <p className="mt-2" style={{ fontFamily: SG, fontSize: ".95rem", lineHeight: 1.5, color: ink(0.75) }}>
+          {f && big && <>{fill(L.sheet.times, { x: Math.round(f.v / base) })} </>}
+          {f ? (f.est ? fill(L.sheet.estimatedLine, { m: printedMethod, v: printed ?? "", low: n(f.low), high: n(f.high) }) : fill(L.sheet.measuredLine, { m: printedMethod })) : printed ? fill(L.sheet.printedOnly, { m: printedMethod }) : L.sheet.none}
+        </p>
+      </div>
+    );
+  }
+
+  function Sheet(o: BoardOil) {
+    const r = rankOf(o);
+    const other = o.pTotal !== null && o.pCompounds !== null ? Math.max(0, o.pTotal - o.pCompounds) : null;
+    const facts = (rows: [string, React.ReactNode][]) => (
+      <dl className="grid grid-cols-[6.2rem_minmax(0,1fr)] gap-x-4" style={{ fontFamily: SG, fontSize: ".95rem", lineHeight: 1.5 }}>
+        {rows.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="py-2" style={{ color: ink(0.55), borderTop: `1px solid ${ink(0.14)}` }}>{k}</dt>
+            <dd className="py-2" style={{ borderTop: `1px solid ${ink(0.14)}` }}>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+    const link = (href: string, text: string, own: boolean) => <a href={href} style={{ boxShadow: `inset 0 -.5em 0 ${LIME}`, fontWeight: 600, color: INK }} {...(own ? {} : { rel: "nofollow noopener", target: "_blank" })}>{text} ↗</a>;
+    return (
+      <article>
+        <p style={quiet}>{r ? <>{L.sheet.rank} <span style={{ color: INK, fontWeight: 600 }}>{r.pos}</span> {fill(L.sheet.of, { n: r.of })} · {o.harvest}</> : <>{L.sheet.unranked} · {o.harvest ?? L.harvestNotStated}</>}</p>
+        <h3 className="mt-2" style={{ fontFamily: UDC, fontSize: "clamp(1.7rem,2.6vw,2.3rem)", letterSpacing: "-.025em", lineHeight: 1.05, color: INK }}>
+          <span style={{ fontWeight: 700 }}>{o.brand}</span> <span style={{ fontWeight: 300 }}>{o.oil}</span>
+        </h3>
+        <p className="mt-1.5" style={{ fontFamily: SG, fontSize: "1rem", color: ink(0.65) }}>{o.sub}</p>
+
+        <div className="mt-7 pt-6 grid gap-7" style={{ borderTop: `1.5px solid ${INK}` }}>
+          {Figure(L.sheet.total, o.total, o.pTotal !== null ? n(o.pTotal) : null, o.pTotalMethod, SUPERMARKET.total, true)}
+          {Figure(L.sheet.compounds, o.compounds, o.pCompounds !== null ? `${n(o.pOleocanthal!)} + ${n(o.pOleacein!)}` : null, o.method, SUPERMARKET.compounds, false)}
+          {other !== null && o.pTotal! > 0 && (
+            <div>
+              <p style={quiet}>{fill(L.sheet.madeOf, { m: o.method })}</p>
+              <div className="mt-2 flex" style={{ height: 12, border: `1px solid ${INK}` }}>
+                <div style={{ width: `${(o.pOleocanthal! / o.pTotal!) * 100}%`, backgroundColor: INK }} />
+                <div style={{ width: `${(o.pOleacein! / o.pTotal!) * 100}%`, backgroundColor: SAGE, borderLeft: `1px solid ${PAPER}` }} />
+              </div>
+              <p className="mt-2" style={{ fontFamily: SG, fontSize: ".86rem", color: ink(0.7) }}>
+                <b style={{ fontWeight: 600, color: INK }}>{n(o.pOleocanthal!)}</b> {L.sheet.oleocanthal} · <b style={{ fontWeight: 600, color: INK }}>{n(o.pOleacein!)}</b> {L.sheet.oleacein} · <b style={{ fontWeight: 600, color: INK }}>{n(other)}</b> {L.sheet.other}
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-8">
+          <p className="mb-2" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.05rem" }}>{L.sheet.evidence}</p>
+          {facts([
+            [L.sheet.lab, o.lab ?? L.sheet.labNotNamed],
+            [L.sheet.method, o.methodLine],
+            [L.sheet.harvest, [o.harvest ?? L.harvestNotStated, o.harvestNote].filter(Boolean).join(" · ")],
+            [L.sheet.report, o.reportStatus === "viewable" ? link(o.reportHref, L.sheet.reportView, o.mine) : o.reportStatus === "pending" ? L.sheet.reportPending : L.sheet.reportNone],
+            ...(o.also.length ? [[L.sheet.also, o.also.join(" · ")] as [string, React.ReactNode]] : []),
+          ])}
+        </div>
+
+        <div className="mt-7">
+          <p className="mb-2" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.05rem" }}>{L.sheet.buy}</p>
+          {facts([
+            [L.sheet.price, <>{o.price ?? L.sheet.priceNotListed}{o.availability ? ` · ${o.availability}` : ""}</>],
+            ...(o.value !== null ? [[L.sheet.value, `${eur(o.value)} ${L.sheet.valueUnit}`] as [string, React.ReactNode]] : []),
+            [L.sheet.ships, o.regions.length ? o.regions.map((x) => L.regions[x]).join(", ") : L.sheet.shipsNotStated],
+            [L.sheet.producer, link(o.sourceUrl, o.sourceUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, ""), o.mine)],
+          ])}
+        </div>
+
+        {o.note && <p className="mt-6" style={{ fontFamily: SG, fontSize: ".98rem", lineHeight: 1.6, color: ink(0.75) }}>{o.note}</p>}
+
+        <p className="mt-6" style={quiet}>
+          <button type="button" onClick={() => togglePin(o.id)} disabled={!pinned.includes(o.id) && pinned.length >= 3} style={{ background: "none", border: `1px solid ${INK}`, borderRadius: 4, padding: ".5rem .85rem", cursor: "pointer", fontFamily: SG, fontSize: ".9rem", fontWeight: 600, color: INK }}>{pinned.includes(o.id) ? L.sheet.unpin : L.sheet.pin}</button>
+          <span className="ml-3">{pinned.length === 1 ? L.compare.hint : ""}</span>
+        </p>
+      </article>
+    );
+  }
+
+  function Compare() {
+    const rows: [string, (o: BoardOil) => React.ReactNode, boolean][] = [
+      [L.sheet.total, (o) => (o.total ? `${o.total.est ? "~" : ""}${n(o.total.v)}` : o.pTotal !== null ? n(o.pTotal) : "–"), true],
+      [L.sheet.compounds, (o) => (o.compounds ? `${o.compounds.est ? "~" : ""}${n(o.compounds.v)}` : "–"), true],
+      [L.sheet.method, (o) => o.method, false],
+      [L.sheet.lab, (o) => o.lab ?? L.sheet.labNotNamed, false],
+      [L.sheet.harvest, (o) => o.harvest ?? L.harvestNotStated, false],
+      [L.sheet.price, (o) => o.price ?? L.sheet.priceNotListed, false],
+      [L.sheet.value, (o) => (o.value === null ? "–" : `${eur(o.value)} ${L.sheet.valueUnit}`), false],
+      [L.sheet.ships, (o) => (o.regions.length ? o.regions.map((x) => L.regions[x]).join(", ") : L.sheet.shipsNotStated), false],
+    ];
+    return (
+      <div>
+        <p className="flex items-baseline justify-between" style={quiet}>
+          <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.05rem", color: INK }}>{L.compare.title}</span>
+          <button type="button" onClick={() => setPinned([])} className="underline" style={{ background: "none", border: "none", cursor: "pointer", font: "inherit", color: ink(0.7) }}>{L.compare.clear}</button>
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <div className="grid gap-x-5" style={{ gridTemplateColumns: `repeat(${pinnedOils.length}, minmax(9rem,1fr))`, borderTop: `1.5px solid ${INK}` }}>
+            {pinnedOils.map((o) => (
+              <div key={o.id} className="py-4">
+                <button type="button" onClick={() => { setPinned((p) => p.filter((x) => x !== o.id)); setSel(o.id); }} className="text-left" style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: INK }}>
+                  <span className="block" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", lineHeight: 1.1 }}>{o.brand}</span>
+                  <span className="block" style={{ fontFamily: UDC, fontWeight: 300, fontSize: "1.05rem", lineHeight: 1.15 }}>{o.oil}</span>
+                </button>
+                <span className="block mt-1" style={{ ...quiet, fontSize: ".8rem" }}>{o.harvest}</span>
+              </div>
+            ))}
+            {rows.map(([k, render, big]) => (
+              <div key={k} className="contents">
+                <div className="pt-3" style={{ ...quiet, fontSize: ".8rem", gridColumn: "1 / -1", borderTop: `1px solid ${ink(0.14)}` }}>{k}</div>
+                {pinnedOils.map((o) => (
+                  <div key={o.id} className="pb-3 pt-1" style={big ? { fontFamily: UDC, fontWeight: 300, fontSize: "2rem", letterSpacing: "-.03em", lineHeight: 1, fontVariantNumeric: "tabular-nums" } : { fontFamily: SG, fontSize: ".93rem", lineHeight: 1.45 }}>{render(o)}</div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+}
