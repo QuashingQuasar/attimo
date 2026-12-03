@@ -50,7 +50,6 @@ const internalRatio = mine2526?.std.compounds ? (mine2526.readings.find((r) => r
 const rows = [
   { id: "IOC-2", point: BASE, band: null },
   { id: "NMR", point: null, band: inv(k.NMR.oleocanthal!.low, k.NMR.oleocanthal!.high) },
-  { id: "LC-MS/MS", point: null, band: inv(k["LC-MS/MS"].oleocanthal!.low, k["LC-MS/MS"].oleocanthal!.high) },
   { id: "IOC-1", point: null, band: inv(m1.low, m1.high) },
   ...(internalRatio ? [{ id: "Internal", point: r10(BASE * internalRatio), band: null }] : []),
 ] as { id: keyof typeof L.labs.rows; point: number | null; band: { from: number; to: number } | null }[];

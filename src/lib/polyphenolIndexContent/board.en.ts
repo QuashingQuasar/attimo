@@ -215,7 +215,7 @@ export const scale = {
   gallery: { back: "All oils of the {h} harvest", rest: "The rest of this harvest", notOnScale: "not on the scale", asPrinted: "{v} as printed" },
   table: { summary: "All figures of the {h} harvest as a table", cols: ["#", "Oil", "Total polyphenols, mg/kg", "Oleocanthal + oleacein, mg/kg", "As the lab printed", "Lab", "Report"], printed: "by", viewable: "viewable", none: "none", pending: "being added" },
   labs: {
-    h2: "The same oil, read by five lab methods",
+    h2: "The same oil, read by four lab methods",
     lead: "Labs test polyphenols in different ways, and the same oil gets a different number from each. Take an oil with {base} mg/kg of oleocanthal + oleacein on the scale. This is what each method would print for it.",
     rows: {
       "IOC-2": { name: "IOC Method 2", verdict: "The scale", line: "The International Olive Council's current method. Each compound is measured in its real weight." },

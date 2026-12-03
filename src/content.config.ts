@@ -151,6 +151,9 @@ const polyphenolIndex = defineCollection({
     // Pages still on the published-figures view (guides, hub) skip entries
     // that set this.
     supersedes: z.string().nullable().default(null),
+    // False takes an entry off the Index's standard view (the ranking per
+    // harvest) while older pages that still read this file keep working.
+    listed: z.boolean().default(true),
     // ATTIMO's own oil, for entries not fed from the certificates collection.
     mine: z.boolean().default(false),
     oleocanthal: z.number().nullable(),

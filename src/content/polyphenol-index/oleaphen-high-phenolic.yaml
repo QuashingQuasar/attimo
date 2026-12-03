@@ -1,4 +1,7 @@
 id: oleaphen-high-phenolic
+# Off the Index since 4 Dec 2026. Gilles: "it doesn't belong here and it skews
+# everything".
+listed: false
 brand: Oleaphen
 oil: High Phenolic 2025
 variety: null

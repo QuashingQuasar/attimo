@@ -163,7 +163,7 @@ function standardise(readings: Reading[]) {
 const sum = (a: number | null, b: number | null, printed: number | null) => (a !== null && b !== null ? (printed ?? a + b) : null);
 
 export async function getStandardIndex(): Promise<{ harvests: HarvestGroup[]; ranked: StdEntry[]; unranked: StdEntry[]; all: StdEntry[] }> {
-  const raw = (await getCollection("polyphenolIndex")).map((e) => e.data);
+  const raw = (await getCollection("polyphenolIndex")).map((e) => e.data).filter((d) => d.listed);
   const certs = await getCertificates();
 
   const build = (d: IndexEntryData): Omit<StdEntry, "rank" | "harvestKey"> => {
