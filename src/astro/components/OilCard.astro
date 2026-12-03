@@ -8,9 +8,11 @@
 import { GREEN, CREAM, ACCENT, UDC, SG, stat, small, eyebrowSm } from "@/lib/certificates/ui";
 import InfoTip from "@astro/components/InfoTip.astro";
 
-export type OilCardPart = { text: string; href?: string; external?: boolean; strong?: boolean };
+export type OilCardPart = { text: string; href?: string; external?: boolean; strong?: boolean; tip?: string | null };
+/** A line under a figure: plain text, or text with a hover explanation. */
+export type OilCardLine = string | { text: string; tip?: string | null };
 export type OilCardRow = { label: string; parts: OilCardPart[]; sub?: string | null; subTip?: string | null; extra?: { text: string; tip?: string | null } | null };
-export type OilCardStat = { label: string; value: string; lines: string[]; tip?: string | null };
+export type OilCardStat = { label: string; value: string; lines: OilCardLine[]; tip?: string | null };
 type Pill = { label: string; accent?: boolean; href?: string; tip?: string | null };
 
 interface Props {
@@ -32,6 +34,8 @@ interface Props {
 }
 const { id, number, brand, oil, sub, image, imageAlt = "", pills, stats, rows, note, detailsLabel, tipLabel = "{x}" } = Astro.props as Props;
 const tl = (x: string) => tipLabel.replace("{x}", x);
+const lineText = (l: OilCardLine) => (typeof l === "string" ? l : l.text);
+const lineTip = (l: OilCardLine) => (typeof l === "string" ? null : l.tip ?? null);
 const onCream = (a = 0.6) => `rgba(27,66,41,${a})`;
 const onGreen = (a = 0.6) => `rgba(255,250,234,${a})`;
 const hasDetails = !!detailsLabel && Astro.slots.has("default");
@@ -63,8 +67,8 @@ const hasDetails = !!detailsLabel && Astro.slots.has("default");
     {stats.map((s, i) => (
       <div class="min-w-0 p-4 md:p-5" style={i === 1 ? `border-left:1px solid ${onGreen(0.18)};` : ""}>
         <p class="mb-3" style={`${eyebrowSm} font-size:.7rem; line-height:1.5; letter-spacing:.09em; color:${onGreen(0.62)};`}>{s.label}{s.tip && <InfoTip text={s.tip} label={tl(s.label)} tone="dark" />}</p>
-        <p class="flex items-baseline gap-1.5 flex-wrap"><span style={`${stat} font-size:clamp(1.9rem,3vw,2.5rem); color:${ACCENT};`}>{s.value}</span>{s.lines[0] && <span style={`font-family:${SG}; font-size:.85rem; color:${onGreen(0.75)};`}>{s.lines[0]}</span>}</p>
-        {s.lines.slice(1).map((l) => <p class="mt-1.5" style={`font-family:${SG}; font-size:.82rem; line-height:1.4; color:${onGreen(0.7)};`}>{l}</p>)}
+        <p class="flex items-baseline gap-1.5 flex-wrap"><span style={`${stat} font-size:clamp(1.9rem,3vw,2.5rem); color:${ACCENT};`}>{s.value}</span>{s.lines[0] && <span style={`font-family:${SG}; font-size:.85rem; color:${onGreen(0.75)};`}>{lineText(s.lines[0])}</span>}</p>
+        {s.lines.slice(1).map((l) => <p class="mt-1.5" style={`font-family:${SG}; font-size:.82rem; line-height:1.4; color:${onGreen(0.7)};`}>{lineTip(l) ? <span class="tip-text tip-text-dark" data-tip={lineTip(l)} tabindex="0">{lineText(l)}</span> : lineText(l)}</p>)}
       </div>
     ))}
   </div>
@@ -81,7 +85,7 @@ const hasDetails = !!detailsLabel && Astro.slots.has("default");
                 {j > 0 && <span style={`color:${onCream(0.35)};`}> · </span>}
                 {p.href
                   ? <a href={p.href} class="underline underline-offset-4 whitespace-nowrap" style={`font-weight:600; text-decoration-color:${onCream(0.35)};`} {...(p.external ? { rel: "nofollow noopener", target: "_blank" } : {})}>{p.text}{p.external && <span aria-hidden="true"> ↗</span>}</a>
-                  : <span style={p.strong ? `font-family:${UDC}; font-weight:700; font-size:1.08rem; letter-spacing:.01em;` : "font-weight:500;"}>{p.text}</span>}
+                  : <span class={p.tip ? "tip-text" : undefined} data-tip={p.tip || undefined} tabindex={p.tip ? 0 : undefined} style={p.strong ? `font-family:${UDC}; font-weight:700; font-size:1.08rem; letter-spacing:.01em;` : "font-weight:500;"}>{p.text}</span>}
               </>
             ))}
           </p>
@@ -108,6 +112,7 @@ const hasDetails = !!detailsLabel && Astro.slots.has("default");
 </article>
 
 <style>
+  .oil-card :global(.tip-text-dark) { text-decoration-color: rgba(255,250,234,.45); }
   .oil-card-details summary::-webkit-details-marker { display: none; }
   .oil-card-chevron { transition: transform .2s ease; }
   .oil-card-details[open] .oil-card-chevron { transform: rotate(180deg); }

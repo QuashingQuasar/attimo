@@ -1,0 +1,36 @@
+id: attimo-coratina-2627
+brand: ATTIMO
+oil: Coratina
+variety: Coratina
+origin: Puglia, Italy
+country: Italy
+harvest: "2026/27"
+harvest_note: October 2026
+# Chemiservice report 2634457 (advance copy, 2 Dec 2026), method 26-C/B =
+# COI/T.20/Doc. No 29/Rev. 2, Method 2. Typed here until the certificate record
+# for this harvest exists; then this entry reads from it like the 25/26 one.
+method: COI
+index_method: IOC-2
+lab: Chemiservice, ISO/IEC 17025
+total: 1094
+total_secondary: null
+oleocanthal: 120
+oleacein: 187
+report:
+  status: pending
+  url: /certificates/coratina
+  label: Chemiservice report 2634457
+source_url: https://attimo-oil.com/product/coratina
+image: /images/index/attimo-coratina.jpg
+price: null
+price_amount: null
+price_currency: null
+price_ml: null
+regions: [EU, UK]
+availability: null
+note: Our own oil, held to the same format as everyone else's. The 2026/27 harvest is measured by IOC Method 2, so its figures appear as the lab printed them.
+also: null
+attimo_certificate: null
+supersedes: attimo-coratina
+mine: true
+verified: "2026-12"

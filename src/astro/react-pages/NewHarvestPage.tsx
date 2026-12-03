@@ -37,7 +37,7 @@ const lead = { fontFamily: SG, fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)", lineH
 // Last season's values, as printed on the certificates
 // (src/content/certificates/*-2526-*.yaml).
 const LAST_SEASON: Record<"coratina" | "peranzana" | "picual", { value: number | null; method: string | null }> = {
-  coratina: { value: 847, method: "HPLC" },
+  coratina: { value: 847, method: "IOC Method 1" },
   peranzana: { value: null, method: null },
   picual: { value: 675, method: "Folin-Ciocalteu" },
 };

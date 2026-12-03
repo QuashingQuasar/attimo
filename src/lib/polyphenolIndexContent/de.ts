@@ -1,6 +1,6 @@
-import type { IndexContent } from "./en";
+import type { LocaleIndexContent } from "./en";
 
-export const de: IndexContent = {
+export const de: LocaleIndexContent = {
   lang: "de",
   meta: {
     title: "Der Olivenöl-Polyphenol-Index: jede Marke, die Werte veröffentlicht",

@@ -5,14 +5,19 @@ import { useMemo, useState } from "react";
 // table is in the HTML for crawlers; the controls only hydrate on the client.
 export type ExplorerRow = {
   id: string; rank: number | null; brand: string; oil: string; country: string; variety: string | null;
-  compounds: number | null; total: number | null; method: string; harvest: string;
-  reportHref: string; reportViewable: boolean; sourceUrl: string; price: string | null;
+  // compounds and total are stated on IOC Method 2. *Approx marks a converted
+  // figure, *Pub is the figure as published, totalRaw a total that has no conversion.
+  compounds: number | null; compoundsApprox: boolean; compoundsPub: string | null;
+  total: number | null; totalApprox: boolean; totalPub: string | null; totalRaw: string | null;
+  method: string; methodTip: string | null; lab: string | null; harvest: string;
+  reportHref: string; reportViewable: boolean; /** Shown instead of viewable/none, unlinked (e.g. a report being added). */ reportText?: string | null; sourceUrl: string; price: string | null;
   priceEur500: number | null; value: number | null; regions: string[]; mine: boolean;
 };
 export type ExplorerLabels = {
   cols: string[]; valueCol: string; notPublished: string; viewable: string; none: string; notListed: string;
   search: string; origin: string; availability: string; price: string; eu: string; uk: string; us: string; noneRegion: string; all: string;
   bands: string[]; showing: string; reset: string; sortHint: string; available: string;
+  published: string; // "published {v}"
 };
 
 const GREEN = "#1B4229", CREAM = "#FFFAEA", ACCENT = "#CDDB2D";
@@ -71,6 +76,7 @@ export default function PolyphenolIndexExplorer({ rows, labels: L, lang }: { row
     </th>
   );
   const anyFilter = q || country || region || band !== null;
+  const sub = (text: string) => <span className="block" style={{ fontSize: ".78rem", color: "rgba(27,66,41,.6)", fontWeight: 400 }}>{text}</span>;
 
   return (
     <div>
@@ -100,12 +106,18 @@ export default function PolyphenolIndexExplorer({ rows, labels: L, lang }: { row
                 <td className="px-3 py-3 font-semibold">
                   <a href={r.sourceUrl} className="underline underline-offset-4" style={{ textDecorationColor: "rgba(27,66,41,.35)" }} rel={r.mine ? undefined : "nofollow noopener"} target={r.mine ? undefined : "_blank"}>{r.brand}</a> · {r.oil}
                   <span className="block" style={{ fontSize: ".8rem", color: "rgba(27,66,41,.6)", fontWeight: 400 }}>
-                    {r.country} · {r.harvest} · <a href={r.reportHref} className="underline underline-offset-2" rel={r.mine ? undefined : "nofollow noopener"} target={r.mine ? undefined : "_blank"}>{r.reportViewable ? L.viewable : L.none}</a>
+                    {r.country} · {r.harvest}{r.lab ? ` · ${r.lab}` : ""} · {r.reportText ?? <a href={r.reportHref} className="underline underline-offset-2" rel={r.mine ? undefined : "nofollow noopener"} target={r.mine ? undefined : "_blank"}>{r.reportViewable ? L.viewable : L.none}</a>}
                   </span>
                 </td>
-                <td className="px-3 py-3 font-semibold text-right">{r.compounds === null ? <span style={{ opacity: .5, fontWeight: 400 }}>{L.notPublished}</span> : fmt(r.compounds, lang)}</td>
-                <td className="px-3 py-3 text-right">{r.total === null ? "—" : fmt(r.total, lang)}</td>
-                <td className="px-3 py-3">{r.method}</td>
+                <td className="px-3 py-3 font-semibold text-right" style={{ whiteSpace: "nowrap" }}>
+                  {r.compounds === null ? <span style={{ opacity: .5, fontWeight: 400 }}>{L.notPublished}</span> : `${r.compoundsApprox ? "~" : ""}${fmt(r.compounds, lang)}`}
+                  {r.compoundsApprox && r.compoundsPub && sub(L.published.replace("{v}", r.compoundsPub))}
+                </td>
+                <td className="px-3 py-3 text-right" style={{ whiteSpace: "nowrap" }}>
+                  {r.total !== null ? `${r.totalApprox ? "~" : ""}${fmt(r.total, lang)}` : r.totalRaw ? <span style={{ opacity: .6 }}>{r.totalRaw}</span> : "—"}
+                  {r.totalApprox && r.totalPub && sub(L.published.replace("{v}", r.totalPub))}
+                </td>
+                <td className="px-3 py-3"><span className={r.methodTip ? "tip-text" : undefined} data-tip={r.methodTip ?? undefined} tabIndex={r.methodTip ? 0 : undefined}>{r.method}</span></td>
                 <td className="px-3 py-3">{r.regions.length ? r.regions.map((x) => regionShort[x]).join(", ") : <span style={{ opacity: .5 }}>{L.noneRegion}</span>}</td>
                 <td className="px-3 py-3 text-right" style={{ whiteSpace: "nowrap" }}>
                   {r.priceEur500 !== null ? <span className="font-semibold">{eur(r.priceEur500, lang)}</span> : <span style={{ opacity: .5 }}>{L.notListed}</span>}

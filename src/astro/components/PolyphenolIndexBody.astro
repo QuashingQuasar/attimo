@@ -10,7 +10,8 @@ import { FAQ } from "@/components/FAQ";
 import Footer from "@astro/components/Footer.astro";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { GREEN, DEEP, CREAM, ACCENT, UDC, SG, h2, eyebrow, eyebrowSm, lead, body, small, stat, btn, cardOnCream, cardOnGreen } from "@/lib/certificates/ui";
-import { verifiedFor, INDEX_NEXT, INDEX_JSON_PATH, FX, type IndexEntry } from "@/lib/polyphenolIndex";
+import { verifiedFor, updatedFor, INDEX_NEXT, INDEX_JSON_PATH, FX } from "@/lib/polyphenolIndex";
+import { CONVERSION, METHOD_NAME, type StdEntry as IndexEntry, type Est, type Factor, type MethodId, type Reading } from "@/lib/polyphenolStandard";
 import type { IndexContent } from "@/lib/polyphenolIndexContent";
 import { HUB_SLUGS } from "@/lib/highPolyphenolHubContent";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
@@ -28,15 +29,18 @@ const { ranked, unranked, content: c, locale = DEFAULT_LOCALE } = Astro.props as
 
 const all = [...ranked, ...unranked];
 const INDEX_VERIFIED = verifiedFor(c.lang);
+const INDEX_UPDATED = updatedFor(c.lang);
 const countries = new Set(all.map((e) => e.country)).size;
-const maxCompounds = Math.max(...ranked.map((e) => e.compounds ?? 0));
+const maxCompounds = Math.max(...ranked.map((e) => e.std.compounds!.value));
 const onCream = (a = 0.6) => `rgba(27,66,41,${a})`;
 const onGreen = (a = 0.6) => `rgba(255,250,234,${a})`;
-const isMine = (e: IndexEntry) => e.attimo_certificate !== null;
+const isMine = (e: IndexEntry) => e.mine;
 const ext = (e: IndexEntry) => (isMine(e) ? {} : { rel: "nofollow noopener", target: "_blank" });
 const reportHref = (e: IndexEntry) => (isMine(e) && e.attimo_certificate ? certHrefFor(c.lang, e.attimo_certificate) : e.reportHref);
-const METHOD_LABEL: Record<string, string> = { COI: "HPLC (COI)" };
-const methodLabel = (e: IndexEntry) => (e.method === "not stated" ? c.methodNotStated : METHOD_LABEL[e.method] ?? e.method);
+// Every method is named the same way wherever it appears, with its explanation on hover.
+const mName = (m: MethodId) => (m === "not stated" ? c.methodNotStated : METHOD_NAME[m]);
+const mTip = (m: MethodId) => c.methodTips[m];
+const methodLabel = (e: IndexEntry) => mName(e.primary.method);
 const note = (e: IndexEntry) => c.entryNotes[e.id] ?? e.note;
 // Hover explanations on the cards, where this language has them.
 const tips = tipsFor(c.lang);
@@ -49,16 +53,58 @@ const sep = GROUP[c.lang] ?? ",";
 const eur = (v: number) => `€${v.toFixed(2).replace(".", c.lang === "en" ? "." : ",")}`;
 const num = (n: number) => (n >= 1000 ? `${String(n).slice(0, -3)}${sep}${String(n).slice(-3)}` : String(n));
 
+// A figure on IOC Method 2: as printed when measured by it, "~" when converted.
+const est = (x: Est) => `${x.measured ? "" : "~"}${num(x.value)}`;
+const rangeLine = (x: Est) => fill(c.index.range, { low: num(x.low), high: num(x.high) });
+const pubLine = (v: string, m: MethodId) => ({ text: fill(c.index.published, { v, m: mName(m) }), tip: mTip(m) });
+const totalStat = (e: IndexEntry) => {
+  const t = e.std.total;
+  if (!t) return { label: c.index.total, value: e.total === null ? "—" : num(e.total), lines: ["mg/kg", { text: fill(c.index.asPublished, { m: methodLabel(e) }), tip: mTip(e.primary.method) }, c.index.notConverted], tip: c.index.totalTip };
+  return { label: c.index.total, value: est(t), lines: t.measured ? ["mg/kg", { text: fill(c.index.measuredBy, { m: mName(t.from.method) }), tip: mTip(t.from.method) }] : ["mg/kg", pubLine(num(t.from.total!), t.from.method), rangeLine(t)], tip: c.index.totalTip };
+};
+const compoundsStat = (e: IndexEntry) => {
+  const x = e.std.compounds!;
+  const parts = `${num(x.from.oleocanthal!)} + ${num(x.from.oleacein!)}`;
+  return { label: c.index.compounds, value: est(x), lines: x.measured ? ["mg/kg", `${num(x.from.oleocanthal!)} oleocanthal + ${num(x.from.oleacein!)} oleacein`, { text: fill(c.index.measuredBy, { m: mName(x.from.method) }), tip: mTip(x.from.method) }] : ["mg/kg", pubLine(parts, x.from.method), rangeLine(x)], tip: c.index.compoundsTip };
+};
+// One published reading in words: "190 + 151, total 847 by IOC Method 1".
+const readingText = (r: Reading) => {
+  const bits = [r.oleocanthal !== null && r.oleacein !== null ? `${num(r.oleocanthal)} + ${num(r.oleacein)}` : null, r.total !== null ? `${c.method.chartTotal} ${num(r.total)}` : null].filter(Boolean).join(", ");
+  return fill(c.index.published, { v: bits, m: mName(r.method) });
+};
+const reportPart = (e: IndexEntry) =>
+  e.report.status === "viewable" ? { text: c.index.labReport, href: reportHref(e), external: !isMine(e) } : { text: e.report.status === "pending" ? c.index.reportPending : c.index.nonePublished };
+
+// The methods table: factors are printed from the same table the page converts with.
+const x2 = (n: number) => (Number.isInteger(n * 10) ? n.toFixed(1) : String(n)).replace(".", c.lang === "en" ? "." : ",");
+const factorText = (f: Factor) => (f.low === f.high ? `×${x2(f.mid)}` : `×${x2(f.mid)} (${x2(f.low)} to ${x2(f.high)})`);
+const sameFactor = (a: Factor, b: Factor) => a.mid === b.mid && a.low === b.low && a.high === b.high;
+const compoundsFactor = (m: MethodId) => {
+  const k = CONVERSION[m];
+  if (m === "IOC-2") return [c.totals.measured];
+  if (!k.oleocanthal || !k.oleacein) return [c.totals.notConverted];
+  return sameFactor(k.oleocanthal, k.oleacein) ? [factorText(k.oleocanthal)] : [`${c.totals.oleocanthal} ${factorText(k.oleocanthal)}`, `${c.totals.oleacein} ${factorText(k.oleacein)}`];
+};
+const totalFactor = (m: MethodId) => (m === "IOC-2" ? c.totals.measured : CONVERSION[m].total ? factorText(CONVERSION[m].total!) : c.totals.notConverted);
+const withPrevious = all.flatMap((e) => (e.previous ? [e, e.previous] : [e]));
+const oilsBy = (m: MethodId) => [...new Set(withPrevious.filter((e) => e.readings.some((r) => r.method === m)).map((e) => e.brand))];
+
 const hubHref = HUB_SLUGS[c.lang as keyof typeof HUB_SLUGS] ?? HUB_SLUGS.en;
 const methodsHref = METHODS_SLUGS[c.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
 const guides = marketGuidesFor(c.lang);
 const submitHref = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(c.submit.mailSubject)}&body=${encodeURIComponent(c.submit.mailBody)}`;
 
-const PAIRS = [
-  { brand: "Olivea", oil: "Ultra High Phenolic", nmr: 1046, hplc: 874, pct: 20 },
-  { brand: "PJ Kabos", oil: "Phenolic Shot", nmr: 1473, hplc: 995, pct: 48 },
-];
-const pairMax = 1473;
+// Same oil, two methods: read from the entries, so the panel cannot drift from the cards.
+const byId = (id: string) => withPrevious.find((e) => e.id === id);
+const pairOf = (id: string, kind: "total" | "compounds") => {
+  const e = byId(id);
+  const rs = (e?.readings ?? []).filter((r) => (kind === "total" ? r.total : r.compounds) !== null);
+  if (!e || rs.length < 2) return null;
+  const vals = rs.slice(0, 2).map((r) => ({ m: r.method, v: (kind === "total" ? r.total : r.compounds)! })).sort((a, b) => b.v - a.v);
+  return { brand: e.brand, oil: e.oil, kind, vals, pct: Math.round((vals[0].v / vals[1].v - 1) * 100) };
+};
+const PAIRS = [pairOf("olivea-ultra-high-phenolic", "total"), pairOf("pj-kabos-phenolic-shot", "total"), pairOf("attimo-coratina", "compounds")].filter((p) => p !== null);
+const pairMax = Math.max(...PAIRS.flatMap((p) => p.vals.map((v) => v.v)));
 ---
 
 <div class="relative min-h-screen">
@@ -107,7 +153,7 @@ const pairMax = 1473;
           <span class="hidden sm:inline w-px h-4" style="background-color:rgba(255,250,234,.3);"></span>
           <span style={`font-family:${SG}; font-size:.92rem; color:rgba(255,250,234,.9);`}>{c.hero.updateNote}</span>
           <span class="hidden sm:inline w-px h-4" style="background-color:rgba(255,250,234,.3);"></span>
-          <span style={`font-family:${SG}; font-size:.92rem; color:rgba(255,250,234,.7);`}>{fill(c.hero.lastUpdate, { verified: INDEX_VERIFIED })}</span>
+          <span style={`font-family:${SG}; font-size:.92rem; color:rgba(255,250,234,.7);`}>{fill(c.hero.lastUpdate, { verified: INDEX_UPDATED })}</span>
         </div>
       </div>
     </section>
@@ -157,14 +203,14 @@ const pairMax = 1473;
             <p class="mb-7" style={`font-family:${UDC}; font-weight:700; font-size:1.35rem; letter-spacing:-0.01em;`}>{c.method.chartTitle}</p>
             <div class="grid gap-3">
               {ranked.map((e) => (
-                <div class="grid grid-cols-[6.5rem_1fr] sm:grid-cols-[9rem_1fr] items-center gap-3">
-                  <div class="min-w-0">
+                <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] items-center gap-x-3 gap-y-1.5">
+                  <div class="min-w-0 flex sm:block items-baseline gap-2">
                     <p class="truncate" style={`font-family:${UDC}; font-weight:700; font-size:.95rem; color:${isMine(e) ? ACCENT : CREAM};`}>{e.brand}</p>
                     <p class="truncate" style={`font-family:${SG}; font-size:.78rem; color:${onGreen(0.6)};`}>{e.oil}</p>
                   </div>
-                  <div class="grid grid-cols-[1fr_7.5rem] items-center gap-3 min-w-0">
-                    <div class="min-w-0"><div class="h-9 rounded-md" style={`width:${(((e.compounds ?? 0) / maxCompounds) * 100).toFixed(1)}%; background-color:${isMine(e) ? ACCENT : "rgba(255,250,234,.82)"};`}></div></div>
-                    <p style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; line-height:1.1;`}>{num(e.compounds!)}<span style={`display:block; font-family:${SG}; font-weight:400; font-size:.72rem; color:${onGreen(0.6)};`}>{c.method.chartTotal} {num(e.total!)} {methodLabel(e)}</span></p>
+                  <div class="grid grid-cols-[1fr_7.5rem] sm:grid-cols-[1fr_10.5rem] items-center gap-3 min-w-0">
+                    <div class="min-w-0"><div class="h-9 rounded-md" style={`width:${((e.std.compounds!.value / maxCompounds) * 100).toFixed(1)}%; min-width:6px; box-sizing:border-box; ${e.std.compounds!.measured ? `background-color:${isMine(e) ? ACCENT : "rgba(255,250,234,.82)"};` : `border:2px solid ${isMine(e) ? ACCENT : "rgba(255,250,234,.82)"}; background-color:rgba(255,250,234,.08);`}`}></div></div>
+                    <p style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; line-height:1.1;`}>{est(e.std.compounds!)}<span style={`display:block; font-family:${SG}; font-weight:400; font-size:.72rem; color:${onGreen(0.6)};`}>{e.std.total && `${c.method.chartTotal} ${est(e.std.total)} · `}{methodLabel(e)}</span></p>
                   </div>
                 </div>
               ))}
@@ -195,13 +241,17 @@ const pairMax = 1473;
               image={e.image}
               imageAlt={`${e.brand} ${e.oil}`}
               tipLabel={tips?.label}
-              pills={[{ label: methodLabel(e), tip: tips?.method[e.method] }, ...(isMine(e) ? [{ label: c.index.ourOil, accent: true }] : [])]}
-              stats={[
-                { label: fill(c.index.total, { method: methodLabel(e) }), value: e.total === null ? "—" : num(e.total), lines: ["mg/kg", ...(e.total_secondary ? [fill(c.index.byMethod, { v: num(e.total_secondary.value), m: e.total_secondary.method })] : [])], tip: tips?.total },
-                { label: c.index.compounds, value: num(e.compounds!), lines: ["mg/kg", `${num(e.oleocanthal!)} oleocanthal`, `${num(e.oleacein!)} oleacein`], tip: tips?.compounds },
-              ]}
+              pills={[{ label: methodLabel(e), tip: mTip(e.primary.method) }, ...(e.std.compounds!.measured ? [] : [{ label: c.index.converted, tip: mTip("IOC-2") }]), ...(isMine(e) ? [{ label: c.index.ourOil, accent: true }] : [])]}
+              stats={[totalStat(e), compoundsStat(e)]}
               rows={[
-                { label: c.index.harvest, parts: [{ text: e.harvest, strong: true }, e.report.status === "viewable" ? { text: c.index.labReport, href: reportHref(e), external: !isMine(e) } : { text: c.index.nonePublished }], sub: e.harvest_note },
+                { label: c.index.lab, parts: [{ text: e.lab ?? c.index.labNotNamed }], ...(e.readings.length > 1 ? { extra: { text: readingText(e.readings.find((r) => r !== e.primary)!), tip: mTip(e.readings.find((r) => r !== e.primary)!.method) } } : {}) },
+                { label: c.index.harvest, parts: [{ text: e.harvest, strong: true }, reportPart(e)], sub: e.harvest_note },
+                ...(e.previous ? [{
+                  label: c.index.previous,
+                  parts: [{ text: e.previous.harvest, strong: true }, ...(e.previous.std.compounds ? [{ text: fill(c.index.previousCompounds, { v: est(e.previous.std.compounds) }) }] : []), ...(e.previous.std.total ? [{ text: fill(c.index.previousTotal, { v: est(e.previous.std.total) }) }] : [])],
+                  sub: readingText(e.previous.readings[0]), subTip: mTip(e.previous.readings[0].method),
+                  extra: e.previous.readings[1] ? { text: readingText(e.previous.readings[1]), tip: mTip(e.previous.readings[1].method) } : null,
+                }] : []),
                 { label: c.index.price, parts: [{ text: e.price ?? c.index.notListed }, ...(e.availability ? [{ text: e.availability }] : [])], sub: e.value_per_100mg === null ? null : c.value.cardLabel.replace("€", eur(e.value_per_100mg)) },
                 { label: c.explorer.available, parts: [{ text: e.regions.length ? e.regions.map((r) => ({ EU: c.explorer.eu, UK: c.explorer.uk, US: c.explorer.us })[r]).join(", ") : c.explorer.notStated }] },
               ]}
@@ -212,7 +262,7 @@ const pairMax = 1473;
           ))}
         </div>
         <p class="mt-8" style={`${body} font-size:1.05rem; color:${onGreen(0.8)};`}>
-          {fill(c.index.hubPre, { rank: ranked.find(isMine)?.rank ?? "—" })} <a href={hubHref} class="underline underline-offset-4" style={`color:${ACCENT};`}>{c.index.hubLink}</a>.
+          {c.index.hubPre} <a href={hubHref} class="underline underline-offset-4" style={`color:${ACCENT};`}>{c.index.hubLink}</a>.
         </p>
       </div>
     </section>
@@ -233,14 +283,18 @@ const pairMax = 1473;
                 <div class="min-w-0">
                 <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.25rem; letter-spacing:-0.01em; color:${GREEN};`}>{e.brand} <span style="font-weight:300;">{e.oil}</span></h3>
                 <p class="mt-1" style={`font-family:${SG}; font-size:.9rem; color:${onCream(0.65)};`}>{[e.variety, e.origin].filter(Boolean).join(" · ")} · {c.unranked.harvest} {e.harvest}</p>
+                <p class="mt-1" style={`font-family:${SG}; font-size:.9rem; color:${onCream(0.65)};`}>{c.index.lab}: {e.lab ?? c.index.labNotNamed}</p>
                 <p class="mt-2" style={`font-family:${SG}; font-size:.9rem; color:${onCream(0.75)};`}>
                   <a href={reportHref(e)} class="underline underline-offset-4" {...ext(e)}>{e.report.status === "viewable" ? c.unranked.labViewable : c.unranked.noLab}</a> · {e.price ?? c.unranked.priceNotListed}{e.availability && ` · ${e.availability}`}
                 </p>
                 </div>
               </div>
               <div class="md:text-right md:min-w-[9rem]">
-                <p style={`${stat} font-size:2rem; color:${GREEN};`}>{e.total === null ? "—" : num(e.total)}<span style="font-size:.85rem; letter-spacing:0;"> mg/kg</span></p>
-                <p class="mt-1" style={`${eyebrowSm} font-size:.72rem; color:${onCream(0.6)};`}>{methodLabel(e)}{e.total_secondary && ` · ${num(e.total_secondary.value)} ${e.total_secondary.method}`}</p>
+                <p style={`${stat} font-size:2rem; color:${GREEN};`}>{e.std.total ? est(e.std.total) : e.total === null ? "—" : num(e.total)}<span style="font-size:.85rem; letter-spacing:0;"> mg/kg</span></p>
+                {e.readings.filter((r) => r.total !== null).map((r) => (
+                  <p class="mt-1" style={`font-family:${SG}; font-size:.82rem; color:${onCream(0.65)};`}><span class="tip-text" data-tip={mTip(r.method)} tabindex="0">{e.std.total ? fill(c.unranked.published, { v: num(r.total!), m: mName(r.method) }) : fill(c.unranked.asPublished, { m: mName(r.method) })}</span></p>
+                ))}
+                {e.std.total && <p class="mt-1" style={`font-family:${SG}; font-size:.82rem; color:${onCream(0.65)};`}>{rangeLine(e.std.total)}</p>}
               </div>
               <p style={`${small} color:${onCream(0.8)};`}>{note(e)}</p>
             </article>
@@ -254,16 +308,16 @@ const pairMax = 1473;
       <div class="container mx-auto max-w-7xl">
         <div class="flex flex-wrap items-baseline justify-between gap-4 mb-10">
           <h2 style={`${h2} color:${GREEN};`}>{c.table.h2}</h2>
-          <p style={`${eyebrowSm} color:${onCream(0.55)};`}>{fill(c.table.lastUpdated, { verified: INDEX_VERIFIED })}</p>
+          <p style={`${eyebrowSm} color:${onCream(0.55)};`}>{fill(c.table.lastUpdated, { verified: INDEX_UPDATED })}</p>
         </div>
         <PolyphenolIndexExplorer
           client:load
           lang={c.lang}
-          labels={{ cols: c.table.cols, valueCol: c.value.col, notPublished: c.table.notPublished, viewable: c.table.viewable, none: c.table.none, notListed: c.table.notListed, search: c.explorer.search, origin: c.explorer.origin, availability: c.explorer.availability, price: c.explorer.price, eu: c.explorer.eu, uk: c.explorer.uk, us: c.explorer.us, noneRegion: c.explorer.none, all: c.explorer.all, bands: c.explorer.bands, showing: c.explorer.showing, reset: c.explorer.reset, sortHint: c.explorer.sortHint, available: c.explorer.available }}
-          rows={all.map((e) => ({ id: e.id, rank: e.rank, brand: e.brand, oil: e.oil, country: e.country, variety: e.variety, compounds: e.compounds, total: e.total, method: methodLabel(e), harvest: e.harvest, reportHref: reportHref(e), reportViewable: e.report.status === "viewable", sourceUrl: e.source_url, price: e.price, priceEur500: e.price_eur_500ml, value: e.value_per_100mg, regions: e.regions, mine: isMine(e) }))}
+          labels={{ cols: c.table.cols, valueCol: c.value.col, notPublished: c.table.notPublished, viewable: c.table.viewable, none: c.table.none, notListed: c.table.notListed, search: c.explorer.search, origin: c.explorer.origin, availability: c.explorer.availability, price: c.explorer.price, eu: c.explorer.eu, uk: c.explorer.uk, us: c.explorer.us, noneRegion: c.explorer.none, all: c.explorer.all, bands: c.explorer.bands, showing: c.explorer.showing, reset: c.explorer.reset, sortHint: c.explorer.sortHint, available: c.explorer.available, published: c.table.published }}
+          rows={all.map((e) => ({ id: e.id, rank: e.rank, brand: e.brand, oil: e.oil, country: e.country, variety: e.variety, compounds: e.std.compounds?.value ?? null, compoundsApprox: !!e.std.compounds && !e.std.compounds.measured, compoundsPub: e.std.compounds ? num(e.std.compounds.from.compounds!) : null, total: e.std.total?.value ?? null, totalApprox: !!e.std.total && !e.std.total.measured, totalPub: e.std.total ? num(e.std.total.from.total!) : null, totalRaw: !e.std.total && e.total !== null ? num(e.total) : null, method: methodLabel(e), methodTip: mTip(e.primary.method), lab: e.lab, harvest: e.harvest, reportHref: reportHref(e), reportViewable: e.report.status === "viewable", reportText: e.report.status === "pending" ? c.index.reportPending.toLowerCase() : null, sourceUrl: e.source_url, price: e.price, priceEur500: e.price_eur_500ml, value: e.value_per_100mg, regions: e.regions, mine: isMine(e) }))}
         />
         <p class="mt-5" style={`${small} font-size:.9rem; color:${onCream(0.6)};`}>
-          {fill(c.table.footnotePre, { verified: INDEX_VERIFIED })} <a href={INDEX_JSON_PATH} class="underline">{INDEX_JSON_PATH}</a>{c.table.footnotePost} {fill(c.value.note, { fx: FX.date })}
+          {fill(c.table.footnotePre, { verified: INDEX_VERIFIED })} <a href={INDEX_JSON_PATH} class="underline">{INDEX_JSON_PATH}</a>{c.table.footnotePost} {c.table.legend} {fill(c.value.note, { fx: FX.date })}
         </p>
       </div>
     </section>
@@ -277,24 +331,50 @@ const pairMax = 1473;
           <p style={`${lead} color:${onGreen(0.8)};`}>{c.totals.lead}</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
-          {c.totals.methods.map((m, i) => (
-            <div class="rounded-2xl p-7 flex flex-col" style={i === 0 ? `background-color:${ACCENT}; color:${GREEN};` : `${cardOnGreen} color:${CREAM};`}>
-              <div class="flex items-start justify-between gap-3 mb-5">
-                <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.4rem; letter-spacing:-0.02em; line-height:1.1; color:${i === 0 ? GREEN : CREAM};`}>{m.name}</h3>
-                <span class="rounded-full px-3 py-1.5 flex-shrink-0" style={i === 0 ? `${eyebrowSm} font-size:.72rem; background-color:${GREEN}; color:${ACCENT};` : `${eyebrowSm} font-size:.72rem; background-color:rgba(255,250,234,.16); color:${CREAM};`}>{m.reading}</span>
-              </div>
-              <dl class="flex-1" style={`font-family:${SG}; font-size:.95rem; line-height:1.55;`}>
-                {[[c.totals.rows.how, m.what], [c.totals.rows.total, m.total], [c.totals.rows.who, m.who]].map(([k, v]) => (
-                  <div class="py-3" style={`border-top:1px solid ${i === 0 ? "rgba(27,66,41,.22)" : "rgba(255,250,234,.18)"};`}>
-                    <dt class="mb-1" style={`${eyebrowSm} font-size:.72rem; opacity:.7;`}>{k}</dt>
-                    <dd>{v}</dd>
+        <!-- One card per method: what it is, who can check it, how it converts, what the factor rests on. -->
+        <div class="grid gap-3 mb-4">
+          {c.totals.methods.map((m, i) => {
+            const std = i === 0;
+            const ink = std ? GREEN : CREAM;
+            const soft = std ? "rgba(27,66,41,.75)" : onGreen(0.75);
+            const rule = std ? "rgba(27,66,41,.22)" : "rgba(255,250,234,.18)";
+            const label = `${eyebrowSm} font-size:.68rem; color:${std ? "rgba(27,66,41,.6)" : onGreen(0.55)};`;
+            const oils = oilsBy(m.id);
+            return (
+              <div class="rounded-2xl p-6 md:p-7" style={std ? `background-color:${ACCENT}; color:${GREEN};` : `${cardOnGreen} color:${CREAM};`}>
+                <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.9fr] gap-x-10 gap-y-3 items-start pb-5">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.4rem; letter-spacing:-0.02em; line-height:1.1; color:${ink};`}>{m.name}</h3>
+                    <span class="rounded-full px-3 py-1.5" style={std ? `${eyebrowSm} font-size:.68rem; line-height:1; background-color:${GREEN}; color:${ACCENT};` : `${eyebrowSm} font-size:.68rem; line-height:1; background-color:rgba(255,250,234,.16); color:${CREAM};`}>{m.tag}</span>
                   </div>
-                ))}
-              </dl>
-            </div>
-          ))}
+                  <p style={`font-family:${SG}; font-size:.98rem; line-height:1.55; color:${soft};`}>{m.what}</p>
+                </div>
+                <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_.9fr_1.9fr] gap-x-8 gap-y-5 pt-5" style={`border-top:1px solid ${rule};`}>
+                  <div>
+                    <dt class="mb-1.5" style={label}>{c.totals.cols.check}</dt>
+                    <dd style={`font-family:${SG}; font-size:.93rem; line-height:1.5; color:${ink};`}>{m.check}</dd>
+                  </div>
+                  <div>
+                    <dt class="mb-1.5" style={label}>{c.totals.cols.compounds}</dt>
+                    {compoundsFactor(m.id).map((t) => <dd style={`font-family:${SG}; font-weight:600; font-size:1rem; line-height:1.45; color:${ink};`}>{t}</dd>)}
+                  </div>
+                  <div>
+                    <dt class="mb-1.5" style={label}>{c.totals.cols.total}</dt>
+                    <dd style={`font-family:${SG}; font-weight:600; font-size:1rem; line-height:1.45; color:${ink};`}>{totalFactor(m.id)}</dd>
+                  </div>
+                  <div>
+                    <dt class="mb-1.5" style={label}>{c.totals.cols.basis}</dt>
+                    <dd style={`font-family:${SG}; font-size:.9rem; line-height:1.5; color:${soft};`}>{m.basis}</dd>
+                    <dd class="mt-3" style={`font-family:${SG}; font-size:.88rem; line-height:1.5; color:${soft};`}><span style={`${label} margin-right:.6em;`}>{c.totals.cols.oils}</span>{oils.length ? oils.join(", ") : c.totals.noOils}</dd>
+                  </div>
+                </dl>
+              </div>
+            );
+          })}
         </div>
+        <p class="mb-8" style={`${small} font-size:.9rem; color:${onGreen(0.65)};`}>
+          {c.totals.variantNote} {c.totals.oleocanthal} {factorText(CONVERSION.IOC.oleocanthal!)}, {c.totals.oleacein} {factorText(CONVERSION.IOC.oleacein!)}, {c.totals.cols.total.toLowerCase()} {factorText(CONVERSION.IOC.total!)}. {c.totals.cols.oils}: {[...new Set([...oilsBy("IOC"), ...oilsBy("HPLC")])].join(", ")}.
+        </p>
 
         <div class="rounded-2xl p-7 md:p-9 grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-8 items-center" style={`background-color:${CREAM}; color:${GREEN};`}>
           <div>
@@ -306,12 +386,12 @@ const pairMax = 1473;
           <div class="grid gap-6">
             {PAIRS.map((p) => (
               <div>
-                <p class="mb-2" style={`font-family:${UDC}; font-weight:700; font-size:1.05rem;`}>{p.brand} <span style={`font-weight:300; color:${onCream(0.65)};`}>{p.oil}</span> <span style={`font-family:${SG}; font-weight:400; font-size:.85rem; color:${onCream(0.6)};`}>· {fill(c.totals.apart, { pct: p.pct })}</span></p>
-                {[["NMR", p.nmr, "rgba(27,66,41,.45)"], ["HPLC", p.hplc, GREEN]].map(([m, v, fillColor]) => (
-                  <div class="grid grid-cols-[3.5rem_1fr_auto] items-center gap-3 mb-2">
-                    <span style={`${eyebrowSm} font-size:.72rem; color:${onCream(0.6)};`}>{m}</span>
-                    <div class="h-8 rounded-md" style={`width:${((Number(v) / pairMax) * 100).toFixed(1)}%; background-color:${fillColor};`}></div>
-                    <span style={`font-family:${UDC}; font-weight:700; font-size:1rem; white-space:nowrap;`}>{num(Number(v))}</span>
+                <p class="mb-2" style={`font-family:${UDC}; font-weight:700; font-size:1.05rem;`}>{p.brand} <span style={`font-weight:300; color:${onCream(0.65)};`}>{p.oil}</span> <span style={`font-family:${SG}; font-weight:400; font-size:.85rem; color:${onCream(0.6)};`}>· {p.kind === "total" ? c.totals.pairTotal : c.totals.pairCompounds} · {fill(c.totals.apart, { pct: p.pct })}</span></p>
+                {p.vals.map((x, j) => (
+                  <div class="grid grid-cols-[6.5rem_1fr_auto] items-center gap-3 mb-2">
+                    <span style={`${eyebrowSm} font-size:.68rem; line-height:1.25; color:${onCream(0.6)};`}><span data-tip={mTip(x.m)} tabindex="0">{mName(x.m)}</span></span>
+                    <div class="h-8 rounded-md" style={`width:${((x.v / pairMax) * 100).toFixed(1)}%; background-color:${j === 0 ? "rgba(27,66,41,.45)" : GREEN};`}></div>
+                    <span style={`font-family:${UDC}; font-weight:700; font-size:1rem; white-space:nowrap;`}>{num(x.v)}</span>
                   </div>
                 ))}
               </div>

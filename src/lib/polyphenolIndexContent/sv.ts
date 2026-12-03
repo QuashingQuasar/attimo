@@ -1,6 +1,6 @@
-import type { IndexContent } from "./en";
+import type { LocaleIndexContent } from "./en";
 
-export const sv: IndexContent = {
+export const sv: LocaleIndexContent = {
   lang: "sv",
   meta: {
     title: "Olivoljans polyfenolindex: varumärken med publicerade värden, rankade",

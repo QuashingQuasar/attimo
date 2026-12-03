@@ -1,6 +1,6 @@
-import type { IndexContent } from "./en";
+import type { LocaleIndexContent } from "./en";
 
-export const da: IndexContent = {
+export const da: LocaleIndexContent = {
   lang: "da",
   meta: {
     title: "Polyfenolindekset: alle olivenoliemærker med offentlige tal, rangeret",

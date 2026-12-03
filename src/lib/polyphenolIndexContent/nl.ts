@@ -1,6 +1,6 @@
-import type { IndexContent } from "./en";
+import type { LocaleIndexContent } from "./en";
 
-export const nl: IndexContent = {
+export const nl: LocaleIndexContent = {
   lang: "nl",
   meta: {
     title: "De Olijfolie Polyfenolindex: elk merk dat zijn cijfers publiceert",
