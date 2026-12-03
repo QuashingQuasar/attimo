@@ -63,13 +63,13 @@ const axisTicks = [0, 200, 400, 600, 800];
   description={here.description}
   canonical={canonical}
   jsonLd={here.jsonLd}
-  bodyStyle={`background-color: ${PAPER};`}
+  bodyStyle={`background-color: ${INK};`}
   noIndex={true}
   htmlLang="en"
   announceTier2={t.announce.freeShipping2}
   announceTier3={t.announce.freeShipping3}
 >
-  <div class="relative min-h-screen" style={`background-color:${PAPER}; color:${INK};`}>
+  <div class="relative min-h-screen" style={`background-color:${INK}; color:${PAPER};`}>
     <Header client:load locale={locale} forceScrolled={true} />
 
     <main>
@@ -80,11 +80,11 @@ const axisTicks = [0, 200, 400, 600, 800];
       </section>
 
       <!-- The same oil, read by five lab methods -->
-      <section class="px-5 md:px-8 py-20 md:py-28" style={`background-color:${INK}; color:${PAPER};`}>
+      <section class="px-5 md:px-8 py-20 md:py-28" style={`background-color:${LIME}; color:${INK};`}>
         <div class="mx-auto" style="max-width:1240px;">
           <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-x-14 gap-y-6 items-end">
-            <h2 style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.6rem); line-height:1; letter-spacing:-0.035em; color:${PAPER}; max-width:14ch;`}>{L.labs.h2}</h2>
-            <p style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.18rem); line-height:1.55; color:rgba(255,250,234,.8);`}>{fill(L.labs.lead, { base: BASE })}</p>
+            <h2 style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.6rem); line-height:1; letter-spacing:-0.035em; color:${INK}; max-width:14ch;`}>{L.labs.h2}</h2>
+            <p style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.18rem); line-height:1.55; color:rgba(16,34,27,.8);`}>{fill(L.labs.lead, { base: BASE })}</p>
           </div>
 
           <div class="mt-14">
@@ -92,35 +92,35 @@ const axisTicks = [0, 200, 400, 600, 800];
               const copy = L.labs.rows[r.id];
               const std = r.id === "IOC-2";
               return (
-                <div class="grid grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)] gap-x-10 gap-y-4 py-7" style="border-top:1px solid rgba(255,250,234,.2);">
+                <div class="grid grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)] gap-x-10 gap-y-4 py-7" style="border-top:1px solid rgba(16,34,27,.2);">
                   <div>
-                    <p style={`font-family:${UDC}; font-weight:700; font-size:1.45rem; letter-spacing:-0.02em; line-height:1.05; color:${std ? LIME : PAPER};`}>{copy.name}</p>
-                    <p class="mt-2" style={`font-family:${SG}; font-size:.92rem; line-height:1.5; color:rgba(255,250,234,.65);`}>{copy.line}</p>
+                    <p style={`font-family:${UDC}; font-weight:700; font-size:1.45rem; letter-spacing:-0.02em; line-height:1.05; color:${INK};`}>{copy.name}</p>
+                    <p class="mt-2" style={`font-family:${SG}; font-size:.92rem; line-height:1.5; color:rgba(16,34,27,.65);`}>{copy.line}</p>
                   </div>
                   <div class="min-w-0">
-                    <p class="mb-3" style={`font-family:${SG}; font-size:1.05rem; font-weight:600; color:${std ? LIME : PAPER};`}>{copy.verdict}</p>
+                    <p class="mb-3" style={`font-family:${SG}; font-size:1.05rem; font-weight:700; color:${INK};`}>{copy.verdict}</p>
                     <div class="relative" style="height:56px;">
-                      <div class="absolute left-0 right-0" style="top:27px; height:1px; background-color:rgba(255,250,234,.35);"></div>
-                      {axisTicks.map((tk) => <div class="absolute" style={`left:${px(tk)}; top:22px; width:1px; height:11px; background-color:rgba(255,250,234,.45);`}></div>)}
-                      <div class="absolute" style={`left:${px(BASE)}; top:6px; bottom:6px; width:1px; border-left:1px dashed ${LIME}; opacity:${std ? 0 : 0.7};`}></div>
+                      <div class="absolute left-0 right-0" style="top:27px; height:1px; background-color:rgba(16,34,27,.35);"></div>
+                      {axisTicks.map((tk) => <div class="absolute" style={`left:${px(tk)}; top:22px; width:1px; height:11px; background-color:rgba(16,34,27,.45);`}></div>)}
+                      <div class="absolute" style={`left:${px(BASE)}; top:6px; bottom:6px; width:1px; border-left:1.5px dashed ${INK}; opacity:${std ? 0 : 0.55};`}></div>
                       {r.band && (
                         <>
-                          <div class="absolute rounded-full" style={`left:${px(r.band.from)}; width:calc(${px(r.band.to)} - ${px(r.band.from)}); top:18px; height:20px; background-color:${PAPER};`}></div>
+                          <div class="absolute rounded-full" style={`left:${px(r.band.from)}; width:calc(${px(r.band.to)} - ${px(r.band.from)}); top:17px; height:22px; background-color:${INK};`}></div>
                           <span class="absolute -translate-x-full pr-2" style={`left:${px(r.band.from)}; top:16px; font-family:${UDC}; font-weight:300; font-size:1.35rem; letter-spacing:-.02em; font-variant-numeric:tabular-nums;`}>{r.band.from}</span>
                           <span class="absolute pl-2" style={`left:${px(r.band.to)}; top:16px; font-family:${UDC}; font-weight:300; font-size:1.35rem; letter-spacing:-.02em; font-variant-numeric:tabular-nums;`}>{r.band.to}</span>
                         </>
                       )}
                       {r.point !== null && (
                         <>
-                          <div class="absolute rounded-full" style={`left:${px(r.point)}; top:17px; width:22px; height:22px; margin-left:-11px; ${std ? `background-color:${LIME};` : `border:2px solid ${PAPER}; background-color:${INK};`}`}></div>
-                          <span class="absolute pl-5" style={`left:${px(r.point)}; top:16px; font-family:${UDC}; font-weight:${std ? 700 : 300}; font-size:1.35rem; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:${std ? LIME : PAPER};`}>{r.point}</span>
+                          <div class="absolute rounded-full" style={`left:${px(r.point)}; top:17px; width:22px; height:22px; margin-left:-11px; ${std ? `background-color:${INK};` : `border:2.5px solid ${INK}; background-color:${LIME};`}`}></div>
+                          <span class="absolute pl-5" style={`left:${px(r.point)}; top:16px; font-family:${UDC}; font-weight:${std ? 700 : 300}; font-size:1.35rem; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:${INK};`}>{r.point}</span>
                         </>
                       )}
                     </div>
                     {i === rows.length - 1 && (
                       <div class="relative mt-1" style="height:20px;">
-                        {axisTicks.map((tk) => <span class="absolute -translate-x-1/2" style={`left:${px(tk)}; font-family:${SG}; font-size:.78rem; color:rgba(255,250,234,.55); font-variant-numeric:tabular-nums;`}>{tk}</span>)}
-                        <span class="absolute right-0" style={`top:1.4rem; font-family:${SG}; font-size:.78rem; color:rgba(255,250,234,.55);`}>mg/kg oleocanthal + oleacein, as printed</span>
+                        {axisTicks.map((tk) => <span class="absolute -translate-x-1/2" style={`left:${px(tk)}; font-family:${SG}; font-size:.78rem; color:rgba(16,34,27,.55); font-variant-numeric:tabular-nums;`}>{tk}</span>)}
+                        <span class="absolute right-0" style={`top:1.4rem; font-family:${SG}; font-size:.78rem; color:rgba(16,34,27,.55);`}>mg/kg oleocanthal + oleacein, as printed</span>
                       </div>
                     )}
                   </div>
@@ -129,9 +129,9 @@ const axisTicks = [0, 200, 400, 600, 800];
             })}
           </div>
 
-          <div class="mt-12 pt-7 flex flex-wrap items-center justify-between gap-6" style="border-top:1px solid rgba(255,250,234,.2);">
-            <p style={`font-family:${SG}; font-size:.98rem; line-height:1.55; max-width:60ch; color:rgba(255,250,234,.7);`}>{L.labs.foot}</p>
-            <a href={METHODS_SLUGS.en} style={`font-family:${SG}; font-weight:600; font-size:1rem; color:${INK}; background-color:${LIME}; padding:.85rem 1.3rem; border-radius:4px;`}>{L.labs.cta} →</a>
+          <div class="mt-12 pt-7 flex flex-wrap items-center justify-between gap-6" style="border-top:1px solid rgba(16,34,27,.2);">
+            <p style={`font-family:${SG}; font-size:.98rem; line-height:1.55; max-width:60ch; color:rgba(16,34,27,.7);`}>{L.labs.foot}</p>
+            <a href={METHODS_SLUGS.en} style={`font-family:${SG}; font-weight:600; font-size:1rem; color:${LIME}; background-color:${INK}; padding:.9rem 1.4rem; border-radius:999px;`}>{L.labs.cta} →</a>
           </div>
         </div>
       </section>
