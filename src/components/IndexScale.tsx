@@ -40,7 +40,7 @@ export type ScaleCopy = {
     buy: string; price: string; priceNotListed: string; value: string; valueUnit: string; ships: string; shipsNotStated: string; producer: string;
     pin: string; unpin: string;
   };
-  compare: { title: string; clear: string; hint: string };
+  compare: { title: string; clear: string; hint: string; open: string; needTwo: string; close: string };
   nav: { index: string; previous: string; next: string; keys: string };
   table: { summary: string; cols: string[]; printed: string; viewable: string; none: string; pending: string };
 };
@@ -49,6 +49,17 @@ type Lens = "compounds" | "total" | "value" | "price";
 const INK = "#10221B", PAPER = "#FFFAEA", LIME = "#CDDB2D", SAGE = "#9DAE84";
 const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
 const ink = (a: number) => `rgba(16,34,27,${a})`;
+// Injected as raw CSS: as a text child React would escape the quotes and the
+// server and browser copies would differ.
+const CSS = `.ix-row{transition:top .55s cubic-bezier(.2,.7,.2,1),opacity .2s}.ix-row:hover .ix-name{box-shadow:inset 0 -.5em 0 rgba(205,219,45,.55)}.ix-scroll{scrollbar-width:none}.ix-scroll::-webkit-scrollbar{display:none}
+@keyframes ix-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ix-up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes ix-fade{from{opacity:0}to{opacity:1}}
+.ix-in{animation:ix-in .28s cubic-bezier(.2,.7,.2,1)}
+.ix-up{animation:ix-up .34s cubic-bezier(.2,.8,.2,1)}
+.ix-fade{animation:ix-fade .2s ease}
+.ix-add{opacity:0;transition:opacity .15s}.ix-rowwrap:hover .ix-add,.ix-add:focus-visible,.ix-add[aria-pressed="true"]{opacity:1}
+@media (prefers-reduced-motion:reduce){.ix-in,.ix-up,.ix-fade{animation:none}.ix-row{transition:none}}`;
 const SUPERMARKET = { compounds: 65, total: 150 };
 const EU_CLAIM_TOTAL = 250;
 const ROW = 54;
@@ -70,6 +81,10 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
   const [lens, setLens] = useState<Lens>("total");
   const [region, setRegion] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string[]>([]);
+  // Below the two-column layout the oil's sheet opens as a panel over the scale.
+  const [phone, setPhone] = useState(false);
+  const [panel, setPanel] = useState(false);
+  const [cmpOpen, setCmpOpen] = useState(false);
 
   const value = (o: BoardOil): number | null => (lens === "compounds" ? o.compounds?.v ?? null : lens === "total" ? o.total?.v ?? null : lens === "value" ? o.value : o.priceEur500);
   const isEst = (o: BoardOil) => (lens === "compounds" ? !!o.compounds?.est : lens === "total" ? !!o.total?.est : false);
@@ -104,7 +119,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
     if (typeof window !== "undefined" && st) {
       window.history.pushState({ path: st.path }, "", url(st.path));
       document.title = st.title;
-      if (scroll) requestAnimationFrame(() => { const el = document.getElementById("ix-sheet"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" }); });
+      if (scroll) setPanel(true);
     }
   };
   useEffect(() => {
@@ -116,6 +131,21 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, [base, byPath]);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const on = () => setPhone(mq.matches);
+    on();
+    // Landing straight on an oil's address on a phone shows that oil first.
+    if (mq.matches && start.oilId) setPanel(true);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    const lock = (panel && phone) || cmpOpen;
+    document.body.style.overflow = lock ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [panel, phone, cmpOpen]);
   // A link that is a real address for crawlers and an instant move for readers.
   const link = (h: string | null, id: string | null, scroll = false, root = false) => ({
     href: url(root ? "" : pathFor(h, id)),
@@ -126,6 +156,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
 
   // Width decides how much room the annotations left of the axis get.
   const wrap = useRef<HTMLDivElement>(null);
+  const touch = useRef<{ x: number; y: number; top: number } | null>(null);
   const [narrow, setNarrow] = useState(false);
   useLayoutEffect(() => {
     const el = wrap.current;
@@ -185,7 +216,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
 
   return (
     <div style={{ color: INK }}>
-      <style>{`.ix-row{transition:top .55s cubic-bezier(.2,.7,.2,1),opacity .2s}.ix-row:hover .ix-name{box-shadow:inset 0 -.5em 0 rgba(205,219,45,.55)}.ix-scroll{scrollbar-width:none}.ix-scroll::-webkit-scrollbar{display:none}`}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
       {/* The page's own heading and sentence: they change with the address. */}
       <p className="flex flex-wrap items-baseline justify-between gap-3" style={{ fontFamily: SG, fontSize: ".95rem", color: ink(0.6) }}>
@@ -263,7 +294,12 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
             {onScale.map((o, i) => {
               const on = selected?.id === o.id;
               return (
-                <a key={o.id} {...link(harvest, o.id, narrow)} aria-current={on ? "true" : undefined} className="ix-row absolute flex items-center gap-3 text-left" style={{ left: LX, right: 0, top: (labelY[i] ?? 0) - ROW / 2 + 3, height: ROW - 6, textDecoration: "none", color: INK, opacity: dim(o) ? 0.28 : 1 }}>
+                <div key={o.id} className="ix-row ix-rowwrap absolute" style={{ left: LX, right: 0, top: (labelY[i] ?? 0) - ROW / 2 + 3, height: ROW - 6, opacity: dim(o) ? 0.28 : 1 }}>
+                {!phone && (
+                  <button type="button" className="ix-add absolute" onClick={() => togglePin(o.id)} aria-pressed={pinned.includes(o.id)} aria-label={`${pinned.includes(o.id) ? L.sheet.unpin : L.sheet.pin}: ${o.brand} ${o.oil}`} title={pinned.includes(o.id) ? L.sheet.unpin : L.sheet.pin}
+                    style={{ right: 0, top: (ROW - 6 - 26) / 2, width: 26, height: 26, borderRadius: 999, border: `1px solid ${INK}`, backgroundColor: pinned.includes(o.id) ? LIME : PAPER, color: INK, cursor: "pointer", fontFamily: SG, fontSize: "1rem", lineHeight: 1 }}>{pinned.includes(o.id) ? "✓" : "+"}</button>
+                )}
+                <a {...link(harvest, o.id, phone)} aria-current={on ? "true" : undefined} className="absolute flex items-center gap-3 text-left" style={{ left: 0, right: phone ? 0 : 38, top: 0, bottom: 0, textDecoration: "none", color: INK }}>
                   <span className="flex-shrink-0 text-right" style={{ width: narrow ? 16 : 22, fontFamily: SG, fontSize: ".82rem", color: ink(0.5), fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
                   {!narrow && (
                     <span className="flex-shrink-0 overflow-hidden" style={{ width: 30, height: 40, borderRadius: 4, backgroundColor: "#fff", border: `1px solid ${ink(0.12)}` }}>
@@ -278,6 +314,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
                   </span>
                   <span className="flex-shrink-0 text-right" style={{ fontFamily: UDC, fontWeight: on ? 700 : 300, fontSize: narrow ? "1.3rem" : "1.6rem", letterSpacing: "-.02em", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{show(o)}</span>
                 </a>
+                </div>
               );
             })}
           </div>
@@ -295,7 +332,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
                 {offScale.map((o, i) => (
                   <span key={o.id}>
                     {i > 0 && <span style={{ color: ink(0.3) }}> · </span>}
-                    <a {...link(harvest, o.id, narrow)} style={{ textDecoration: "none", color: INK, opacity: dim(o) ? 0.3 : 1 }}>
+                    <a {...link(harvest, o.id, phone)} style={{ textDecoration: "none", color: INK, opacity: dim(o) ? 0.3 : 1 }}>
                       <span className="ix-name" style={{ fontWeight: 700, boxShadow: selected?.id === o.id ? `inset 0 -.5em 0 ${LIME}` : undefined }}>{o.brand}</span> <span style={{ fontWeight: 300 }}>{o.oil}</span>
                     </a>
                   </span>
@@ -307,7 +344,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
 
         {/* ── The sheet of the chosen oil, or the comparison ── */}
         <div className="lg:sticky lg:top-28" id="ix-sheet">
-          {pinnedOils.length >= 2 ? Compare() : selected && Sheet(selected)}
+          {selected && <div key={selected.id} className="ix-in">{Sheet(selected)}</div>}
         </div>
       </div>
 
@@ -325,7 +362,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
                 return (
                   <tr key={o.id} style={{ borderBottom: `1px solid ${ink(0.12)}` }}>
                     <td className="py-2 pr-5" style={{ fontVariantNumeric: "tabular-nums" }}>{r?.pos ?? "–"}</td>
-                    <td className="py-2 pr-5"><a {...link(harvest, o.id, true)} style={{ fontWeight: 600, color: INK }}>{o.brand} {o.oil}</a></td>
+                    <td className="py-2 pr-5"><a {...link(harvest, o.id, phone)} style={{ fontWeight: 600, color: INK }}>{o.brand} {o.oil}</a></td>
                     <td className="py-2 pr-5" style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{o.total ? `${o.total.est ? "~" : ""}${n(o.total.v)}` : "–"}</td>
                     <td className="py-2 pr-5" style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{o.compounds ? `${o.compounds.est ? "~" : ""}${n(o.compounds.v)}` : "–"}</td>
                     <td className="py-2 pr-5">{[o.pTotal !== null ? `${n(o.pTotal)} ${L.table.printed} ${o.pTotalMethod}` : null, o.pCompounds !== null ? `${n(o.pOleocanthal!)} + ${n(o.pOleacein!)} ${L.table.printed} ${o.method}` : null, ...o.also].filter(Boolean).join(" · ") || "–"}</td>
@@ -338,6 +375,53 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
           </table>
         </div>
       </details>
+
+      {/* Phone: the oil's sheet slides up over the scale. Swipe sideways to flip, down to close. */}
+      {phone && panel && selected && (
+        <div className="ix-fade fixed inset-0" style={{ zIndex: 70, backgroundColor: "rgba(16,34,27,.45)" }} onClick={() => setPanel(false)}>
+          <div className="ix-up absolute left-0 right-0 bottom-0 overflow-y-auto" role="dialog" aria-modal="true" aria-label={`${selected.brand} ${selected.oil}`}
+            style={{ maxHeight: "90vh", backgroundColor: PAPER, borderRadius: "20px 20px 0 0", padding: "0 20px 110px", boxShadow: "0 -12px 40px rgba(16,34,27,.25)", overscrollBehavior: "contain" }}
+            onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, top: e.currentTarget.scrollTop }; }}
+            onTouchEnd={(e) => {
+              const t0 = touch.current; if (!t0) return;
+              const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y;
+              if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) walk(dx < 0 ? 1 : -1);
+              else if (dy > 110 && t0.top <= 0 && Math.abs(dy) > Math.abs(dx) * 1.6) setPanel(false);
+              touch.current = null;
+            }}>
+            <div className="sticky top-0 flex items-center justify-between" style={{ backgroundColor: PAPER, padding: "10px 0 8px", zIndex: 1 }}>
+              <span style={{ width: 36 }} />
+              <span aria-hidden="true" style={{ width: 44, height: 5, borderRadius: 3, backgroundColor: ink(0.22) }} />
+              <button type="button" onClick={() => setPanel(false)} aria-label={L.compare.close} style={{ width: 36, height: 36, borderRadius: 999, border: `1px solid ${ink(0.25)}`, background: "none", color: INK, fontFamily: SG, fontSize: "1.1rem", cursor: "pointer" }}>×</button>
+            </div>
+            <div key={selected.id} className="ix-in">{Sheet(selected)}</div>
+          </div>
+        </div>
+      )}
+
+      {/* The compare tray follows the reader once an oil is added. */}
+      {pinnedOils.length > 0 && !cmpOpen && (
+        <div className="ix-in fixed left-0 right-0 flex justify-center px-3" style={{ bottom: 14, zIndex: 80, pointerEvents: "none" }}>
+          <div className="flex items-center gap-2 max-w-full" style={{ pointerEvents: "auto", backgroundColor: INK, color: PAPER, borderRadius: 999, padding: "8px 8px 8px 16px", boxShadow: "0 10px 30px rgba(16,34,27,.35)" }}>
+            <span className="ix-scroll flex items-center gap-2 overflow-x-auto" style={{ fontFamily: SG, fontSize: ".88rem", whiteSpace: "nowrap" }}>
+              {pinnedOils.map((o) => (
+                <button key={o.id} type="button" onClick={() => togglePin(o.id)} aria-label={`${L.sheet.unpin}: ${o.brand} ${o.oil}`} className="flex-shrink-0" style={{ background: "rgba(255,250,234,.12)", border: "none", borderRadius: 999, padding: "6px 10px", color: PAPER, cursor: "pointer", fontFamily: SG, fontSize: ".86rem" }}>{o.brand} <span style={{ opacity: 0.6 }}>×</span></button>
+              ))}
+            </span>
+            <button type="button" onClick={() => { setPanel(false); setCmpOpen(true); }} disabled={pinnedOils.length < 2} className="flex-shrink-0" style={{ backgroundColor: pinnedOils.length < 2 ? "rgba(255,250,234,.18)" : LIME, color: pinnedOils.length < 2 ? "rgba(255,250,234,.7)" : INK, border: "none", borderRadius: 999, padding: "9px 16px", cursor: pinnedOils.length < 2 ? "default" : "pointer", fontFamily: SG, fontSize: ".9rem", fontWeight: 600, whiteSpace: "nowrap" }}>{pinnedOils.length < 2 ? L.compare.needTwo : fill(L.compare.open, { n: pinnedOils.length })}</button>
+          </div>
+        </div>
+      )}
+
+      {cmpOpen && pinnedOils.length >= 2 && (
+        <div className="ix-fade fixed inset-0 flex items-end lg:items-center justify-center" style={{ zIndex: 90, backgroundColor: "rgba(16,34,27,.5)" }} onClick={() => setCmpOpen(false)}>
+          <div className="ix-up w-full overflow-y-auto" role="dialog" aria-modal="true" aria-label={L.compare.title} onClick={(e) => e.stopPropagation()}
+            style={{ maxWidth: 1040, maxHeight: "90vh", backgroundColor: PAPER, borderRadius: phone ? "20px 20px 0 0" : 20, padding: phone ? "18px 20px 40px" : "34px 40px 40px", boxShadow: "0 24px 70px rgba(16,34,27,.4)" }}>
+            {Compare()}
+          </div>
+        </div>
+      )}
     </div>
   );
 
@@ -427,7 +511,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
 
         <p className="mt-6" style={quiet}>
           <button type="button" onClick={() => togglePin(o.id)} disabled={!pinned.includes(o.id) && pinned.length >= 3} style={{ background: "none", border: `1px solid ${INK}`, borderRadius: 4, padding: ".5rem .85rem", cursor: "pointer", fontFamily: SG, fontSize: ".9rem", fontWeight: 600, color: INK }}>{pinned.includes(o.id) ? L.sheet.unpin : L.sheet.pin}</button>
-          <span className="ml-3">{pinned.length === 1 ? L.compare.hint : ""}</span>
+
         </p>
       </article>
     );
@@ -448,13 +532,16 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base,
       <div>
         <p className="flex items-baseline justify-between" style={quiet}>
           <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.05rem", color: INK }}>{L.compare.title}</span>
-          <button type="button" onClick={() => setPinned([])} className="underline" style={{ background: "none", border: "none", cursor: "pointer", font: "inherit", color: ink(0.7) }}>{L.compare.clear}</button>
+          <span className="flex items-center gap-4">
+            <button type="button" onClick={() => { setPinned([]); setCmpOpen(false); }} className="underline" style={{ background: "none", border: "none", cursor: "pointer", font: "inherit", color: ink(0.7) }}>{L.compare.clear}</button>
+            <button type="button" onClick={() => setCmpOpen(false)} aria-label={L.compare.close} style={{ width: 36, height: 36, borderRadius: 999, border: `1px solid ${ink(0.25)}`, background: "none", color: INK, fontFamily: SG, fontSize: "1.1rem", cursor: "pointer" }}>×</button>
+          </span>
         </p>
         <div className="mt-4 overflow-x-auto">
           <div className="grid gap-x-5" style={{ gridTemplateColumns: `repeat(${pinnedOils.length}, minmax(9rem,1fr))`, borderTop: `1.5px solid ${INK}` }}>
             {pinnedOils.map((o) => (
               <div key={o.id} className="py-4">
-                <button type="button" onClick={() => { setPinned((p) => p.filter((x) => x !== o.id)); go(o.harvest, o.id); }} className="text-left" style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: INK }}>
+                <button type="button" onClick={() => { setCmpOpen(false); go(o.harvest, o.id, phone); }} className="text-left" style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: INK }}>
                   <span className="block" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", lineHeight: 1.1 }}>{o.brand}</span>
                   <span className="block" style={{ fontFamily: UDC, fontWeight: 300, fontSize: "1.05rem", lineHeight: 1.15 }}>{o.oil}</span>
                 </button>

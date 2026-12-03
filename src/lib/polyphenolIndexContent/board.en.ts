@@ -208,9 +208,9 @@ export const scale = {
     lab: "Lab", labNotNamed: "not named", method: "Method", harvest: "Harvest", report: "Lab report", reportView: "View the report", reportPending: "being added", reportNone: "none published", also: "Also printed",
     buy: "To buy",
     price: "Price", priceNotListed: "not listed", value: "Value", valueUnit: "per 100 mg oleocanthal + oleacein", ships: "Ships to", shipsNotStated: "not stated", producer: "Producer",
-    pin: "Compare with another oil", unpin: "Remove from comparison",
+    pin: "Add to compare", unpin: "Remove from comparison",
   },
-  compare: { title: "Side by side", clear: "Clear", hint: "Pick a second oil on the scale and pin it too." },
+  compare: { title: "Side by side", clear: "Clear", hint: "", open: "Compare {n} oils", needTwo: "Add one more oil", close: "Close" },
   nav: { index: "The Olive Oil Polyphenol Index", previous: "Oil above", next: "Oil below", keys: "" },
   table: { summary: "All figures of the {h} harvest as a table", cols: ["#", "Oil", "Total polyphenols, mg/kg", "Oleocanthal + oleacein, mg/kg", "As the lab printed", "Lab", "Report"], printed: "by", viewable: "viewable", none: "none", pending: "being added" },
   labs: {
