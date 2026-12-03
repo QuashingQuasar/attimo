@@ -211,7 +211,8 @@ export const scale = {
     pin: "Add to compare", unpin: "Remove from comparison",
   },
   compare: { title: "Side by side", clear: "Clear", hint: "", open: "Compare {n} oils", needTwo: "Add one more oil", close: "Close" },
-  nav: { index: "The Olive Oil Polyphenol Index", previous: "Oil above", next: "Oil below", keys: "" },
+  nav: { index: "The Olive Oil Polyphenol Index", previous: "One rank up", next: "One rank down", keys: "" },
+  gallery: { back: "All oils of the {h} harvest", rest: "The rest of this harvest", notOnScale: "not on the scale", asPrinted: "{v} as printed" },
   table: { summary: "All figures of the {h} harvest as a table", cols: ["#", "Oil", "Total polyphenols, mg/kg", "Oleocanthal + oleacein, mg/kg", "As the lab printed", "Lab", "Report"], printed: "by", viewable: "viewable", none: "none", pending: "being added" },
   labs: {
     h2: "The same oil, read by five lab methods",

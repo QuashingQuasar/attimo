@@ -58,7 +58,7 @@ import { getStandardIndex, METHOD_NAME, type Est, type Reading, type StdEntry } 
 import { board, type BoardContent } from "./polyphenolIndexContent/board.en";
 import { en as legacyEn } from "./polyphenolIndexContent/en";
 import { valueOf, num, INDEX_NEXT } from "./polyphenolIndex";
-import type { BoardOil, Fig } from "@/components/IndexScale";
+import type { BoardOil, Fig } from "@/components/IndexGallery";
 
 export async function buildBoardPage() {
   const c: BoardContent = board;
