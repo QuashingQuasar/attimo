@@ -1,0 +1,35 @@
+id: pj-kabos-phenolic-shot-2627
+brand: PJ Kabos
+oil: Phenolic Shot
+variety: Koroneiki
+origin: Peloponnese, Greece
+country: Greece
+harvest: "2026/27"
+harvest_note: null
+# Product page, as read by the watch routine on 1 Dec 2026: "Maximum
+# Polyphenols at 818 mg/kg (HPLC) during production." No document and no
+# compounds. The site blocked automated reads on 4 Dec 2026, so this is not
+# re-checked.
+method: HPLC
+lab: null
+total: 818
+total_secondary: null
+oleocanthal: null
+oleacein: null
+report:
+  status: none
+  url: https://www.pjkabos.gr/products/family-reserve-organic-phenolic-shot-extra-virgin-olive-oil-16-9floz-bottle
+  label: Figure stated in product copy only
+source_url: https://www.pjkabos.gr/products/family-reserve-organic-phenolic-shot-extra-virgin-olive-oil-16-9floz-bottle
+image: null
+price: null
+price_amount: null
+price_currency: null
+price_ml: null
+regions: [EU, UK]
+availability: null
+note: The 2026/27 figure, 818 mg/kg by HPLC, is stated in product copy with no document and no compounds. For 2025/26 the same oil was listed at 1,473 by NMR and 995 by HPLC.
+also: null
+attimo_certificate: null
+supersedes: pj-kabos-phenolic-shot
+verified: "2026-12"
