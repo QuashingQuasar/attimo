@@ -1,13 +1,18 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 // The Polyphenol Index as one instrument: a graduated scale with every oil of a
 // harvest pinned at its own height. Position is the measurement, so the gaps
 // between oils are true to the numbers. Picking an oil opens its sheet beside
 // the scale: the answer first, then the evidence, then how to buy it.
+//
+// Every harvest and every oil is also an address. The server renders each one
+// with its own heading, sentence, sheet and table, so the facts are in the HTML
+// for readers and assistants that run no script. In the browser the same
+// component moves between those addresses in place, without a page load.
 
 export type Fig = { v: number; low: number; high: number; est: boolean };
 export type BoardOil = {
-  id: string; harvest: string | null; brand: string; oil: string; sub: string; country: string; variety: string | null;
+  id: string; slug: string; harvest: string | null; brand: string; oil: string; sub: string; country: string; variety: string | null;
   image: string | null; mine: boolean;
   method: string; methodLine: string; lab: string | null;
   compounds: Fig | null; oleocanthal: number | null; oleacein: number | null; total: Fig | null;
@@ -17,6 +22,8 @@ export type BoardOil = {
   price: string | null; priceEur500: number | null; value: number | null; valuePrinted: number | null;
   regions: string[]; availability: string | null; note: string;
 };
+/** One address: a harvest, or one oil in a harvest. `path` is relative to the index root ("" = the root itself). */
+export type PageState = { path: string; harvest: string | null; oilId: string | null; title: string; h1: string; sentence: string };
 export type ScaleCopy = {
   harvestNotStated: string; oils: string; oil: string; soFar: string;
   measure: string; lenses: Record<Lens, string>; axis: Record<Lens, string>;
@@ -34,6 +41,8 @@ export type ScaleCopy = {
     pin: string; unpin: string;
   };
   compare: { title: string; clear: string; hint: string };
+  nav: { index: string; previous: string; next: string; keys: string };
+  table: { summary: string; cols: string[]; printed: string; viewable: string; none: string; pending: string };
 };
 type Lens = "compounds" | "total" | "value" | "price";
 
@@ -49,9 +58,15 @@ const eur = (v: number) => `€${v.toFixed(2)}`;
 const fill = (s: string, vars: Record<string, string | number>) => Object.entries(vars).reduce((a, [k, v]) => a.split(`{${k}}`).join(String(v)), s);
 const niceStep = (max: number) => (max > 1600 ? 500 : max > 700 ? 250 : max > 240 ? 100 : max > 80 ? 20 : max > 30 ? 10 : 5);
 
-export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { oils: BoardOil[]; L: ScaleCopy; defaultHarvest: string; nextHarvest: string }) {
+export default function IndexScale({ oils, L, defaultHarvest, nextHarvest, base, states, initialPath, sub, updated }: {
+  oils: BoardOil[]; L: ScaleCopy; defaultHarvest: string; nextHarvest: string;
+  /** Root address of the index, without a trailing slash. */ base: string;
+  states: PageState[]; initialPath: string; sub: string; updated: string;
+}) {
+  const byPath = useMemo(() => new Map(states.map((st) => [st.path, st])), [states]);
+  const start = byPath.get(initialPath) ?? states[0];
   const harvests = useMemo(() => [...new Set(oils.map((o) => o.harvest))].sort((a, b) => Number(b !== null) - Number(a !== null) || (b ?? "").localeCompare(a ?? "")), [oils]);
-  const [harvest, setHarvest] = useState<string | null>(defaultHarvest);
+  const [harvest, setHarvest] = useState<string | null>(start.harvest);
   const [lens, setLens] = useState<Lens>("total");
   const [region, setRegion] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string[]>([]);
@@ -70,7 +85,43 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
   const offScale = inHarvest.filter((o) => value(o) === null);
   const dim = (o: BoardOil) => !!region && !o.regions.includes(region);
 
-  const [sel, setSel] = useState<string | null>(null);
+  const [sel, setSel] = useState<string | null>(start.oilId);
+  // The root shows the default harvest under its own heading. Each harvest
+  // also has its own address, which stays put when the default moves on.
+  const [atRoot, setAtRoot] = useState(initialPath === "");
+
+  // Addresses.
+  const hSlug = (h: string | null) => (h ? h.replace("/", "-") : "not-stated");
+  const pathFor = (h: string | null, id: string | null) => {
+    const o = id ? oils.find((x) => x.id === id) : null;
+    return o ? `${hSlug(h)}/${o.slug}` : hSlug(h);
+  };
+  const url = (path: string) => (path ? `${base}/${path}` : base);
+  const here = (atRoot && !sel ? byPath.get("") : byPath.get(pathFor(harvest, sel))) ?? start;
+  const go = (h: string | null, id: string | null, scroll = false, root = false) => {
+    setHarvest(h); setSel(id); setAtRoot(root);
+    const st = byPath.get(root ? "" : pathFor(h, id));
+    if (typeof window !== "undefined" && st) {
+      window.history.pushState({ path: st.path }, "", url(st.path));
+      document.title = st.title;
+      if (scroll) requestAnimationFrame(() => { const el = document.getElementById("ix-sheet"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" }); });
+    }
+  };
+  useEffect(() => {
+    const onPop = () => {
+      const rel = window.location.pathname.replace(/\/$/, "").slice(base.length).replace(/^\//, "");
+      const st = byPath.get(rel);
+      if (st) { setHarvest(st.harvest); setSel(st.oilId); setAtRoot(st.path === ""); document.title = st.title; }
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [base, byPath]);
+  // A link that is a real address for crawlers and an instant move for readers.
+  const link = (h: string | null, id: string | null, scroll = false, root = false) => ({
+    href: url(root ? "" : pathFor(h, id)),
+    onClick: (e: React.MouseEvent) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); go(h, id, scroll, root); },
+  });
+
   const selected = inHarvest.find((o) => o.id === sel) ?? onScale[0] ?? inHarvest[0] ?? null;
 
   // Width decides how much room the annotations left of the axis get.
@@ -117,10 +168,11 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
     boxShadow: active ? `inset 0 -.55em 0 ${LIME}` : "none", transition: "box-shadow .2s, color .2s",
   });
   const quiet: React.CSSProperties = { fontFamily: SG, fontSize: ".86rem", color: ink(0.55) };
-  // On a phone the sheet sits under the scale, so choosing an oil brings it into view.
-  const pick = (id: string) => {
-    setSel(id);
-    if (narrow) requestAnimationFrame(() => { const el = document.getElementById("ix-sheet"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" }); });
+  // Arrow keys walk the scale.
+  const walk = (d: 1 | -1) => {
+    const i = onScale.findIndex((o) => o.id === selected?.id);
+    const nxt = onScale[i + d];
+    if (nxt) go(harvest, nxt.id);
   };
   const togglePin = (id: string) => setPinned((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length >= 3 ? p : [...p, id]));
   const pinnedOils = pinned.map((id) => oils.find((o) => o.id === id)).filter((o): o is BoardOil => !!o);
@@ -135,16 +187,28 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
     <div style={{ color: INK }}>
       <style>{`.ix-row{transition:top .55s cubic-bezier(.2,.7,.2,1),opacity .2s}.ix-row:hover .ix-name{box-shadow:inset 0 -.5em 0 rgba(205,219,45,.55)}.ix-scroll{scrollbar-width:none}.ix-scroll::-webkit-scrollbar{display:none}`}</style>
 
+      {/* The page's own heading and sentence: they change with the address. */}
+      <p className="flex flex-wrap items-baseline justify-between gap-3" style={{ fontFamily: SG, fontSize: ".95rem", color: ink(0.6) }}>
+        <span>
+          <a {...link(defaultHarvest, null, false, true)} style={{ fontWeight: 600, color: INK }}>{L.nav.index}</a>
+          {here.path !== "" && <> <span style={{ color: ink(0.35) }}>/</span> <a {...link(harvest, null)} style={{ color: here.oilId ? ink(0.7) : INK }}>{harvest ?? L.harvestNotStated}</a></>}
+          {here.oilId && selected && <> <span style={{ color: ink(0.35) }}>/</span> <span style={{ color: INK }}>{selected.brand} {selected.oil}</span></>}
+        </span>
+        <span>{updated}</span>
+      </p>
+      <h1 className="mt-6" style={{ fontFamily: UDC, fontWeight: 300, fontSize: here.path === "" ? "clamp(2.3rem,5.2vw,4.9rem)" : "clamp(2rem,4.2vw,3.8rem)", lineHeight: 0.98, letterSpacing: "-.04em", maxWidth: here.path === "" ? "17ch" : "22ch", color: INK }}>{here.h1}</h1>
+      <p className="mt-7" style={{ fontFamily: SG, fontSize: "clamp(1.05rem,1.3vw,1.25rem)", lineHeight: 1.55, maxWidth: "62ch", color: ink(0.8) }}>{here.sentence}{here.path === "" ? ` ${sub}` : ""}</p>
+
       {/* Harvest: rankings never cross harvest years, so this is the first choice. */}
-      <div className="ix-scroll flex items-baseline gap-x-8 gap-y-3 overflow-x-auto md:flex-wrap md:overflow-visible pb-1">
+      <div className="ix-scroll mt-14 md:mt-16 flex items-baseline gap-x-8 gap-y-3 overflow-x-auto md:flex-wrap md:overflow-visible pb-1">
         {harvests.map((h) => {
           const active = h === harvest;
           const c = oils.filter((o) => o.harvest === h).length;
           return (
-            <button key={h ?? "none"} type="button" onClick={() => { setHarvest(h); setSel(null); }} aria-pressed={active} className="flex-shrink-0 text-left" style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: active ? INK : ink(0.4) }}>
+            <a key={h ?? "none"} {...link(h, null)} aria-current={active ? "page" : undefined} className="flex-shrink-0 text-left block" style={{ textDecoration: "none", color: active ? INK : ink(0.4) }}>
               <span style={{ fontFamily: UDC, fontWeight: active ? 700 : 300, fontSize: "clamp(1.7rem,3vw,2.6rem)", letterSpacing: "-.03em", lineHeight: 1, boxShadow: active ? `inset 0 -.42em 0 ${LIME}` : "none", transition: "box-shadow .2s" }}>{h ?? L.harvestNotStated}</span>
               <span className="block mt-2" style={{ ...quiet, color: active ? ink(0.7) : ink(0.45) }}>{c === 1 ? L.oil : fill(L.oils, { n: c })}{h === nextHarvest ? ` ${L.soFar}` : ""}</span>
-            </button>
+            </a>
           );
         })}
       </div>
@@ -163,7 +227,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
 
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)] gap-x-14 gap-y-12 items-start">
         {/* ── The scale ── */}
-        <div ref={wrap}>
+        <div ref={wrap} onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); walk(1); } else if (e.key === "ArrowUp") { e.preventDefault(); walk(-1); } }}>
           <div className="relative" style={{ height: H }}>
             <svg width="100%" height={H} className="absolute inset-0" aria-hidden="true" style={{ overflow: "visible" }}>
               <line x1={AX} x2={AX} y1={TOP - 14} y2={H - BOTTOM + 8} stroke={INK} strokeWidth={1.5} />
@@ -199,7 +263,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
             {onScale.map((o, i) => {
               const on = selected?.id === o.id;
               return (
-                <button key={o.id} type="button" onClick={() => pick(o.id)} aria-pressed={on} className="ix-row absolute flex items-center gap-3 text-left" style={{ left: LX, right: 0, top: (labelY[i] ?? 0) - ROW / 2 + 3, height: ROW - 6, background: "none", border: "none", padding: 0, cursor: "pointer", color: INK, opacity: dim(o) ? 0.28 : 1 }}>
+                <a key={o.id} {...link(harvest, o.id, narrow)} aria-current={on ? "true" : undefined} className="ix-row absolute flex items-center gap-3 text-left" style={{ left: LX, right: 0, top: (labelY[i] ?? 0) - ROW / 2 + 3, height: ROW - 6, textDecoration: "none", color: INK, opacity: dim(o) ? 0.28 : 1 }}>
                   <span className="flex-shrink-0 text-right" style={{ width: narrow ? 16 : 22, fontFamily: SG, fontSize: ".82rem", color: ink(0.5), fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
                   {!narrow && (
                     <span className="flex-shrink-0 overflow-hidden" style={{ width: 30, height: 40, borderRadius: 4, backgroundColor: "#fff", border: `1px solid ${ink(0.12)}` }}>
@@ -213,7 +277,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
                     <span className="block truncate mt-0.5" style={{ fontFamily: SG, fontSize: ".8rem", color: ink(0.55) }}>{o.sub}</span>
                   </span>
                   <span className="flex-shrink-0 text-right" style={{ fontFamily: UDC, fontWeight: on ? 700 : 300, fontSize: narrow ? "1.3rem" : "1.6rem", letterSpacing: "-.02em", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{show(o)}</span>
-                </button>
+                </a>
               );
             })}
           </div>
@@ -231,9 +295,9 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
                 {offScale.map((o, i) => (
                   <span key={o.id}>
                     {i > 0 && <span style={{ color: ink(0.3) }}> · </span>}
-                    <button type="button" onClick={() => setSel(o.id)} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: INK, font: "inherit", opacity: dim(o) ? 0.3 : 1 }}>
+                    <a {...link(harvest, o.id, narrow)} style={{ textDecoration: "none", color: INK, opacity: dim(o) ? 0.3 : 1 }}>
                       <span className="ix-name" style={{ fontWeight: 700, boxShadow: selected?.id === o.id ? `inset 0 -.5em 0 ${LIME}` : undefined }}>{o.brand}</span> <span style={{ fontWeight: 300 }}>{o.oil}</span>
-                    </button>
+                    </a>
                   </span>
                 ))}
               </p>
@@ -246,6 +310,34 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
           {pinnedOils.length >= 2 ? Compare() : selected && Sheet(selected)}
         </div>
       </div>
+
+      {/* The same harvest as plain text: for readers who want the table, and for anything that reads the HTML. */}
+      <details className="mt-14" style={{ borderTop: `1px solid ${ink(0.9)}`, borderBottom: `1px solid ${ink(0.18)}` }}>
+        <summary className="cursor-pointer py-4" style={{ fontFamily: SG, fontSize: "1rem", fontWeight: 600 }}>{fill(L.table.summary, { h: harvest ?? L.harvestNotStated })}</summary>
+        <div className="overflow-x-auto pb-6">
+          <table className="w-full border-collapse" style={{ fontFamily: SG, fontSize: ".9rem", minWidth: 820 }}>
+            <thead>
+              <tr>{L.table.cols.map((h) => <th key={h} className="text-left py-2 pr-5" style={{ fontWeight: 600, borderBottom: `1px solid ${INK}`, whiteSpace: "nowrap" }}>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {[...inHarvest].sort((a, b) => (b.total?.v ?? -1) - (a.total?.v ?? -1)).map((o) => {
+                const r = rankOf(o);
+                return (
+                  <tr key={o.id} style={{ borderBottom: `1px solid ${ink(0.12)}` }}>
+                    <td className="py-2 pr-5" style={{ fontVariantNumeric: "tabular-nums" }}>{r?.pos ?? "–"}</td>
+                    <td className="py-2 pr-5"><a {...link(harvest, o.id, true)} style={{ fontWeight: 600, color: INK }}>{o.brand} {o.oil}</a></td>
+                    <td className="py-2 pr-5" style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{o.total ? `${o.total.est ? "~" : ""}${n(o.total.v)}` : "–"}</td>
+                    <td className="py-2 pr-5" style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{o.compounds ? `${o.compounds.est ? "~" : ""}${n(o.compounds.v)}` : "–"}</td>
+                    <td className="py-2 pr-5">{[o.pTotal !== null ? `${n(o.pTotal)} ${L.table.printed} ${o.pTotalMethod}` : null, o.pCompounds !== null ? `${n(o.pOleocanthal!)} + ${n(o.pOleacein!)} ${L.table.printed} ${o.method}` : null, ...o.also].filter(Boolean).join(" · ") || "–"}</td>
+                    <td className="py-2 pr-5">{o.lab ?? "–"}</td>
+                    <td className="py-2" style={{ whiteSpace: "nowrap" }}>{o.reportStatus === "viewable" ? <a href={o.reportHref} className="underline" {...(o.mine ? {} : { rel: "nofollow noopener", target: "_blank" })}>{L.table.viewable}</a> : o.reportStatus === "pending" ? L.table.pending : L.table.none}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </details>
     </div>
   );
 
@@ -278,13 +370,19 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
         ))}
       </dl>
     );
-    const link = (href: string, text: string, own: boolean) => <a href={href} style={{ boxShadow: `inset 0 -.5em 0 ${LIME}`, fontWeight: 600, color: INK }} {...(own ? {} : { rel: "nofollow noopener", target: "_blank" })}>{text} ↗</a>;
+    const out = (href: string, text: string, own: boolean) => <a href={href} style={{ boxShadow: `inset 0 -.5em 0 ${LIME}`, fontWeight: 600, color: INK }} {...(own ? {} : { rel: "nofollow noopener", target: "_blank" })}>{text} ↗</a>;
+    const idx = onScale.findIndex((x) => x.id === o.id);
+    const prev = idx > 0 ? onScale[idx - 1] : null, next = idx >= 0 && idx < onScale.length - 1 ? onScale[idx + 1] : null;
+    const pager = (x: BoardOil | null, label: string, arrow: string, right: boolean) =>
+      x ? <a {...link(harvest, x.id)} aria-label={`${label}: ${x.brand} ${x.oil}`} title={`${x.brand} ${x.oil}`} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 36, height: 36, border: `1px solid ${INK}`, borderRadius: 999, color: INK, textDecoration: "none", fontFamily: SG, fontSize: "1.05rem", marginLeft: right ? 8 : 0 }}>{arrow}</a>
+        : <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 36, height: 36, border: `1px solid ${ink(0.18)}`, borderRadius: 999, color: ink(0.25), fontFamily: SG, fontSize: "1.05rem", marginLeft: right ? 8 : 0 }}>{arrow}</span>;
     return (
       <article>
+        <div className="flex items-center justify-end mb-3">{pager(prev, L.nav.previous, "↑", false)}{pager(next, L.nav.next, "↓", true)}</div>
         <p style={quiet}>{r ? <>{L.sheet.rank} <span style={{ color: INK, fontWeight: 600 }}>{r.pos}</span> {fill(L.sheet.of, { n: r.of })} · {o.harvest}</> : <>{L.sheet.unranked} · {o.harvest ?? L.harvestNotStated}</>}</p>
-        <h3 className="mt-2" style={{ fontFamily: UDC, fontSize: "clamp(1.7rem,2.6vw,2.3rem)", letterSpacing: "-.025em", lineHeight: 1.05, color: INK }}>
+        <h2 className="mt-2" style={{ fontFamily: UDC, fontSize: "clamp(1.7rem,2.6vw,2.3rem)", letterSpacing: "-.025em", lineHeight: 1.05, color: INK }}>
           <span style={{ fontWeight: 700 }}>{o.brand}</span> <span style={{ fontWeight: 300 }}>{o.oil}</span>
-        </h3>
+        </h2>
         <p className="mt-1.5" style={{ fontFamily: SG, fontSize: "1rem", color: ink(0.65) }}>{o.sub}</p>
 
         <div className="mt-7 pt-6 grid gap-7" style={{ borderTop: `1.5px solid ${INK}` }}>
@@ -310,7 +408,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
             [L.sheet.lab, o.lab ?? L.sheet.labNotNamed],
             [L.sheet.method, o.methodLine],
             [L.sheet.harvest, [o.harvest ?? L.harvestNotStated, o.harvestNote].filter(Boolean).join(" · ")],
-            [L.sheet.report, o.reportStatus === "viewable" ? link(o.reportHref, L.sheet.reportView, o.mine) : o.reportStatus === "pending" ? L.sheet.reportPending : L.sheet.reportNone],
+            [L.sheet.report, o.reportStatus === "viewable" ? out(o.reportHref, L.sheet.reportView, o.mine) : o.reportStatus === "pending" ? L.sheet.reportPending : L.sheet.reportNone],
             ...(o.also.length ? [[L.sheet.also, o.also.join(" · ")] as [string, React.ReactNode]] : []),
           ])}
         </div>
@@ -321,7 +419,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
             [L.sheet.price, <>{o.price ?? L.sheet.priceNotListed}{o.availability ? ` · ${o.availability}` : ""}</>],
             ...(o.value !== null ? [[L.sheet.value, `${eur(o.value)} ${L.sheet.valueUnit}`] as [string, React.ReactNode]] : []),
             [L.sheet.ships, o.regions.length ? o.regions.map((x) => L.regions[x]).join(", ") : L.sheet.shipsNotStated],
-            [L.sheet.producer, link(o.sourceUrl, o.sourceUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, ""), o.mine)],
+            [L.sheet.producer, out(o.sourceUrl, o.sourceUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, ""), o.mine)],
           ])}
         </div>
 
@@ -356,7 +454,7 @@ export default function IndexScale({ oils, L, defaultHarvest, nextHarvest }: { o
           <div className="grid gap-x-5" style={{ gridTemplateColumns: `repeat(${pinnedOils.length}, minmax(9rem,1fr))`, borderTop: `1.5px solid ${INK}` }}>
             {pinnedOils.map((o) => (
               <div key={o.id} className="py-4">
-                <button type="button" onClick={() => { setPinned((p) => p.filter((x) => x !== o.id)); setSel(o.id); }} className="text-left" style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: INK }}>
+                <button type="button" onClick={() => { setPinned((p) => p.filter((x) => x !== o.id)); go(o.harvest, o.id); }} className="text-left" style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: INK }}>
                   <span className="block" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", lineHeight: 1.1 }}>{o.brand}</span>
                   <span className="block" style={{ fontFamily: UDC, fontWeight: 300, fontSize: "1.05rem", lineHeight: 1.15 }}>{o.oil}</span>
                 </button>

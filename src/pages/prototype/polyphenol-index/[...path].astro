@@ -1,6 +1,9 @@
 ---
-// Prototype of the redesigned Polyphenol Index: the scale, an oil's sheet and
-// the "same oil, five lab methods" figure. noindex; replaces nothing.
+// Prototype of the redesigned Polyphenol Index. One page per address: the
+// root, every harvest and every oil. Each is rendered on the server with its
+// own title, heading, sentence, sheet, table and structured data, so nothing
+// depends on script to be read. In the browser IndexScale moves between the
+// addresses in place. noindex; replaces nothing on the live site.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
@@ -13,10 +16,19 @@ import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 
+export async function getStaticPaths() {
+  const page = await buildBoardPage();
+  return page.states.map((st) => ({ params: { path: st.path || undefined }, props: { path: st.path } }));
+}
+const BASE_PATH = "/prototype/polyphenol-index";
 const locale = DEFAULT_LOCALE;
 const t = getDict(locale);
 const page = await buildBoardPage();
 const c = page.content;
+const here = page.states.find((st) => st.path === (Astro.props as { path: string }).path)!;
+const canonical = `https://attimo-oil.com${BASE_PATH}${here.path ? `/${here.path}` : ""}`;
+// The component only needs what it shows; the structured data stays in the head.
+const states = page.states.map(({ path, harvest, oilId, title, h1, sentence }) => ({ path, harvest, oilId, title, h1, sentence }));
 
 const INK = "#10221B", PAPER = "#FFFAEA", LIME = "#CDDB2D";
 const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
@@ -47,9 +59,10 @@ const axisTicks = [0, 200, 400, 600, 800];
 ---
 
 <BaseLayout
-  title={c.meta.title}
-  description={page.description}
-  canonical={page.canonical}
+  title={here.title}
+  description={here.description}
+  canonical={canonical}
+  jsonLd={here.jsonLd}
   bodyStyle={`background-color: ${PAPER};`}
   noIndex={true}
   htmlLang="en"
@@ -62,16 +75,7 @@ const axisTicks = [0, 200, 400, 600, 800];
     <main>
       <section class="px-5 md:px-8 pt-32 md:pt-40 pb-20 md:pb-28">
         <div class="mx-auto" style="max-width:1240px;">
-          <p class="flex flex-wrap items-baseline justify-between gap-3" style={`font-family:${SG}; font-size:.95rem; color:${ink(0.6)};`}>
-            <span style={`font-weight:600; color:${INK};`}>{c.hero.eyebrow}</span>
-            <span>{fill(c.hero.updated, { date: updatedFor("en") })}</span>
-          </p>
-          <h1 class="mt-6" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2.3rem,5.2vw,4.9rem); line-height:.98; letter-spacing:-0.04em; max-width:17ch; color:${INK};`}>{c.hero.h1}</h1>
-          <p class="mt-7" style={`font-family:${SG}; font-size:clamp(1.05rem,1.3vw,1.25rem); line-height:1.55; max-width:62ch; color:${ink(0.8)};`}>{page.answer} {page.filling} {c.hero.sub}</p>
-
-          <div class="mt-14 md:mt-16">
-            <IndexScale client:load oils={page.oils} L={L} defaultHarvest={page.defaultHarvest} nextHarvest={page.nextHarvest} />
-          </div>
+          <IndexScale client:load oils={page.oils} L={L} defaultHarvest={page.defaultHarvest} nextHarvest={page.nextHarvest} base={BASE_PATH} states={states} initialPath={here.path} sub={c.hero.sub} updated={fill(c.hero.updated, { date: updatedFor("en") })} />
         </div>
       </section>
 

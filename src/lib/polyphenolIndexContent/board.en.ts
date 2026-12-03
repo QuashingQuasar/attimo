@@ -211,6 +211,8 @@ export const scale = {
     pin: "Compare with another oil", unpin: "Remove from comparison",
   },
   compare: { title: "Side by side", clear: "Clear", hint: "Pick a second oil on the scale and pin it too." },
+  nav: { index: "The Olive Oil Polyphenol Index", previous: "Oil above", next: "Oil below", keys: "" },
+  table: { summary: "All figures of the {h} harvest as a table", cols: ["#", "Oil", "Total polyphenols, mg/kg", "Oleocanthal + oleacein, mg/kg", "As the lab printed", "Lab", "Report"], printed: "by", viewable: "viewable", none: "none", pending: "being added" },
   labs: {
     h2: "The same oil, read by five lab methods",
     lead: "Labs test polyphenols in different ways, and the same oil gets a different number from each. Take an oil with {base} mg/kg of oleocanthal + oleacein on the scale. This is what each method would print for it.",

@@ -75,7 +75,7 @@ export async function buildBoardPage() {
     const tr = e.std.total?.from ?? e.readings.find((r) => r.total !== null) ?? null;
     const shown = new Set([cr, tr]);
     return {
-      id: e.id, harvest: e.harvestKey, brand: e.brand, oil: e.oil, sub: [e.variety, e.origin === "not stated" ? e.country : e.origin].filter(Boolean).join(" · "), country: e.country, variety: e.variety,
+      id: e.id, slug: e.supersedes ?? e.id, harvest: e.harvestKey, brand: e.brand, oil: e.oil, sub: [e.variety, e.origin === "not stated" ? e.country : e.origin].filter(Boolean).join(" · "), country: e.country, variety: e.variety,
       image: e.image, mine: e.mine,
       method: mName(e.primary), methodLine: c.methodLine[e.primary.method], lab: e.lab,
       compounds: fig(e.std.compounds), oleocanthal: e.std.oleocanthal?.value ?? null, oleacein: e.std.oleacein?.value ?? null, total: fig(e.std.total),
@@ -135,5 +135,59 @@ export async function buildBoardPage() {
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
   ];
-  return { content: c, harvests, ranked, all, oils, defaultHarvest, nextHarvest: INDEX_NEXT, answer, filling, faq, canonical, description, jsonLd };
+  // ── Addresses ──────────────────────────────────────────────────────────
+  // Every harvest and every oil has its own page, so each fact has an address
+  // an assistant can cite: the page's own sentence, title and structured data.
+  // The same component renders all of them and moves between them in place.
+  const hSlug = (h: string | null) => (h ? h.replace("/", "-") : "not-stated");
+  const hName = (h: string | null) => (h ? `${h} harvest` : "harvest not stated");
+  type State = { path: string; harvest: string | null; oilId: string | null; title: string; h1: string; sentence: string; description: string; jsonLd: unknown[] };
+  const states: State[] = [];
+  const list = (h: (typeof harvests)[number]) => ({
+    "@context": "https://schema.org", "@type": "ItemList", name: `${c.hero.eyebrow}, ${hName(h.key)}`,
+    itemListOrder: "https://schema.org/ItemListOrderDescending", numberOfItems: h.ranked.length,
+    itemListElement: h.ranked.map((e) => ({ "@type": "ListItem", position: e.rank, name: name(e), description: `${est(e.std.total!)} mg/kg total polyphenols on IOC Method 2${e.std.total!.measured ? "" : ` (printed: ${e.std.total!.from.total} by ${mName(e.std.total!.from)})`}` })),
+  });
+  const harvestSentence = (h: (typeof harvests)[number]) => {
+    const first = h.ranked[0];
+    if (!first) return `${h.ranked.length + h.unranked.length} oils in this group publish a polyphenol figure that cannot be placed on the scale, because no harvest or no lab method is stated.`;
+    return fillT(first.lab ? c.hero.answer : c.hero.answerNoLab, { harvest: h.key ?? "", oil: name(first), n: h.ranked.length, v: about(first.std.total!), method: mName(first.std.total!.from), lab: first.lab ?? "" });
+  };
+  for (const h of harvests) {
+    const sentence = harvestSentence(h);
+    states.push({ path: hSlug(h.key), harvest: h.key, oilId: null, title: `Olive oils ranked by polyphenols, ${hName(h.key)} | Polyphenol Index`, h1: h.key ? `Olive oils ranked by polyphenols: ${h.key} harvest` : "Olive oils with a polyphenol figure and no stated harvest", sentence, description: sentence, jsonLd: [list(h)] });
+    for (const e of [...h.ranked, ...h.unranked]) {
+      const t = e.std.total, cmp = e.std.compounds;
+      const where = e.lab ? ` (${e.lab})` : "";
+      const rankLine = e.rank ? ` It ranks ${e.rank} of ${h.ranked.length} in the ${hName(h.key)} of the Polyphenol Index.` : " It is listed without a rank.";
+      const total = !t
+        ? e.total !== null
+          ? `${name(e)} publishes ${num(e.total)} mg/kg of polyphenols (${mName(e.primary)}). That figure cannot be placed on the scale.`
+          : `${name(e)} publishes no total polyphenol figure.`
+        : t.measured
+          ? `${name(e)} of the ${hName(h.key)} holds ${num(t.value)} mg/kg of polyphenols, measured by ${mName(t.from)}${where}.`
+          : `${name(e)} of the ${hName(h.key)} holds about ${num(t.value)} mg/kg of polyphenols on IOC Method 2, estimated from the ${num(t.from.total!)} mg/kg its lab printed by ${mName(t.from)}${where}.`;
+      const comp = cmp ? ` Its oleocanthal + oleacein: ${cmp.measured ? "" : "about "}${num(cmp.value)} mg/kg.` : "";
+      const sentence = `${total}${rankLine}${comp}`;
+      const props = [
+        t ? { "@type": "PropertyValue", name: "Total polyphenols, on IOC Method 2", value: t.value, unitText: "mg/kg", ...(t.measured ? {} : { minValue: t.low, maxValue: t.high, description: `Estimated from ${t.from.total} mg/kg printed by ${mName(t.from)}` }) } : null,
+        cmp ? { "@type": "PropertyValue", name: "Oleocanthal + oleacein, on IOC Method 2", value: cmp.value, unitText: "mg/kg", ...(cmp.measured ? {} : { minValue: cmp.low, maxValue: cmp.high }) } : null,
+        ...e.readings.flatMap((r) => [
+          r.total !== null ? { "@type": "PropertyValue", name: "Total polyphenols, as printed", value: r.total, unitText: "mg/kg", measurementTechnique: mName(r) } : null,
+          r.oleocanthal !== null ? { "@type": "PropertyValue", name: "Oleocanthal, as printed", value: r.oleocanthal, unitText: "mg/kg", measurementTechnique: mName(r) } : null,
+          r.oleacein !== null ? { "@type": "PropertyValue", name: "Oleacein, as printed", value: r.oleacein, unitText: "mg/kg", measurementTechnique: mName(r) } : null,
+        ]),
+      ].filter(Boolean);
+      states.push({
+        path: `${hSlug(h.key)}/${e.supersedes ?? e.id}`, harvest: h.key, oilId: e.id,
+        title: `${name(e)}, ${hName(h.key)}: ${t ? `${est(t)} mg/kg polyphenols` : "polyphenol figures"} | Polyphenol Index`,
+        h1: `${name(e)}, ${hName(h.key)}`, sentence, description: sentence,
+        jsonLd: [{ "@context": "https://schema.org", "@type": "Product", name: name(e), brand: { "@type": "Brand", name: e.brand }, category: "Extra virgin olive oil", url: e.source_url, additionalProperty: props }],
+      });
+    }
+  }
+  const dh = harvests.find((h) => h.key === defaultHarvest)!;
+  states.unshift({ path: "", harvest: defaultHarvest, oilId: null, title: c.meta.title, h1: c.hero.h1, sentence: `${answer} ${filling}`.trim(), description, jsonLd: [list(dh), ...jsonLd.filter((j) => (j as { "@type": string })["@type"] !== "ItemList")] });
+
+  return { content: c, harvests, ranked, all, oils, defaultHarvest, nextHarvest: INDEX_NEXT, answer, filling, faq, canonical, description, jsonLd, states };
 }
