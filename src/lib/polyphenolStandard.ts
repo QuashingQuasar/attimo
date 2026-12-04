@@ -55,6 +55,10 @@ const f = (mid: number, low: number, high: number): Factor => ({ mid, low, high 
 //   Method 2, a factor of 0.54. NMR counts the heavy aglycone forms in full
 //   and no lignans or phenolic acids, so the band is wide. A total printed
 //   without compounds uses the flat ratio of the two totals.
+//   That flat ratio is 0.66 (set 4 Dec 2026, Gilles): producers' own pairs put
+//   an NMR total at 1.2 to 1.56 times an IOC Method 1 total for the same oil,
+//   and the IOC states Method 1 reads at or below Method 2, which points above
+//   0.62. Band 0.57 to 0.85. To be replaced by a same-oil NMR + Method 2 pair.
 // LC-MS/MS: weighs each molecule against its own standard, as Method 2 and NMR
 //   do. No same-oil pair on record, so the band is wider than NMR's.
 // IOC Method 1, compounds: one oil measured by the IOC HPLC method and by NMR
@@ -67,7 +71,7 @@ const f = (mid: number, low: number, high: number): Factor => ({ mid, low, high 
 // Internal, Folin-Ciocalteu, not stated: no basis for a factor yet.
 export const CONVERSION: Record<MethodId, Conversion> = {
   "IOC-2": { oleocanthal: one, oleacein: one, total: one, compoundsConfidence: "measured", totalConfidence: "measured" },
-  NMR: { oleocanthal: f(1, 0.85, 1.15), oleacein: f(1, 0.85, 1.15), total: f(0.62, 0.57, 0.73), rest: f(0.54, 0.4, 0.7), compoundsConfidence: "good", totalConfidence: "low" },
+  NMR: { oleocanthal: f(1, 0.85, 1.15), oleacein: f(1, 0.85, 1.15), total: f(0.66, 0.57, 0.85), rest: f(0.54, 0.4, 0.7), compoundsConfidence: "good", totalConfidence: "low" },
   "LC-MS/MS": { oleocanthal: f(1, 0.8, 1.2), oleacein: f(1, 0.8, 1.2), total: f(1, 0.75, 1.25), compoundsConfidence: "fair", totalConfidence: "low" },
   "IOC-1": { oleocanthal: f(1.95, 1.7, 2.2), oleacein: f(1.3, 1, 1.6), total: f(0.85, 0.68, 1.1), compoundsConfidence: "fair", totalConfidence: "low" },
   IOC: { oleocanthal: f(1.6, 1, 2.2), oleacein: f(1.3, 1, 1.6), total: f(0.9, 0.68, 1.1), compoundsConfidence: "low", totalConfidence: "low" },

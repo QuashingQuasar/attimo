@@ -1,0 +1,40 @@
+id: marina-palusci-novus-2627
+brand: Marina Palusci
+oil: Novus
+variety: Dritta and Leccino
+origin: Abruzzo, Italy
+country: Italy
+harvest: "2026/27"
+harvest_note: picked September 2026
+# Olivolab report 2026492 (Panzano in Chianti, 28/09/2026), client Azienda
+# Agricola Marina Palusci, "NOVUS ... campagna olearia 2026/2027 cist 01";
+# method "13-A: COI/T.20/Doc. No 29/Rev. 2 2022" (Method 1 or 2 not stated):
+# biofenoli totali (come tirosolo) 1458 ±58 mg/kg (test not Accredia-accredited).
+# Also printed: decarbossimetil-ligstroside aglicone (oleocanthal) 94.2 and
+# decarbossimetil-oleuropeina aglicone (oleacein) 124.9 mg/kg. Read 4 Dec 2026.
+# Producer's shop offline (maintenance). Price, cultivars and shipping from
+# retailer search listings (pages returned 429): olijfoliemarkt.nl €44.99 /
+# 500ml (NL), Artisan Olive Oil Company £29.50 (UK), Olive Oil Lovers $49 (US).
+method: COI
+index_method: IOC
+lab: Olivolab
+total: 1458
+total_secondary: null
+oleocanthal: 94.2
+oleacein: 124.9
+report:
+  status: viewable
+  url: https://ocdn.oliveoillovers.com/lab-analysis/novello-26/MRP_Novus.pdf
+  label: Olivolab report 2026492
+source_url: https://www.olijfoliemarkt.nl/
+image: null
+price: "€44.99 / 500ml"
+price_amount: 44.99
+price_currency: EUR
+price_ml: 500
+regions: [EU, UK, US]
+availability: Sold through retailers; the producer's own shop is offline
+note: A blend of Dritta and Leccino from Pianella in Abruzzo, picked in September 2026. Sold through retailers in the Netherlands, the UK and the US.
+also: null
+attimo_certificate: null
+verified: "2026-12"

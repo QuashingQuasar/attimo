@@ -1,0 +1,36 @@
+id: fratelli-carbone-deciso-2627
+brand: Fratelli Carbone
+oil: Deciso
+variety: Coratina
+origin: Basilicata, Italy
+country: Italy
+harvest: "2026/27"
+harvest_note: milled 16 October 2026
+# Chemiservice report 2630093 (Monopoli, 27/10/2026), client Fratelli Carbone
+# S.r.l., "Cultivar Coratina, Deciso", "Campagna 2026/2027", method "26-C =
+# COI/T.20/Doc. n. 29/Rev.2 2022 (Method 1)": biofenoli totali (come tirosolo)
+# 765 ±214 mg/kg. Oleocanthal and oleacein not printed. Read 4 Dec 2026.
+# Price from the producer's homepage (product page returned 429).
+method: COI
+index_method: IOC-1
+lab: Chemiservice
+total: 765
+total_secondary: null
+oleocanthal: null
+oleacein: null
+report:
+  status: viewable
+  url: https://cdn.shopify.com/s/files/1/1039/0169/2241/files/rapporto-analisi-deciso-2026-firmato.pdf
+  label: Chemiservice report 2630093
+source_url: https://fratellicarbone.it/products/6-bottiglie-da-75-cl-di-olio-extravergine-gusto-deciso-coratina
+image: null
+price: "€109 / 6 × 75cl (≈ €12 per 500ml)"
+price_amount: 109
+price_currency: EUR
+price_ml: 4500
+regions: []
+availability: Ships free within Italy; other countries not stated
+note: A Coratina from inland Basilicata, milled on 16 October 2026 and sold in cases of six 75 cl bottles.
+also: null
+attimo_certificate: null
+verified: "2026-12"
