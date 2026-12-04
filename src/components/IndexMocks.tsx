@@ -1,43 +1,58 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { BoardOil } from "./IndexGallery";
 
-// Four mockups of the Polyphenol Index on real data for one harvest.
+// Four mockups of the Polyphenol Index on real data for one harvest, ranked on
+// total polyphenols (stated on IOC Method 2, estimated where the lab used
+// another method; "~" marks an estimate).
 //
-// One visual idea runs through all four: the oil level. Every figure is drawn
-// as fresh oil (gold at the bottom, green at the surface) filling a vessel to
-// its polyphenol level, on one scale per harvest. A measured figure has a solid
-// surface line; an estimate has a dashed surface and a faint band for its range.
+// One visual idea runs through all four: each oil's total is drawn as a green
+// column of light filling its box to its level, on one scale per harvest.
+// Every oil opens the same sheet with everything we hold on it.
 //
-//   Lineup        the bottles on one shelf, each standing in its own level
-//   Spotlight     one bottle, the stage filled to its level
-//   Gallery       a tile per oil, filled to its level
-//   Head to head  two bottles, two tanks, the figures between them
+//   Lineup        the bottles on one shelf; choosing one opens its sheet below
+//   Spotlight     one oil: its box and bottle beside the full sheet
+//   Gallery       a tile per oil; choosing one opens it in place
+//   Head to head  two oils on the same scale, figure by figure
 //
 // Mockups only: no addresses or structured data. `cut` maps an oil id (or the
 // slug it shares with its other harvests) to a cut-out bottle photo.
 
-const GROUND = "#0E1C15", LEAF = "#1B4229", CREAM = "#FFFAEA", OIL = "#CDDB2D", GOLD = "#D9B43A", SAGE = "#9BAA95";
+const GROUND = "#0E1C15", LEAF = "#1B4229", CREAM = "#FFFAEA", LIME = "#CDDB2D", SAGE = "#9BAA95";
 const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
 const cr = (a: number) => `rgba(255,250,234,${a})`;
-const LIQUID = `linear-gradient(0deg, ${GOLD} 0%, #D6C230 55%, ${OIL} 100%)`;
+const LIQUID = `linear-gradient(180deg, ${LIME} 0%, rgba(179,229,140,.6) 34%, rgba(27,66,41,.3) 100%)`;
+const REGIONS: Record<string, string> = { EU: "Europe", UK: "United Kingdom", US: "United States" };
 const n = (v: number) => Math.round(v).toLocaleString("en-US");
 const eur = (v: number) => (Math.abs(v - Math.round(v)) < 0.005 ? `€${Math.round(v)}` : `€${v.toFixed(2)}`);
 
 const CSS = `
 .ix-fill{transform-origin:bottom;animation:ix-fill .9s cubic-bezier(.2,.75,.2,1) both}
 @keyframes ix-fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ix-in{animation:ix-in .32s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ix-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .ix-btn{cursor:pointer;transition:background-color .2s ease-out,color .2s ease-out,border-color .2s ease-out}
-.ix-btn:focus-visible,.ix-col:focus-visible,.ix-thumb:focus-visible,.ix-tile:focus-visible,.ix-sel:focus-visible{outline:2px solid #CDDB2D;outline-offset:3px}
+.ix-btn:focus-visible,.ix-col:focus-visible,.ix-thumb:focus-visible,.ix-tile:focus-visible,.ix-sel:focus-visible,.ix-link:focus-visible{outline:2px solid #CDDB2D;outline-offset:3px}
 .ix-col{cursor:pointer;background:none;border:none;padding:0;color:inherit}
-.ix-col .ix-bottle{transition:transform .25s ease-out}
-.ix-col:hover .ix-bottle{transform:translateY(-4px)}
+.ix-col .ix-bottle,.ix-tile .ix-bottle{transition:transform .25s ease-out}
+.ix-col:hover .ix-bottle,.ix-tile:hover .ix-bottle{transform:translateY(-5px)}
+.ix-col .ix-lvl{transition:opacity .25s ease-out}
+.ix-col:hover .ix-lvl{opacity:.85!important}
 .ix-tile{cursor:pointer;transition:border-color .2s ease-out}
-.ix-tile:hover{border-color:rgba(205,219,45,.6)}
+.ix-tile:hover{border-color:rgba(205,219,45,.55)}
+.ix-link{color:#CDDB2D;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ix-link:hover{color:#FFFAEA}
 .ix-scroll{scrollbar-width:none;-webkit-overflow-scrolling:touch}.ix-scroll::-webkit-scrollbar{display:none}
-.ix-duel{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"a b" "m m";column-gap:20px;row-gap:32px;align-items:start}
+.ix-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:32px 16px}
+@media (min-width:768px){.ix-gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){.ix-gal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ix-feat{display:grid;grid-template-columns:1fr;gap:24px}
+@media (min-width:900px){.ix-feat{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px}}
+.ix-facts{display:grid;grid-template-columns:1fr;gap:18px 32px}
+@media (min-width:560px){.ix-facts{grid-template-columns:1fr 1fr}}
+.ix-duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a b" "m m";column-gap:16px;row-gap:32px;align-items:start}
 .ix-da{grid-area:a}.ix-db{grid-area:b}.ix-dm{grid-area:m}
-@media (min-width:1024px){.ix-duel{grid-template-columns:1fr 1.35fr 1fr;grid-template-areas:"a m b";column-gap:40px}}
-@media (prefers-reduced-motion:reduce){.ix-fill{animation:none}.ix-col .ix-bottle{transition:none}.ix-col:hover .ix-bottle{transform:none}}
+@media (min-width:1024px){.ix-duel{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"a m b";column-gap:40px}}
+@media (prefers-reduced-motion:reduce){.ix-fill,.ix-in{animation:none}.ix-col .ix-bottle,.ix-tile .ix-bottle{transition:none}.ix-col:hover .ix-bottle,.ix-tile:hover .ix-bottle{transform:none}}
 `;
 
 type View = "lineup" | "spotlight" | "gallery" | "duel";
@@ -50,62 +65,118 @@ const VIEWS: { id: View; name: string }[] = [
 
 export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; harvest: string; cut: Record<string, string> }) {
   const list = oils.filter((o) => o.harvest === harvest && o.total).sort((a, b) => b.total!.v - a.total!.v);
-  // One scale for the harvest: the highest estimate's upper bound, with headroom.
-  const top = Math.max(...list.map((o) => Math.max(o.total!.v, o.total!.est ? o.total!.high : 0)));
-  const scale = Math.ceil((top * 1.06) / 100) * 100;
+  const scale = Math.ceil((Math.max(...list.map((o) => o.total!.v)) * 1.08) / 100) * 100;
   const lvl = (v: number) => Math.min(100, (v / scale) * 100);
   const mineIdx = Math.max(0, list.findIndex((o) => o.mine));
 
   const [view, setView] = useState<View>("lineup");
   const [sel, setSel] = useState(0);
+  const [open, setOpen] = useState<number | null>(null);
   const [left, setLeft] = useState(0);
   const [right, setRight] = useState(mineIdx || 1);
   const [touchX, setTouchX] = useState<number | null>(null);
+  const openRef = useRef<HTMLLIElement>(null);
   const step = (d: number) => setSel((i) => Math.min(list.length - 1, Math.max(0, i + d)));
-  const fig = (o: BoardOil) => `${o.total!.est ? "~" : ""}${n(o.total!.v)}`;
-  const cmp = (o: BoardOil) => (o.compounds ? `${o.compounds.est ? "~" : ""}${n(o.compounds.v)}` : "not published");
+  const go = (v: View, i?: number) => { if (i !== undefined) setSel(i); setView(v); };
+  const compare = (i: number) => { setLeft(i); if (right === i) setRight(i === 0 ? 1 : 0); setView("duel"); };
+  useEffect(() => { if (open !== null) openRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [open]);
+  // Keep the chosen oil in sight when the shelf scrolls sideways on a phone.
+  const shelfRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { const el = shelfRef.current?.querySelector<HTMLElement>(`[data-i="${sel}"]`); const box = shelfRef.current; if (!el || !box) return; const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.left < b.left || r.right > b.right) box.scrollBy({ left: r.left - b.left - (b.width - r.width) / 2, behavior: "smooth" }); }, [sel, view]);
+
+  const til = (est?: boolean) => (est ? "~" : "");
+  const T = (q: BoardOil) => `${til(q.total!.est)}${n(q.total!.v)}`;
+  const OC = (q: BoardOil) => (q.oleocanthal === null ? null : `${til(q.compounds?.est)}${n(q.oleocanthal)}`);
+  const OA = (q: BoardOil) => (q.oleacein === null ? null : `${til(q.compounds?.est)}${n(q.oleacein)}`);
+  const place = (q: BoardOil) => q.sub.replace(" · ", " from ");
   const o = list[sel];
 
-  const Bottle = (q: BoardOil, h: number | string, extra: React.CSSProperties = {}) => {
+  const Bottle = (q: BoardOil, h: number | string) => {
     const src = cut[q.id] ?? cut[q.slug];
-    const base: React.CSSProperties = { height: h, width: "auto", maxWidth: "100%", display: "block", ...extra };
-    if (src) return <img className="ix-bottle" src={src} alt={`${q.brand} ${q.oil}`} style={{ ...base, objectFit: "contain", objectPosition: "center bottom", filter: "drop-shadow(0 14px 18px rgba(0,0,0,.55))" }} />;
-    return <span className="ix-bottle" role="img" aria-label={`${q.brand} ${q.oil}`} style={{ ...base, aspectRatio: "1 / 3", borderRadius: "40% 40% 8px 8px", background: LEAF }} />;
+    if (src) return <img className="ix-bottle" src={src} alt={`${q.brand} ${q.oil}`} style={{ height: h, width: "auto", maxWidth: "100%", display: "block", objectFit: "contain", objectPosition: "center bottom", filter: "drop-shadow(0 14px 18px rgba(0,0,0,.55))" }} />;
+    return <span className="ix-bottle" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} style={{ height: h, aspectRatio: "1 / 3.1", maxWidth: "100%", display: "block", borderRadius: "38% 38% 10px 10px / 22% 22% 10px 10px", background: LEAF, border: `1px solid ${cr(0.18)}` }} />;
   };
 
-  // The liquid: fills its box from the bottom to the oil's level. Estimates show
-  // their range as a faint band and a dashed surface.
-  const Liquid = (q: BoardOil, opts: { delay?: number; dim?: boolean; radius?: number; outside?: boolean } = {}) => {
-    const { delay = 0, dim = false, radius = 0, outside = false } = opts;
-    const t = q.total!;
-    return (
-      <>
-        <div aria-hidden="true" className="ix-fill absolute left-0 right-0 bottom-0" style={{ height: `${lvl(t.v)}%`, background: LIQUID, opacity: dim ? 0.72 : 1, borderRadius: `0 0 ${radius}px ${radius}px`, animationDelay: `${delay}ms`, transition: "opacity .25s ease-out" }}>
-          <div className="absolute left-0 right-0 top-0" style={{ height: 0, borderTop: `2px ${t.est ? "dashed" : "solid"} ${CREAM}` }} />
-        </div>
-        {t.est && (
-          <div aria-hidden="true" className="absolute" style={{ right: outside ? -13 : 10, width: 8, bottom: `${lvl(t.low)}%`, height: `${lvl(t.high) - lvl(t.low)}%`, borderTop: `2px solid ${cr(0.7)}`, borderBottom: `2px solid ${cr(0.7)}` }}>
-            <div className="absolute top-0 bottom-0" style={{ left: 3, width: 2, background: cr(0.7) }} />
-          </div>
-        )}
-      </>
-    );
+  // The level: a column of light from the bottom of its box to the oil's total.
+  const Level = (q: BoardOil, opts: { delay?: number; dim?: boolean; radius?: number } = {}) => {
+    const { delay = 0, dim = false, radius = 0 } = opts;
+    return <div aria-hidden="true" className="ix-fill ix-lvl absolute left-0 right-0 bottom-0" style={{ height: `${lvl(q.total!.v)}%`, background: LIQUID, opacity: dim ? 0.42 : 1, borderRadius: `${radius}px ${radius}px 0 0`, animationDelay: `${delay}ms` }} />;
   };
 
-  const label: React.CSSProperties = { fontFamily: SG, fontSize: ".95rem", color: SAGE };
+  const label: React.CSSProperties = { fontFamily: SG, fontSize: ".92rem", lineHeight: 1.4, color: SAGE };
+  const body: React.CSSProperties = { fontFamily: SG, fontSize: "1rem", lineHeight: 1.5, color: CREAM };
   const btn = (on: boolean): React.CSSProperties => ({ fontFamily: SG, fontSize: "1rem", fontWeight: 500, minHeight: 44, padding: "0 1.15rem", borderRadius: 999, border: `1px solid ${on ? CREAM : cr(0.22)}`, background: on ? CREAM : "transparent", color: on ? GROUND : CREAM, whiteSpace: "nowrap", flexShrink: 0 });
-  const Name = (q: BoardOil, size: string, color = CREAM) => (
-    <span style={{ fontFamily: UDC, fontSize: size, letterSpacing: "-.02em", lineHeight: 1.05, color }}>
+  const round: React.CSSProperties = { ...btn(false), width: 48, padding: 0, fontSize: "1.5rem", lineHeight: 1 };
+  const Name = (q: BoardOil, size: string) => (
+    <span style={{ fontFamily: UDC, fontSize: size, letterSpacing: "-.02em", lineHeight: 1.05, color: CREAM }}>
       <span style={{ fontWeight: 700 }}>{q.brand}</span> <span style={{ fontWeight: 300 }}>{q.oil}</span>
     </span>
   );
-  const Facts = (q: BoardOil) => (
-    <dl className="grid grid-cols-2 gap-x-8 gap-y-4" style={{ fontFamily: SG }}>
-      <div><dt style={label}>Total polyphenols</dt><dd style={{ fontFamily: UDC, fontWeight: 700, fontSize: "clamp(2rem,3.2vw,2.8rem)", lineHeight: 1, letterSpacing: "-.03em", color: OIL }}>{fig(q)} <span style={{ fontFamily: SG, fontWeight: 400, fontSize: ".95rem", color: SAGE, letterSpacing: 0 }}>mg/kg</span></dd></div>
-      <div><dt style={label}>Oleocanthal and oleacein</dt><dd style={{ fontFamily: UDC, fontWeight: 300, fontSize: q.compounds ? "clamp(2rem,3.2vw,2.8rem)" : "1.2rem", lineHeight: 1, letterSpacing: "-.03em", color: CREAM }}>{cmp(q)}</dd></div>
-      <div><dt style={label}>Measured by</dt><dd style={{ fontSize: "1rem", color: CREAM }}>{q.method}{q.total!.est ? ", estimated on IOC Method 2" : ""}</dd></div>
-      <div><dt style={label}>Lab</dt><dd style={{ fontSize: "1rem", color: CREAM }}>{q.lab ?? "not named"}</dd></div>
-    </dl>
+  const Big = (v: string | null, size: string, color = CREAM) => (
+    <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: v ? size : "1.1rem", lineHeight: 1, letterSpacing: "-.03em", color: v ? color : SAGE, fontVariantNumeric: "tabular-nums" }}>{v ?? "Not published"}</span>
+  );
+
+  // Everything we hold on one oil. Used by every view.
+  const Sheet = (q: BoardOil, i: number, actions: { spotlight?: boolean; close?: () => void } = {}) => {
+    const t = q.total!;
+    const report = q.reportStatus === "viewable" ? <a className="ix-link" href={q.reportHref} target="_blank" rel="noopener">View the lab report</a> : q.reportStatus === "pending" ? "Report not yet published" : "No report published";
+    const ships = q.regions.length ? q.regions.map((r) => REGIONS[r] ?? r).join(", ") : q.availability ?? "Not stated";
+    return (
+      <div>
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p style={label}>Rank {i + 1} of {list.length}, {harvest} harvest</p>
+            <h2 className="mt-1">{Name(q, "clamp(1.7rem,3vw,2.6rem)")}</h2>
+            <p className="mt-1" style={{ ...label, fontSize: "1rem" }}>{place(q)}</p>
+          </div>
+          {actions.close && <button type="button" className="ix-btn" onClick={actions.close} aria-label="Close" style={round}>×</button>}
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-end gap-x-10 gap-y-5">
+          <div>
+            <p style={label}>Total polyphenols, mg/kg</p>
+            <p className="mt-1">{Big(T(q), "clamp(3rem,5.4vw,4.6rem)", LIME)}</p>
+          </div>
+          <div>
+            <p style={label}>Oleocanthal, mg/kg</p>
+            <p className="mt-1">{Big(OC(q), "clamp(1.8rem,2.8vw,2.4rem)")}</p>
+          </div>
+          <div>
+            <p style={label}>Oleacein, mg/kg</p>
+            <p className="mt-1">{Big(OA(q), "clamp(1.8rem,2.8vw,2.4rem)")}</p>
+          </div>
+        </div>
+        <p className="mt-4" style={{ ...label, maxWidth: "62ch" }}>
+          {t.est
+            ? <>Estimated on IOC Method 2 from the {q.pTotal !== null ? `${n(q.pTotal)} mg/kg` : "figure"} its lab printed by {q.pTotalMethod}. Likely between {n(t.low)} and {n(t.high)}.</>
+            : <>Measured by {q.pTotalMethod}.</>}
+        </p>
+
+        <dl className="ix-facts mt-7 pt-6" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
+          <div><dt style={label}>Lab method</dt><dd className="mt-1" style={body}>{q.method}</dd></div>
+          <div><dt style={label}>Lab</dt><dd className="mt-1" style={body}>{q.lab ?? "Not named"}</dd></div>
+          <div><dt style={label}>Lab report</dt><dd className="mt-1" style={body}>{report}</dd></div>
+          <div><dt style={label}>Price</dt><dd className="mt-1" style={body}>{q.price ?? "Not listed"}{q.priceEur500 !== null && q.price && !q.price.includes("500") ? `, ${eur(q.priceEur500)} for 500 ml` : ""}</dd></div>
+          <div><dt style={label}>Ships to</dt><dd className="mt-1" style={body}>{ships}</dd></div>
+          <div><dt style={label}>Producer</dt><dd className="mt-1" style={body}><a className="ix-link" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a></dd></div>
+        </dl>
+        {q.note && <p className="mt-6" style={{ ...label, fontSize: "1rem", lineHeight: 1.55, maxWidth: "68ch" }}>{q.note}</p>}
+
+        <div className="mt-7 flex flex-wrap gap-2">
+          {actions.spotlight && <button type="button" className="ix-btn" onClick={() => go("spotlight", i)} style={btn(false)}>Show in spotlight</button>}
+          <button type="button" className="ix-btn" onClick={() => compare(i)} style={btn(false)}>Compare with another oil</button>
+        </div>
+      </div>
+    );
+  };
+
+  // A box filled to the oil's level, with its bottle standing in it.
+  const Box = (q: BoardOil, i: number, h: string, delay = 0) => (
+    <div className="relative overflow-hidden" style={{ height: h, borderRadius: 24, border: `1px solid ${cr(0.12)}`, background: GROUND }}>
+      {Level(q, { delay })}
+      <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 12, top: "10%" }}>{Bottle(q, "100%")}</span>
+      <span className="absolute" style={{ left: 16, top: 12, fontFamily: UDC, fontWeight: 700, fontSize: "1.6rem", color: CREAM }}>{i + 1}</span>
+    </div>
   );
 
   return (
@@ -116,7 +187,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
         <div>
           <h1 style={{ color: CREAM, fontFamily: UDC, fontWeight: 300, fontSize: "clamp(2.1rem,4.4vw,3.8rem)", lineHeight: 1, letterSpacing: "-.035em", maxWidth: "18ch" }}>Olive oils ranked by polyphenols, {harvest} harvest</h1>
           <p className="mt-4" style={{ fontFamily: SG, fontSize: "1.05rem", lineHeight: 1.6, color: SAGE, maxWidth: "62ch" }}>
-            {list.length} oils with a published lab result, filled to their level in mg/kg. A dashed surface marks an estimate from the lab's own method; the bracket beside it shows its range.
+            {list.length} oils with a published lab result, ranked by total polyphenols in mg/kg. A figure marked ~ is estimated on IOC Method 2 from the method its lab used.
           </p>
         </div>
         <div role="tablist" aria-label="View" className="ix-scroll flex gap-2 overflow-x-auto max-w-full">
@@ -124,156 +195,158 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
         </div>
       </div>
 
-      {/* ── Lineup ── */}
-      {view === "lineup" && (
-        <div className="mt-10">
-          <div className="ix-scroll overflow-x-auto pb-2">
-            <div style={{ minWidth: list.length * 88 }}>
-              <div className="flex" style={{ height: "clamp(440px,52vw,560px)", borderBottom: `2px solid ${cr(0.5)}` }}>
-                {list.map((q, i) => {
-                  const on = i === sel;
-                  return (
-                    <button key={q.id} type="button" className="ix-col relative flex-1 h-full" style={{ minWidth: 88 }} onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} aria-pressed={on} aria-label={`${i + 1}. ${q.brand} ${q.oil}, ${fig(q)} mg/kg`}>
-                      <div className="absolute" style={{ left: "16%", right: "16%", top: 0, bottom: 0 }}>{Liquid(q, { delay: i * 45, dim: !on, radius: 3, outside: true })}</div>
-                      <span className="absolute left-0 right-0 text-center" style={{ bottom: `calc(${lvl(q.total!.v)}% + 8px)`, fontFamily: UDC, fontWeight: on ? 700 : 300, fontSize: on ? "1.45rem" : "1.1rem", letterSpacing: "-.02em", color: on ? OIL : CREAM, fontVariantNumeric: "tabular-nums", transition: "color .2s ease-out" }}>{fig(q)}</span>
-                      <span className="absolute left-0 right-0 bottom-0 flex justify-center">{Bottle(q, "clamp(130px,17vw,188px)")}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="flex">
-                {list.map((q, i) => (
-                  <div key={q.id} className="flex-1 text-center px-1 pt-3" style={{ minWidth: 88 }}>
-                    <span className="block" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.1rem", color: i === sel ? OIL : SAGE }}>{i + 1}</span>
-                    <span className="block mt-1" style={{ fontFamily: SG, fontSize: ".8rem", lineHeight: 1.25, color: i === sel ? CREAM : SAGE }}>{q.brand}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-[1fr_1.3fr] gap-x-12 gap-y-6 items-end">
-            <div>
-              <p style={label}>Rank {sel + 1} of {list.length}</p>
-              <p className="mt-1">{Name(o, "clamp(1.8rem,3vw,2.6rem)")}</p>
-              <p className="mt-2" style={{ fontFamily: SG, fontSize: "1rem", color: SAGE }}>{o.sub.replace(" · ", " from ")}</p>
-            </div>
-            {Facts(o)}
-          </div>
-        </div>
-      )}
-
-      {/* ── Spotlight ── */}
-      {view === "spotlight" && (() => {
-        const t = o.total!;
-        const high = lvl(t.v) > 58;
-        return (
+      <div key={view} className="ix-in">
+        {/* ── Lineup ── */}
+        {view === "lineup" && (
           <div className="mt-10">
-            <div className="relative overflow-hidden" style={{ height: "clamp(540px,64vw,700px)", borderRadius: 28, background: `radial-gradient(70% 60% at 62% 40%, ${LEAF} 0%, ${GROUND} 75%)` }}
+            <div ref={shelfRef} className="ix-scroll overflow-x-auto pb-2">
+              <div role="listbox" aria-label="Oils" style={{ minWidth: list.length * 88 }}
+                onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } }}>
+                <div className="flex" style={{ height: "clamp(420px,50vw,540px)", borderBottom: `2px solid ${cr(0.4)}` }}>
+                  {list.map((q, i) => {
+                    const on = i === sel;
+                    return (
+                      <button key={q.id} type="button" data-i={i} role="option" aria-selected={on} tabIndex={on ? 0 : -1} className="ix-col relative flex-1 h-full" style={{ minWidth: 88 }} onClick={() => setSel(i)} aria-label={`${i + 1}. ${q.brand} ${q.oil}, ${T(q)} mg/kg`}>
+                        <div className="absolute" style={{ left: "14%", right: "14%", top: 0, bottom: 0 }}>{Level(q, { delay: i * 45, dim: !on, radius: 14 })}</div>
+                        <span className="absolute left-0 right-0 text-center" style={{ bottom: `calc(${lvl(q.total!.v)}% + 8px)`, fontFamily: UDC, fontWeight: on ? 700 : 300, fontSize: on ? "1.45rem" : "1.1rem", letterSpacing: "-.02em", color: on ? LIME : CREAM, fontVariantNumeric: "tabular-nums", transition: "color .2s ease-out" }}>{T(q)}</span>
+                        <span className="absolute left-0 right-0 bottom-0 flex justify-center" style={{ paddingBottom: 6 }}>{Bottle(q, "clamp(128px,16vw,184px)")}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="flex">
+                  {list.map((q, i) => (
+                    <button key={q.id} type="button" tabIndex={-1} onClick={() => setSel(i)} className="ix-col flex-1 text-center px-1 pt-3 pb-1" style={{ minWidth: 88 }}>
+                      <span className="block" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.1rem", color: i === sel ? LIME : SAGE }}>{i + 1}</span>
+                      <span className="block mt-1" style={{ fontFamily: SG, fontSize: ".8rem", lineHeight: 1.25, color: i === sel ? CREAM : SAGE, overflowWrap: "anywhere", hyphens: "auto" }}>{q.brand}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div key={o.id} className="ix-in mt-8" style={{ borderRadius: 28, background: `linear-gradient(180deg, ${LEAF} 0%, rgba(27,66,41,.35) 100%)`, border: `1px solid ${cr(0.1)}`, padding: "clamp(20px,3vw,40px)" }}>
+              <div className="flex justify-end gap-2 mb-2">
+                <button type="button" className="ix-btn" onClick={() => step(-1)} disabled={sel === 0} aria-label="Previous oil" style={{ ...round, opacity: sel === 0 ? 0.35 : 1 }}>‹</button>
+                <button type="button" className="ix-btn" onClick={() => step(1)} disabled={sel === list.length - 1} aria-label="Next oil" style={{ ...round, opacity: sel === list.length - 1 ? 0.35 : 1 }}>›</button>
+              </div>
+              {Sheet(o, sel, { spotlight: true })}
+            </div>
+          </div>
+        )}
+
+        {/* ── Spotlight ── */}
+        {view === "spotlight" && (
+          <div className="mt-10">
+            <div className="ix-feat" style={{ borderRadius: 28, background: `linear-gradient(160deg, ${LEAF} 0%, ${GROUND} 70%)`, border: `1px solid ${cr(0.1)}`, padding: "clamp(16px,2.4vw,32px)" }}
               onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
               onTouchEnd={(e) => { if (touchX === null) return; const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); setTouchX(null); }}>
-              <div key={`l-${o.id}`} className="absolute inset-0">{Liquid(o)}</div>
-              <span key={`f-${o.id}`} aria-hidden="true" className="absolute select-none" style={{ left: "clamp(18px,3vw,40px)", bottom: high ? `calc(${lvl(t.v)}% - clamp(5.2rem,12vw,9.8rem))` : `calc(${lvl(t.v)}% + 10px)`, fontFamily: UDC, fontWeight: 700, fontSize: "clamp(5rem,12vw,10rem)", lineHeight: 0.9, letterSpacing: "-.05em", color: high ? GROUND : OIL, fontVariantNumeric: "tabular-nums" }}>{fig(o)}</span>
-              <div key={o.id} className="absolute flex justify-center items-end" style={{ right: "clamp(8px,6vw,90px)", bottom: 0, height: "84%", width: "min(44%, 330px)" }}>{Bottle(o, "100%")}</div>
-              <div className="absolute" style={{ left: "clamp(18px,3vw,40px)", top: "clamp(18px,3vw,36px)", maxWidth: "min(52%, 30rem)" }}>
-                <p style={label}>Rank {sel + 1} of {list.length}</p>
-                <h2 className="mt-1" style={{ color: CREAM }}>{Name(o, "clamp(1.6rem,3.2vw,2.8rem)")}</h2>
-                <p className="mt-2" style={{ fontFamily: SG, fontSize: "1rem", color: SAGE }}>{o.sub.replace(" · ", " from ")}</p>
-              </div>
-              <div className="absolute flex gap-2" style={{ right: 16, top: 16 }}>
-                <button type="button" className="ix-btn" onClick={() => step(-1)} disabled={sel === 0} aria-label="Previous oil" style={{ ...btn(false), width: 48, padding: 0, fontSize: "1.5rem", background: GROUND, opacity: sel === 0 ? 0.35 : 1 }}>‹</button>
-                <button type="button" className="ix-btn" onClick={() => step(1)} disabled={sel === list.length - 1} aria-label="Next oil" style={{ ...btn(false), width: 48, padding: 0, fontSize: "1.5rem", background: GROUND, opacity: sel === list.length - 1 ? 0.35 : 1 }}>›</button>
+              <div key={`b-${o.id}`} className="ix-in">{Box(o, sel, "clamp(380px,46vw,600px)")}</div>
+              <div key={`s-${o.id}`} className="ix-in min-w-0">
+                <div className="flex justify-end gap-2 mb-2">
+                  <button type="button" className="ix-btn" onClick={() => step(-1)} disabled={sel === 0} aria-label="Previous oil" style={{ ...round, opacity: sel === 0 ? 0.35 : 1 }}>‹</button>
+                  <button type="button" className="ix-btn" onClick={() => step(1)} disabled={sel === list.length - 1} aria-label="Next oil" style={{ ...round, opacity: sel === list.length - 1 ? 0.35 : 1 }}>›</button>
+                </div>
+                {Sheet(o, sel)}
               </div>
             </div>
-            <p className="mt-5" style={{ fontFamily: SG, fontSize: "1.05rem", lineHeight: 1.6, color: CREAM, maxWidth: "64ch" }}>
-                  {t.est ? <>About {n(t.v)} mg/kg on IOC Method 2, estimated from the {o.pTotal !== null ? n(o.pTotal) : ""} mg/kg its lab printed by {o.pTotalMethod}. Likely between {n(t.low)} and {n(t.high)}.</> : <>{n(t.v)} mg/kg, measured by {o.pTotalMethod}.</>}
-                  {o.compounds ? <> Oleocanthal and oleacein: {cmp(o)} mg/kg.</> : null}
-                </p>
             <div className="ix-scroll mt-6 flex gap-2 overflow-x-auto pb-1">
               {list.map((q, i) => (
                 <button key={q.id} type="button" className="ix-thumb relative flex-shrink-0 overflow-hidden" onClick={() => setSel(i)} aria-pressed={i === sel} aria-label={`${i + 1}. ${q.brand} ${q.oil}`}
-                  style={{ width: 86, height: 128, borderRadius: 16, border: `1.5px solid ${i === sel ? OIL : cr(0.14)}`, background: GROUND, cursor: "pointer", padding: 0 }}>
-                  {Liquid(q, { delay: i * 30, dim: i !== sel })}
+                  style={{ width: 86, height: 128, borderRadius: 16, border: `1.5px solid ${i === sel ? LIME : cr(0.14)}`, background: GROUND, cursor: "pointer", padding: 0 }}>
+                  {Level(q, { delay: i * 30, dim: i !== sel })}
                   <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 6, top: 24 }}>{Bottle(q, "100%")}</span>
-                  <span className="absolute" style={{ left: 8, top: 4, fontFamily: UDC, fontWeight: 700, fontSize: ".95rem", color: i === sel ? OIL : CREAM }}>{i + 1}</span>
+                  <span className="absolute" style={{ left: 8, top: 4, fontFamily: UDC, fontWeight: 700, fontSize: ".95rem", color: i === sel ? LIME : CREAM }}>{i + 1}</span>
                 </button>
               ))}
             </div>
           </div>
-        );
-      })()}
+        )}
 
-      {/* ── Gallery ── */}
-      {view === "gallery" && (
-        <ol className="list-none p-0 mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8">
-          {list.map((q, i) => (
-            <li key={q.id}>
-              <button type="button" className="ix-tile block w-full text-left relative overflow-hidden" onClick={() => { setSel(i); setView("spotlight"); }} aria-label={`${i + 1}. ${q.brand} ${q.oil}, ${fig(q)} mg/kg. Open in spotlight`}
-                style={{ aspectRatio: "3 / 4", borderRadius: 22, border: `1px solid ${cr(0.12)}`, background: GROUND, padding: 0 }}>
-                {Liquid(q, { delay: i * 40 })}
-                <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 10, top: "14%" }}>{Bottle(q, "100%")}</span>
-                <span className="absolute" style={{ left: 14, top: 10, fontFamily: UDC, fontWeight: 700, fontSize: "1.6rem", color: CREAM }}>{i + 1}</span>
-              </button>
-              <p className="mt-3">{Name(q, "clamp(1.02rem,1.3vw,1.2rem)")}</p>
-              <p className="mt-1" style={{ fontFamily: SG, fontSize: ".88rem", color: SAGE }}>{q.country}</p>
-              <p className="mt-2" style={{ fontVariantNumeric: "tabular-nums" }}><span style={{ fontFamily: UDC, fontWeight: 700, fontSize: "clamp(1.5rem,2.2vw,1.9rem)", letterSpacing: "-.03em", color: OIL }}>{fig(q)}</span> <span style={{ fontFamily: SG, fontSize: ".88rem", color: SAGE }}>mg/kg</span></p>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      {/* ── Head to head ── */}
-      {view === "duel" && (() => {
-        const a = list[left], b = list[right];
-        const rows: { k: string; av: number | null; bv: number | null; show: (q: BoardOil) => string; low?: boolean }[] = [
-          { k: "Total polyphenols, mg/kg", av: a.total!.v, bv: b.total!.v, show: fig },
-          { k: "Oleocanthal and oleacein, mg/kg", av: a.compounds?.v ?? null, bv: b.compounds?.v ?? null, show: (q) => (q.compounds ? cmp(q) : "–") },
-          { k: "Price for 500 ml", av: a.priceEur500, bv: b.priceEur500, show: (q) => (q.priceEur500 === null ? "–" : eur(q.priceEur500)), low: true },
-          { k: "Price per 100 mg of the two compounds", av: a.value, bv: b.value, show: (q) => (q.value === null ? "–" : eur(q.value)), low: true },
-        ];
-        const tank = (q: BoardOil, i: number, set: (v: number) => void, side: string) => (
-          <div className="min-w-0">
-            <div className="relative overflow-hidden" style={{ height: "clamp(300px,40vw,460px)", borderRadius: 22, border: `1px solid ${cr(0.12)}`, background: GROUND }}>
-              {Liquid(q)}
-              <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 10, top: "12%" }}>{Bottle(q, "100%")}</span>
-              <span className="absolute" style={{ left: 14, top: 10, fontFamily: UDC, fontWeight: 700, fontSize: "1.5rem" }}>{i + 1}</span>
-            </div>
-            <label className="block mt-4">
-              <span className="sr-only">Oil on the {side}</span>
-              <select className="ix-sel w-full" value={i} onChange={(e) => set(Number(e.target.value))} style={{ fontFamily: SG, fontSize: "1rem", fontWeight: 500, minHeight: 44, color: GROUND, background: CREAM, border: "none", borderRadius: 999, padding: "0 1rem", cursor: "pointer" }}>
-                {list.map((x, j) => <option key={x.id} value={j}>{j + 1}. {x.brand} {x.oil}</option>)}
-              </select>
-            </label>
-            <p className="mt-3" style={{ fontFamily: SG, fontSize: ".92rem", lineHeight: 1.5, color: SAGE }}>{q.method}<br />{q.lab ?? "lab not named"}</p>
-          </div>
-        );
-        return (
-          <div className="ix-duel mt-10">
-            <div className="ix-da">{tank(a, left, setLeft, "left")}</div>
-            <div className="ix-dm lg:pt-6">
-              <p className="grid grid-cols-2 gap-6 mb-6">
-                <span className="text-right">{Name(a, "clamp(1.1rem,1.8vw,1.5rem)")}</span>
-                <span>{Name(b, "clamp(1.1rem,1.8vw,1.5rem)")}</span>
-              </p>
-              {rows.map((r) => {
-                const both = r.av !== null && r.bv !== null && r.av !== r.bv;
-                const aw = both && (r.low ? r.av! < r.bv! : r.av! > r.bv!);
-                const bw = both && !aw;
-                const cell = (v: string, win: boolean, align: "right" | "left") => (
-                  <span style={{ textAlign: align, fontFamily: UDC, fontWeight: win ? 700 : 300, fontSize: "clamp(1.4rem,2.6vw,2.2rem)", letterSpacing: "-.03em", lineHeight: 1, color: win ? OIL : CREAM, fontVariantNumeric: "tabular-nums" }}>{v}</span>
-                );
-                return (
-                  <div key={r.k} className="py-4" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
-                    <p className="text-center mb-2" style={{ fontFamily: SG, fontSize: ".9rem", color: SAGE }}>{r.k}</p>
-                    <div className="grid grid-cols-2 gap-6">{cell(r.show(a), aw, "right")}{cell(r.show(b), bw, "left")}</div>
+        {/* ── Gallery ── */}
+        {view === "gallery" && (
+          <ol className="ix-gal list-none p-0 mt-10">
+            {list.flatMap((q, i) => {
+              const on = open === i;
+              const tile = (
+                <li key={q.id}>
+                  <button type="button" className="ix-tile block w-full text-left relative overflow-hidden" onClick={() => setOpen(on ? null : i)} aria-expanded={on} aria-label={`${i + 1}. ${q.brand} ${q.oil}, ${T(q)} mg/kg`}
+                    style={{ aspectRatio: "3 / 4", borderRadius: 22, border: `1.5px solid ${on ? LIME : cr(0.12)}`, background: GROUND, padding: 0 }}>
+                    {Level(q, { delay: i * 40, dim: open !== null && !on })}
+                    <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 10, top: "14%" }}>{Bottle(q, "100%")}</span>
+                    <span className="absolute" style={{ left: 14, top: 10, fontFamily: UDC, fontWeight: 700, fontSize: "1.6rem", color: on ? LIME : CREAM }}>{i + 1}</span>
+                  </button>
+                  <p className="mt-3">{Name(q, "clamp(1.02rem,1.3vw,1.2rem)")}</p>
+                  <p className="mt-1" style={{ fontFamily: SG, fontSize: ".88rem", color: SAGE }}>{q.country}</p>
+                  <p className="mt-2" style={{ fontVariantNumeric: "tabular-nums" }}><span style={{ fontFamily: UDC, fontWeight: 700, fontSize: "clamp(1.5rem,2.2vw,1.9rem)", letterSpacing: "-.03em", color: LIME }}>{T(q)}</span> <span style={{ fontFamily: SG, fontSize: ".88rem", color: SAGE }}>mg/kg</span></p>
+                  <p className="mt-1" style={{ fontFamily: SG, fontSize: ".85rem", lineHeight: 1.45, color: SAGE }}>Oleocanthal {OC(q) ?? "not published"}<br />Oleacein {OA(q) ?? "not published"}</p>
+                </li>
+              );
+              if (!on) return [tile];
+              // The open oil spans the full row right after its tile; dense
+              // flow lets the tiles that follow fill the rest of that row.
+              return [tile, (
+                <li key={`open-${q.id}`} ref={openRef} className="ix-in" style={{ gridColumn: "1 / -1", borderRadius: 28, background: `linear-gradient(160deg, ${LEAF} 0%, ${GROUND} 75%)`, border: `1px solid ${cr(0.12)}`, padding: "clamp(16px,2.4vw,32px)" }}>
+                  <div className="ix-feat">
+                    {Box(q, i, "clamp(340px,40vw,520px)")}
+                    <div className="min-w-0">{Sheet(q, i, { spotlight: true, close: () => setOpen(null) })}</div>
                   </div>
-                );
-              })}
-              <p className="pt-4" style={{ fontFamily: SG, fontSize: ".88rem", lineHeight: 1.55, color: SAGE, borderTop: `1px solid ${cr(0.14)}` }}>Both tanks use the same scale, so the levels compare directly. The better figure on each row is lit.</p>
+                </li>
+              )];
+            })}
+          </ol>
+        )}
+
+        {/* ── Head to head ── */}
+        {view === "duel" && (() => {
+          const a = list[left], b = list[right];
+          const rows: { k: string; av: number | null; bv: number | null; show: (q: BoardOil) => string; low?: boolean }[] = [
+            { k: "Total polyphenols, mg/kg", av: a.total!.v, bv: b.total!.v, show: T },
+            { k: "Oleocanthal, mg/kg", av: a.oleocanthal, bv: b.oleocanthal, show: (q) => OC(q) ?? "–" },
+            { k: "Oleacein, mg/kg", av: a.oleacein, bv: b.oleacein, show: (q) => OA(q) ?? "–" },
+            { k: "Price for 500 ml", av: a.priceEur500, bv: b.priceEur500, show: (q) => (q.priceEur500 === null ? "–" : eur(q.priceEur500)), low: true },
+          ];
+          const tank = (q: BoardOil, i: number, set: (v: number) => void, side: string) => (
+            <div className="min-w-0">
+              <div key={q.id} className="ix-in">{Box(q, i, "clamp(300px,40vw,460px)")}</div>
+              <label className="block mt-4">
+                <span className="sr-only">Oil on the {side}</span>
+                <select className="ix-sel w-full" value={i} onChange={(e) => set(Number(e.target.value))} style={{ fontFamily: SG, fontSize: ".95rem", fontWeight: 500, minHeight: 44, color: GROUND, background: CREAM, border: "none", borderRadius: 999, padding: "0 .9rem", cursor: "pointer", textOverflow: "ellipsis" }}>
+                  {list.map((x, j) => <option key={x.id} value={j}>{j + 1}. {x.brand} {x.oil}</option>)}
+                </select>
+              </label>
+              <p className="mt-3" style={{ fontFamily: SG, fontSize: ".92rem", lineHeight: 1.5, color: SAGE }}>{q.method}<br />{q.lab ?? "Lab not named"}</p>
+              <button type="button" className="ix-btn mt-3" onClick={() => go("spotlight", i)} style={{ ...btn(false), whiteSpace: "normal", maxWidth: "100%" }}>Show in spotlight</button>
             </div>
-            <div className="ix-db">{tank(b, right, setRight, "right")}</div>
-          </div>
-        );
-      })()}
+          );
+          return (
+            <div className="ix-duel mt-10">
+              <div className="ix-da">{tank(a, left, setLeft, "left")}</div>
+              <div className="ix-dm lg:pt-2">
+                <p className="grid grid-cols-2 gap-6 mb-6">
+                  <span className="text-right">{Name(a, "clamp(1.1rem,1.8vw,1.5rem)")}</span>
+                  <span>{Name(b, "clamp(1.1rem,1.8vw,1.5rem)")}</span>
+                </p>
+                {rows.map((r) => {
+                  const both = r.av !== null && r.bv !== null && r.av !== r.bv;
+                  const aw = both && (r.low ? r.av! < r.bv! : r.av! > r.bv!);
+                  const bw = both && !aw;
+                  const cell = (v: string, win: boolean, align: "right" | "left") => (
+                    <span style={{ textAlign: align, fontFamily: UDC, fontWeight: win ? 700 : 300, fontSize: "clamp(1.4rem,2.6vw,2.2rem)", letterSpacing: "-.03em", lineHeight: 1, color: win ? LIME : CREAM, fontVariantNumeric: "tabular-nums" }}>{v}</span>
+                  );
+                  return (
+                    <div key={r.k} className="py-4" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
+                      <p className="text-center mb-2" style={{ fontFamily: SG, fontSize: ".9rem", color: SAGE }}>{r.k}</p>
+                      <div className="grid grid-cols-2 gap-6">{cell(r.show(a), aw, "right")}{cell(r.show(b), bw, "left")}</div>
+                    </div>
+                  );
+                })}
+                <p className="pt-4" style={{ fontFamily: SG, fontSize: ".88rem", lineHeight: 1.55, color: SAGE, borderTop: `1px solid ${cr(0.14)}` }}>Both boxes use the same scale, so the levels compare directly. On each row the higher figure is lit, or the lower price.</p>
+              </div>
+              <div className="ix-db">{tank(b, right, setRight, "right")}</div>
+            </div>
+          );
+        })()}
+      </div>
     </div>
   );
 }
