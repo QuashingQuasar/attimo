@@ -18,7 +18,7 @@ const page = await buildBoardPage();
 const dir = path.join(process.cwd(), "public/images/index/cut");
 const cut: Record<string, string> = {};
 if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (f.endsWith(".webp")) cut[f.replace(/\.webp$/, "")] = `/images/index/cut/${f}`;
-const INK = "#10221B", PAPER = "#FFFAEA";
+const INK = "#0E1C15", PAPER = "#FFFAEA";
 ---
 
 <BaseLayout title="Polyphenol Index: four mockups" description="Four mockups of the Polyphenol Index." canonical="https://attimo-oil.com/prototype/polyphenol-index-mocks" bodyStyle={`background-color: ${INK};`} noIndex={true} htmlLang="en" announceTier2={t.announce.freeShipping2} announceTier3={t.announce.freeShipping3}>
