@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { BoardOil } from "./IndexGallery";
 import IndexDeck from "./IndexDeck";
+import { bottleField } from "@/lib/indexBottleFields";
 
 // Four mockups of the Polyphenol Index on real data for one harvest, ranked on
 // total polyphenols (stated on IOC Method 2, estimated where the lab used
@@ -23,7 +24,6 @@ const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-se
 const cr = (a: number) => `rgba(255,250,234,${a})`;
 const LIQUID = "#4C8A3F";
 const PANEL = "#152D20";
-const STUDIO = "#C3C8B0"; // light ground behind every bottle photo
 const REGIONS: Record<string, string> = { EU: "Europe", UK: "United Kingdom", US: "United States" };
 const n = (v: number) => Math.round(v).toLocaleString("en-US");
 const eur = (v: number) => (Math.abs(v - Math.round(v)) < 0.005 ? `€${Math.round(v)}` : `€${v.toFixed(2)}`);
@@ -176,7 +176,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
 
   // A box filled to the oil's level, with its bottle standing in it.
   const Box = (q: BoardOil, i: number, h: string, delay = 0) => (
-    <div className="relative overflow-hidden" style={{ height: h, borderRadius: 24, border: `1px solid ${cr(0.12)}`, background: STUDIO }}>
+    <div className="relative overflow-hidden" style={{ height: h, borderRadius: 24, border: `1px solid ${cr(0.12)}`, background: bottleField(q.id, q.slug) }}>
       {Level(q, { delay })}
       <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 12, top: "10%" }}>{Bottle(q, "100%")}</span>
       <span className="absolute" style={{ left: 16, top: 12, fontFamily: SG, fontWeight: 700, fontSize: "1.6rem", color: GROUND }}>{i + 1}</span>
@@ -185,7 +185,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
 
   // The chosen oil's bottle on its own, large and whole, with its rank.
   const Photo = (q: BoardOil, i: number, h: string) => (
-    <div className="relative overflow-hidden" style={{ height: "100%", minHeight: h, borderRadius: 22, background: STUDIO }}>
+    <div className="relative overflow-hidden" style={{ height: "100%", minHeight: h, borderRadius: 22, background: bottleField(q.id, q.slug) }}>
       <span aria-hidden="true" className="absolute" style={{ left: "26%", right: "26%", bottom: 18, height: 16, borderRadius: "50%", background: "rgba(14,28,21,.28)", filter: "blur(8px)" }} />
       <span className="absolute left-0 right-0 flex justify-center" style={{ top: "9%", bottom: 22 }}>{Bottle(q, "100%")}</span>
       <span className="absolute flex items-baseline gap-1.5" style={{ left: 18, top: 14, fontFamily: SG, fontVariantNumeric: "tabular-nums" }}>
@@ -274,7 +274,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
             <div className="ix-scroll mt-6 flex gap-2 overflow-x-auto pb-1">
               {list.map((q, i) => (
                 <button key={q.id} type="button" className="ix-thumb relative flex-shrink-0 overflow-hidden" onClick={() => setSel(i)} aria-pressed={i === sel} aria-label={`${i + 1}. ${q.brand} ${q.oil}`}
-                  style={{ width: 86, height: 128, borderRadius: 16, border: `1.5px solid ${i === sel ? LIME : cr(0.14)}`, background: STUDIO, cursor: "pointer", padding: 0 }}>
+                  style={{ width: 86, height: 128, borderRadius: 16, border: `1.5px solid ${i === sel ? LIME : cr(0.14)}`, background: bottleField(q.id, q.slug), cursor: "pointer", padding: 0 }}>
                   {Level(q, { delay: i * 30, dim: i !== sel })}
                   <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 6, top: 24 }}>{Bottle(q, "100%")}</span>
                   <span className="absolute" style={{ left: 8, top: 4, fontFamily: SG, fontWeight: 700, fontSize: ".95rem", color: GROUND }}>{i + 1}</span>
@@ -292,7 +292,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
               const tile = (
                 <li key={q.id}>
                   <button type="button" className="ix-tile block w-full text-left relative overflow-hidden" onClick={() => setOpen(on ? null : i)} aria-expanded={on} aria-label={`${i + 1}. ${q.brand} ${q.oil}, ${T(q)} mg/kg`}
-                    style={{ aspectRatio: "3 / 4", borderRadius: 22, border: `1.5px solid ${on ? LIME : cr(0.12)}`, background: STUDIO, padding: 0 }}>
+                    style={{ aspectRatio: "3 / 4", borderRadius: 22, border: `1.5px solid ${on ? LIME : cr(0.12)}`, background: bottleField(q.id, q.slug), padding: 0 }}>
                     {Level(q, { delay: i * 40, dim: open !== null && !on })}
                     <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 10, top: "14%" }}>{Bottle(q, "100%")}</span>
                     <span className="absolute" style={{ left: 14, top: 10, fontFamily: SG, fontWeight: 700, fontSize: "1.6rem", color: GROUND }}>{i + 1}</span>

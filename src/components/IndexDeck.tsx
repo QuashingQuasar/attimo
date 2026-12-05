@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { BoardOil } from "./IndexGallery";
+import { bottleField } from "@/lib/indexBottleFields";
 
 // The Polyphenol Index as a hand of cards: a cover-flow deck you flip through,
 // one card per oil, grouped by harvest (newest first, ranked on total
@@ -72,7 +73,7 @@ const CSS = `
    what it is called and where it comes from, how much it holds, and how that figure was measured. */
 .dk-front{padding:10px;gap:0}
 .dk-photo{position:relative;flex:none;height:228px;border-radius:15px;overflow:hidden;
-  background:#C3C8B0;
+  background:var(--field,#C3C8B0);
   }
 .dk-photo::after{content:"";position:absolute;left:28%;right:28%;bottom:12px;height:12px;border-radius:50%;background:rgba(14,28,21,.28);filter:blur(6px)}
 .dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:176px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(14,28,21,.3))}
@@ -622,7 +623,7 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
         <button type="button" className="dk-nav dk-prev" aria-label="Previous oil"><span aria-hidden="true">‹</span></button>
                 <div className="dk-deck">
           {deck.map((c) => (
-            <article key={c.q.id} className={`dk-card${c.q.reportStatus === "viewable" ? "" : " soon"}`} style={{ ["--rc" as string]: groups[c.group].colour }}
+            <article key={c.q.id} className={`dk-card${c.q.reportStatus === "viewable" ? "" : " soon"}`} style={{ ["--rc" as string]: groups[c.group].colour, ["--field" as string]: bottleField(c.q.id, c.q.slug) }}
               aria-label={`${c.rank}. ${c.q.brand} ${c.q.oil}, ${groups[c.group].key} harvest`}>
               <div className="dk-tilt">
                 <div className="dk-inner">{Front(c)}{Back(c)}</div>
