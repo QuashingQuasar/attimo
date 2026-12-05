@@ -56,8 +56,12 @@ export const FACE_CSS = `
 .dk-figs{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;border-top:1px solid rgba(255,250,234,.14);padding-top:12px}
 .dk-figs dd{margin:0}
 .dk-lab{display:block;font-size:.8rem;line-height:1.2;color:${SAGE}}
-.dk-total{grid-column:1/-1}
-.dk-total dd > b{display:block;margin-top:2px;font-weight:700;font-size:2.35rem;line-height:1;letter-spacing:-.035em;color:var(--rc);font-variant-numeric:tabular-nums}
+.dk-total,.dk-print{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.dk-print{margin-top:6px}
+.dk-total .dk-lab,.dk-print .dk-lab{white-space:nowrap}
+.dk-print dd > b{font-weight:600;font-size:1.05rem;line-height:1.1;color:${CREAM};font-variant-numeric:tabular-nums;white-space:nowrap}
+.dk-print dd > b small{font-size:.72rem;font-weight:500;color:${SAGE};margin-left:3px}
+.dk-total dd > b{display:block;white-space:nowrap;font-weight:700;font-size:1.8rem;line-height:1;letter-spacing:-.035em;color:var(--rc);font-variant-numeric:tabular-nums}
 .dk-total dd > b small{font-size:.9rem;font-weight:500;letter-spacing:0;color:${SAGE};margin-left:5px}
 .dk-how{display:block;margin-top:4px;font-size:.8rem;line-height:1.25;color:rgba(255,250,234,.72)}
 .dk-pair{margin-top:12px;border-top:1px solid rgba(255,250,234,.1);padding-top:10px}
@@ -252,7 +256,6 @@ const TURN_ICON = (
 const total = (q: BoardOil) => `${til(q.total!.est)}${n(q.total!.v)}`;
 const comp = (q: BoardOil, v: number | null) => (v === null ? null : `${til(q.compounds?.est)}${n(v)}`);
 // How the total was arrived at, in a few words: measured on the standard, or estimated from another method.
-const how = (q: BoardOil) => (q.total!.est ? `Estimated from ${q.pTotalMethod}` : `Measured, ${q.pTotalMethod}`);
 
 export const hSlug = (h: string) => h.replace("/", "-");
 /** The anchor of an oil's card on the page, and its own address in the Index. */
@@ -286,11 +289,10 @@ export function CardFront({ q, rank, of, harvest, cut, nameButton, children }: {
           {from && <p className="dk-from">{from}</p>}
         </div>
         <dl className="dk-figs">
-          <div className="dk-total">
-            <dt className="dk-lab">Total polyphenols</dt>
-            <dd><b><data value={String(q.total!.v)}>{total(q)}</data><small>mg/kg</small></b></dd>
-            <dd className="dk-how">{how(q)}</dd>
-          </div>
+          <div className="dk-total"><dt className="dk-lab">On IOC Method 2</dt><dd><b><data value={String(q.total!.v)}>{total(q)}</data><small>mg/kg</small></b></dd></div>
+          {q.total!.est
+            ? <div className="dk-print"><dt className="dk-lab">As printed by {q.pTotalMethod}</dt><dd><b>{q.pTotal !== null ? <data value={String(q.pTotal)}>{n(q.pTotal)}</data> : "–"}<small>mg/kg</small></b></dd></div>
+            : <div className="dk-print"><dt className="dk-lab">Measured by IOC Method 2, as printed</dt></div>}
           <div className="dk-pair"><dt className="dk-lab">Oleocanthal</dt><dd>{fig(oc, q.oleocanthal)}</dd></div>
           <div className="dk-pair"><dt className="dk-lab">Oleacein</dt><dd>{fig(oa, q.oleacein)}</dd></div>
         </dl>
