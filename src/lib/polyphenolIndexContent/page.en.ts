@@ -39,7 +39,7 @@ export const pageCopy = {
   who: {
     lead: "Most producers publish no polyphenol figure. Late-harvest, high-yield oil, the economics behind nearly every supermarket bottle, tests low.",
     publishLabel: "producers publish their own lab figures",
-    elsewhereLabel: "Figures exist, published by someone else",
+    elsewhereLabel: "Higher figures you may see quoted elsewhere",
     elsewhere: [
       { name: "Sparta Medicinal", figure: "3,400", source: "World Olive Center awards, 2026" },
       { name: "Omfakion Plus", figure: "2,006 to 2,101", source: "Retailer listings" },
@@ -47,10 +47,9 @@ export const pageCopy = {
       { name: "PhenOLIV", figure: "2,011", source: "Retailer listing" },
       { name: "Physis of Crete Korona", figure: "1,477", source: "A Polish retailer, NMR" },
     ],
-    elsewhereNote: "None of these is on the producer's own site, so none is in the index until that changes.",
-    nothingLabel: "Publish no figure for any oil",
-    nothing: ["De Carlo", "Guglielmi", "Castillo de Canena", "Biolea", "Filippo Berio", "Frantoio Muraglia", "Terra Creta"],
-    nothingNote: "As of {verified}. De Carlo's product page praises \"the high value of polyphenols\" without stating one. Terra Creta's traceability tool shows acidity, peroxides and UV absorbance for your bottle, and no polyphenols.",
+    elsewhereNote: "None of these figures is on the producer's own site, so none is in the index until that changes.",
+    // His closing line from the live page; "the producers above" pointed at the list of brands that publish nothing, which is gone.
+    closing: "No published number does not mean a poor oil. It means an unverifiable one. Producers operate mills, commission analyses and see these figures every season. Leaving them unpublished is a choice.",
   },
   methods: {
     eyebrow: "How each lab method is read",

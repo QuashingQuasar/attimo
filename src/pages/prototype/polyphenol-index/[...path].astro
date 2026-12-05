@@ -262,16 +262,9 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
               </dl>
               <p class="mt-4" style={`font-family:${SG}; font-size:.88rem; line-height:1.5; color:${cr(0.65)};`}>{P.who.elsewhereNote}</p>
             </div>
-            <div class="ix-wcol">
-              <h3 style={`font-family:${SG}; font-weight:700; font-size:1.05rem; color:${PAPER};`}>{P.who.nothingLabel}</h3>
-              <ul class="mt-4 flex flex-wrap gap-2 list-none p-0">
-                {P.who.nothing.map((b) => <li style={`font-family:${SG}; font-size:.95rem; color:${PAPER}; border:1px solid ${cr(0.3)}; border-radius:999px; padding:.4rem .85rem;`}>{b}</li>)}
-              </ul>
-              <p class="mt-4" style={`font-family:${SG}; font-size:.88rem; line-height:1.5; color:${cr(0.65)};`}>{fill(P.who.nothingNote, { verified })}</p>
-            </div>
           </div>
 
-          <p class="mt-14 pt-8" style={`border-top:1px solid ${cr(0.2)}; font-family:${SG}; font-weight:500; font-size:clamp(1.2rem,1.8vw,1.5rem); line-height:1.45; max-width:58ch; color:${PAPER};`}>{c.who.closing}</p>
+          <p class="mt-14 pt-8" style={`border-top:1px solid ${cr(0.2)}; font-family:${SG}; font-weight:500; font-size:clamp(1.2rem,1.8vw,1.5rem); line-height:1.45; max-width:58ch; color:${PAPER};`}>{P.who.closing}</p>
         </div>
       </section>
 
@@ -329,7 +322,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
   .ix-out-rank{background:#0E1C15;color:#FFFAEA}
   .ix-out-rank .ix-ol{color:#CDDB2D}
   .ix-out-rank .ix-ow{color:rgba(255,250,234,.8)}
-  .ix-who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:48px}
+  .ix-who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:64px}
   .ix-wrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid rgba(255,250,234,.16)}
   @media (max-width:900px){
     .ix-gates{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid #0E1C15;margin-left:17px}
