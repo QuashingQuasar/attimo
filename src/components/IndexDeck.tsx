@@ -271,7 +271,8 @@ export function CardFront({ q, rank, of, harvest, cut, nameButton, children }: {
 }) {
   const src = cut[q.id] ?? cut[q.slug];
   const oc = comp(q, q.oleocanthal), oa = comp(q, q.oleacein);
-  const from = [q.variety, q.country].filter(Boolean).join(", ");
+  // Where the oil comes from (variety and growing region), never the seller's country: OlvLimits is a Dutch brand bottling Puglian Coratina.
+  const from = q.sub.replace(" · ", " from ");
   const fig = (shown: string | null, v: number | null) => (shown ? <b><data value={String(v)}>{shown}</data><small>mg/kg</small></b> : <b className="na">Not published</b>);
   const name = <><b>{q.brand}</b> <span>{q.oil}</span></>;
   return (

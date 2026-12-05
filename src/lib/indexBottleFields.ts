@@ -28,6 +28,8 @@ export const BOTTLE_FIELDS: Record<string, string> = {
   "rapunzel-polyphenolia": "#C6E0A0", // green box
   "sakellaropoulos-fyllikon": "#AFD3A6", // green label
   "the-governor-limited": "#E2C7AA", // gold and brown ribbon
+  "fratelli-carbone-deciso-2627": "#DDD1B2", // black label, gold logo
+  "fratelli-carbone-equilibrato-2627": "#CACDC4", // grey label
 };
 
 export const bottleField = (id: string, slug: string) => BOTTLE_FIELDS[id] ?? BOTTLE_FIELDS[slug] ?? BOTTLE_FIELD_DEFAULT;
