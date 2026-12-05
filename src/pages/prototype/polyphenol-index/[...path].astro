@@ -31,6 +31,7 @@ const c = page.content;
 const here = page.states.find((st) => st.path === (Astro.props as { path: string }).path)!;
 const canonical = `https://attimo-oil.com${BASE_PATH}${here.path ? `/${here.path}` : ""}`;
 const verified = verifiedFor("en");
+const producers = new Set(page.oils.map((o) => o.brand)).size;
 
 // Cut-out bottle photos, by oil id or shared slug.
 const cutDir = path.join(process.cwd(), "public/images/index/cut");
@@ -147,24 +148,31 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
         </div>
       </section>
 
-      <!-- ═══ HOW THE INDEX RANKS OILS ═══ -->
+      <!-- ═══ HOW THE INDEX RANKS OILS: four checks, three outcomes ═══ -->
       <section id="how" class="px-4 md:px-8 py-20 md:py-28" style={`background-color:${PAPER}; color:${INK};`}>
         <div class="mx-auto" style="max-width:1240px;">
-          <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-x-14 gap-y-6 items-end">
-            <div>
-              <p style={`font-family:${SG}; font-size:.95rem; color:${ink(0.6)};`}>{P.rules.eyebrow}</p>
-              <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:18ch; color:${INK};`}>{P.rules.h2}</h2>
-            </div>
-            <p style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.18rem); line-height:1.55; color:${ink(0.8)};`}>{P.rules.lead}</p>
-          </div>
-          <dl class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10">
-            {P.rules.items.map((r) => (
-              <div class="py-7" style={`border-top:1.5px solid ${INK};`}>
-                <dt style={`font-family:${UDC}; font-weight:700; font-size:1.35rem; line-height:1.1; letter-spacing:-.015em;`}>{r.title}</dt>
-                <dd class="mt-3" style={`font-family:${SG}; font-size:1rem; line-height:1.6; color:${ink(0.78)};`}>{r.body}</dd>
-              </div>
+          <p style={`font-family:${SG}; font-size:.95rem; color:${ink(0.6)};`}>{P.rules.eyebrow}</p>
+          <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:20ch; color:${INK};`}>{P.rules.h2}</h2>
+          <p class="mt-5" style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.15rem); line-height:1.5; color:${ink(0.75)}; max-width:60ch;`}>{P.rules.lead}</p>
+
+          <ol class="ix-gates mt-12 list-none p-0">
+            {P.rules.gates.map((g, i) => (
+              <li class="ix-gate">
+                <span class="ix-gnum" aria-hidden="true">{i + 1}</span>
+                <p class="ix-gq">{g.q}</p>
+                <p class="ix-ga">{g.a}</p>
+              </li>
             ))}
-          </dl>
+          </ol>
+
+          <ul class="ix-outs mt-6 list-none p-0">
+            {P.rules.outcomes.map((o) => (
+              <li class={`ix-out ix-out-${o.tone}`}>
+                <p class="ix-ol">{o.label}</p>
+                <p class="ix-ow">{o.when}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -230,27 +238,40 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
         </div>
       </section>
 
-      <!-- ═══ WHO PUBLISHES ═══ -->
+      <!-- ═══ WHO PUBLISHES: three groups of producers ═══ -->
       <section id="who-publishes" class="px-4 md:px-8 py-20 md:py-28" style={`background-color:${LEAF}; color:${PAPER};`}>
         <div class="mx-auto" style="max-width:1240px;">
-          <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-x-14 gap-y-6 items-end">
-            <div>
-              <p style={`font-family:${SG}; font-size:.95rem; color:${SAGE};`}>{c.who.eyebrow}</p>
-              <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:14ch; color:${PAPER};`}>{c.who.h2}</h2>
+          <p style={`font-family:${SG}; font-size:.95rem; color:${SAGE};`}>{c.who.eyebrow}</p>
+          <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:16ch; color:${PAPER};`}>{c.who.h2}</h2>
+          <p class="mt-5" style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.15rem); line-height:1.5; color:${cr(0.8)}; max-width:60ch;`}>{P.who.lead}</p>
+
+          <div class="ix-who mt-12">
+            <div class="ix-wcol">
+              <p style={`font-family:${SG}; font-weight:700; font-size:clamp(4rem,8vw,6.5rem); line-height:.9; letter-spacing:-.05em; color:${LIME}; font-variant-numeric:tabular-nums;`}>{producers}</p>
+              <p class="mt-3" style={`font-family:${SG}; font-size:1.05rem; line-height:1.4; color:${PAPER}; max-width:16ch;`}>{P.who.publishLabel}</p>
             </div>
-            <p style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.18rem); line-height:1.6; color:${cr(0.82)};`}>{c.who.lead}</p>
+            <div class="ix-wcol">
+              <h3 style={`font-family:${SG}; font-weight:700; font-size:1.05rem; color:${PAPER};`}>{P.who.elsewhereLabel}</h3>
+              <dl class="mt-4">
+                {P.who.elsewhere.map((e) => (
+                  <div class="ix-wrow">
+                    <dt style={`font-family:${SG}; font-size:.98rem; color:${PAPER};`}>{e.name}<span class="block" style={`font-size:.82rem; color:${SAGE}; margin-top:2px;`}>{e.source}</span></dt>
+                    <dd style={`font-family:${SG}; font-weight:700; font-size:1.05rem; color:${PAPER}; font-variant-numeric:tabular-nums; white-space:nowrap;`}>{e.figure}<small style={`font-weight:500; font-size:.75rem; color:${SAGE}; margin-left:4px;`}>mg/kg</small></dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="mt-4" style={`font-family:${SG}; font-size:.88rem; line-height:1.5; color:${cr(0.65)};`}>{P.who.elsewhereNote}</p>
+            </div>
+            <div class="ix-wcol">
+              <h3 style={`font-family:${SG}; font-weight:700; font-size:1.05rem; color:${PAPER};`}>{P.who.nothingLabel}</h3>
+              <ul class="mt-4 flex flex-wrap gap-2 list-none p-0">
+                {P.who.nothing.map((b) => <li style={`font-family:${SG}; font-size:.95rem; color:${PAPER}; border:1px solid ${cr(0.3)}; border-radius:999px; padding:.4rem .85rem;`}>{b}</li>)}
+              </ul>
+              <p class="mt-4" style={`font-family:${SG}; font-size:.88rem; line-height:1.5; color:${cr(0.65)};`}>{fill(P.who.nothingNote, { verified })}</p>
+            </div>
           </div>
-          <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-            <div class="pt-6" style={`border-top:1px solid ${cr(0.3)};`}>
-              <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.3rem; letter-spacing:-.015em; color:${PAPER};`}>{c.who.elsewhereLabel}</h3>
-              <p class="mt-3" style={`font-family:${SG}; font-size:1rem; line-height:1.6; color:${cr(0.8)};`}>{c.who.elsewhereBody}</p>
-            </div>
-            <div class="pt-6" style={`border-top:1px solid ${cr(0.3)};`}>
-              <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.3rem; letter-spacing:-.015em; color:${PAPER};`}>{c.who.nothingLabel}</h3>
-              <p class="mt-3" style={`font-family:${SG}; font-size:1rem; line-height:1.6; color:${cr(0.8)};`}>{fill(c.who.nothingBody, { verified })}</p>
-            </div>
-          </div>
-          <p class="mt-12" style={`font-family:${SG}; font-weight:500; font-size:clamp(1.2rem,1.8vw,1.5rem); line-height:1.45; max-width:58ch; color:${PAPER};`}>{c.who.closing}</p>
+
+          <p class="mt-14 pt-8" style={`border-top:1px solid ${cr(0.2)}; font-family:${SG}; font-weight:500; font-size:clamp(1.2rem,1.8vw,1.5rem); line-height:1.45; max-width:58ch; color:${PAPER};`}>{c.who.closing}</p>
         </div>
       </section>
 
@@ -291,3 +312,31 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
     <Footer locale={locale} />
   </div>
 </BaseLayout>
+
+<style>
+  /* Four checks in a row, joined by a rule; three outcomes under them. */
+  .ix-gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid #0E1C15}
+  .ix-gate{position:relative;padding:22px 24px 4px 0}
+  .ix-gnum{display:grid;place-items:center;width:36px;height:36px;margin-top:-41px;border-radius:999px;background:#0E1C15;color:#CDDB2D;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem}
+  .ix-gq{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;line-height:1.25;color:#0E1C15}
+  .ix-ga{margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:rgba(14,28,21,.68)}
+  .ix-outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .ix-out{border-radius:18px;padding:18px 20px}
+  .ix-ol{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;line-height:1.2}
+  .ix-ow{margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:.92rem;line-height:1.45}
+  .ix-out-out{background:rgba(14,28,21,.06);color:rgba(14,28,21,.75)}
+  .ix-out-list{background:rgba(14,28,21,.12);color:#0E1C15}
+  .ix-out-rank{background:#0E1C15;color:#FFFAEA}
+  .ix-out-rank .ix-ol{color:#CDDB2D}
+  .ix-out-rank .ix-ow{color:rgba(255,250,234,.8)}
+  .ix-who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:48px}
+  .ix-wrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid rgba(255,250,234,.16)}
+  @media (max-width:900px){
+    .ix-gates{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid #0E1C15;margin-left:17px}
+    .ix-gate{padding:0 0 22px 32px}
+    .ix-gnum{position:absolute;left:-19px;top:-2px;margin-top:0}
+    .ix-gq{margin-top:4px}
+    .ix-outs{grid-template-columns:minmax(0,1fr)}
+    .ix-who{grid-template-columns:minmax(0,1fr);gap:36px}
+  }
+</style>
