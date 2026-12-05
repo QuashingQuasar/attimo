@@ -23,7 +23,7 @@ const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-se
 const cr = (a: number) => `rgba(255,250,234,${a})`;
 const LIQUID = "#4C8A3F";
 const PANEL = "#152D20";
-const STUDIO = "#F2EDDC"; // light ground behind every bottle photo
+const STUDIO = "#C3C8B0"; // light ground behind every bottle photo
 const REGIONS: Record<string, string> = { EU: "Europe", UK: "United Kingdom", US: "United States" };
 const n = (v: number) => Math.round(v).toLocaleString("en-US");
 const eur = (v: number) => (Math.abs(v - Math.round(v)) < 0.005 ? `€${Math.round(v)}` : `€${v.toFixed(2)}`);
@@ -227,7 +227,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
                     return (
                       <button key={q.id} type="button" data-i={i} role="option" aria-selected={on} tabIndex={on ? 0 : -1} className="ix-col relative flex-1 h-full" style={{ minWidth: 88 }} onClick={() => setSel(i)} aria-label={`${i + 1}. ${q.brand} ${q.oil}, ${T(q)} mg/kg`}>
                         <div className="absolute" style={{ left: "14%", right: "14%", top: 0, bottom: 0 }}>{Level(q, { delay: i * 45, dim: !on, radius: 14 })}</div>
-                        <span className="absolute left-0 right-0 text-center" style={{ bottom: `calc(${lvl(q.total!.v)}% + 8px)`, fontFamily: UDC, fontWeight: on ? 700 : 300, fontSize: on ? "1.45rem" : "1.1rem", letterSpacing: "-.02em", color: on ? LIME : CREAM, fontVariantNumeric: "tabular-nums", transition: "color .2s ease-out" }}>{T(q)}</span>
+                        <span className="absolute left-0 right-0 text-center" style={{ bottom: `max(calc(${lvl(q.total!.v)}% + 8px), calc(clamp(128px,16vw,184px) + 14px))`, zIndex: 1, fontFamily: UDC, fontWeight: on ? 700 : 300, fontSize: on ? "1.45rem" : "1.1rem", letterSpacing: "-.02em", color: on ? LIME : CREAM, fontVariantNumeric: "tabular-nums", transition: "color .2s ease-out" }}>{T(q)}</span>
                         <span className="absolute left-0 right-0 bottom-0 flex justify-center" style={{ paddingBottom: 6 }}>{Bottle(q, "clamp(128px,16vw,184px)")}</span>
                       </button>
                     );

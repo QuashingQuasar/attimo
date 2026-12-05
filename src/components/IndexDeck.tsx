@@ -72,7 +72,7 @@ const CSS = `
    what it is called and where it comes from, how much it holds, and how that figure was measured. */
 .dk-front{padding:10px;gap:0}
 .dk-photo{position:relative;flex:none;height:228px;border-radius:15px;overflow:hidden;
-  background:#F2EDDC;
+  background:#C3C8B0;
   }
 .dk-photo::after{content:"";position:absolute;left:28%;right:28%;bottom:12px;height:12px;border-radius:50%;background:rgba(14,28,21,.28);filter:blur(6px)}
 .dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:176px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(14,28,21,.3))}
