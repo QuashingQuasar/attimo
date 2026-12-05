@@ -66,31 +66,49 @@ const CSS = `
 .dk-card .dk-front{transition:visibility 0s linear .33s}
 .dk-card.flipped .dk-front,.dk-card.facedown .dk-front{visibility:hidden}
 
-.dk-front{padding:20px 22px 20px;gap:0}
 .dk-eye{margin:0;font-size:.9rem;color:${SAGE};position:relative;z-index:1}
 .dk-eye b{font-weight:600;color:var(--rc);margin-right:8px;font-variant-numeric:tabular-nums}
 .dk-eye b::before{content:"No. "}
-.dk-vis{position:relative;z-index:1;height:190px;margin:12px 0 16px;border-radius:16px;overflow:hidden;background:${GROUND};border:1px solid rgba(255,250,234,.1)}
-.dk-lvl{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 100%,transparent) 0%,rgba(179,229,140,.55) 34%,rgba(27,66,41,.3) 100%)}
-.dk-bottle{position:absolute;left:0;right:0;top:10%;bottom:8px;display:flex;justify-content:center}
-.dk-bottle img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))}
-.dk-bottle .none{height:100%;aspect-ratio:1/3.1;border-radius:38% 38% 10px 10px/22% 22% 10px 10px;background:${LEAF};border:1px solid rgba(255,250,234,.18)}
-.dk-name{margin:0;position:relative;z-index:1;font-family:${UDC};font-size:1.75rem;line-height:1.04;letter-spacing:-.02em;color:${CREAM};text-wrap:balance}
+
+/* Front, top to bottom in the order a reader asks: which oil and where it ranks (the photo with its rank),
+   what it is called and where it comes from, how much it holds, and how that figure was measured. */
+.dk-front{padding:10px;gap:0}
+.dk-photo{position:relative;flex:none;height:228px;border-radius:15px;overflow:hidden;
+  background:radial-gradient(ellipse 70% 42% at 50% 100%,color-mix(in srgb,var(--rc) 30%,transparent),transparent 72%),
+    radial-gradient(ellipse 90% 70% at 50% 40%,rgba(255,250,234,.07),transparent 70%),#0B1711;
+  box-shadow:inset 0 0 0 1px rgba(255,250,234,.08)}
+.dk-photo::after{content:"";position:absolute;left:28%;right:28%;bottom:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(6px)}
+.dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:176px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.dk-photo .none{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:176px;aspect-ratio:1/3.4;border-radius:40% 40% 9px 9px/18% 18% 9px 9px;background:${LEAF};box-shadow:inset 0 0 0 1px rgba(255,250,234,.16)}
+.dk-rank{position:absolute;left:14px;top:10px;z-index:2;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.dk-rank b{font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.04em;color:var(--rc)}
+.dk-rank span{font-size:.85rem;color:${SAGE}}
+.dk-hv{position:absolute;right:12px;top:14px;z-index:2;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,250,234,.2);font-size:.8rem;color:rgba(255,250,234,.8);font-variant-numeric:tabular-nums}
+.dk-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 8px 4px}
+.dk-name{margin:0;font-family:${UDC};font-size:1.55rem;line-height:1.05;letter-spacing:-.015em;color:${CREAM};text-wrap:balance;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dk-name b{font-weight:700}.dk-name span{font-weight:300}
-.dk-tag{margin:6px 0 0;position:relative;z-index:1;font-size:.92rem;color:var(--rc)}
-.dk-num{margin:14px 0 0;position:relative;z-index:1;display:flex;align-items:baseline;gap:8px}
-.dk-num b{font-family:${UDC};font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.03em;color:var(--rc);font-variant-numeric:tabular-nums}
-.dk-num span{font-size:.92rem;line-height:1.25;color:${SAGE}}
-.dk-sub{margin:6px 0 0;position:relative;z-index:1;font-size:.92rem;line-height:1.45;color:rgba(255,250,234,.82)}
+.dk-from{margin:5px 0 0;font-size:.9rem;line-height:1.3;color:${SAGE};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-figs{margin-top:auto;border-top:1px solid rgba(255,250,234,.14);padding-top:12px}
+.dk-lab{display:block;font-size:.8rem;line-height:1.2;color:${SAGE}}
+.dk-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.dk-total b{display:block;margin-top:2px;font-weight:700;font-size:2.35rem;line-height:1;letter-spacing:-.035em;color:var(--rc);font-variant-numeric:tabular-nums}
+.dk-total b small{font-size:.9rem;font-weight:500;letter-spacing:0;color:${SAGE};margin-left:5px}
+.dk-how{flex:none;max-width:46%;text-align:right;font-size:.78rem;line-height:1.25;color:rgba(255,250,234,.72)}
+.dk-pair{display:grid;grid-template-columns:1fr 1fr;margin:12px 34px 0 0;border-top:1px solid rgba(255,250,234,.1);padding-top:10px}
+.dk-pair > div + div{padding-left:14px;border-left:1px solid rgba(255,250,234,.1)}
+.dk-pair b{display:block;margin-top:2px;font-weight:600;font-size:1.2rem;line-height:1.1;color:${CREAM};font-variant-numeric:tabular-nums}
+.dk-pair b small{font-size:.75rem;font-weight:500;color:${SAGE};margin-left:3px}
+.dk-pair b.na{font-size:.9rem;font-weight:500;color:${SAGE}}
 .dk-foot{margin-top:auto;position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding-top:12px}
 .dk-link{color:var(--rc);font-size:.95rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .dk-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rc);color:${GROUND};font-weight:500;font-size:.95rem;text-decoration:none}
 .dk-quiet{font-size:.92rem;color:${SAGE}}
 @media (hover:hover){.dk-link:hover{color:${CREAM}}.dk-btn:hover{background:${CREAM}}}
 
-.dk-card.soon .dk-front > :not(.dk-stamp):not(.dk-foot):not(.dk-eye):not(.dk-ear):not(.dk-glare){opacity:.62}
+.dk-card.soon .dk-photo img,.dk-card.soon .dk-figs{opacity:.62}
 .dk-card.soon .dk-front{border-style:dashed}
-.dk-stamp{position:absolute;right:18px;top:150px;z-index:2;transform:rotate(-12deg);padding:6px 12px;border:2px solid var(--rc);border-radius:6px;color:var(--rc);font-size:.95rem;font-weight:500;background:color-mix(in srgb,var(--rc) 12%,${GROUND})}
+.dk-stamp{position:absolute;right:16px;top:168px;z-index:3;transform:rotate(-12deg);padding:6px 12px;border:2px solid var(--rc);border-radius:6px;color:var(--rc);font-size:.95rem;font-weight:500;background:color-mix(in srgb,var(--rc) 12%,${GROUND})}
 
 .dk-back{padding:20px 22px 18px;gap:10px}
 .dk-back .dk-eye{padding-left:40px}
@@ -171,6 +189,8 @@ const CSS = `
   .dk-card{width:80%;max-width:330px}
   .dk-keys{display:none}
   .dk-ear{--es:44px}
+  .dk-pair{margin-right:42px}
+  .dk-pair > div + div{padding-left:10px}
   .dk-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
   .dk-tabs::-webkit-scrollbar{display:none}
   .dk-tab{flex:none}
@@ -481,27 +501,41 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
   const total = (q: BoardOil) => `${til(q.total!.est)}${n(q.total!.v)}`;
   const comp = (q: BoardOil, v: number | null) => (v === null ? null : `${til(q.compounds?.est)}${n(v)}`);
 
-  const Front = ({ q, rank, group, scale }: Card) => {
+  // How the total was arrived at, in a few words: measured on the standard, or estimated from another method.
+  const how = (q: BoardOil) => {
+    const m = q.pTotalMethod.replace(/^IOC /, "IOC ");
+    return q.total!.est ? `Estimated from ${m}` : `Measured, ${m}`;
+  };
+
+  const Front = ({ q, rank, group }: Card) => {
     const G = groups[group], src = cut[q.id] ?? cut[q.slug];
     const oc = comp(q, q.oleocanthal), oa = comp(q, q.oleacein);
-    const tag = [q.variety, q.country].filter(Boolean).join(", ");
+    const from = [q.variety, q.country].filter(Boolean).join(", ");
+    const fig = (v: string | null) => (v ? <b>{v}<small>mg/kg</small></b> : <b className="na">Not published</b>);
     return (
       <div className="dk-face dk-front">
-        <p className="dk-eye"><b>{rank}</b>{G.key} harvest</p>
-        <div className="dk-vis" aria-hidden="true">
-          <div className="dk-lvl" style={{ height: `${Math.min(100, (q.total!.v / scale) * 100)}%` }} />
-          <span className="dk-bottle">{src ? <img src={src} alt="" loading="lazy" /> : <span className="none" />}</span>
+        <div className="dk-photo">
+          <p className="dk-rank"><b>{rank}</b><span>of {G.list.length}</span></p>
+          <span className="dk-hv">{G.key}</span>
+          {src ? <img src={src} alt={`${q.brand} ${q.oil}`} loading="lazy" draggable={false} /> : <span className="none" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} />}
         </div>
-        <h3 className="dk-name"><b>{q.brand}</b> <span>{q.oil}</span></h3>
-        {tag && <p className="dk-tag">{tag}</p>}
-        <p className="dk-num"><b>{total(q)}</b><span>mg/kg<br />total polyphenols</span></p>
-        <p className="dk-sub">{oc || oa ? <>Oleocanthal {oc ?? "not published"}, oleacein {oa ?? "not published"} mg/kg</> : "Oleocanthal and oleacein not published"}</p>
+        <div className="dk-body">
+          <h3 className="dk-name"><b>{q.brand}</b> <span>{q.oil}</span></h3>
+          {from && <p className="dk-from">{from}</p>}
+          <div className="dk-figs">
+            <div className="dk-total">
+              <div><span className="dk-lab">Total polyphenols</span><b>{total(q)}<small>mg/kg</small></b></div>
+              <span className="dk-how">{how(q)}</span>
+            </div>
+            <div className="dk-pair">
+              <div><span className="dk-lab">Oleocanthal</span>{fig(oc)}</div>
+              <div><span className="dk-lab">Oleacein</span>{fig(oa)}</div>
+            </div>
+          </div>
+        </div>
         {q.reportStatus !== "viewable" && <span className="dk-stamp">{q.reportStatus === "pending" ? "Report pending" : "No public report"}</span>}
         {q.reportStatus === "viewable" && <span className="dk-foil" aria-hidden="true" />}
         <span className="dk-glare" aria-hidden="true" />
-        <div className="dk-foot">
-          {q.reportStatus === "viewable" ? <a className="dk-link" href={q.reportHref} target="_blank" rel="noopener">Lab report</a> : <a className="dk-link" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a>}
-        </div>
         <button type="button" className="dk-ear" aria-label="Turn over"><span className="dk-under" aria-hidden="true"><i>Lab details</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
       </div>
     );
