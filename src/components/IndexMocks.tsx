@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { BoardOil } from "./IndexGallery";
-import IndexDeck, { CardFront, FACE_CSS } from "./IndexDeck";
+import IndexDeck, { CardFront, FACE_CSS, cardId } from "./IndexDeck";
 import { bottleField } from "@/lib/indexBottleFields";
 
 // Four mockups of the Polyphenol Index on real data for one harvest, ranked on
@@ -46,11 +46,11 @@ const CSS = `
 .ix-link:hover{color:#FFFAEA}
 .ix-scroll{scrollbar-width:none;-webkit-overflow-scrolling:touch}.ix-scroll::-webkit-scrollbar{display:none}
 .ix-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-auto-flow:row dense;gap:28px 20px}
-.ix-card{display:block;width:100%;height:500px;padding:0;border:0;background:none;text-align:left;color:inherit;font:inherit;cursor:pointer;border-radius:22px;--dim:0;
+.ix-card{position:relative;display:block;width:100%;height:500px;border-radius:22px;--dim:0;
   transition:transform .25s ease-out,opacity .25s ease-out}
 .ix-card .dk-face{height:100%}
-.ix-card[aria-expanded="true"] .dk-face{border-color:#CDDB2D;border-width:2px}
-.ix-card:focus-visible{outline:2px solid #CDDB2D;outline-offset:4px}
+.ix-card.on .dk-face{border-color:#CDDB2D;border-width:2px}
+.ix-gal li[hidden]{display:none}
 @media (hover:hover){.ix-card:hover{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.ix-card{transition:none}.ix-card:hover{transform:none}}
 .ix-feat{display:grid;grid-template-columns:1fr;gap:24px}
@@ -294,19 +294,19 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
           <ol className="ix-gal list-none p-0 mt-10">
             {list.flatMap((q, i) => {
               const on = open === i;
-              const tile = (
-                <li key={q.id}>
-                  <button type="button" className={`ix-card${q.reportStatus === "viewable" ? "" : " soon"}`} onClick={() => setOpen(on ? null : i)} aria-expanded={on} aria-label={`${i + 1}. ${q.brand} ${q.oil}, ${T(q)} mg/kg`}
+              const sheetId = `${cardId(q)}-sheet`;
+              // The tile is the card front; its name is a button stretched over the card. The full sheet is always
+              // in the page (hidden until opened), so its lab, method, price and report are in the HTML from the start.
+              return [(
+                <li key={q.id} id={cardId(q)}>
+                  <article className={`ix-card${q.reportStatus === "viewable" ? "" : " soon"}${on ? " on" : ""}`} aria-labelledby={`${cardId(q)}-n`}
                     style={{ ["--rc" as string]: LIME, ["--field" as string]: bottleField(q.id, q.slug), opacity: open !== null && !on ? 0.55 : 1 }}>
-                    <CardFront q={q} rank={i + 1} of={list.length} harvest={harvest} cut={cut} heading={false} />
-                  </button>
+                    <CardFront q={q} rank={i + 1} of={list.length} harvest={harvest} cut={cut} nameButton={{ onClick: () => setOpen(on ? null : i), expanded: on, controls: sheetId }} />
+                  </article>
                 </li>
-              );
-              if (!on) return [tile];
-              // The open oil spans the full row right after its tile; dense
-              // flow lets the tiles that follow fill the rest of that row.
-              return [tile, (
-                <li key={`open-${q.id}`} ref={openRef} className="ix-in" style={{ gridColumn: "1 / -1", borderRadius: 28, background: PANEL, border: `1px solid ${cr(0.12)}`, padding: "clamp(16px,2.4vw,32px)" }}>
+              ), (
+                // The open oil spans the full row right after its tile; dense flow lets the tiles that follow fill the rest of that row.
+                <li key={`open-${q.id}`} id={sheetId} role="none" hidden={!on} ref={on ? openRef : undefined} className="ix-in" style={{ gridColumn: "1 / -1", borderRadius: 28, background: PANEL, border: `1px solid ${cr(0.12)}`, padding: "clamp(16px,2.4vw,32px)" }}>
                   <div className="ix-feat">
                     {Photo(q, i, "clamp(340px,34vw,460px)")}
                     <div className="min-w-0">{Sheet(q, i, { spotlight: true, close: () => setOpen(null) })}</div>

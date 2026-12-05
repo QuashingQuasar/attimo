@@ -23,6 +23,7 @@ const til = (est?: boolean) => (est ? "~" : "");
 
 // The card face and its front: shared with the Gallery view (IndexMocks), which shows the same fronts as tiles.
 export const FACE_CSS = `
+.dk-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .dk-face{grid-area:1/1;position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
   background:#152D20;border:1.5px solid color-mix(in srgb,var(--rc) 55%,transparent);
   box-shadow:0 24px 48px rgba(0,0,0,.45),inset 0 0 0 6px rgba(14,28,21,.35)}
@@ -48,15 +49,19 @@ export const FACE_CSS = `
 .dk-name{margin:0;font-family:${UDC};font-size:1.55rem;line-height:1.05;letter-spacing:-.015em;color:${CREAM};text-wrap:balance;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dk-name b{font-weight:700}.dk-name span{font-weight:300}
+.dk-namebtn{all:unset;cursor:pointer}
+.dk-namebtn::after{content:"";position:absolute;inset:0;z-index:4;border-radius:22px}
+.dk-namebtn:focus-visible::after{outline:2px solid ${LIME};outline-offset:3px}
 .dk-from{margin:5px 0 0;font-size:.9rem;line-height:1.3;color:${SAGE};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dk-figs{border-top:1px solid rgba(255,250,234,.14);padding-top:12px}
+.dk-figs{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;border-top:1px solid rgba(255,250,234,.14);padding-top:12px}
+.dk-figs dd{margin:0}
 .dk-lab{display:block;font-size:.8rem;line-height:1.2;color:${SAGE}}
-.dk-total{display:block}
-.dk-total b{display:block;margin-top:2px;font-weight:700;font-size:2.35rem;line-height:1;letter-spacing:-.035em;color:var(--rc);font-variant-numeric:tabular-nums}
-.dk-total b small{font-size:.9rem;font-weight:500;letter-spacing:0;color:${SAGE};margin-left:5px}
+.dk-total{grid-column:1/-1}
+.dk-total dd > b{display:block;margin-top:2px;font-weight:700;font-size:2.35rem;line-height:1;letter-spacing:-.035em;color:var(--rc);font-variant-numeric:tabular-nums}
+.dk-total dd > b small{font-size:.9rem;font-weight:500;letter-spacing:0;color:${SAGE};margin-left:5px}
 .dk-how{display:block;margin-top:4px;font-size:.8rem;line-height:1.25;color:rgba(255,250,234,.72)}
-.dk-pair{display:grid;grid-template-columns:1fr 1fr;margin:12px 34px 0 0;border-top:1px solid rgba(255,250,234,.1);padding-top:10px}
-.dk-pair > div + div{padding-left:14px;border-left:1px solid rgba(255,250,234,.1)}
+.dk-pair{margin-top:12px;border-top:1px solid rgba(255,250,234,.1);padding-top:10px}
+.dk-pair + .dk-pair{padding-left:14px;border-left:1px solid rgba(255,250,234,.1)}
 .dk-pair b{display:block;margin-top:2px;font-weight:600;font-size:1.2rem;line-height:1.1;color:${CREAM};font-variant-numeric:tabular-nums}
 .dk-pair b small{font-size:.75rem;font-weight:500;color:${SAGE};margin-left:3px}
 .dk-pair b.na{font-size:.9rem;font-weight:500;color:${SAGE}}
@@ -108,30 +113,34 @@ ${FACE_CSS}
 
 .dk-back{transform:rotateY(180deg)}
 /* Faces swap at the midpoint of the turn; no backface-visibility (it can hide the whole card, and iOS shows the front mirrored). */
-.dk-card .dk-back{visibility:hidden;transition:visibility 0s linear .33s}
-.dk-card.flipped .dk-back,.dk-card.facedown .dk-back{visibility:visible}
-.dk-card .dk-front{transition:visibility 0s linear .33s}
-.dk-card.flipped .dk-front,.dk-card.facedown .dk-front{visibility:hidden}
+/* The hidden face only goes transparent and stops taking clicks: it stays in the accessibility tree and the
+   rendered page, so readers, crawlers and browsing agents get both faces of every card. */
+.dk-card .dk-back{opacity:0;pointer-events:none;transition:opacity 0s linear .33s}
+.dk-card.flipped .dk-back,.dk-card.facedown .dk-back{opacity:1;pointer-events:auto}
+.dk-card .dk-front{transition:opacity 0s linear .33s}
+.dk-card.flipped .dk-front,.dk-card.facedown .dk-front{opacity:0;pointer-events:none}
+.dk-group,.dk-list{margin:0;padding:0;list-style:none}
 
 /* Back, in the order of the questions the front raises: where the figure comes from, who measured it,
    then what a bottle costs and where to get it. */
 .dk-back{padding:12px 18px 14px;gap:0}
 .dk-bh{display:flex;align-items:baseline;gap:8px;min-height:30px;padding-left:40px;font-size:.88rem;color:${SAGE};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk-bh b{font-weight:700;color:var(--rc);font-variant-numeric:tabular-nums}
-.dk-st{margin:10px 0 0;font-weight:700;font-size:1.08rem;line-height:1.2;color:${CREAM};font-variant-numeric:tabular-nums}
+.dk-sum{margin:8px 0 0;font-size:.9rem;line-height:1.4;color:${CREAM}}
+.dk-sum b{font-weight:700;color:var(--rc);font-variant-numeric:tabular-nums}
 /* The figure's path: what the lab printed, then the Index figure, joined by a short rail. */
-.dk-path{position:relative;margin-top:10px;display:flex;flex-direction:column;gap:10px;padding-left:16px}
+.dk-path{position:relative;margin:12px 0 0;display:flex;flex-direction:column;gap:10px;padding-left:16px}
 .dk-path:not(:has(.dk-step + .dk-step))::before{display:none}
 .dk-path::before{content:"";position:absolute;left:3px;top:8px;bottom:22px;width:1.5px;background:rgba(255,250,234,.3)}
-.dk-step{position:relative}
+.dk-step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}
+.dk-step dd{margin:0}
 .dk-step::before{content:"";position:absolute;left:-16px;top:5px;width:8px;height:8px;border-radius:50%;background:${GROUND};box-shadow:inset 0 0 0 1.5px rgba(255,250,234,.45)}
 .dk-step.on::before{background:var(--rc);box-shadow:none}
-.dk-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.dk-row .k{font-size:.82rem;line-height:1.3;color:${SAGE}}
-.dk-row .v{font-weight:600;font-size:1.05rem;color:${CREAM};font-variant-numeric:tabular-nums;white-space:nowrap}
+.dk-step .k{font-size:.82rem;line-height:1.3;color:${SAGE}}
+.dk-step .v{font-weight:600;font-size:1.05rem;color:${CREAM};font-variant-numeric:tabular-nums;white-space:nowrap}
 .dk-step.on .v{font-size:1.35rem;font-weight:700;color:var(--rc)}
-.dk-row .v small{font-size:.72rem;font-weight:500;color:${SAGE};margin-left:3px}
-.dk-note{margin:2px 0 0;font-size:.78rem;line-height:1.35;color:rgba(255,250,234,.6)}
+.dk-step .v small{font-size:.72rem;font-weight:500;color:${SAGE};margin-left:3px}
+.dk-step .dk-note{grid-column:1/-1;margin:2px 0 0;font-size:.78rem;line-height:1.35;color:rgba(255,250,234,.6)}
 .dk-facts{margin:12px 0 0;border-top:1px solid rgba(255,250,234,.12)}
 .dk-facts > div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,250,234,.12);align-items:baseline}
 .dk-facts dt{font-size:.8rem;color:${SAGE}}
@@ -189,7 +198,7 @@ ${FACE_CSS}
 @keyframes dk-breathe{0%,72%,100%{width:var(--es);height:var(--es)}82%{width:calc(var(--es) + 14px);height:calc(var(--es) + 14px)}90%{width:calc(var(--es) - 2px);height:calc(var(--es) - 2px)}}
 
 /* Deal-in: face down while stacked; the back shows a cover until it turns face up. */
-.dk-deck.dealing .dk-card.facedown .dk-back > *{visibility:hidden}
+.dk-deck.dealing .dk-card.facedown .dk-back > *{opacity:0}
 .dk-deck.dealing .dk-card .dk-back{background:#152D20},${GROUND})}
 
 .dk-index{margin-top:18px;display:flex;flex-direction:column;gap:12px}
@@ -213,8 +222,8 @@ ${FACE_CSS}
   .dk-card{width:80%;max-width:330px}
   .dk-keys{display:none}
   .dk-ear{--es:44px}
-  .dk-pair{margin-right:42px}
-  .dk-pair > div + div{padding-left:10px}
+  .dk-figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 38px}
+  .dk-pair + .dk-pair{padding-left:10px}
   .dk-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
   .dk-tabs::-webkit-scrollbar{display:none}
   .dk-tab{flex:none}
@@ -245,37 +254,46 @@ const comp = (q: BoardOil, v: number | null) => (v === null ? null : `${til(q.co
 // How the total was arrived at, in a few words: measured on the standard, or estimated from another method.
 const how = (q: BoardOil) => (q.total!.est ? `Estimated from ${q.pTotalMethod}` : `Measured, ${q.pTotalMethod}`);
 
-/** The front of an oil's card: photo with rank and harvest, name and origin, then the three figures.
- *  `heading` false renders the name as plain text (for a tile that is itself a button). */
-export function CardFront({ q, rank, of, harvest, cut, heading = true, children }: { q: BoardOil; rank: number; of: number; harvest: string; cut: Record<string, string>; heading?: boolean; children?: React.ReactNode }) {
+export const hSlug = (h: string) => h.replace("/", "-");
+/** The anchor of an oil's card on the page, and its own address in the Index. */
+export const cardId = (q: BoardOil) => `${q.slug}-${hSlug(q.harvest ?? "")}`;
+export const oilHref = (q: BoardOil, base: string) => `${base}/${hSlug(q.harvest ?? "")}/${q.slug}`;
+
+/** The front of an oil's card: photo with rank and harvest, name and origin, then the three figures as one
+ *  definition list (label, value with unit, method), so the pairs read as pairs to any parser.
+ *  `nameButton` turns the name into a button stretched over the card (Gallery tiles). */
+export function CardFront({ q, rank, of, harvest, cut, nameButton, children }: {
+  q: BoardOil; rank: number; of: number; harvest: string; cut: Record<string, string>;
+  nameButton?: { onClick: () => void; expanded: boolean; controls: string }; children?: React.ReactNode;
+}) {
   const src = cut[q.id] ?? cut[q.slug];
   const oc = comp(q, q.oleocanthal), oa = comp(q, q.oleacein);
   const from = [q.variety, q.country].filter(Boolean).join(", ");
-  const fig = (v: string | null) => (v ? <b>{v}<small>mg/kg</small></b> : <b className="na">Not published</b>);
+  const fig = (shown: string | null, v: number | null) => (shown ? <b><data value={String(v)}>{shown}</data><small>mg/kg</small></b> : <b className="na">Not published</b>);
   const name = <><b>{q.brand}</b> <span>{q.oil}</span></>;
   return (
     <div className="dk-face dk-front">
       <div className="dk-photo">
-        <p className="dk-rank"><b>{rank}</b><span>of {of}</span></p>
-        <span className="dk-hv">{harvest}</span>
-        {src ? <img src={src} alt={`${q.brand} ${q.oil}`} loading="lazy" draggable={false} /> : <span className="none" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} />}
+        <p className="dk-rank"><b>{rank}</b><span>of {of}</span><span className="dk-sr">, {harvest} harvest</span></p>
+        <span className="dk-hv" aria-hidden="true">{harvest}</span>
+        {src ? <img src={src} alt={`${q.brand} ${q.oil} bottle`} loading="lazy" draggable={false} /> : <span className="none" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} />}
       </div>
       <div className="dk-body">
         <div>
-          {heading ? <h3 className="dk-name">{name}</h3> : <span className="dk-name" style={{ display: "-webkit-box" }}>{name}</span>}
+          <h3 className="dk-name" id={`${cardId(q)}-n`}>{nameButton
+            ? <button type="button" className="dk-namebtn" onClick={nameButton.onClick} aria-expanded={nameButton.expanded} aria-controls={nameButton.controls}>{name}</button>
+            : name}</h3>
           {from && <p className="dk-from">{from}</p>}
         </div>
-        <div className="dk-figs">
+        <dl className="dk-figs">
           <div className="dk-total">
-            <span className="dk-lab">Total polyphenols</span>
-            <b>{total(q)}<small>mg/kg</small></b>
-            <span className="dk-how">{how(q)}</span>
+            <dt className="dk-lab">Total polyphenols</dt>
+            <dd><b><data value={String(q.total!.v)}>{total(q)}</data><small>mg/kg</small></b></dd>
+            <dd className="dk-how">{how(q)}</dd>
           </div>
-          <div className="dk-pair">
-            <div><span className="dk-lab">Oleocanthal</span>{fig(oc)}</div>
-            <div><span className="dk-lab">Oleacein</span>{fig(oa)}</div>
-          </div>
-        </div>
+          <div className="dk-pair"><dt className="dk-lab">Oleocanthal</dt><dd>{fig(oc, q.oleocanthal)}</dd></div>
+          <div className="dk-pair"><dt className="dk-lab">Oleacein</dt><dd>{fig(oa, q.oleacein)}</dd></div>
+        </dl>
       </div>
       {q.reportStatus !== "viewable" && <span className="dk-stamp">{q.reportStatus === "pending" ? "Report pending" : "No public report"}</span>}
       {children}
@@ -283,9 +301,13 @@ export function CardFront({ q, rank, of, harvest, cut, heading = true, children 
   );
 }
 
+/** One sentence that states the card on its own: what an assistant would quote. Shown on the back and copied by Copy citation. */
+export const summary = (q: BoardOil, rank: number, of: number) =>
+  `${q.brand} ${q.oil} holds ${q.total!.est ? "about " : ""}${n(q.total!.v)} mg/kg of total polyphenols on IOC Method 2${q.total!.est ? `, estimated from ${q.pTotalMethod}` : ""}. It ranks ${rank} of ${of} in the ${q.harvest} harvest of the Polyphenol Index.`;
+
 type Card = { q: BoardOil; rank: number; group: number; scale: number };
 
-export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record<string, string> }) {
+export default function IndexDeck({ oils, cut, basePath = "/prototype/polyphenol-index", origin = "https://attimo-oil.com" }: { oils: BoardOil[]; cut: Record<string, string>; basePath?: string; origin?: string }) {
   // Groups: one per harvest with a ranked oil, newest first.
   const keys = [...new Set(oils.filter((o) => o.harvest && o.total).map((o) => o.harvest!))].sort().reverse();
   const groups = keys.map((h, g) => {
@@ -294,6 +316,25 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
     return { key: h, colour: GROUP_COLOURS[g % GROUP_COLOURS.length], list, scale };
   });
   const deck: Card[] = groups.flatMap((G, g) => G.list.map((q, i) => ({ q, rank: i + 1, group: g, scale: G.scale })));
+
+  // Structured data: one ranked list per harvest, each oil a Product whose figures are PropertyValues with unit and method.
+  const jsonLd = groups.map((G) => ({
+    "@context": "https://schema.org", "@type": "ItemList", name: `Olive oils ranked by total polyphenols, ${G.key} harvest`,
+    itemListOrder: "https://schema.org/ItemListOrderDescending", numberOfItems: G.list.length,
+    itemListElement: G.list.map((q, i) => ({
+      "@type": "ListItem", position: i + 1, url: `${origin}${oilHref(q, basePath)}`,
+      item: {
+        "@type": "Product", name: `${q.brand} ${q.oil}`, brand: { "@type": "Brand", name: q.brand }, category: "Extra virgin olive oil",
+        ...(cut[q.id] ?? cut[q.slug] ? { image: `${origin}${cut[q.id] ?? cut[q.slug]}` } : {}),
+        countryOfOrigin: q.country, description: summary(q, i + 1, G.list.length),
+        additionalProperty: [
+          { "@type": "PropertyValue", name: "Total polyphenols, on IOC Method 2", value: q.total!.v, unitText: "mg/kg", ...(q.total!.est ? { minValue: q.total!.low, maxValue: q.total!.high, measurementTechnique: `Estimated from ${q.pTotalMethod}` } : { measurementTechnique: q.pTotalMethod }) },
+          ...(q.oleocanthal !== null ? [{ "@type": "PropertyValue", name: "Oleocanthal", value: q.oleocanthal, unitText: "mg/kg" }] : []),
+          ...(q.oleacein !== null ? [{ "@type": "PropertyValue", name: "Oleacein", value: q.oleacein, unitText: "mg/kg" }] : []),
+        ],
+      },
+    })),
+  }));
 
   const root = useRef<HTMLDivElement>(null);
 
@@ -335,11 +376,18 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
         if (el._st !== state) {
           el._st = state;
           el.classList.toggle("front", isFront); el.classList.toggle("side", !isFront && vis);
-          el.inert = !vis; (el.querySelector(".dk-tilt") as any).inert = !isFront;
+          el.style.pointerEvents = vis ? "" : "none";
         }
         if (!isFront && el.classList.contains("flipped")) el.classList.remove("flipped");
-        if (!el.classList.contains("flipped")) { (el.querySelector(".dk-front") as any).inert = false; (el.querySelector(".dk-back") as any).inert = true; }
+        focusFaces(el, isFront);
       });
+    }
+    // Keyboard focus reaches only the face you can see on the front card; everything stays readable.
+    function focusFaces(el: any, isFront: boolean) {
+      const key = isFront ? (el.classList.contains("flipped") ? "b" : "f") : "n";
+      if (el._tk === key) return; el._tk = key;
+      el.querySelectorAll(".dk-front a, .dk-front button").forEach((x: HTMLElement) => { x.tabIndex = key === "f" ? 0 : -1; });
+      el.querySelectorAll(".dk-back a, .dk-back button").forEach((x: HTMLElement) => { x.tabIndex = key === "b" ? 0 : -1; });
     }
     // Readout, tabs and segments follow the front card.
     function readout() {
@@ -374,7 +422,7 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
     function setFlip(el: any, to: boolean) {
       el.classList.add("turning"); clearTimeout(el._tt); el._tt = setTimeout(() => el.classList.remove("turning"), 760);
       el.classList.toggle("flipped", to);
-      el.querySelector(".dk-front").inert = to; el.querySelector(".dk-back").inert = !to;
+      focusFaces(el, true);
       if (to) turned();
     }
     function turn() {
@@ -404,16 +452,16 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
       const q = peel.back ? 1 - p : p;
       peel.inner.style.transform = `perspective(1400px) rotateY(${(-q * 180).toFixed(1)}deg)`;
       peel.inner.style.scale = (1 + Math.sin(q * Math.PI) * 0.05).toFixed(3);
-      // Swap faces by hand while peeling: the delayed visibility swap only runs on a class change.
+      // Swap faces by hand while peeling: the delayed opacity swap only runs on a class change.
       const front = peel.el.querySelector(".dk-front"), back = peel.el.querySelector(".dk-back");
-      front.style.visibility = q > 0.5 ? "hidden" : "visible"; back.style.visibility = q > 0.5 ? "visible" : "hidden";
+      front.style.opacity = q > 0.5 ? "0" : "1"; back.style.opacity = q > 0.5 ? "1" : "0";
     }
     function peelEnd() {
       if (!peel) return; const d = peel; peel = null;
       if (!d.moved) return;
       swallowClick = true; setTimeout(() => { swallowClick = false; }, 50);
       d.el.classList.remove("peeling");
-      d.el.querySelector(".dk-front").style.visibility = ""; d.el.querySelector(".dk-back").style.visibility = "";
+      d.el.querySelector(".dk-front").style.opacity = ""; d.el.querySelector(".dk-back").style.opacity = "";
       if (d.p > 0.5) setFlip(d.el, !d.back);
       d.inner.style.transform = ""; d.inner.style.scale = "";
     }
@@ -472,7 +520,7 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
       run(last);
     });
     on(deckEl, "pointercancel", () => {
-      if (peel) { peel.el.classList.remove("peeling"); peel.inner.style.transform = ""; peel.inner.style.scale = ""; peel.el.querySelector(".dk-front").style.visibility = ""; peel.el.querySelector(".dk-back").style.visibility = ""; peel = null; }
+      if (peel) { peel.el.classList.remove("peeling"); peel.inner.style.transform = ""; peel.inner.style.scale = ""; peel.el.querySelector(".dk-front").style.opacity = ""; peel.el.querySelector(".dk-back").style.opacity = ""; peel = null; }
       if (drag) { drag = null; settleAt(S.p); }
     });
 
@@ -569,7 +617,7 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
     const G = groups[group], t = q.total!;
     const ships = q.regions.length ? `Ships to ${q.regions.map((r) => REGIONS[r] ?? r).join(", ")}` : q.availability ?? "Shipping not stated";
     const listed = q.price && q.priceEur500 !== null && !q.price.includes("500") ? q.price : null;
-    const cite = `${q.brand} ${q.oil}, ${G.key} harvest: ${total(q)} mg/kg total polyphenols${t.est ? " (estimated on IOC Method 2)" : " (IOC Method 2)"}, rank ${rank} of ${G.list.length} in the ATTIMO Polyphenol Index.`;
+    const cite = summary(q, rank, G.list.length);
     const report = q.reportStatus === "viewable"
       ? <a className="dk-link" href={q.reportHref} target="_blank" rel="noopener">Open the PDF</a>
       : q.reportStatus === "pending" ? "Not yet published" : "Not published";
@@ -577,29 +625,30 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
       <div className="dk-face dk-back">
         <p className="dk-bh"><b>{rank}</b>{q.brand} {q.oil}</p>
 
-        <p className="dk-st">Where {total(q)} comes from</p>
-        <div className="dk-path">
+        <p className="dk-sum">{q.brand} {q.oil} holds <b>{total(q)} mg/kg</b> of total polyphenols on IOC Method 2. It ranks {rank} of {G.list.length} in the {G.key} harvest.</p>
+        <dl className="dk-path">
           {t.est ? (
             <>
               <div className="dk-step">
-                <div className="dk-row"><span className="k">The lab printed, by {q.pTotalMethod}</span><span className="v">{q.pTotal !== null ? n(q.pTotal) : "–"}<small>mg/kg</small></span></div>
+                <dt className="k">The lab printed, by {q.pTotalMethod}</dt><dd className="v">{q.pTotal !== null ? <data value={String(q.pTotal)}>{n(q.pTotal)}</data> : "–"}<small>mg/kg</small></dd>
               </div>
               <div className="dk-step on">
-                <div className="dk-row"><span className="k">On IOC Method 2, the Index standard</span><span className="v">{total(q)}<small>mg/kg</small></span></div>
-                <p className="dk-note">Likely between {n(t.low)} and {n(t.high)}</p>
+                <dt className="k">On IOC Method 2, the Index standard</dt><dd className="v"><data value={String(t.v)}>{total(q)}</data><small>mg/kg</small></dd>
+                <dd className="dk-note">Likely between {n(t.low)} and {n(t.high)}</dd>
               </div>
             </>
           ) : (
             <div className="dk-step on">
-              <div className="dk-row"><span className="k">The lab printed, by IOC Method 2</span><span className="v">{total(q)}<small>mg/kg</small></span></div>
-              <p className="dk-note">Measured on the Index standard, so it ranks as printed</p>
+              <dt className="k">The lab printed, by IOC Method 2</dt><dd className="v"><data value={String(t.v)}>{total(q)}</data><small>mg/kg</small></dd>
+              <dd className="dk-note">Measured on the Index standard, so it ranks as printed</dd>
             </div>
           )}
-        </div>
+        </dl>
 
         <dl className="dk-facts">
           <div><dt>Lab</dt><dd>{q.lab ?? "Not named"}</dd></div>
           <div><dt>Report</dt><dd>{report}</dd></div>
+          <div><dt>Profile</dt><dd><a className="dk-link" href={oilHref(q, basePath)}>Every figure for this oil</a></dd></div>
         </dl>
 
         <div className="dk-buy">
@@ -610,7 +659,7 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
             <button type="button" className="dk-copy" data-copy={cite}>Copy citation</button>
           </div>
         </div>
-        <button type="button" className="dk-ear back" aria-label="Turn back"><span className="dk-under" aria-hidden="true"><i>Bottle</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
+        <button type="button" className="dk-ear back" aria-label={`Turn back: front of ${q.brand} ${q.oil}`}><span className="dk-under" aria-hidden="true"><i>Bottle</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
       </div>
     );
   };
@@ -618,6 +667,7 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
   return (
     <div ref={root} className="dk">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      {jsonLd.map((j, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j).replace(/</g, "\\u003c") }} />)}
       <div className="dk-tabs" aria-label="Jump to a harvest">
         {groups.map((G) => (
           <button key={G.key} type="button" className="dk-tab" style={{ ["--rc" as string]: G.colour }}>
@@ -627,18 +677,24 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
       </div>
       <div className="dk-stage" tabIndex={0} role="region" aria-roledescription="deck" aria-label="Oil cards. Arrow keys flip through, Space turns a card over.">
         <button type="button" className="dk-nav dk-prev" aria-label="Previous oil"><span aria-hidden="true">‹</span></button>
-                <div className="dk-deck">
-          {deck.map((c) => (
-            <article key={c.q.id} className={`dk-card${c.q.reportStatus === "viewable" ? "" : " soon"}`} style={{ ["--rc" as string]: groups[c.group].colour, ["--field" as string]: bottleField(c.q.id, c.q.slug) }}
-              aria-label={`${c.rank}. ${c.q.brand} ${c.q.oil}, ${groups[c.group].key} harvest`}>
-              <div className="dk-tilt">
-                <div className="dk-inner"><CardFront q={c.q} rank={c.rank} of={groups[c.group].list.length} harvest={groups[c.group].key} cut={cut}>
-                    <span className="dk-glare" aria-hidden="true" />
-                    <button type="button" className="dk-ear" aria-label="Turn over"><span className="dk-under" aria-hidden="true"><i>Lab details</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
-                  </CardFront>{Back(c)}</div>
-                <span className="dk-glint" aria-hidden="true" />
-              </div>
-            </article>
+        <div className="dk-deck">
+          {groups.map((G, g) => (
+            <section key={G.key} className="dk-group" aria-labelledby={`dk-h-${hSlug(G.key)}`}>
+              <h2 id={`dk-h-${hSlug(G.key)}`} className="dk-sr">Olive oils ranked by total polyphenols, {G.key} harvest</h2>
+              <ol className="dk-list">
+                {deck.filter((c) => c.group === g).map((c) => (
+                  <li key={c.q.id} id={cardId(c.q)} className={`dk-card${c.q.reportStatus === "viewable" ? "" : " soon"}`} style={{ ["--rc" as string]: G.colour, ["--field" as string]: bottleField(c.q.id, c.q.slug) }}>
+                    <article className="dk-tilt" aria-labelledby={`${cardId(c.q)}-n`}>
+                      <div className="dk-inner"><CardFront q={c.q} rank={c.rank} of={G.list.length} harvest={G.key} cut={cut}>
+                          <span className="dk-glare" aria-hidden="true" />
+                          <button type="button" className="dk-ear" aria-label={`Turn over: lab details for ${c.q.brand} ${c.q.oil}`}><span className="dk-under" aria-hidden="true"><i>Lab details</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
+                        </CardFront>{Back(c)}</div>
+                      <span className="dk-glint" aria-hidden="true" />
+                    </article>
+                  </li>
+                ))}
+              </ol>
+            </section>
           ))}
         </div>
         <button type="button" className="dk-nav dk-next" aria-label="Next oil"><span aria-hidden="true">›</span></button>
