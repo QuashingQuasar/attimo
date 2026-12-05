@@ -1,0 +1,585 @@
+import { useEffect, useRef } from "react";
+import type { BoardOil } from "./IndexGallery";
+
+// The Polyphenol Index as a hand of cards: a cover-flow deck you flip through,
+// one card per oil, grouped by harvest (newest first, ranked on total
+// polyphenols within each harvest). The front shows the bottle standing in its
+// green level and the three figures; the back shows what the lab found, the
+// price and a line to cite. Port of the card-deck browser in
+// ~/brain/Startup-Agents/card-deck-ux-brief.md (Startup Agents site, Dec 2026).
+//
+// React renders every card once; the deck itself (positions, turns, drag,
+// momentum, tilt, readout) runs imperatively, as in the brief, so a move never
+// re-renders the cards.
+
+const GROUND = "#0E1C15", LEAF = "#1B4229", CREAM = "#FFFAEA", LIME = "#CDDB2D", SAGE = "#9BAA95";
+const GROUP_COLOURS = [LIME, "#B3E58C", "#9DAE84", "#E6D28A"];
+const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
+const REGIONS: Record<string, string> = { EU: "Europe", UK: "the United Kingdom", US: "the United States" };
+const n = (v: number) => Math.round(v).toLocaleString("en-US");
+const eur = (v: number) => (Math.abs(v - Math.round(v)) < 0.005 ? `€${Math.round(v)}` : `€${v.toFixed(2)}`);
+const til = (est?: boolean) => (est ? "~" : "");
+
+const CSS = `
+.dk{--cardh:500px;color:${CREAM};font-family:${SG}}
+.dk-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.dk-tab{--rc:${LIME};display:inline-flex;align-items:baseline;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,250,234,.22);background:transparent;color:${SAGE};font:inherit;font-size:1rem;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.dk-tab .ct{font-size:.85rem;color:rgba(255,250,234,.45);font-variant-numeric:tabular-nums}
+.dk-tab[aria-current]{color:${GROUND};background:var(--rc);border-color:var(--rc)}
+.dk-tab[aria-current] .ct{color:rgba(14,28,21,.6)}
+.dk-tab:focus-visible,.dk-nav:focus-visible,.dk-seg:focus-visible{outline:2px solid ${LIME};outline-offset:3px}
+@media (hover:hover){.dk-tab:not([aria-current]):hover{color:${CREAM};border-color:var(--rc)}}
+
+.dk-stage{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:16px;outline:none;--glow:${LIME};transition:--glow .7s ease}
+.dk-stage:focus-visible .dk-deck{outline:1px dashed rgba(255,250,234,.25);outline-offset:14px;border-radius:24px}
+@property --glow{syntax:'<color>';inherits:true;initial-value:#CDDB2D}
+@property --dim{syntax:'<number>';inherits:true;initial-value:0}
+.dk-glow{position:absolute;left:50%;top:50%;width:min(980px,120%);height:640px;transform:translate(-50%,-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 22%,transparent),color-mix(in srgb,var(--glow) 6%,transparent) 55%,transparent 100%)}
+.dk-deck{position:relative;z-index:1;height:calc(var(--cardh) + 64px);perspective:1400px;overflow-x:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dk-nav{position:relative;z-index:1;display:grid;place-items:center;width:52px;height:52px;border-radius:999px;border:1px solid rgba(255,250,234,.22);background:${GROUND};color:${CREAM};font-size:1.6rem;line-height:1;cursor:pointer;touch-action:manipulation;transition:border-color .2s,color .2s}
+@media (hover:hover){.dk-nav:hover{border-color:${LIME};color:${LIME}}}
+
+.dk-card{--rc:${LIME};--dim:0;position:absolute;left:50%;top:50%;width:330px;transform-origin:50% 50%;cursor:pointer;will-change:transform;
+  transition:transform .55s cubic-bezier(.2,1,.3,1),--dim .45s,opacity .35s}
+.dk-card.front{cursor:grab}
+.dk-deck.drag .dk-card{transition:none!important;cursor:grabbing}
+.dk-deck.riffle .dk-card{transition:transform .16s ease-out,--dim .16s,opacity .12s}
+.dk-card.side .dk-tilt{pointer-events:none}
+.dk-tilt{position:relative;width:100%;transition:transform .25s ease-out;transform-style:preserve-3d;--mx:50%;--my:50%;--ga:0}
+.dk-tilt.live{transition:transform .08s linear}
+.dk-inner{position:relative;display:grid;width:100%;height:var(--cardh);transform-origin:50% 50%;transform:perspective(1400px) rotateY(0deg);transform-style:preserve-3d;transition:transform .66s cubic-bezier(.45,.05,.25,1)}
+.dk-card.front .dk-inner{will-change:transform}
+.dk-card.flipped .dk-inner,.dk-card.facedown .dk-inner{transform:perspective(1400px) rotateY(-180deg)}
+.dk-card.peeling .dk-inner{transition:none}
+.dk-card.peel .dk-inner{animation:dk-lift .66s cubic-bezier(.45,.05,.25,1)}
+@keyframes dk-lift{0%,100%{scale:1}50%{scale:1.05}}
+
+.dk-face{grid-area:1/1;position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
+  background:linear-gradient(172deg,${LEAF} 0%,#132C1F 58%,${GROUND} 100%);border:1.5px solid color-mix(in srgb,var(--rc) 55%,transparent);
+  box-shadow:0 24px 48px rgba(0,0,0,.45),inset 0 0 0 6px rgba(14,28,21,.35)}
+.dk-face::after{content:"";position:absolute;inset:-2px;background:${GROUND};opacity:calc(var(--dim) * 1.05);pointer-events:none;z-index:7;border-radius:22px}
+.dk-back{transform:rotateY(180deg)}
+/* Faces swap at the midpoint of the turn; no backface-visibility (it can hide the whole card, and iOS shows the front mirrored). */
+.dk-card .dk-back{visibility:hidden;transition:visibility 0s linear .33s}
+.dk-card.flipped .dk-back,.dk-card.facedown .dk-back{visibility:visible}
+.dk-card .dk-front{transition:visibility 0s linear .33s}
+.dk-card.flipped .dk-front,.dk-card.facedown .dk-front{visibility:hidden}
+
+.dk-front{padding:20px 22px 20px;gap:0}
+.dk-eye{margin:0;font-size:.9rem;color:${SAGE};position:relative;z-index:1}
+.dk-eye b{font-weight:600;color:var(--rc);margin-right:8px;font-variant-numeric:tabular-nums}
+.dk-eye b::before{content:"No. "}
+.dk-vis{position:relative;z-index:1;height:190px;margin:12px 0 16px;border-radius:16px;overflow:hidden;background:${GROUND};border:1px solid rgba(255,250,234,.1)}
+.dk-lvl{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 100%,transparent) 0%,rgba(179,229,140,.55) 34%,rgba(27,66,41,.3) 100%)}
+.dk-bottle{position:absolute;left:0;right:0;top:10%;bottom:8px;display:flex;justify-content:center}
+.dk-bottle img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))}
+.dk-bottle .none{height:100%;aspect-ratio:1/3.1;border-radius:38% 38% 10px 10px/22% 22% 10px 10px;background:${LEAF};border:1px solid rgba(255,250,234,.18)}
+.dk-name{margin:0;position:relative;z-index:1;font-family:${UDC};font-size:1.75rem;line-height:1.04;letter-spacing:-.02em;color:${CREAM};text-wrap:balance}
+.dk-name b{font-weight:700}.dk-name span{font-weight:300}
+.dk-tag{margin:6px 0 0;position:relative;z-index:1;font-size:.92rem;color:var(--rc)}
+.dk-num{margin:14px 0 0;position:relative;z-index:1;display:flex;align-items:baseline;gap:8px}
+.dk-num b{font-family:${UDC};font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.03em;color:var(--rc);font-variant-numeric:tabular-nums}
+.dk-num span{font-size:.92rem;line-height:1.25;color:${SAGE}}
+.dk-sub{margin:6px 0 0;position:relative;z-index:1;font-size:.92rem;line-height:1.45;color:rgba(255,250,234,.82)}
+.dk-foot{margin-top:auto;position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding-top:12px}
+.dk-link{color:var(--rc);font-size:.95rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.dk-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rc);color:${GROUND};font-weight:500;font-size:.95rem;text-decoration:none}
+.dk-quiet{font-size:.92rem;color:${SAGE}}
+@media (hover:hover){.dk-link:hover{color:${CREAM}}.dk-btn:hover{background:${CREAM}}}
+
+.dk-card.soon .dk-front > :not(.dk-stamp):not(.dk-foot):not(.dk-eye):not(.dk-ear):not(.dk-glare){opacity:.62}
+.dk-card.soon .dk-front{border-style:dashed}
+.dk-stamp{position:absolute;right:18px;top:150px;z-index:2;transform:rotate(-12deg);padding:6px 12px;border:2px solid var(--rc);border-radius:6px;color:var(--rc);font-size:.95rem;font-weight:500;background:color-mix(in srgb,var(--rc) 12%,${GROUND})}
+
+.dk-back{padding:20px 22px 18px;gap:10px}
+.dk-back .dk-eye{padding-left:40px}
+.dk-gh{margin:4px 0 0;font-family:${UDC};font-weight:700;font-size:1.35rem;line-height:1.1;color:${CREAM}}
+.dk-get{list-style:none;margin:0;padding:0 0 4px;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.dk-get li{display:flex;flex-direction:column;gap:3px;padding:9px 0;border-bottom:1px solid rgba(255,250,234,.12)}
+.dk-get li:first-child{padding-top:2px}
+.dk-get b{font-size:1rem;font-weight:600;color:${CREAM};line-height:1.3}
+.dk-get span{font-size:.88rem;line-height:1.45;color:${SAGE}}
+.dk-use{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;border:1px solid rgba(255,250,234,.18);background:rgba(14,28,21,.6)}
+.dk-use span{font-size:.86rem;line-height:1.35;color:rgba(255,250,234,.8);min-width:0}
+.dk-copy{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,250,234,.25);background:transparent;color:${CREAM};font:inherit;font-size:.85rem;cursor:pointer}
+@media (hover:hover){.dk-copy:hover{border-color:var(--rc);color:var(--rc)}}
+.dk-back .dk-foot{padding-top:2px}
+
+/* Light: a glare that follows the pointer, a faint foil on oils with a public report. Mouse and trackpad only. */
+.dk-glare,.dk-foil{position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:22px}
+.dk-glare{opacity:calc(var(--ga) * .5);transition:opacity .5s;mix-blend-mode:overlay;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.45),rgba(255,255,255,.08) 22%,transparent 45%)}
+.dk-foil{opacity:calc(.03 + var(--ga) * .09);transition:opacity .5s;mix-blend-mode:color-dodge;
+  background:linear-gradient(115deg,transparent 20%,color-mix(in srgb,var(--rc) 70%,#fff) 38%,#B3E58C 48%,#F2E6A6 58%,transparent 76%);background-size:260% 260%;background-position:calc(100% - var(--mx)) calc(100% - var(--my))}
+.dk-card:not(.front) .dk-glare,.dk-card:not(.front) .dk-foil{opacity:0}
+.dk-glint{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden;opacity:0;border-radius:22px}
+.dk-glint::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+.dk-card.glint .dk-glint{animation:dk-glintfade .78s ease both}
+.dk-card.glint .dk-glint::before{animation:dk-sweep .78s cubic-bezier(.5,0,.3,1) both}
+@keyframes dk-glintfade{0%,15%{opacity:0}35%,65%{opacity:1}100%{opacity:0}}
+@keyframes dk-sweep{from{transform:translateX(0) skewX(-18deg)}to{transform:translateX(400%) skewX(-18deg)}}
+.dk-card.fadeflip .dk-tilt{animation:dk-fade .4s ease both}
+@keyframes dk-fade{0%,100%{opacity:1}50%{opacity:0}}
+/* While a card turns nothing inside it repaints: no tilt, glare or foil. */
+.dk-card.turning .dk-tilt{transform:none!important;transition:transform .35s cubic-bezier(.45,.05,.25,1)!important}
+.dk-card.turning .dk-glare,.dk-card.turning .dk-foil{opacity:0!important}
+
+/* The corner: a folded flap in the harvest colour over a sliver of the other side. */
+.dk-ear{--es:36px;position:absolute;right:0;bottom:0;z-index:6;width:var(--es);height:var(--es);padding:0;border:0;background:transparent;cursor:pointer;transform:translateZ(1px);
+  transition:width .32s cubic-bezier(.2,1.3,.4,1),height .32s cubic-bezier(.2,1.3,.4,1);touch-action:none;border-bottom-right-radius:20px;overflow:hidden}
+.dk-ear.back{right:auto;bottom:auto;left:0;top:0;border-radius:20px 0 0 0}
+.dk-under,.dk-flap{position:absolute;inset:0}
+.dk-under{clip-path:polygon(100% 0,100% 100%,0 100%);background:color-mix(in srgb,var(--rc) 18%,${GROUND})}
+.dk-under i{position:absolute;right:8px;bottom:6px;font-style:normal;white-space:nowrap;font-size:9px;color:var(--rc);opacity:0;transition:opacity .2s}
+.dk-flap{clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 70%,#fff) 0%,var(--rc) 45%,color-mix(in srgb,var(--rc) 55%,#000) 100%);filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))}
+.dk-ico{position:absolute;left:10%;top:10%;width:44%;height:44%;color:${GROUND}}
+.dk-ico svg{width:100%;height:100%;display:block}
+.dk-ear.back .dk-under{clip-path:polygon(0 0,100% 0,0 100%)}
+.dk-ear.back .dk-under i{right:auto;bottom:auto;left:8px;top:6px}
+.dk-ear.back .dk-flap{clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(315deg,color-mix(in srgb,var(--rc) 70%,#fff) 0%,var(--rc) 45%,color-mix(in srgb,var(--rc) 55%,#000) 100%);filter:drop-shadow(-2px -2px 0 rgba(0,0,0,.3))}
+.dk-ear.back .dk-ico{left:auto;top:auto;right:10%;bottom:10%}
+.dk-ear:focus-visible{outline:2px solid var(--rc);outline-offset:-2px}
+@media (hover:hover){.dk-card.front .dk-ear:hover{--es:64px;animation:none}}
+.dk-card.front .dk-ear:focus-visible,.dk-card.peeling .dk-ear{--es:64px;animation:none}
+.dk-card.front .dk-ear:is(:hover,:focus-visible) .dk-under i{opacity:1}
+.dk:not(.turned) .dk-card.front:not(.flipped) .dk-ear:not(.back){animation:dk-breathe 4.2s ease-in-out 1.6s infinite}
+@keyframes dk-breathe{0%,72%,100%{width:var(--es);height:var(--es)}82%{width:calc(var(--es) + 14px);height:calc(var(--es) + 14px)}90%{width:calc(var(--es) - 2px);height:calc(var(--es) - 2px)}}
+
+/* Deal-in: face down while stacked; the back shows a cover until it turns face up. */
+.dk-deck.dealing .dk-card.facedown .dk-back > *{visibility:hidden}
+.dk-deck.dealing .dk-card .dk-back{background:radial-gradient(color-mix(in srgb,var(--rc) 45%,transparent) 1.2px,transparent 1.6px) 0 0/10px 10px,linear-gradient(172deg,${LEAF},${GROUND})}
+
+.dk-index{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.dk-where{margin:0;font-size:.95rem;color:${SAGE}}
+.dk-where b{font-weight:500}
+.dk-segs{display:flex;gap:3px;height:14px;align-items:flex-end}
+.dk-seg{flex:1 1 0;min-width:0;height:6px;padding:0;border:0;border-radius:2px;background:color-mix(in srgb,var(--rc) 45%,transparent);cursor:pointer;transition:height .2s,background .2s}
+.dk-seg.soon{background:color-mix(in srgb,var(--rc) 20%,transparent)}
+.dk-seg[aria-current]{height:14px;background:var(--rc)}
+@media (hover:hover){.dk-seg:hover{height:11px}}
+.dk-keys{margin:0;font-size:.85rem;color:rgba(255,250,234,.5);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dk-keys kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;border:1px solid rgba(255,250,234,.22);font-family:${SG};font-size:.8rem;color:${SAGE}}
+.dk-keys kbd + span{margin-right:10px}
+
+@media (max-width:760px){
+  .dk{--cardh:480px}
+  .dk-stage{grid-template-columns:1fr 1fr;gap:12px;margin:0 -16px}
+  .dk-deck{grid-column:1/-1;grid-row:1}
+  .dk-prev{grid-column:1;grid-row:2;justify-self:end}
+  .dk-next{grid-column:2;grid-row:2;justify-self:start}
+  .dk-card{width:80%;max-width:330px}
+  .dk-keys{display:none}
+  .dk-ear{--es:44px}
+  .dk-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
+  .dk-tabs::-webkit-scrollbar{display:none}
+  .dk-tab{flex:none}
+}
+/* Phones: nothing blends, drifts or breathes, so the deck stays light while it moves. */
+@media (pointer:coarse){
+  .dk-foil,.dk-glare{display:none}
+  .dk-ear{animation:none!important}
+  .dk-flap,.dk-ear.back .dk-flap{filter:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .dk-card,.dk-tilt{transition:opacity .25s!important}
+  .dk-inner,.dk-ear{transition:none!important}
+  .dk-card .dk-front,.dk-card .dk-back{transition:none}
+  .dk-stage{transition:none}
+  .dk:not(.turned) .dk-card.front:not(.flipped) .dk-ear:not(.back){animation:none}
+}
+`;
+
+const TURN_ICON = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 12a8 8 0 0 1 13.7-5.6L20 9" /><path d="M20 4v5h-5" /><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15" /><path d="M4 20v-5h5" />
+  </svg>
+);
+
+type Card = { q: BoardOil; rank: number; group: number; scale: number };
+
+export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record<string, string> }) {
+  // Groups: one per harvest with a ranked oil, newest first.
+  const keys = [...new Set(oils.filter((o) => o.harvest && o.total).map((o) => o.harvest!))].sort().reverse();
+  const groups = keys.map((h, g) => {
+    const list = oils.filter((o) => o.harvest === h && o.total).sort((a, b) => b.total!.v - a.total!.v);
+    const scale = Math.ceil((Math.max(...list.map((o) => o.total!.v)) * 1.08) / 100) * 100;
+    return { key: h, colour: GROUP_COLOURS[g % GROUP_COLOURS.length], list, scale };
+  });
+  const deck: Card[] = groups.flatMap((G, g) => G.list.map((q, i) => ({ q, rank: i + 1, group: g, scale: G.scale })));
+
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sec = root.current;
+    if (!sec) return;
+    const $ = <T extends Element = HTMLElement>(s: string) => sec.querySelector(s) as unknown as T;
+    const deckEl = $<HTMLDivElement>(".dk-deck"), stage = $<HTMLDivElement>(".dk-stage");
+    const where = $<HTMLParagraphElement>(".dk-where");
+    const tabs = [...sec.querySelectorAll<HTMLButtonElement>(".dk-tab")];
+    const segs = [...sec.querySelectorAll<HTMLButtonElement>(".dk-seg")];
+    const els = [...deckEl.querySelectorAll<HTMLElement & Record<string, any>>(".dk-card")];
+    const N = els.length;
+    if (!N) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const S: { pos: number; p: number; busy: boolean; pre: boolean } = { pos: 0, p: 0, busy: false, pre: false };
+    const cleanups: (() => void)[] = [];
+    const on = (t: EventTarget, ev: string, fn: any, opt?: any) => { t.addEventListener(ev, fn, opt); cleanups.push(() => t.removeEventListener(ev, fn, opt)); };
+
+    // Layout: front card in the middle, two each side, smaller, turned toward it and dimmed. p may be fractional.
+    const offsetOf = (k: number, p: number) => { let d = (((k - p) % N) + N) % N; if (d > N / 2) d -= N; return d; };
+    const geo = () => { const w = deckEl.clientWidth, cw = els[0].offsetWidth || 330, phone = w < 560; return { a: phone ? cw * 0.9 : cw * 0.74, b: phone ? cw * 0.5 : cw * 0.44 }; };
+    function place(p: number) {
+      S.p = p;
+      const g = geo(), front = (((Math.round(p)) % N) + N) % N;
+      els.forEach((el, k) => {
+        const o = N < 2 ? 0 : offsetOf(k, p), ao = Math.abs(o), s = o < 0 ? -1 : 1, one = Math.min(ao, 1), more = Math.max(ao - 1, 0);
+        const x = s * (one * g.a + more * g.b), sc = 1 - 0.17 * one - 0.12 * more, ry = -s * (one * 32 + more * 10), dim = 0.5 * one + 0.18 * more;
+        const vis = ao < 2.6;
+        el._t = `translate(-50%,-50%) translateX(${x.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+        el._d = dim.toFixed(3);
+        el._o = vis ? (ao > 2 ? String(Math.max(0, 1 - (ao - 2) / 0.6)) : "1") : "0";
+        if (!vis && el._wasVis === false && !S.pre) return;
+        el._wasVis = vis;
+        if (!S.pre) { el.style.transform = el._t; if (el._lo !== el._o) { el.style.opacity = el._o; el._lo = el._o; } el.style.setProperty("--dim", el._d); }
+        const z = String(100 - Math.round(ao * 10)); if (el._z !== z) { el.style.zIndex = z; el._z = z; }
+        const isFront = k === front, state = isFront ? "f" : vis ? "s" : "h";
+        if (el._st !== state) {
+          el._st = state;
+          el.classList.toggle("front", isFront); el.classList.toggle("side", !isFront && vis);
+          el.inert = !vis; (el.querySelector(".dk-tilt") as any).inert = !isFront;
+        }
+        if (!isFront && el.classList.contains("flipped")) el.classList.remove("flipped");
+        if (!el.classList.contains("flipped")) { (el.querySelector(".dk-front") as any).inert = false; (el.querySelector(".dk-back") as any).inert = true; }
+      });
+    }
+    // Readout, tabs and segments follow the front card.
+    function readout() {
+      const c = deck[S.pos], G = groups[c.group];
+      stage.style.setProperty("--glow", G.colour);
+      where.innerHTML = `<b style="color:${G.colour}">${G.key} harvest</b>, ${c.rank} / ${G.list.length}`;
+      tabs.forEach((t, g) => { if (g === c.group) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
+      segs.forEach((b, k) => { if (k === S.pos) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      const t = tabs[c.group], bar = t?.parentElement;
+      if (t && bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - bar.clientWidth / 2 + t.offsetWidth / 2, behavior: reduce ? "auto" : "smooth" });
+    }
+    const layout = () => { place(S.pos); readout(); };
+
+    const step = (d: number) => { if (S.busy || N < 2) return; S.pos = (((S.pos + d) % N) + N) % N; layout(); };
+    // Riffle: the row slides fast through every card on the way, the shorter way round.
+    function goTo(k: number) {
+      if (S.busy) return;
+      const f = (k - S.pos + N) % N; if (!f) return;
+      const fwd = f <= N - f, steps = fwd ? f : N - f;
+      if (reduce || steps === 1) { S.pos = k; layout(); return; }
+      S.busy = true; deckEl.classList.add("riffle");
+      const t = Math.max(40, Math.min(110, 900 / steps)); let i = 0;
+      const iv = setInterval(() => {
+        S.pos = (S.pos + (fwd ? 1 : -1) + N) % N; layout(); i++;
+        if (i >= steps) { clearInterval(iv); setTimeout(() => { deckEl.classList.remove("riffle"); S.busy = false; }, 220); }
+      }, t);
+    }
+
+    // Turning a card over.
+    try { if (sessionStorage.getItem("ixTurned")) sec.classList.add("turned"); } catch { /* storage blocked */ }
+    const turned = () => { sec.classList.add("turned"); try { sessionStorage.setItem("ixTurned", "1"); } catch { /* storage blocked */ } };
+    function setFlip(el: any, to: boolean) {
+      el.classList.add("turning"); clearTimeout(el._tt); el._tt = setTimeout(() => el.classList.remove("turning"), 760);
+      el.classList.toggle("flipped", to);
+      el.querySelector(".dk-front").inert = to; el.querySelector(".dk-back").inert = !to;
+      if (to) turned();
+    }
+    function turn() {
+      const el = els[S.pos], to = !el.classList.contains("flipped");
+      el.classList.remove("peel", "glint", "fadeflip");
+      requestAnimationFrame(() => {
+        if (reduce) { el.classList.add("fadeflip"); setTimeout(() => el.classList.remove("fadeflip"), 420); }
+        else { el.classList.add("peel", "glint"); setTimeout(() => el.classList.remove("peel", "glint"), 760); }
+        setFlip(el, to);
+      });
+    }
+
+    // Peel the corner with the mouse: the card follows the pointer; past half it turns, else it springs back.
+    let peel: any = null, swallowClick = false, lastAct = 0;
+    on(deckEl, "pointerdown", (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const ear = (e.target as Element).closest(".dk-card.front .dk-ear"); if (!ear || e.button > 0 || S.busy) return;
+      const el = ear.closest(".dk-card") as HTMLElement;
+      peel = { el, inner: el.querySelector(".dk-inner"), back: ear.classList.contains("back"), x: e.clientX, w: el.offsetWidth, p: 0, moved: false };
+      try { (ear as HTMLElement).setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    });
+    function peelMove(e: PointerEvent) {
+      const dx = e.clientX - peel.x;
+      if (!peel.moved && Math.abs(dx) < 6) return;
+      if (!peel.moved) { peel.moved = true; peel.el.classList.add("peeling"); }
+      const p = Math.max(0, Math.min(1, (peel.back ? dx : -dx) / peel.w)); peel.p = p;
+      const q = peel.back ? 1 - p : p;
+      peel.inner.style.transform = `perspective(1400px) rotateY(${(-q * 180).toFixed(1)}deg)`;
+      peel.inner.style.scale = (1 + Math.sin(q * Math.PI) * 0.05).toFixed(3);
+      // Swap faces by hand while peeling: the delayed visibility swap only runs on a class change.
+      const front = peel.el.querySelector(".dk-front"), back = peel.el.querySelector(".dk-back");
+      front.style.visibility = q > 0.5 ? "hidden" : "visible"; back.style.visibility = q > 0.5 ? "visible" : "hidden";
+    }
+    function peelEnd() {
+      if (!peel) return; const d = peel; peel = null;
+      if (!d.moved) return;
+      swallowClick = true; setTimeout(() => { swallowClick = false; }, 50);
+      d.el.classList.remove("peeling");
+      d.el.querySelector(".dk-front").style.visibility = ""; d.el.querySelector(".dk-back").style.visibility = "";
+      if (d.p > 0.5) setFlip(d.el, !d.back);
+      d.inner.style.transform = ""; d.inner.style.scale = "";
+    }
+    on(deckEl, "pointerup", peelEnd);
+
+    // Drag or swipe moves the whole row; on release it keeps its speed, slows with friction and snaps.
+    let drag: any = null, glide = 0, raf = 0, pending: number | null = null;
+    const stopGlide = () => { if (glide) { cancelAnimationFrame(glide); glide = 0; } };
+    on(deckEl, "pointerdown", (e: PointerEvent) => {
+      if (S.busy || e.button > 0 || peel) return;
+      const t = e.target as Element;
+      if (e.pointerType === "mouse" && t.closest(".dk-card.front") && t.closest("a,button")) return;
+      if (e.pointerType === "mouse" && t.closest(".dk-get")) return;
+      let from = S.pos; const caught = !!glide;
+      if (caught) { stopGlide(); from = S.p; deckEl.classList.add("drag"); }
+      drag = { ctl: t.closest("a,button"), x: e.clientX, y: e.clientY, sy: scrollY, t0: performance.now(), touch: e.pointerType !== "mouse", from, moved: caught, card: t.closest(".dk-card"), id: e.pointerId, trail: [{ x: e.clientX, t: performance.now() }] };
+    });
+    on(deckEl, "pointermove", (e: PointerEvent) => {
+      if (peel) { peelMove(e); return; }
+      if (!drag) { tilt(e); return; }
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y, slop = drag.touch ? 10 : 6;
+      if (!drag.moved && Math.abs(dx) < slop && Math.abs(dy) < slop) return;
+      if (!drag.moved && drag.touch && Math.abs(dy) > Math.abs(dx) * 1.2) { drag = null; return; }
+      if (!drag.moved) { drag.moved = true; deckEl.classList.add("drag"); flat(); try { deckEl.setPointerCapture(drag.id); } catch { /* ignore */ } }
+      const now = performance.now(); drag.trail.push({ x: e.clientX, t: now });
+      while (drag.trail.length > 2 && now - drag.trail[0].t > 100) drag.trail.shift();
+      pending = drag.from - dx / (geo().a * (drag.touch ? 0.6 : 1)); S.p = pending;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (pending != null) { place(pending); pending = null; } });
+    });
+    const settleAt = (p: number) => { deckEl.classList.remove("drag"); S.pos = ((Math.round(p) % N) + N) % N; layout(); };
+    on(deckEl, "pointerup", () => {
+      if (!drag) return; const d = drag; drag = null;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; if (pending != null) { place(pending); pending = null; } }
+      if (!d.moved) {
+        deckEl.classList.remove("drag");
+        if (!d.card || d.ctl) return;
+        // A touch that scrolled the page or lingered is a scroll, never a tap.
+        if (d.touch && (Math.abs(scrollY - d.sy) > 2 || performance.now() - d.t0 > 450)) return;
+        lastAct = performance.now();
+        if (d.card.classList.contains("front")) { turn(); return; }
+        goTo(els.indexOf(d.card)); return;
+      }
+      lastAct = performance.now();
+      const t0 = d.trail[0], t1 = d.trail[d.trail.length - 1], g = geo();
+      let v = t1.t - t0.t > 0 ? -(t1.x - t0.x) / (t1.t - t0.t) / (g.a * (d.touch ? 0.6 : 1)) : 0;
+      if (reduce || Math.abs(v) < 0.0008) { settleAt(S.p); return; }
+      const vmax = d.touch ? 0.035 : 0.012; v = Math.max(-vmax, Math.min(vmax, v));
+      const cap = d.touch ? N : 6, fr = d.touch ? 0.965 : 0.94, start = S.p; let last = performance.now();
+      const run = (now: number) => {
+        const dt = Math.min(40, now - last); last = now;
+        S.p += v * dt; v *= Math.pow(fr, dt / 16);
+        if (Math.abs(S.p - start) > cap) { S.p = start + Math.sign(S.p - start) * cap; v = 0; }
+        place(S.p);
+        if (Math.abs(v) > 0.0006) glide = requestAnimationFrame(run); else { glide = 0; settleAt(S.p); }
+      };
+      run(last);
+    });
+    on(deckEl, "pointercancel", () => {
+      if (peel) { peel.el.classList.remove("peeling"); peel.inner.style.transform = ""; peel.inner.style.scale = ""; peel.el.querySelector(".dk-front").style.visibility = ""; peel.el.querySelector(".dk-back").style.visibility = ""; peel = null; }
+      if (drag) { drag = null; settleAt(S.p); }
+    });
+
+    // Tilt and light on the front card, mouse and trackpad only.
+    function tilt(e: PointerEvent) {
+      if (!fine || reduce) return;
+      const el = (e.target as Element).closest?.(".dk-card.front") as HTMLElement | null;
+      if (!el || el.classList.contains("flipped") || el.classList.contains("turning")) { flat(); return; }
+      const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      const t = el.querySelector(".dk-tilt") as HTMLElement;
+      t.classList.add("live");
+      t.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 20).toFixed(2)}deg) rotateY(${((px - 0.5) * 20).toFixed(2)}deg)`;
+      t.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`); t.style.setProperty("--my", `${(py * 100).toFixed(1)}%`); t.style.setProperty("--ga", "1");
+    }
+    function flat() { deckEl.querySelectorAll<HTMLElement>(".dk-tilt.live").forEach((t) => { t.classList.remove("live"); t.style.transform = ""; t.style.setProperty("--ga", "0"); }); }
+    on(deckEl, "pointerleave", flat);
+
+    // Arrows, tabs, segments.
+    on($(".dk-next"), "click", (e: Event) => { e.preventDefault(); lastAct = performance.now(); step(1); });
+    on($(".dk-prev"), "click", (e: Event) => { e.preventDefault(); lastAct = performance.now(); step(-1); });
+    tabs.forEach((t, g) => on(t, "click", () => goTo(deck.findIndex((c) => c.group === g))));
+    segs.forEach((b, k) => on(b, "click", () => goTo(k)));
+    // Phones fire a late click after a tap: swallow link and deck-button clicks for 500ms after any tap, arrow or swipe.
+    on(stage, "click", (e: Event) => {
+      const t = (e.target as Element).closest("a,button");
+      if (performance.now() - lastAct < 500 && t && (t.tagName === "A" || deckEl.contains(t))) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    on(deckEl, "click", (e: Event) => {
+      const t = e.target as Element;
+      if (t.closest(".dk-ear")) { if (!swallowClick) turn(); return; }
+      const b = t.closest(".dk-copy") as HTMLButtonElement | null; if (!b) return;
+      const done = () => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1600); };
+      try { navigator.clipboard.writeText(b.dataset.copy ?? "").then(done, () => {}); } catch { /* no clipboard */ }
+    });
+
+    // Wheel or trackpad: vertical over the front card, horizontal anywhere on the stage.
+    let acc = 0, lock = 0;
+    on(stage, "wheel", (e: WheelEvent) => {
+      const t = e.target as Element;
+      const onCard = !!t.closest(".dk-card.front") && !t.closest(".dk-get");
+      const h = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (!onCard && !h) return;
+      e.preventDefault();
+      if (performance.now() < lock) return;
+      acc += h ? e.deltaX : e.deltaY;
+      if (Math.abs(acc) > 40) { step(acc > 0 ? 1 : -1); acc = 0; lock = performance.now() + 420; }
+    }, { passive: false });
+
+    on(stage, "keydown", (e: KeyboardEvent) => {
+      const t = e.target as Element;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); step(1); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); step(-1); }
+      else if ((e.key === " " || e.key === "Enter") && !t.closest("a,button")) { e.preventDefault(); turn(); }
+      else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+      else if (e.key === "End") { e.preventDefault(); goTo(N - 1); }
+    });
+
+    // Deal-in: the first time the deck is 35% in view, the cards are dealt from one face-down stack. Desktop only, once.
+    function stack() {
+      S.pre = true; deckEl.classList.add("dealing");
+      deckEl.querySelectorAll<HTMLElement>(".dk-card.front,.dk-card.side").forEach((el, i) => {
+        el.classList.add("facedown"); el.style.transition = "none";
+        el.style.transform = `translate(-50%,-50%) translateY(46px) rotate(${((i % 2 ? 1 : -1) * (1.5 + i * 0.8)).toFixed(1)}deg) scale(.84)`;
+        el.style.setProperty("--dim", ".12"); el.style.opacity = "1";
+      });
+    }
+    function dealOut() {
+      S.busy = true; S.pre = false; void deckEl.offsetWidth;
+      const cards = [...deckEl.querySelectorAll<any>(".dk-card.front,.dk-card.side")]
+        .map((el) => ({ el, ao: Math.abs(offsetOf(els.indexOf(el), S.pos)) })).sort((a, b) => b.ao - a.ao);
+      cards.forEach((c, i) => setTimeout(() => {
+        c.el.style.transition = ""; c.el.style.transform = c.el._t; c.el.style.opacity = c.el._o; c.el.style.setProperty("--dim", c.el._d);
+        if (c.ao > 0) setTimeout(() => c.el.classList.remove("facedown"), 260);
+      }, 140 + i * 110));
+      setTimeout(() => {
+        deckEl.querySelector(".dk-card.front")?.classList.remove("facedown");
+        setTimeout(() => { deckEl.classList.remove("dealing"); deckEl.querySelectorAll(".facedown").forEach((el) => el.classList.remove("facedown")); S.busy = false; }, 700);
+      }, 140 + cards.length * 110 + 380);
+    }
+
+    layout();
+    on(window, "resize", layout);
+    let io: IntersectionObserver | null = null;
+    if (!reduce && fine && "IntersectionObserver" in window) {
+      stack();
+      io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io!.disconnect(); dealOut(); } }, { threshold: 0.35 });
+      io.observe(stage);
+    }
+    document.fonts?.ready.then(layout);
+    return () => { cleanups.forEach((f) => f()); io?.disconnect(); stopGlide(); };
+  }, []);
+
+  const total = (q: BoardOil) => `${til(q.total!.est)}${n(q.total!.v)}`;
+  const comp = (q: BoardOil, v: number | null) => (v === null ? null : `${til(q.compounds?.est)}${n(v)}`);
+
+  const Front = ({ q, rank, group, scale }: Card) => {
+    const G = groups[group], src = cut[q.id] ?? cut[q.slug];
+    const oc = comp(q, q.oleocanthal), oa = comp(q, q.oleacein);
+    const tag = [q.variety, q.country].filter(Boolean).join(", ");
+    return (
+      <div className="dk-face dk-front">
+        <p className="dk-eye"><b>{rank}</b>{G.key} harvest</p>
+        <div className="dk-vis" aria-hidden="true">
+          <div className="dk-lvl" style={{ height: `${Math.min(100, (q.total!.v / scale) * 100)}%` }} />
+          <span className="dk-bottle">{src ? <img src={src} alt="" loading="lazy" /> : <span className="none" />}</span>
+        </div>
+        <h3 className="dk-name"><b>{q.brand}</b> <span>{q.oil}</span></h3>
+        {tag && <p className="dk-tag">{tag}</p>}
+        <p className="dk-num"><b>{total(q)}</b><span>mg/kg<br />total polyphenols</span></p>
+        <p className="dk-sub">{oc || oa ? <>Oleocanthal {oc ?? "not published"}, oleacein {oa ?? "not published"} mg/kg</> : "Oleocanthal and oleacein not published"}</p>
+        {q.reportStatus !== "viewable" && <span className="dk-stamp">{q.reportStatus === "pending" ? "Report pending" : "No public report"}</span>}
+        {q.reportStatus === "viewable" && <span className="dk-foil" aria-hidden="true" />}
+        <span className="dk-glare" aria-hidden="true" />
+        <div className="dk-foot">
+          {q.reportStatus === "viewable" ? <a className="dk-link" href={q.reportHref} target="_blank" rel="noopener">Lab report</a> : <a className="dk-link" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a>}
+        </div>
+        <button type="button" className="dk-ear" aria-label="Turn over"><span className="dk-under" aria-hidden="true"><i>Lab details</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
+      </div>
+    );
+  };
+
+  const Back = ({ q, rank, group }: Card) => {
+    const G = groups[group], t = q.total!;
+    const oc = comp(q, q.oleocanthal), oa = comp(q, q.oleacein);
+    const ships = q.regions.length ? `Ships to ${q.regions.map((r) => REGIONS[r] ?? r).join(", ")}.` : q.availability ?? "Shipping not stated.";
+    const price = q.priceEur500 !== null ? `${eur(q.priceEur500)} for 500 ml` : q.price ?? "Price not listed";
+    const cite = `${q.brand} ${q.oil}, ${G.key} harvest: ${total(q)} mg/kg total polyphenols${t.est ? " (estimated on IOC Method 2)" : " (IOC Method 2)"}, rank ${rank} of ${G.list.length} in the ATTIMO Polyphenol Index.`;
+    return (
+      <div className="dk-face dk-back">
+        <p className="dk-eye"><b>{rank}</b>{q.brand} {q.oil}</p>
+        <p className="dk-gh">What the lab found</p>
+        <ul className="dk-get">
+          <li>
+            <b>{total(q)} mg/kg total polyphenols</b>
+            <span>{t.est
+              ? <>Estimated on IOC Method 2 from the {q.pTotal !== null ? `${n(q.pTotal)} mg/kg` : "figure"} its lab printed by {q.pTotalMethod}. Likely between {n(t.low)} and {n(t.high)}.</>
+              : <>Measured by {q.pTotalMethod}{q.lab ? ` at ${q.lab}` : ""}.</>}</span>
+          </li>
+          <li>
+            <b>{oc || oa ? `Oleocanthal ${oc ?? "not published"}, oleacein ${oa ?? "not published"} mg/kg` : "Oleocanthal and oleacein not published"}</b>
+            <span>{q.lab ? `Lab: ${q.lab}. ` : "Lab not named. "}Method: {q.method}.</span>
+          </li>
+          <li>
+            <b>{price}</b>
+            <span>{ships}</span>
+          </li>
+        </ul>
+        <div className="dk-use"><span>{q.brand} {q.oil}: {total(q)} mg/kg</span><button type="button" className="dk-copy" data-copy={cite} aria-label="Copy a line to cite this oil">Copy</button></div>
+        <div className="dk-foot">
+          {q.reportStatus === "viewable"
+            ? <a className="dk-btn" href={q.reportHref} target="_blank" rel="noopener">View the lab report</a>
+            : <span className="dk-quiet">{q.reportStatus === "pending" ? "Report not yet published" : "No report published"}</span>}
+          <a className="dk-link" href={q.sourceUrl} target="_blank" rel="noopener">Producer</a>
+        </div>
+        <button type="button" className="dk-ear back" aria-label="Turn back"><span className="dk-under" aria-hidden="true"><i>Bottle</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
+      </div>
+    );
+  };
+
+  return (
+    <div ref={root} className="dk">
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div className="dk-tabs" aria-label="Jump to a harvest">
+        {groups.map((G) => (
+          <button key={G.key} type="button" className="dk-tab" style={{ ["--rc" as string]: G.colour }}>
+            <span>{G.key} harvest</span><span className="ct">{G.list.length}</span>
+          </button>
+        ))}
+      </div>
+      <div className="dk-stage" tabIndex={0} role="region" aria-roledescription="deck" aria-label="Oil cards. Arrow keys flip through, Space turns a card over.">
+        <button type="button" className="dk-nav dk-prev" aria-label="Previous oil"><span aria-hidden="true">‹</span></button>
+        <div className="dk-glow" aria-hidden="true" />
+        <div className="dk-deck">
+          {deck.map((c) => (
+            <article key={c.q.id} className={`dk-card${c.q.reportStatus === "viewable" ? "" : " soon"}`} style={{ ["--rc" as string]: groups[c.group].colour }}
+              aria-label={`${c.rank}. ${c.q.brand} ${c.q.oil}, ${groups[c.group].key} harvest`}>
+              <div className="dk-tilt">
+                <div className="dk-inner">{Front(c)}{Back(c)}</div>
+                <span className="dk-glint" aria-hidden="true" />
+              </div>
+            </article>
+          ))}
+        </div>
+        <button type="button" className="dk-nav dk-next" aria-label="Next oil"><span aria-hidden="true">›</span></button>
+      </div>
+      <div className="dk-index">
+        <p className="dk-where" aria-live="polite" />
+        <div className="dk-segs" aria-label="Every card in the deck">
+          {deck.map((c) => (
+            <button key={c.q.id} type="button" className={`dk-seg${c.q.reportStatus === "viewable" ? "" : " soon"}`} style={{ ["--rc" as string]: groups[c.group].colour }} aria-label={`${c.rank}. ${c.q.brand} ${c.q.oil}, ${groups[c.group].key}`} />
+          ))}
+        </div>
+        <p className="dk-keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd><span>flip</span><kbd>Space</kbd><span>turn over</span></p>
+      </div>
+    </div>
+  );
+}

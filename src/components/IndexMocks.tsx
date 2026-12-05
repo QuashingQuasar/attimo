@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { BoardOil } from "./IndexGallery";
+import IndexDeck from "./IndexDeck";
 
 // Four mockups of the Polyphenol Index on real data for one harvest, ranked on
 // total polyphenols (stated on IOC Method 2, estimated where the lab used
@@ -55,8 +56,9 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ix-fill,.ix-in{animation:none}.ix-col .ix-bottle,.ix-tile .ix-bottle{transition:none}.ix-col:hover .ix-bottle,.ix-tile:hover .ix-bottle{transform:none}}
 `;
 
-type View = "lineup" | "spotlight" | "gallery" | "duel";
+type View = "cards" | "lineup" | "spotlight" | "gallery" | "duel";
 const VIEWS: { id: View; name: string }[] = [
+  { id: "cards", name: "Cards" },
   { id: "lineup", name: "Lineup" },
   { id: "spotlight", name: "Spotlight" },
   { id: "gallery", name: "Gallery" },
@@ -69,7 +71,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
   const lvl = (v: number) => Math.min(100, (v / scale) * 100);
   const mineIdx = Math.max(0, list.findIndex((o) => o.mine));
 
-  const [view, setView] = useState<View>("lineup");
+  const [view, setView] = useState<View>("cards");
   const [sel, setSel] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
   const [left, setLeft] = useState(0);
@@ -196,6 +198,9 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
       </div>
 
       <div key={view} className="ix-in">
+        {/* ── Cards ── */}
+        {view === "cards" && <div className="mt-10"><IndexDeck oils={oils} cut={cut} /></div>}
+
         {/* ── Lineup ── */}
         {view === "lineup" && (
           <div className="mt-10">
