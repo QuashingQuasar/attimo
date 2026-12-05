@@ -110,20 +110,41 @@ const CSS = `
 .dk-card.soon .dk-front{border-style:dashed}
 .dk-stamp{position:absolute;right:16px;top:168px;z-index:3;transform:rotate(-12deg);padding:6px 12px;border:2px solid var(--rc);border-radius:6px;color:var(--rc);font-size:.95rem;font-weight:500;background:color-mix(in srgb,var(--rc) 12%,${GROUND})}
 
-.dk-back{padding:20px 22px 18px;gap:10px}
-.dk-back .dk-eye{padding-left:40px}
-.dk-gh{margin:4px 0 0;font-family:${UDC};font-weight:700;font-size:1.35rem;line-height:1.1;color:${CREAM}}
-.dk-get{list-style:none;margin:0;padding:0 0 4px;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
-  -webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
-.dk-get li{display:flex;flex-direction:column;gap:3px;padding:9px 0;border-bottom:1px solid rgba(255,250,234,.12)}
-.dk-get li:first-child{padding-top:2px}
-.dk-get b{font-size:1rem;font-weight:600;color:${CREAM};line-height:1.3}
-.dk-get span{font-size:.88rem;line-height:1.45;color:${SAGE}}
-.dk-use{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;border:1px solid rgba(255,250,234,.18);background:rgba(14,28,21,.6)}
-.dk-use span{font-size:.86rem;line-height:1.35;color:rgba(255,250,234,.8);min-width:0}
-.dk-copy{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,250,234,.25);background:transparent;color:${CREAM};font:inherit;font-size:.85rem;cursor:pointer}
-@media (hover:hover){.dk-copy:hover{border-color:var(--rc);color:var(--rc)}}
-.dk-back .dk-foot{padding-top:2px}
+/* Back, in the order of the questions the front raises: where the figure comes from, who measured it,
+   then what a bottle costs and where to get it. */
+.dk-back{padding:12px 18px 14px;gap:0}
+.dk-bh{display:flex;align-items:baseline;gap:8px;min-height:30px;padding-left:40px;font-size:.88rem;color:${SAGE};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-bh b{font-weight:700;color:var(--rc);font-variant-numeric:tabular-nums}
+.dk-st{margin:10px 0 0;font-weight:700;font-size:1.08rem;line-height:1.2;color:${CREAM};font-variant-numeric:tabular-nums}
+/* The figure's path: what the lab printed, then the Index figure, joined by a short rail. */
+.dk-path{position:relative;margin-top:10px;display:flex;flex-direction:column;gap:10px;padding-left:16px}
+.dk-path:not(:has(.dk-step + .dk-step))::before{display:none}
+.dk-path::before{content:"";position:absolute;left:3px;top:8px;bottom:22px;width:1.5px;background:linear-gradient(rgba(255,250,234,.3),var(--rc))}
+.dk-step{position:relative}
+.dk-step::before{content:"";position:absolute;left:-16px;top:5px;width:8px;height:8px;border-radius:50%;background:${GROUND};box-shadow:inset 0 0 0 1.5px rgba(255,250,234,.45)}
+.dk-step.on::before{background:var(--rc);box-shadow:none}
+.dk-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.dk-row .k{font-size:.82rem;line-height:1.3;color:${SAGE}}
+.dk-row .v{font-weight:600;font-size:1.05rem;color:${CREAM};font-variant-numeric:tabular-nums;white-space:nowrap}
+.dk-step.on .v{font-size:1.35rem;font-weight:700;color:var(--rc)}
+.dk-row .v small{font-size:.72rem;font-weight:500;color:${SAGE};margin-left:3px}
+.dk-note{margin:2px 0 0;font-size:.78rem;line-height:1.35;color:rgba(255,250,234,.6)}
+.dk-facts{margin:12px 0 0;border-top:1px solid rgba(255,250,234,.12)}
+.dk-facts > div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,250,234,.12);align-items:baseline}
+.dk-facts dt{font-size:.8rem;color:${SAGE}}
+.dk-facts dd{margin:0;font-size:.86rem;line-height:1.3;color:${CREAM};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dk-facts dd .dk-link{font-size:.86rem}
+/* Buying: its own panel at the foot of the card. */
+.dk-buy{margin-top:auto;border-radius:14px;padding:12px 14px 12px;background:color-mix(in srgb,var(--rc) 9%,rgba(14,28,21,.7));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 25%,transparent)}
+.dk-price{display:flex;align-items:baseline;gap:6px}
+.dk-price b{font-weight:700;font-size:1.6rem;line-height:1;letter-spacing:-.02em;color:${CREAM};font-variant-numeric:tabular-nums}
+.dk-price span{font-size:.82rem;color:${SAGE}}
+.dk-price b.na{font-size:1rem;font-weight:600}
+.dk-ship{margin:4px 0 0;font-size:.8rem;line-height:1.35;color:rgba(255,250,234,.72);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dk-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:10px}
+.dk-btn{min-height:40px;padding:0 16px;font-size:.88rem;white-space:nowrap}
+.dk-copy{flex:none;min-height:40px;padding:0 4px;border:0;background:transparent;color:${SAGE};font:inherit;font-size:.84rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
+@media (hover:hover){.dk-copy:hover{color:${CREAM}}}
 
 /* Light: a glare that follows the pointer, a faint foil on oils with a public report. Mouse and trackpad only. */
 .dk-glare,.dk-foil{position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:22px}
@@ -437,7 +458,7 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
       const t = e.target as Element;
       if (t.closest(".dk-ear")) { if (!swallowClick) turn(); return; }
       const b = t.closest(".dk-copy") as HTMLButtonElement | null; if (!b) return;
-      const done = () => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1600); };
+      const done = () => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy citation"; }, 1600); };
       try { navigator.clipboard.writeText(b.dataset.copy ?? "").then(done, () => {}); } catch { /* no clipboard */ }
     });
 
@@ -543,36 +564,48 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
 
   const Back = ({ q, rank, group }: Card) => {
     const G = groups[group], t = q.total!;
-    const oc = comp(q, q.oleocanthal), oa = comp(q, q.oleacein);
-    const ships = q.regions.length ? `Ships to ${q.regions.map((r) => REGIONS[r] ?? r).join(", ")}.` : q.availability ?? "Shipping not stated.";
-    const price = q.priceEur500 !== null ? `${eur(q.priceEur500)} for 500 ml` : q.price ?? "Price not listed";
+    const ships = q.regions.length ? `Ships to ${q.regions.map((r) => REGIONS[r] ?? r).join(", ")}` : q.availability ?? "Shipping not stated";
+    const listed = q.price && q.priceEur500 !== null && !q.price.includes("500") ? q.price : null;
     const cite = `${q.brand} ${q.oil}, ${G.key} harvest: ${total(q)} mg/kg total polyphenols${t.est ? " (estimated on IOC Method 2)" : " (IOC Method 2)"}, rank ${rank} of ${G.list.length} in the ATTIMO Polyphenol Index.`;
+    const report = q.reportStatus === "viewable"
+      ? <a className="dk-link" href={q.reportHref} target="_blank" rel="noopener">Open the PDF</a>
+      : q.reportStatus === "pending" ? "Not yet published" : "Not published";
     return (
       <div className="dk-face dk-back">
-        <p className="dk-eye"><b>{rank}</b>{q.brand} {q.oil}</p>
-        <p className="dk-gh">What the lab found</p>
-        <ul className="dk-get">
-          <li>
-            <b>{total(q)} mg/kg total polyphenols</b>
-            <span>{t.est
-              ? <>Estimated on IOC Method 2 from the {q.pTotal !== null ? `${n(q.pTotal)} mg/kg` : "figure"} its lab printed by {q.pTotalMethod}. Likely between {n(t.low)} and {n(t.high)}.</>
-              : <>Measured by {q.pTotalMethod}{q.lab ? ` at ${q.lab}` : ""}.</>}</span>
-          </li>
-          <li>
-            <b>{oc || oa ? `Oleocanthal ${oc ?? "not published"}, oleacein ${oa ?? "not published"} mg/kg` : "Oleocanthal and oleacein not published"}</b>
-            <span>{q.lab ? `Lab: ${q.lab}. ` : "Lab not named. "}Method: {q.method}.</span>
-          </li>
-          <li>
-            <b>{price}</b>
-            <span>{ships}</span>
-          </li>
-        </ul>
-        <div className="dk-use"><span>{q.brand} {q.oil}: {total(q)} mg/kg</span><button type="button" className="dk-copy" data-copy={cite} aria-label="Copy a line to cite this oil">Copy</button></div>
-        <div className="dk-foot">
-          {q.reportStatus === "viewable"
-            ? <a className="dk-btn" href={q.reportHref} target="_blank" rel="noopener">View the lab report</a>
-            : <span className="dk-quiet">{q.reportStatus === "pending" ? "Report not yet published" : "No report published"}</span>}
-          <a className="dk-link" href={q.sourceUrl} target="_blank" rel="noopener">Producer</a>
+        <p className="dk-bh"><b>{rank}</b>{q.brand} {q.oil}</p>
+
+        <p className="dk-st">Where {total(q)} comes from</p>
+        <div className="dk-path">
+          {t.est ? (
+            <>
+              <div className="dk-step">
+                <div className="dk-row"><span className="k">The lab printed, by {q.pTotalMethod}</span><span className="v">{q.pTotal !== null ? n(q.pTotal) : "–"}<small>mg/kg</small></span></div>
+              </div>
+              <div className="dk-step on">
+                <div className="dk-row"><span className="k">On IOC Method 2, the Index standard</span><span className="v">{total(q)}<small>mg/kg</small></span></div>
+                <p className="dk-note">Likely between {n(t.low)} and {n(t.high)}</p>
+              </div>
+            </>
+          ) : (
+            <div className="dk-step on">
+              <div className="dk-row"><span className="k">The lab printed, by IOC Method 2</span><span className="v">{total(q)}<small>mg/kg</small></span></div>
+              <p className="dk-note">Measured on the Index standard, so it ranks as printed</p>
+            </div>
+          )}
+        </div>
+
+        <dl className="dk-facts">
+          <div><dt>Lab</dt><dd>{q.lab ?? "Not named"}</dd></div>
+          <div><dt>Report</dt><dd>{report}</dd></div>
+        </dl>
+
+        <div className="dk-buy">
+          <p className="dk-price">{q.priceEur500 !== null ? <><b>{eur(q.priceEur500)}</b><span>for 500 ml{listed ? `, sold as ${listed}` : ""}</span></> : <b className="na">{q.price ?? "Price not listed"}</b>}</p>
+          <p className="dk-ship">{ships}</p>
+          <div className="dk-acts">
+            <a className="dk-btn" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a>
+            <button type="button" className="dk-copy" data-copy={cite}>Copy citation</button>
+          </div>
         </div>
         <button type="button" className="dk-ear back" aria-label="Turn back"><span className="dk-under" aria-hidden="true"><i>Bottle</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
       </div>
