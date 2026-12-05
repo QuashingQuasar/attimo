@@ -14,8 +14,8 @@ export const board = {
     eyebrow: "The Olive Oil Polyphenol Index",
     h1: "Every olive oil brand that publishes its polyphenol numbers, ranked",
     // The passage an assistant lifts: generated from the data, per harvest.
-    answer: "In the {harvest} harvest, {oil} has the most polyphenols of {n} ranked olive oils: {v} mg/kg ({method}, {lab}).",
-    answerNoLab: "In the {harvest} harvest, {oil} has the most polyphenols of {n} ranked olive oils: {v} mg/kg ({method}).",
+    answer: "In the {harvest} harvest, {oil} has the most polyphenols of {n} ranked olive oils: {v} mg/kg on IOC Method 2, from its {method} result at {lab}.",
+    answerNoLab: "In the {harvest} harvest, {oil} has the most polyphenols of {n} ranked olive oils: {v} mg/kg on IOC Method 2, from its {method} result.",
     filling: "The {harvest} harvest has {n} lab reports so far.",
     sub: "Each harvest is ranked on its own. Every figure comes from the producer's own page or lab report and links back to it.",
     updated: "Updated {date}",
