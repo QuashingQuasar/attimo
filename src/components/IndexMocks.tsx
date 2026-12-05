@@ -72,15 +72,30 @@ const VIEWS: { id: View; name: string }[] = [
   { id: "duel", name: "Head to head" },
 ];
 
-export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; harvest: string; cut: Record<string, string> }) {
+export default function IndexMocks({ oils, harvest: initialHarvest, cut, views = ["cards", "lineup", "spotlight", "gallery", "duel"], heading = true, base, initialOil }: {
+  oils: BoardOil[]; harvest: string; cut: Record<string, string>;
+  /** Which views to offer, in order; the first is the default. */
+  views?: View[];
+  /** Show the mockup's own heading (the full page renders its own hero). */
+  heading?: boolean;
+  /** Address root (e.g. /prototype/polyphenol-index): opening an oil moves the URL to its own address. */
+  base?: string;
+  /** Oil to open on load (the page for one oil's address). */
+  initialOil?: string | null;
+}) {
+  // Harvests with a ranked oil, newest first.
+  const harvests = [...new Set(oils.filter((o) => o.harvest && o.total).map((o) => o.harvest!))].sort().reverse();
+  const [harvest, setHarvest] = useState(initialHarvest);
   const list = oils.filter((o) => o.harvest === harvest && o.total).sort((a, b) => b.total!.v - a.total!.v);
   const scale = Math.ceil((Math.max(...list.map((o) => o.total!.v)) * 1.08) / 100) * 100;
   const lvl = (v: number) => Math.min(100, (v / scale) * 100);
   const mineIdx = Math.max(0, list.findIndex((o) => o.mine));
 
-  const [view, setView] = useState<View>("cards");
-  const [sel, setSel] = useState(0);
-  const [open, setOpen] = useState<number | null>(null);
+  const VIEW_LIST = VIEWS.filter((v) => views.includes(v.id)).sort((a, b) => views.indexOf(a.id) - views.indexOf(b.id));
+  const startOil = initialOil ? Math.max(0, list.findIndex((o) => o.id === initialOil)) : null;
+  const [view, setView] = useState<View>(views[0]);
+  const [sel, setSel] = useState(startOil ?? 0);
+  const [open, setOpen] = useState<number | null>(startOil);
   const [left, setLeft] = useState(0);
   const [right, setRight] = useState(mineIdx || 1);
   const [touchX, setTouchX] = useState<number | null>(null);
@@ -88,7 +103,20 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
   const step = (d: number) => setSel((i) => Math.min(list.length - 1, Math.max(0, i + d)));
   const go = (v: View, i?: number) => { if (i !== undefined) setSel(i); setView(v); };
   const compare = (i: number) => { setLeft(i); if (right === i) setRight(i === 0 ? 1 : 0); setView("duel"); };
-  useEffect(() => { if (open !== null) openRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [open]);
+  const first = useRef(true);
+  useEffect(() => { if (open !== null && !first.current) openRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); first.current = false; }, [open]);
+  // Each oil has its own address: opening one moves the URL there, closing it returns to the harvest.
+  const hs = (h: string) => h.replace("/", "-");
+  const synced = useRef(false);
+  useEffect(() => {
+    if (!base) return;
+    // The page loads at its own address; the URL only follows the reader's choices after that.
+    if (!synced.current) { synced.current = true; return; }
+    const o = view === "gallery" && open !== null ? list[open] : view === "lineup" ? list[sel] : null;
+    const path = o ? `${base}/${hs(harvest)}/${o.slug}` : `${base}/${hs(harvest)}`;
+    if (location.pathname !== path) history.replaceState(null, "", path);
+  }, [base, view, open, sel, harvest]);
+  const pickHarvest = (h: string) => { setHarvest(h); setSel(0); setOpen(null); setLeft(0); const l = oils.filter((o) => o.harvest === h && o.total); setRight(l.length > 1 ? 1 : 0); };
   // Keep the chosen oil in sight when the shelf scrolls sideways on a phone.
   const shelfRef = useRef<HTMLDivElement>(null);
   useEffect(() => { const el = shelfRef.current?.querySelector<HTMLElement>(`[data-i="${sel}"]`); const box = shelfRef.current; if (!el || !box) return; const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.left < b.left || r.right > b.right) box.scrollBy({ left: r.left - b.left - (b.width - r.width) / 2, behavior: "smooth" }); }, [sel, view]);
@@ -172,8 +200,8 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
         {q.note && <p className="mt-6" style={{ ...label, fontSize: "1rem", lineHeight: 1.55, maxWidth: "68ch" }}>{q.note}</p>}
 
         <div className="mt-7 flex flex-wrap gap-2">
-          {actions.spotlight && <button type="button" className="ix-btn" onClick={() => go("spotlight", i)} style={btn(false)}>Show in spotlight</button>}
-          <button type="button" className="ix-btn" onClick={() => compare(i)} style={btn(false)}>Compare with another oil</button>
+          {actions.spotlight && views.includes("spotlight") && <button type="button" className="ix-btn" onClick={() => go("spotlight", i)} style={btn(false)}>Show in spotlight</button>}
+          {views.includes("duel") && <button type="button" className="ix-btn" onClick={() => compare(i)} style={btn(false)}>Compare with another oil</button>}
         </div>
       </div>
     );
@@ -205,14 +233,18 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
       <style dangerouslySetInnerHTML={{ __html: CSS + FACE_CSS }} />
 
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-        <div>
+        {heading ? <div>
           <h1 style={{ color: CREAM, fontFamily: UDC, fontWeight: 300, fontSize: "clamp(2.1rem,4.4vw,3.8rem)", lineHeight: 1, letterSpacing: "-.035em", maxWidth: "18ch" }}>Olive oils ranked by polyphenols, {harvest} harvest</h1>
           <p className="mt-4" style={{ fontFamily: SG, fontSize: "1.05rem", lineHeight: 1.6, color: SAGE, maxWidth: "62ch" }}>
             {list.length} oils with a published lab result, ranked by total polyphenols in mg/kg. A figure marked ~ is estimated on IOC Method 2 from the method its lab used.
           </p>
-        </div>
+        </div> : (
+          <div className="ix-scroll flex gap-2 overflow-x-auto max-w-full" role="group" aria-label="Harvest">
+            {harvests.map((h) => <button key={h} type="button" className="ix-btn" aria-pressed={harvest === h} onClick={() => pickHarvest(h)} style={btn(harvest === h)}>{h} harvest <span style={{ opacity: 0.6, marginLeft: 6 }}>{oils.filter((o) => o.harvest === h && o.total).length}</span></button>)}
+          </div>
+        )}
         <div role="tablist" aria-label="View" className="ix-scroll flex gap-2 overflow-x-auto max-w-full">
-          {VIEWS.map((v) => <button key={v.id} role="tab" aria-selected={view === v.id} type="button" className="ix-btn" onClick={() => setView(v.id)} style={btn(view === v.id)}>{v.name}</button>)}
+          {VIEW_LIST.map((v) => <button key={v.id} role="tab" aria-selected={view === v.id} type="button" className="ix-btn" onClick={() => setView(v.id)} style={btn(view === v.id)}>{v.name}</button>)}
         </div>
       </div>
 
@@ -336,7 +368,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
                 </select>
               </label>
               <p className="mt-3" style={{ fontFamily: SG, fontSize: ".92rem", lineHeight: 1.5, color: SAGE }}>{q.method}<br />{q.lab ?? "Lab not named"}</p>
-              <button type="button" className="ix-btn mt-3" onClick={() => go("spotlight", i)} style={{ ...btn(false), whiteSpace: "normal", maxWidth: "100%" }}>Show in spotlight</button>
+              {views.includes("spotlight") && <button type="button" className="ix-btn mt-3" onClick={() => go("spotlight", i)} style={{ ...btn(false), whiteSpace: "normal", maxWidth: "100%" }}>Show in spotlight</button>}
             </div>
           );
           return (
