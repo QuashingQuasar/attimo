@@ -13,6 +13,7 @@ import Footer from "@astro/components/Footer.astro";
 import IndexMocks from "@/components/IndexMocks";
 import { buildBoardPage } from "@/lib/polyphenolIndexPage";
 import { pageCopy as P } from "@/lib/polyphenolIndexContent/page.en";
+import { en as legacy } from "@/lib/polyphenolIndexContent/en";
 import { CONVERSION, type MethodId } from "@/lib/polyphenolStandard";
 import { updatedFor, verifiedFor, INDEX_JSON_PATH } from "@/lib/polyphenolIndex";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
@@ -90,8 +91,25 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
       <!-- ═══ HERO + BOARD ═══ -->
       <section class="px-4 md:px-8 pt-32 md:pt-40 pb-20 md:pb-28">
         <div class="mx-auto" style="max-width:1240px;">
-          <p style={`font-family:${SG}; font-size:.95rem; color:${SAGE};`}>{P.board.eyebrow} <span style={`color:${cr(0.45)};`}>{fill(c.hero.updated, { date: updatedFor("en") })}</span></p>
-          <h1 class="mt-4" style={`font-family:${UDC}; font-weight:300; font-size:${here.path === "" ? "clamp(2.3rem,5vw,4.6rem)" : "clamp(2rem,4.2vw,3.8rem)"}; line-height:.98; letter-spacing:-.04em; max-width:20ch; color:${PAPER};`}>{here.h1}</h1>
+          <!-- Living-index status chip (from the live page): dot, label, note, last update; then Submit an oil. -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex flex-wrap items-center gap-x-4 gap-y-2 rounded-full px-5 py-3" style={`background-color:rgba(16,34,27,.55); border:1px solid ${cr(0.28)};`}>
+              <span class="inline-flex items-center gap-2.5">
+                <span class="relative inline-flex w-2.5 h-2.5">
+                  <span class="absolute inline-flex w-full h-full rounded-full opacity-60 animate-ping motion-reduce:animate-none" style={`background-color:${LIME}; animation-duration:2.4s;`}></span>
+                  <span class="relative inline-flex w-2.5 h-2.5 rounded-full" style={`background-color:${LIME};`}></span>
+                </span>
+                <span style={`font-family:${UDC}; font-weight:700; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:${LIME};`}>{legacy.hero.living}</span>
+              </span>
+              <span class="hidden sm:inline w-px h-4" style={`background-color:${cr(0.3)};`}></span>
+              <span style={`font-family:${SG}; font-size:.92rem; color:${cr(0.9)};`}>{legacy.hero.updateNote}</span>
+              <span class="hidden sm:inline w-px h-4" style={`background-color:${cr(0.3)};`}></span>
+              <span style={`font-family:${SG}; font-size:.92rem; color:${cr(0.7)};`}>{fill(legacy.hero.lastUpdate, { verified: updatedFor("en") })}</span>
+            </div>
+            <a href="#submit" class="inline-flex items-center rounded-full px-5 py-3" style={`font-family:${SG}; font-weight:600; font-size:.95rem; color:${PAPER}; border:1px solid ${cr(0.45)};`}>{legacy.hero.ctaSubmit}</a>
+          </div>
+          <p class="mt-10" style={`font-family:${SG}; font-size:.95rem; color:${SAGE};`}>{P.board.eyebrow}</p>
+          <h1 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:${here.path === "" ? "clamp(2.3rem,5vw,4.6rem)" : "clamp(2rem,4.2vw,3.8rem)"}; line-height:.98; letter-spacing:-.04em; max-width:20ch; color:${PAPER};`}>{here.h1}</h1>
           <p class="mt-6" style={`font-family:${SG}; font-size:clamp(1.05rem,1.3vw,1.25rem); line-height:1.55; max-width:64ch; color:${cr(0.8)};`}>{here.sentence}{here.path === "" ? ` ${c.hero.sub}` : ""}</p>
 
           <div class="mt-12">
