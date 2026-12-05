@@ -72,22 +72,22 @@ const CSS = `
 /* Front, top to bottom in the order a reader asks: which oil and where it ranks (the photo with its rank),
    what it is called and where it comes from, how much it holds, and how that figure was measured. */
 .dk-front{padding:10px;gap:0}
-.dk-photo{position:relative;flex:none;height:228px;border-radius:15px;overflow:hidden;
-  background:var(--field,#C3C8B0);
+.dk-photo{position:relative;flex:none;height:246px;border-radius:15px;overflow:hidden;
+  background:var(--field,#D3CFC4);
   }
 .dk-photo::after{content:"";position:absolute;left:28%;right:28%;bottom:12px;height:12px;border-radius:50%;background:rgba(14,28,21,.28);filter:blur(6px)}
-.dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:176px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(14,28,21,.3))}
-.dk-photo .none{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:176px;aspect-ratio:1/3.4;border-radius:40% 40% 9px 9px/18% 18% 9px 9px;background:${LEAF};box-shadow:inset 0 0 0 1px rgba(255,250,234,.16)}
+.dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:194px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(14,28,21,.3))}
+.dk-photo .none{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:194px;aspect-ratio:1/3.4;border-radius:40% 40% 9px 9px/18% 18% 9px 9px;background:${LEAF};box-shadow:inset 0 0 0 1px rgba(255,250,234,.16)}
 .dk-rank{position:absolute;left:14px;top:10px;z-index:2;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
 .dk-rank b{font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.04em;color:${LEAF}}
 .dk-rank span{font-size:.85rem;color:#5C6B57}
 .dk-hv{position:absolute;right:12px;top:14px;z-index:2;padding:4px 10px;border-radius:999px;border:1px solid rgba(14,28,21,.25);font-size:.8rem;color:${LEAF};font-variant-numeric:tabular-nums}
-.dk-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 8px 4px}
+.dk-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 8px 2px}
 .dk-name{margin:0;font-family:${UDC};font-size:1.55rem;line-height:1.05;letter-spacing:-.015em;color:${CREAM};text-wrap:balance;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dk-name b{font-weight:700}.dk-name span{font-weight:300}
 .dk-from{margin:5px 0 0;font-size:.9rem;line-height:1.3;color:${SAGE};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dk-figs{margin-top:auto;border-top:1px solid rgba(255,250,234,.14);padding-top:12px}
+.dk-figs{border-top:1px solid rgba(255,250,234,.14);padding-top:12px}
 .dk-lab{display:block;font-size:.8rem;line-height:1.2;color:${SAGE}}
 .dk-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .dk-total b{display:block;margin-top:2px;font-weight:700;font-size:2.35rem;line-height:1;letter-spacing:-.035em;color:var(--rc);font-variant-numeric:tabular-nums}
@@ -539,8 +539,10 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
           {src ? <img src={src} alt={`${q.brand} ${q.oil}`} loading="lazy" draggable={false} /> : <span className="none" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} />}
         </div>
         <div className="dk-body">
-          <h3 className="dk-name"><b>{q.brand}</b> <span>{q.oil}</span></h3>
-          {from && <p className="dk-from">{from}</p>}
+          <div>
+            <h3 className="dk-name"><b>{q.brand}</b> <span>{q.oil}</span></h3>
+            {from && <p className="dk-from">{from}</p>}
+          </div>
           <div className="dk-figs">
             <div className="dk-total">
               <div><span className="dk-lab">Total polyphenols</span><b>{total(q)}<small>mg/kg</small></b></div>
