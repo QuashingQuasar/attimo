@@ -54,7 +54,7 @@ export async function buildIndexPage(lang: keyof typeof INDEX_SLUGS) {
 // ---------------------------------------------------------------------------
 // The redesigned index ("the board"): one ranking per harvest, every figure on
 // one scale with the printed figure beside it. English only for now.
-import { getStandardIndex, METHOD_NAME, type Est, type Reading, type StdEntry } from "./polyphenolStandard";
+import { getStandardIndex, METHOD_NAME, CONVERSION, type Est, type Reading, type StdEntry } from "./polyphenolStandard";
 import { board, type BoardContent } from "./polyphenolIndexContent/board.en";
 import { en as legacyEn } from "./polyphenolIndexContent/en";
 import { valueOf, num, INDEX_NEXT } from "./polyphenolIndex";
@@ -74,11 +74,15 @@ export async function buildBoardPage() {
     const cr = e.std.compounds?.from ?? e.readings.find((r) => r.compounds !== null) ?? null;
     const tr = e.std.total?.from ?? e.readings.find((r) => r.total !== null) ?? null;
     const shown = new Set([cr, tr]);
+    // Oleocanthal and oleacein from a method that weighs the molecule itself (NMR, mass spectrometry) convert at
+    // x1: the lab's own figure is shown as printed, unrounded and without ~.
+    const cf = cr ? CONVERSION[cr.method] : null;
+    const asPrinted = !!(cr && cf?.oleocanthal?.mid === 1 && cf?.oleacein?.mid === 1 && cr.oleocanthal !== null && cr.oleacein !== null && e.std.compounds && !e.std.compounds.measured);
     return {
       id: e.id, slug: e.supersedes ?? e.id, harvest: e.harvestKey, brand: e.brand, oil: e.oil, sub: [e.variety, e.origin === "not stated" ? e.country : e.origin].filter(Boolean).join(" · "), country: e.country, variety: e.variety,
       image: e.image, mine: e.mine,
       method: mName(e.primary), methodLine: c.methodLine[e.primary.method], lab: e.lab,
-      compounds: fig(e.std.compounds), oleocanthal: e.std.oleocanthal?.value ?? null, oleacein: e.std.oleacein?.value ?? null, total: fig(e.std.total),
+      compounds: asPrinted ? { ...fig(e.std.compounds)!, v: cr!.oleocanthal! + cr!.oleacein!, est: false } : fig(e.std.compounds), oleocanthal: asPrinted ? cr!.oleocanthal : e.std.oleocanthal?.value ?? null, oleacein: asPrinted ? cr!.oleacein : e.std.oleacein?.value ?? null, total: fig(e.std.total),
       pCompounds: cr?.compounds ?? null, pOleocanthal: cr?.oleocanthal ?? null, pOleacein: cr?.oleacein ?? null, pTotal: tr?.total ?? null, pTotalMethod: tr ? mName(tr) : "",
       also: e.readings.filter((r) => !shown.has(r)).map(readingText),
       harvestNote: e.harvest_note, reportHref: e.reportHref, reportStatus: e.report.status, sourceUrl: e.source_url,
