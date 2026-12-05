@@ -34,8 +34,6 @@ const CSS = `
 .dk-stage:focus-visible .dk-deck{outline:1px dashed rgba(255,250,234,.25);outline-offset:14px;border-radius:24px}
 @property --glow{syntax:'<color>';inherits:true;initial-value:#CDDB2D}
 @property --dim{syntax:'<number>';inherits:true;initial-value:0}
-.dk-glow{position:absolute;left:50%;top:50%;width:min(980px,120%);height:640px;transform:translate(-50%,-50%);pointer-events:none;z-index:0;
-  background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 22%,transparent),color-mix(in srgb,var(--glow) 6%,transparent) 55%,transparent 100%)}
 .dk-deck{position:relative;z-index:1;height:calc(var(--cardh) + 64px);perspective:1400px;overflow-x:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .dk-nav{position:relative;z-index:1;display:grid;place-items:center;width:52px;height:52px;border-radius:999px;border:1px solid rgba(255,250,234,.22);background:${GROUND};color:${CREAM};font-size:1.6rem;line-height:1;cursor:pointer;touch-action:manipulation;transition:border-color .2s,color .2s}
 @media (hover:hover){.dk-nav:hover{border-color:${LIME};color:${LIME}}}
@@ -56,7 +54,7 @@ const CSS = `
 @keyframes dk-lift{0%,100%{scale:1}50%{scale:1.05}}
 
 .dk-face{grid-area:1/1;position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
-  background:linear-gradient(172deg,${LEAF} 0%,#132C1F 58%,${GROUND} 100%);border:1.5px solid color-mix(in srgb,var(--rc) 55%,transparent);
+  background:#152D20;border:1.5px solid color-mix(in srgb,var(--rc) 55%,transparent);
   box-shadow:0 24px 48px rgba(0,0,0,.45),inset 0 0 0 6px rgba(14,28,21,.35)}
 .dk-face::after{content:"";position:absolute;inset:-2px;background:${GROUND};opacity:calc(var(--dim) * 1.05);pointer-events:none;z-index:7;border-radius:22px}
 .dk-back{transform:rotateY(180deg)}
@@ -74,8 +72,7 @@ const CSS = `
    what it is called and where it comes from, how much it holds, and how that figure was measured. */
 .dk-front{padding:10px;gap:0}
 .dk-photo{position:relative;flex:none;height:228px;border-radius:15px;overflow:hidden;
-  background:radial-gradient(ellipse 70% 42% at 50% 100%,color-mix(in srgb,var(--rc) 30%,transparent),transparent 72%),
-    radial-gradient(ellipse 90% 70% at 50% 40%,rgba(255,250,234,.07),transparent 70%),#0B1711;
+  background:#0D1A13;
   box-shadow:inset 0 0 0 1px rgba(255,250,234,.08)}
 .dk-photo::after{content:"";position:absolute;left:28%;right:28%;bottom:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(6px)}
 .dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:176px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
@@ -119,7 +116,7 @@ const CSS = `
 /* The figure's path: what the lab printed, then the Index figure, joined by a short rail. */
 .dk-path{position:relative;margin-top:10px;display:flex;flex-direction:column;gap:10px;padding-left:16px}
 .dk-path:not(:has(.dk-step + .dk-step))::before{display:none}
-.dk-path::before{content:"";position:absolute;left:3px;top:8px;bottom:22px;width:1.5px;background:linear-gradient(rgba(255,250,234,.3),var(--rc))}
+.dk-path::before{content:"";position:absolute;left:3px;top:8px;bottom:22px;width:1.5px;background:rgba(255,250,234,.3)}
 .dk-step{position:relative}
 .dk-step::before{content:"";position:absolute;left:-16px;top:5px;width:8px;height:8px;border-radius:50%;background:${GROUND};box-shadow:inset 0 0 0 1.5px rgba(255,250,234,.45)}
 .dk-step.on::before{background:var(--rc);box-shadow:none}
@@ -171,12 +168,12 @@ const CSS = `
 .dk-under,.dk-flap{position:absolute;inset:0}
 .dk-under{clip-path:polygon(100% 0,100% 100%,0 100%);background:color-mix(in srgb,var(--rc) 18%,${GROUND})}
 .dk-under i{position:absolute;right:8px;bottom:6px;font-style:normal;white-space:nowrap;font-size:9px;color:var(--rc);opacity:0;transition:opacity .2s}
-.dk-flap{clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 70%,#fff) 0%,var(--rc) 45%,color-mix(in srgb,var(--rc) 55%,#000) 100%);filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))}
+.dk-flap{clip-path:polygon(0 0,100% 0,0 100%);background:var(--rc);filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))}
 .dk-ico{position:absolute;left:10%;top:10%;width:44%;height:44%;color:${GROUND}}
 .dk-ico svg{width:100%;height:100%;display:block}
 .dk-ear.back .dk-under{clip-path:polygon(0 0,100% 0,0 100%)}
 .dk-ear.back .dk-under i{right:auto;bottom:auto;left:8px;top:6px}
-.dk-ear.back .dk-flap{clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(315deg,color-mix(in srgb,var(--rc) 70%,#fff) 0%,var(--rc) 45%,color-mix(in srgb,var(--rc) 55%,#000) 100%);filter:drop-shadow(-2px -2px 0 rgba(0,0,0,.3))}
+.dk-ear.back .dk-flap{clip-path:polygon(100% 0,100% 100%,0 100%);background:var(--rc);filter:drop-shadow(-2px -2px 0 rgba(0,0,0,.3))}
 .dk-ear.back .dk-ico{left:auto;top:auto;right:10%;bottom:10%}
 .dk-ear:focus-visible{outline:2px solid var(--rc);outline-offset:-2px}
 @media (hover:hover){.dk-card.front .dk-ear:hover{--es:64px;animation:none}}
@@ -187,7 +184,7 @@ const CSS = `
 
 /* Deal-in: face down while stacked; the back shows a cover until it turns face up. */
 .dk-deck.dealing .dk-card.facedown .dk-back > *{visibility:hidden}
-.dk-deck.dealing .dk-card .dk-back{background:radial-gradient(color-mix(in srgb,var(--rc) 45%,transparent) 1.2px,transparent 1.6px) 0 0/10px 10px,linear-gradient(172deg,${LEAF},${GROUND})}
+.dk-deck.dealing .dk-card .dk-back{background:#152D20},${GROUND})}
 
 .dk-index{margin-top:18px;display:flex;flex-direction:column;gap:12px}
 .dk-where{margin:0;font-size:.95rem;color:${SAGE}}
@@ -555,8 +552,7 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
           </div>
         </div>
         {q.reportStatus !== "viewable" && <span className="dk-stamp">{q.reportStatus === "pending" ? "Report pending" : "No public report"}</span>}
-        {q.reportStatus === "viewable" && <span className="dk-foil" aria-hidden="true" />}
-        <span className="dk-glare" aria-hidden="true" />
+                <span className="dk-glare" aria-hidden="true" />
         <button type="button" className="dk-ear" aria-label="Turn over"><span className="dk-under" aria-hidden="true"><i>Lab details</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
       </div>
     );
@@ -624,8 +620,7 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
       </div>
       <div className="dk-stage" tabIndex={0} role="region" aria-roledescription="deck" aria-label="Oil cards. Arrow keys flip through, Space turns a card over.">
         <button type="button" className="dk-nav dk-prev" aria-label="Previous oil"><span aria-hidden="true">‹</span></button>
-        <div className="dk-glow" aria-hidden="true" />
-        <div className="dk-deck">
+                <div className="dk-deck">
           {deck.map((c) => (
             <article key={c.q.id} className={`dk-card${c.q.reportStatus === "viewable" ? "" : " soon"}`} style={{ ["--rc" as string]: groups[c.group].colour }}
               aria-label={`${c.rank}. ${c.q.brand} ${c.q.oil}, ${groups[c.group].key} harvest`}>

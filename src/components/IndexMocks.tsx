@@ -21,7 +21,8 @@ import IndexDeck from "./IndexDeck";
 const GROUND = "#0E1C15", LEAF = "#1B4229", CREAM = "#FFFAEA", LIME = "#CDDB2D", SAGE = "#9BAA95";
 const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
 const cr = (a: number) => `rgba(255,250,234,${a})`;
-const LIQUID = `linear-gradient(180deg, ${LIME} 0%, rgba(179,229,140,.6) 34%, rgba(27,66,41,.3) 100%)`;
+const LIQUID = "#4C8A3F";
+const PANEL = "#152D20";
 const REGIONS: Record<string, string> = { EU: "Europe", UK: "United Kingdom", US: "United States" };
 const n = (v: number) => Math.round(v).toLocaleString("en-US");
 const eur = (v: number) => (Math.abs(v - Math.round(v)) < 0.005 ? `€${Math.round(v)}` : `€${v.toFixed(2)}`);
@@ -181,6 +182,18 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
     </div>
   );
 
+  // The chosen oil's bottle on its own, large and whole, with its rank.
+  const Photo = (q: BoardOil, i: number, h: string) => (
+    <div className="relative overflow-hidden" style={{ height: "100%", minHeight: h, borderRadius: 22, background: "#0D1A13", border: `1px solid ${cr(0.1)}` }}>
+      <span aria-hidden="true" className="absolute" style={{ left: "26%", right: "26%", bottom: 18, height: 16, borderRadius: "50%", background: "rgba(0,0,0,.6)", filter: "blur(8px)" }} />
+      <span className="absolute left-0 right-0 flex justify-center" style={{ top: "9%", bottom: 22 }}>{Bottle(q, "100%")}</span>
+      <span className="absolute flex items-baseline gap-1.5" style={{ left: 18, top: 14, fontFamily: SG, fontVariantNumeric: "tabular-nums" }}>
+        <span style={{ fontWeight: 700, fontSize: "2.6rem", lineHeight: 1, letterSpacing: "-.04em", color: LIME }}>{i + 1}</span>
+        <span style={{ fontSize: ".9rem", color: SAGE }}>of {list.length}</span>
+      </span>
+    </div>
+  );
+
   return (
     <div style={{ color: CREAM }}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -229,12 +242,15 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
                 </div>
               </div>
             </div>
-            <div key={o.id} className="ix-in mt-8" style={{ borderRadius: 28, background: `linear-gradient(180deg, ${LEAF} 0%, rgba(27,66,41,.35) 100%)`, border: `1px solid ${cr(0.1)}`, padding: "clamp(20px,3vw,40px)" }}>
+            <div key={o.id} className="ix-in mt-8" style={{ borderRadius: 28, background: PANEL, border: `1px solid ${cr(0.1)}`, padding: "clamp(20px,3vw,40px)" }}>
               <div className="flex justify-end gap-2 mb-2">
                 <button type="button" className="ix-btn" onClick={() => step(-1)} disabled={sel === 0} aria-label="Previous oil" style={{ ...round, opacity: sel === 0 ? 0.35 : 1 }}>‹</button>
                 <button type="button" className="ix-btn" onClick={() => step(1)} disabled={sel === list.length - 1} aria-label="Next oil" style={{ ...round, opacity: sel === list.length - 1 ? 0.35 : 1 }}>›</button>
               </div>
-              {Sheet(o, sel, { spotlight: true })}
+              <div className="ix-feat">
+                {Photo(o, sel, "clamp(340px,34vw,460px)")}
+                <div className="min-w-0">{Sheet(o, sel, { spotlight: true })}</div>
+              </div>
             </div>
           </div>
         )}
@@ -242,7 +258,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
         {/* ── Spotlight ── */}
         {view === "spotlight" && (
           <div className="mt-10">
-            <div className="ix-feat" style={{ borderRadius: 28, background: `linear-gradient(160deg, ${LEAF} 0%, ${GROUND} 70%)`, border: `1px solid ${cr(0.1)}`, padding: "clamp(16px,2.4vw,32px)" }}
+            <div className="ix-feat" style={{ borderRadius: 28, background: PANEL, border: `1px solid ${cr(0.1)}`, padding: "clamp(16px,2.4vw,32px)" }}
               onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
               onTouchEnd={(e) => { if (touchX === null) return; const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); setTouchX(null); }}>
               <div key={`b-${o.id}`} className="ix-in">{Box(o, sel, "clamp(380px,46vw,600px)")}</div>
@@ -290,7 +306,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
               // The open oil spans the full row right after its tile; dense
               // flow lets the tiles that follow fill the rest of that row.
               return [tile, (
-                <li key={`open-${q.id}`} ref={openRef} className="ix-in" style={{ gridColumn: "1 / -1", borderRadius: 28, background: `linear-gradient(160deg, ${LEAF} 0%, ${GROUND} 75%)`, border: `1px solid ${cr(0.12)}`, padding: "clamp(16px,2.4vw,32px)" }}>
+                <li key={`open-${q.id}`} ref={openRef} className="ix-in" style={{ gridColumn: "1 / -1", borderRadius: 28, background: PANEL, border: `1px solid ${cr(0.12)}`, padding: "clamp(16px,2.4vw,32px)" }}>
                   <div className="ix-feat">
                     {Box(q, i, "clamp(340px,40vw,520px)")}
                     <div className="min-w-0">{Sheet(q, i, { spotlight: true, close: () => setOpen(null) })}</div>
