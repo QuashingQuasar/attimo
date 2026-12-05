@@ -23,6 +23,7 @@ const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-se
 const cr = (a: number) => `rgba(255,250,234,${a})`;
 const LIQUID = "#4C8A3F";
 const PANEL = "#152D20";
+const STUDIO = "#F2EDDC"; // light ground behind every bottle photo
 const REGIONS: Record<string, string> = { EU: "Europe", UK: "United Kingdom", US: "United States" };
 const n = (v: number) => Math.round(v).toLocaleString("en-US");
 const eur = (v: number) => (Math.abs(v - Math.round(v)) < 0.005 ? `€${Math.round(v)}` : `€${v.toFixed(2)}`);
@@ -96,7 +97,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
 
   const Bottle = (q: BoardOil, h: number | string) => {
     const src = cut[q.id] ?? cut[q.slug];
-    if (src) return <img className="ix-bottle" src={src} alt={`${q.brand} ${q.oil}`} style={{ height: h, width: "auto", maxWidth: "100%", display: "block", objectFit: "contain", objectPosition: "center bottom", filter: "drop-shadow(0 14px 18px rgba(0,0,0,.55))" }} />;
+    if (src) return <img className="ix-bottle" src={src} alt={`${q.brand} ${q.oil}`} style={{ height: h, width: "auto", maxWidth: "100%", display: "block", objectFit: "contain", objectPosition: "center bottom", filter: "drop-shadow(0 12px 14px rgba(14,28,21,.3))" }} />;
     return <span className="ix-bottle" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} style={{ height: h, aspectRatio: "1 / 3.1", maxWidth: "100%", display: "block", borderRadius: "38% 38% 10px 10px / 22% 22% 10px 10px", background: LEAF, border: `1px solid ${cr(0.18)}` }} />;
   };
 
@@ -175,21 +176,21 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
 
   // A box filled to the oil's level, with its bottle standing in it.
   const Box = (q: BoardOil, i: number, h: string, delay = 0) => (
-    <div className="relative overflow-hidden" style={{ height: h, borderRadius: 24, border: `1px solid ${cr(0.12)}`, background: GROUND }}>
+    <div className="relative overflow-hidden" style={{ height: h, borderRadius: 24, border: `1px solid ${cr(0.12)}`, background: STUDIO }}>
       {Level(q, { delay })}
       <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 12, top: "10%" }}>{Bottle(q, "100%")}</span>
-      <span className="absolute" style={{ left: 16, top: 12, fontFamily: UDC, fontWeight: 700, fontSize: "1.6rem", color: CREAM }}>{i + 1}</span>
+      <span className="absolute" style={{ left: 16, top: 12, fontFamily: SG, fontWeight: 700, fontSize: "1.6rem", color: GROUND }}>{i + 1}</span>
     </div>
   );
 
   // The chosen oil's bottle on its own, large and whole, with its rank.
   const Photo = (q: BoardOil, i: number, h: string) => (
-    <div className="relative overflow-hidden" style={{ height: "100%", minHeight: h, borderRadius: 22, background: "#0D1A13", border: `1px solid ${cr(0.1)}` }}>
-      <span aria-hidden="true" className="absolute" style={{ left: "26%", right: "26%", bottom: 18, height: 16, borderRadius: "50%", background: "rgba(0,0,0,.6)", filter: "blur(8px)" }} />
+    <div className="relative overflow-hidden" style={{ height: "100%", minHeight: h, borderRadius: 22, background: STUDIO }}>
+      <span aria-hidden="true" className="absolute" style={{ left: "26%", right: "26%", bottom: 18, height: 16, borderRadius: "50%", background: "rgba(14,28,21,.28)", filter: "blur(8px)" }} />
       <span className="absolute left-0 right-0 flex justify-center" style={{ top: "9%", bottom: 22 }}>{Bottle(q, "100%")}</span>
       <span className="absolute flex items-baseline gap-1.5" style={{ left: 18, top: 14, fontFamily: SG, fontVariantNumeric: "tabular-nums" }}>
-        <span style={{ fontWeight: 700, fontSize: "2.6rem", lineHeight: 1, letterSpacing: "-.04em", color: LIME }}>{i + 1}</span>
-        <span style={{ fontSize: ".9rem", color: SAGE }}>of {list.length}</span>
+        <span style={{ fontWeight: 700, fontSize: "2.6rem", lineHeight: 1, letterSpacing: "-.04em", color: LEAF }}>{i + 1}</span>
+        <span style={{ fontSize: ".9rem", color: "#5C6B57" }}>of {list.length}</span>
       </span>
     </div>
   );
@@ -273,10 +274,10 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
             <div className="ix-scroll mt-6 flex gap-2 overflow-x-auto pb-1">
               {list.map((q, i) => (
                 <button key={q.id} type="button" className="ix-thumb relative flex-shrink-0 overflow-hidden" onClick={() => setSel(i)} aria-pressed={i === sel} aria-label={`${i + 1}. ${q.brand} ${q.oil}`}
-                  style={{ width: 86, height: 128, borderRadius: 16, border: `1.5px solid ${i === sel ? LIME : cr(0.14)}`, background: GROUND, cursor: "pointer", padding: 0 }}>
+                  style={{ width: 86, height: 128, borderRadius: 16, border: `1.5px solid ${i === sel ? LIME : cr(0.14)}`, background: STUDIO, cursor: "pointer", padding: 0 }}>
                   {Level(q, { delay: i * 30, dim: i !== sel })}
                   <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 6, top: 24 }}>{Bottle(q, "100%")}</span>
-                  <span className="absolute" style={{ left: 8, top: 4, fontFamily: UDC, fontWeight: 700, fontSize: ".95rem", color: i === sel ? LIME : CREAM }}>{i + 1}</span>
+                  <span className="absolute" style={{ left: 8, top: 4, fontFamily: SG, fontWeight: 700, fontSize: ".95rem", color: GROUND }}>{i + 1}</span>
                 </button>
               ))}
             </div>
@@ -291,10 +292,10 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
               const tile = (
                 <li key={q.id}>
                   <button type="button" className="ix-tile block w-full text-left relative overflow-hidden" onClick={() => setOpen(on ? null : i)} aria-expanded={on} aria-label={`${i + 1}. ${q.brand} ${q.oil}, ${T(q)} mg/kg`}
-                    style={{ aspectRatio: "3 / 4", borderRadius: 22, border: `1.5px solid ${on ? LIME : cr(0.12)}`, background: GROUND, padding: 0 }}>
+                    style={{ aspectRatio: "3 / 4", borderRadius: 22, border: `1.5px solid ${on ? LIME : cr(0.12)}`, background: STUDIO, padding: 0 }}>
                     {Level(q, { delay: i * 40, dim: open !== null && !on })}
                     <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 10, top: "14%" }}>{Bottle(q, "100%")}</span>
-                    <span className="absolute" style={{ left: 14, top: 10, fontFamily: UDC, fontWeight: 700, fontSize: "1.6rem", color: on ? LIME : CREAM }}>{i + 1}</span>
+                    <span className="absolute" style={{ left: 14, top: 10, fontFamily: SG, fontWeight: 700, fontSize: "1.6rem", color: GROUND }}>{i + 1}</span>
                   </button>
                   <p className="mt-3">{Name(q, "clamp(1.02rem,1.3vw,1.2rem)")}</p>
                   <p className="mt-1" style={{ fontFamily: SG, fontSize: ".88rem", color: SAGE }}>{q.country}</p>

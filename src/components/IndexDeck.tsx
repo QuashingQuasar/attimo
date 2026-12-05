@@ -72,15 +72,15 @@ const CSS = `
    what it is called and where it comes from, how much it holds, and how that figure was measured. */
 .dk-front{padding:10px;gap:0}
 .dk-photo{position:relative;flex:none;height:228px;border-radius:15px;overflow:hidden;
-  background:#0D1A13;
-  box-shadow:inset 0 0 0 1px rgba(255,250,234,.08)}
-.dk-photo::after{content:"";position:absolute;left:28%;right:28%;bottom:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(6px)}
-.dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:176px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+  background:#F2EDDC;
+  }
+.dk-photo::after{content:"";position:absolute;left:28%;right:28%;bottom:12px;height:12px;border-radius:50%;background:rgba(14,28,21,.28);filter:blur(6px)}
+.dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:176px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(14,28,21,.3))}
 .dk-photo .none{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:176px;aspect-ratio:1/3.4;border-radius:40% 40% 9px 9px/18% 18% 9px 9px;background:${LEAF};box-shadow:inset 0 0 0 1px rgba(255,250,234,.16)}
 .dk-rank{position:absolute;left:14px;top:10px;z-index:2;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
-.dk-rank b{font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.04em;color:var(--rc)}
-.dk-rank span{font-size:.85rem;color:${SAGE}}
-.dk-hv{position:absolute;right:12px;top:14px;z-index:2;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,250,234,.2);font-size:.8rem;color:rgba(255,250,234,.8);font-variant-numeric:tabular-nums}
+.dk-rank b{font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.04em;color:${LEAF}}
+.dk-rank span{font-size:.85rem;color:#5C6B57}
+.dk-hv{position:absolute;right:12px;top:14px;z-index:2;padding:4px 10px;border-radius:999px;border:1px solid rgba(14,28,21,.25);font-size:.8rem;color:${LEAF};font-variant-numeric:tabular-nums}
 .dk-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 8px 4px}
 .dk-name{margin:0;font-family:${UDC};font-size:1.55rem;line-height:1.05;letter-spacing:-.015em;color:${CREAM};text-wrap:balance;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
