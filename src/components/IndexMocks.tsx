@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { BoardOil } from "./IndexGallery";
-import IndexDeck from "./IndexDeck";
+import IndexDeck, { CardFront, FACE_CSS } from "./IndexDeck";
 import { bottleField } from "@/lib/indexBottleFields";
 
 // Four mockups of the Polyphenol Index on real data for one harvest, ranked on
@@ -45,9 +45,14 @@ const CSS = `
 .ix-link{color:#CDDB2D;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .ix-link:hover{color:#FFFAEA}
 .ix-scroll{scrollbar-width:none;-webkit-overflow-scrolling:touch}.ix-scroll::-webkit-scrollbar{display:none}
-.ix-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:32px 16px}
-@media (min-width:768px){.ix-gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1024px){.ix-gal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ix-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-auto-flow:row dense;gap:28px 20px}
+.ix-card{display:block;width:100%;height:500px;padding:0;border:0;background:none;text-align:left;color:inherit;font:inherit;cursor:pointer;border-radius:22px;--dim:0;
+  transition:transform .25s ease-out,opacity .25s ease-out}
+.ix-card .dk-face{height:100%}
+.ix-card[aria-expanded="true"] .dk-face{border-color:#CDDB2D;border-width:2px}
+.ix-card:focus-visible{outline:2px solid #CDDB2D;outline-offset:4px}
+@media (hover:hover){.ix-card:hover{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.ix-card{transition:none}.ix-card:hover{transform:none}}
 .ix-feat{display:grid;grid-template-columns:1fr;gap:24px}
 @media (min-width:900px){.ix-feat{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px}}
 .ix-facts{display:grid;grid-template-columns:1fr;gap:18px 32px}
@@ -197,7 +202,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
 
   return (
     <div style={{ color: CREAM }}>
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: CSS + FACE_CSS }} />
 
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
         <div>
@@ -291,16 +296,10 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
               const on = open === i;
               const tile = (
                 <li key={q.id}>
-                  <button type="button" className="ix-tile block w-full text-left relative overflow-hidden" onClick={() => setOpen(on ? null : i)} aria-expanded={on} aria-label={`${i + 1}. ${q.brand} ${q.oil}, ${T(q)} mg/kg`}
-                    style={{ aspectRatio: "3 / 4", borderRadius: 22, border: `1.5px solid ${on ? LIME : cr(0.12)}`, background: bottleField(q.id, q.slug), padding: 0 }}>
-                    {Level(q, { delay: i * 40, dim: open !== null && !on })}
-                    <span className="absolute left-0 right-0 flex justify-center" style={{ bottom: 10, top: "14%" }}>{Bottle(q, "100%")}</span>
-                    <span className="absolute" style={{ left: 14, top: 10, fontFamily: SG, fontWeight: 700, fontSize: "1.6rem", color: GROUND }}>{i + 1}</span>
+                  <button type="button" className={`ix-card${q.reportStatus === "viewable" ? "" : " soon"}`} onClick={() => setOpen(on ? null : i)} aria-expanded={on} aria-label={`${i + 1}. ${q.brand} ${q.oil}, ${T(q)} mg/kg`}
+                    style={{ ["--rc" as string]: LIME, ["--field" as string]: bottleField(q.id, q.slug), opacity: open !== null && !on ? 0.55 : 1 }}>
+                    <CardFront q={q} rank={i + 1} of={list.length} harvest={harvest} cut={cut} heading={false} />
                   </button>
-                  <p className="mt-3">{Name(q, "clamp(1.02rem,1.3vw,1.2rem)")}</p>
-                  <p className="mt-1" style={{ fontFamily: SG, fontSize: ".88rem", color: SAGE }}>{q.country}</p>
-                  <p className="mt-2" style={{ fontVariantNumeric: "tabular-nums" }}><span style={{ fontFamily: UDC, fontWeight: 700, fontSize: "clamp(1.5rem,2.2vw,1.9rem)", letterSpacing: "-.03em", color: LIME }}>{T(q)}</span> <span style={{ fontFamily: SG, fontSize: ".88rem", color: SAGE }}>mg/kg</span></p>
-                  <p className="mt-1" style={{ fontFamily: SG, fontSize: ".85rem", lineHeight: 1.45, color: SAGE }}>Oleocanthal {OC(q) ?? "not published"}<br />Oleacein {OA(q) ?? "not published"}</p>
                 </li>
               );
               if (!on) return [tile];
@@ -309,7 +308,7 @@ export default function IndexMocks({ oils, harvest, cut }: { oils: BoardOil[]; h
               return [tile, (
                 <li key={`open-${q.id}`} ref={openRef} className="ix-in" style={{ gridColumn: "1 / -1", borderRadius: 28, background: PANEL, border: `1px solid ${cr(0.12)}`, padding: "clamp(16px,2.4vw,32px)" }}>
                   <div className="ix-feat">
-                    {Box(q, i, "clamp(340px,40vw,520px)")}
+                    {Photo(q, i, "clamp(340px,34vw,460px)")}
                     <div className="min-w-0">{Sheet(q, i, { spotlight: true, close: () => setOpen(null) })}</div>
                   </div>
                 </li>

@@ -21,7 +21,59 @@ const n = (v: number) => Math.round(v).toLocaleString("en-US");
 const eur = (v: number) => (Math.abs(v - Math.round(v)) < 0.005 ? `€${Math.round(v)}` : `€${v.toFixed(2)}`);
 const til = (est?: boolean) => (est ? "~" : "");
 
+// The card face and its front: shared with the Gallery view (IndexMocks), which shows the same fronts as tiles.
+export const FACE_CSS = `
+.dk-face{grid-area:1/1;position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
+  background:#152D20;border:1.5px solid color-mix(in srgb,var(--rc) 55%,transparent);
+  box-shadow:0 24px 48px rgba(0,0,0,.45),inset 0 0 0 6px rgba(14,28,21,.35)}
+.dk-face::after{content:"";position:absolute;inset:-2px;background:${GROUND};opacity:calc(var(--dim) * 1.05);pointer-events:none;z-index:7;border-radius:22px}
+.dk-eye{margin:0;font-size:.9rem;color:${SAGE};position:relative;z-index:1}
+.dk-eye b{font-weight:600;color:var(--rc);margin-right:8px;font-variant-numeric:tabular-nums}
+.dk-eye b::before{content:"No. "}
+
+/* Front, top to bottom in the order a reader asks: which oil and where it ranks (the photo with its rank),
+   what it is called and where it comes from, how much it holds, and how that figure was measured. */
+.dk-front{padding:10px;gap:0}
+.dk-photo{position:relative;flex:none;height:230px;border-radius:15px;overflow:hidden;
+  background:var(--field,#D3CFC4);
+  }
+.dk-photo::after{content:"";position:absolute;left:28%;right:28%;bottom:12px;height:12px;border-radius:50%;background:rgba(14,28,21,.28);filter:blur(6px)}
+.dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:180px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(14,28,21,.3))}
+.dk-photo .none{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:180px;aspect-ratio:1/3.4;border-radius:40% 40% 9px 9px/18% 18% 9px 9px;background:${LEAF};box-shadow:inset 0 0 0 1px rgba(255,250,234,.16)}
+.dk-rank{position:absolute;left:14px;top:10px;z-index:2;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.dk-rank b{font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.04em;color:${LEAF}}
+.dk-rank span{font-size:.85rem;color:#5C6B57}
+.dk-hv{position:absolute;right:12px;top:14px;z-index:2;padding:4px 10px;border-radius:999px;border:1px solid rgba(14,28,21,.25);font-size:.8rem;color:${LEAF};font-variant-numeric:tabular-nums}
+.dk-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 8px 2px}
+.dk-name{margin:0;font-family:${UDC};font-size:1.55rem;line-height:1.05;letter-spacing:-.015em;color:${CREAM};text-wrap:balance;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dk-name b{font-weight:700}.dk-name span{font-weight:300}
+.dk-from{margin:5px 0 0;font-size:.9rem;line-height:1.3;color:${SAGE};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-figs{border-top:1px solid rgba(255,250,234,.14);padding-top:12px}
+.dk-lab{display:block;font-size:.8rem;line-height:1.2;color:${SAGE}}
+.dk-total{display:block}
+.dk-total b{display:block;margin-top:2px;font-weight:700;font-size:2.35rem;line-height:1;letter-spacing:-.035em;color:var(--rc);font-variant-numeric:tabular-nums}
+.dk-total b small{font-size:.9rem;font-weight:500;letter-spacing:0;color:${SAGE};margin-left:5px}
+.dk-how{display:block;margin-top:4px;font-size:.8rem;line-height:1.25;color:rgba(255,250,234,.72)}
+.dk-pair{display:grid;grid-template-columns:1fr 1fr;margin:12px 34px 0 0;border-top:1px solid rgba(255,250,234,.1);padding-top:10px}
+.dk-pair > div + div{padding-left:14px;border-left:1px solid rgba(255,250,234,.1)}
+.dk-pair b{display:block;margin-top:2px;font-weight:600;font-size:1.2rem;line-height:1.1;color:${CREAM};font-variant-numeric:tabular-nums}
+.dk-pair b small{font-size:.75rem;font-weight:500;color:${SAGE};margin-left:3px}
+.dk-pair b.na{font-size:.9rem;font-weight:500;color:${SAGE}}
+.dk-foot{margin-top:auto;position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding-top:12px}
+.dk-link{color:var(--rc);font-size:.95rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.dk-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rc);color:${GROUND};font-weight:500;font-size:.95rem;text-decoration:none}
+.dk-quiet{font-size:.92rem;color:${SAGE}}
+@media (hover:hover){.dk-link:hover{color:${CREAM}}.dk-btn:hover{background:${CREAM}}}
+
+.soon .dk-photo img,.soon .dk-figs{opacity:.62}
+.soon .dk-front{border-style:dashed}
+.dk-stamp{position:absolute;right:16px;top:168px;z-index:3;transform:rotate(-12deg);padding:6px 12px;border:2px solid var(--rc);border-radius:6px;color:var(--rc);font-size:.95rem;font-weight:500;background:color-mix(in srgb,var(--rc) 12%,${GROUND})}
+
+`;
+
 const CSS = `
+${FACE_CSS}
 .dk{--cardh:500px;color:${CREAM};font-family:${SG}}
 .dk-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .dk-tab{--rc:${LIME};display:inline-flex;align-items:baseline;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,250,234,.22);background:transparent;color:${SAGE};font:inherit;font-size:1rem;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
@@ -54,59 +106,12 @@ const CSS = `
 .dk-card.peel .dk-inner{animation:dk-lift .66s cubic-bezier(.45,.05,.25,1)}
 @keyframes dk-lift{0%,100%{scale:1}50%{scale:1.05}}
 
-.dk-face{grid-area:1/1;position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
-  background:#152D20;border:1.5px solid color-mix(in srgb,var(--rc) 55%,transparent);
-  box-shadow:0 24px 48px rgba(0,0,0,.45),inset 0 0 0 6px rgba(14,28,21,.35)}
-.dk-face::after{content:"";position:absolute;inset:-2px;background:${GROUND};opacity:calc(var(--dim) * 1.05);pointer-events:none;z-index:7;border-radius:22px}
 .dk-back{transform:rotateY(180deg)}
 /* Faces swap at the midpoint of the turn; no backface-visibility (it can hide the whole card, and iOS shows the front mirrored). */
 .dk-card .dk-back{visibility:hidden;transition:visibility 0s linear .33s}
 .dk-card.flipped .dk-back,.dk-card.facedown .dk-back{visibility:visible}
 .dk-card .dk-front{transition:visibility 0s linear .33s}
 .dk-card.flipped .dk-front,.dk-card.facedown .dk-front{visibility:hidden}
-
-.dk-eye{margin:0;font-size:.9rem;color:${SAGE};position:relative;z-index:1}
-.dk-eye b{font-weight:600;color:var(--rc);margin-right:8px;font-variant-numeric:tabular-nums}
-.dk-eye b::before{content:"No. "}
-
-/* Front, top to bottom in the order a reader asks: which oil and where it ranks (the photo with its rank),
-   what it is called and where it comes from, how much it holds, and how that figure was measured. */
-.dk-front{padding:10px;gap:0}
-.dk-photo{position:relative;flex:none;height:246px;border-radius:15px;overflow:hidden;
-  background:var(--field,#D3CFC4);
-  }
-.dk-photo::after{content:"";position:absolute;left:28%;right:28%;bottom:12px;height:12px;border-radius:50%;background:rgba(14,28,21,.28);filter:blur(6px)}
-.dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:194px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(14,28,21,.3))}
-.dk-photo .none{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:194px;aspect-ratio:1/3.4;border-radius:40% 40% 9px 9px/18% 18% 9px 9px;background:${LEAF};box-shadow:inset 0 0 0 1px rgba(255,250,234,.16)}
-.dk-rank{position:absolute;left:14px;top:10px;z-index:2;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
-.dk-rank b{font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.04em;color:${LEAF}}
-.dk-rank span{font-size:.85rem;color:#5C6B57}
-.dk-hv{position:absolute;right:12px;top:14px;z-index:2;padding:4px 10px;border-radius:999px;border:1px solid rgba(14,28,21,.25);font-size:.8rem;color:${LEAF};font-variant-numeric:tabular-nums}
-.dk-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 8px 2px}
-.dk-name{margin:0;font-family:${UDC};font-size:1.55rem;line-height:1.05;letter-spacing:-.015em;color:${CREAM};text-wrap:balance;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dk-name b{font-weight:700}.dk-name span{font-weight:300}
-.dk-from{margin:5px 0 0;font-size:.9rem;line-height:1.3;color:${SAGE};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dk-figs{border-top:1px solid rgba(255,250,234,.14);padding-top:12px}
-.dk-lab{display:block;font-size:.8rem;line-height:1.2;color:${SAGE}}
-.dk-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.dk-total b{display:block;margin-top:2px;font-weight:700;font-size:2.35rem;line-height:1;letter-spacing:-.035em;color:var(--rc);font-variant-numeric:tabular-nums}
-.dk-total b small{font-size:.9rem;font-weight:500;letter-spacing:0;color:${SAGE};margin-left:5px}
-.dk-how{flex:none;max-width:46%;text-align:right;font-size:.78rem;line-height:1.25;color:rgba(255,250,234,.72)}
-.dk-pair{display:grid;grid-template-columns:1fr 1fr;margin:12px 34px 0 0;border-top:1px solid rgba(255,250,234,.1);padding-top:10px}
-.dk-pair > div + div{padding-left:14px;border-left:1px solid rgba(255,250,234,.1)}
-.dk-pair b{display:block;margin-top:2px;font-weight:600;font-size:1.2rem;line-height:1.1;color:${CREAM};font-variant-numeric:tabular-nums}
-.dk-pair b small{font-size:.75rem;font-weight:500;color:${SAGE};margin-left:3px}
-.dk-pair b.na{font-size:.9rem;font-weight:500;color:${SAGE}}
-.dk-foot{margin-top:auto;position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding-top:12px}
-.dk-link{color:var(--rc);font-size:.95rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.dk-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rc);color:${GROUND};font-weight:500;font-size:.95rem;text-decoration:none}
-.dk-quiet{font-size:.92rem;color:${SAGE}}
-@media (hover:hover){.dk-link:hover{color:${CREAM}}.dk-btn:hover{background:${CREAM}}}
-
-.dk-card.soon .dk-photo img,.dk-card.soon .dk-figs{opacity:.62}
-.dk-card.soon .dk-front{border-style:dashed}
-.dk-stamp{position:absolute;right:16px;top:168px;z-index:3;transform:rotate(-12deg);padding:6px 12px;border:2px solid var(--rc);border-radius:6px;color:var(--rc);font-size:.95rem;font-weight:500;background:color-mix(in srgb,var(--rc) 12%,${GROUND})}
 
 /* Back, in the order of the questions the front raises: where the figure comes from, who measured it,
    then what a bottle costs and where to get it. */
@@ -234,6 +239,49 @@ const TURN_ICON = (
     <path d="M4 12a8 8 0 0 1 13.7-5.6L20 9" /><path d="M20 4v5h-5" /><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15" /><path d="M4 20v-5h5" />
   </svg>
 );
+
+const total = (q: BoardOil) => `${til(q.total!.est)}${n(q.total!.v)}`;
+const comp = (q: BoardOil, v: number | null) => (v === null ? null : `${til(q.compounds?.est)}${n(v)}`);
+// How the total was arrived at, in a few words: measured on the standard, or estimated from another method.
+const how = (q: BoardOil) => (q.total!.est ? `Estimated from ${q.pTotalMethod}` : `Measured, ${q.pTotalMethod}`);
+
+/** The front of an oil's card: photo with rank and harvest, name and origin, then the three figures.
+ *  `heading` false renders the name as plain text (for a tile that is itself a button). */
+export function CardFront({ q, rank, of, harvest, cut, heading = true, children }: { q: BoardOil; rank: number; of: number; harvest: string; cut: Record<string, string>; heading?: boolean; children?: React.ReactNode }) {
+  const src = cut[q.id] ?? cut[q.slug];
+  const oc = comp(q, q.oleocanthal), oa = comp(q, q.oleacein);
+  const from = [q.variety, q.country].filter(Boolean).join(", ");
+  const fig = (v: string | null) => (v ? <b>{v}<small>mg/kg</small></b> : <b className="na">Not published</b>);
+  const name = <><b>{q.brand}</b> <span>{q.oil}</span></>;
+  return (
+    <div className="dk-face dk-front">
+      <div className="dk-photo">
+        <p className="dk-rank"><b>{rank}</b><span>of {of}</span></p>
+        <span className="dk-hv">{harvest}</span>
+        {src ? <img src={src} alt={`${q.brand} ${q.oil}`} loading="lazy" draggable={false} /> : <span className="none" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} />}
+      </div>
+      <div className="dk-body">
+        <div>
+          {heading ? <h3 className="dk-name">{name}</h3> : <span className="dk-name" style={{ display: "-webkit-box" }}>{name}</span>}
+          {from && <p className="dk-from">{from}</p>}
+        </div>
+        <div className="dk-figs">
+          <div className="dk-total">
+            <span className="dk-lab">Total polyphenols</span>
+            <b>{total(q)}<small>mg/kg</small></b>
+            <span className="dk-how">{how(q)}</span>
+          </div>
+          <div className="dk-pair">
+            <div><span className="dk-lab">Oleocanthal</span>{fig(oc)}</div>
+            <div><span className="dk-lab">Oleacein</span>{fig(oa)}</div>
+          </div>
+        </div>
+      </div>
+      {q.reportStatus !== "viewable" && <span className="dk-stamp">{q.reportStatus === "pending" ? "Report pending" : "No public report"}</span>}
+      {children}
+    </div>
+  );
+}
 
 type Card = { q: BoardOil; rank: number; group: number; scale: number };
 
@@ -517,50 +565,6 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
     return () => { cleanups.forEach((f) => f()); io?.disconnect(); stopGlide(); };
   }, []);
 
-  const total = (q: BoardOil) => `${til(q.total!.est)}${n(q.total!.v)}`;
-  const comp = (q: BoardOil, v: number | null) => (v === null ? null : `${til(q.compounds?.est)}${n(v)}`);
-
-  // How the total was arrived at, in a few words: measured on the standard, or estimated from another method.
-  const how = (q: BoardOil) => {
-    const m = q.pTotalMethod.replace(/^IOC /, "IOC ");
-    return q.total!.est ? `Estimated from ${m}` : `Measured, ${m}`;
-  };
-
-  const Front = ({ q, rank, group }: Card) => {
-    const G = groups[group], src = cut[q.id] ?? cut[q.slug];
-    const oc = comp(q, q.oleocanthal), oa = comp(q, q.oleacein);
-    const from = [q.variety, q.country].filter(Boolean).join(", ");
-    const fig = (v: string | null) => (v ? <b>{v}<small>mg/kg</small></b> : <b className="na">Not published</b>);
-    return (
-      <div className="dk-face dk-front">
-        <div className="dk-photo">
-          <p className="dk-rank"><b>{rank}</b><span>of {G.list.length}</span></p>
-          <span className="dk-hv">{G.key}</span>
-          {src ? <img src={src} alt={`${q.brand} ${q.oil}`} loading="lazy" draggable={false} /> : <span className="none" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} />}
-        </div>
-        <div className="dk-body">
-          <div>
-            <h3 className="dk-name"><b>{q.brand}</b> <span>{q.oil}</span></h3>
-            {from && <p className="dk-from">{from}</p>}
-          </div>
-          <div className="dk-figs">
-            <div className="dk-total">
-              <div><span className="dk-lab">Total polyphenols</span><b>{total(q)}<small>mg/kg</small></b></div>
-              <span className="dk-how">{how(q)}</span>
-            </div>
-            <div className="dk-pair">
-              <div><span className="dk-lab">Oleocanthal</span>{fig(oc)}</div>
-              <div><span className="dk-lab">Oleacein</span>{fig(oa)}</div>
-            </div>
-          </div>
-        </div>
-        {q.reportStatus !== "viewable" && <span className="dk-stamp">{q.reportStatus === "pending" ? "Report pending" : "No public report"}</span>}
-                <span className="dk-glare" aria-hidden="true" />
-        <button type="button" className="dk-ear" aria-label="Turn over"><span className="dk-under" aria-hidden="true"><i>Lab details</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
-      </div>
-    );
-  };
-
   const Back = ({ q, rank, group }: Card) => {
     const G = groups[group], t = q.total!;
     const ships = q.regions.length ? `Ships to ${q.regions.map((r) => REGIONS[r] ?? r).join(", ")}` : q.availability ?? "Shipping not stated";
@@ -628,7 +632,10 @@ export default function IndexDeck({ oils, cut }: { oils: BoardOil[]; cut: Record
             <article key={c.q.id} className={`dk-card${c.q.reportStatus === "viewable" ? "" : " soon"}`} style={{ ["--rc" as string]: groups[c.group].colour, ["--field" as string]: bottleField(c.q.id, c.q.slug) }}
               aria-label={`${c.rank}. ${c.q.brand} ${c.q.oil}, ${groups[c.group].key} harvest`}>
               <div className="dk-tilt">
-                <div className="dk-inner">{Front(c)}{Back(c)}</div>
+                <div className="dk-inner"><CardFront q={c.q} rank={c.rank} of={groups[c.group].list.length} harvest={groups[c.group].key} cut={cut}>
+                    <span className="dk-glare" aria-hidden="true" />
+                    <button type="button" className="dk-ear" aria-label="Turn over"><span className="dk-under" aria-hidden="true"><i>Lab details</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
+                  </CardFront>{Back(c)}</div>
                 <span className="dk-glint" aria-hidden="true" />
               </div>
             </article>
