@@ -58,8 +58,13 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ix-card{transition:none}.ix-card:hover{transform:none}}
 .ix-feat{display:grid;grid-template-columns:1fr;gap:24px}
 @media (min-width:900px){.ix-feat{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px;align-items:start}.ix-feat .ix-photo{position:sticky;top:96px}}
-.ix-srow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding-top:10px;border-top:1px solid rgba(255,250,234,.1)}
-.ix-swhy{grid-column:1/-1;margin-top:2px}
+.ix-tiles{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:560px){.ix-tiles{grid-template-columns:1fr 1fr}}
+.ix-tile-s{border-radius:16px;padding:16px 16px 14px;background:rgba(255,250,234,.05);border:1px solid rgba(255,250,234,.08)}
+.ix-meter{margin-top:12px;height:6px;border-radius:3px;background:rgba(255,250,234,.1);overflow:hidden}
+.ix-meter span{display:block;height:100%;border-radius:3px;background:#CDDB2D}
+.ix-tnote{font-family:'Space Grotesk',sans-serif;font-size:.88rem;line-height:1.4;color:#9BAA95}
+.ix-sub{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:3px 0;font-family:'Space Grotesk',sans-serif;font-size:.86rem;line-height:1.35;color:#9BAA95}
 .ix-facts{display:grid;grid-template-columns:1fr;gap:18px 32px}
 @media (min-width:560px){.ix-facts{grid-template-columns:1fr 1fr}}
 .ix-duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a b" "m m";column-gap:16px;row-gap:32px;align-items:start}
@@ -158,45 +163,61 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
     <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: v ? size : "1.1rem", lineHeight: 1, letterSpacing: "-.03em", color: v ? color : SAGE, fontVariantNumeric: "tabular-nums" }}>{v ?? "Not published"}</span>
   );
 
-  // The score and its four parts, each beside the figures it was computed from.
-  const FRESH_NAME: Record<FreshKey, string> = { acidity: "acidity", peroxides: "peroxides", k232: "K232", k268: "K268" };
-  const ACCR: Record<string, string> = { in_scope: "Polyphenol test inside the lab's accreditation", lab_only: "Lab accredited, polyphenol test outside its scope", none: "No accreditation stated" };
-  const pts = (v: number, of: number) => `${Number.isInteger(v) ? v : v.toFixed(1)} of ${of}`;
+  // The score and its four parts: one tile per part with its points, a meter and the figures behind it.
+  const FRESH_NAME: Record<FreshKey, string> = { acidity: "Acidity", peroxides: "Peroxides", k232: "K232", k268: "K268" };
+  const ACCR: Record<string, string> = { in_scope: "Test inside the lab's accreditation", lab_only: "Lab accredited, test outside its scope", none: "No accreditation stated" };
+  const pv = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
+  const Pts = (v: number, of: number, size = "1.25rem") => (
+    <span style={{ fontFamily: SG, fontWeight: 700, fontSize: size, lineHeight: 1, color: CREAM, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
+      {pv(v)}<span style={{ fontWeight: 400, fontSize: ".78em", color: SAGE }}>/{of}</span>
+    </span>
+  );
+  const Sub = ({ k, v, of }: { k: string; v: number; of: number }) => (
+    <div className="ix-sub" style={{ opacity: v > 0 ? 1 : 0.55 }}>
+      <span>{k}</span>
+      <span style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", color: CREAM }}>{pv(v)}<span style={{ color: SAGE }}>/{of}</span></span>
+    </div>
+  );
   const ScoreBlock = (q: BoardOil) => {
     const s = q.score;
     if (!s) return <p className="mt-7 pt-6" style={{ ...label, fontSize: "1rem", borderTop: `1px solid ${cr(0.14)}` }}>No Index score: no lab report is public for this oil and harvest. Its figures are shown as published.</p>;
     const qi = q.scoreInputs.quality;
-    const fresh = !qi || FRESH_KEYS.every((k) => qi[k] === null)
-      ? "Not published"
-      : `${FRESH_KEYS.filter((k) => qi[k] !== null).map((k) => `${FRESH_NAME[k]} ${qi[k]}`).join(", ")}${qi.accredited ? ", from an accredited lab" : ". Not from an accredited lab, so 0 points"}`;
+    const hasFresh = !!qi && FRESH_KEYS.some((k) => qi[k] !== null);
     const p = s.proof;
-    const proofLine = [
-      `${p.accreditation === 8 ? ACCR.in_scope : p.accreditation === 4 ? ACCR.lab_only : ACCR.none} (${p.accreditation})`,
-      `${p.harvest ? "harvest on the report" : "no harvest on the report"} (${p.harvest})`,
-      `${p.lot ? `lot on the report${q.scoreInputs.lot ? `, ${q.scoreInputs.lot}` : ""}` : "no lot on the report"} (${p.lot})`,
-      `${p.method2 ? "measured on IOC Method 2" : "converted to IOC Method 2"} (${p.method2})`,
-    ].join("; ");
-    const rows: { k: string; v: string; why: string }[] = [
-      { k: "Oleocanthal + oleacein", v: pts(s.parts.pair, SCORE_WEIGHTS.pair), why: q.scoreInputs.pair !== null ? `${til(q.compounds?.est)}${n(q.scoreInputs.pair)} mg/kg` : "Not published" },
-      { k: "Total polyphenols", v: pts(s.parts.total, SCORE_WEIGHTS.total), why: `${T(q)} mg/kg on IOC Method 2` },
-      { k: "Freshness", v: pts(s.parts.freshness, SCORE_WEIGHTS.freshness), why: fresh },
-      { k: "The report", v: pts(s.parts.proof, SCORE_WEIGHTS.proof), why: proofLine.charAt(0).toUpperCase() + proofLine.slice(1) },
+    const tiles: { k: string; v: number; of: number; body: React.ReactNode }[] = [
+      { k: "Oleocanthal + oleacein", v: s.parts.pair, of: SCORE_WEIGHTS.pair, body: <p className="ix-tnote">{q.scoreInputs.pair !== null ? `${til(q.compounds?.est)}${n(q.scoreInputs.pair)} mg/kg` : "Not published"}</p> },
+      { k: "Total polyphenols", v: s.parts.total, of: SCORE_WEIGHTS.total, body: <p className="ix-tnote">{T(q)} mg/kg on IOC Method 2</p> },
+      { k: "Freshness", v: s.parts.freshness, of: SCORE_WEIGHTS.freshness, body: hasFresh
+        ? <>{FRESH_KEYS.filter((k) => qi![k] !== null).map((k) => <Sub key={k} k={`${FRESH_NAME[k]} ${qi![k]}`} v={s.freshness[k].points} of={FRESHNESS[k].points} />)}
+            {!qi!.accredited && <p className="ix-tnote mt-1">Not from an accredited lab</p>}</>
+        : <p className="ix-tnote">Not published</p> },
+      { k: "The report", v: s.parts.proof, of: SCORE_WEIGHTS.proof, body: <>
+          <Sub k={p.accreditation === 8 ? ACCR.in_scope : p.accreditation === 4 ? ACCR.lab_only : ACCR.none} v={p.accreditation} of={8} />
+          <Sub k="Harvest on the report" v={p.harvest} of={3} />
+          <Sub k={q.scoreInputs.lot ? `Lot on the report, ${q.scoreInputs.lot}` : "Lot on the report"} v={p.lot} of={3} />
+          <Sub k={p.method2 ? "Measured on IOC Method 2" : "Converted to IOC Method 2"} v={p.method2} of={6} />
+        </> },
     ];
     return (
       <div className="mt-7 pt-6" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <p style={label}>Index score</p>
-          <p>{Big(String(s.display), "clamp(2.2rem,3.6vw,3rem)", LIME)} <span style={{ ...label, marginLeft: 4 }}>of 100</span></p>
+        <div className="flex items-end gap-3">
+          <p style={{ fontFamily: SG, fontWeight: 700, fontSize: "clamp(2.6rem,4vw,3.4rem)", lineHeight: 0.9, letterSpacing: "-.04em", color: LIME, fontVariantNumeric: "tabular-nums" }}>
+            {s.display}<span style={{ fontWeight: 400, fontSize: ".4em", letterSpacing: 0, color: SAGE }}>/100</span>
+          </p>
+          <p style={{ ...label, paddingBottom: 2 }}>Index score</p>
         </div>
-        <dl className="mt-4 grid gap-3">
-          {rows.map((r) => (
-            <div key={r.k} className="ix-srow">
-              <dt style={{ ...body, fontWeight: 600 }}>{r.k}</dt>
-              <dd style={{ ...body, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{r.v}</dd>
-              <dd className="ix-swhy" style={{ ...label, fontSize: ".9rem" }}>{r.why}</dd>
+        <div className="ix-tiles mt-5">
+          {tiles.map((t) => (
+            <div key={t.k} className="ix-tile-s">
+              <div className="flex items-baseline justify-between gap-3">
+                <p style={{ fontFamily: SG, fontWeight: 600, fontSize: ".98rem", lineHeight: 1.25, color: CREAM }}>{t.k}</p>
+                {Pts(t.v, t.of)}
+              </div>
+              <div className="ix-meter" role="img" aria-label={`${pv(t.v)} of ${t.of} points`}><span style={{ width: `${Math.max(0, Math.min(100, (t.v / t.of) * 100))}%` }} /></div>
+              <div className="mt-3">{t.body}</div>
             </div>
           ))}
-        </dl>
+        </div>
         {q.scoreInputs.proofAssumed && <p className="mt-4" style={{ ...label, fontSize: ".88rem" }}>We have not yet read this certificate ourselves, so its report points are assumed.</p>}
       </div>
     );

@@ -335,8 +335,8 @@ function ScoreBadge({ q, harvest }: { q: BoardOil; harvest: string }) {
       <b><data value={String(s.display)}>{s.display}</data></b>
       <span className="dk-sr">Index score, rank {q.rank} of {q.of} in the {harvest} harvest</span>
       <span className="dk-tip" role="tooltip" id={tip}>
-        <span className="h">Index score {s.display} of 100</span>
-        {rows.map(([k, v, of]) => <span key={k} className="r"><span>{k}</span><span>{pt(v)} of {of}</span></span>)}
+        <span className="h">Index score {s.display}/100</span>
+        {rows.map(([k, v, of]) => <span key={k} className="r"><span>{k}</span><span>{pt(v)}/{of}</span></span>)}
       </span>
     </span>
   );
