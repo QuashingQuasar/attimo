@@ -211,8 +211,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
       <div>
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p style={label}>{q.rank ? `Rank ${q.rank} of ${q.of}, ${harvest} harvest` : `No score, ${harvest} harvest`}</p>
-            <h2 className="mt-1">{Name(q, "clamp(1.7rem,3vw,2.6rem)")}</h2>
+            <h2>{Name(q, "clamp(1.7rem,3vw,2.6rem)")}</h2>
             <p className="mt-1" style={{ ...label, fontSize: "1rem" }}>{place(q)}</p>
           </div>
           {actions.close && <button type="button" className="ix-btn" onClick={actions.close} aria-label="Close" style={round}>×</button>}

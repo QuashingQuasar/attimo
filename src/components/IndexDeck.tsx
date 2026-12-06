@@ -64,7 +64,6 @@ export const FACE_CSS = `
 .dk-rank .dk-tip .r span:first-child{color:${SAGE}}
 .dk-rank .dk-tip .r span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.dk-rank .dk-tip{transition:none;transform:none}}
-.dk-hv{position:absolute;right:12px;top:14px;z-index:2;padding:4px 10px;border-radius:999px;border:1px solid rgba(14,28,21,.25);font-size:.8rem;color:${LEAF};font-variant-numeric:tabular-nums}
 .dk-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 8px 2px}
 .dk-name{margin:0;font-family:${UDC};font-size:1.55rem;line-height:1.05;letter-spacing:-.015em;color:${CREAM};text-wrap:balance;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -301,7 +300,6 @@ export function CardFront({ q, harvest, cut, nameButton, children }: {
         <p className="dk-rank">{q.score
           ? <ScoreBadge q={q} harvest={harvest} />
           : <><span className="ns">No score</span><span className="dk-sr">, no public lab report, {harvest} harvest</span></>}</p>
-        <span className="dk-hv" aria-hidden="true">{q.rank ? `${q.rank} of ${q.of} · ` : ""}{harvest}</span>
         {src ? <img src={src} alt={`${q.brand} ${q.oil} bottle`} loading="lazy" draggable={false} /> : <span className="none" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} />}
       </div>
       <div className="dk-body">
