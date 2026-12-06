@@ -76,7 +76,8 @@ export const stdCopy = {
   readings: {
     eyebrow: "Every reading",
     h2: "Every figure, by method",
-    lead: "Each lab method counts polyphenols its own way, so figures compare only on the same method. The first row states the oil on IOC Method 2, the standard the Index ranks on; the rows below give each figure as the lab printed it. The rows are the same on every harvest tab.",
+    lead: "Each lab method counts polyphenols its own way, so figures compare only on the same method. The first row states the oil on IOC Method 2, the standard the Index ranks on; the rows below give each figure as the lab printed it.",
+    leadOne: "This harvest was tested on IOC Method 2, the standard the Index ranks on.",
     method: "Method",
     measures: { oleocanthal: "Oleocanthal", oleacein: "Oleacein", pair: "Oleocanthal and oleacein", total: "Total polyphenols" },
     std: "IOC Method 2, the Index standard",

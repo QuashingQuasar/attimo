@@ -32,7 +32,7 @@ const sc = e.score;
 
 // Every reading by method, this harvest only; every tab lists the same methods.
 const MEAS = ["pair", "oleocanthal", "oleacein", "total"] as const;
-const mine = readings.map((row) => ({ row, cell: row.cells[c.harvest] ?? null }));
+const mine = readings.flatMap((row) => (row.cells[c.harvest] ? [{ row, cell: row.cells[c.harvest]! }] : []));
 const fig = (f: Fig | null) => (f ? `${f.est ? "~" : ""}${n0(f.v)}` : "–");
 
 // The compounds the report lists, per assay.
@@ -175,7 +175,7 @@ const comp = p.total ? [
     <!-- Every reading by method: same rows on every harvest tab. -->
     <div class="mt-16">
       <h2 class="ci-h2-d">{S.readings.h2}</h2>
-      <p class="ci-lead-d">{S.readings.lead}</p>
+      <p class="ci-lead-d">{mine.length > 1 ? S.readings.lead : S.readings.leadOne}</p>
       <div class="overflow-x-auto mt-8">
         <table class="ci-tab-d">
           <thead><tr><th>{S.readings.method}</th>{MEAS.map((m) => <th>{S.readings.measures[m]}</th>)}</tr></thead>
@@ -183,16 +183,16 @@ const comp = p.total ? [
             {mine.map(({ row, cell }) => (
               <tr>
                 <th scope="row">{row.method === "std" ? S.readings.std : `${row.label}, ${S.readings.asPrinted.toLowerCase()}`}</th>
-                {cell ? MEAS.map((m) => {
+                {MEAS.map((m) => {
                   const f = cell[m];
                   return <td class="num">{fig(f)}{f?.est && f.low !== null && <span class="ci-rng">{`${n0(f.low)} to ${n0(f.high!)}`}</span>}</td>;
-                }) : <td colspan={MEAS.length} class="ci-nt">{S.readings.notTested}</td>}
+                })}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="ci-note-d">{mine.some(({ cell }) => MEAS.some((m) => cell?.[m]?.est)) ? S.readings.note : S.readings.noteUnit}</p>
+      <p class="ci-note-d">{mine.some(({ cell }) => MEAS.some((m) => cell[m]?.est)) ? S.readings.note : S.readings.noteUnit}</p>
     </div>
   </div>
 </section>
