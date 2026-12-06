@@ -20,7 +20,9 @@ const homepagePosts = await sanityClient.fetch(
     _id, title, slug, publishedAt, excerpt, coverImage
   }`
 ); 
-const labNumbers = await getHomeLabNumbers();
+// Lab block: Coratina on its new harvest. The last-harvest product badges stay on 25/26.
+const labNumbers = await getHomeLabNumbers({ latest: ["coratina"] });
+const badgeNumbers = await getHomeLabNumbers();
 ---
 
 <BaseLayout
@@ -31,5 +33,5 @@ const labNumbers = await getHomeLabNumbers();
   jsonLd={websiteJsonLd}
   hreflangPath="/"
 >
-  <HomePage initialPosts={homepagePosts} labNumbers={labNumbers} client:load />
+  <HomePage initialPosts={homepagePosts} labNumbers={labNumbers} badgeNumbers={badgeNumbers} client:load />
 </BaseLayout>
