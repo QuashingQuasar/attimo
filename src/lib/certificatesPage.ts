@@ -2,6 +2,21 @@
 // quotable sentence, JSON-LD. The body component renders the rest.
 import { getCertificates, certificateDate, certificateJsonPath, labShort, oilTitle, qualityRowsFor, summarySentenceFor, OIL_NAMES, OIL_ORDER, SITE, type Certificate, type Oil } from "./certificates";
 import { CERT_CONTENT, CERT_SLUGS, certHrefFor, certIndexHrefFor, fillT, type CertLang } from "./certificatesContent";
+import { harvestKey, indexEntryFor, readingsByMethod, type IndexReading } from "./certificates/standard";
+import { METHOD_NAME } from "./polyphenolStandard";
+
+const n0 = (v: number) => Math.round(v).toLocaleString("en-US");
+/** English sentence and title on the Index's standard (IOC Method 2). Other languages keep theirs until translated. */
+function standardLines(c: Certificate, std: IndexReading) {
+  const e = std.entry, t = e.std.total, k = e.std.compounds, title = oilTitle(c);
+  const harvest = `the ${e.harvestKey} harvest`;
+  const totalPart = t ? (t.measured ? `${n0(t.value)} mg/kg of polyphenols on IOC Method 2` : `about ${n0(t.value)} mg/kg of polyphenols on IOC Method 2, estimated from the ${n0(t.from.total!)} mg/kg the lab printed by ${METHOD_NAME[t.from.method]}`) : null;
+  const pairPart = k ? `${k.measured ? "" : "about "}${n0(k.value)} mg/kg oleocanthal and oleacein` : null;
+  const scorePart = e.score ? ` Its Polyphenol Index score is ${e.score.display} of 100, rank ${e.rank} of ${std.of} in ${harvest}.` : "";
+  const sentence = `${title.replace(` ${c.harvest}`, "")} from ${harvest} holds ${[totalPart, pairPart].filter(Boolean).join(", with ")}.${scorePart} Tested at ${labShort(c)}.`;
+  const metaTitle = t ? `${title} lab certificate: ${t.measured ? "" : "~"}${n0(t.value)} mg/kg polyphenols on IOC Method 2 | ATTIMO` : null;
+  return { sentence, metaTitle };
+}
 
 export async function buildCertificatePage(c: Certificate, lang: CertLang) {
   const t = CERT_CONTENT[lang];
@@ -9,7 +24,9 @@ export async function buildCertificatePage(c: Certificate, lang: CertLang) {
   const p = c.phenolics;
   const title = oilTitle(c);
   const canonical = `${SITE}${certHrefFor(lang, c.id)}`;
-  const sentence = summarySentenceFor(c, t);
+  const std = await indexEntryFor(c);
+  const lines = std && lang === "en" ? standardLines(c, std) : null;
+  const sentence = lines?.sentence ?? summarySentenceFor(c, t);
   const quality = qualityRowsFor(c, t);
   const numeric = (v: number | string | null) => (typeof v === "number" ? v : null);
 
@@ -61,11 +78,11 @@ export async function buildCertificatePage(c: Certificate, lang: CertLang) {
       ],
     },
   ];
-  const metaTitle = p.total !== null
+  const metaTitle = lines?.metaTitle ?? (p.total !== null
     ? fillT(t.detail.metaTitle, { title, total: p.total, unit: p.unit, method: c.method.name })
-    : fillT(t.detail.metaTitleNoTotal, { title, method: c.method.name });
+    : fillT(t.detail.metaTitleNoTotal, { title, method: c.method.name }));
   void numeric; void labShort; void certificateJsonPath; void CERT_SLUGS;
-  return { t, all, title, canonical, sentence, quality, jsonLd, metaTitle };
+  return { t, all, title, canonical, sentence, quality, jsonLd, metaTitle, std };
 }
 
 export async function buildCertificatesIndexPage(lang: CertLang) {
@@ -125,9 +142,11 @@ export async function buildOilPage(oil: Oil, lang: CertLang) {
     harvests.map(async (h) => {
       const cert = mine.filter((c) => c.harvest === h).sort((a, b) => (certificateDate(b) ?? "").localeCompare(certificateDate(a) ?? ""))[0];
       const page = await buildCertificatePage(cert, lang);
-      return { harvest: h, label: fillT(t.oil.tab, { h: harvestLong(h) }), anchor: harvestAnchor(h), cert, sentence: page.sentence, quality: page.quality, jsonLd: page.jsonLd };
+      return { harvest: h, label: fillT(t.oil.tab, { h: harvestKey(h) }), anchor: harvestAnchor(h), cert, sentence: page.sentence, quality: page.quality, jsonLd: page.jsonLd, std: page.std };
     }),
   );
+  // Every reading of this oil, by method, one column per harvest.
+  const readings = readingsByMethod(tabs.map((tb) => ({ harvest: tb.harvest, entry: tb.std?.entry ?? null })));
   const name = `ATTIMO ${OIL_NAMES[oil]}`;
   const canonical = `${SITE}${certHrefFor(lang, oil)}`;
   const jsonLd = [
@@ -142,7 +161,7 @@ export async function buildOilPage(oil: Oil, lang: CertLang) {
     },
   ];
   return {
-    t, all, tabs, canonical, jsonLd,
+    t, all, tabs, canonical, jsonLd, readings,
     metaTitle: fillT(t.oil.metaTitle, { name: OIL_NAMES[oil] }),
     metaDescription: fillT(t.oil.metaDescription, { name: OIL_NAMES[oil] }),
   };

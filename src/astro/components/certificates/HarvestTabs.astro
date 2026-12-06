@@ -8,7 +8,8 @@ const { nav, active, label, latest } = Astro.props as {
 };
 ---
 
-<div class="harvest-switch mb-10 flex flex-wrap gap-3" role="tablist" aria-label={label}>
+<!-- One segmented control, as on the Polyphenol Index. -->
+<div class="harvest-switch mb-10" role="tablist" aria-label={label}>
   {nav.map((tab, i) => (
     <a
       href={`#${tab.anchor}`}
@@ -16,16 +17,17 @@ const { nav, active, label, latest } = Astro.props as {
       aria-selected={tab.anchor === active ? "true" : "false"}
       aria-controls={tab.anchor}
       data-harvest-tab={tab.anchor}
-      style={`${btn} display:inline-flex; align-items:center; gap:.6rem;`}
     >
       {tab.label}
-      {i === 0 && nav.length > 1 && <span style={`font-family:${SG}; font-weight:500; font-size:.85rem; letter-spacing:0; text-transform:none;`}>{latest}</span>}
+      {i === 0 && nav.length > 1 && <span class="hs-latest">{latest}</span>}
     </a>
   ))}
 </div>
 
-<style define:vars={{ cream: CREAM, green: GREEN, accent: ACCENT }}>
-  .harvest-switch a { color: var(--cream); border: 1px solid rgba(255, 250, 234, .5); }
-  .harvest-switch a:hover { border-color: var(--cream); }
-  .harvest-switch a[aria-selected="true"] { background-color: var(--accent); color: var(--green); border-color: var(--accent); }
+<style>
+  .harvest-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid rgba(255, 250, 234, .22); background: rgba(16, 34, 27, .55); max-width: 100%; }
+  .harvest-switch a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 1rem; color: #FFFAEA; border: 1px solid transparent; }
+  .harvest-switch a:hover { border-color: rgba(255, 250, 234, .35); }
+  .harvest-switch a[aria-selected="true"] { background-color: #CDDB2D; color: #0E1C15; font-weight: 600; }
+  .hs-latest { margin-left: 8px; font-size: .85rem; font-weight: 400; opacity: .6; }
 </style>
