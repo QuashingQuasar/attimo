@@ -146,6 +146,13 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
   const OA = (q: BoardOil) => (q.oleacein === null ? null : `${til(q.compounds?.est)}${n(q.oleacein)}`);
   const place = (q: BoardOil) => q.sub.replace(" · ", " from ");
   const o = list[sel];
+  // The lineup orders and draws either by Index score (the ranking) or by total polyphenols.
+  const [order, setOrder] = useState<"score" | "total">("score");
+  const line = order === "score" ? list : [...list].sort((a, b) => b.total!.v - a.total!.v);
+  const lineAt = line.findIndex((x) => x.id === o?.id);
+  const lineStep = (d: number) => { const next = line[Math.min(line.length - 1, Math.max(0, lineAt + d))]; setSel(list.indexOf(next)); };
+  const linePct = (q: BoardOil) => (order === "score" ? q.score?.display ?? 0 : lvl(q.total!.v));
+  const lineTop = (q: BoardOil) => (order === "score" ? (q.score ? String(q.score.display) : "No score") : T(q));
 
   const Bottle = (q: BoardOil, h: number | string) => {
     const src = cut[q.id] ?? cut[q.slug];
@@ -154,9 +161,9 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
   };
 
   // The level: a column of light from the bottom of its box to the oil's total.
-  const Level = (q: BoardOil, opts: { delay?: number; dim?: boolean; radius?: number } = {}) => {
-    const { delay = 0, dim = false, radius = 0 } = opts;
-    return <div aria-hidden="true" className="ix-fill ix-lvl absolute left-0 right-0 bottom-0" style={{ height: `${lvl(q.total!.v)}%`, background: LIQUID, opacity: dim ? 0.42 : 1, borderRadius: `${radius}px ${radius}px 0 0`, animationDelay: `${delay}ms` }} />;
+  const Level = (q: BoardOil, opts: { delay?: number; dim?: boolean; radius?: number; pct?: number } = {}) => {
+    const { delay = 0, dim = false, radius = 0, pct = lvl(q.total!.v) } = opts;
+    return <div aria-hidden="true" className="ix-fill ix-lvl absolute left-0 right-0 bottom-0" style={{ height: `${pct}%`, background: LIQUID, opacity: dim ? 0.42 : 1, borderRadius: `${radius}px ${radius}px 0 0`, animationDelay: `${delay}ms` }} />;
   };
 
   const label: React.CSSProperties = { fontFamily: SG, fontSize: ".92rem", lineHeight: 1.4, color: SAGE };
@@ -328,36 +335,43 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
 
         {/* ── Lineup ── */}
         {view === "lineup" && (
-          <div className="mt-10">
+          <div className="mt-8">
+            <div className="flex flex-wrap items-center gap-2 mb-6" role="group" aria-label="Order the lineup by">
+              <span style={{ ...label, marginRight: 6 }}>Order by</span>
+              <button type="button" className="ix-btn" aria-pressed={order === "score"} onClick={() => setOrder("score")} style={{ ...btn(order === "score"), minHeight: 40, fontSize: ".92rem" }}>Index score</button>
+              <button type="button" className="ix-btn" aria-pressed={order === "total"} onClick={() => setOrder("total")} style={{ ...btn(order === "total"), minHeight: 40, fontSize: ".92rem" }}>Total polyphenols</button>
+            </div>
             <div ref={shelfRef} className="ix-scroll overflow-x-auto pb-2">
-              <div role="listbox" aria-label="Oils" style={{ minWidth: list.length * 88 }}
-                onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } }}>
+              <div role="listbox" aria-label="Oils" style={{ minWidth: line.length * 88 }}
+                onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); lineStep(1); } if (e.key === "ArrowLeft") { e.preventDefault(); lineStep(-1); } }}>
                 <div className="flex" style={{ height: "clamp(420px,50vw,540px)", borderBottom: `2px solid ${cr(0.4)}` }}>
-                  {list.map((q, i) => {
-                    const on = i === sel;
+                  {line.map((q, j) => {
+                    const i = list.indexOf(q), on = i === sel, pct = linePct(q);
                     return (
-                      <button key={q.id} type="button" data-i={i} role="option" aria-selected={on} tabIndex={on ? 0 : -1} className="ix-col relative flex-1 h-full" style={{ minWidth: 88 }} onClick={() => setSel(i)} aria-label={`${q.rank ? `${q.rank}. ` : ""}${q.brand} ${q.oil}, ${q.score ? `score ${q.score.display}, ` : "no score, "}${T(q)} mg/kg`}>
-                        <div className="absolute" style={{ left: "14%", right: "14%", top: 0, bottom: 0 }}>{Level(q, { delay: i * 45, dim: !on, radius: 14 })}</div>
-                        <span className="absolute left-0 right-0 text-center" style={{ bottom: `max(calc(${lvl(q.total!.v)}% + 8px), calc(clamp(128px,16vw,184px) + 14px))`, zIndex: 1, fontFamily: UDC, fontWeight: on ? 700 : 300, fontSize: on ? "1.45rem" : "1.1rem", letterSpacing: "-.02em", color: on ? LIME : CREAM, fontVariantNumeric: "tabular-nums", transition: "color .2s ease-out" }}>{T(q)}</span>
+                      <button key={q.id} type="button" data-i={i} role="option" aria-selected={on} tabIndex={on ? 0 : -1} className="ix-col relative flex-1 h-full" style={{ minWidth: 88 }} onClick={() => setSel(i)} aria-label={`${q.brand} ${q.oil}, ${q.score ? `score ${q.score.display}` : "no score"}, ${T(q)} mg/kg`}>
+                        <div className="absolute" style={{ left: "14%", right: "14%", top: 0, bottom: 0 }}>{pct > 0 && Level(q, { delay: j * 45, dim: !on, radius: 14, pct })}</div>
+                        <span className="absolute left-0 right-0 text-center" style={{ bottom: `max(calc(${pct}% + 8px), calc(clamp(128px,16vw,184px) + 14px))`, zIndex: 1, fontFamily: order === "score" ? SG : UDC, fontWeight: on ? 700 : order === "score" ? 500 : 300, fontSize: order === "score" && !q.score ? ".9rem" : on ? "1.45rem" : "1.1rem", letterSpacing: "-.02em", color: on ? LIME : CREAM, fontVariantNumeric: "tabular-nums", transition: "color .2s ease-out" }}>{lineTop(q)}</span>
                         <span className="absolute left-0 right-0 bottom-0 flex justify-center" style={{ paddingBottom: 6 }}>{Bottle(q, "clamp(128px,16vw,184px)")}</span>
                       </button>
                     );
                   })}
                 </div>
                 <div className="flex">
-                  {list.map((q, i) => (
-                    <button key={q.id} type="button" tabIndex={-1} onClick={() => setSel(i)} className="ix-col flex-1 text-center px-1 pt-3 pb-1" style={{ minWidth: 88 }}>
-                      <span className="block" style={{ fontFamily: SG, fontWeight: 700, fontSize: "1.1rem", color: i === sel ? LIME : SAGE, fontVariantNumeric: "tabular-nums" }}>{q.score?.display ?? "–"}</span>
-                      <span className="block mt-1" style={{ fontFamily: SG, fontSize: ".8rem", lineHeight: 1.25, color: i === sel ? CREAM : SAGE, overflowWrap: "anywhere", hyphens: "auto" }}>{q.brand}</span>
-                    </button>
-                  ))}
+                  {line.map((q) => {
+                    const i = list.indexOf(q);
+                    return (
+                      <button key={q.id} type="button" tabIndex={-1} onClick={() => setSel(i)} className="ix-col flex-1 text-center px-1 pt-3 pb-1" style={{ minWidth: 88 }}>
+                        <span className="block" style={{ fontFamily: SG, fontSize: ".85rem", lineHeight: 1.25, color: i === sel ? CREAM : SAGE, overflowWrap: "anywhere", hyphens: "auto" }}>{q.brand}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
             <div key={o.id} className="ix-in mt-8" style={{ borderRadius: 28, background: PANEL, border: `1px solid ${cr(0.1)}`, padding: "clamp(20px,3vw,40px)" }}>
               <div className="flex justify-end gap-2 mb-2">
-                <button type="button" className="ix-btn" onClick={() => step(-1)} disabled={sel === 0} aria-label="Previous oil" style={{ ...round, opacity: sel === 0 ? 0.35 : 1 }}>‹</button>
-                <button type="button" className="ix-btn" onClick={() => step(1)} disabled={sel === list.length - 1} aria-label="Next oil" style={{ ...round, opacity: sel === list.length - 1 ? 0.35 : 1 }}>›</button>
+                <button type="button" className="ix-btn" onClick={() => lineStep(-1)} disabled={lineAt <= 0} aria-label="Previous oil" style={{ ...round, opacity: lineAt <= 0 ? 0.35 : 1 }}>‹</button>
+                <button type="button" className="ix-btn" onClick={() => lineStep(1)} disabled={lineAt >= line.length - 1} aria-label="Next oil" style={{ ...round, opacity: lineAt >= line.length - 1 ? 0.35 : 1 }}>›</button>
               </div>
               <div className="ix-feat">
                 {Photo(o, sel, "clamp(300px,40vw,560px)")}
