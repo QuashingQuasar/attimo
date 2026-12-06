@@ -57,7 +57,7 @@ const CSS = `
 @media (hover:hover){.ix-card:hover{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.ix-card{transition:none}.ix-card:hover{transform:none}}
 .ix-feat{display:grid;grid-template-columns:1fr;gap:24px}
-@media (min-width:900px){.ix-feat{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px}}
+@media (min-width:900px){.ix-feat{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px;align-items:start}.ix-feat .ix-photo{position:sticky;top:96px}}
 .ix-srow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding-top:10px;border-top:1px solid rgba(255,250,234,.1)}
 .ix-swhy{grid-column:1/-1;margin-top:2px}
 .ix-facts{display:grid;grid-template-columns:1fr;gap:18px 32px}
@@ -269,7 +269,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
 
   // The chosen oil's bottle on its own, large and whole, with its rank.
   const Photo = (q: BoardOil, i: number, h: string) => (
-    <div className="relative overflow-hidden" style={{ height: "100%", minHeight: h, borderRadius: 22, background: bottleField(q.id, q.slug) }}>
+    <div className="ix-photo relative overflow-hidden" style={{ height: h, borderRadius: 22, background: bottleField(q.id, q.slug) }}>
       <span aria-hidden="true" className="absolute" style={{ left: "26%", right: "26%", bottom: 18, height: 16, borderRadius: "50%", background: "rgba(14,28,21,.28)", filter: "blur(8px)" }} />
       <span className="absolute left-0 right-0 flex justify-center" style={{ top: "9%", bottom: 22 }}>{Bottle(q, "100%")}</span>
       <span className="absolute flex items-baseline gap-1.5" style={{ left: 18, top: 14, fontFamily: SG, fontVariantNumeric: "tabular-nums" }}>
@@ -338,7 +338,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
                 <button type="button" className="ix-btn" onClick={() => step(1)} disabled={sel === list.length - 1} aria-label="Next oil" style={{ ...round, opacity: sel === list.length - 1 ? 0.35 : 1 }}>›</button>
               </div>
               <div className="ix-feat">
-                {Photo(o, sel, "clamp(340px,34vw,460px)")}
+                {Photo(o, sel, "clamp(380px,40vw,560px)")}
                 <div className="min-w-0">{Sheet(o, sel, { spotlight: true })}</div>
               </div>
             </div>
@@ -392,7 +392,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
                 // The open oil spans the full row right after its tile; dense flow lets the tiles that follow fill the rest of that row.
                 <li key={`open-${q.id}`} id={sheetId} role="none" hidden={!on} ref={on ? openRef : undefined} className="ix-in" style={{ gridColumn: "1 / -1", borderRadius: 28, background: PANEL, border: `1px solid ${cr(0.12)}`, padding: "clamp(16px,2.4vw,32px)" }}>
                   <div className="ix-feat">
-                    {Photo(q, i, "clamp(340px,34vw,460px)")}
+                    {Photo(q, i, "clamp(380px,40vw,560px)")}
                     <div className="min-w-0">{Sheet(q, i, { spotlight: true, close: () => setOpen(null) })}</div>
                   </div>
                 </li>
