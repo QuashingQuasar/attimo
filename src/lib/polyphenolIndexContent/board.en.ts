@@ -22,6 +22,18 @@ export const board = {
     fromMeasured: "measured by {method}",
     fromEstimated: "estimated from its {method} result",
     filling: "The {harvest} harvest has {n} lab reports so far.",
+    // The answer cards in the hero.
+    factMost: "Most polyphenols",
+    factTop: "Highest Index score",
+    factMeasured: "Measured by {method}",
+    factEstimated: "On IOC Method 2, estimated from its {method} result",
+    factOfFigures: "Of {n} oils with a lab figure",
+    factOfScored: "Of {n} oils with a public lab report",
+    subPoints: [
+      "The score adds up what each oil's public lab report proves: oleocanthal and oleacein, total polyphenols, freshness and the report itself.",
+      "Each harvest is ranked on its own.",
+      "Every figure links back to the producer's page or lab report.",
+    ],
     sub: "The score adds up what each oil's public lab report proves: oleocanthal and oleacein, total polyphenols, freshness and the report itself. Each harvest is ranked on its own. Every figure links back to the producer's page or lab report.",
     updated: "Updated {date}",
   },

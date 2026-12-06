@@ -114,6 +114,18 @@ export async function buildBoardPage() {
     if (!top) return first;
     return `${first} ${top.id === most.id ? fillT(c.hero.answerScoreSame, { score: top.score!.display }) : fillT(c.hero.answerScore, { oil: name(top), score: top.score!.display })}`;
   };
+  // The same answer as two facts, for the hero's answer cards.
+  const facts = (h: (typeof harvests)[number]) => {
+    const onScale = [...h.ranked, ...h.unscored];
+    if (!onScale.length) return null;
+    const most = [...onScale].sort((a, b) => b.std.total!.value - a.std.total!.value)[0], t = most.std.total!;
+    const top = h.ranked[0];
+    return {
+      harvest: h.key ?? "",
+      most: { oil: name(most), value: est(t), note: fillT(t.measured ? c.hero.factMeasured : c.hero.factEstimated, { method: mName(t.from) }), of: fillT(c.hero.factOfFigures, { n: onScale.length }) },
+      top: top ? { oil: name(top), score: top.score!.display, of: fillT(c.hero.factOfScored, { n: h.ranked.length }) } : null,
+    };
+  };
   const answer = topLine(lead);
   const fillingH = harvests.find((h) => h.key === INDEX_NEXT && h.key !== defaultHarvest);
   const filling = fillingH ? fillT(c.hero.filling, { harvest: fillingH.key!, n: fillingH.ranked.length + fillingH.unscored.length + fillingH.unranked.length }) : "";
@@ -169,7 +181,7 @@ export async function buildBoardPage() {
   // The same component renders all of them and moves between them in place.
   const hSlug = (h: string | null) => (h ? h.replace("/", "-") : "not-stated");
   const hName = (h: string | null) => (h ? `${h} harvest` : "harvest not stated");
-  type State = { path: string; harvest: string | null; oilId: string | null; title: string; h1: string; sentence: string; description: string; jsonLd: unknown[] };
+  type State = { path: string; harvest: string | null; oilId: string | null; title: string; h1: string; sentence: string; description: string; jsonLd: unknown[]; facts?: ReturnType<typeof facts> };
   const states: State[] = [];
   const list = (h: (typeof harvests)[number]) => ({
     "@context": "https://schema.org", "@type": "ItemList", name: `${c.hero.eyebrow}, ${hName(h.key)}, ranked by Index score`, url: `${canonical}/${hSlug(h.key)}`,
@@ -184,7 +196,7 @@ export async function buildBoardPage() {
   };
   for (const h of harvests) {
     const sentence = harvestSentence(h);
-    states.push({ path: hSlug(h.key), harvest: h.key, oilId: null, title: `Olive oils ranked by polyphenols, ${hName(h.key)} | Polyphenol Index`, h1: h.key ? `Olive oils ranked by polyphenols: ${h.key} harvest` : "Olive oils with a polyphenol figure and no stated harvest", sentence, description: sentence, jsonLd: [list(h)] });
+    states.push({ path: hSlug(h.key), harvest: h.key, oilId: null, title: `Olive oils ranked by polyphenols, ${hName(h.key)} | Polyphenol Index`, h1: h.key ? `Olive oils ranked by polyphenols: ${h.key} harvest` : "Olive oils with a polyphenol figure and no stated harvest", sentence, description: sentence, jsonLd: [list(h)], facts: facts(h) });
     for (const e of [...h.ranked, ...h.unscored, ...h.unranked]) {
       const t = e.std.total, cmp = e.std.compounds;
       const where = e.lab ? ` (${e.lab})` : "";
@@ -219,7 +231,7 @@ export async function buildBoardPage() {
     }
   }
   const dh = harvests.find((h) => h.key === defaultHarvest)!;
-  states.unshift({ path: "", harvest: defaultHarvest, oilId: null, title: c.meta.title, h1: c.hero.h1, sentence: `${answer} ${filling}`.trim(), description, jsonLd: [list(dh), ...stated.filter((h) => h !== dh && h.ranked.length > 0).map(list), ...jsonLd.filter((j) => (j as { "@type": string })["@type"] !== "ItemList")] });
+  states.unshift({ path: "", harvest: defaultHarvest, oilId: null, title: c.meta.title, h1: c.hero.h1, sentence: `${answer} ${filling}`.trim(), description, facts: facts(lead), jsonLd: [list(dh), ...stated.filter((h) => h !== dh && h.ranked.length > 0).map(list), ...jsonLd.filter((j) => (j as { "@type": string })["@type"] !== "ItemList")] });
 
   return { content: c, harvests, ranked, all, oils, defaultHarvest, nextHarvest: INDEX_NEXT, answer, filling, faq, canonical, description, jsonLd, states };
 }

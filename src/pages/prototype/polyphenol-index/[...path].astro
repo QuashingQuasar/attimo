@@ -111,7 +111,32 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
           </div>
           <p class="mt-10" style={`font-family:${SG}; font-size:.95rem; color:${SAGE};`}>{P.board.eyebrow}</p>
           <h1 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:${here.path === "" ? "clamp(2.3rem,5vw,4.6rem)" : "clamp(2rem,4.2vw,3.8rem)"}; line-height:.98; letter-spacing:-.04em; max-width:20ch; color:${PAPER};`}>{here.h1}</h1>
-          <p class="mt-6" style={`font-family:${SG}; font-size:clamp(1.05rem,1.3vw,1.25rem); line-height:1.55; max-width:64ch; color:${cr(0.8)};`}>{here.sentence}{here.path === "" ? ` ${c.hero.sub}` : ""}</p>
+          {here.facts ? (
+            <>
+              <!-- The answer as two facts: most polyphenols, highest Index score. -->
+              <dl class="ix-facts mt-8">
+                {[
+                  { label: c.hero.factMost, oil: here.facts.most.oil, fig: <>{here.facts.most.value}<i> mg/kg</i></>, notes: [here.facts.most.note, here.facts.most.of] },
+                  ...(here.facts.top ? [{ label: c.hero.factTop, oil: here.facts.top.oil, fig: <>{here.facts.top.score}<i class="ix-slash">/100</i></>, notes: [here.facts.top.of] }] : []),
+                ].map((f) => (
+                  <div class="ix-fact">
+                    <dt>{f.label}, {here.facts!.harvest}</dt>
+                    <dd class="ix-fact-oil">{f.oil}</dd>
+                    <dd class="ix-fact-fig">{f.fig}</dd>
+                    {f.notes.map((n) => <dd class="ix-fact-note">{n}</dd>)}
+                  </div>
+                ))}
+              </dl>
+              {here.path === "" && (
+                <ul class="ix-points mt-6">
+                  {c.hero.subPoints.map((t) => <li>{t}</li>)}
+                  {page.filling && <li>{page.filling}</li>}
+                </ul>
+              )}
+            </>
+          ) : (
+            <p class="mt-6" style={`font-family:${SG}; font-size:clamp(1.05rem,1.3vw,1.25rem); line-height:1.55; max-width:64ch; color:${cr(0.8)};`}>{here.sentence}</p>
+          )}
 
           <div class="mt-12">
             <IndexMocks client:load oils={page.oils} harvest={harvest} cut={cut} views={["gallery", "lineup", "duel"]} heading={false} base={BASE_PATH} initialOil={here.oilId} />
@@ -381,6 +406,20 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
   .ix-submit{transition:background-color .2s ease-out,border-color .2s ease-out}
   .ix-submit:hover{background-color:#FFFAEA!important;border-color:#FFFAEA!important}
   .ix-submit:focus-visible{outline:2px solid #FFFAEA;outline-offset:3px}
+  /* The hero answer: two fact cards, then how the ranking works as short points. */
+  .ix-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:12px;max-width:56rem;margin-bottom:0}
+  .ix-fact{border-radius:18px;padding:20px 24px;background:rgba(16,34,27,.55);border:1px solid rgba(255,250,234,.18)}
+  .ix-fact dt{font-family:'Space Grotesk',sans-serif;font-size:.9rem;color:#9BAA95}
+  .ix-fact dd{margin:0}
+  .ix-fact-oil{margin-top:12px!important;font-family:'UDC Working Man Sans',sans-serif;font-weight:700;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.1;letter-spacing:-.02em;color:#FFFAEA}
+  .ix-fact-fig{margin-top:4px!important;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1;letter-spacing:-.03em;color:#CDDB2D;font-variant-numeric:tabular-nums}
+  .ix-fact-fig i{font-style:normal;font-family:'Space Grotesk',sans-serif;font-size:.95rem;letter-spacing:0;color:rgba(255,250,234,.6);margin-left:4px}
+    .ix-fact-fig i.ix-slash{margin-left:1px}
+  .ix-fact-note{margin-top:10px!important;font-family:'Space Grotesk',sans-serif;font-size:.88rem;line-height:1.4;color:rgba(255,250,234,.62)}
+  .ix-fact-note+.ix-fact-note{margin-top:2px!important}
+  .ix-points{list-style:none;padding:0;display:grid;gap:6px}
+  .ix-points li{position:relative;padding-left:18px;font-family:'Space Grotesk',sans-serif;font-size:.98rem;line-height:1.5;color:rgba(255,250,234,.75)}
+  .ix-points li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:999px;background:#CDDB2D}
   /* The checks in a row, joined by a rule; the outcomes under them. */
   .ix-gates{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;border-top:2px solid #0E1C15}
   .ix-gate{position:relative;padding:22px 24px 4px 0}
