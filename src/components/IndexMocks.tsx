@@ -243,10 +243,10 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
           <div><dt style={label}>Lab method</dt><dd className="mt-1" style={body}>{q.method}</dd></div>
           <div><dt style={label}>Lab</dt><dd className="mt-1" style={body}>{q.lab ?? "Not named"}</dd></div>
           <div><dt style={label}>Lab report</dt><dd className="mt-1" style={body}>{report}</dd></div>
+          <div><dt style={label}>Producer</dt><dd className="mt-1" style={body}><a className="ix-link" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a></dd></div>
           <div><dt style={label}>Price</dt><dd className="mt-1" style={body}>{q.price ?? "Not listed"}{q.priceEur500 !== null && q.price && !q.price.includes("500") ? `, ${eur(q.priceEur500)} for 500 ml` : ""}</dd></div>
           <div><dt style={label}>Price per 100 mg of oleocanthal + oleacein</dt><dd className="mt-1" style={body}>{q.value !== null ? `${q.compounds?.est ? "~" : ""}${eur(q.value)}` : q.priceEur500 === null ? "No price listed" : "Not published"}</dd></div>
           <div><dt style={label}>Ships to</dt><dd className="mt-1" style={body}>{ships}</dd></div>
-          <div><dt style={label}>Producer</dt><dd className="mt-1" style={body}><a className="ix-link" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a></dd></div>
         </dl>
         {q.note && <p className="mt-6" style={{ ...label, fontSize: "1rem", lineHeight: 1.55, maxWidth: "68ch" }}>{q.note}</p>}
 
