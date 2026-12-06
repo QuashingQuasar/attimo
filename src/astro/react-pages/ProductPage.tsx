@@ -26,7 +26,7 @@ import { FormatSelector, type ProductFormat } from "@/components/FormatSelector"
 import { buildCoratina3LProduct, CORATINA_3L_VARIANT_ID, CORATINA_3L_IMAGE, CORATINA_3L_IMAGES, CORATINA_3L_HANDLE, CORATINA_3L_BOTTLE_EQUIVALENT } from "@/lib/coratina3L";
 import { NotifyMeForm } from "@/components/NotifyMeForm";
 import { StickyBuyBar } from "@/components/product/StickyBuyBar";
-import { PRODUCT_LOOKS } from "@/lib/oilColours";
+import { PRODUCT_LOOKS, type ProductLook } from "@/lib/oilColours";
 import type { PdpLab } from "@/lib/certificates/pdpLab";
 import { sizedImage } from "@/lib/merchImages";
 import { YouMightAlsoLike } from "@/components/YouMightAlsoLike";
@@ -56,9 +56,11 @@ interface ProductPageProps {
   mockProduct?: ShopifyProduct;
   /** Lab figures from a certificate on the Index standard (IOC Method 2); replaces the content file's lab numbers. */
   lab?: PdpLab;
+  /** Prototype only: a later harvest's bottle, badge and harvest date over the season look. */
+  season?: Partial<ProductLook>;
 }
 
-const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab }: ProductPageProps = {}) => {
+const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season }: ProductPageProps = {}) => {
   const params = useParams<{handle: string;}>();
   const handle = handleProp ?? params.handle;
   const t = getDict(locale).product;
@@ -204,7 +206,9 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   // Season-2 look, for the pages that opt in (src/lib/oilColours.ts): the oil's
   // faded field and dark ink carry the page's coloured surfaces; its accent
   // (the label's vivid print colour) is the text on ink and fills the buttons.
-  const look = handle ? PRODUCT_LOOKS[handle] : undefined;
+  const baseLook = handle ? PRODUCT_LOOKS[handle] : undefined;
+  // A harvest prototype overrides the season look: its bottle, badge and harvest date.
+  const look = baseLook && season ? { ...baseLook, ...season } : baseLook;
   const accent = look ? look.accent : content.buttonColor;
   const formTone = look ? { bg: look.field, text: look.ink, muted: `${look.ink}cc`, buttonBg: look.ink, buttonText: look.accent } : undefined;
   const mainVariantId = product?.node.variants.edges[0]?.node.id;

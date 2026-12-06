@@ -1,3 +1,4 @@
+import type { ProductLook } from "@/lib/oilColours";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import ProductPage from "./ProductPage";
@@ -32,9 +33,10 @@ interface Props {
   mockProduct?: ShopifyProduct;
   /** Lab figures from a certificate (IOC Method 2), replacing the content file's. */
   lab?: PdpLab;
+  season?: Partial<ProductLook>;
 }
 
-export default function ProductPageWrapper({ handle, initialProducts, initialSellingPlans, initialBlogPosts, locale, initialFormat, mockProduct, lab }: Props) {
+export default function ProductPageWrapper({ handle, initialProducts, initialSellingPlans, initialBlogPosts, locale, initialFormat, mockProduct, lab, season }: Props) {
   if (typeof globalThis !== "undefined") {
     (globalThis as any).__ASTRO_PARAMS__ = { handle };
   }
@@ -49,6 +51,7 @@ export default function ProductPageWrapper({ handle, initialProducts, initialSel
         initialFormat={initialFormat}
         mockProduct={mockProduct}
         lab={lab}
+        season={season}
       />
       <Sonner />
     </QueryClientProvider>
