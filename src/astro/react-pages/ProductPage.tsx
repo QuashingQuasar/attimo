@@ -27,6 +27,7 @@ import { buildCoratina3LProduct, CORATINA_3L_VARIANT_ID, CORATINA_3L_IMAGE, CORA
 import { NotifyMeForm } from "@/components/NotifyMeForm";
 import { StickyBuyBar } from "@/components/product/StickyBuyBar";
 import { PRODUCT_LOOKS } from "@/lib/oilColours";
+import type { PdpLab } from "@/lib/certificates/pdpLab";
 import { sizedImage } from "@/lib/merchImages";
 import { YouMightAlsoLike } from "@/components/YouMightAlsoLike";
 import { BlogSection } from "@/components/BlogSection";
@@ -53,9 +54,11 @@ interface ProductPageProps {
   initialFormat?: ProductFormat;
   /** Prototype only: a stand-in product for an oil not yet in Shopify. */
   mockProduct?: ShopifyProduct;
+  /** Lab figures from a certificate on the Index standard (IOC Method 2); replaces the content file's lab numbers. */
+  lab?: PdpLab;
 }
 
-const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct }: ProductPageProps = {}) => {
+const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab }: ProductPageProps = {}) => {
   const params = useParams<{handle: string;}>();
   const handle = handleProp ?? params.handle;
   const t = getDict(locale).product;
@@ -193,7 +196,11 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   }, [shopifyHandle, initialSellingPlans]);
 
   const product = mockProduct ?? products.find((p) => p.node.handle === shopifyHandle);
-  const content = getProductContent(handle, locale);
+  const baseContent = getProductContent(handle, locale);
+  // With certificate figures, every lab number on the page comes from them.
+  const content = lab
+    ? { ...baseContent, labTiles: lab.labTiles, labReportUrl: lab.labReportUrl, polyphenolValue: lab.polyphenolValue, labTrust: { ...baseContent.labTrust, values: lab.labTrustValues } }
+    : baseContent;
   // Season-2 look, for the pages that opt in (src/lib/oilColours.ts): the oil's
   // faded field and dark ink carry the page's coloured surfaces; its accent
   // (the label's vivid print colour) is the text on ink and fills the buttons.
@@ -272,7 +279,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
       picual: { title: "Attimo Picual Extra Virgin Olive Oil | 675mg/kg Polyphenols", description: "Single-variety Picual extra virgin olive oil from Andalusia. Early harvest, cold-pressed. 675mg/kg polyphenols — lab tested. 500ml.", image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Picual-v21.png?v=1773401549" }
     };
     const og = handle ? ogMap[handle] : undefined;
-    if (!og) return;
+    // Certificate figures: the server-rendered tags already carry them.
+    if (!og || lab) return;
     const titleEl = document.querySelector('meta[property="og:title"]');
     const descEl = document.querySelector('meta[property="og:description"]');
     const imgEl = document.querySelector('meta[property="og:image"]');
@@ -815,6 +823,15 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
               )}
               </div>
 
+              {/* The oil's place on the Polyphenol Index, one line. */}
+              {lab?.index && (
+                <a href={lab.index.href} className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-olive-dark hover:text-olive-medium transition-colors" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.9rem, 1.05vw, 1.063rem)' }}>
+                  <span className="text-olive-medium">Polyphenol Index</span>
+                  <span className="font-bold" style={{ fontSize: '1.2em' }}>{lab.index.score}<span className="font-normal text-olive-medium" style={{ fontSize: '.75em' }}>/100</span></span>
+                  <span className="underline underline-offset-4 decoration-olive-dark/30">Rank {lab.index.rank} of {lab.index.of} in the {lab.index.harvest} harvest</span>
+                </a>
+              )}
+
               {/* Lab Report Link */}
               <div className="flex flex-col md:flex-row md:flex-wrap md:items-center gap-2 md:gap-x-6 md:gap-y-2 [&>a]:whitespace-nowrap">
                 <a
@@ -886,7 +903,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         locale={locale} />
       
       <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} />
-      {content.polyphenolValue > 0 && <OilComparison columnHeading={content.polyphenolLabel} polyphenolDisplay={`${content.polyphenolValue} mg/kg`} locale={locale} />}
+      {content.polyphenolValue > 0 && <OilComparison columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
       <FAQ handle={handle} locale={locale} />
       <YouMightAlsoLike currentHandle={handle} accentColor={content.buttonColor} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />
 
