@@ -246,6 +246,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
           <div><dt style={label}>Lab</dt><dd className="mt-1" style={body}>{q.lab ?? "Not named"}</dd></div>
           <div><dt style={label}>Lab report</dt><dd className="mt-1" style={body}>{report}</dd></div>
           <div><dt style={label}>Price</dt><dd className="mt-1" style={body}>{q.price ?? "Not listed"}{q.priceEur500 !== null && q.price && !q.price.includes("500") ? `, ${eur(q.priceEur500)} for 500 ml` : ""}</dd></div>
+          <div><dt style={label}>Price per 100 mg of oleocanthal + oleacein</dt><dd className="mt-1" style={body}>{q.value !== null ? `${q.compounds?.est ? "~" : ""}${eur(q.value)}` : q.priceEur500 === null ? "No price listed" : "Not published"}</dd></div>
           <div><dt style={label}>Ships to</dt><dd className="mt-1" style={body}>{ships}</dd></div>
           <div><dt style={label}>Producer</dt><dd className="mt-1" style={body}><a className="ix-link" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a></dd></div>
         </dl>
@@ -411,6 +412,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
             { k: "Oleocanthal, mg/kg", av: a.oleocanthal, bv: b.oleocanthal, show: (q) => OC(q) ?? "–" },
             { k: "Oleacein, mg/kg", av: a.oleacein, bv: b.oleacein, show: (q) => OA(q) ?? "–" },
             { k: "Price for 500 ml", av: a.priceEur500, bv: b.priceEur500, show: (q) => (q.priceEur500 === null ? "–" : eur(q.priceEur500)), low: true },
+            { k: "Price per 100 mg of oleocanthal + oleacein", av: a.value, bv: b.value, show: (q) => (q.value === null ? "–" : `${q.compounds?.est ? "~" : ""}${eur(q.value)}`), low: true },
           ];
           const tank = (q: BoardOil, i: number, set: (v: number) => void, side: string) => (
             <div className="min-w-0">
