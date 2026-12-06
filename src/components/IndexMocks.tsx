@@ -74,7 +74,7 @@ const CSS = `
 .ix-cell[title]{cursor:help}
 .ix-tnote{font-family:'Space Grotesk',sans-serif;font-size:.82rem;line-height:1.35;color:#9BAA95}
 .ix-lines{display:grid;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:#FFFAEA}
-.ix-lines p{display:grid;grid-template-columns:4.8rem minmax(0,1fr);column-gap:8px}
+.ix-lines p{display:grid;grid-template-columns:6.2rem minmax(0,1fr);column-gap:8px}
 .ix-lines p > span:first-child{color:#9BAA95}
 .ix-duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a b" "m m";column-gap:16px;row-gap:32px;align-items:start}
 .ix-da{grid-area:a}.ix-db{grid-area:b}.ix-dm{grid-area:m}
@@ -236,7 +236,27 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
           </div>
         </div>
 
-        <div className="mt-5 flex items-end gap-3">
+        <div className="mt-6 flex flex-wrap items-end gap-x-10 gap-y-5">
+          <div>
+            <p style={label}>Total polyphenols, mg/kg</p>
+            <p className="mt-1">{Big(T(q), "clamp(3rem,5.4vw,4.6rem)", LIME)}</p>
+          </div>
+          <div>
+            <p style={label}>Oleocanthal, mg/kg</p>
+            <p className="mt-1">{Big(OC(q), "clamp(1.8rem,2.8vw,2.4rem)")}</p>
+          </div>
+          <div>
+            <p style={label}>Oleacein, mg/kg</p>
+            <p className="mt-1">{Big(OA(q), "clamp(1.8rem,2.8vw,2.4rem)")}</p>
+          </div>
+        </div>
+        <p className="mt-4" style={{ ...label, maxWidth: "62ch" }}>
+          {t.est
+            ? <>Estimated on IOC Method 2 from the {q.pTotal !== null ? `${n(q.pTotal)} mg/kg` : "figure"} its lab printed by {q.pTotalMethod}. Likely between {n(t.low)} and {n(t.high)}.</>
+            : <>Measured by {q.pTotalMethod}.</>}
+        </p>
+
+        <div className="mt-6 pt-6 flex items-end gap-3" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
           {s
             ? <><p style={{ fontFamily: SG, fontWeight: 700, fontSize: "clamp(2.6rem,4vw,3.4rem)", lineHeight: 0.9, letterSpacing: "-.04em", color: LIME, fontVariantNumeric: "tabular-nums" }}>{s.display}<span style={{ fontWeight: 400, fontSize: ".4em", letterSpacing: 0, color: SAGE }}>/100</span></p><p style={{ ...label, paddingBottom: 2 }}>Index score</p></>
             : <p style={{ ...label, fontSize: "1rem" }}>No Index score: no lab report is public for this oil and harvest.</p>}
@@ -250,6 +270,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
         </div>
 
         <div className="ix-lines mt-6 pt-5" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
+          <p><span>Lab method</span><span>{q.method}</span></p>
           <p><span>Lab</span><span>{q.lab ?? "Not named"} · {report}</span></p>
           <p><span>Price</span><span>{price}{q.value !== null && <> · {q.compounds?.est ? "~" : ""}{eur(q.value)} per 100 mg of oleocanthal + oleacein</>}</span></p>
           <p><span>Ships to</span><span>{ships} · <a className="ix-link" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a></span></p>
