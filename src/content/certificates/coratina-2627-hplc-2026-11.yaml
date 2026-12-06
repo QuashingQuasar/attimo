@@ -1,5 +1,5 @@
 # Transcribed from public/lab/Coratina2026.pdf (Chemiservice advance test
-# report 2634457, 23 pages, issued 2 December 2026). Every value as printed;
+# report 2634457, 23 pages, issued 2 December 2026, reissued with the ATTIMO sample description). Every value as printed;
 # nothing estimated. Chemistry on page 1, health-claim note on page 21.
 id: coratina-2627-hplc-2026-11
 oil: coratina
@@ -8,7 +8,7 @@ cultivar: Coratina
 origin: Puglia, Italy
 organic: true
 producer: null
-commissioned_by: Oilalà Srl, Gualdo Tadino (PG), Italy
+commissioned_by: null
 harvest: "26/27"
 
 certificate:
@@ -28,7 +28,7 @@ certificate:
   report_number: "2634457"
   lab_reference: null
   sample_reference: "Lot XS011-26506"
-  sample_description: Olio Extra Vergine di Oliva Fruttato Intenso 100% Italiano Monocultivar Coratina Bio, harvest 2026/2027 (information supplied by the client)
+  sample_description: Olio Extra Vergine di Oliva ATTIMO Coratina Bio, harvest 2026/2027 (information supplied by the client)
   sample_volume_ml: 250
   sample_date: null
   sample_received_date: "2026-11-20"
