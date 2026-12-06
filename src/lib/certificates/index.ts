@@ -91,10 +91,18 @@ export async function getCertificates(): Promise<Certificate[]> {
   return derived;
 }
 
-/** The most recent certificate per oil. */
+// The harvest the rest of the site quotes (homepage lab block, market guides,
+// methods pages). The certificate pages show every harvest; moving the site's
+// numbers to a new harvest is its own decision. null follows the newest.
+export const SITE_HARVEST: string | null = "25/26";
+
+/** The most recent certificate per oil, within SITE_HARVEST when set. */
 export async function getCertificateMap(): Promise<Partial<Record<Oil, Certificate>>> {
   const map: Partial<Record<Oil, Certificate>> = {};
-  for (const c of await getCertificates()) if (!map[c.oil]) map[c.oil] = c;
+  for (const c of await getCertificates()) {
+    if (SITE_HARVEST && c.harvest !== SITE_HARVEST) continue;
+    if (!map[c.oil]) map[c.oil] = c;
+  }
   return map;
 }
 
