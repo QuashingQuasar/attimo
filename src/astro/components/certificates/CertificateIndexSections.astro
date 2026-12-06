@@ -59,7 +59,6 @@ const groups = [
 
 // Freshness: the report's figures beside the legal limit and the Index points.
 const QK: Record<string, keyof typeof FRESHNESS> = { free_acidity: "acidity", peroxide_value: "peroxides", k232: "k232", k268_or_k270: "k268" };
-const allWithin = quality.length > 0 && quality.every((r) => r.within);
 
 const steps = [
   [t.detail.timeline.drawn, c.certificate.sample_date],
@@ -91,7 +90,7 @@ const totalSub = st.total
 const oc = st.oleocanthal, oa = st.oleacein;
 const pairSplit = oc && oa ? (oc.value / (oc.value + oa.value)) * 100 : null;
 const claim = typeof p.hydroxytyrosol_and_derivatives === "number" ? p.hydroxytyrosol_and_derivatives : null;
-const within = quality.filter((r) => r.within).length;
+const acid = quality.find((r) => r.key === "free_acidity") ?? null;
 const labLine = fillT(H.labLine, {
   lab: c.certificate.lab_name.replace(/ S\.r\.l\.$/, ""),
   place: c.certificate.lab_city ?? c.certificate.lab_country,
@@ -148,11 +147,11 @@ const comp = p.total ? [
           <dd class="ci-rs">{H.claimSub}</dd>
         </div>
       )}
-      {quality.length > 0 && (
+      {acid && (
         <div class="ci-r">
-          <dt>{H.fresh}</dt>
-          <dd class="ci-rv"><b>{within}</b><span>{fillT(H.freshOf, { n: quality.length })}</span></dd>
-          <dd class="ci-rs">{within === quality.length ? H.freshSub : H.freshSubOut}</dd>
+          <dt>{H.acidity}</dt>
+          <dd class="ci-rv"><b>{acid.value.toFixed(acid.decimals)}</b><span>%</span></dd>
+          <dd class="ci-rs">{fillT(H.aciditySub, { max: acid.max.toFixed(acid.decimals) })}</dd>
         </div>
       )}
     </dl>
@@ -201,7 +200,7 @@ const comp = p.total ? [
 <section class="ci-paper px-4 md:px-8 py-20 md:py-28">
   <div class="mx-auto" style="max-width:1240px;">
     <p class="ci-eb">{S.cert.compoundsEb}</p>
-    <h2 class="ci-h2">{fillT(t.detail.whatsIn.h2Many, { unit: p.unit })}</h2>
+    <h2 class="ci-h2">{S.cert.compoundsH2}</h2>
     <p class="ci-lead">{secondaryRows.length ? S.cert.compoundsLeadTwo : S.cert.compoundsLead}</p>
     {comp.length > 0 && (
       <figure class="ci-comp mt-10">
@@ -245,7 +244,7 @@ const comp = p.total ? [
 <section class="ci-paper px-4 md:px-8 pb-20 md:pb-28">
   <div class="mx-auto ci-rule" style="max-width:1240px;">
     <p class="ci-eb">{S.cert.qualityEb}</p>
-    <h2 class="ci-h2">{allWithin ? fillT(t.detail.quality.h2Within, { n: quality.length }) : t.detail.quality.h2Printed}</h2>
+    <h2 class="ci-h2">{S.cert.qualityH2}</h2>
     <p class="ci-lead">{S.cert.qualityLead}</p>
     <div class="overflow-x-auto mt-10">
       <table class="ci-tab">
@@ -303,7 +302,7 @@ const comp = p.total ? [
 <section class="ci-paper px-4 md:px-8 pb-20 md:pb-28">
   <div class="mx-auto ci-rule" style="max-width:1240px;">
     <p class="ci-eb">{t.detail.caveats.eyebrow}</p>
-    <h2 class="ci-h2">{t.detail.caveats.h2}</h2>
+    <h2 class="ci-h2">{S.cert.caveatsH2}</h2>
     <ul class="ci-dots ci-dots-l mt-10 list-none p-0">
       {t.detail.caveats.items.map((it) => <li><b>{fillT(it.title, { method: primaryMethod })}.</b> {it.text}</li>)}
     </ul>
@@ -315,8 +314,8 @@ const comp = p.total ? [
 <section class="ci-lime px-4 md:px-8 py-20 md:py-24">
   <div class="mx-auto" style="max-width:1240px;">
     <p class="ci-eb">{t.detail.efsa.eyebrow}</p>
-    <h2 class="ci-h2" style="max-width:24ch;">{t.detail.efsa.h2}</h2>
-    <p class="ci-lead">{fillT(t.detail.efsa.body, { v: p.hydroxytyrosol_and_derivatives })}</p>
+    <h2 class="ci-h2">{S.cert.efsaH2}</h2>
+    <p class="ci-lead">{fillT(S.cert.efsaBody, { v: p.hydroxytyrosol_and_derivatives })}</p>
   </div>
 </section>
 )}
@@ -347,8 +346,8 @@ const comp = p.total ? [
   .ci-rule{border-top:1px solid rgba(14,28,21,.16);padding-top:clamp(56px,7vw,96px)}
   .ci-eb-d{font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:#9BAA95}
   .ci-eb{font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:rgba(14,28,21,.6)}
-  .ci-h1{margin-top:12px;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2.3rem,5vw,4.6rem);line-height:.98;letter-spacing:-.04em;max-width:20ch;color:#FFFAEA}
-  .ci-h2{margin-top:12px;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2rem,4vw,3.4rem);line-height:1;letter-spacing:-.035em;max-width:22ch;color:#0E1C15}
+  .ci-h1{margin-top:12px;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2.1rem,4.2vw,4rem);line-height:.98;letter-spacing:-.04em;color:#FFFAEA}
+  .ci-h2{margin-top:12px;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2rem,4vw,3.4rem);line-height:1;letter-spacing:-.035em;color:#0E1C15}
   .ci-h2-d{font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.03em;color:#FFFAEA}
   .ci-h3{font-family:'UDC Working Man Sans',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em}
   .ci-lead{margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(14,28,21,.75)}
