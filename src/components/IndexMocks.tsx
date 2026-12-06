@@ -197,9 +197,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
             </div>
           ))}
         </dl>
-        <p className="mt-4" style={{ ...label, fontSize: ".88rem" }}>
-          Parts add up to {s.raw} of 100; the score is 50 plus half of that.{q.scoreInputs.proofAssumed ? " We have not yet read this certificate ourselves, so its report points are assumed." : ""} <a className="ix-link" href="#score">How the score works</a>
-        </p>
+        {q.scoreInputs.proofAssumed && <p className="mt-4" style={{ ...label, fontSize: ".88rem" }}>We have not yet read this certificate ourselves, so its report points are assumed.</p>}
       </div>
     );
   };
