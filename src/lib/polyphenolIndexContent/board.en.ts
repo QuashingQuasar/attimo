@@ -31,7 +31,6 @@ export const board = {
       { key: "proof", name: "Lab report", note: "An accredited test, with the harvest and lot printed on it" },
     ],
     points: "points",
-    scoreFoot: "The card shows 50 plus half the points, so an oil that proves nothing scores 50.",
     facts: [
       "Every polyphenol figure is stated on IOC Method 2, the International Olive Council's standard lab method",
       "A figure marked ~ is estimated from the method the lab used",
