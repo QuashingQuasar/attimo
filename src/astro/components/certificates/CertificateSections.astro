@@ -41,7 +41,9 @@ const proofRows = sc && e?.proof ? [
   { label: sc.proof.method2 ? S.score.proof.method2 : S.score.proof.noMethod2, pts: sc.proof.method2, of: PROOF_POINTS.method2 },
 ] : [];
 // This harvest's readings only: one row per method the lab used on it.
-const mine = readings.flatMap((row) => (row.cells[c.harvest] ? [{ row, cell: row.cells[c.harvest]! }] : []));
+// Every method this oil has been read with, in the same order on every tab;
+// a method not run on this harvest says so, with no figures from another harvest.
+const mine = readings.map((row) => ({ row, cell: row.cells[c.harvest] ?? null }));
 const MEAS = ["pair", "oleocanthal", "oleacein", "total"] as const;
 const fig = (f: Fig | null) => (f ? `${f.est ? "~" : ""}${n0(f.v)}` : "–");
 const indexHref = "/prototype/polyphenol-index";
@@ -189,7 +191,7 @@ const seriesPoints = c.series
   <div class="mx-auto" style="max-width:1240px;">
     <p class="cs-eb">{S.readings.eyebrow}</p>
     <h2 class="cs-h2">{S.readings.h2}</h2>
-    <p class="cs-lead">{mine.length > 1 ? S.readings.lead : S.readings.leadOne}</p>
+    <p class="cs-lead">{S.readings.lead}</p>
     <div class="overflow-x-auto mt-10">
       <table class="cs-rt">
         <thead>
@@ -199,16 +201,16 @@ const seriesPoints = c.series
           {mine.map(({ row, cell }) => (
             <tr>
               <th scope="row">{row.method === "std" ? S.readings.std : `${row.label}, ${S.readings.asPrinted.toLowerCase()}`}</th>
-              {MEAS.map((m) => {
+              {cell ? MEAS.map((m) => {
                 const f = cell[m];
                 return <td>{fig(f)}{f?.est && f.low !== null && <span class="cs-rng">{`${n0(f.low)} to ${n0(f.high!)}`}</span>}</td>;
-              })}
+              }) : <td colspan={MEAS.length} class="cs-nt">{S.readings.notTested}</td>}
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="cs-foot">{mine.some(({ cell }) => MEAS.some((m) => cell[m]?.est)) ? S.readings.note : S.readings.noteUnit}</p>
+    <p class="cs-foot">{mine.some(({ cell }) => MEAS.some((m) => cell?.[m]?.est)) ? S.readings.note : S.readings.noteUnit}</p>
   </div>
 </section>
 )}
