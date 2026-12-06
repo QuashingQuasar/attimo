@@ -27,11 +27,22 @@ availability: null
 note: A modest figure, published with a proper certificate. The document is real; the number is the number.
 also: null
 attimo_certificate: null
-# Score inputs, read from the public report (6 Dec 2026).
-quality: null
+# Score inputs, read on 6 Dec 2026 from Laboratorio Espejo, Sevilla (ENAC
+# 1388/LE2571, ISO/IEC 17025; IOC-recognised Type B): A-47836/25 (11/12/2025,
+# acidity, peroxides, K232, K270) and A-46697/25 (28/11/2025, biophenols by
+# IOC Doc. 29: 438 as tyrosol, oleocanthal 70, no oleacein). Both labelled
+# LS2655; no harvest stated. Whether the biophenol test is inside the ENAC
+# scope is not shown, so it counts as lab_only.
+quality:
+  acidity: 0.15
+  peroxides: 4.1
+  k232: 1.64
+  k268: 0.11
+  accredited: true
+  lab: "Laboratorio Espejo, Sevilla"
 proof:
-  polyphenol_accreditation: "none"
-  harvest_on_report: true
-  lot_on_report: null
-  assumed: true
+  polyphenol_accreditation: "lab_only"
+  harvest_on_report: false
+  lot_on_report: "LS2655"
+  assumed: false
 verified: "2026-09"
