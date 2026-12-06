@@ -22,10 +22,20 @@ export const board = {
     fromMeasured: "measured by {method}",
     fromEstimated: "estimated from its {method} result",
     filling: "The {harvest} harvest has {n} lab reports so far.",
-    subPoints: [
-      "The score adds up what each oil's public lab report proves: oleocanthal and oleacein, total polyphenols, freshness and the report itself.",
-      "Each harvest is ranked on its own.",
-      "Every figure links back to the producer's page or lab report.",
+    // The hero's score block: what the points are for, one row per part.
+    scoreHead: "The Index score adds up 100 points from each oil's public lab report",
+    scoreParts: [
+      { key: "pair", name: "Oleocanthal and oleacein", note: "The two most-researched polyphenols, each measured on its own" },
+      { key: "total", name: "Total polyphenols", note: "All polyphenols together, on IOC Method 2" },
+      { key: "freshness", name: "Freshness", note: "Four tests for oxidation, from an accredited lab" },
+      { key: "proof", name: "Lab report", note: "An accredited test, with the harvest and lot printed on it" },
+    ],
+    points: "points",
+    scoreFoot: "The card shows 50 plus half the points, so an oil that proves nothing scores 50.",
+    facts: [
+      "Every polyphenol figure is stated on IOC Method 2, the International Olive Council's standard lab method; a figure marked ~ is estimated from the method the lab used",
+      "Each harvest is ranked on its own",
+      "Every figure links to the producer's page or lab report",
     ],
     sub: "The score adds up what each oil's public lab report proves: oleocanthal and oleacein, total polyphenols, freshness and the report itself. Each harvest is ranked on its own. Every figure links back to the producer's page or lab report.",
     updated: "Updated {date}",
