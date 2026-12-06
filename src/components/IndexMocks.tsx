@@ -138,7 +138,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
     const path = o ? `${base}/${hs(harvest)}/${o.slug}` : `${base}/${hs(harvest)}`;
     if (location.pathname !== path) history.replaceState(null, "", path);
   }, [base, view, open, sel, harvest]);
-  const pickHarvest = (h: string) => { setHarvest(h); setSel(0); setOpen(null); setLeft(0); const l = oils.filter((o) => o.harvest === h && o.total); setRight(l.length > 1 ? 1 : 0); };
+  const pickHarvest = (h: string) => { setHarvest(h); window.dispatchEvent(new CustomEvent("ix:harvest", { detail: h })); setSel(0); setOpen(null); setLeft(0); const l = oils.filter((o) => o.harvest === h && o.total); setRight(l.length > 1 ? 1 : 0); };
   // Keep the chosen oil in sight when the shelf scrolls sideways on a phone.
   const shelfRef = useRef<HTMLDivElement>(null);
   useEffect(() => { const el = shelfRef.current?.querySelector<HTMLElement>(`[data-i="${sel}"]`); const box = shelfRef.current; if (!el || !box) return; const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.left < b.left || r.right > b.right) box.scrollBy({ left: r.left - b.left - (b.width - r.width) / 2, behavior: "smooth" }); }, [sel, view]);

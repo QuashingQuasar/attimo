@@ -13,14 +13,15 @@ export const pageCopy = {
   board: {
     eyebrow: "The Olive Oil Polyphenol Index",
     tableSummary: "All ranked oils as a table",
-    tableCols: ["Harvest", "#", "Oil", "Index score", "Total polyphenols, IOC Method 2", "Oleocanthal", "Oleacein", "As the lab printed", "Lab", "Report"],
+    tableCols: ["Harvest", "#", "Oil", "Index score", "Total polyphenols, IOC Method 2", "Oleocanthal", "Oleacein", "Figure as published", "Lab", "Report"],
     noScore: "No score: no public lab report",
     tableNote: "~ marks a figure estimated on IOC Method 2 from the lab's own method. Machine-readable copy at",
     licence: "CC BY 4.0.",
     viewable: "viewable", none: "none", pending: "being added",
     unrankedH2: "Listed without a rank",
-    unrankedLead: "{n} producers publish a polyphenol figure without a method the index can convert. Their figures appear here as printed.",
-    unrankedCols: ["Harvest", "Oil", "As the lab printed", "Why it has no rank", "Report"],
+    unrankedLead: "{n} from the {harvest} harvest publish a polyphenol figure the Index cannot rank. Each figure is shown as its source states it, and the source is linked.",
+    unrankedCols: ["Oil", "Stated figure", "Source", "Why it has no rank"],
+    sourceLab: "Lab report", sourceProducer: "Producer's claim, no lab report",
   },
   rules: {
     eyebrow: "How the index ranks oils",

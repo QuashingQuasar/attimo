@@ -53,7 +53,8 @@ const harvestKeys = [...new Set(ranked.map((o) => o.harvest!))].sort().reverse()
 const rankedBy = harvestKeys.map((h) => ({ h, list: ranked.filter((o) => o.harvest === h).sort(boardOrder) }));
 const scoreDate = new Date(`${SCORE_DATE}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const PARTS = (["pair", "total", "freshness", "proof"] as const).map((k) => ({ k, w: SCORE_WEIGHTS[k], ...P.score.parts[k] }));
-const unranked = page.oils.filter((o) => !o.harvest || !o.total);
+const unranked = page.oils.filter((o) => o.harvest && !o.total);
+const unrankedBy = [...new Set(unranked.map((o) => o.harvest!))].map((h) => ({ h, list: unranked.filter((o) => o.harvest === h) }));
 const why = (m: string) => (m === "Folin-Ciocalteu" ? "Folin-Ciocalteu cannot be converted" : m.startsWith("internal") ? "The lab's own method is not published" : !m || m === c.methodNotStated || m === "not stated" ? "No method stated" : "No estimate for this method yet");
 const reportCell = (o: (typeof page.oils)[number]) => (o.reportStatus === "viewable" ? "viewable" : o.reportStatus === "pending" ? P.board.pending : P.board.none);
 
@@ -168,28 +169,39 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
             </div>
           </details>
 
-          {unranked.length > 0 && (
-            <div class="mt-4 pt-10" style={`border-top:1px solid ${cr(0.16)};`}>
+          {/* Unranked oils, one block per harvest; only the harvest on screen shows.
+              Oils with no stated harvest fit no harvest tab, so they are left out. */}
+          {unrankedBy.map(({ h, list }) => (
+            <div data-ix-unranked={h} hidden={h !== harvest} class="mt-4 pt-10" style={`border-top:1px solid ${cr(0.16)};`}>
               <h2 style={`font-family:${UDC}; font-weight:300; font-size:clamp(1.6rem,2.6vw,2.2rem); letter-spacing:-.03em; color:${PAPER};`}>{P.board.unrankedH2}</h2>
-              <p class="mt-3" style={`font-family:${SG}; font-size:1rem; line-height:1.55; max-width:68ch; color:${cr(0.75)};`}>{fill(P.board.unrankedLead, { n: new Set(unranked.map((o) => o.brand)).size })}</p>
+              <p class="mt-3" style={`font-family:${SG}; font-size:1rem; line-height:1.55; max-width:68ch; color:${cr(0.75)};`}>{fill(P.board.unrankedLead, { n: list.length === 1 ? "1 oil" : `${list.length} oils`, harvest: h })}</p>
               <div class="overflow-x-auto mt-6">
                 <table class="w-full border-collapse" style={`font-family:${SG}; font-size:.9rem; min-width:760px;`}>
-                  <thead><tr>{P.board.unrankedCols.map((h) => <th class="text-left py-2 pr-5" style={`font-weight:600; border-bottom:1px solid ${cr(0.4)}; white-space:nowrap;`}>{h}</th>)}</tr></thead>
+                  <thead><tr>{P.board.unrankedCols.map((col) => <th class="text-left py-2 pr-5" style={`font-weight:600; border-bottom:1px solid ${cr(0.4)}; white-space:nowrap;`}>{col}</th>)}</tr></thead>
                   <tbody>
-                    {unranked.map((o) => (
-                      <tr style={`border-bottom:1px solid ${cr(0.1)};`}>
-                        <td class="py-2 pr-5" style="white-space:nowrap;">{o.harvest ?? "Not stated"}</td>
-                        <td class="py-2 pr-5"><a href={o.sourceUrl} class="underline" rel="nofollow noopener" target="_blank" style={`text-underline-offset:3px; color:${PAPER};`}>{o.brand} {o.oil}</a></td>
-                        <td class="py-2 pr-5" style="font-variant-numeric:tabular-nums;">{o.pTotal !== null ? `${n(o.pTotal)} mg/kg${o.pTotalMethod && o.pTotalMethod !== c.methodNotStated ? ` by ${o.pTotalMethod}` : ""}` : "–"}</td>
-                        <td class="py-2 pr-5">{o.harvest ? why(o.pTotalMethod) : "No harvest stated"}</td>
-                        <td class="py-2" style="white-space:nowrap;">{o.reportStatus === "viewable" ? <a href={o.reportHref} class="underline" rel="nofollow noopener" target="_blank" style={`color:${LIME};`}>{P.board.viewable}</a> : reportCell(o)}</td>
-                      </tr>
-                    ))}
+                    {list.map((o) => {
+                      const lab = o.reportStatus === "viewable";
+                      return (
+                        <tr style={`border-bottom:1px solid ${cr(0.1)};`}>
+                          <td class="py-2 pr-5"><a href={o.sourceUrl} class="underline" rel="nofollow noopener" target="_blank" style={`text-underline-offset:3px; color:${PAPER};`}>{o.brand} {o.oil}</a></td>
+                          <td class="py-2 pr-5" style="font-variant-numeric:tabular-nums;">{o.pTotal !== null ? `${n(o.pTotal)} mg/kg${o.pTotalMethod && o.pTotalMethod !== c.methodNotStated ? ` by ${o.pTotalMethod}` : ""}` : "–"}</td>
+                          <td class="py-2 pr-5"><a href={o.reportHref} class="underline" rel="nofollow noopener" target="_blank" style={`text-underline-offset:3px; color:${lab ? LIME : PAPER};`}>{lab ? P.board.sourceLab : P.board.sourceProducer}</a></td>
+                          <td class="py-2">{lab ? why(o.pTotalMethod) : "No lab report or method"}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
             </div>
-          )}
+          ))}
+          <script>
+            // The harvest switch is client-side; show the unranked block of the harvest on screen.
+            window.addEventListener("ix:harvest", (e) => {
+              const h = (e as CustomEvent<string>).detail;
+              document.querySelectorAll<HTMLElement>("[data-ix-unranked]").forEach((el) => { el.hidden = el.dataset.ixUnranked !== h; });
+            });
+          </script>
         </div>
       </section>
 
