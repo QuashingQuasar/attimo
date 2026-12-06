@@ -172,6 +172,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
   const label: React.CSSProperties = { fontFamily: SG, fontSize: ".92rem", lineHeight: 1.4, color: SAGE };
   const body: React.CSSProperties = { fontFamily: SG, fontSize: "1rem", lineHeight: 1.5, color: CREAM };
   const btn = (on: boolean): React.CSSProperties => ({ fontFamily: SG, fontSize: "1rem", fontWeight: 500, minHeight: 44, padding: "0 1.15rem", borderRadius: 999, border: `1px solid ${on ? CREAM : cr(0.22)}`, background: on ? CREAM : "transparent", color: on ? GROUND : CREAM, whiteSpace: "nowrap", flexShrink: 0 });
+  const seg = (on: boolean): React.CSSProperties => ({ ...btn(on), minHeight: 40, border: "1px solid transparent", background: on ? LIME : "transparent", color: on ? GROUND : CREAM, fontWeight: on ? 600 : 500 });
   const round: React.CSSProperties = { ...btn(false), width: 48, padding: 0, fontSize: "1.5rem", lineHeight: 1 };
   const Name = (q: BoardOil, size: string) => (
     <span style={{ fontFamily: UDC, fontSize: size, letterSpacing: "-.02em", lineHeight: 1.05, color: CREAM }}>
@@ -324,13 +325,15 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
             {list.length} oils with a published lab figure, ranked by Index score. A figure marked ~ is estimated on IOC Method 2 from the method its lab used.
           </p>
         </div> : (
-          <div className="ix-scroll flex gap-2 overflow-x-auto max-w-full" role="group" aria-label="Harvest">
+          // Harvests as one segmented control, so they read apart from the view pills on the right.
+          <div className="ix-scroll inline-flex gap-1 overflow-x-auto max-w-full" role="group" aria-label="Harvest" style={{ padding: 4, borderRadius: 999, border: `1px solid ${cr(0.22)}`, background: "rgba(16,34,27,.55)" }}>
             {harvests.map((h) => {
-              const inner = <>{h} harvest <span style={{ opacity: 0.6, marginLeft: 6 }}>{oils.filter((o) => o.harvest === h && o.total).length}</span></>;
+              const n = oils.filter((o) => o.harvest === h && o.total).length;
+              const inner = <>Harvest {h}<span style={{ fontSize: ".85rem", fontWeight: 400, opacity: 0.6, marginLeft: 8 }}>{n === 1 ? "1 oil" : `${n} oils`}</span></>;
               // With an address root each harvest pill is a link to that harvest's own page, so crawlers reach every harvest.
               return base
-                ? <a key={h} href={`${base}/${hs(h)}`} className="ix-btn inline-flex items-center" aria-current={harvest === h ? "page" : undefined} onClick={(e) => { e.preventDefault(); pickHarvest(h); }} style={btn(harvest === h)}>{inner}</a>
-                : <button key={h} type="button" className="ix-btn" aria-pressed={harvest === h} onClick={() => pickHarvest(h)} style={btn(harvest === h)}>{inner}</button>;
+                ? <a key={h} href={`${base}/${hs(h)}`} className="ix-btn inline-flex items-center" aria-current={harvest === h ? "page" : undefined} onClick={(e) => { e.preventDefault(); pickHarvest(h); }} style={seg(harvest === h)}>{inner}</a>
+                : <button key={h} type="button" className="ix-btn" aria-pressed={harvest === h} onClick={() => pickHarvest(h)} style={seg(harvest === h)}>{inner}</button>;
             })}
           </div>
         )}
