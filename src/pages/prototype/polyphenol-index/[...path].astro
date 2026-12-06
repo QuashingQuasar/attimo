@@ -48,6 +48,7 @@ const til = (est: boolean) => (est ? "~" : "");
 const hs = (h: string) => h.replace("/", "-");
 
 const harvest = here.harvest ?? page.defaultHarvest;
+const hereOil = here.oilId ? page.oils.find((o) => o.id === here.oilId) ?? null : null;
 const ranked = page.oils.filter((o) => o.harvest && o.total);
 const harvestKeys = [...new Set(ranked.map((o) => o.harvest!))].sort().reverse();
 const rankedBy = harvestKeys.map((h) => ({ h, list: ranked.filter((o) => o.harvest === h).sort(boardOrder) }));
@@ -134,8 +135,30 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
                 {here.path === "" && page.filling && <li>{page.filling}</li>}
               </ul>
             </section>
-          ) : (
-            <p class="mt-6" style={`font-family:${SG}; font-size:clamp(1.05rem,1.3vw,1.25rem); line-height:1.55; max-width:64ch; color:${cr(0.8)};`}>{here.sentence}</p>
+          ) : hereOil && (
+            <!-- One oil's page: its figures as four labelled facts. The full sentence stays in the meta description and JSON-LD. -->
+            <dl class="ix-of mt-8">
+              <div>
+                <dt>Index score</dt>
+                {hereOil.score ? <dd class="ix-of-v"><b>{hereOil.score.display}</b> <span>of 100</span></dd> : <dd class="ix-of-v"><b>–</b></dd>}
+                <dd>{hereOil.score && hereOil.rank ? `Rank ${hereOil.rank} of ${hereOil.of} in the ${hereOil.harvest} harvest` : "No score: no public lab report"}</dd>
+              </div>
+              <div>
+                <dt>Total polyphenols</dt>
+                <dd class="ix-of-v"><b>{hereOil.total ? `${til(hereOil.total.est)}${n(hereOil.total.v)}` : hereOil.pTotal !== null ? n(hereOil.pTotal) : "–"}</b> <span>mg/kg</span></dd>
+                <dd>{hereOil.total ? (hereOil.total.est ? `On IOC Method 2, estimated from ${n(hereOil.pTotal!)} mg/kg printed by ${hereOil.pTotalMethod}` : "Measured on IOC Method 2") : "Cannot be placed on IOC Method 2"}</dd>
+              </div>
+              <div>
+                <dt>Oleocanthal and oleacein</dt>
+                <dd class="ix-of-v"><b>{hereOil.compounds ? `${til(hereOil.compounds.est)}${n(hereOil.compounds.v)}` : "–"}</b> {hereOil.compounds && <span>mg/kg</span>}</dd>
+                <dd>{!hereOil.compounds ? "Not published" : hereOil.compounds.est ? "Estimated on IOC Method 2" : "As the lab report states it"}</dd>
+              </div>
+              <div>
+                <dt>Lab</dt>
+                <dd class="ix-of-lab">{hereOil.lab ?? "Not named"}</dd>
+                <dd>{hereOil.reportStatus === "viewable" ? <a href={hereOil.reportHref} class="underline" rel="nofollow noopener" target="_blank" style={`text-underline-offset:3px; color:${LIME};`}>Lab report</a> : "No public lab report"}</dd>
+              </div>
+            </dl>
           )}
 
           <div class="mt-12">
@@ -440,6 +463,13 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
     .ix-hp-name{margin-top:2px}
   }
   .ix-how-foot{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);color:rgba(255,250,234,.5)}
+  .ix-of{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:24px;margin:32px 0 0;padding-top:20px;border-top:1px solid rgba(255,250,234,.16)}
+  .ix-of div{display:grid;align-content:start;row-gap:6px}
+  .ix-of dt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(1.02rem,1.2vw,1.15rem);color:#FFFAEA}
+  .ix-of dd{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(255,250,234,.7)}
+  .ix-of .ix-of-v b{font-family:'UDC Working Man Sans',sans-serif;font-weight:700;font-size:2.2rem;letter-spacing:-.02em;color:#CDDB2D;font-variant-numeric:tabular-nums}
+  .ix-of .ix-of-v span{font-size:.95rem;color:rgba(255,250,234,.55)}
+  .ix-of .ix-of-lab{font-weight:600;color:#FFFAEA}
   .ix-points{list-style:none;padding:0;display:grid;gap:8px}
   .ix-points li{position:relative;padding-left:20px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(255,250,234,.75)}
   .ix-points li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:999px;background:#CDDB2D}

@@ -127,17 +127,9 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
   const compare = (i: number) => { setLeft(i); if (right === i) setRight(i === 0 ? 1 : 0); setView("duel"); };
   const first = useRef(true);
   useEffect(() => { if (open !== null && !first.current) openRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); first.current = false; }, [open]);
-  // Each oil has its own address: opening one moves the URL there, closing it returns to the harvest.
+  // The URL stays on the page the reader loaded: a refresh returns to that page.
+  // Each harvest and oil keeps its own address through ordinary links.
   const hs = (h: string) => h.replace("/", "-");
-  const synced = useRef(false);
-  useEffect(() => {
-    if (!base) return;
-    // The page loads at its own address; the URL only follows the reader's choices after that.
-    if (!synced.current) { synced.current = true; return; }
-    const o = view === "gallery" && open !== null ? list[open] : view === "lineup" ? list[sel] : null;
-    const path = o ? `${base}/${hs(harvest)}/${o.slug}` : `${base}/${hs(harvest)}`;
-    if (location.pathname !== path) history.replaceState(null, "", path);
-  }, [base, view, open, sel, harvest]);
   const pickHarvest = (h: string) => { setHarvest(h); window.dispatchEvent(new CustomEvent("ix:harvest", { detail: h })); setSel(0); setOpen(null); setLeft(0); const l = oils.filter((o) => o.harvest === h && o.total); setRight(l.length > 1 ? 1 : 0); };
   // Keep the chosen oil in sight when the shelf scrolls sideways on a phone.
   const shelfRef = useRef<HTMLDivElement>(null);
