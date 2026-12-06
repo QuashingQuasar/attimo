@@ -25,8 +25,8 @@ export const board = {
     // The hero's score block: what the points are for, one row per part.
     scoreHead: "The Index score adds up 100 points from each oil's public lab report",
     scoreParts: [
-      { key: "pair", name: "Oleocanthal and oleacein", note: "The two most-researched polyphenols, each measured on its own" },
-      { key: "total", name: "Total polyphenols", note: "All polyphenols together, on IOC Method 2" },
+      { key: "pair", name: "Oleocanthal and oleacein", note: "The two most-researched polyphenols, and the figure that compares best across lab methods" },
+      { key: "total", name: "Total polyphenols", note: "All polyphenols together. Totals vary more between lab methods, so they count less" },
       { key: "freshness", name: "Freshness", note: "Four tests for oxidation, from an accredited lab" },
       { key: "proof", name: "Lab report", note: "An accredited test, with the harvest and lot printed on it" },
     ],
