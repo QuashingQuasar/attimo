@@ -3,6 +3,7 @@ import type { BoardOil } from "./IndexGallery";
 import IndexDeck, { CardFront, FACE_CSS, cardId, boardOrder } from "./IndexDeck";
 import { FRESHNESS, FRESH_KEYS, SCORE_WEIGHTS, type FreshKey } from "@/lib/polyphenolScore";
 import { bottleField } from "@/lib/indexBottleFields";
+import { OilPhoto, OilSheet } from "./IndexSheet";
 
 // Four mockups of the Polyphenol Index on real data for one harvest, ranked on
 // the Index score (src/lib/polyphenolScore.ts). Every figure is stated on IOC
@@ -175,114 +176,14 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
     <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: v ? size : "1.1rem", lineHeight: 1, letterSpacing: "-.03em", color: v ? color : SAGE, fontVariantNumeric: "tabular-nums" }}>{v ?? "Not published"}</span>
   );
 
-  // One oil's panel: name and score, four tiles (the score's parts, each with the figures that earned it), then
-  // lab, price and shipping on three lines. Every figure appears once.
-  const FRESH_NAME: Record<FreshKey, string> = { acidity: "Acidity", peroxides: "Peroxides", k232: "K232", k268: "K268" };
-  const FRESH_DEC: Record<FreshKey, number> = { acidity: 2, peroxides: 1, k232: 2, k268: 3 };
-  const fmtFresh = (k: FreshKey, v: number) => v.toFixed(Math.max(FRESH_DEC[k], (String(v).split(".")[1] ?? "").length));
-  const ACCR: Record<number, string> = { 8: "The polyphenol test is inside the lab's accreditation", 4: "The lab is accredited, the polyphenol test is outside its scope", 0: "No accreditation stated or found" };
-  const pv = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
-  const Frac = (v: number, of: number) => <span className="ix-frac">{pv(v)}<i>/{of}</i></span>;
-  type Cell = { k: string; v: React.ReactNode; tip?: string; off?: boolean };
-  const Tile = ({ name, pts, cells, foot }: { name: string; pts: [number, number] | null; cells: Cell[]; foot?: string }) => (
-    <div className="ix-tile-s">
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="ix-tname">{name}</p>
-        {pts && <span style={{ fontSize: "1.15rem", fontWeight: 700 }}>{Frac(pts[0], pts[1])}</span>}
-      </div>
-      {pts && <div className="ix-meter" role="img" aria-label={`${pv(pts[0])} of ${pts[1]} points`}><span style={{ width: `${Math.max(0, Math.min(100, (pts[0] / pts[1]) * 100))}%` }} /></div>}
-      <dl className="ix-cells">
-        {cells.map((c) => (
-          <div key={c.k} className="ix-cell" title={c.tip} style={{ opacity: c.off ? 0.5 : 1 }}>
-            <dt>{c.k}</dt>
-            <dd>{c.v}{c.tip && <span className="dk-sr">. {c.tip}</span>}</dd>
-          </div>
-        ))}
-      </dl>
-      {foot && <p className="ix-tnote mt-2">{foot}</p>}
-    </div>
+  // One oil's panel (IndexSheet.tsx, shared with the certificate pages), with the board's buttons beside the name.
+  const Sheet = (q: BoardOil, i: number, actions: { spotlight?: boolean; close?: () => void } = {}) => (
+    <OilSheet q={q} actions={<>
+      {actions.spotlight && views.includes("spotlight") && <button type="button" className="ix-btn" onClick={() => go("spotlight", i)} style={{ ...btn(false), minHeight: 40, fontSize: ".9rem" }}>Spotlight</button>}
+      {views.includes("duel") && <button type="button" className="ix-btn" onClick={() => compare(i)} style={{ ...btn(false), minHeight: 40, fontSize: ".9rem" }}>Compare</button>}
+      {actions.close && <button type="button" className="ix-btn" onClick={actions.close} aria-label="Close" style={round}>×</button>}
+    </>} />
   );
-
-  const Sheet = (q: BoardOil, i: number, actions: { spotlight?: boolean; close?: () => void } = {}) => {
-    const t = q.total!, s = q.score;
-    const qi = q.scoreInputs.quality;
-    const hasFresh = !!qi && FRESH_KEYS.some((k) => qi[k] !== null);
-    const mg = (v: string | null) => (v ? <>{v}<i> mg/kg</i></> : <i>Not published</i>);
-    const pair: Cell[] = [{ k: "Oleocanthal", v: mg(OC(q)) }, { k: "Oleacein", v: mg(OA(q)) }];
-    const total: Cell[] = t.est
-      ? [{ k: "On IOC Method 2", v: mg(T(q)), tip: `Estimated from the lab's ${q.pTotalMethod} figure; likely between ${n(t.low)} and ${n(t.high)} mg/kg` }, { k: `Printed by ${q.pTotalMethod}`, v: mg(q.pTotal !== null ? n(q.pTotal) : null) }]
-      : [{ k: "Measured by", v: q.pTotalMethod }, { k: "Total", v: mg(T(q)) }];
-    const fresh: Cell[] = hasFresh
-      ? FRESH_KEYS.filter((k) => qi![k] !== null).map((k) => ({ k: FRESH_NAME[k], v: <>{fmtFresh(k, qi![k]!)} {s && <i>{pv(s.freshness[k].points)}/{FRESHNESS[k].points}</i>}</> }))
-      : [{ k: "Acidity, peroxides, K values", v: <i>Not published</i> }];
-    const p = s?.proof;
-    const proof: Cell[] = p ? [
-      { k: "Accreditation", v: Frac(p.accreditation, 8), tip: ACCR[p.accreditation], off: !p.accreditation },
-      { k: "Harvest", v: Frac(p.harvest, 3), tip: p.harvest ? "The report states the harvest" : "The report does not state the harvest", off: !p.harvest },
-      { k: "Lot", v: Frac(p.lot, 3), tip: p.lot ? `The report states the lot${q.scoreInputs.lot ? `: ${q.scoreInputs.lot}` : ""}` : "The report does not state a lot or tank", off: !p.lot },
-      { k: "IOC Method 2", v: Frac(p.method2, 6), tip: p.method2 ? "The total is measured on IOC Method 2" : "The total is converted to IOC Method 2 from another method", off: !p.method2 },
-    ] : [];
-    const report = q.reportStatus === "viewable" ? <a className="ix-link" href={q.reportHref} target="_blank" rel="noopener">lab report</a> : q.reportStatus === "pending" ? "report not yet published" : "no public report";
-    const ships = q.regions.length ? q.regions.map((r) => REGIONS[r] ?? r).join(", ") : q.availability ?? "not stated";
-    const price = q.priceEur500 !== null ? `${eur(q.priceEur500)} for 500 ml` : q.price ?? "Price not listed";
-    return (
-      <div>
-        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
-          <div className="min-w-0 flex-1" style={{ minWidth: "12rem" }}>
-            <p>{Name(q, "clamp(1.7rem,3vw,2.6rem)")}</p>
-            <p className="mt-1" style={{ ...label, fontSize: "1rem" }}>{place(q)}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            {actions.spotlight && views.includes("spotlight") && <button type="button" className="ix-btn" onClick={() => go("spotlight", i)} style={{ ...btn(false), minHeight: 40, fontSize: ".9rem" }}>Spotlight</button>}
-            {views.includes("duel") && <button type="button" className="ix-btn" onClick={() => compare(i)} style={{ ...btn(false), minHeight: 40, fontSize: ".9rem" }}>Compare</button>}
-            {actions.close && <button type="button" className="ix-btn" onClick={actions.close} aria-label="Close" style={round}>×</button>}
-          </div>
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-end gap-x-10 gap-y-5">
-          <div>
-            <p style={label}>Total polyphenols, mg/kg</p>
-            <p className="mt-1">{Big(T(q), "clamp(3rem,5.4vw,4.6rem)", LIME)}</p>
-          </div>
-          <div>
-            <p style={label}>Oleocanthal, mg/kg</p>
-            <p className="mt-1">{Big(OC(q), "clamp(1.8rem,2.8vw,2.4rem)")}</p>
-          </div>
-          <div>
-            <p style={label}>Oleacein, mg/kg</p>
-            <p className="mt-1">{Big(OA(q), "clamp(1.8rem,2.8vw,2.4rem)")}</p>
-          </div>
-        </div>
-        <p className="mt-4" style={{ ...label, maxWidth: "62ch" }}>
-          {t.est
-            ? <>Estimated on IOC Method 2 from the {q.pTotal !== null ? `${n(q.pTotal)} mg/kg` : "figure"} its lab printed by {q.pTotalMethod}. Likely between {n(t.low)} and {n(t.high)}.</>
-            : <>Measured by {q.pTotalMethod}.</>}
-        </p>
-
-        <div className="mt-6 pt-6 flex items-end gap-3" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
-          {s
-            ? <><p style={{ fontFamily: SG, fontWeight: 700, fontSize: "clamp(2.6rem,4vw,3.4rem)", lineHeight: 0.9, letterSpacing: "-.04em", color: LIME, fontVariantNumeric: "tabular-nums" }}>{s.display}<span style={{ fontWeight: 400, fontSize: ".4em", letterSpacing: 0, color: SAGE }}>/100</span></p><p style={{ ...label, paddingBottom: 2 }}>Index score</p></>
-            : <p style={{ ...label, fontSize: "1rem" }}>No Index score: no lab report is public for this oil and harvest.</p>}
-        </div>
-
-        <div className="ix-tiles mt-5">
-          <Tile name="Oleocanthal + oleacein" pts={s ? [s.parts.pair, SCORE_WEIGHTS.pair] : null} cells={pair} />
-          <Tile name="Total polyphenols" pts={s ? [s.parts.total, SCORE_WEIGHTS.total] : null} cells={total} />
-          {s && <Tile name="Freshness" pts={[s.parts.freshness, SCORE_WEIGHTS.freshness]} cells={fresh} foot={hasFresh && !qi!.accredited ? "Not from an accredited lab, so no points" : undefined} />}
-          {s && <Tile name="The report" pts={[s.parts.proof, SCORE_WEIGHTS.proof]} cells={proof} foot={q.scoreInputs.proofAssumed ? "Certificate not yet read by us; points assumed" : undefined} />}
-        </div>
-
-        <div className="ix-lines mt-6 pt-5" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
-          <p><span>Lab method</span><span>{q.method}</span></p>
-          <p><span>Lab</span><span>{q.lab ?? "Not named"} · {report}</span></p>
-          <p><span>Price</span><span>{price}{q.value !== null && <> · {q.compounds?.est ? "~" : ""}{eur(q.value)} per 100 mg of oleocanthal + oleacein</>}</span></p>
-          <p><span>Ships to</span><span>{ships} · <a className="ix-link" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a></span></p>
-          <p><span>Checked</span><span>{monthName(q.verified)}, against {q.brand}'s page{q.reportStatus === "viewable" ? " and lab report" : ""}</span></p>
-        </div>
-        {q.note && <p className="mt-5" style={{ ...label, fontSize: ".95rem", lineHeight: 1.55, maxWidth: "68ch" }}>{q.note}</p>}
-      </div>
-    );
-  };
 
   // A box filled to the oil's level, with its bottle standing in it.
   const Box = (q: BoardOil, i: number, h: string, delay = 0) => (
@@ -293,18 +194,8 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
     </div>
   );
 
-  // The chosen oil's bottle on its own, large and whole, with its rank.
-  const Photo = (q: BoardOil, i: number, h: string) => (
-    <div className="ix-photo relative overflow-hidden" style={{ height: h, borderRadius: 22, background: bottleField(q.id, q.slug) }}>
-      <span aria-hidden="true" className="absolute" style={{ left: "26%", right: "26%", bottom: 18, height: 16, borderRadius: "50%", background: "rgba(14,28,21,.28)", filter: "blur(8px)" }} />
-      <span className="absolute left-0 right-0 flex justify-center" style={{ top: "9%", bottom: 22 }}>{Bottle(q, "100%")}</span>
-      <span className="absolute flex items-baseline gap-1.5" style={{ left: 18, top: 14, fontFamily: SG, fontVariantNumeric: "tabular-nums" }}>
-        {q.score
-          ? <span aria-label={`Index score ${q.score.display}`} style={{ fontWeight: 700, fontSize: "2.6rem", lineHeight: 1, letterSpacing: "-.04em", color: LEAF }}>{q.score.display}</span>
-          : <span style={{ fontWeight: 600, fontSize: "1rem", color: LEAF }}>No score</span>}
-      </span>
-    </div>
-  );
+  // The chosen oil's bottle on its own, large and whole, with its score (IndexSheet.tsx).
+  const Photo = (q: BoardOil, _i: number, h: string) => <OilPhoto q={q} cut={cut} h={h} />;
 
   return (
     <div style={{ color: CREAM }}>

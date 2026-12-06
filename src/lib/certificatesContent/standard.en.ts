@@ -18,6 +18,17 @@ export const stdCopy = {
     report: "Report {no}",
   },
   indexLink: "See it on the Polyphenol Index",
+  indexHref: "/prototype/polyphenol-index",
+  cert: {
+    compoundsEb: "What's in it",
+    compoundsLead: "Every compound the report names, as the lab printed it. Bars are drawn against the total.",
+    compoundsLeadTwo: "Every compound the report names, as the lab printed it, one table per assay. Bars are drawn against the total.",
+    qualityEb: "Freshness",
+    qualityLead: "The five figures every extra virgin olive oil in the EU has to meet, with the legal limit and the points each one earns in the Index score.",
+    testedEb: "How it was tested",
+    secondary: "Second assay",
+    sample: "Sample",
+  },
   score: {
     eyebrow: "Index score",
     h2: "How this oil scores {d} of 100",

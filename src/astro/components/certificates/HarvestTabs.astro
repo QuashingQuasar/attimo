@@ -25,8 +25,9 @@ const { nav, active, label, latest } = Astro.props as {
 </div>
 
 <style>
-  .harvest-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid rgba(255, 250, 234, .22); background: rgba(16, 34, 27, .55); max-width: 100%; }
-  .harvest-switch a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 1rem; color: #FFFAEA; border: 1px solid transparent; }
+  .harvest-switch { display: inline-flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid rgba(255, 250, 234, .22); background: rgba(16, 34, 27, .55); max-width: 100%; }
+  .harvest-switch::-webkit-scrollbar { display: none; }
+  .harvest-switch a { flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 1rem; color: #FFFAEA; border: 1px solid transparent; }
   .harvest-switch a:hover { border-color: rgba(255, 250, 234, .35); }
   .harvest-switch a[aria-selected="true"] { background-color: #CDDB2D; color: #0E1C15; font-weight: 600; }
   .hs-latest { margin-left: 8px; font-size: .85rem; font-weight: 400; opacity: .6; }
