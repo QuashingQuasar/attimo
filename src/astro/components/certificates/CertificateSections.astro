@@ -40,7 +40,8 @@ const proofRows = sc && e?.proof ? [
   { label: e.proof.lot_on_report ? S.score.proof.lot : S.score.proof.noLot, pts: sc.proof.lot, of: PROOF_POINTS.lot },
   { label: sc.proof.method2 ? S.score.proof.method2 : S.score.proof.noMethod2, pts: sc.proof.method2, of: PROOF_POINTS.method2 },
 ] : [];
-const cols = readings.length ? Object.keys(readings[0].cells) : [];
+// This harvest's readings only: one row per method the lab used on it.
+const mine = readings.flatMap((row) => (row.cells[c.harvest] ? [{ row, cell: row.cells[c.harvest]! }] : []));
 const MEAS = ["pair", "oleocanthal", "oleacein", "total"] as const;
 const fig = (f: Fig | null) => (f ? `${f.est ? "~" : ""}${n0(f.v)}` : "–");
 const indexHref = "/prototype/polyphenol-index";
@@ -183,34 +184,31 @@ const seriesPoints = c.series
 </section>
 )}
 
-{readings.length > 0 && (
+{mine.length > 0 && (
 <section class="cs-paper cs-tint px-4 md:px-8 py-20 md:py-24">
   <div class="mx-auto" style="max-width:1240px;">
     <p class="cs-eb">{S.readings.eyebrow}</p>
     <h2 class="cs-h2">{S.readings.h2}</h2>
-    <p class="cs-lead">{S.readings.lead}</p>
+    <p class="cs-lead">{mine.length > 1 ? S.readings.lead : S.readings.leadOne}</p>
     <div class="overflow-x-auto mt-10">
       <table class="cs-rt">
         <thead>
-          <tr><th></th>{cols.map((h) => <th class={h === c.harvest ? "is-here" : ""}>{fillT(S.readings.harvest, { h: harvestKey(h) })}</th>)}</tr>
+          <tr><th>{S.readings.method}</th>{MEAS.map((m) => <th>{S.readings.measures[m]}</th>)}</tr>
         </thead>
-        {readings.map((row) => (
-          <tbody>
-            <tr class="cs-rt-m"><th colspan={cols.length + 1}>{row.method === "std" ? S.readings.std : `${row.label}, ${S.readings.asPrinted.toLowerCase()}`}</th></tr>
-            {MEAS.filter((m) => cols.some((h) => row.cells[h]?.[m])).map((m) => (
-              <tr>
-                <th scope="row">{S.readings.measures[m]}</th>
-                {cols.map((h) => {
-                  const f = row.cells[h]?.[m] ?? null;
-                  return <td class={h === c.harvest ? "is-here" : ""}>{row.cells[h] ? <>{fig(f)}{f?.est && f.low !== null && <span class="cs-rng">{` ${n0(f.low)} to ${n0(f.high!)}`}</span>}</> : <span class="cs-nt">{S.readings.notTested}</span>}</td>;
-                })}
-              </tr>
-            ))}
-          </tbody>
-        ))}
+        <tbody>
+          {mine.map(({ row, cell }) => (
+            <tr>
+              <th scope="row">{row.method === "std" ? S.readings.std : `${row.label}, ${S.readings.asPrinted.toLowerCase()}`}</th>
+              {MEAS.map((m) => {
+                const f = cell[m];
+                return <td>{fig(f)}{f?.est && f.low !== null && <span class="cs-rng">{`${n0(f.low)} to ${n0(f.high!)}`}</span>}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
       </table>
     </div>
-    <p class="cs-foot">{S.readings.note}</p>
+    <p class="cs-foot">{mine.some(({ cell }) => MEAS.some((m) => cell[m]?.est)) ? S.readings.note : S.readings.noteUnit}</p>
   </div>
 </section>
 )}
@@ -431,6 +429,6 @@ const seriesPoints = c.series
   .cs-rt td{font-variant-numeric:tabular-nums;font-weight:600}
   .cs-rt .is-here{background:rgba(205,219,45,.22)}
   .cs-rt-m th{padding-top:28px;font-weight:600;font-size:1.05rem;border-bottom:1px solid rgba(14,28,21,.4)}
-  .cs-rng{margin-left:8px;font-weight:400;font-size:.9rem;color:rgba(14,28,21,.55)}
+  .cs-rng{display:block;font-weight:400;font-size:.9rem;color:rgba(14,28,21,.55)}
   .cs-nt{font-weight:400;color:rgba(14,28,21,.45)}
 </style>
