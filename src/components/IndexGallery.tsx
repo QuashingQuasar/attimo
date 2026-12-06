@@ -24,6 +24,8 @@ export type BoardOil = {
   regions: string[]; availability: string | null; note: string;
   /** Rank in its harvest by Index score; null without a score. `of`: scored oils in the harvest. */
   rank: number | null; of: number;
+  /** Month the figures were last checked against the producer's own page, "2026-12". */
+  verified: string;
   score: import("@/lib/polyphenolScore").Score | null;
   /** Inputs shown beside the score's parts. */
   scoreInputs: { pair: number | null; quality: { acidity: number | null; peroxides: number | null; k232: number | null; k268: number | null; accredited: boolean; lab: string | null } | null; proofAssumed: boolean; lot: string | null };

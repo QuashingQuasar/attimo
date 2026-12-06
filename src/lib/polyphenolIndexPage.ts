@@ -57,7 +57,7 @@ export async function buildIndexPage(lang: keyof typeof INDEX_SLUGS) {
 import { getStandardIndex, METHOD_NAME, CONVERSION, type Est, type Reading, type StdEntry } from "./polyphenolStandard";
 import { board, type BoardContent } from "./polyphenolIndexContent/board.en";
 import { en as legacyEn } from "./polyphenolIndexContent/en";
-import { valueOf, num, INDEX_NEXT } from "./polyphenolIndex";
+import { valueOf, num, INDEX_NEXT, INDEX_MODIFIED } from "./polyphenolIndex";
 import type { BoardOil, Fig } from "@/components/IndexGallery";
 
 export async function buildBoardPage() {
@@ -90,6 +90,7 @@ export async function buildBoardPage() {
       regions: e.regions, availability: e.availability, note: c.entryNotes[e.id] ?? legacyEn.entryNotes[e.id] ?? e.note,
       rank: e.rank, of: harvests.find((h) => h.key === e.harvestKey)?.ranked.length ?? 0,
       score: e.score,
+      verified: e.verified,
       scoreInputs: { pair: e.pairShown, quality: e.quality as BoardOil["scoreInputs"]["quality"], proofAssumed: e.proof?.assumed ?? false, lot: e.proof?.lot_on_report ?? null },
     };
   };
@@ -105,9 +106,13 @@ export async function buildBoardPage() {
   const lead = harvests.find((h) => h.key === defaultHarvest)!;
   // The quotable answer: the top-scored oil of a harvest, its score and its total with how it was arrived at.
   const topLine = (h: (typeof harvests)[number]) => {
-    const top = h.ranked[0], t = top.std.total!;
+    const onScale = [...h.ranked, ...h.unscored];
+    const most = [...onScale].sort((a, b) => b.std.total!.value - a.std.total!.value)[0], t = most.std.total!;
     const from = fillT(t.measured ? c.hero.fromMeasured : c.hero.fromEstimated, { method: mName(t.from) });
-    return fillT(c.hero.answer, { harvest: h.key ?? "", oil: name(top), n: h.ranked.length, score: top.score!.display, v: about(t), from });
+    const first = fillT(c.hero.answer, { harvest: h.key ?? "", oil: name(most), n: onScale.length, v: about(t), from });
+    const top = h.ranked[0];
+    if (!top) return first;
+    return `${first} ${top.id === most.id ? fillT(c.hero.answerScoreSame, { score: top.score!.display }) : fillT(c.hero.answerScore, { oil: name(top), score: top.score!.display })}`;
   };
   const answer = topLine(lead);
   const fillingH = harvests.find((h) => h.key === INDEX_NEXT && h.key !== defaultHarvest);
@@ -142,6 +147,16 @@ export async function buildBoardPage() {
       name: "The Olive Oil Polyphenol Index",
       description,
       url: canonical,
+      dateModified: INDEX_MODIFIED,
+      temporalCoverage: (() => { const ys = stated.map((h) => Number(h.key!.slice(0, 4))); return `${Math.min(...ys)}-10/${Math.max(...ys) + 1}-09`; })(),
+      measurementTechnique: ["IOC Method 2 (COI/T.20/Doc. No 29/Rev. 2)", "NMR", "LC-MS/MS", "IOC Method 1"],
+      variableMeasured: [
+        { "@type": "PropertyValue", name: "Total polyphenols, on IOC Method 2", unitText: "mg/kg" },
+        { "@type": "PropertyValue", name: "Oleocanthal", unitText: "mg/kg" },
+        { "@type": "PropertyValue", name: "Oleacein", unitText: "mg/kg" },
+        { "@type": "PropertyValue", name: "Polyphenol Index score", minValue: 50, maxValue: 100 },
+        { "@type": "PropertyValue", name: "Free acidity, peroxide value, K232, K268" },
+      ],
       license: "https://creativecommons.org/licenses/by/4.0/",
       creator: { "@type": "Organization", name: "ATTIMO", url: SITE },
       distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE}${INDEX_JSON_PATH}` }],
@@ -157,7 +172,7 @@ export async function buildBoardPage() {
   type State = { path: string; harvest: string | null; oilId: string | null; title: string; h1: string; sentence: string; description: string; jsonLd: unknown[] };
   const states: State[] = [];
   const list = (h: (typeof harvests)[number]) => ({
-    "@context": "https://schema.org", "@type": "ItemList", name: `${c.hero.eyebrow}, ${hName(h.key)}`,
+    "@context": "https://schema.org", "@type": "ItemList", name: `${c.hero.eyebrow}, ${hName(h.key)}, ranked by Index score`, url: `${canonical}/${hSlug(h.key)}`,
     itemListOrder: "https://schema.org/ItemListOrderDescending", numberOfItems: h.ranked.length,
     itemListElement: h.ranked.map((e) => ({ "@type": "ListItem", position: e.rank, name: name(e), description: `Index score ${e.score!.display} of 100; ${est(e.std.total!)} mg/kg total polyphenols on IOC Method 2${e.std.total!.measured ? "" : ` (printed: ${e.std.total!.from.total} by ${mName(e.std.total!.from)})`}` })),
   });
@@ -204,7 +219,7 @@ export async function buildBoardPage() {
     }
   }
   const dh = harvests.find((h) => h.key === defaultHarvest)!;
-  states.unshift({ path: "", harvest: defaultHarvest, oilId: null, title: c.meta.title, h1: c.hero.h1, sentence: `${answer} ${filling}`.trim(), description, jsonLd: [list(dh), ...jsonLd.filter((j) => (j as { "@type": string })["@type"] !== "ItemList")] });
+  states.unshift({ path: "", harvest: defaultHarvest, oilId: null, title: c.meta.title, h1: c.hero.h1, sentence: `${answer} ${filling}`.trim(), description, jsonLd: [list(dh), ...stated.filter((h) => h !== dh && h.ranked.length > 0).map(list), ...jsonLd.filter((j) => (j as { "@type": string })["@type"] !== "ItemList")] });
 
   return { content: c, harvests, ranked, all, oils, defaultHarvest, nextHarvest: INDEX_NEXT, answer, filling, faq, canonical, description, jsonLd, states };
 }

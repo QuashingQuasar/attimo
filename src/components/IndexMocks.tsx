@@ -27,6 +27,9 @@ const LIQUID = "#4C8A3F";
 const PANEL = "#152D20";
 const REGIONS: Record<string, string> = { EU: "Europe", UK: "United Kingdom", US: "United States" };
 const n = (v: number) => Math.round(v).toLocaleString("en-US");
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "2026-12" → "December 2026". */
+const monthName = (ym: string) => { const m = /^(\d{4})-(\d{2})/.exec(ym); return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : ym; };
 // A cut-out's URL carries its pixel height (?h=, see indexCutouts.ts); draw it no taller than 1.5 pixels per CSS pixel so it stays sharp.
 const sharpHeight = (src: string) => { const m = /[?&]h=(\d+)/.exec(src); return m ? Math.round(Number(m[1]) / 1.5) : null; };
 const eur = (v: number) => (Math.abs(v - Math.round(v)) < 0.005 ? `€${Math.round(v)}` : `€${v.toFixed(2)}`);
@@ -233,7 +236,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
       <div>
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
           <div className="min-w-0 flex-1" style={{ minWidth: "12rem" }}>
-            <h2>{Name(q, "clamp(1.7rem,3vw,2.6rem)")}</h2>
+            <p>{Name(q, "clamp(1.7rem,3vw,2.6rem)")}</p>
             <p className="mt-1" style={{ ...label, fontSize: "1rem" }}>{place(q)}</p>
           </div>
           <div className="flex items-center gap-2">
@@ -281,6 +284,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
           <p><span>Lab</span><span>{q.lab ?? "Not named"} · {report}</span></p>
           <p><span>Price</span><span>{price}{q.value !== null && <> · {q.compounds?.est ? "~" : ""}{eur(q.value)} per 100 mg of oleocanthal + oleacein</>}</span></p>
           <p><span>Ships to</span><span>{ships} · <a className="ix-link" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a></span></p>
+          <p><span>Checked</span><span>{monthName(q.verified)}, against {q.brand}'s page{q.reportStatus === "viewable" ? " and lab report" : ""}</span></p>
         </div>
         {q.note && <p className="mt-5" style={{ ...label, fontSize: ".95rem", lineHeight: 1.55, maxWidth: "68ch" }}>{q.note}</p>}
       </div>
@@ -321,7 +325,13 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
           </p>
         </div> : (
           <div className="ix-scroll flex gap-2 overflow-x-auto max-w-full" role="group" aria-label="Harvest">
-            {harvests.map((h) => <button key={h} type="button" className="ix-btn" aria-pressed={harvest === h} onClick={() => pickHarvest(h)} style={btn(harvest === h)}>{h} harvest <span style={{ opacity: 0.6, marginLeft: 6 }}>{oils.filter((o) => o.harvest === h && o.total).length}</span></button>)}
+            {harvests.map((h) => {
+              const inner = <>{h} harvest <span style={{ opacity: 0.6, marginLeft: 6 }}>{oils.filter((o) => o.harvest === h && o.total).length}</span></>;
+              // With an address root each harvest pill is a link to that harvest's own page, so crawlers reach every harvest.
+              return base
+                ? <a key={h} href={`${base}/${hs(h)}`} className="ix-btn inline-flex items-center" aria-current={harvest === h ? "page" : undefined} onClick={(e) => { e.preventDefault(); pickHarvest(h); }} style={btn(harvest === h)}>{inner}</a>
+                : <button key={h} type="button" className="ix-btn" aria-pressed={harvest === h} onClick={() => pickHarvest(h)} style={btn(harvest === h)}>{inner}</button>;
+            })}
           </div>
         )}
         <div role="tablist" aria-label="View" className="ix-scroll flex gap-2 overflow-x-auto max-w-full">
@@ -329,6 +339,8 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
         </div>
       </div>
 
+      {/* The ranking's heading for the outline; the harvest pills already say it on screen. */}
+      {!heading && <h2 className="sr-only">{harvest} harvest: {list.filter((o) => o.score).length} olive oils ranked by Index score{list.some((o) => !o.score) ? `, ${list.filter((o) => !o.score).length} listed without a score` : ""}</h2>}
       <div key={view} className="ix-in">
         {/* ── Cards ── */}
         {view === "cards" && <div className="mt-10"><IndexDeck oils={oils} cut={cut} /></div>}

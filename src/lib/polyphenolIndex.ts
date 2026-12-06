@@ -45,6 +45,8 @@ export const updatedFor = (lang: string) =>
   ({ en: "December 2026", de: "Dezember 2026", fr: "décembre 2026", sv: "december 2026", da: "december 2026", nl: "december 2026" } as Record<string, string>)[lang] ?? "December 2026";
 export const INDEX_EDITION = "2025/26 harvest";
 export const INDEX_NEXT = "2026/27";
+/** Date of the latest change to the Index data (the Dataset's dateModified). */
+export const INDEX_MODIFIED = "2026-12-06";
 export const INDEX_UPDATE_NOTE = "Updated regularly as new results and harvests come in";
 
 export const num = (n: number) =>
