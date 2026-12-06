@@ -22,6 +22,11 @@ export type BoardOil = {
   harvestNote: string | null; reportHref: string; reportStatus: "viewable" | "none" | "pending"; sourceUrl: string;
   price: string | null; priceEur500: number | null; value: number | null; valuePrinted: number | null;
   regions: string[]; availability: string | null; note: string;
+  /** Rank in its harvest by Index score; null without a score. `of`: scored oils in the harvest. */
+  rank: number | null; of: number;
+  score: import("@/lib/polyphenolScore").Score | null;
+  /** Inputs shown beside the score's parts. */
+  scoreInputs: { pair: number | null; quality: { acidity: number | null; peroxides: number | null; k232: number | null; k268: number | null; accredited: boolean; lab: string | null } | null; proofAssumed: boolean; lot: string | null };
 };
 /** One address: a harvest, or one oil in a harvest. `path` is relative to the index root ("" = the root itself). */
 export type PageState = { path: string; harvest: string | null; oilId: string | null; title: string; h1: string; sentence: string };

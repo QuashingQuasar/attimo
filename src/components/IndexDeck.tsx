@@ -1,10 +1,16 @@
 import { useEffect, useRef } from "react";
 import type { BoardOil } from "./IndexGallery";
 import { bottleField } from "@/lib/indexBottleFields";
+import { scoreOrder } from "@/lib/polyphenolScore";
+
+/** Board order within a harvest: Index score, then total on IOC Method 2; oils without a score last. */
+export const boardOrder = (a: BoardOil, b: BoardOil) => scoreOrder({ score: a.score, total: a.total?.v ?? null }, { score: b.score, total: b.total?.v ?? null });
+/** "3 of 6", or "No score" for an oil without a public lab report. */
+export const rankText = (q: BoardOil) => (q.rank ? `${q.rank} of ${q.of}` : "No score");
 
 // The Polyphenol Index as a hand of cards: a cover-flow deck you flip through,
-// one card per oil, grouped by harvest (newest first, ranked on total
-// polyphenols within each harvest). The front shows the bottle standing in its
+// one card per oil, grouped by harvest (newest first, ranked on the Index
+// score within each harvest). The front shows the bottle standing in its
 // green level and the three figures; the back shows what the lab found, the
 // price and a line to cite. Port of the card-deck browser in
 // ~/brain/Startup-Agents/card-deck-ux-brief.md (Startup Agents site, Dec 2026).
@@ -44,6 +50,7 @@ export const FACE_CSS = `
 .dk-rank{position:absolute;left:14px;top:10px;z-index:2;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
 .dk-rank b{font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.04em;color:${LEAF}}
 .dk-rank span{font-size:.85rem;color:#5C6B57}
+.dk-rank .ns{font-size:1rem;font-weight:600;color:${LEAF}}
 .dk-hv{position:absolute;right:12px;top:14px;z-index:2;padding:4px 10px;border-radius:999px;border:1px solid rgba(14,28,21,.25);font-size:.8rem;color:${LEAF};font-variant-numeric:tabular-nums}
 .dk-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 8px 2px}
 .dk-name{margin:0;font-family:${UDC};font-size:1.55rem;line-height:1.05;letter-spacing:-.015em;color:${CREAM};text-wrap:balance;
@@ -265,8 +272,8 @@ export const oilHref = (q: BoardOil, base: string) => `${base}/${hSlug(q.harvest
 /** The front of an oil's card: photo with rank and harvest, name and origin, then the three figures as one
  *  definition list (label, value with unit, method), so the pairs read as pairs to any parser.
  *  `nameButton` turns the name into a button stretched over the card (Gallery tiles). */
-export function CardFront({ q, rank, of, harvest, cut, nameButton, children }: {
-  q: BoardOil; rank: number; of: number; harvest: string; cut: Record<string, string>;
+export function CardFront({ q, harvest, cut, nameButton, children }: {
+  q: BoardOil; harvest: string; cut: Record<string, string>;
   nameButton?: { onClick: () => void; expanded: boolean; controls: string }; children?: React.ReactNode;
 }) {
   const src = cut[q.id] ?? cut[q.slug];
@@ -278,8 +285,10 @@ export function CardFront({ q, rank, of, harvest, cut, nameButton, children }: {
   return (
     <div className="dk-face dk-front">
       <div className="dk-photo">
-        <p className="dk-rank"><b>{rank}</b><span>of {of}</span><span className="dk-sr">, {harvest} harvest</span></p>
-        <span className="dk-hv" aria-hidden="true">{harvest}</span>
+        <p className="dk-rank">{q.score
+          ? <><b><data value={String(q.score.display)}>{q.score.display}</data></b><span>Index score</span><span className="dk-sr">, rank {q.rank} of {q.of} in the {harvest} harvest</span></>
+          : <><span className="ns">No score</span><span className="dk-sr">, no public lab report, {harvest} harvest</span></>}</p>
+        <span className="dk-hv" aria-hidden="true">{q.rank ? `${q.rank} of ${q.of} · ` : ""}{harvest}</span>
         {src ? <img src={src} alt={`${q.brand} ${q.oil} bottle`} loading="lazy" draggable={false} /> : <span className="none" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} />}
       </div>
       <div className="dk-body">
@@ -305,31 +314,31 @@ export function CardFront({ q, rank, of, harvest, cut, nameButton, children }: {
 }
 
 /** One sentence that states the card on its own: what an assistant would quote. Shown on the back and copied by Copy citation. */
-export const summary = (q: BoardOil, rank: number, of: number) =>
-  `${q.brand} ${q.oil} holds ${q.total!.est ? "about " : ""}${n(q.total!.v)} mg/kg of total polyphenols on IOC Method 2${q.total!.est ? `, estimated from ${q.pTotalMethod}` : ""}. It ranks ${rank} of ${of} in the ${q.harvest} harvest of the Polyphenol Index.`;
+export const summary = (q: BoardOil) =>
+  `${q.brand} ${q.oil} holds ${q.total!.est ? "about " : ""}${n(q.total!.v)} mg/kg of total polyphenols on IOC Method 2${q.total!.est ? `, estimated from ${q.pTotalMethod}` : ""}. ${q.score ? `Its Polyphenol Index score is ${q.score.display} of 100, rank ${q.rank} of ${q.of} in the ${q.harvest} harvest.` : `It has no Polyphenol Index score because no lab report is public.`}`;
 
-type Card = { q: BoardOil; rank: number; group: number; scale: number };
+type Card = { q: BoardOil; rank: number | null; group: number; scale: number };
 
 export default function IndexDeck({ oils, cut, basePath = "/prototype/polyphenol-index", origin = "https://attimo-oil.com" }: { oils: BoardOil[]; cut: Record<string, string>; basePath?: string; origin?: string }) {
   // Groups: one per harvest with a ranked oil, newest first.
   const keys = [...new Set(oils.filter((o) => o.harvest && o.total).map((o) => o.harvest!))].sort().reverse();
   const groups = keys.map((h, g) => {
-    const list = oils.filter((o) => o.harvest === h && o.total).sort((a, b) => b.total!.v - a.total!.v);
+    const list = oils.filter((o) => o.harvest === h && o.total).sort(boardOrder);
     const scale = Math.ceil((Math.max(...list.map((o) => o.total!.v)) * 1.08) / 100) * 100;
     return { key: h, colour: GROUP_COLOURS[g % GROUP_COLOURS.length], list, scale };
   });
-  const deck: Card[] = groups.flatMap((G, g) => G.list.map((q, i) => ({ q, rank: i + 1, group: g, scale: G.scale })));
+  const deck: Card[] = groups.flatMap((G, g) => G.list.map((q) => ({ q, rank: q.rank, group: g, scale: G.scale })));
 
   // Structured data: one ranked list per harvest, each oil a Product whose figures are PropertyValues with unit and method.
   const jsonLd = groups.map((G) => ({
-    "@context": "https://schema.org", "@type": "ItemList", name: `Olive oils ranked by total polyphenols, ${G.key} harvest`,
-    itemListOrder: "https://schema.org/ItemListOrderDescending", numberOfItems: G.list.length,
-    itemListElement: G.list.map((q, i) => ({
-      "@type": "ListItem", position: i + 1, url: `${origin}${oilHref(q, basePath)}`,
+    "@context": "https://schema.org", "@type": "ItemList", name: `Olive oils ranked by Polyphenol Index score, ${G.key} harvest`,
+    itemListOrder: "https://schema.org/ItemListOrderDescending", numberOfItems: G.list.filter((q) => q.rank).length,
+    itemListElement: G.list.filter((q) => q.rank).map((q) => ({
+      "@type": "ListItem", position: q.rank, url: `${origin}${oilHref(q, basePath)}`,
       item: {
         "@type": "Product", name: `${q.brand} ${q.oil}`, brand: { "@type": "Brand", name: q.brand }, category: "Extra virgin olive oil",
         ...(cut[q.id] ?? cut[q.slug] ? { image: `${origin}${cut[q.id] ?? cut[q.slug]}` } : {}),
-        countryOfOrigin: q.country, description: summary(q, i + 1, G.list.length),
+        countryOfOrigin: q.country, description: summary(q),
         additionalProperty: [
           { "@type": "PropertyValue", name: "Total polyphenols, on IOC Method 2", value: q.total!.v, unitText: "mg/kg", ...(q.total!.est ? { minValue: q.total!.low, maxValue: q.total!.high, measurementTechnique: `Estimated from ${q.pTotalMethod}` } : { measurementTechnique: q.pTotalMethod }) },
           ...(q.oleocanthal !== null ? [{ "@type": "PropertyValue", name: "Oleocanthal", value: q.oleocanthal, unitText: "mg/kg" }] : []),
@@ -396,7 +405,7 @@ export default function IndexDeck({ oils, cut, basePath = "/prototype/polyphenol
     function readout() {
       const c = deck[S.pos], G = groups[c.group];
       stage.style.setProperty("--glow", G.colour);
-      where.innerHTML = `<b style="color:${G.colour}">${G.key} harvest</b>, ${c.rank} / ${G.list.length}`;
+      where.innerHTML = `<b style="color:${G.colour}">${G.key} harvest</b>, ${c.rank ? `${c.rank} / ${c.q.of}` : "no score"}`;
       tabs.forEach((t, g) => { if (g === c.group) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
       segs.forEach((b, k) => { if (k === S.pos) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
       const t = tabs[c.group], bar = t?.parentElement;
@@ -620,15 +629,15 @@ export default function IndexDeck({ oils, cut, basePath = "/prototype/polyphenol
     const G = groups[group], t = q.total!;
     const ships = q.regions.length ? `Ships to ${q.regions.map((r) => REGIONS[r] ?? r).join(", ")}` : q.availability ?? "Shipping not stated";
     const listed = q.price && q.priceEur500 !== null && !q.price.includes("500") ? q.price : null;
-    const cite = summary(q, rank, G.list.length);
+    const cite = summary(q);
     const report = q.reportStatus === "viewable"
       ? <a className="dk-link" href={q.reportHref} target="_blank" rel="noopener">Open the PDF</a>
       : q.reportStatus === "pending" ? "Not yet published" : "Not published";
     return (
       <div className="dk-face dk-back">
-        <p className="dk-bh"><b>{rank}</b>{q.brand} {q.oil}</p>
+        <p className="dk-bh"><b>{q.score?.display ?? "–"}</b>{q.brand} {q.oil}</p>
 
-        <p className="dk-sum">{q.brand} {q.oil} holds <b>{total(q)} mg/kg</b> of total polyphenols on IOC Method 2. It ranks {rank} of {G.list.length} in the {G.key} harvest.</p>
+        <p className="dk-sum">{q.brand} {q.oil} holds <b>{total(q)} mg/kg</b> of total polyphenols on IOC Method 2. {q.score ? <>Index score <b>{q.score.display}</b>: oleocanthal and oleacein {q.score.parts.pair} of 45, total {q.score.parts.total} of 15, freshness {q.score.parts.freshness} of 20, report {q.score.parts.proof} of 20. Rank {rank} of {q.of} in the {G.key} harvest.</> : <>No score: no public lab report.</>}</p>
         <dl className="dk-path">
           {t.est ? (
             <>
@@ -643,7 +652,7 @@ export default function IndexDeck({ oils, cut, basePath = "/prototype/polyphenol
           ) : (
             <div className="dk-step on">
               <dt className="k">The lab printed, by IOC Method 2</dt><dd className="v"><data value={String(t.v)}>{total(q)}</data><small>mg/kg</small></dd>
-              <dd className="dk-note">Measured on the Index standard, so it ranks as printed</dd>
+              <dd className="dk-note">Measured on the Index standard, so it counts as printed</dd>
             </div>
           )}
         </dl>
@@ -683,12 +692,12 @@ export default function IndexDeck({ oils, cut, basePath = "/prototype/polyphenol
         <div className="dk-deck">
           {groups.map((G, g) => (
             <section key={G.key} className="dk-group" aria-labelledby={`dk-h-${hSlug(G.key)}`}>
-              <h2 id={`dk-h-${hSlug(G.key)}`} className="dk-sr">Olive oils ranked by total polyphenols, {G.key} harvest</h2>
+              <h2 id={`dk-h-${hSlug(G.key)}`} className="dk-sr">Olive oils ranked by Polyphenol Index score, {G.key} harvest</h2>
               <ol className="dk-list">
                 {deck.filter((c) => c.group === g).map((c) => (
                   <li key={c.q.id} id={cardId(c.q)} className={`dk-card${c.q.reportStatus === "viewable" ? "" : " soon"}`} style={{ ["--rc" as string]: G.colour, ["--field" as string]: bottleField(c.q.id, c.q.slug) }}>
                     <article className="dk-tilt" aria-labelledby={`${cardId(c.q)}-n`}>
-                      <div className="dk-inner"><CardFront q={c.q} rank={c.rank} of={G.list.length} harvest={G.key} cut={cut}>
+                      <div className="dk-inner"><CardFront q={c.q} harvest={G.key} cut={cut}>
                           <span className="dk-glare" aria-hidden="true" />
                           <button type="button" className="dk-ear" aria-label={`Turn over: lab details for ${c.q.brand} ${c.q.oil}`}><span className="dk-under" aria-hidden="true"><i>Lab details</i></span><span className="dk-flap" aria-hidden="true"><span className="dk-ico">{TURN_ICON}</span></span></button>
                         </CardFront>{Back(c)}</div>
@@ -706,7 +715,7 @@ export default function IndexDeck({ oils, cut, basePath = "/prototype/polyphenol
         <p className="dk-where" aria-live="polite" />
         <div className="dk-segs" aria-label="Every card in the deck">
           {deck.map((c) => (
-            <button key={c.q.id} type="button" className={`dk-seg${c.q.reportStatus === "viewable" ? "" : " soon"}`} style={{ ["--rc" as string]: groups[c.group].colour }} aria-label={`${c.rank}. ${c.q.brand} ${c.q.oil}, ${groups[c.group].key}`} />
+            <button key={c.q.id} type="button" className={`dk-seg${c.q.reportStatus === "viewable" ? "" : " soon"}`} style={{ ["--rc" as string]: groups[c.group].colour }} aria-label={`${c.rank ? `${c.rank}. ` : ""}${c.q.brand} ${c.q.oil}, ${groups[c.group].key}`} />
           ))}
         </div>
         <p className="dk-keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd><span>flip</span><kbd>Space</kbd><span>turn over</span></p>

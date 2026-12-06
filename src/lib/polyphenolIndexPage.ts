@@ -88,6 +88,9 @@ export async function buildBoardPage() {
       harvestNote: e.harvest_note, reportHref: e.reportHref, reportStatus: e.report.status, sourceUrl: e.source_url,
       price: e.price, priceEur500: e.price_eur_500ml, value: e.value_per_100mg, valuePrinted: valueOf({ ...e, compounds: cr?.compounds ?? null }).value_per_100mg,
       regions: e.regions, availability: e.availability, note: c.entryNotes[e.id] ?? legacyEn.entryNotes[e.id] ?? e.note,
+      rank: e.rank, of: harvests.find((h) => h.key === e.harvestKey)?.ranked.length ?? 0,
+      score: e.score,
+      scoreInputs: { pair: e.pairShown, quality: e.quality as BoardOil["scoreInputs"]["quality"], proofAssumed: e.proof?.assumed ?? false, lot: e.proof?.lot_on_report ?? null },
     };
   };
   const oils = all.map(toOil);
@@ -100,15 +103,21 @@ export async function buildBoardPage() {
   const name = (e: StdEntry) => `${e.brand} ${e.oil}`;
   const fillT = (t: string, vars: Record<string, string | number>) => Object.entries(vars).reduce((acc, [k, v]) => acc.split(`{${k}}`).join(String(v)), t);
   const lead = harvests.find((h) => h.key === defaultHarvest)!;
-  const top = lead.ranked[0];
-  const answer = fillT(top.lab ? c.hero.answer : c.hero.answerNoLab, { harvest: defaultHarvest, oil: name(top), n: lead.ranked.length, v: about(top.std.total!), method: mName(top.std.total!.from), lab: top.lab ?? "" });
+  // The quotable answer: the top-scored oil of a harvest, its score and its total with how it was arrived at.
+  const topLine = (h: (typeof harvests)[number]) => {
+    const top = h.ranked[0], t = top.std.total!;
+    const from = fillT(t.measured ? c.hero.fromMeasured : c.hero.fromEstimated, { method: mName(t.from) });
+    return fillT(c.hero.answer, { harvest: h.key ?? "", oil: name(top), n: h.ranked.length, score: top.score!.display, v: about(t), from });
+  };
+  const answer = topLine(lead);
   const fillingH = harvests.find((h) => h.key === INDEX_NEXT && h.key !== defaultHarvest);
-  const filling = fillingH ? fillT(c.hero.filling, { harvest: fillingH.key!, n: fillingH.ranked.length + fillingH.unranked.length }) : "";
+  const filling = fillingH ? fillT(c.hero.filling, { harvest: fillingH.key!, n: fillingH.ranked.length + fillingH.unscored.length + fillingH.unranked.length }) : "";
 
+  // Highest totals per harvest (the FAQ answers on polyphenol content, so it orders by total).
   const leaders = stated
-    .filter((h) => h.ranked.length > 0)
-    .map((h) => `In the ${h.key} harvest${h.key === INDEX_NEXT ? " so far" : ""}: ${h.ranked.slice(0, 3).map((e) => `${name(e)} (${est(e.std.total!)} mg/kg)`).join(", ")}.`)
-    .join(" ");
+    .filter((h) => h.ranked.length + h.unscored.length > 0)
+    .map((h) => `in the ${h.key} harvest${h.key === INDEX_NEXT ? " so far" : ""}, ${[...h.ranked, ...h.unscored].sort((a, b) => b.std.total!.value - a.std.total!.value).slice(0, 3).map((e) => `${name(e)} (${est(e.std.total!)} mg/kg)`).join(", ")}`)
+    .join("; ") + ".";
   const faq = c.faq.items.map((f) => ({ question: f.question, answer: fillT(f.answer, { leaders }) }));
 
   const jsonLd = [
@@ -124,7 +133,7 @@ export async function buildBoardPage() {
         position: e.rank,
         name: name(e),
         url: e.source_url,
-        description: `${est(e.std.total!)} mg/kg total polyphenols on IOC Method 2${e.std.total!.measured ? "" : ` (printed: ${e.std.total!.from.total} by ${mName(e.std.total!.from)})`}, harvest ${h.key}`,
+        description: `Index score ${e.score!.display} of 100; ${est(e.std.total!)} mg/kg total polyphenols on IOC Method 2${e.std.total!.measured ? "" : ` (printed: ${e.std.total!.from.total} by ${mName(e.std.total!.from)})`}, harvest ${h.key}`,
       })),
     })),
     {
@@ -150,20 +159,23 @@ export async function buildBoardPage() {
   const list = (h: (typeof harvests)[number]) => ({
     "@context": "https://schema.org", "@type": "ItemList", name: `${c.hero.eyebrow}, ${hName(h.key)}`,
     itemListOrder: "https://schema.org/ItemListOrderDescending", numberOfItems: h.ranked.length,
-    itemListElement: h.ranked.map((e) => ({ "@type": "ListItem", position: e.rank, name: name(e), description: `${est(e.std.total!)} mg/kg total polyphenols on IOC Method 2${e.std.total!.measured ? "" : ` (printed: ${e.std.total!.from.total} by ${mName(e.std.total!.from)})`}` })),
+    itemListElement: h.ranked.map((e) => ({ "@type": "ListItem", position: e.rank, name: name(e), description: `Index score ${e.score!.display} of 100; ${est(e.std.total!)} mg/kg total polyphenols on IOC Method 2${e.std.total!.measured ? "" : ` (printed: ${e.std.total!.from.total} by ${mName(e.std.total!.from)})`}` })),
   });
   const harvestSentence = (h: (typeof harvests)[number]) => {
-    const first = h.ranked[0];
-    if (!first) return `${h.ranked.length + h.unranked.length} oils in this group publish a polyphenol figure that cannot be placed on the scale, because no harvest or no lab method is stated.`;
-    return fillT(first.lab ? c.hero.answer : c.hero.answerNoLab, { harvest: h.key ?? "", oil: name(first), n: h.ranked.length, v: about(first.std.total!), method: mName(first.std.total!.from), lab: first.lab ?? "" });
+    if (!h.ranked[0]) return h.unscored.length
+      ? `${h.unscored.length} ${h.unscored.length === 1 ? "oil" : "oils"} in the ${hName(h.key)} publish a polyphenol figure on the scale and no lab report, so none has a score yet.`
+      : `${h.unranked.length} oils in this group publish a polyphenol figure that cannot be placed on the scale, because no harvest or no lab method is stated.`;
+    return topLine(h);
   };
   for (const h of harvests) {
     const sentence = harvestSentence(h);
     states.push({ path: hSlug(h.key), harvest: h.key, oilId: null, title: `Olive oils ranked by polyphenols, ${hName(h.key)} | Polyphenol Index`, h1: h.key ? `Olive oils ranked by polyphenols: ${h.key} harvest` : "Olive oils with a polyphenol figure and no stated harvest", sentence, description: sentence, jsonLd: [list(h)] });
-    for (const e of [...h.ranked, ...h.unranked]) {
+    for (const e of [...h.ranked, ...h.unscored, ...h.unranked]) {
       const t = e.std.total, cmp = e.std.compounds;
       const where = e.lab ? ` (${e.lab})` : "";
-      const rankLine = e.rank ? ` It ranks ${e.rank} of ${h.ranked.length} in the ${hName(h.key)} of the Polyphenol Index.` : " It is listed without a rank.";
+      const rankLine = e.rank && e.score
+        ? ` Its Index score is ${e.score.display} of 100, rank ${e.rank} of ${h.ranked.length} in the ${hName(h.key)} of the Polyphenol Index.`
+        : t ? " It has no Index score because no lab report is public." : " It is listed without a rank.";
       const total = !t
         ? e.total !== null
           ? `${name(e)} publishes ${num(e.total)} mg/kg of polyphenols (${mName(e.primary)}). That figure cannot be placed on the scale.`
@@ -174,6 +186,7 @@ export async function buildBoardPage() {
       const comp = cmp ? ` Its oleocanthal + oleacein: ${cmp.measured ? "" : "about "}${num(cmp.value)} mg/kg.` : "";
       const sentence = `${total}${rankLine}${comp}`;
       const props = [
+        e.score ? { "@type": "PropertyValue", name: "Polyphenol Index score", value: e.score.display, minValue: 50, maxValue: 100, description: `Oleocanthal + oleacein ${e.score.parts.pair} of 45, total polyphenols ${e.score.parts.total} of 15, freshness ${e.score.parts.freshness} of 20, report ${e.score.parts.proof} of 20; raw ${e.score.raw} of 100` } : null,
         t ? { "@type": "PropertyValue", name: "Total polyphenols, on IOC Method 2", value: t.value, unitText: "mg/kg", ...(t.measured ? {} : { minValue: t.low, maxValue: t.high, description: `Estimated from ${t.from.total} mg/kg printed by ${mName(t.from)}` }) } : null,
         cmp ? { "@type": "PropertyValue", name: "Oleocanthal + oleacein, on IOC Method 2", value: cmp.value, unitText: "mg/kg", ...(cmp.measured ? {} : { minValue: cmp.low, maxValue: cmp.high }) } : null,
         ...e.readings.flatMap((r) => [

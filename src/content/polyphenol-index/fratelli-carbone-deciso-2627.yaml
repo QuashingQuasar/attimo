@@ -33,4 +33,17 @@ availability: Ships free within Italy; other countries not stated
 note: A Coratina from inland Basilicata, milled on 16 October 2026 and sold in cases of six 75 cl bottles.
 also: null
 attimo_certificate: null
+# Score inputs, read from the public report (6 Dec 2026).
+quality:
+  acidity: 0.18
+  peroxides: 4.3
+  k232: null
+  k268: null
+  accredited: true
+  lab: null
+proof:
+  polyphenol_accreditation: "in_scope"
+  harvest_on_report: true
+  lot_on_report: "Cisterna 12"
+  assumed: false
 verified: "2026-12"

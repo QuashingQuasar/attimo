@@ -7,17 +7,19 @@ export const board = {
   lang: "en",
   meta: {
     title: "The Olive Oil Polyphenol Index: every brand that publishes its numbers, ranked",
-    description: "{n} olive oil producers publish polyphenol figures from a lab. Ranked per harvest on total polyphenols, on one scale, with every figure linked to its lab report.",
+    description: "{n} olive oil producers publish polyphenol figures from a lab. Every figure on one scale, each harvest ranked on a score built from the lab report, every figure linked to its source.",
   },
   nav: { ranking: "Ranking", how: "How it works", who: "Who publishes", submit: "Submit an oil" },
   hero: {
     eyebrow: "The Olive Oil Polyphenol Index",
     h1: "Every olive oil brand that publishes its polyphenol numbers, ranked",
     // The passage an assistant lifts: generated from the data, per harvest.
-    answer: "In the {harvest} harvest, {oil} has the most polyphenols of {n} ranked olive oils: {v} mg/kg on IOC Method 2, from its {method} result at {lab}.",
-    answerNoLab: "In the {harvest} harvest, {oil} has the most polyphenols of {n} ranked olive oils: {v} mg/kg on IOC Method 2, from its {method} result.",
+    answer: "In the {harvest} harvest, {oil} has the highest Index score of the {n} scored olive oils: {score} out of 100. It holds {v} mg/kg of polyphenols on IOC Method 2, {from}.",
+    // {from}: how the total was arrived at.
+    fromMeasured: "measured by {method}",
+    fromEstimated: "estimated from its {method} result",
     filling: "The {harvest} harvest has {n} lab reports so far.",
-    sub: "Each harvest is ranked on its own. Every figure comes from the producer's own page or lab report and links back to it.",
+    sub: "The score adds up what each oil's public lab report proves: oleocanthal and oleacein, total polyphenols, freshness and the report itself. Each harvest is ranked on its own. Every figure links back to the producer's page or lab report.",
     updated: "Updated {date}",
   },
   board: {
@@ -151,7 +153,8 @@ export const board = {
   faq: {
     heading: "Questions about the index",
     items: [
-      { question: "Which olive oil has the highest polyphenol content?", answer: "The index ranks each harvest on its own, on total polyphenols. {leaders} A figure with ~ is estimated from another lab method. Higher totals exist in award registries, up to 3,400 mg/kg by NMR, but their producers publish nothing themselves." },
+      { question: "Which olive oil has the highest polyphenol content?", answer: "The highest totals on IOC Method 2, per harvest: {leaders} A figure with ~ is estimated from another lab method. Higher totals exist in award registries, up to 3,400 mg/kg by NMR, but their producers publish nothing themselves." },
+      { question: "How is the Index score calculated?", answer: "The score adds up what an oil's public lab report proves, in four parts: oleocanthal and oleacein (45 points), total polyphenols on IOC Method 2 (15), freshness figures from an accredited lab (20) and the report itself (20). The page shows 50 plus half of that sum, so 50 is a supermarket oil with nothing proven. An oil without a public lab report gets no score. The formula and every input are published with the index." },
       { question: "What counts as a high polyphenol content?", answer: "The EU's approved health claim requires 5 mg of hydroxytyrosol and derivatives per 20 g of oil, roughly 250 mg/kg total polyphenols. The average supermarket oil sits at about 150 mg/kg. Everything in this index clears the claim threshold; the top entries carry around ten times a supermarket bottle." },
       { question: "Why do two labs give the same oil different numbers?", answer: "They use different methods. IOC Method 2 and NMR weigh each compound itself. IOC Method 1 reports every compound as if it were tyrosol, which the IOC states may underestimate the true value. Folin-Ciocalteu estimates all phenolic compounds together with a colour reaction. Two brands in this index publish the same oil under two methods, 20% and 48% apart. On the three oils measured both ways, oleocanthal by NMR and by calibrated HPLC agreed within about 10%." },
       { question: "What does ~ in front of a figure mean?", answer: "The lab used a method other than IOC Method 2, and the figure is our estimate of what Method 2 would read. The figure as the lab printed it is one click away on every oil. The estimate comes with a range, because each factor rests on the few oils that were tested by two methods." },

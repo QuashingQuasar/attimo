@@ -17,8 +17,8 @@ total_secondary: null
 oleocanthal: 120
 oleacein: 187
 report:
-  status: pending
-  url: /certificates/coratina
+  status: viewable
+  url: /certificates/coratina-2627-hplc-2026-11
   label: Chemiservice report 2634457
 source_url: https://attimo-oil.com/product/coratina
 image: /images/index/attimo-coratina.jpg
@@ -33,4 +33,17 @@ also: null
 attimo_certificate: null
 supersedes: attimo-coratina
 mine: true
+# Score inputs, read from the public report (6 Dec 2026).
+quality:
+  acidity: 0.2
+  peroxides: 2.9
+  k232: 1.81
+  k268: 0.179
+  accredited: true
+  lab: null
+proof:
+  polyphenol_accreditation: "lab_only"
+  harvest_on_report: true
+  lot_on_report: "XS011-26506"
+  assumed: false
 verified: "2026-12"

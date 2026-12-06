@@ -10,6 +10,7 @@
 import { getCollection } from "astro:content";
 import { getCertificates, SITE } from "./certificates";
 import { valueOf, type IndexEntryData } from "./polyphenolIndex";
+import { computeScore, scoreOrder, SCORE_VERSION, SCORE_DATE, SCORE_WEIGHTS, PAIR_SCALE, TOTAL_SCALE, FRESHNESS, PROOF_POINTS, type Score, type ScoreInputs } from "./polyphenolScore";
 
 export type MethodId = "IOC-2" | "IOC-1" | "IOC" | "NMR" | "HPLC" | "LC-MS/MS" | "Folin-Ciocalteu" | "Internal" | "not stated";
 export const STANDARD: MethodId = "IOC-2";
@@ -113,6 +114,10 @@ export interface StdEntry extends IndexEntryData {
   std: { compounds: Est | null; oleocanthal: Est | null; oleacein: Est | null; total: Est | null };
   ranked: boolean;
   rank: number | null;
+  /** The Index score (polyphenolScore.ts); null without a public lab report or a total on the scale. */
+  score: Score | null;
+  /** Oleocanthal + oleacein as the card shows it, the figure the score uses. */
+  pairShown: number | null;
   reportHref: string;
   /** The harvest this entry is ranked in, e.g. "2025/26"; null when not stated. Rank is within this harvest. */
   harvestKey: string | null;
@@ -199,6 +204,22 @@ export async function getStandardIndex(): Promise<{ harvests: HarvestGroup[]; ra
       }
     }
     const { primary, ...std } = standardise(readings);
+    // The pair as the card shows it: NMR and mass spectrometry convert at x1, so
+    // their printed sum stands; other methods show the Method 2 estimate.
+    const cr = std.compounds?.from ?? null;
+    const cf = cr ? CONVERSION[cr.method] : null;
+    const printedPair = !!(cr && cf?.oleocanthal?.mid === 1 && cf?.oleacein?.mid === 1 && cr.compounds !== null);
+    const pairShown = printedPair ? cr!.compounds : std.compounds?.value ?? null;
+    const score = std.total
+      ? computeScore({
+          reportPublic: d.report.status === "viewable",
+          pair: pairShown,
+          total: std.total.value,
+          totalMeasured: std.total.measured,
+          quality: d.quality as ScoreInputs["quality"],
+          proof: d.proof ? { accreditation: d.proof.polyphenol_accreditation, harvest: d.proof.harvest_on_report, lot: d.proof.lot_on_report !== null } : null,
+        })
+      : null;
     return {
       ...d,
       lab,
@@ -206,10 +227,11 @@ export async function getStandardIndex(): Promise<{ harvests: HarvestGroup[]; ra
       readings,
       primary,
       std,
-      // Ranked on total polyphenols stated on IOC Method 2 (Gilles, 3 Dec 2026),
-      // so an oil that prints only a total ranks too. A total with no stated
-      // method, or a method with no estimate yet, cannot be placed.
-      ranked: std.total !== null,
+      // Ranked on the Index score (Gilles, 6 Dec 2026). An oil with a total on
+      // the scale and no public report keeps its figures and gets no rank.
+      ranked: score !== null,
+      score,
+      pairShown,
       reportHref,
       ...valueOf({ ...d, compounds: std.compounds?.value ?? null }),
     };
@@ -224,16 +246,21 @@ export async function getStandardIndex(): Promise<{ harvests: HarvestGroup[]; ra
     const own = built.filter((e) => e.harvestKey === key);
     const ranked = own
       .filter((e) => e.ranked)
-      .sort((a, b) => b.std.total!.value - a.std.total!.value)
+      .sort((a, b) => scoreOrder({ score: a.score, total: a.std.total!.value }, { score: b.score, total: b.std.total!.value }))
       .map((e, i) => ({ ...e, rank: i + 1 }));
+    // On the scale, no public lab report: listed with its figures, no score.
+    const unscored = own
+      .filter((e) => !e.ranked && e.std.total)
+      .sort((a, b) => b.std.total!.value - a.std.total!.value)
+      .map((e) => ({ ...e, rank: null }));
     const unranked = own
-      .filter((e) => !e.ranked)
+      .filter((e) => !e.ranked && !e.std.total)
       .sort((a, b) => (b.total ?? 0) - (a.total ?? 0))
       .map((e) => ({ ...e, rank: null }));
-    return { key, ranked, unranked };
+    return { key, ranked, unscored, unranked };
   });
   const ranked = harvests.flatMap((h) => h.ranked);
-  const unranked = harvests.flatMap((h) => h.unranked);
+  const unranked = harvests.flatMap((h) => [...h.unscored, ...h.unranked]);
   return { harvests, ranked, unranked, all: [...ranked, ...unranked] };
 }
 
@@ -243,15 +270,34 @@ export function harvestKeyOf(h: string): string | null {
   if (!m) return null;
   return m[2] ? h : `${m[1]}/${String((Number(m[1]) + 1) % 100).padStart(2, "0")}`;
 }
-export interface HarvestGroup { key: string | null; ranked: StdEntry[]; unranked: StdEntry[] }
+/** ranked: scored, in score order. unscored: on the scale, no public report. unranked: not on the scale. */
+export interface HarvestGroup { key: string | null; ranked: StdEntry[]; unscored: StdEntry[]; unranked: StdEntry[] }
 
 const abs = (u: string) => (u.startsWith("/") ? `${SITE}${u}` : u);
 const estOut = (e: Est | null) =>
   e === null ? null : { mg_kg: e.value, range: e.measured ? null : [e.low, e.high], measured: e.measured, converted_from: e.measured ? null : METHOD_NAME[e.from.method], confidence: e.confidence };
 
 export function toStandardExport(e: StdEntry) {
+  const s = e.score;
   return {
     rank: e.rank,
+    score: s
+      ? {
+          displayed: s.display,
+          raw: s.raw,
+          parts: s.parts,
+          freshness_points: Object.fromEntries(Object.entries(s.freshness).map(([k, x]) => [k, x.points])),
+          proof_points: s.proof,
+        }
+      : null,
+    score_inputs: {
+      lab_report_public: e.report.status === "viewable",
+      oleocanthal_plus_oleacein_mg_kg: e.pairShown,
+      total_on_ioc_method_2_mg_kg: e.std.total?.value ?? null,
+      total_measured_on_ioc_method_2: e.std.total?.measured ?? false,
+      freshness: e.quality,
+      proof: e.proof,
+    },
     brand: e.brand,
     oil: e.oil,
     variety: e.variety,
@@ -288,3 +334,17 @@ export const conversionExport = () =>
   Object.fromEntries(
     (Object.keys(CONVERSION) as MethodId[]).map((m) => [METHOD_NAME[m], { oleocanthal: CONVERSION[m].oleocanthal, oleacein: CONVERSION[m].oleacein, total_printed_alone: CONVERSION[m].total, rest_of_total: CONVERSION[m].rest ?? null, confidence: { compounds: CONVERSION[m].compoundsConfidence, total: CONVERSION[m].totalConfidence } }]),
   );
+
+/** The score's formula, for the JSON export: every constant the page states. */
+export const scoreFormulaExport = () => ({
+  version: SCORE_VERSION,
+  date: SCORE_DATE,
+  entry: "A public lab report for that oil and harvest; without one, no score.",
+  weights: SCORE_WEIGHTS,
+  oleocanthal_plus_oleacein: { scale: "log", zero_at_mg_kg: PAIR_SCALE.floor, full_at_mg_kg: PAIR_SCALE.cap },
+  total_on_ioc_method_2: { scale: "log", zero_at_mg_kg: TOTAL_SCALE.floor, full_at_mg_kg: TOTAL_SCALE.cap },
+  freshness: { scale: "linear, full at best, zero at the EU extra virgin limit; only from an accredited lab", markers: FRESHNESS },
+  proof: PROOF_POINTS,
+  displayed: "round(50 + raw / 2)",
+  order: "Displayed score, then total on IOC Method 2, within each harvest",
+});

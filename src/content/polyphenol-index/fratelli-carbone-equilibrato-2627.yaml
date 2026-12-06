@@ -34,4 +34,17 @@ availability: Ships free within Italy; other countries not stated
 note: A blend of Peranzana, Favolosa and a third cultivar the producer spells Coriana, each milled on its own and then combined. The lab report prints no harvest year and is dated 6 November 2026.
 also: null
 attimo_certificate: null
+# Score inputs, read from the public report (6 Dec 2026).
+quality:
+  acidity: 0.15
+  peroxides: 4.3
+  k232: null
+  k268: null
+  accredited: true
+  lab: null
+proof:
+  polyphenol_accreditation: "in_scope"
+  harvest_on_report: false
+  lot_on_report: null
+  assumed: false
 verified: "2026-12"

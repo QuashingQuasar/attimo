@@ -16,6 +16,8 @@ import { pageCopy as P } from "@/lib/polyphenolIndexContent/page.en";
 import { en as legacy } from "@/lib/polyphenolIndexContent/en";
 import { CONVERSION, type MethodId } from "@/lib/polyphenolStandard";
 import { updatedFor, verifiedFor, INDEX_JSON_PATH } from "@/lib/polyphenolIndex";
+import { boardOrder } from "@/components/IndexDeck";
+import { FRESHNESS, FRESH_KEYS, PROOF_POINTS, SCORE_WEIGHTS, SCORE_VERSION, SCORE_DATE } from "@/lib/polyphenolScore";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
@@ -51,7 +53,9 @@ const hs = (h: string) => h.replace("/", "-");
 const harvest = here.harvest ?? page.defaultHarvest;
 const ranked = page.oils.filter((o) => o.harvest && o.total);
 const harvestKeys = [...new Set(ranked.map((o) => o.harvest!))].sort().reverse();
-const rankedBy = harvestKeys.map((h) => ({ h, list: ranked.filter((o) => o.harvest === h).sort((a, b) => b.total!.v - a.total!.v) }));
+const rankedBy = harvestKeys.map((h) => ({ h, list: ranked.filter((o) => o.harvest === h).sort(boardOrder) }));
+const scoreDate = new Date(`${SCORE_DATE}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const PARTS = (["pair", "total", "freshness", "proof"] as const).map((k) => ({ k, w: SCORE_WEIGHTS[k], ...P.score.parts[k] }));
 const unranked = page.oils.filter((o) => !o.harvest || !o.total);
 const why = (m: string) => (m === "Folin-Ciocalteu" ? "Folin-Ciocalteu cannot be converted" : m.startsWith("internal") ? "The lab's own method is not published" : !m || m === c.methodNotStated || m === "not stated" ? "No method stated" : "No estimate for this method yet");
 const reportCell = (o: (typeof page.oils)[number]) => (o.reportStatus === "viewable" ? "viewable" : o.reportStatus === "pending" ? P.board.pending : P.board.none);
@@ -123,11 +127,12 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
               <table class="w-full border-collapse" style={`font-family:${SG}; font-size:.9rem; min-width:980px;`}>
                 <thead><tr>{P.board.tableCols.map((h) => <th class="text-left py-2 pr-5" style={`font-weight:600; border-bottom:1px solid ${cr(0.4)}; white-space:nowrap;`}>{h}</th>)}</tr></thead>
                 <tbody>
-                  {rankedBy.flatMap(({ h, list }) => list.map((o, i) => (
+                  {rankedBy.flatMap(({ h, list }) => list.map((o) => (
                     <tr id={`row-${o.slug}-${hs(h)}`} style={`border-bottom:1px solid ${cr(0.1)};`}>
                       <td class="py-2 pr-5" style="white-space:nowrap;">{h}</td>
-                      <td class="py-2 pr-5">{i + 1}</td>
+                      <td class="py-2 pr-5">{o.rank ?? "–"}</td>
                       <td class="py-2 pr-5"><a href={`${BASE_PATH}/${hs(h)}/${o.slug}`} class="underline" style={`text-underline-offset:3px; color:${PAPER};`}>{o.brand} {o.oil}</a></td>
+                      <td class="py-2 pr-5" style="font-variant-numeric:tabular-nums;">{o.score ? o.score.display : P.board.noScore}</td>
                       <td class="py-2 pr-5" style="white-space:nowrap; font-variant-numeric:tabular-nums;">{til(o.total!.est)}{n(o.total!.v)}{o.total!.est ? ` (${n(o.total!.low)} to ${n(o.total!.high)})` : ""}</td>
                       <td class="py-2 pr-5" style="font-variant-numeric:tabular-nums;">{o.oleocanthal !== null ? `${til(!!o.compounds?.est)}${n(o.oleocanthal)}` : "–"}</td>
                       <td class="py-2 pr-5" style="font-variant-numeric:tabular-nums;">{o.oleacein !== null ? `${til(!!o.compounds?.est)}${n(o.oleacein)}` : "–"}</td>
@@ -174,7 +179,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
           <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:20ch; color:${INK};`}>{P.rules.h2}</h2>
           <p class="mt-5" style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.15rem); line-height:1.5; color:${ink(0.75)}; max-width:60ch;`}>{P.rules.lead}</p>
 
-          <ol class="ix-gates mt-12 list-none p-0">
+          <ol class="ix-gates mt-12 list-none p-0" style={`--n:${P.rules.gates.length};`}>
             {P.rules.gates.map((g, i) => (
               <li class="ix-gate">
                 <span class="ix-gnum" aria-hidden="true">{i + 1}</span>
@@ -184,7 +189,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
             ))}
           </ol>
 
-          <ul class="ix-outs mt-6 list-none p-0">
+          <ul class="ix-outs mt-6 list-none p-0" style={`--n:${P.rules.outcomes.length};`}>
             {P.rules.outcomes.map((o) => (
               <li class={`ix-out ix-out-${o.tone}`}>
                 <p class="ix-ol">{o.label}</p>
@@ -192,6 +197,56 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <!-- ═══ THE INDEX SCORE: four parts, the freshness and report tables, the rules ═══ -->
+      <section id="score" class="px-4 md:px-8 pb-20 md:pb-28" style={`background-color:${PAPER}; color:${INK};`}>
+        <div class="mx-auto" style="max-width:1240px; border-top:1px solid rgba(14,28,21,.16); padding-top:clamp(56px,7vw,96px);">
+          <p style={`font-family:${SG}; font-size:.95rem; color:${ink(0.6)};`}>{P.score.eyebrow}</p>
+          <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:20ch; color:${INK};`}>{P.score.h2}</h2>
+          <p class="mt-5" style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.15rem); line-height:1.5; color:${ink(0.75)}; max-width:62ch;`}>{P.score.lead}</p>
+
+          <ul class="ix-parts mt-12 list-none p-0">
+            {PARTS.map((part) => (
+              <li class="ix-part">
+                <p class="ix-pts">{part.w}<span style="font-size:1rem; font-weight:500; letter-spacing:0; color:rgba(255,250,234,.7); margin-left:6px;">points</span></p>
+                <p class="mt-4" style={`font-family:${SG}; font-weight:700; font-size:1.1rem; line-height:1.25;`}>{part.name}</p>
+                <p class="mt-2" style={`font-family:${SG}; font-size:.93rem; line-height:1.5; color:${cr(0.78)};`}>{part.line}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-5" style={`font-family:${SG}; font-size:.95rem; line-height:1.55; color:${ink(0.7)}; max-width:72ch;`}>{P.score.logNote}</p>
+
+          <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-10">
+            <div class="overflow-x-auto">
+              <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.35rem; letter-spacing:-.02em;`}>{P.score.parts.freshness.name}: 5 points each</h3>
+              <table class="ix-stab mt-4">
+                <thead><tr>{P.score.freshCols.map((h) => <th>{h}</th>)}</tr></thead>
+                <tbody>
+                  {FRESH_KEYS.map((k) => (
+                    <tr><td>{P.score.freshNames[k]}</td><td class="num">{FRESHNESS[k].best}</td><td class="num">{FRESHNESS[k].limit}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div class="overflow-x-auto">
+              <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.35rem; letter-spacing:-.02em;`}>{P.score.parts.proof.name}: {SCORE_WEIGHTS.proof} points</h3>
+              <table class="ix-stab mt-4">
+                <tbody>
+                  {P.score.proofRows.map((r) => (
+                    <tr><td>{r.line}</td><td class="num">{PROOF_POINTS[r.key as keyof typeof PROOF_POINTS]}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+              <p class="mt-3" style={`font-family:${SG}; font-size:.88rem; line-height:1.5; color:${ink(0.62)};`}>{P.score.proofNote}</p>
+            </div>
+          </div>
+
+          <ul class="mt-12 grid gap-3 list-none p-0" style="max-width:80ch;">
+            {P.score.rules.map((r) => <li style={`font-family:${SG}; font-size:1rem; line-height:1.55; color:${ink(0.82)}; padding-left:18px; position:relative;`}><span aria-hidden="true" style={`position:absolute; left:0; top:.6em; width:8px; height:8px; border-radius:50%; background:${LEAF};`}></span>{r}</li>)}
+          </ul>
+          <p class="mt-8" style={`font-family:${SG}; font-size:.9rem; color:${ink(0.62)};`}>{fill(P.score.version, { v: SCORE_VERSION, date: scoreDate })} <a href={INDEX_JSON_PATH} class="underline" style={`color:${INK};`}>{INDEX_JSON_PATH}</a>.</p>
         </div>
       </section>
 
@@ -326,13 +381,13 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
 </BaseLayout>
 
 <style>
-  /* Four checks in a row, joined by a rule; three outcomes under them. */
-  .ix-gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid #0E1C15}
+  /* The checks in a row, joined by a rule; the outcomes under them. */
+  .ix-gates{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;border-top:2px solid #0E1C15}
   .ix-gate{position:relative;padding:22px 24px 4px 0}
   .ix-gnum{display:grid;place-items:center;width:36px;height:36px;margin-top:-41px;border-radius:999px;background:#0E1C15;color:#CDDB2D;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem}
   .ix-gq{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;line-height:1.25;color:#0E1C15}
   .ix-ga{margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:rgba(14,28,21,.68)}
-  .ix-outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .ix-outs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px}
   .ix-out{border-radius:18px;padding:18px 20px}
   .ix-ol{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;line-height:1.2}
   .ix-ow{margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:.92rem;line-height:1.45}
@@ -341,6 +396,13 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
   .ix-out-rank{background:#0E1C15;color:#FFFAEA}
   .ix-out-rank .ix-ol{color:#CDDB2D}
   .ix-out-rank .ix-ow{color:rgba(255,250,234,.8)}
+  .ix-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .ix-part{border-radius:18px;padding:22px 22px 20px;background:#0E1C15;color:#FFFAEA}
+  .ix-pts{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2.4rem;line-height:1;letter-spacing:-.04em;color:#CDDB2D;font-variant-numeric:tabular-nums}
+  .ix-stab{width:100%;border-collapse:collapse;font-family:'Space Grotesk',sans-serif;font-size:.95rem}
+  .ix-stab th,.ix-stab td{text-align:left;padding:8px 16px 8px 0;border-bottom:1px solid rgba(14,28,21,.14)}
+  .ix-stab th{font-weight:600}
+  .ix-stab td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   .ix-who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:64px}
   .ix-wrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid rgba(255,250,234,.16)}
   @media (max-width:900px){
@@ -349,6 +411,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
     .ix-gnum{position:absolute;left:-19px;top:-2px;margin-top:0}
     .ix-gq{margin-top:4px}
     .ix-outs{grid-template-columns:minmax(0,1fr)}
+    .ix-parts{grid-template-columns:minmax(0,1fr)}
     .ix-who{grid-template-columns:minmax(0,1fr);gap:36px}
   }
 </style>

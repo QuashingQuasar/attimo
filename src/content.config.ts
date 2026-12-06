@@ -181,6 +181,36 @@ const polyphenolIndex = defineCollection({
     note: z.string(),
     also: z.string().nullable(),
     attimo_certificate: z.string().nullable(),
+    // Score inputs (src/lib/polyphenolScore.ts), read from the public report.
+    // Freshness chemistry as printed; null where the report has none.
+    quality: z
+      .object({
+        acidity: z.number().nullable(),
+        peroxides: z.number().nullable(),
+        k232: z.number().nullable(),
+        // K268 or K270, whichever the report prints.
+        k268: z.number().nullable(),
+        // These tests come from an accredited lab (stated on the report, or the
+        // lab is on a national accreditation register).
+        accredited: z.boolean(),
+        // Only when different from the polyphenol lab.
+        lab: z.string().nullable().default(null),
+      })
+      .nullable()
+      .default(null),
+    proof: z
+      .object({
+        // in_scope: the polyphenol test is inside the lab's accreditation;
+        // lab_only: the lab is accredited or IOC-recognised, the test is not
+        // (reports mark it with an asterisk); none: nothing stated or found.
+        polyphenol_accreditation: z.enum(["in_scope", "lab_only", "none"]),
+        harvest_on_report: z.boolean(),
+        lot_on_report: z.string().nullable(),
+        // Inputs taken on trust because the report could not be read.
+        assumed: z.boolean().default(false),
+      })
+      .nullable()
+      .default(null),
     verified: z.string(),
   }),
 });
