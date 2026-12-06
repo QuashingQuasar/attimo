@@ -47,10 +47,23 @@ export const FACE_CSS = `
 .dk-photo::after{content:"";position:absolute;left:28%;right:28%;bottom:12px;height:12px;border-radius:50%;background:rgba(14,28,21,.28);filter:blur(6px)}
 .dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:180px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(14,28,21,.3))}
 .dk-photo .none{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:180px;aspect-ratio:1/3.4;border-radius:40% 40% 9px 9px/18% 18% 9px 9px;background:${LEAF};box-shadow:inset 0 0 0 1px rgba(255,250,234,.16)}
-.dk-rank{position:absolute;left:14px;top:10px;z-index:2;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.dk-rank{position:absolute;left:14px;top:10px;z-index:5;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
 .dk-rank b{font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.04em;color:${LEAF}}
 .dk-rank span{font-size:.85rem;color:#5C6B57}
 .dk-rank .ns{font-size:1rem;font-weight:600;color:${LEAF}}
+/* The score alone on the card; its parts show on hover, focus or tap. */
+.dk-score{position:relative;display:block;cursor:help;border-radius:6px}
+.dk-score:focus-visible{outline:2px solid ${LEAF};outline-offset:3px}
+.dk-rank .dk-tip{position:absolute;left:0;top:calc(100% + 8px);width:232px;padding:10px 12px;border-radius:10px;background:${GROUND};
+  display:grid;gap:4px;font-size:.8rem;line-height:1.3;color:${CREAM};opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:opacity .15s ease-out,transform .15s ease-out,visibility .15s;pointer-events:none;letter-spacing:0}
+.dk-score:hover .dk-tip,.dk-score:focus .dk-tip{opacity:1;visibility:visible;transform:none}
+.dk-rank .dk-tip span{font-size:inherit;color:inherit}
+.dk-rank .dk-tip .h{font-weight:600;margin-bottom:2px}
+.dk-rank .dk-tip .r{display:flex;justify-content:space-between;gap:12px}
+.dk-rank .dk-tip .r span:first-child{color:${SAGE}}
+.dk-rank .dk-tip .r span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.dk-rank .dk-tip{transition:none;transform:none}}
 .dk-hv{position:absolute;right:12px;top:14px;z-index:2;padding:4px 10px;border-radius:999px;border:1px solid rgba(14,28,21,.25);font-size:.8rem;color:${LEAF};font-variant-numeric:tabular-nums}
 .dk-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 8px 2px}
 .dk-name{margin:0;font-family:${UDC};font-size:1.55rem;line-height:1.05;letter-spacing:-.015em;color:${CREAM};text-wrap:balance;
@@ -286,7 +299,7 @@ export function CardFront({ q, harvest, cut, nameButton, children }: {
     <div className="dk-face dk-front">
       <div className="dk-photo">
         <p className="dk-rank">{q.score
-          ? <><b><data value={String(q.score.display)}>{q.score.display}</data></b><span>Index score</span><span className="dk-sr">, rank {q.rank} of {q.of} in the {harvest} harvest</span></>
+          ? <ScoreBadge q={q} harvest={harvest} />
           : <><span className="ns">No score</span><span className="dk-sr">, no public lab report, {harvest} harvest</span></>}</p>
         <span className="dk-hv" aria-hidden="true">{q.rank ? `${q.rank} of ${q.of} · ` : ""}{harvest}</span>
         {src ? <img src={src} alt={`${q.brand} ${q.oil} bottle`} loading="lazy" draggable={false} /> : <span className="none" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} />}
@@ -310,6 +323,24 @@ export function CardFront({ q, harvest, cut, nameButton, children }: {
       {q.reportStatus !== "viewable" && <span className="dk-stamp">{q.reportStatus === "pending" ? "Report pending" : "No public report"}</span>}
       {children}
     </div>
+  );
+}
+
+const pt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
+/** The score on its own; hover, focus or tap shows what it adds up. */
+function ScoreBadge({ q, harvest }: { q: BoardOil; harvest: string }) {
+  const s = q.score!;
+  const tip = `${cardId(q)}-score`;
+  const rows: [string, number, number][] = [["Oleocanthal + oleacein", s.parts.pair, 45], ["Total polyphenols", s.parts.total, 15], ["Freshness", s.parts.freshness, 20], ["The report", s.parts.proof, 20]];
+  return (
+    <span className="dk-score" tabIndex={0} aria-describedby={tip}>
+      <b><data value={String(s.display)}>{s.display}</data></b>
+      <span className="dk-sr">Index score, rank {q.rank} of {q.of} in the {harvest} harvest</span>
+      <span className="dk-tip" role="tooltip" id={tip}>
+        <span className="h">Index score {s.display} of 100</span>
+        {rows.map(([k, v, of]) => <span key={k} className="r"><span>{k}</span><span>{pt(v)} of {of}</span></span>)}
+      </span>
+    </span>
   );
 }
 

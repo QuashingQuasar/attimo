@@ -274,7 +274,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
       <span className="absolute left-0 right-0 flex justify-center" style={{ top: "9%", bottom: 22 }}>{Bottle(q, "100%")}</span>
       <span className="absolute flex items-baseline gap-1.5" style={{ left: 18, top: 14, fontFamily: SG, fontVariantNumeric: "tabular-nums" }}>
         {q.score
-          ? <><span style={{ fontWeight: 700, fontSize: "2.6rem", lineHeight: 1, letterSpacing: "-.04em", color: LEAF }}>{q.score.display}</span><span style={{ fontSize: ".9rem", color: "#5C6B57" }}>Index score</span></>
+          ? <span aria-label={`Index score ${q.score.display}`} style={{ fontWeight: 700, fontSize: "2.6rem", lineHeight: 1, letterSpacing: "-.04em", color: LEAF }}>{q.score.display}</span>
           : <span style={{ fontWeight: 600, fontSize: "1rem", color: LEAF }}>No score</span>}
       </span>
     </div>
