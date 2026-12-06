@@ -344,7 +344,8 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
             <div ref={shelfRef} className="ix-scroll overflow-x-auto pb-2">
               <div role="listbox" aria-label="Oils" style={{ minWidth: line.length * 88 }}
                 onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); lineStep(1); } if (e.key === "ArrowLeft") { e.preventDefault(); lineStep(-1); } }}>
-                <div className="flex" style={{ height: "clamp(420px,50vw,540px)", borderBottom: `2px solid ${cr(0.4)}` }}>
+                {/* Keyed on order and harvest so every bar refills together when either changes. */}
+                <div key={`${order}-${harvest}`} className="flex" style={{ height: "clamp(420px,50vw,540px)", borderBottom: `2px solid ${cr(0.4)}` }}>
                   {line.map((q, j) => {
                     const i = list.indexOf(q), on = i === sel, pct = linePct(q);
                     return (
