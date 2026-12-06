@@ -348,7 +348,7 @@ export const summary = (q: BoardOil) =>
 
 type Card = { q: BoardOil; rank: number | null; group: number; scale: number };
 
-export default function IndexDeck({ oils, cut, basePath = "/prototype/polyphenol-index", origin = "https://attimo-oil.com" }: { oils: BoardOil[]; cut: Record<string, string>; basePath?: string; origin?: string }) {
+export default function IndexDeck({ oils, cut, basePath = "/polyphenol-index", origin = "https://attimo-oil.com" }: { oils: BoardOil[]; cut: Record<string, string>; basePath?: string; origin?: string }) {
   // Groups: one per harvest with a ranked oil, newest first.
   const keys = [...new Set(oils.filter((o) => o.harvest && o.total).map((o) => o.harvest!))].sort().reverse();
   const groups = keys.map((h, g) => {

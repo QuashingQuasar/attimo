@@ -33,7 +33,7 @@ export const stdCopy = {
     againstLimit: "Against the limit",
   },
   indexLink: "See it on the Polyphenol Index",
-  indexHref: "/prototype/polyphenol-index",
+  indexHref: "/polyphenol-index",
   cert: {
     compoundsEb: "What's in it",
     compoundsH2: "Phenolic compounds, in mg/kg",

@@ -10,7 +10,8 @@ import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
 import IndexMocks from "@/components/IndexMocks";
-import { buildBoardPage } from "@/lib/polyphenolIndexPage";
+import { buildBoardPage, INDEX_COVER } from "@/lib/polyphenolIndexPage";
+import { INDEX_HREFLANGS } from "@/lib/polyphenolIndexContent";
 import { pageCopy as P } from "@/lib/polyphenolIndexContent/page.en";
 import { en as legacy } from "@/lib/polyphenolIndexContent/en";
 import { CONVERSION, type MethodId } from "@/lib/polyphenolStandard";
@@ -25,7 +26,7 @@ export async function getStaticPaths() {
   const page = await buildBoardPage();
   return page.states.map((st) => ({ params: { path: st.path || undefined }, props: { path: st.path } }));
 }
-const BASE_PATH = "/prototype/polyphenol-index";
+const BASE_PATH = "/polyphenol-index";
 const locale = DEFAULT_LOCALE;
 const t = getDict(locale);
 const page = await buildBoardPage();
@@ -82,7 +83,8 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
   canonical={canonical}
   jsonLd={page.states.find((st) => st.path === here.path)!.jsonLd}
   bodyStyle={`background-color: ${INK};`}
-  noIndex={true}
+  ogImage={INDEX_COVER}
+  hreflangs={here.path === "" ? INDEX_HREFLANGS : undefined}
   htmlLang="en"
   announceTier2={t.announce.freeShipping2}
   announceTier3={t.announce.freeShipping3}

@@ -46,7 +46,7 @@ const proofRows = sc && e?.proof ? [
 const mine = readings.map((row) => ({ row, cell: row.cells[c.harvest] ?? null }));
 const MEAS = ["pair", "oleocanthal", "oleacein", "total"] as const;
 const fig = (f: Fig | null) => (f ? `${f.est ? "~" : ""}${n0(f.v)}` : "–");
-const indexHref = "/prototype/polyphenol-index";
+const indexHref = "/polyphenol-index";
 const FRESH_MAX = Object.fromEntries(FK.map((k) => [k, FRESHNESS[k].points])) as Record<(typeof FK)[number], number>;
 const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
