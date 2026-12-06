@@ -137,7 +137,25 @@ const polyphenolIndex = defineCollection({
     total: z.number().nullable(),
     total_secondary: z
       .object({ value: z.number(), method: z.string(), note: z.string().nullable().default(null) })
-      .nullable(),
+      .nullable()
+      .default(null),
+    // The method as the Index's standard view names it, when the legacy
+    // `method` field is too coarse (IOC Method 1 vs Method 2, variant not
+    // stated). Null means: derive it from `method`.
+    index_method: z
+      .enum(["IOC-2", "IOC-1", "IOC", "NMR", "HPLC", "LC-MS/MS", "Folin-Ciocalteu", "Internal", "not stated"])
+      .nullable()
+      .default(null),
+    // Id of the entry this one replaces: the same oil, one harvest earlier.
+    // The Index shows the newer harvest and keeps the older one on its card.
+    // Pages still on the published-figures view (guides, hub) skip entries
+    // that set this.
+    supersedes: z.string().nullable().default(null),
+    // False takes an entry off the Index's standard view (the ranking per
+    // harvest) while older pages that still read this file keep working.
+    listed: z.boolean().default(true),
+    // ATTIMO's own oil, for entries not fed from the certificates collection.
+    mine: z.boolean().default(false),
     oleocanthal: z.number().nullable(),
     oleacein: z.number().nullable(),
     // The D1 figure as printed on the certificate, when the lab sums the
@@ -145,7 +163,7 @@ const polyphenolIndex = defineCollection({
     // the printed (rounded) compounds. Null means: use the sum.
     compounds_printed: z.number().nullable().default(null),
     report: z.object({
-      status: z.enum(["viewable", "none"]),
+      status: z.enum(["viewable", "none", "pending"]),
       url: z.string(),
       label: z.string(),
     }),
@@ -163,6 +181,36 @@ const polyphenolIndex = defineCollection({
     note: z.string(),
     also: z.string().nullable(),
     attimo_certificate: z.string().nullable(),
+    // Score inputs (src/lib/polyphenolScore.ts), read from the public report.
+    // Freshness chemistry as printed; null where the report has none.
+    quality: z
+      .object({
+        acidity: z.number().nullable(),
+        peroxides: z.number().nullable(),
+        k232: z.number().nullable(),
+        // K268 or K270, whichever the report prints.
+        k268: z.number().nullable(),
+        // These tests come from an accredited lab (stated on the report, or the
+        // lab is on a national accreditation register).
+        accredited: z.boolean(),
+        // Only when different from the polyphenol lab.
+        lab: z.string().nullable().default(null),
+      })
+      .nullable()
+      .default(null),
+    proof: z
+      .object({
+        // in_scope: the polyphenol test is inside the lab's accreditation;
+        // lab_only: the lab is accredited or IOC-recognised, the test is not
+        // (reports mark it with an asterisk); none: nothing stated or found.
+        polyphenol_accreditation: z.enum(["in_scope", "lab_only", "none"]),
+        harvest_on_report: z.boolean(),
+        lot_on_report: z.string().nullable(),
+        // Inputs taken on trust because the report could not be read.
+        assumed: z.boolean().default(false),
+      })
+      .nullable()
+      .default(null),
     verified: z.string(),
   }),
 });

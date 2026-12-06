@@ -9,11 +9,45 @@ import { LIMIT_SOURCES } from "@/lib/certificates/evooLimits";
 import { certIndexHrefFor, fillT, type CertContent } from "@/lib/certificatesContent";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
 import { GREEN, CREAM, ACCENT, LIME, UDC, SG, h1, h2, eyebrow, eyebrowSm, lead, body, small, stat, btn, cardOnCream } from "@/lib/certificates/ui";
+import { harvestKey, type Fig, type IndexReading, type MethodRow } from "@/lib/certificates/standard";
+import { METHOD_NAME, type Est } from "@/lib/polyphenolStandard";
+import { FRESHNESS, PROOF_POINTS, SCORE_WEIGHTS } from "@/lib/polyphenolScore";
+import { stdCopy } from "@/lib/certificatesContent/standard.en";
 
-const { cert: c, all, content: t, sentence, quality, locale = DEFAULT_LOCALE } = Astro.props as {
+const { cert: c, all, content: t, sentence, quality, locale = DEFAULT_LOCALE, std = null, readings = [] } = Astro.props as {
   cert: Certificate; all: Certificate[]; content: CertContent; sentence: string;
   quality: ReturnType<typeof import("@/lib/certificates").qualityRowsFor>; locale?: Locale;
+  /** The Index's reading of this certificate (IOC Method 2, score); null for oils not on the Index. */
+  std?: IndexReading | null;
+  /** Every reading of this oil by method, one column per harvest (per-oil pages). */
+  readings?: MethodRow[];
 };
+const S = stdCopy;
+const e = std?.entry ?? null;
+const n0 = (v: number) => Math.round(v).toLocaleString("en-US");
+const til = (f: { est: boolean } | null) => (f?.est ? "~" : "");
+const hk = harvestKey(c.harvest);
+// The method as the Index names it (IOC Method 1 / 2), else the record's own name.
+const primaryMethod = e ? METHOD_NAME[e.primary.method] : c.method.name;
+const estLine = (x: Est | null) => !x ? "" : x.measured ? (x === e?.std.total && p.total_uncertainty !== null ? fillT(S.facts.measuredU, { u: p.total_uncertainty }) : S.facts.measured) : fillT(S.facts.estimated, { v: n0((x === e?.std.total ? x.from.total : x.from.compounds) ?? 0), m: METHOD_NAME[x.from.method] });
+const sc = e?.score ?? null;
+const FK = ["acidity", "peroxides", "k232", "k268"] as const;
+const QK: Record<string, (typeof FK)[number]> = { free_acidity: "acidity", peroxide_value: "peroxides", k232: "k232", k268_or_k270: "k268" };
+const parts = sc ? (["pair", "total", "freshness", "proof"] as const).map((k) => ({ k, pts: sc.parts[k], of: SCORE_WEIGHTS[k] })) : [];
+const proofRows = sc && e?.proof ? [
+  { label: S.score.proof[e.proof.polyphenol_accreditation], pts: sc.proof.accreditation, of: PROOF_POINTS.in_scope },
+  { label: e.proof.harvest_on_report ? S.score.proof.harvest : S.score.proof.noHarvest, pts: sc.proof.harvest, of: PROOF_POINTS.harvest },
+  { label: e.proof.lot_on_report ? S.score.proof.lot : S.score.proof.noLot, pts: sc.proof.lot, of: PROOF_POINTS.lot },
+  { label: sc.proof.method2 ? S.score.proof.method2 : S.score.proof.noMethod2, pts: sc.proof.method2, of: PROOF_POINTS.method2 },
+] : [];
+// This harvest's readings only: one row per method the lab used on it.
+// Every method this oil has been read with, in the same order on every tab;
+// a method not run on this harvest says so, with no figures from another harvest.
+const mine = readings.map((row) => ({ row, cell: row.cells[c.harvest] ?? null }));
+const MEAS = ["pair", "oleocanthal", "oleacein", "total"] as const;
+const fig = (f: Fig | null) => (f ? `${f.est ? "~" : ""}${n0(f.v)}` : "–");
+const indexHref = "/polyphenol-index";
+const FRESH_MAX = Object.fromEntries(FK.map((k) => [k, FRESHNESS[k].points])) as Record<(typeof FK)[number], number>;
 const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
 const title = oilTitle(c);
@@ -48,7 +82,7 @@ const secondaryRows: Row[] = c.secondary_method
 const scale = p.total ?? Math.max(...[...primaryRows, ...secondaryRows].map((r) => numeric(r.value) ?? 0), 1);
 const pct = (v: number | string | null) => { const n = numeric(v); return n === null ? 0 : Math.max((n / scale) * 100, 0.6); };
 const groups = [
-  { title: `${c.method.name}${c.method.reference ? ` · ${c.method.reference}` : ""}`, rows: primaryRows },
+  { title: `${primaryMethod}${c.method.reference ? ` · ${c.method.reference.replace(/ \(Method \d\)$/, "")}` : ""}`, rows: primaryRows },
   ...(c.secondary_method && secondaryRows.length ? [{ title: `${c.secondary_method.name}${c.secondary_method.technique ? ` · ${c.secondary_method.technique}` : ""}`, rows: secondaryRows }] : []),
 ];
 const timeline = [
@@ -63,8 +97,44 @@ const seriesPoints = c.series
   .map((id) => all.find((x) => x.id === id)!)
   .map((x) => ({ id: x.id, date: certificateDate(x), total: x.phenolics.total, sum: x.oleocanthal_plus_oleacein, current: x.id === c.id }));
 ---
+{e ? (
+<section class="cs-hero px-4 md:px-8 pb-16 md:pb-20" style="padding-top:124px;">
+  <div class="mx-auto pt-10" style="max-width:1240px;">
+    <slot name="nav" />
+    <p class="cs-eyebrow">{S.eyebrow}</p>
+    <h1 class="cs-h1">{fillT(S.h1, { name: title.replace(` ${c.harvest}`, ""), h: hk })}</h1>
+    <dl class="cs-facts">
+      <div>
+        <dt>{S.facts.score}</dt>
+        {sc ? <dd class="cs-v"><b>{sc.display}</b> <span>{S.facts.of100}</span></dd> : <dd class="cs-v"><b>–</b></dd>}
+        <dd>{sc && e.rank ? fillT(S.facts.rank, { r: e.rank, n: std!.of, h: hk }) : S.facts.noScore}</dd>
+      </div>
+      <div>
+        <dt>{S.facts.pair}</dt>
+        <dd class="cs-v"><b>{e.std.compounds ? `${til(e.std.compounds.measured ? null : { est: true })}${n0(e.std.compounds.value)}` : "–"}</b> <span>mg/kg</span></dd>
+        <dd>{estLine(e.std.compounds)}</dd>
+      </div>
+      <div>
+        <dt>{S.facts.total}</dt>
+        <dd class="cs-v"><b>{e.std.total ? `${til(e.std.total.measured ? null : { est: true })}${n0(e.std.total.value)}` : "–"}</b> <span>mg/kg</span></dd>
+        <dd>{estLine(e.std.total)}</dd>
+      </div>
+      <div>
+        <dt>{S.facts.lab}</dt>
+        <dd class="cs-lab">{labShort(c)}</dd>
+        <dd>{[c.certificate.iso_17025 ? "ISO/IEC 17025" : null, fillT(S.facts.report, { no: c.certificate.report_number })].filter(Boolean).join(" · ")}</dd>
+      </div>
+    </dl>
+    <div class="flex flex-wrap items-center gap-3 mt-10">
+      <a href={locale.slug ? `/${locale.slug}${c.product_url}` : c.product_url} class="cs-btn cs-btn-lime">{t.detail.buy}</a>
+      <a href={c.certificate.pdf} target="_blank" rel="noopener" class="cs-btn cs-btn-line">{t.detail.pdf}</a>
+      {sc && <a href={indexHref} class="cs-link">{S.indexLink}</a>}
+    </div>
+  </div>
+</section>
+) : (
 <section class="px-6 pb-14" style={`background-color:${GREEN}; padding-top:124px;`}>
-  <div class="container mx-auto max-w-5xl pt-10">
+  <div class="mx-auto max-w-[1240px] pt-10">
     <slot name="nav" />
     <p class="mb-4" style={`${eyebrow} color:${ACCENT};`}>{fillT(t.detail.eyebrow, { h: c.harvest })}</p>
     <h1 class="mb-5" style={`${h1} color:${CREAM};`}>{fillT(t.detail.h1, { name: title.replace(` ${c.harvest}`, ""), h: c.harvest })}</h1>
@@ -87,9 +157,66 @@ const seriesPoints = c.series
     </div>
   </div>
 </section>
+)}
 
-<section class="py-20 md:py-24 px-6" style={`background-color:${CREAM};`}>
-  <div class="container mx-auto max-w-5xl">
+{sc && (
+<section class="cs-paper px-4 md:px-8 py-20 md:py-24">
+  <div class="mx-auto" style="max-width:1240px;">
+    <p class="cs-eb">{S.score.eyebrow}</p>
+    <h2 class="cs-h2">{fillT(S.score.h2, { d: sc.display })}</h2>
+    <p class="cs-lead">{S.score.lead}</p>
+    <dl class="cs-parts">
+      {parts.map((pt) => (
+        <div class="cs-part">
+          <dt><b>{pt.pts.toFixed(1)}</b><span>{`${S.score.of} ${pt.of}`}</span><span class="cs-pname">{S.score.parts[pt.k]}</span></dt>
+          <dd class="cs-meter" aria-hidden="true"><span style={`width:${(pt.pts / pt.of) * 100}%;`}></span></dd>
+          {pt.k === "pair" && <dd>{fillT(S.score.pairWhy, { v: `${til(e!.std.compounds?.measured ? null : { est: true })}${n0(e!.pairShown ?? 0)}` })}</dd>}
+          {pt.k === "total" && e!.std.total && <dd>{fillT(S.score.totalWhy, { v: `${til(e!.std.total.measured ? null : { est: true })}${n0(e!.std.total.value)}` })}</dd>}
+          {pt.k === "freshness" && (
+            <dd><ul class="cs-sub">{FK.map((k) => <li><span>{`${S.score.fresh[k]} ${sc.freshness[k].value ?? "–"}`}</span><span>{`${sc.freshness[k].points.toFixed(1)} ${S.score.of} ${FRESH_MAX[k]}`}</span></li>)}</ul></dd>
+          )}
+          {pt.k === "proof" && (
+            <dd><ul class="cs-sub">{proofRows.map((r) => <li><span>{r.label}</span><span>{`${r.pts} ${S.score.of} ${r.of}`}</span></li>)}</ul></dd>
+          )}
+        </div>
+      ))}
+    </dl>
+    <p class="cs-foot">{fillT(S.score.sum, { raw: sc.raw.toFixed(1), d: sc.display })}</p>
+  </div>
+</section>
+)}
+
+{mine.length > 0 && (
+<section class="cs-paper cs-tint px-4 md:px-8 py-20 md:py-24">
+  <div class="mx-auto" style="max-width:1240px;">
+    <p class="cs-eb">{S.readings.eyebrow}</p>
+    <h2 class="cs-h2">{S.readings.h2}</h2>
+    <p class="cs-lead">{S.readings.lead}</p>
+    <div class="overflow-x-auto mt-10">
+      <table class="cs-rt">
+        <thead>
+          <tr><th>{S.readings.method}</th>{MEAS.map((m) => <th>{S.readings.measures[m]}</th>)}</tr>
+        </thead>
+        <tbody>
+          {mine.map(({ row, cell }) => (
+            <tr>
+              <th scope="row">{row.method === "std" ? S.readings.std : `${row.label}, ${S.readings.asPrinted.toLowerCase()}`}</th>
+              {cell ? MEAS.map((m) => {
+                const f = cell[m];
+                return <td>{fig(f)}{f?.est && f.low !== null && <span class="cs-rng">{`${n0(f.low)} to ${n0(f.high!)}`}</span>}</td>;
+              }) : <td colspan={MEAS.length} class="cs-nt">{S.readings.notTested}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="cs-foot">{mine.some(({ cell }) => MEAS.some((m) => cell?.[m]?.est)) ? S.readings.note : S.readings.noteUnit}</p>
+  </div>
+</section>
+)}
+
+<section class="py-20 md:py-24 px-4 md:px-8" style={`background-color:${CREAM};`}>
+  <div class="mx-auto max-w-[1240px]">
     <p class="mb-5" style={`${eyebrow} color:rgba(27,66,41,.55);`}>{t.detail.whatsIn.eyebrow}</p>
     <h2 class="mb-6" style={`${h2} color:${GREEN};`}>
       {primaryRows.length > 1 || secondaryRows.length ? fillT(t.detail.whatsIn.h2Many, { unit: p.unit }) : t.detail.whatsIn.h2One}
@@ -107,7 +234,7 @@ const seriesPoints = c.series
             {g.rows.map((r, i) => (
               <tr style={i < g.rows.length - 1 ? "border-bottom:1px dashed #1B4229;" : ""}>
                 <td class="p-4 md:p-5 align-top" style="width:44%;">
-                  <p style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; color:${GREEN};`}>
+                  <p style={`font-family:${SG}; font-weight:600; font-size:1.05rem; color:${GREEN};`}>
                     {["oleocanthal", "oleacein", "hydroxytyrosol", "tyrosol"].includes(r.key)
                       ? <a href={`${methodsHref}#compounds`} class="underline decoration-1 underline-offset-4">{r.name}</a>
                       : r.name}
@@ -120,7 +247,7 @@ const seriesPoints = c.series
                     <svg class="flex-1 h-8" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
                       <rect x="0" y="0" width={pct(r.value)} height="10" rx="1.2" fill={r.key === "total" ? GREEN : r.key === "oleocanthal" || r.key === "oleacein" ? "#5C6E45" : "#8A9B6F"} />
                     </svg>
-                    <span class="whitespace-nowrap" style={`font-family:${UDC}; font-weight:700; font-size:1.15rem; color:${GREEN}; min-width:5.5rem; text-align:right;`}>
+                    <span class="whitespace-nowrap" style={`font-family:${SG}; font-weight:600; font-size:1.1rem; font-variant-numeric:tabular-nums; color:${GREEN}; min-width:5.5rem; text-align:right;`}>
                       {formatValue(r.value)}{r.key === "total" && p.total_uncertainty !== null && <span style={`font-family:${SG}; font-weight:400; font-size:.9rem; color:rgba(27,66,41,.6);`}> ±{p.total_uncertainty}</span>}
                     </span>
                   </div>
@@ -135,15 +262,15 @@ const seriesPoints = c.series
   </div>
 </section>
 
-<section class="py-20 md:py-24 px-6" style="background-color:rgba(27,66,41,.05);">
-  <div class="container mx-auto max-w-5xl">
+<section class="py-20 md:py-24 px-4 md:px-8" style="background-color:rgba(27,66,41,.05);">
+  <div class="mx-auto max-w-[1240px]">
     <p class="mb-5" style={`${eyebrow} color:rgba(27,66,41,.55);`}>{t.detail.tested.eyebrow}</p>
-    <h2 class="mb-10" style={`${h2} color:${GREEN};`}>{fillT(t.detail.tested.h2, { method: c.method.name, lab: labShort(c), place: c.certificate.lab_city ?? c.certificate.lab_country })}</h2>
+    <h2 class="mb-10" style={`${h2} color:${GREEN};`}>{fillT(t.detail.tested.h2, { method: primaryMethod, lab: labShort(c), place: c.certificate.lab_city ?? c.certificate.lab_country })}</h2>
 
     <div class="grid md:grid-cols-2 gap-5 mb-10">
       <div class="p-7" style={cardOnCream}>
         <p class="mb-2" style={`${eyebrowSm} color:rgba(27,66,41,.55);`}>{t.detail.tested.method}</p>
-        <h3 class="mb-3" style={`font-family:${UDC}; font-weight:700; font-size:1.5rem; color:${GREEN};`}>{c.method.name}</h3>
+        <h3 class="mb-3" style={`font-family:${UDC}; font-weight:700; font-size:1.5rem; color:${GREEN};`}>{primaryMethod}</h3>
         {c.method.reference && <p class="mb-3" style={`${small} color:rgba(27,66,41,.7);`}>{c.method.reference}</p>}
         <p class="mb-4" style={`${body} font-size:1rem; color:rgba(27,66,41,.82);`}>{t.methodNotes[c.method.name]}.</p>
         {c.secondary_method && (
@@ -189,8 +316,8 @@ const seriesPoints = c.series
 </section>
 
 {quality.length > 0 && (
-  <section class="py-20 md:py-24 px-6" style={`background-color:${CREAM};`}>
-    <div class="container mx-auto max-w-5xl">
+  <section class="py-20 md:py-24 px-4 md:px-8" style={`background-color:${CREAM};`}>
+    <div class="mx-auto max-w-[1240px]">
       <p class="mb-5" style={`${eyebrow} color:rgba(27,66,41,.55);`}>{t.detail.quality.eyebrow}</p>
       <h2 class="mb-6" style={`${h2} color:${GREEN};`}>{allWithin ? fillT(t.detail.quality.h2Within, { n: quality.length }) : t.detail.quality.h2Printed}</h2>
       <p class="mb-10" style={`${lead} color:rgba(27,66,41,.78);`}>{t.detail.quality.lead}</p>
@@ -198,20 +325,21 @@ const seriesPoints = c.series
         <table class="w-full border-collapse" style={`font-family:${SG}; font-size:1.05rem;`}>
           <thead>
             <tr style={`border-bottom:2px dashed ${GREEN};`}>
-              {t.detail.quality.cols.map((th) => (
-                <th class="text-left p-4 md:p-5" style={`font-family:${UDC}; font-weight:700; font-size:.9rem; letter-spacing:.06em; text-transform:uppercase; color:${GREEN};`}>{th}</th>
+              {[...t.detail.quality.cols, ...(sc ? [S.qualityPoints] : [])].map((th) => (
+                <th class="text-left p-4 md:p-5" style={`font-family:${SG}; font-weight:600; font-size:1rem; color:${GREEN};`}>{th}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {quality.map((q, i) => (
               <tr style={i < quality.length - 1 ? "border-bottom:1px dashed #1B4229;" : ""}>
-                <td class="p-4 md:p-5" style={`font-family:${UDC}; font-weight:700; color:${GREEN};`}>{q.label}{q.unit && <span style={`font-family:${SG}; font-weight:400; color:rgba(27,66,41,.6);`}> · {q.unit}</span>}</td>
+                <td class="p-4 md:p-5" style={`font-family:${SG}; font-weight:600; color:${GREEN};`}>{q.label}{q.unit && <span style={`font-family:${SG}; font-weight:400; color:rgba(27,66,41,.6);`}> · {q.unit}</span>}</td>
                 <td class="p-4 md:p-5" style={`color:${GREEN};`}>
                   <span class="inline-block px-3 py-1 rounded-full" style={`background-color:${q.within ? LIME : "#F6D2D0"}; font-weight:600;`}>{q.value.toFixed(q.key === "k268_or_k270" || q.key === "delta_k" ? 3 : q.decimals)}</span>
                   {q.uncertainty !== null && <span style="color:rgba(27,66,41,.6);"> ±{q.uncertainty}</span>}
                 </td>
                 <td class="p-4 md:p-5" style="color:rgba(27,66,41,.8);">≤ {q.max.toFixed(q.decimals)}</td>
+                {sc && <td class="p-4 md:p-5" style="color:rgba(27,66,41,.8); font-variant-numeric:tabular-nums;">{QK[q.key] ? `${sc.freshness[QK[q.key]].points.toFixed(1)} ${S.score.of} ${FRESH_MAX[QK[q.key]]}` : S.notScored}</td>}
               </tr>
             ))}
           </tbody>
@@ -226,11 +354,11 @@ const seriesPoints = c.series
 
 {seriesPoints.length > 1 && <SeriesChart points={seriesPoints} unit={p.unit} content={t} />}
 
-<CertificateCaveats methodName={c.method.name} content={t} />
+<CertificateCaveats methodName={primaryMethod} content={t} />
 
 {c.efsa_claim_eligible === true && (
-  <section class="py-16 px-6" style={`background-color:${LIME};`}>
-    <div class="container mx-auto max-w-4xl">
+  <section class="py-16 px-4 md:px-8" style={`background-color:${LIME};`}>
+    <div class="mx-auto max-w-[1240px]">
       <p class="mb-4" style={`${eyebrow} color:rgba(27,66,41,.6);`}>{t.detail.efsa.eyebrow}</p>
       <h2 class="mb-4" style={`${h2} color:${GREEN};`}>{t.detail.efsa.h2}</h2>
       <p style={`${body} color:rgba(27,66,41,.85);`}>{fillT(t.detail.efsa.body, { v: p.hydroxytyrosol_and_derivatives })}</p>
@@ -238,8 +366,8 @@ const seriesPoints = c.series
   </section>
 )}
 
-<section class="py-20 md:py-24 px-6" style={`background-color:${CREAM};`}>
-  <div class="container mx-auto max-w-5xl grid md:grid-cols-[260px_1fr] gap-10 items-start">
+<section class="py-20 md:py-24 px-4 md:px-8" style={`background-color:${CREAM};`}>
+  <div class="mx-auto max-w-[1240px] grid md:grid-cols-[260px_1fr] gap-10 items-start">
     <a href={c.certificate.pdf} target="_blank" rel="noopener" class="block rounded-xl overflow-hidden" style="border:1px solid rgba(27,66,41,.2); box-shadow:0 12px 32px rgba(16,34,27,.12);">
       <img src={c.certificate.thumbnail} alt={fillT(t.detail.original.thumbAlt, { lab: c.certificate.lab_name, no: c.certificate.report_number })} width="640" height="905" loading="lazy" class="w-full h-auto" />
     </a>
@@ -262,4 +390,47 @@ const seriesPoints = c.series
   @media (min-width: 1024px) {
     .cert-tiles { grid-template-columns: repeat(var(--tiles), minmax(0, 1fr)); }
   }
+  /* The Index's look: dark hero with lime figures, paper sections below. */
+  .cs-hero{background-color:#0E1C15;color:#FFFAEA}
+  .cs-eyebrow{font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:#9BAA95}
+  .cs-h1{margin-top:12px;color:#FFFAEA;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2.3rem,5vw,4.4rem);line-height:.98;letter-spacing:-.04em;max-width:20ch}
+  .cs-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:24px;margin:36px 0 0;padding-top:24px;border-top:1px solid rgba(255,250,234,.16)}
+  .cs-facts div{display:grid;align-content:start;row-gap:6px}
+  .cs-facts dt{color:#FFFAEA;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(1.02rem,1.2vw,1.15rem)}
+  .cs-facts dd{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(255,250,234,.7)}
+  .cs-v b{font-family:'UDC Working Man Sans',sans-serif;font-weight:700;font-size:2.4rem;letter-spacing:-.02em;color:#CDDB2D;font-variant-numeric:tabular-nums}
+  .cs-v span{font-size:.95rem;color:rgba(255,250,234,.55)}
+  .cs-facts .cs-lab{font-weight:600;color:#FFFAEA}
+  .cs-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem}
+  .cs-btn-lime{background:#CDDB2D;color:#0E1C15}
+  .cs-btn-line{border:1px solid rgba(255,250,234,.4);color:#FFFAEA}
+  .cs-btn-line:hover{border-color:#FFFAEA}
+  .cs-link{margin-left:8px;font-family:'Space Grotesk',sans-serif;font-size:1rem;color:#CDDB2D;text-decoration:underline;text-underline-offset:4px}
+  .cs-paper{background-color:#FFFAEA;color:#0E1C15}
+  .cs-tint{background-color:#F4EFDD}
+  .cs-eb{font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:rgba(14,28,21,.6)}
+  .cs-h2{margin-top:12px;color:#0E1C15;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2rem,4vw,3.2rem);line-height:1;letter-spacing:-.035em}
+  .cs-lead{margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(14,28,21,.75)}
+  .cs-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:20px;margin:40px 0 0}
+  .cs-part{display:grid;align-content:start;row-gap:10px;padding:24px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(14,28,21,.12)}
+  .cs-part dt{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;font-family:'Space Grotesk',sans-serif}
+  .cs-part dt b{font-family:'UDC Working Man Sans',sans-serif;font-weight:700;font-size:2rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .cs-part dt span{font-size:.95rem;color:rgba(14,28,21,.55)}
+  .cs-part dt .cs-pname{flex-basis:100%;font-size:1.05rem;font-weight:600;color:#0E1C15}
+  .cs-part dd{margin:0;font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.5;color:rgba(14,28,21,.72)}
+  .cs-meter{height:8px;border-radius:999px;background:rgba(14,28,21,.1);overflow:hidden}
+  .cs-meter span{display:block;height:100%;border-radius:999px;background:#1B4229}
+  .cs-sub{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .cs-sub li{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+  .cs-sub li span:last-child{white-space:nowrap;color:#0E1C15}
+  .cs-foot{margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.5;color:rgba(14,28,21,.6)}
+  .cs-rt{width:100%;min-width:560px;border-collapse:collapse;font-family:'Space Grotesk',sans-serif;font-size:1.02rem}
+  .cs-rt th,.cs-rt td{text-align:left;padding:12px 16px;border-bottom:1px solid rgba(14,28,21,.1)}
+  .cs-rt thead th{font-weight:600;border-bottom:1px solid rgba(14,28,21,.4)}
+  .cs-rt tbody th[scope=row]{font-weight:400;color:rgba(14,28,21,.75)}
+  .cs-rt td{font-variant-numeric:tabular-nums;font-weight:600}
+  .cs-rt .is-here{background:rgba(205,219,45,.22)}
+  .cs-rt-m th{padding-top:28px;font-weight:600;font-size:1.05rem;border-bottom:1px solid rgba(14,28,21,.4)}
+  .cs-rng{display:block;font-weight:400;font-size:.9rem;color:rgba(14,28,21,.55)}
+  .cs-nt{font-weight:400;color:rgba(14,28,21,.45)}
 </style>

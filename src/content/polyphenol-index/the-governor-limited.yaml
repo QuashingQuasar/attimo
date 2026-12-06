@@ -13,9 +13,12 @@ total_secondary: null
 oleocanthal: 577
 oleacein: 298
 report:
-  status: viewable
-  url: https://thegovernorevoo.co.uk/products/the-governor-premium-unfiltered-extra-virgin-olive-oil
-  label: COA download on the Premium product page
+  # The 2025/26 Limited Edition certificate is no longer on the producer's
+  # site (6 Dec 2026): the Limited page links the 2026/27 one, the Premium page
+  # the Premium 2025/26 one (C2526-00292). No public report, so no score.
+  status: none
+  url: https://thegovernorevoo.co.uk/products/the-governor-limited-edition-extra-virgin-olive-oil
+  label: 2025/26 certificate no longer published
 source_url: https://thegovernorevoo.co.uk
 image: /images/index/the-governor-limited.jpg
 price: "£49.95 (Limited) / £39.95 (Premium) per 500ml"
@@ -27,4 +30,11 @@ availability: backorder
 note: Corfiot Lianolia with the strongest fully documented compound pair in the index, in both grades.
 also: "Premium: 771 combined (476 + 295), total 1,174"
 attimo_certificate: null
+# Score inputs, read from the public report (6 Dec 2026).
+quality: null
+proof:
+  polyphenol_accreditation: "none"
+  harvest_on_report: true
+  lot_on_report: null
+  assumed: false
 verified: "2026-09"

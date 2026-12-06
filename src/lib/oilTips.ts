@@ -20,7 +20,7 @@ export const OIL_TIPS: Record<string, OilTips> = {
     total:
       "All the polyphenols the lab counted, in milligrams per kilo of oil. Each test method counts a different set of compounds, so a total only compares with totals from the same method.",
     compounds:
-      "Oleocanthal and oleacein added together: the two best-studied polyphenols in olive oil. Oleocanthal causes the peppery catch in your throat. Labs measure both the same way, so this figure compares across test methods.",
+      "Oleocanthal and oleacein added together: the two best-studied polyphenols in olive oil. Oleocanthal causes the peppery catch in your throat. Methods that weigh the molecule itself (IOC Method 2, NMR, mass spectrometry) read both within about 15% of each other. Older HPLC reports can read them lower.",
     value:
       "The price of the bottle divided by the milligrams of oleocanthal and oleacein in it. The lower the figure, the more of the two compounds you get for your money.",
     score:

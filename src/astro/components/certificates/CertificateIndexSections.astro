@@ -1,0 +1,449 @@
+---
+// One lab analysis of an ATTIMO oil, in the Polyphenol Index's visual
+// language (dark ground, lime figures, Space Grotesk tiles, its tables, steps
+// and lists). The page is about the analysis: its results lead, stated on IOC
+// Method 2; the Index appears as one score line with a link. Used for oils on
+// the Index; other oils and languages keep CertificateSections for now.
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { certificateJsonPath, formatDateFor, expressedAsFor, formatValue, labShort, oilTitle, type Certificate } from "@/lib/certificates";
+import { LIMIT_SOURCES } from "@/lib/certificates/evooLimits";
+import { certIndexHrefFor, fillT, type CertContent } from "@/lib/certificatesContent";
+import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
+import { harvestKey, type Fig, type IndexReading, type MethodRow } from "@/lib/certificates/standard";
+import { METHOD_NAME } from "@/lib/polyphenolStandard";
+import { FRESHNESS } from "@/lib/polyphenolScore";
+import { stdCopy as S } from "@/lib/certificatesContent/standard.en";
+
+const { cert: c, content: t, quality, locale = DEFAULT_LOCALE, std, readings = [] } = Astro.props as {
+  cert: Certificate; content: CertContent;
+  quality: ReturnType<typeof import("@/lib/certificates").qualityRowsFor>; locale?: Locale;
+  std: IndexReading; readings?: MethodRow[];
+};
+const e = std.entry;
+const p = c.phenolics;
+const hk = harvestKey(c.harvest);
+const title = oilTitle(c).replace(` ${c.harvest}`, "");
+const n0 = (v: number) => Math.round(v).toLocaleString("en-US");
+const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
+const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
+const primaryMethod = METHOD_NAME[e.primary.method];
+const rank = e.score && e.rank ? fillT(S.facts.rank, { r: e.rank, n: std.of, h: hk }) : null;
+const sc = e.score;
+
+// Every reading by method, this harvest only; every tab lists the same methods.
+const MEAS = ["pair", "oleocanthal", "oleacein", "total"] as const;
+const mine = readings.flatMap((row) => (row.cells[c.harvest] ? [{ row, cell: row.cells[c.harvest]! }] : []));
+const fig = (f: Fig | null) => (f ? `${f.est ? "~" : ""}${n0(f.v)}` : "–");
+
+// The compounds the report lists, per assay.
+interface Row { key: string; name: string; sub: string | null; value: number | string | null; note: string }
+const numeric = (v: number | string | null) => (typeof v === "number" ? v : null);
+const primaryRows: Row[] = [
+  p.total !== null && { key: "total", name: S.facts.total, sub: p.total_expressed_as ? `${t.detail.whatsIn.asPrefix} ${expressedAsFor(p.total_expressed_as, t.lang)}` : null, value: p.total, note: t.compoundNotes.total },
+  ...(["hydroxytyrosol", "tyrosol", "oleocanthal", "oleacein"] as const)
+    .filter((k) => c.method.applies_to.includes(k) && p[k] !== null)
+    .map((k) => ({ key: k, name: k[0].toUpperCase() + k.slice(1), sub: k === "hydroxytyrosol" ? "3,4-DHPEA" : k === "tyrosol" ? "p-HPEA" : null, value: p[k], note: t.compoundNotes[k] })),
+  ...p.other.map((o) => ({ key: o.abbreviation ?? o.name, name: o.name, sub: o.abbreviation, value: o.value, note: t.compoundNotes[o.abbreviation ?? o.name] ?? "" })),
+].filter(Boolean) as Row[];
+const secondaryRows: Row[] = c.secondary_method
+  ? (["oleocanthal", "oleacein"] as const)
+      .filter((k) => c.secondary_method!.applies_to.includes(k) && p[k] !== null)
+      .map((k) => ({ key: k, name: k[0].toUpperCase() + k.slice(1), sub: null, value: p[k], note: t.compoundNotes[k] }))
+  : [];
+const scale = p.total ?? Math.max(...[...primaryRows, ...secondaryRows].map((r) => numeric(r.value) ?? 0), 1);
+const pct = (v: number | string | null) => { const x = numeric(v); return x === null ? 0 : Math.max((x / scale) * 100, 0.8); };
+const groups = [
+  { title: `${primaryMethod}${c.method.reference ? `, ${c.method.reference.replace(/ \(Method \d\)$/, "")}` : ""}`, rows: primaryRows },
+  ...(c.secondary_method && secondaryRows.length ? [{ title: c.secondary_method.name, rows: secondaryRows }] : []),
+];
+
+// Freshness: the report's figures beside the legal limit and the Index points.
+const QK: Record<string, keyof typeof FRESHNESS> = { free_acidity: "acidity", peroxide_value: "peroxides", k232: "k232", k268_or_k270: "k268" };
+
+const steps = [
+  [t.detail.timeline.drawn, c.certificate.sample_date],
+  [t.detail.timeline.received, c.certificate.sample_received_date],
+  [t.detail.timeline.began, c.certificate.tests_started_date],
+  [t.detail.timeline.completed, c.certificate.tests_completed_date],
+  [t.detail.timeline.issued, c.certificate.report_date],
+].filter((x): x is [string, string] => Boolean(x[1]));
+const labLines: [string, string][] = [
+  [t.detail.tested.method, `${primaryMethod}${c.method.reference ? `, ${c.method.reference}` : ""}`],
+  ...(c.secondary_method ? [[S.cert.secondary, c.secondary_method.name] as [string, string]] : []),
+  [t.detail.tested.laboratory, [c.certificate.lab_name, c.certificate.lab_city, c.certificate.lab_country].filter(Boolean).join(", ")],
+  [t.detail.tested.iso, c.certificate.iso_17025 === null ? t.detail.tested.isoNotStated : c.certificate.iso_17025 ? t.detail.tested.isoYes : t.detail.tested.isoNo],
+  [t.detail.tested.report, `${c.certificate.report_number}${c.certificate.report_type ? `, ${c.certificate.report_type}` : ""}`],
+  ...(c.certificate.sample_reference ? [[S.cert.sample, c.certificate.sample_reference] as [string, string]] : []),
+  ...(c.certificate.signed_by ? [[t.detail.tested.signed, c.certificate.signed_by] as [string, string]] : []),
+];
+const buyHref = locale.slug ? `/${locale.slug}${c.product_url}` : c.product_url;
+
+// The headline results of this analysis, on IOC Method 2.
+const H = S.hero;
+const st = e.std;
+const tilde = (x: { measured: boolean } | null) => (x && !x.measured ? "~" : "");
+const totalSub = st.total
+  ? st.total.measured
+    ? fillT(H.totalMeasured, { u: p.total_uncertainty ?? "" }).replace(/, ±$/, "")
+    : fillT(H.totalEstimated, { v: n0(st.total.from.total ?? 0), m: METHOD_NAME[st.total.from.method] })
+  : "";
+const oc = st.oleocanthal, oa = st.oleacein;
+const pairSplit = oc && oa ? (oc.value / (oc.value + oa.value)) * 100 : null;
+const claim = typeof p.hydroxytyrosol_and_derivatives === "number" ? p.hydroxytyrosol_and_derivatives : null;
+const acid = quality.find((r) => r.key === "free_acidity") ?? null;
+const labLine = fillT(H.labLine, {
+  lab: c.certificate.lab_name.replace(/ S\.r\.l\.$/, ""),
+  place: c.certificate.lab_city ?? c.certificate.lab_country,
+  iso: c.certificate.iso_17025 ? " · ISO/IEC 17025" : "",
+  no: c.certificate.report_number,
+  date: d(c.certificate.report_date),
+});
+
+// What the total is made of: the named compounds as shares of it.
+const parts = p.total
+  ? primaryRows.filter((r) => r.key !== "total" && typeof r.value === "number" && (r.value as number) > 0)
+      .sort((x, y) => (y.value as number) - (x.value as number))
+  : [];
+const topParts = parts.slice(0, 5);
+const restSum = parts.slice(5).reduce((a2, r) => a2 + (r.value as number), 0);
+const named = parts.reduce((a2, r) => a2 + (r.value as number), 0);
+const unnamed = p.total ? Math.max(0, p.total - named) : 0;
+const SEG = ["#CDDB2D", "#4C8A3F", "#1B4229", "#9BAA95", "#7FA36A"];
+const comp = p.total ? [
+  ...topParts.map((r, i) => ({ name: r.name, v: r.value as number, color: SEG[i] })),
+  ...(restSum > 0 ? [{ name: H.compOther, v: restSum, color: "rgba(14,28,21,.35)" }] : []),
+  ...(unnamed > 0 ? [{ name: H.compUnnamed, v: unnamed, color: "rgba(14,28,21,.12)" }] : []),
+] : [];
+---
+
+<!-- ═══ THE ANALYSIS: its results, on IOC Method 2 ═══ -->
+<section class="ci-dark px-4 md:px-8 pb-20 md:pb-24" style="padding-top:124px;">
+  <div class="mx-auto pt-10" style="max-width:1240px;">
+    <slot name="nav" />
+    <p class="ci-eb-d">{S.eyebrow}</p>
+    <h1 class="ci-h1">{fillT(S.h1, { name: title, h: hk })}</h1>
+    <p class="ci-labline">{labLine}</p>
+
+    <dl class="ci-res">
+      {st.total && (
+        <div class="ci-r ci-r-lead">
+          <dt>{S.facts.total}</dt>
+          <dd class="ci-rv"><b>{tilde(st.total)}{n0(st.total.value)}</b><span>mg/kg</span></dd>
+          <dd class="ci-rs">{totalSub}</dd>
+        </div>
+      )}
+      {st.compounds && (
+        <div class="ci-r">
+          <dt>{S.facts.pair}</dt>
+          <dd class="ci-rv"><b>{tilde(st.compounds)}{n0(st.compounds.value)}</b><span>mg/kg</span></dd>
+          {pairSplit !== null && <dd class="ci-split" aria-hidden="true"><span style={`width:${pairSplit}%;`}></span></dd>}
+          <dd class="ci-rs">{fillT(H.pairSub, { oc: `${tilde(oc)}${n0(oc!.value)}`, oa: `${tilde(oa)}${n0(oa!.value)}` })}</dd>
+        </div>
+      )}
+      {claim !== null && (
+        <div class="ci-r">
+          <dt>{H.claim}</dt>
+          <dd class="ci-rv"><b>{n0(claim)}</b><span>mg/kg</span></dd>
+          <dd class="ci-rs">{H.claimSub}</dd>
+        </div>
+      )}
+      {acid && (
+        <div class="ci-r">
+          <dt>{H.acidity}</dt>
+          <dd class="ci-rv"><b>{acid.value.toFixed(acid.decimals)}</b><span>%</span></dd>
+          <dd class="ci-rs">{fillT(H.aciditySub, { max: acid.max.toFixed(acid.decimals) })}</dd>
+        </div>
+      )}
+    </dl>
+
+    <div class="ci-actions mt-8">
+      <div class="flex flex-wrap items-center gap-3">
+        <a href={c.certificate.pdf} target="_blank" rel="noopener" class="ci-btn ci-btn-lime">{t.detail.pdf}</a>
+        <a href={buyHref} class="ci-btn ci-btn-line">{t.detail.buy}</a>
+      </div>
+      {sc && (
+        <a href={S.indexHref} class="ci-index">
+          <span class="ci-index-l">{H.indexLabel}</span>
+          <span class="ci-index-v">{sc.display}<i>/100</i></span>
+          {rank && <span class="ci-index-r">{rank}</span>}
+          <span class="ci-index-go" aria-hidden="true">→</span>
+        </a>
+      )}
+    </div>
+
+    <!-- Every reading by method: same rows on every harvest tab. -->
+    <div class="mt-16">
+      <h2 class="ci-h2-d">{S.readings.h2}</h2>
+      <p class="ci-lead-d">{mine.length > 1 ? S.readings.lead : S.readings.leadOne}</p>
+      <div class="overflow-x-auto mt-8">
+        <table class="ci-tab-d">
+          <thead><tr><th>{S.readings.method}</th>{MEAS.map((m) => <th>{S.readings.measures[m]}</th>)}</tr></thead>
+          <tbody>
+            {mine.map(({ row, cell }) => (
+              <tr>
+                <th scope="row">{row.method === "std" ? S.readings.std : `${row.label}, ${S.readings.asPrinted.toLowerCase()}`}</th>
+                {MEAS.map((m) => {
+                  const f = cell[m];
+                  return <td class="num">{fig(f)}{f?.est && f.low !== null && <span class="ci-rng">{`${n0(f.low)} to ${n0(f.high!)}`}</span>}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ci-note-d">{mine.some(({ cell }) => MEAS.some((m) => cell[m]?.est)) ? S.readings.note : S.readings.noteUnit}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHAT'S IN IT: every compound on the report ═══ -->
+<section class="ci-paper px-4 md:px-8 py-20 md:py-28">
+  <div class="mx-auto" style="max-width:1240px;">
+    <p class="ci-eb">{S.cert.compoundsEb}</p>
+    <h2 class="ci-h2">{S.cert.compoundsH2}</h2>
+    <p class="ci-lead">{secondaryRows.length ? S.cert.compoundsLeadTwo : S.cert.compoundsLead}</p>
+    {comp.length > 0 && (
+      <figure class="ci-comp mt-10">
+        <figcaption class="ci-comp-h">{fillT(H.compH, { v: n0(p.total!) })}</figcaption>
+        <div class="ci-comp-bar" role="img" aria-label={comp.map((x) => `${x.name} ${n0(x.v)} mg/kg`).join(", ")}>
+          {comp.map((x) => <span style={`width:${(x.v / p.total!) * 100}%; background:${x.color};`}></span>)}
+        </div>
+        <ul class="ci-comp-k list-none p-0">
+          {comp.map((x) => <li><span class="ci-sw" style={`background:${x.color};`}></span>{x.name} <b>{n0(x.v)}</b> <i>{Math.round((x.v / p.total!) * 100)}%</i></li>)}
+        </ul>
+      </figure>
+    )}
+    <div class={`mt-12 grid grid-cols-1 ${groups.length > 1 ? "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : ""} gap-x-14 gap-y-12`}>
+      {groups.map((g) => (
+        <div class="overflow-x-auto">
+          <h3 class="ci-h3">{g.title}</h3>
+          <table class="ci-tab mt-4">
+            <thead><tr><th>{t.detail.whatsIn.colCompound}</th><th class="ci-barcol" aria-hidden="true"></th><th class="num">mg/kg</th></tr></thead>
+            <tbody>
+              {g.rows.map((r) => (
+                <tr>
+                  <td>
+                    <span class="ci-cname">{r.name}</span>{r.sub && <span class="ci-csub">{` · ${r.sub}`}</span>}
+                    {r.note && <span class="ci-cnote">{r.note}</span>}
+                  </td>
+                  <td class="ci-barcol"><span class="ci-bar" aria-hidden="true"><span style={`width:${pct(r.value)}%;`} class={r.key === "total" ? "is-total" : ""}></span></span></td>
+                  <td class="num">{typeof r.value === "number" ? r.value.toLocaleString("en-US") : formatValue(r.value)}{r.key === "total" && p.total_uncertainty !== null && <span class="ci-unc">{` ±${p.total_uncertainty}`}</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+    {c.notes && t.lang === "en" && <p class="ci-foot">{c.notes}</p>}
+  </div>
+</section>
+
+<!-- ═══ FRESHNESS: the legal limits and the Index points ═══ -->
+{quality.length > 0 && (
+<section class="ci-paper px-4 md:px-8 pb-20 md:pb-28">
+  <div class="mx-auto ci-rule" style="max-width:1240px;">
+    <p class="ci-eb">{S.cert.qualityEb}</p>
+    <h2 class="ci-h2">{S.cert.qualityH2}</h2>
+    <p class="ci-lead">{S.cert.qualityLead}</p>
+    <div class="overflow-x-auto mt-10">
+      <table class="ci-tab">
+        <thead><tr>{[t.detail.quality.cols[0], t.detail.quality.cols[1], H.againstLimit, t.detail.quality.cols[2], S.qualityPoints].map((h, i) => <th class={i === 0 || i === 2 ? "" : "num"}>{h}</th>)}</tr></thead>
+        <tbody>
+          {quality.map((r) => (
+            <tr>
+              <td><span class="ci-cname">{r.label}</span>{r.unit && <span class="ci-csub">{` · ${r.unit}`}</span>}</td>
+              <td class="num"><span class={r.within ? "ci-pill" : "ci-pill is-out"}>{r.value.toFixed(r.key === "k268_or_k270" || r.key === "delta_k" ? 3 : r.decimals)}</span>{r.uncertainty !== null && <span class="ci-unc">{` ±${r.uncertainty}`}</span>}</td>
+              <td class="ci-limcol"><span class="ci-lim" aria-hidden="true"><span class={r.within ? "" : "is-out"} style={`width:${Math.min(100, (Math.abs(r.value) / r.max) * 100)}%;`}></span></span></td>
+              <td class="num">≤ {r.max.toFixed(r.decimals)}</td>
+              <td class="num">{QK[r.key] && sc ? `${sc.freshness[QK[r.key]].points.toFixed(1)} of ${FRESHNESS[QK[r.key]].points}` : S.notScored}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="ci-foot">
+      {t.detail.quality.limitsPre} <a class="underline" href={LIMIT_SOURCES.eu.url} target="_blank" rel="noopener nofollow">{LIMIT_SOURCES.eu.short}, {t.detail.quality.annex}</a> {t.detail.quality.and} <a class="underline" href={LIMIT_SOURCES.ioc.url} target="_blank" rel="noopener nofollow">{LIMIT_SOURCES.ioc.short}, {t.detail.quality.section}</a>{fillT(t.detail.quality.limitsPost, { d: d(LIMIT_SOURCES.eu.verified) })}
+    </p>
+  </div>
+</section>
+)}
+
+<!-- ═══ HOW IT WAS TESTED: the steps, the lab, the method ═══ -->
+<section class="ci-paper px-4 md:px-8 pb-20 md:pb-28">
+  <div class="mx-auto ci-rule" style="max-width:1240px;">
+    <p class="ci-eb">{S.cert.testedEb}</p>
+    <h2 class="ci-h2">{fillT(t.detail.tested.h2, { method: primaryMethod, lab: labShort(c), place: c.certificate.lab_city ?? c.certificate.lab_country })}</h2>
+    <ol class="ci-steps mt-14 list-none p-0" style={`--n:${steps.length};`}>
+      {steps.map(([label, date], i) => (
+        <li class="ci-step">
+          <span class="ci-snum" aria-hidden="true">{i + 1}</span>
+          <p class="ci-sq">{label}</p>
+          <p class="ci-sa">{d(date)}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-10">
+      <dl class="ci-lines">
+        {labLines.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <div>
+        <p class="ci-body">{t.methodNotes[c.method.name]}.</p>
+        {c.certificate.recognitions.length > 0 && (
+          <ul class="ci-dots mt-6 list-none p-0">{c.certificate.recognitions.map((r) => <li>{r}</li>)}</ul>
+        )}
+        <a href={methodsHref} class="ci-ulink mt-6 inline-block">{t.detail.tested.methodsLink}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ READING THIS REPORT ═══ -->
+<section class="ci-paper px-4 md:px-8 pb-20 md:pb-28">
+  <div class="mx-auto ci-rule" style="max-width:1240px;">
+    <p class="ci-eb">{t.detail.caveats.eyebrow}</p>
+    <h2 class="ci-h2">{S.cert.caveatsH2}</h2>
+    <ul class="ci-dots ci-dots-l mt-10 list-none p-0">
+      {t.detail.caveats.items.map((it) => <li><b>{fillT(it.title, { method: primaryMethod })}.</b> {it.text}</li>)}
+    </ul>
+    <p class="ci-foot">{t.detail.caveats.notePre} <a href={methodsHref} class="underline">{t.detail.caveats.noteLink}</a>.</p>
+  </div>
+</section>
+
+{c.efsa_claim_eligible === true && (
+<section class="ci-lime px-4 md:px-8 py-20 md:py-24">
+  <div class="mx-auto" style="max-width:1240px;">
+    <p class="ci-eb">{t.detail.efsa.eyebrow}</p>
+    <h2 class="ci-h2">{S.cert.efsaH2}</h2>
+    <p class="ci-lead">{fillT(S.cert.efsaBody, { v: p.hydroxytyrosol_and_derivatives })}</p>
+  </div>
+</section>
+)}
+
+<!-- ═══ THE ORIGINAL DOCUMENT ═══ -->
+<section class="ci-paper px-4 md:px-8 py-20 md:py-28">
+  <div class="mx-auto grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-10 items-start" style="max-width:1240px;">
+    <a href={c.certificate.pdf} target="_blank" rel="noopener" class="block overflow-hidden" style="border-radius:18px; border:1px solid rgba(14,28,21,.16);">
+      <img src={c.certificate.thumbnail} alt={fillT(t.detail.original.thumbAlt, { lab: c.certificate.lab_name, no: c.certificate.report_number })} width="640" height="905" loading="lazy" class="w-full h-auto" />
+    </a>
+    <div>
+      <p class="ci-eb">{t.detail.original.eyebrow}</p>
+      <h2 class="ci-h2">{t.detail.original.h2}</h2>
+      <p class="ci-lead">{t.detail.original.body}</p>
+      <a href={c.certificate.pdf} target="_blank" rel="noopener" class="ci-btn ci-btn-ink mt-8">{t.detail.original.open}</a>
+      <p class="ci-foot">
+        SHA-256 <span class="break-all" style="font-variant-numeric:tabular-nums;">{c.pdf_sha256}</span><br />
+        {t.detail.original.hashNote} {t.detail.original.machine} <a class="underline" href={certificateJsonPath(c.id)}>{c.id}.json</a> · <a class="underline" href={certIndexHrefFor(t.lang)}>{t.detail.original.all}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ci-dark{background-color:#0E1C15;color:#FFFAEA}
+  .ci-paper{background-color:#FFFAEA;color:#0E1C15}
+  .ci-lime{background-color:#CDDB2D;color:#0E1C15}
+  .ci-rule{border-top:1px solid rgba(14,28,21,.16);padding-top:clamp(56px,7vw,96px)}
+  .ci-eb-d{font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:#9BAA95}
+  .ci-eb{font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:rgba(14,28,21,.6)}
+  .ci-h1{margin-top:12px;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2.1rem,4.2vw,4rem);line-height:.98;letter-spacing:-.04em;color:#FFFAEA}
+  .ci-h2{margin-top:12px;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2rem,4vw,3.4rem);line-height:1;letter-spacing:-.035em;color:#0E1C15}
+  .ci-h2-d{font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.03em;color:#FFFAEA}
+  .ci-h3{font-family:'UDC Working Man Sans',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em}
+  .ci-lead{margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(14,28,21,.75)}
+  .ci-lead-d{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(255,250,234,.8)}
+  .ci-body{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;line-height:1.55;color:rgba(14,28,21,.82)}
+  .ci-foot{margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.55;color:rgba(14,28,21,.62)}
+  .ci-note-d{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:.9rem;color:#9BAA95}
+  .ci-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.98rem}
+  .ci-btn-lime{background:#CDDB2D;color:#0E1C15;border:1px solid #CDDB2D}
+  .ci-btn-line{border:1px solid rgba(255,250,234,.4);color:#FFFAEA}
+  .ci-btn-line:hover{border-color:#FFFAEA}
+  .ci-btn-ink{background:#0E1C15;color:#FFFAEA}
+  .ci-link{margin-left:6px;font-family:'Space Grotesk',sans-serif;font-size:.98rem;color:#CDDB2D;text-decoration:underline;text-underline-offset:4px}
+  .ci-ulink{font-family:'Space Grotesk',sans-serif;font-size:1rem;color:#0E1C15;text-decoration:underline;text-underline-offset:4px}
+  .ci-btn:focus-visible,.ci-link:focus-visible,.ci-ulink:focus-visible{outline:2px solid #CDDB2D;outline-offset:3px}
+  .ci-labline{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);color:rgba(255,250,234,.75)}
+  /* Result tiles: the Index's tile style, one result each. */
+  .ci-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:12px;margin:40px 0 0}
+  .ci-r{display:grid;align-content:start;row-gap:8px;padding:22px 22px 20px;border-radius:18px;background:rgba(255,250,234,.05);border:1px solid rgba(255,250,234,.1)}
+  .ci-r-lead{background:#152D20;border-color:rgba(205,219,45,.35)}
+  .ci-r dt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:#FFFAEA}
+  .ci-rv{margin:0;display:flex;align-items:baseline;gap:8px}
+  .ci-rv b{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.4rem,4vw,3.2rem);line-height:1;letter-spacing:-.04em;color:#FFFAEA;font-variant-numeric:tabular-nums}
+  .ci-r-lead .ci-rv b{color:#CDDB2D}
+  .ci-rv span{font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:#9BAA95}
+  .ci-rs{margin:0;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:rgba(255,250,234,.7)}
+  .ci-split{margin:2px 0 0;height:6px;border-radius:3px;background:#4C8A3F;overflow:hidden}
+  .ci-split span{display:block;height:100%;background:#CDDB2D}
+  .ci-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+  .ci-index{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 14px;min-height:48px;padding:6px 20px;border-radius:999px;border:1px solid rgba(255,250,234,.22);font-family:'Space Grotesk',sans-serif;color:#FFFAEA}
+  .ci-index:hover{border-color:#CDDB2D}
+  .ci-index:focus-visible{outline:2px solid #CDDB2D;outline-offset:3px}
+  .ci-index-l{font-size:.92rem;color:#9BAA95}
+  .ci-index-v{font-weight:700;font-size:1.25rem;color:#CDDB2D;font-variant-numeric:tabular-nums}
+  .ci-index-v i{font-style:normal;font-weight:400;font-size:.75em;color:#9BAA95}
+  .ci-index-r{font-size:.95rem;color:rgba(255,250,234,.8)}
+  .ci-index-go{color:#CDDB2D}
+  /* Composition: what the total is made of. */
+  .ci-comp{margin-left:0;margin-right:0}
+  .ci-comp-h{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.05rem}
+  .ci-comp-bar{display:flex;height:18px;margin-top:12px;border-radius:9px;overflow:hidden;background:rgba(14,28,21,.06)}
+  .ci-comp-bar span{display:block;height:100%}
+  .ci-comp-k{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 22px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:rgba(14,28,21,.8)}
+  .ci-comp-k li{display:inline-flex;align-items:center;gap:8px}
+  .ci-comp-k b{font-weight:600;color:#0E1C15;font-variant-numeric:tabular-nums}
+  .ci-comp-k i{font-style:normal;color:rgba(14,28,21,.55);font-variant-numeric:tabular-nums}
+  .ci-sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+  /* Freshness: each figure against its legal limit. */
+  .ci-limcol{width:22%;min-width:110px}
+  .ci-lim{display:block;margin-top:7px;height:8px;border-radius:999px;background:rgba(14,28,21,.08);overflow:hidden}
+  .ci-lim span{display:block;height:100%;border-radius:999px;background:#4C8A3F}
+  .ci-lim span.is-out{background:#C0473F}
+  /* Tables: the Index's ranked table on dark, its score tables on paper. */
+  .ci-tab-d{width:100%;min-width:720px;border-collapse:collapse;font-family:'Space Grotesk',sans-serif;font-size:.98rem}
+  .ci-tab-d th,.ci-tab-d td{text-align:left;padding:10px 20px 10px 0;border-bottom:1px solid rgba(255,250,234,.1);vertical-align:top}
+  .ci-tab-d thead th{font-weight:600;border-bottom:1px solid rgba(255,250,234,.4);white-space:nowrap}
+  .ci-tab-d tbody th{font-weight:400;color:rgba(255,250,234,.8)}
+  .ci-tab-d td.num{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ci-rng{display:block;font-weight:400;font-size:.85rem;color:#9BAA95}
+  .ci-nt{color:#9BAA95}
+  .ci-tab{width:100%;border-collapse:collapse;font-family:'Space Grotesk',sans-serif;font-size:.98rem}
+  .ci-tab th,.ci-tab td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid rgba(14,28,21,.14);vertical-align:top}
+  .ci-tab th{font-weight:600}
+  .ci-tab .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ci-tab td.num{font-weight:600}
+  .ci-cname{font-weight:600}
+  .ci-csub{color:rgba(14,28,21,.55)}
+  .ci-cnote{display:block;margin-top:2px;font-size:.88rem;line-height:1.4;color:rgba(14,28,21,.6)}
+  .ci-unc{font-weight:400;color:rgba(14,28,21,.55)}
+  .ci-barcol{width:30%;min-width:120px}
+  .ci-bar{display:block;margin-top:6px;height:8px;border-radius:999px;background:rgba(14,28,21,.08);overflow:hidden}
+  .ci-bar span{display:block;height:100%;border-radius:999px;background:#4C8A3F}
+  .ci-bar span.is-total{background:#1B4229}
+  .ci-pill{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(205,219,45,.55)}
+  .ci-pill.is-out{background:#F6D2D0}
+  /* Steps: the Index's numbered checks. */
+  .ci-steps{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;border-top:2px solid #0E1C15}
+  .ci-step{position:relative;padding:22px 24px 4px 0}
+  .ci-snum{display:grid;place-items:center;width:36px;height:36px;margin-top:-41px;border-radius:999px;background:#0E1C15;color:#CDDB2D;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem}
+  .ci-sq{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:rgba(14,28,21,.68)}
+  .ci-sa{margin-top:4px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;color:#0E1C15}
+  .ci-lines{display:grid;gap:10px;margin:0;font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.45}
+  .ci-lines div{display:grid;grid-template-columns:10rem minmax(0,1fr);column-gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(14,28,21,.12)}
+  .ci-lines dt{color:rgba(14,28,21,.6)}
+  .ci-lines dd{margin:0;color:#0E1C15}
+  .ci-dots li{position:relative;padding-left:18px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.5;color:rgba(14,28,21,.75)}
+  .ci-dots li + li{margin-top:8px}
+  .ci-dots li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:#1B4229}
+  .ci-dots-l li{font-size:clamp(1.02rem,1.2vw,1.12rem);line-height:1.55;color:rgba(14,28,21,.82);max-width:80ch}
+  .ci-dots-l li + li{margin-top:14px}
+  .ci-dots-l b{color:#0E1C15}
+  @media (max-width:767px){
+    .ci-steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid #0E1C15;margin-left:17px}
+    .ci-step{padding:0 0 22px 32px}
+    .ci-snum{position:absolute;left:-19px;top:-2px;margin-top:0}
+    .ci-sq{margin-top:4px}
+    .ci-lines div{grid-template-columns:minmax(0,1fr)}
+  }
+</style>

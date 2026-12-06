@@ -1,0 +1,31 @@
+---
+import { getIndexCutouts } from "@/lib/indexCutouts";
+// Four mockups of the Polyphenol Index with the bottle as the main visual.
+// noindex; replaces nothing. Cut-out bottle photos are picked up from
+// public/images/index/cut/<id>.webp where they exist.
+import BaseLayout from "@astro/layouts/BaseLayout.astro";
+import { Header } from "@/components/Header";
+import Footer from "@astro/components/Footer.astro";
+import IndexMocks from "@/components/IndexMocks";
+import { buildBoardPage } from "@/lib/polyphenolIndexPage";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n/dictionaries";
+
+const locale = DEFAULT_LOCALE;
+const t = getDict(locale);
+const page = await buildBoardPage();
+const cut = getIndexCutouts();
+const INK = "#0E1C15", PAPER = "#FFFAEA";
+---
+
+<BaseLayout title="Polyphenol Index: four mockups" description="Four mockups of the Polyphenol Index." canonical="https://attimo-oil.com/prototype/polyphenol-index-mocks" bodyStyle={`background-color: ${INK};`} noIndex={true} htmlLang="en" announceTier2={t.announce.freeShipping2} announceTier3={t.announce.freeShipping3}>
+  <div class="relative min-h-screen" style={`background-color:${INK}; color:${PAPER};`}>
+    <Header client:load locale={locale} forceScrolled={true} />
+    <main class="px-4 md:px-8 pt-32 md:pt-36 pb-24">
+      <div class="mx-auto" style="max-width:1240px;">
+        <IndexMocks client:load oils={page.oils} harvest={page.defaultHarvest} cut={cut} />
+      </div>
+    </main>
+    <Footer locale={locale} />
+  </div>
+</BaseLayout>

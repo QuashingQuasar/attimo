@@ -33,8 +33,8 @@ const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(max * f));
 const hasSum = points.some((p) => p.sum !== null);
 ---
 
-<section class="py-20 md:py-24 px-6" style="background-color:#FFFAEA;">
-  <div class="container mx-auto max-w-5xl">
+<section class="py-20 md:py-24 px-4 md:px-8" style="background-color:#FFFAEA;">
+  <div class="mx-auto max-w-[1240px]">
     <p class="mb-5" style={`${eyebrow} color:rgba(27,66,41,.55);`}>{t.detail.series.eyebrow}</p>
     <h2 class="mb-6" style={`${h2} color:${GREEN};`}>{t.detail.series.h2}</h2>
     <p class="mb-10" style={`${lead} color:rgba(27,66,41,.78);`}>{t.detail.series.lead}</p>

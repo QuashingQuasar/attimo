@@ -1,0 +1,42 @@
+id: olvlimits-green-machine-2627
+brand: OlvLimits
+oil: Green Machine
+variety: Coratina
+origin: Puglia, Italy
+country: Netherlands
+harvest: "2026/27"
+harvest_note: October 2026
+# World Olive Center for Health certificate C2627-70409, Athens 23/11/2026.
+# The product page states the 1,733 total and "NMR"; the compound values are
+# read from the certificate.
+method: NMR
+lab: World Olive Center for Health / University of Athens
+total: 1733
+total_secondary: null
+oleocanthal: 191
+oleacein: 89
+compounds_printed: 281
+report:
+  status: viewable
+  url: https://olvlimits.com/products/green-machine
+  label: World Olive Center certificate behind the lab reports link
+source_url: https://olvlimits.com
+image: /images/index/olvlimits-green-machine.jpg
+price: "€24.50 / 500ml"
+price_amount: 24.5
+price_currency: EUR
+price_ml: 500
+regions: [EU, UK]
+availability: null
+note: A Dutch brand bottling early-harvest Puglian Coratina. The 2026/27 certificate reads 1,733 in total by NMR, with the two headline compounds at about a sixth of it.
+also: null
+attimo_certificate: null
+supersedes: olvlimits-green-machine
+# Score inputs, read from the public report (6 Dec 2026).
+quality: null
+proof:
+  polyphenol_accreditation: "none"
+  harvest_on_report: true
+  lot_on_report: null
+  assumed: false
+verified: "2026-12"

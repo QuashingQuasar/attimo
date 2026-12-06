@@ -11,8 +11,9 @@ export const SG = "'Space Grotesk', sans-serif";
 export const h1 = `font-family:${UDC}; font-weight:300; font-size:clamp(2.1rem,4.2vw,3.7rem); line-height:1.02; letter-spacing:-0.03em;`;
 export const h2 = `font-family:${UDC}; font-weight:300; font-size:clamp(1.9rem,3vw,3rem); line-height:1.05; letter-spacing:-0.025em;`;
 export const h3 = `font-family:${UDC}; font-weight:700; font-size:1.25rem; letter-spacing:-0.01em;`;
-export const eyebrow = `font-family:${UDC}; font-weight:700; font-size:1.02rem; letter-spacing:.12em; text-transform:uppercase;`;
-export const eyebrowSm = `font-family:${UDC}; font-weight:700; font-size:.88rem; letter-spacing:.1em; text-transform:uppercase;`;
+// Sentence case, as on the Polyphenol Index (no uppercase tracked labels).
+export const eyebrow = `font-family:${SG}; font-weight:400; font-size:.95rem;`;
+export const eyebrowSm = `font-family:${SG}; font-weight:500; font-size:.9rem;`;
 export const lead = `font-family:${SG}; font-size:clamp(1.05rem,1.25vw,1.3rem); line-height:1.65;`;
 export const body = `font-family:${SG}; font-size:1.125rem; line-height:1.7;`;
 export const small = `font-family:${SG}; font-size:.95rem; line-height:1.6;`;

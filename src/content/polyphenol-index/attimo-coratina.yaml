@@ -29,4 +29,17 @@ availability: null
 note: Our own oil, held to the same format as everyone else's. These values come from the chromatography family, which in the one published same-oil comparison on this page read oleocanthal well below NMR. This row is measured by the conservative method.
 also: null
 attimo_certificate: coratina-2526-hplc-2025-11
+# Score inputs, read from the public report (6 Dec 2026).
+quality:
+  acidity: 0.19
+  peroxides: 7.2
+  k232: 1.62
+  k268: 0.15
+  accredited: true
+  lab: null
+proof:
+  polyphenol_accreditation: "lab_only"
+  harvest_on_report: false
+  lot_on_report: null
+  assumed: false
 verified: "2026-09"

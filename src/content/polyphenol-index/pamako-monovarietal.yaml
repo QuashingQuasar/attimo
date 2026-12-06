@@ -27,4 +27,11 @@ availability: null
 note: The largest total in the index, and the clearest demonstration of why this page doesn't rank by totals. The 2,000 rides mostly on other derivative compounds, while the two headline molecules sit mid-field. High-altitude organic Tsounati.
 also: null
 attimo_certificate: null
+# Score inputs, read from the public report (6 Dec 2026).
+quality: null
+proof:
+  polyphenol_accreditation: "none"
+  harvest_on_report: false
+  lot_on_report: null
+  assumed: false
 verified: "2026-09"

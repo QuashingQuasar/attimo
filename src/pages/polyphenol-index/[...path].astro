@@ -1,0 +1,510 @@
+---
+import { getIndexCutouts } from "@/lib/indexCutouts";
+// Prototype of the redesigned Polyphenol Index. One page per address: the
+// root, every harvest and every oil. Each is rendered on the server with its
+// own title, heading, sentence, cards, table and structured data, so nothing
+// depends on script to be read. In the browser the board (Gallery, Lineup,
+// Head to head) moves the URL to each oil's address as it opens. noindex;
+// replaces nothing on the live site.
+import BaseLayout from "@astro/layouts/BaseLayout.astro";
+import { Header } from "@/components/Header";
+import Footer from "@astro/components/Footer.astro";
+import IndexMocks from "@/components/IndexMocks";
+import { buildBoardPage, INDEX_COVER } from "@/lib/polyphenolIndexPage";
+import { INDEX_HREFLANGS } from "@/lib/polyphenolIndexContent";
+import { pageCopy as P } from "@/lib/polyphenolIndexContent/page.en";
+import { en as legacy } from "@/lib/polyphenolIndexContent/en";
+import { CONVERSION, type MethodId } from "@/lib/polyphenolStandard";
+import { updatedFor, verifiedFor, INDEX_JSON_PATH } from "@/lib/polyphenolIndex";
+import { boardOrder } from "@/components/IndexDeck";
+import { FRESHNESS, FRESH_KEYS, PROOF_POINTS, SCORE_WEIGHTS, SCORE_VERSION, SCORE_DATE } from "@/lib/polyphenolScore";
+import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n/dictionaries";
+
+export async function getStaticPaths() {
+  const page = await buildBoardPage();
+  return page.states.map((st) => ({ params: { path: st.path || undefined }, props: { path: st.path } }));
+}
+const BASE_PATH = "/polyphenol-index";
+const locale = DEFAULT_LOCALE;
+const t = getDict(locale);
+const page = await buildBoardPage();
+const c = page.content;
+const here = page.states.find((st) => st.path === (Astro.props as { path: string }).path)!;
+const canonical = `https://attimo-oil.com${BASE_PATH}${here.path ? `/${here.path}` : ""}`;
+const verified = verifiedFor("en");
+const producers = new Set(page.oils.map((o) => o.brand)).size;
+
+// Cut-out bottle photos, by oil id or shared slug.
+const cut = getIndexCutouts();
+
+const INK = "#0E1C15", PAPER = "#FFFAEA", LIME = "#CDDB2D", SAGE = "#9BAA95", LEAF = "#1B4229";
+const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
+const ink = (a: number) => `rgba(14,28,21,${a})`;
+const cr = (a: number) => `rgba(255,250,234,${a})`;
+const fill = (s: string, vars: Record<string, string | number>) => Object.entries(vars).reduce((a, [k, v]) => a.split(`{${k}}`).join(String(v)), s);
+const n = (v: number) => Math.round(v).toLocaleString("en-US");
+const til = (est: boolean) => (est ? "~" : "");
+const hs = (h: string) => h.replace("/", "-");
+
+const harvest = here.harvest ?? page.defaultHarvest;
+const hereOil = here.oilId ? page.oils.find((o) => o.id === here.oilId) ?? null : null;
+const ranked = page.oils.filter((o) => o.harvest && o.total);
+const harvestKeys = [...new Set(ranked.map((o) => o.harvest!))].sort().reverse();
+const rankedBy = harvestKeys.map((h) => ({ h, list: ranked.filter((o) => o.harvest === h).sort(boardOrder) }));
+const scoreDate = new Date(`${SCORE_DATE}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const PARTS = (["pair", "total", "freshness", "proof"] as const).map((k) => ({ k, w: SCORE_WEIGHTS[k], ...P.score.parts[k] }));
+const unranked = page.oils.filter((o) => o.harvest && !o.total);
+const unrankedBy = [...new Set(unranked.map((o) => o.harvest!))].map((h) => ({ h, list: unranked.filter((o) => o.harvest === h) }));
+const why = (m: string) => (m === "Folin-Ciocalteu" ? "Folin-Ciocalteu cannot be converted" : m.startsWith("internal") ? "The lab's own method is not published" : !m || m === c.methodNotStated || m === "not stated" ? "No method stated" : "No estimate for this method yet");
+const reportCell = (o: (typeof page.oils)[number]) => (o.reportStatus === "viewable" ? "viewable" : o.reportStatus === "pending" ? P.board.pending : P.board.none);
+
+// "The same oil, read by five lab methods": what each method would print for an
+// oil holding BASE mg/kg of total polyphenols on IOC Method 2. Printed = BASE /
+// factor; the band runs from BASE / high to BASE / low.
+const BASE = 1000, AXMAX = 2000;
+const r10 = (v: number) => Math.round(v / 10) * 10;
+const ORDER: MethodId[] = ["IOC-2", "NMR", "LC-MS/MS", "IOC-1", "IOC"];
+const rows = ORDER.map((id) => {
+  const f = CONVERSION[id].total!;
+  const one = f.mid === 1 && f.low === 1 && f.high === 1;
+  return { id, copy: P.methods.rows[id]!, f, one, point: r10(BASE / f.mid), band: one ? null : { from: r10(BASE / f.high), to: r10(BASE / f.low) } };
+});
+const pt = (id: MethodId) => rows.find((r) => r.id === id)!.point;
+const px = (v: number) => `${((v / AXMAX) * 100).toFixed(2)}%`;
+const ticks = [0, 500, 1000, 1500, 2000];
+const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.mailSubject)}&body=${encodeURIComponent(P.submit.mailBody)}`;
+---
+
+<BaseLayout
+  title={here.title}
+  description={here.sentence}
+  canonical={canonical}
+  jsonLd={page.states.find((st) => st.path === here.path)!.jsonLd}
+  bodyStyle={`background-color: ${INK};`}
+  ogImage={INDEX_COVER}
+  hreflangs={here.path === "" ? INDEX_HREFLANGS : undefined}
+  htmlLang="en"
+  announceTier2={t.announce.freeShipping2}
+  announceTier3={t.announce.freeShipping3}
+>
+  <div class="relative min-h-screen" style={`background-color:${INK}; color:${PAPER};`}>
+    <Header client:load locale={locale} forceScrolled={true} />
+
+    <main>
+      <!-- ═══ HERO + BOARD ═══ -->
+      <section class="px-4 md:px-8 pt-32 md:pt-40 pb-20 md:pb-28">
+        <div class="mx-auto" style="max-width:1240px;">
+          <!-- Living-index status chip (from the live page): dot, label, note, last update; then Submit an oil. -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex flex-wrap items-center gap-x-4 gap-y-2 rounded-full px-5 py-3" style={`background-color:rgba(16,34,27,.55); border:1px solid ${cr(0.28)};`}>
+              <span class="inline-flex items-center gap-2.5">
+                <span class="relative inline-flex w-2.5 h-2.5">
+                  <span class="absolute inline-flex w-full h-full rounded-full opacity-60 animate-ping motion-reduce:animate-none" style={`background-color:${LIME}; animation-duration:2.4s;`}></span>
+                  <span class="relative inline-flex w-2.5 h-2.5 rounded-full" style={`background-color:${LIME};`}></span>
+                </span>
+                <span style={`font-family:${UDC}; font-weight:700; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:${LIME};`}>{legacy.hero.living}</span>
+              </span>
+              <span class="hidden sm:inline w-px h-4" style={`background-color:${cr(0.3)};`}></span>
+              <span style={`font-family:${SG}; font-size:.92rem; color:${cr(0.9)};`}>{legacy.hero.updateNote}</span>
+              <span class="hidden sm:inline w-px h-4" style={`background-color:${cr(0.3)};`}></span>
+              <span style={`font-family:${SG}; font-size:.92rem; color:${cr(0.7)};`}>{fill(legacy.hero.lastUpdate, { verified: updatedFor("en") })}</span>
+            </div>
+            <a href="#submit" class="ix-submit inline-flex items-center rounded-full px-6 py-3" style={`font-family:${SG}; font-weight:600; font-size:.95rem; color:${INK}; background-color:${LIME}; border:1px solid ${LIME};`}>{legacy.hero.ctaSubmit}</a>
+          </div>
+          <p class="mt-10" style={`font-family:${SG}; font-size:.95rem; color:${SAGE};`}>{P.board.eyebrow}</p>
+          <h1 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:${here.path === "" ? "clamp(2.3rem,5vw,4.6rem)" : "clamp(2rem,4.2vw,3.8rem)"}; line-height:.98; letter-spacing:-.04em; max-width:20ch; color:${PAPER};`}>{here.h1}</h1>
+          {here.oilId === null ? (
+            <!-- How the score works: the four parts as one stacked bar, a term and a line each. -->
+            <section class="ix-how mt-8" aria-labelledby="ix-how-h">
+              <p id="ix-how-h" class="ix-how-h">{c.hero.scoreHead}</p>
+              <dl class="ix-hp mt-5">
+                {c.hero.scoreParts.map((part, i) => {
+                  const pts = SCORE_WEIGHTS[part.key as keyof typeof SCORE_WEIGHTS];
+                  return (
+                    <div class="ix-hpart" style={`--w:${pts}%; --a:${[1, 0.62, 0.42, 0.26][i]};`}>
+                      <span class="ix-hp-bar" aria-hidden="true"></span>
+                      <dt><b>{pts}</b> <span class="ix-hp-pts">{c.hero.points}</span><span class="ix-hp-name">{part.name}</span></dt>
+                      <dd>{part.note}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+              <ul class="ix-points">
+                {c.hero.facts.map((t) => <li>{t}</li>)}
+                {here.path === "" && page.filling && <li>{page.filling}</li>}
+              </ul>
+            </section>
+          ) : hereOil && (
+            <!-- One oil's page: its figures as four labelled facts. The full sentence stays in the meta description and JSON-LD. -->
+            <dl class="ix-of mt-8">
+              <div>
+                <dt>Index score</dt>
+                {hereOil.score ? <dd class="ix-of-v"><b>{hereOil.score.display}</b> <span>of 100</span></dd> : <dd class="ix-of-v"><b>–</b></dd>}
+                <dd>{hereOil.score && hereOil.rank ? `Rank ${hereOil.rank} of ${hereOil.of} in the ${hereOil.harvest} harvest` : "No score: no public lab report"}</dd>
+              </div>
+              <div>
+                <dt>Total polyphenols</dt>
+                <dd class="ix-of-v"><b>{hereOil.total ? `${til(hereOil.total.est)}${n(hereOil.total.v)}` : hereOil.pTotal !== null ? n(hereOil.pTotal) : "–"}</b> <span>mg/kg</span></dd>
+                <dd>{hereOil.total ? (hereOil.total.est ? `On IOC Method 2, estimated from ${n(hereOil.pTotal!)} mg/kg printed by ${hereOil.pTotalMethod}` : "Measured on IOC Method 2") : "Cannot be placed on IOC Method 2"}</dd>
+              </div>
+              <div>
+                <dt>Oleocanthal and oleacein</dt>
+                <dd class="ix-of-v"><b>{hereOil.compounds ? `${til(hereOil.compounds.est)}${n(hereOil.compounds.v)}` : "–"}</b> {hereOil.compounds && <span>mg/kg</span>}</dd>
+                <dd>{!hereOil.compounds ? "Not published" : hereOil.compounds.est ? "Estimated on IOC Method 2" : "As the lab report states it"}</dd>
+              </div>
+              <div>
+                <dt>Lab</dt>
+                <dd class="ix-of-lab">{hereOil.lab ?? "Not named"}</dd>
+                <dd>{hereOil.reportStatus === "viewable" ? <a href={hereOil.reportHref} class="underline" rel="nofollow noopener" target="_blank" style={`text-underline-offset:3px; color:${LIME};`}>Lab report</a> : "No public lab report"}</dd>
+              </div>
+            </dl>
+          )}
+
+          <div class="mt-12">
+            <IndexMocks client:load oils={page.oils} harvest={harvest} cut={cut} views={["gallery", "lineup", "duel"]} heading={false} base={BASE_PATH} initialOil={here.oilId} />
+          </div>
+
+          <!-- Every ranked figure as a plain table, in the HTML for any reader. -->
+          <details class="mt-16" style={`border-top:1px solid ${cr(0.16)};`}>
+            <summary class="cursor-pointer py-5" style={`font-family:${SG}; font-size:1.05rem; font-weight:600;`}>{P.board.tableSummary}</summary>
+            <div class="overflow-x-auto pb-4">
+              <table class="w-full border-collapse" style={`font-family:${SG}; font-size:.9rem; min-width:980px;`}>
+                <thead><tr>{P.board.tableCols.map((h) => <th class="text-left py-2 pr-5" style={`font-weight:600; border-bottom:1px solid ${cr(0.4)}; white-space:nowrap;`}>{h}</th>)}</tr></thead>
+                <tbody>
+                  {rankedBy.flatMap(({ h, list }) => list.map((o) => (
+                    <tr id={`row-${o.slug}-${hs(h)}`} style={`border-bottom:1px solid ${cr(0.1)};`}>
+                      <td class="py-2 pr-5" style="white-space:nowrap;">{h}</td>
+                      <td class="py-2 pr-5">{o.rank ?? "–"}</td>
+                      <td class="py-2 pr-5"><a href={`${BASE_PATH}/${hs(h)}/${o.slug}`} class="underline" style={`text-underline-offset:3px; color:${PAPER};`}>{o.brand} {o.oil}</a></td>
+                      <td class="py-2 pr-5" style="font-variant-numeric:tabular-nums;">{o.score ? o.score.display : P.board.noScore}</td>
+                      <td class="py-2 pr-5" style="white-space:nowrap; font-variant-numeric:tabular-nums;">{til(o.total!.est)}{n(o.total!.v)}{o.total!.est ? ` (${n(o.total!.low)} to ${n(o.total!.high)})` : ""}</td>
+                      <td class="py-2 pr-5" style="font-variant-numeric:tabular-nums;">{o.oleocanthal !== null ? `${til(!!o.compounds?.est)}${n(o.oleocanthal)}` : "–"}</td>
+                      <td class="py-2 pr-5" style="font-variant-numeric:tabular-nums;">{o.oleacein !== null ? `${til(!!o.compounds?.est)}${n(o.oleacein)}` : "–"}</td>
+                      <td class="py-2 pr-5">{o.pTotal !== null ? `${n(o.pTotal)} by ${o.pTotalMethod}` : "–"}</td>
+                      <td class="py-2 pr-5">{o.lab ?? "not named"}</td>
+                      <td class="py-2" style="white-space:nowrap;">{o.reportStatus === "viewable" ? <a href={o.reportHref} class="underline" rel="nofollow noopener" target="_blank" style={`color:${LIME};`}>{P.board.viewable}</a> : reportCell(o)}</td>
+                    </tr>
+                  )))}
+                </tbody>
+              </table>
+              <p class="mt-4" style={`font-family:${SG}; font-size:.88rem; color:${SAGE};`}>{P.board.tableNote} <a href={INDEX_JSON_PATH} class="underline" style={`color:${PAPER};`}>{INDEX_JSON_PATH}</a>, {P.board.licence}</p>
+            </div>
+          </details>
+
+          {/* Unranked oils, one block per harvest; only the harvest on screen shows.
+              Oils with no stated harvest fit no harvest tab, so they are left out. */}
+          {unrankedBy.map(({ h, list }) => (
+            <div data-ix-unranked={h} hidden={h !== harvest} class="mt-4 pt-10" style={`border-top:1px solid ${cr(0.16)};`}>
+              <h2 style={`font-family:${UDC}; font-weight:300; font-size:clamp(1.6rem,2.6vw,2.2rem); letter-spacing:-.03em; color:${PAPER};`}>{P.board.unrankedH2}</h2>
+              <p class="mt-4" style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.15rem); line-height:1.5; color:${cr(0.8)};`}>{fill(P.board.unrankedLead, { n: list.length === 1 ? "1 oil" : `${list.length} oils`, harvest: h })}</p>
+              <div class="overflow-x-auto mt-6">
+                <table class="w-full border-collapse" style={`font-family:${SG}; font-size:.9rem; min-width:760px;`}>
+                  <thead><tr>{P.board.unrankedCols.map((col) => <th class="text-left py-2 pr-5" style={`font-weight:600; border-bottom:1px solid ${cr(0.4)}; white-space:nowrap;`}>{col}</th>)}</tr></thead>
+                  <tbody>
+                    {list.map((o) => {
+                      const lab = o.reportStatus === "viewable";
+                      return (
+                        <tr style={`border-bottom:1px solid ${cr(0.1)};`}>
+                          <td class="py-2 pr-5"><a href={o.sourceUrl} class="underline" rel="nofollow noopener" target="_blank" style={`text-underline-offset:3px; color:${PAPER};`}>{o.brand} {o.oil}</a></td>
+                          <td class="py-2 pr-5" style="font-variant-numeric:tabular-nums;">{o.pTotal !== null ? `${n(o.pTotal)} mg/kg${o.pTotalMethod && o.pTotalMethod !== c.methodNotStated ? ` by ${o.pTotalMethod}` : ""}` : "–"}</td>
+                          <td class="py-2 pr-5"><a href={o.reportHref} class="underline" rel="nofollow noopener" target="_blank" style={`text-underline-offset:3px; color:${lab ? LIME : PAPER};`}>{lab ? P.board.sourceLab : P.board.sourceProducer}</a></td>
+                          <td class="py-2">{lab ? why(o.pTotalMethod) : "No lab report or method"}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+          <script>
+            // The harvest switch is client-side; show the unranked block of the harvest on screen.
+            window.addEventListener("ix:harvest", (e) => {
+              const h = (e as CustomEvent<string>).detail;
+              document.querySelectorAll<HTMLElement>("[data-ix-unranked]").forEach((el) => { el.hidden = el.dataset.ixUnranked !== h; });
+            });
+          </script>
+        </div>
+      </section>
+
+      <!-- ═══ HOW THE INDEX RANKS OILS: four checks, three outcomes ═══ -->
+      <section id="how" class="px-4 md:px-8 py-20 md:py-28" style={`background-color:${PAPER}; color:${INK};`}>
+        <div class="mx-auto" style="max-width:1240px;">
+          <p style={`font-family:${SG}; font-size:.95rem; color:${ink(0.6)};`}>{P.rules.eyebrow}</p>
+          <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:20ch; color:${INK};`}>{P.rules.h2}</h2>
+          <p class="mt-5" style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.15rem); line-height:1.5; color:${ink(0.75)}; max-width:60ch;`}>{P.rules.lead}</p>
+
+          <ol class="ix-gates mt-12 list-none p-0" style={`--n:${P.rules.gates.length};`}>
+            {P.rules.gates.map((g, i) => (
+              <li class="ix-gate">
+                <span class="ix-gnum" aria-hidden="true">{i + 1}</span>
+                <p class="ix-gq">{g.q}</p>
+                <p class="ix-ga">{g.a}</p>
+              </li>
+            ))}
+          </ol>
+
+          <ul class="ix-outs mt-6 list-none p-0" style={`--n:${P.rules.outcomes.length};`}>
+            {P.rules.outcomes.map((o) => (
+              <li class={`ix-out ix-out-${o.tone}`}>
+                <p class="ix-ol">{o.label}</p>
+                <p class="ix-ow">{o.when}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- ═══ THE INDEX SCORE: four parts, the freshness and report tables, the rules ═══ -->
+      <section id="score" class="px-4 md:px-8 pb-20 md:pb-28" style={`background-color:${PAPER}; color:${INK};`}>
+        <div class="mx-auto" style="max-width:1240px; border-top:1px solid rgba(14,28,21,.16); padding-top:clamp(56px,7vw,96px);">
+          <p style={`font-family:${SG}; font-size:.95rem; color:${ink(0.6)};`}>{P.score.eyebrow}</p>
+          <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:20ch; color:${INK};`}>{P.score.h2}</h2>
+          <p class="mt-5" style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.15rem); line-height:1.5; color:${ink(0.75)}; max-width:62ch;`}>{P.score.lead}</p>
+
+          <ul class="ix-parts mt-12 list-none p-0">
+            {PARTS.map((part) => (
+              <li class="ix-part">
+                <p class="ix-pts">{part.w}<span style="font-size:1rem; font-weight:500; letter-spacing:0; color:rgba(255,250,234,.7); margin-left:6px;">points</span></p>
+                <p class="mt-4" style={`font-family:${SG}; font-weight:700; font-size:1.1rem; line-height:1.25;`}>{part.name}</p>
+                <p class="mt-2" style={`font-family:${SG}; font-size:.93rem; line-height:1.5; color:${cr(0.78)};`}>{part.line}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-5" style={`font-family:${SG}; font-size:.95rem; line-height:1.55; color:${ink(0.7)}; max-width:72ch;`}>{P.score.logNote}</p>
+
+          <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-10">
+            <div class="overflow-x-auto">
+              <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.35rem; letter-spacing:-.02em;`}>{P.score.parts.freshness.name}: 5 points each</h3>
+              <table class="ix-stab mt-4">
+                <thead><tr>{P.score.freshCols.map((h) => <th>{h}</th>)}</tr></thead>
+                <tbody>
+                  {FRESH_KEYS.map((k) => (
+                    <tr><td>{P.score.freshNames[k]}</td><td class="num">{FRESHNESS[k].best}</td><td class="num">{FRESHNESS[k].limit}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div class="overflow-x-auto">
+              <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.35rem; letter-spacing:-.02em;`}>{P.score.parts.proof.name}: {SCORE_WEIGHTS.proof} points</h3>
+              <table class="ix-stab mt-4">
+                <tbody>
+                  {P.score.proofRows.map((r) => (
+                    <tr><td>{r.line}</td><td class="num">{PROOF_POINTS[r.key as keyof typeof PROOF_POINTS]}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+              <p class="mt-3" style={`font-family:${SG}; font-size:.88rem; line-height:1.5; color:${ink(0.62)};`}>{P.score.proofNote}</p>
+            </div>
+          </div>
+
+          <ul class="mt-12 grid gap-3 list-none p-0" style="max-width:80ch;">
+            {P.score.rules.map((r) => <li style={`font-family:${SG}; font-size:1rem; line-height:1.55; color:${ink(0.82)}; padding-left:18px; position:relative;`}><span aria-hidden="true" style={`position:absolute; left:0; top:.6em; width:8px; height:8px; border-radius:50%; background:${LEAF};`}></span>{r}</li>)}
+          </ul>
+          <p class="mt-8" style={`font-family:${SG}; font-size:.9rem; color:${ink(0.62)};`}>{fill(P.score.version, { v: SCORE_VERSION, date: scoreDate })} <a href={INDEX_JSON_PATH} class="underline" style={`color:${INK};`}>{INDEX_JSON_PATH}</a>.</p>
+        </div>
+      </section>
+
+      <!-- ═══ THE SAME OIL, READ BY FIVE LAB METHODS ═══ -->
+      <section id="methods" class="px-4 md:px-8 py-20 md:py-28" style={`background-color:${LIME}; color:${INK};`}>
+        <div class="mx-auto" style="max-width:1240px;">
+          <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-x-14 gap-y-6 items-end">
+            <div>
+              <p style={`font-family:${SG}; font-size:.95rem; color:${ink(0.65)};`}>{P.methods.eyebrow}</p>
+              <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:14ch; color:${INK};`}>{P.methods.h2}</h2>
+            </div>
+            <p style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.18rem); line-height:1.55; color:${ink(0.8)};`}>{fill(P.methods.lead, { base: n(BASE), nmr: n(pt("NMR")), m1: n(pt("IOC-1")), ms: n(pt("LC-MS/MS")) })}</p>
+          </div>
+
+          <div class="mt-14">
+            {rows.map((r, i) => (
+              <div class="grid grid-cols-1 lg:grid-cols-[19rem_minmax(0,1fr)] gap-x-10 gap-y-4 py-8" style={`border-top:1px solid ${ink(0.22)};`}>
+                <div>
+                  <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.45rem; letter-spacing:-.02em; line-height:1.05; color:${INK};`}>{r.copy.name}</h3>
+                  <p class="mt-2" style={`font-family:${SG}; font-size:.94rem; line-height:1.5; color:${ink(0.72)};`}>{r.copy.line}</p>
+                </div>
+                <div class="min-w-0">
+                  <p style={`font-family:${SG}; font-size:1.05rem; font-weight:700;`}>{r.copy.verdict}</p>
+                  <div class="relative mt-2" style="height:56px;" role="img" aria-label={r.one ? `${r.copy.name}: ${n(BASE)} mg/kg, the scale itself` : `${r.copy.name} would print about ${n(r.point)} mg/kg, between ${n(r.band!.from)} and ${n(r.band!.to)}`}>
+                    <div class="absolute left-0 right-0" style={`top:27px; height:1px; background-color:${ink(0.35)};`}></div>
+                    {ticks.map((tk) => <div class="absolute" style={`left:${px(tk)}; top:22px; width:1px; height:11px; background-color:${ink(0.45)};`}></div>)}
+                    {!r.one && <div class="absolute" style={`left:${px(BASE)}; top:6px; bottom:6px; width:0; border-left:1.5px dashed ${INK}; opacity:.5;`}></div>}
+                    {r.band && (
+                      <>
+                        <div class="absolute rounded-full" style={`left:${px(r.band.from)}; width:calc(${px(r.band.to)} - ${px(r.band.from)}); top:17px; height:22px; background-color:${ink(0.22)};`}></div>
+                        <span class="absolute -translate-x-full pr-2" style={`left:${px(r.band.from)}; top:16px; font-family:${SG}; font-size:1.05rem; font-variant-numeric:tabular-nums; color:${ink(0.7)};`}>{n(r.band.from)}</span>
+                        <span class="absolute pl-2" style={`left:${px(r.band.to)}; top:16px; font-family:${SG}; font-size:1.05rem; font-variant-numeric:tabular-nums; color:${ink(0.7)};`}>{n(r.band.to)}</span>
+                      </>
+                    )}
+                    <div class="absolute rounded-full" style={`left:${px(r.point)}; top:17px; width:22px; height:22px; margin-left:-11px; background-color:${INK};`}></div>
+                    {r.one && <span class="absolute pl-5" style={`left:${px(r.point)}; top:15px; font-family:${SG}; font-weight:700; font-size:1.2rem; font-variant-numeric:tabular-nums;`}>{n(r.point)}</span>}
+                  </div>
+                  {!r.one && <p class="mt-1" style={`font-family:${SG}; font-size:.95rem; color:${INK}; font-variant-numeric:tabular-nums;`}>Most likely about <b>{n(r.point)} mg/kg</b></p>}
+                  <p class="mt-3" style={`font-family:${SG}; font-size:.94rem; line-height:1.55; color:${ink(0.75)}; max-width:70ch;`}>{r.one ? P.methods.factorOne : fill(P.methods.factor, { f: r.f.mid, low: r.f.low, high: r.f.high })} {r.copy.basis}</p>
+                  {i === rows.length - 1 && (
+                    <div class="relative mt-4" style="height:38px;" aria-hidden="true">
+                      {ticks.map((tk) => <span class="absolute -translate-x-1/2" style={`left:${px(tk)}; font-family:${SG}; font-size:.8rem; color:${ink(0.6)}; font-variant-numeric:tabular-nums;`}>{n(tk)}</span>)}
+                      <span class="absolute right-0" style={`top:1.4rem; font-family:${SG}; font-size:.8rem; color:${ink(0.6)};`}>{P.methods.axis}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-10 pt-8" style={`border-top:1px solid ${ink(0.22)};`}>
+            <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.45rem; letter-spacing:-.02em; color:${INK};`}>{P.methods.offH3}</h3>
+            <dl class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-6">
+              {P.methods.off.map((m) => (
+                <div>
+                  <dt style={`font-family:${SG}; font-weight:700; font-size:1.02rem;`}>{m.name}</dt>
+                  <dd class="mt-2" style={`font-family:${SG}; font-size:.94rem; line-height:1.55; color:${ink(0.75)};`}>{m.line}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href={METHODS_SLUGS.en} class="inline-block mt-10" style={`font-family:${SG}; font-weight:600; font-size:1rem; color:${LIME}; background-color:${INK}; padding:.9rem 1.4rem; border-radius:999px;`}>{P.methods.cta}</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ WHO PUBLISHES: three groups of producers ═══ -->
+      <section id="who-publishes" class="px-4 md:px-8 py-20 md:py-28" style={`background-color:${LEAF}; color:${PAPER};`}>
+        <div class="mx-auto" style="max-width:1240px;">
+          <p style={`font-family:${SG}; font-size:.95rem; color:${SAGE};`}>{c.who.eyebrow}</p>
+          <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:16ch; color:${PAPER};`}>{c.who.h2}</h2>
+          <p class="mt-5" style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.15rem); line-height:1.5; color:${cr(0.8)}; max-width:60ch;`}>{P.who.lead}</p>
+
+          <div class="ix-who mt-12">
+            <div class="ix-wcol">
+              <p style={`font-family:${SG}; font-weight:700; font-size:clamp(4rem,8vw,6.5rem); line-height:.9; letter-spacing:-.05em; color:${LIME}; font-variant-numeric:tabular-nums;`}>{producers}</p>
+              <p class="mt-3" style={`font-family:${SG}; font-size:1.05rem; line-height:1.4; color:${PAPER}; max-width:16ch;`}>{P.who.publishLabel}</p>
+            </div>
+            <div class="ix-wcol">
+              <h3 style={`font-family:${SG}; font-weight:700; font-size:1.05rem; color:${PAPER};`}>{P.who.elsewhereLabel}</h3>
+              <dl class="mt-4">
+                {P.who.elsewhere.map((e) => (
+                  <div class="ix-wrow">
+                    <dt style={`font-family:${SG}; font-size:.98rem; color:${PAPER};`}>{e.name}<span class="block" style={`font-size:.82rem; color:${SAGE}; margin-top:2px;`}>{e.source}</span></dt>
+                    <dd style={`font-family:${SG}; font-weight:700; font-size:1.05rem; color:${PAPER}; font-variant-numeric:tabular-nums; white-space:nowrap;`}>{e.figure}<small style={`font-weight:500; font-size:.75rem; color:${SAGE}; margin-left:4px;`}>mg/kg</small></dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="mt-4" style={`font-family:${SG}; font-size:.88rem; line-height:1.5; color:${cr(0.65)};`}>{P.who.elsewhereNote}</p>
+            </div>
+          </div>
+
+
+        </div>
+      </section>
+
+      <!-- ═══ SUBMIT, FAQ, SOURCES ═══ -->
+      <section id="submit" class="px-4 md:px-8 py-20 md:py-28" style={`background-color:${PAPER}; color:${INK};`}>
+        <div class="mx-auto" style="max-width:1240px;">
+          <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-x-14 gap-y-6 items-start pb-16" style={`border-bottom:1px solid ${ink(0.15)};`}>
+            <div>
+              <p style={`font-family:${SG}; font-size:.95rem; color:${ink(0.6)};`}>{P.submit.eyebrow}</p>
+              <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.02; letter-spacing:-.035em; max-width:18ch; color:${INK};`}>{P.submit.h2}</h2>
+            </div>
+            <div>
+              <p style={`font-family:${SG}; font-size:1.05rem; line-height:1.6; color:${ink(0.8)};`}>{P.submit.body}</p>
+              <a href={mail} class="inline-block mt-6" style={`font-family:${SG}; font-weight:600; font-size:1rem; color:${PAPER}; background-color:${INK}; padding:.9rem 1.4rem; border-radius:999px;`}>{P.submit.cta}</a>
+            </div>
+          </div>
+
+          <div id="faq" class="pt-16 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-x-14 gap-y-8">
+            <h2 style={`font-family:${UDC}; font-weight:300; font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.02; letter-spacing:-.035em; color:${INK};`}>{c.faq.heading}</h2>
+            <div>
+              {page.faq.map((f) => (
+                <details class="py-5" style={`border-top:1px solid ${ink(0.18)};`}>
+                  <summary class="cursor-pointer" style={`font-family:${SG}; font-size:1.1rem; font-weight:600; line-height:1.35;`}>{f.question}</summary>
+                  <p class="mt-3" style={`font-family:${SG}; font-size:1rem; line-height:1.65; color:${ink(0.8)}; max-width:70ch;`}>{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+
+          <details class="mt-16 pt-6" style={`border-top:1px solid ${ink(0.18)};`}>
+            <summary class="cursor-pointer" style={`font-family:${SG}; font-size:1rem; font-weight:600;`}>{c.sources.summary}</summary>
+            <p class="mt-3" style={`font-family:${SG}; font-size:.95rem; line-height:1.6; color:${ink(0.75)}; max-width:80ch;`}>{fill(c.sources.intro, { verified })} Submissions: <a href="mailto:hello@attimo-oil.com" class="underline">hello@attimo-oil.com</a>.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <Footer locale={locale} />
+  </div>
+</BaseLayout>
+
+<style>
+  .ix-submit{transition:background-color .2s ease-out,border-color .2s ease-out}
+  .ix-submit:hover{background-color:#FFFAEA!important;border-color:#FFFAEA!important}
+  .ix-submit:focus-visible{outline:2px solid #FFFAEA;outline-offset:3px}
+  /* How the ranking works, as points. */
+  .ix-how-h{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(1.05rem,1.3vw,1.2rem);line-height:1.4;color:#FFFAEA}
+  .ix-hp{display:grid;grid-template-columns:1fr;gap:18px;margin:20px 0 0}
+  .ix-hpart{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;row-gap:6px}
+  .ix-hp-bar{display:block;order:2;height:8px;width:var(--w);border-radius:999px;background:rgba(205,219,45,var(--a))}
+  .ix-hpart dt{order:1}
+  .ix-hpart dd{order:3}
+  .ix-hpart dt{margin-top:4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.3;color:#FFFAEA}
+  .ix-hpart dt b{font-family:'UDC Working Man Sans',sans-serif;font-weight:700;font-size:1.6rem;letter-spacing:-.02em;color:#CDDB2D;font-variant-numeric:tabular-nums}
+  .ix-hp-pts{font-size:.85rem;color:rgba(255,250,234,.55);margin-right:10px}
+  .ix-hp-name{font-weight:600}
+  .ix-hpart dd{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(255,250,234,.7)}
+  /* Wide screens: the four bars join into one bar of 100 points, each column as wide as its part. */
+  @media (min-width:1024px){
+    .ix-hp{grid-template-columns:45fr 15fr 20fr 20fr;gap:0 4px}
+    .ix-hp-bar{order:0;width:100%;border-radius:0}
+    .ix-hpart:first-child .ix-hp-bar{border-radius:999px 0 0 999px}
+    .ix-hpart:last-child .ix-hp-bar{border-radius:0 999px 999px 0}
+    .ix-hpart dt,.ix-hpart dd{padding-right:20px}
+    .ix-hpart dt{display:flex;flex-direction:column}
+    .ix-hp-name{margin-top:2px}
+  }
+  .ix-how-foot{margin-top:36px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);color:rgba(255,250,234,.5)}
+  .ix-of{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:24px;margin:32px 0 0;padding-top:20px;border-top:1px solid rgba(255,250,234,.16)}
+  .ix-of div{display:grid;align-content:start;row-gap:6px}
+  .ix-of dt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(1.02rem,1.2vw,1.15rem);color:#FFFAEA}
+  .ix-of dd{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(255,250,234,.7)}
+  .ix-of .ix-of-v b{font-family:'UDC Working Man Sans',sans-serif;font-weight:700;font-size:2.2rem;letter-spacing:-.02em;color:#CDDB2D;font-variant-numeric:tabular-nums}
+  .ix-of .ix-of-v span{font-size:.95rem;color:rgba(255,250,234,.55)}
+  .ix-of .ix-of-lab{font-weight:600;color:#FFFAEA}
+  .ix-points{list-style:none;margin:40px 0 0;padding:28px 0 0;border-top:1px solid rgba(255,250,234,.16);display:grid;gap:8px}
+  .ix-points li{position:relative;padding-left:20px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(255,250,234,.75)}
+  .ix-points li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:999px;background:#CDDB2D}
+  /* The checks in a row, joined by a rule; the outcomes under them. */
+  .ix-gates{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;border-top:2px solid #0E1C15}
+  .ix-gate{position:relative;padding:22px 24px 4px 0}
+  .ix-gnum{display:grid;place-items:center;width:36px;height:36px;margin-top:-41px;border-radius:999px;background:#0E1C15;color:#CDDB2D;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem}
+  .ix-gq{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;line-height:1.25;color:#0E1C15}
+  .ix-ga{margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:rgba(14,28,21,.68)}
+  .ix-outs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px}
+  .ix-out{border-radius:18px;padding:18px 20px}
+  .ix-ol{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;line-height:1.2}
+  .ix-ow{margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:.92rem;line-height:1.45}
+  .ix-out-out{background:rgba(14,28,21,.06);color:rgba(14,28,21,.75)}
+  .ix-out-list{background:rgba(14,28,21,.12);color:#0E1C15}
+  .ix-out-rank{background:#0E1C15;color:#FFFAEA}
+  .ix-out-rank .ix-ol{color:#CDDB2D}
+  .ix-out-rank .ix-ow{color:rgba(255,250,234,.8)}
+  .ix-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .ix-part{border-radius:18px;padding:22px 22px 20px;background:#0E1C15;color:#FFFAEA}
+  .ix-pts{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2.4rem;line-height:1;letter-spacing:-.04em;color:#CDDB2D;font-variant-numeric:tabular-nums}
+  .ix-stab{width:100%;border-collapse:collapse;font-family:'Space Grotesk',sans-serif;font-size:.95rem}
+  .ix-stab th,.ix-stab td{text-align:left;padding:8px 16px 8px 0;border-bottom:1px solid rgba(14,28,21,.14)}
+  .ix-stab th{font-weight:600}
+  .ix-stab td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ix-who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:64px}
+  .ix-wrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid rgba(255,250,234,.16)}
+  @media (max-width:900px){
+    .ix-gates{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid #0E1C15;margin-left:17px}
+    .ix-gate{padding:0 0 22px 32px}
+    .ix-gnum{position:absolute;left:-19px;top:-2px;margin-top:0}
+    .ix-gq{margin-top:4px}
+    .ix-outs{grid-template-columns:minmax(0,1fr)}
+    .ix-parts{grid-template-columns:minmax(0,1fr)}
+    .ix-who{grid-template-columns:minmax(0,1fr);gap:36px}
+  }
+</style>

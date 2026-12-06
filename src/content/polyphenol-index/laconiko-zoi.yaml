@@ -27,4 +27,17 @@ availability: sold out
 note: The most striking compound figure in this index, oleocanthal at more than twenty times the average supermarket oil, documented, and enough for first place on its own. Greek-grown, US-sold, and regularly sold out.
 also: null
 attimo_certificate: null
+# Score inputs, read from the public report (6 Dec 2026).
+quality:
+  acidity: 0.2
+  peroxides: 1.9
+  k232: 1.795
+  k268: 0.157
+  accredited: true
+  lab: "Envirolabs, Skala Lakonias"
+proof:
+  polyphenol_accreditation: "none"
+  harvest_on_report: true
+  lot_on_report: null
+  assumed: false
 verified: "2026-09"

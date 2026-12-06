@@ -11,15 +11,21 @@ import HarvestTabs from "@astro/components/certificates/HarvestTabs.astro";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import type { Certificate } from "@/lib/certificates";
 import type { CertContent } from "@/lib/certificatesContent";
+import type { IndexReading, MethodRow } from "@/lib/certificates/standard";
+import CertificateIndexSections from "@astro/components/certificates/CertificateIndexSections.astro";
 import { GREEN } from "@/lib/certificates/ui";
 
 interface Tab {
   harvest: string; label: string; anchor: string; cert: Certificate; sentence: string;
   quality: ReturnType<typeof import("@/lib/certificates").qualityRowsFor>;
+  std?: IndexReading | null;
 }
 interface PendingTab { harvest: string; long: string; label: string; anchor: string; name: string }
-const { tabs, all, content: t, locale = DEFAULT_LOCALE, pending } = Astro.props as {
+const { tabs, all, content: t, locale = DEFAULT_LOCALE, pending, readings = [], initial = null } = Astro.props as {
   tabs: Tab[]; all: Certificate[]; content: CertContent; locale?: Locale; pending?: PendingTab;
+  readings?: MethodRow[];
+  /** The tab to open when the URL names none (a single report's own page). */
+  initial?: string | null;
 };
 const nav = [...(pending ? [pending] : []), ...tabs].map(({ anchor, label }) => ({ anchor, label }));
 const switcher = { nav, label: t.oil.navLabel, latest: t.oil.latest };
@@ -28,7 +34,7 @@ const switcher = { nav, label: t.oil.navLabel, latest: t.oil.latest };
 <div class="relative min-h-screen">
   <Header client:load locale={locale} />
 
-  <main style={`color:${GREEN};`}>
+  <main style={`color:${GREEN};`} data-initial-tab={initial ?? undefined}>
     {pending && (
       <div id={pending.anchor} role="tabpanel" data-harvest-panel={pending.anchor}>
         <PendingCertificateSections name={pending.name} harvest={pending.harvest} long={pending.long} content={t}>
@@ -38,9 +44,15 @@ const switcher = { nav, label: t.oil.navLabel, latest: t.oil.latest };
     )}
     {tabs.map((tab) => (
       <div id={tab.anchor} role="tabpanel" data-harvest-panel={tab.anchor}>
-        <CertificateSections cert={tab.cert} all={all} content={t} sentence={tab.sentence} quality={tab.quality} locale={locale}>
-          <HarvestTabs slot="nav" {...switcher} active={tab.anchor} />
-        </CertificateSections>
+        {t.lang === "en" && tab.std ? (
+          <CertificateIndexSections cert={tab.cert} content={t} quality={tab.quality} locale={locale} std={tab.std} readings={readings}>
+            <HarvestTabs slot="nav" {...switcher} active={tab.anchor} />
+          </CertificateIndexSections>
+        ) : (
+          <CertificateSections cert={tab.cert} all={all} content={t} sentence={tab.sentence} quality={tab.quality} locale={locale}>
+            <HarvestTabs slot="nav" {...switcher} active={tab.anchor} />
+          </CertificateSections>
+        )}
       </div>
     ))}
   </main>
@@ -60,7 +72,7 @@ const switcher = { nav, label: t.oil.navLabel, latest: t.oil.latest };
       if (!panels.some((p) => p.dataset.harvestPanel === anchor)) anchor = panels[0].dataset.harvestPanel!;
       panels.forEach((p) => (p.dataset.active = String(p.dataset.harvestPanel === anchor)));
     };
-    select(location.hash.slice(1));
+    select(location.hash.slice(1) || document.querySelector<HTMLElement>("[data-initial-tab]")?.dataset.initialTab || "");
     if (location.hash) window.scrollTo(0, 0);
     document.querySelectorAll<HTMLAnchorElement>("[data-harvest-tab]").forEach((a) =>
       a.addEventListener("click", (e) => {
