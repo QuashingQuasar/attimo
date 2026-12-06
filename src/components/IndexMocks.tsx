@@ -58,15 +58,24 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ix-card{transition:none}.ix-card:hover{transform:none}}
 .ix-feat{display:grid;grid-template-columns:1fr;gap:24px}
 @media (min-width:900px){.ix-feat{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px;align-items:start}.ix-feat .ix-photo{position:sticky;top:96px}}
-.ix-tiles{display:grid;grid-template-columns:1fr;gap:12px}
-@media (min-width:560px){.ix-tiles{grid-template-columns:1fr 1fr}}
-.ix-tile-s{border-radius:16px;padding:16px 16px 14px;background:rgba(255,250,234,.05);border:1px solid rgba(255,250,234,.08)}
-.ix-meter{margin-top:12px;height:6px;border-radius:3px;background:rgba(255,250,234,.1);overflow:hidden}
+.ix-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.ix-tiles{grid-template-columns:1fr}}
+.ix-tile-s{border-radius:16px;padding:14px 14px 12px;background:rgba(255,250,234,.05);border:1px solid rgba(255,250,234,.08)}
+.ix-tname{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;line-height:1.25;color:#FFFAEA}
+.ix-frac{font-family:'Space Grotesk',sans-serif;color:#FFFAEA;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ix-frac i{font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:400;font-size:.8em;color:#9BAA95}
+.ix-meter{margin-top:10px;height:5px;border-radius:3px;background:rgba(255,250,234,.1);overflow:hidden}
 .ix-meter span{display:block;height:100%;border-radius:3px;background:#CDDB2D}
-.ix-tnote{font-family:'Space Grotesk',sans-serif;font-size:.88rem;line-height:1.4;color:#9BAA95}
-.ix-sub{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:3px 0;font-family:'Space Grotesk',sans-serif;font-size:.86rem;line-height:1.35;color:#9BAA95}
-.ix-facts{display:grid;grid-template-columns:1fr;gap:18px 32px}
-@media (min-width:560px){.ix-facts{grid-template-columns:1fr 1fr}}
+.ix-cells{margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.ix-cell{min-width:0}
+.ix-cell dt{font-family:'Space Grotesk',sans-serif;font-size:.78rem;line-height:1.2;color:#9BAA95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ix-cell dd{margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;line-height:1.2;color:#FFFAEA;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ix-cell dd i{font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:400;font-size:.8em;color:#9BAA95}
+.ix-cell[title]{cursor:help}
+.ix-tnote{font-family:'Space Grotesk',sans-serif;font-size:.82rem;line-height:1.35;color:#9BAA95}
+.ix-lines{display:grid;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:#FFFAEA}
+.ix-lines p{display:grid;grid-template-columns:4.8rem minmax(0,1fr);column-gap:8px}
+.ix-lines p > span:first-child{color:#9BAA95}
 .ix-duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a b" "m m";column-gap:16px;row-gap:32px;align-items:start}
 .ix-da{grid-area:a}.ix-db{grid-area:b}.ix-dm{grid-area:m}
 @media (min-width:1024px){.ix-duel{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"a m b";column-gap:40px}}
@@ -163,118 +172,89 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
     <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: v ? size : "1.1rem", lineHeight: 1, letterSpacing: "-.03em", color: v ? color : SAGE, fontVariantNumeric: "tabular-nums" }}>{v ?? "Not published"}</span>
   );
 
-  // The score and its four parts: one tile per part with its points, a meter and the figures behind it.
+  // One oil's panel: name and score, four tiles (the score's parts, each with the figures that earned it), then
+  // lab, price and shipping on three lines. Every figure appears once.
   const FRESH_NAME: Record<FreshKey, string> = { acidity: "Acidity", peroxides: "Peroxides", k232: "K232", k268: "K268" };
-  const ACCR: Record<string, string> = { in_scope: "Test inside the lab's accreditation", lab_only: "Lab accredited, test outside its scope", none: "No accreditation stated" };
+  const FRESH_DEC: Record<FreshKey, number> = { acidity: 2, peroxides: 1, k232: 2, k268: 3 };
+  const fmtFresh = (k: FreshKey, v: number) => v.toFixed(Math.max(FRESH_DEC[k], (String(v).split(".")[1] ?? "").length));
+  const ACCR: Record<number, string> = { 8: "The polyphenol test is inside the lab's accreditation", 4: "The lab is accredited, the polyphenol test is outside its scope", 0: "No accreditation stated or found" };
   const pv = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
-  const Pts = (v: number, of: number, size = "1.25rem") => (
-    <span style={{ fontFamily: SG, fontWeight: 700, fontSize: size, lineHeight: 1, color: CREAM, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
-      {pv(v)}<span style={{ fontWeight: 400, fontSize: ".78em", color: SAGE }}>/{of}</span>
-    </span>
-  );
-  const Sub = ({ k, v, of }: { k: string; v: number; of: number }) => (
-    <div className="ix-sub" style={{ opacity: v > 0 ? 1 : 0.55 }}>
-      <span>{k}</span>
-      <span style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", color: CREAM }}>{pv(v)}<span style={{ color: SAGE }}>/{of}</span></span>
+  const Frac = (v: number, of: number) => <span className="ix-frac">{pv(v)}<i>/{of}</i></span>;
+  type Cell = { k: string; v: React.ReactNode; tip?: string; off?: boolean };
+  const Tile = ({ name, pts, cells, foot }: { name: string; pts: [number, number] | null; cells: Cell[]; foot?: string }) => (
+    <div className="ix-tile-s">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="ix-tname">{name}</p>
+        {pts && <span style={{ fontSize: "1.15rem", fontWeight: 700 }}>{Frac(pts[0], pts[1])}</span>}
+      </div>
+      {pts && <div className="ix-meter" role="img" aria-label={`${pv(pts[0])} of ${pts[1]} points`}><span style={{ width: `${Math.max(0, Math.min(100, (pts[0] / pts[1]) * 100))}%` }} /></div>}
+      <dl className="ix-cells">
+        {cells.map((c) => (
+          <div key={c.k} className="ix-cell" title={c.tip} style={{ opacity: c.off ? 0.5 : 1 }}>
+            <dt>{c.k}</dt>
+            <dd>{c.v}{c.tip && <span className="dk-sr">. {c.tip}</span>}</dd>
+          </div>
+        ))}
+      </dl>
+      {foot && <p className="ix-tnote mt-2">{foot}</p>}
     </div>
   );
-  const ScoreBlock = (q: BoardOil) => {
-    const s = q.score;
-    if (!s) return <p className="mt-7 pt-6" style={{ ...label, fontSize: "1rem", borderTop: `1px solid ${cr(0.14)}` }}>No Index score: no lab report is public for this oil and harvest. Its figures are shown as published.</p>;
+
+  const Sheet = (q: BoardOil, i: number, actions: { spotlight?: boolean; close?: () => void } = {}) => {
+    const t = q.total!, s = q.score;
     const qi = q.scoreInputs.quality;
     const hasFresh = !!qi && FRESH_KEYS.some((k) => qi[k] !== null);
-    const p = s.proof;
-    const tiles: { k: string; v: number; of: number; body: React.ReactNode }[] = [
-      { k: "Oleocanthal + oleacein", v: s.parts.pair, of: SCORE_WEIGHTS.pair, body: <p className="ix-tnote">{q.scoreInputs.pair !== null ? `${til(q.compounds?.est)}${n(q.scoreInputs.pair)} mg/kg` : "Not published"}</p> },
-      { k: "Total polyphenols", v: s.parts.total, of: SCORE_WEIGHTS.total, body: <p className="ix-tnote">{T(q)} mg/kg on IOC Method 2</p> },
-      { k: "Freshness", v: s.parts.freshness, of: SCORE_WEIGHTS.freshness, body: hasFresh
-        ? <>{FRESH_KEYS.filter((k) => qi![k] !== null).map((k) => <Sub key={k} k={`${FRESH_NAME[k]} ${qi![k]}`} v={s.freshness[k].points} of={FRESHNESS[k].points} />)}
-            {!qi!.accredited && <p className="ix-tnote mt-1">Not from an accredited lab</p>}</>
-        : <p className="ix-tnote">Not published</p> },
-      { k: "The report", v: s.parts.proof, of: SCORE_WEIGHTS.proof, body: <>
-          <Sub k={p.accreditation === 8 ? ACCR.in_scope : p.accreditation === 4 ? ACCR.lab_only : ACCR.none} v={p.accreditation} of={8} />
-          <Sub k="Harvest on the report" v={p.harvest} of={3} />
-          <Sub k={q.scoreInputs.lot ? `Lot on the report, ${q.scoreInputs.lot}` : "Lot on the report"} v={p.lot} of={3} />
-          <Sub k={p.method2 ? "Measured on IOC Method 2" : "Converted to IOC Method 2"} v={p.method2} of={6} />
-        </> },
-    ];
-    return (
-      <div className="mt-7 pt-6" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
-        <div className="flex items-end gap-3">
-          <p style={{ fontFamily: SG, fontWeight: 700, fontSize: "clamp(2.6rem,4vw,3.4rem)", lineHeight: 0.9, letterSpacing: "-.04em", color: LIME, fontVariantNumeric: "tabular-nums" }}>
-            {s.display}<span style={{ fontWeight: 400, fontSize: ".4em", letterSpacing: 0, color: SAGE }}>/100</span>
-          </p>
-          <p style={{ ...label, paddingBottom: 2 }}>Index score</p>
-        </div>
-        <div className="ix-tiles mt-5">
-          {tiles.map((t) => (
-            <div key={t.k} className="ix-tile-s">
-              <div className="flex items-baseline justify-between gap-3">
-                <p style={{ fontFamily: SG, fontWeight: 600, fontSize: ".98rem", lineHeight: 1.25, color: CREAM }}>{t.k}</p>
-                {Pts(t.v, t.of)}
-              </div>
-              <div className="ix-meter" role="img" aria-label={`${pv(t.v)} of ${t.of} points`}><span style={{ width: `${Math.max(0, Math.min(100, (t.v / t.of) * 100))}%` }} /></div>
-              <div className="mt-3">{t.body}</div>
-            </div>
-          ))}
-        </div>
-        {q.scoreInputs.proofAssumed && <p className="mt-4" style={{ ...label, fontSize: ".88rem" }}>We have not yet read this certificate ourselves, so its report points are assumed.</p>}
-      </div>
-    );
-  };
-
-  // Everything we hold on one oil. Used by every view.
-  const Sheet = (q: BoardOil, i: number, actions: { spotlight?: boolean; close?: () => void } = {}) => {
-    const t = q.total!;
-    const report = q.reportStatus === "viewable" ? <a className="ix-link" href={q.reportHref} target="_blank" rel="noopener">View the lab report</a> : q.reportStatus === "pending" ? "Report not yet published" : "No report published";
-    const ships = q.regions.length ? q.regions.map((r) => REGIONS[r] ?? r).join(", ") : q.availability ?? "Not stated";
+    const mg = (v: string | null) => (v ? <>{v}<i> mg/kg</i></> : <i>Not published</i>);
+    const pair: Cell[] = [{ k: "Oleocanthal", v: mg(OC(q)) }, { k: "Oleacein", v: mg(OA(q)) }];
+    const total: Cell[] = t.est
+      ? [{ k: "On IOC Method 2", v: mg(T(q)), tip: `Estimated from the lab's ${q.pTotalMethod} figure; likely between ${n(t.low)} and ${n(t.high)} mg/kg` }, { k: `Printed by ${q.pTotalMethod}`, v: mg(q.pTotal !== null ? n(q.pTotal) : null) }]
+      : [{ k: "Measured by", v: q.pTotalMethod }, { k: "Total", v: mg(T(q)) }];
+    const fresh: Cell[] = hasFresh
+      ? FRESH_KEYS.filter((k) => qi![k] !== null).map((k) => ({ k: FRESH_NAME[k], v: <>{fmtFresh(k, qi![k]!)} {s && <i>{pv(s.freshness[k].points)}/{FRESHNESS[k].points}</i>}</> }))
+      : [{ k: "Acidity, peroxides, K values", v: <i>Not published</i> }];
+    const p = s?.proof;
+    const proof: Cell[] = p ? [
+      { k: "Accreditation", v: Frac(p.accreditation, 8), tip: ACCR[p.accreditation], off: !p.accreditation },
+      { k: "Harvest", v: Frac(p.harvest, 3), tip: p.harvest ? "The report states the harvest" : "The report does not state the harvest", off: !p.harvest },
+      { k: "Lot", v: Frac(p.lot, 3), tip: p.lot ? `The report states the lot${q.scoreInputs.lot ? `: ${q.scoreInputs.lot}` : ""}` : "The report does not state a lot or tank", off: !p.lot },
+      { k: "IOC Method 2", v: Frac(p.method2, 6), tip: p.method2 ? "The total is measured on IOC Method 2" : "The total is converted to IOC Method 2 from another method", off: !p.method2 },
+    ] : [];
+    const report = q.reportStatus === "viewable" ? <a className="ix-link" href={q.reportHref} target="_blank" rel="noopener">lab report</a> : q.reportStatus === "pending" ? "report not yet published" : "no public report";
+    const ships = q.regions.length ? q.regions.map((r) => REGIONS[r] ?? r).join(", ") : q.availability ?? "not stated";
+    const price = q.priceEur500 !== null ? `${eur(q.priceEur500)} for 500 ml` : q.price ?? "Price not listed";
     return (
       <div>
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+          <div className="min-w-0 flex-1" style={{ minWidth: "12rem" }}>
             <h2>{Name(q, "clamp(1.7rem,3vw,2.6rem)")}</h2>
             <p className="mt-1" style={{ ...label, fontSize: "1rem" }}>{place(q)}</p>
           </div>
-          {actions.close && <button type="button" className="ix-btn" onClick={actions.close} aria-label="Close" style={round}>×</button>}
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-end gap-x-10 gap-y-5">
-          <div>
-            <p style={label}>Total polyphenols, mg/kg</p>
-            <p className="mt-1">{Big(T(q), "clamp(3rem,5.4vw,4.6rem)", LIME)}</p>
-          </div>
-          <div>
-            <p style={label}>Oleocanthal, mg/kg</p>
-            <p className="mt-1">{Big(OC(q), "clamp(1.8rem,2.8vw,2.4rem)")}</p>
-          </div>
-          <div>
-            <p style={label}>Oleacein, mg/kg</p>
-            <p className="mt-1">{Big(OA(q), "clamp(1.8rem,2.8vw,2.4rem)")}</p>
+          <div className="flex items-center gap-2">
+            {actions.spotlight && views.includes("spotlight") && <button type="button" className="ix-btn" onClick={() => go("spotlight", i)} style={{ ...btn(false), minHeight: 40, fontSize: ".9rem" }}>Spotlight</button>}
+            {views.includes("duel") && <button type="button" className="ix-btn" onClick={() => compare(i)} style={{ ...btn(false), minHeight: 40, fontSize: ".9rem" }}>Compare</button>}
+            {actions.close && <button type="button" className="ix-btn" onClick={actions.close} aria-label="Close" style={round}>×</button>}
           </div>
         </div>
-        <p className="mt-4" style={{ ...label, maxWidth: "62ch" }}>
-          {t.est
-            ? <>Estimated on IOC Method 2 from the {q.pTotal !== null ? `${n(q.pTotal)} mg/kg` : "figure"} its lab printed by {q.pTotalMethod}. Likely between {n(t.low)} and {n(t.high)}.</>
-            : <>Measured by {q.pTotalMethod}.</>}
-        </p>
 
-        {ScoreBlock(q)}
-
-        <dl className="ix-facts mt-7 pt-6" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
-          <div><dt style={label}>Lab method</dt><dd className="mt-1" style={body}>{q.method}</dd></div>
-          <div><dt style={label}>Lab</dt><dd className="mt-1" style={body}>{q.lab ?? "Not named"}</dd></div>
-          <div><dt style={label}>Lab report</dt><dd className="mt-1" style={body}>{report}</dd></div>
-          <div><dt style={label}>Producer</dt><dd className="mt-1" style={body}><a className="ix-link" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a></dd></div>
-          <div><dt style={label}>Price</dt><dd className="mt-1" style={body}>{q.price ?? "Not listed"}{q.priceEur500 !== null && q.price && !q.price.includes("500") ? `, ${eur(q.priceEur500)} for 500 ml` : ""}</dd></div>
-          <div><dt style={label}>Price per 100 mg of oleocanthal + oleacein</dt><dd className="mt-1" style={body}>{q.value !== null ? `${q.compounds?.est ? "~" : ""}${eur(q.value)}` : q.priceEur500 === null ? "No price listed" : "Not published"}</dd></div>
-          <div><dt style={label}>Ships to</dt><dd className="mt-1" style={body}>{ships}</dd></div>
-        </dl>
-        {q.note && <p className="mt-6" style={{ ...label, fontSize: "1rem", lineHeight: 1.55, maxWidth: "68ch" }}>{q.note}</p>}
-
-        <div className="mt-7 flex flex-wrap gap-2">
-          {actions.spotlight && views.includes("spotlight") && <button type="button" className="ix-btn" onClick={() => go("spotlight", i)} style={btn(false)}>Show in spotlight</button>}
-          {views.includes("duel") && <button type="button" className="ix-btn" onClick={() => compare(i)} style={btn(false)}>Compare with another oil</button>}
+        <div className="mt-5 flex items-end gap-3">
+          {s
+            ? <><p style={{ fontFamily: SG, fontWeight: 700, fontSize: "clamp(2.6rem,4vw,3.4rem)", lineHeight: 0.9, letterSpacing: "-.04em", color: LIME, fontVariantNumeric: "tabular-nums" }}>{s.display}<span style={{ fontWeight: 400, fontSize: ".4em", letterSpacing: 0, color: SAGE }}>/100</span></p><p style={{ ...label, paddingBottom: 2 }}>Index score</p></>
+            : <p style={{ ...label, fontSize: "1rem" }}>No Index score: no lab report is public for this oil and harvest.</p>}
         </div>
+
+        <div className="ix-tiles mt-5">
+          <Tile name="Oleocanthal + oleacein" pts={s ? [s.parts.pair, SCORE_WEIGHTS.pair] : null} cells={pair} />
+          <Tile name="Total polyphenols" pts={s ? [s.parts.total, SCORE_WEIGHTS.total] : null} cells={total} />
+          {s && <Tile name="Freshness" pts={[s.parts.freshness, SCORE_WEIGHTS.freshness]} cells={fresh} foot={hasFresh && !qi!.accredited ? "Not from an accredited lab, so no points" : undefined} />}
+          {s && <Tile name="The report" pts={[s.parts.proof, SCORE_WEIGHTS.proof]} cells={proof} foot={q.scoreInputs.proofAssumed ? "Certificate not yet read by us; points assumed" : undefined} />}
+        </div>
+
+        <div className="ix-lines mt-6 pt-5" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
+          <p><span>Lab</span><span>{q.lab ?? "Not named"} · {report}</span></p>
+          <p><span>Price</span><span>{price}{q.value !== null && <> · {q.compounds?.est ? "~" : ""}{eur(q.value)} per 100 mg of oleocanthal + oleacein</>}</span></p>
+          <p><span>Ships to</span><span>{ships} · <a className="ix-link" href={q.sourceUrl} target="_blank" rel="noopener">{q.brand}'s page</a></span></p>
+        </div>
+        {q.note && <p className="mt-5" style={{ ...label, fontSize: ".95rem", lineHeight: 1.55, maxWidth: "68ch" }}>{q.note}</p>}
       </div>
     );
   };
@@ -359,7 +339,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
                 <button type="button" className="ix-btn" onClick={() => step(1)} disabled={sel === list.length - 1} aria-label="Next oil" style={{ ...round, opacity: sel === list.length - 1 ? 0.35 : 1 }}>›</button>
               </div>
               <div className="ix-feat">
-                {Photo(o, sel, "clamp(380px,40vw,560px)")}
+                {Photo(o, sel, "clamp(300px,40vw,560px)")}
                 <div className="min-w-0">{Sheet(o, sel, { spotlight: true })}</div>
               </div>
             </div>
@@ -413,7 +393,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
                 // The open oil spans the full row right after its tile; dense flow lets the tiles that follow fill the rest of that row.
                 <li key={`open-${q.id}`} id={sheetId} role="none" hidden={!on} ref={on ? openRef : undefined} className="ix-in" style={{ gridColumn: "1 / -1", borderRadius: 28, background: PANEL, border: `1px solid ${cr(0.12)}`, padding: "clamp(16px,2.4vw,32px)" }}>
                   <div className="ix-feat">
-                    {Photo(q, i, "clamp(380px,40vw,560px)")}
+                    {Photo(q, i, "clamp(300px,40vw,560px)")}
                     <div className="min-w-0">{Sheet(q, i, { spotlight: true, close: () => setOpen(null) })}</div>
                   </div>
                 </li>
