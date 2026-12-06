@@ -130,7 +130,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
                 })}
               </dl>
               <p class="ix-how-foot">{c.hero.scoreFoot}</p>
-              <ul class="ix-points mt-5">
+              <ul class="ix-points">
                 {c.hero.facts.map((t) => <li>{t}</li>)}
                 {here.path === "" && page.filling && <li>{page.filling}</li>}
               </ul>
@@ -470,7 +470,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
   .ix-of .ix-of-v b{font-family:'UDC Working Man Sans',sans-serif;font-weight:700;font-size:2.2rem;letter-spacing:-.02em;color:#CDDB2D;font-variant-numeric:tabular-nums}
   .ix-of .ix-of-v span{font-size:.95rem;color:rgba(255,250,234,.55)}
   .ix-of .ix-of-lab{font-weight:600;color:#FFFAEA}
-  .ix-points{list-style:none;padding:0;display:grid;gap:8px}
+  .ix-points{list-style:none;margin:40px 0 0;padding:28px 0 0;border-top:1px solid rgba(255,250,234,.16);display:grid;gap:8px}
   .ix-points li{position:relative;padding-left:20px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(255,250,234,.75)}
   .ix-points li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:999px;background:#CDDB2D}
   /* The checks in a row, joined by a rule; the outcomes under them. */
