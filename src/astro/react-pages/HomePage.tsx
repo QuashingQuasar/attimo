@@ -33,10 +33,12 @@ interface InitialPost {
 interface InnerProps {
   initialPosts?: InitialPost[];
   labNumbers?: HomeLabOil[];
+  /** Figures for the last-harvest product badges, when they differ from the lab block's. */
+  badgeNumbers?: HomeLabOil[];
   locale?: Locale;
 }
 
-function HomePageInner({ initialPosts, labNumbers, locale = DEFAULT_LOCALE }: InnerProps) {
+function HomePageInner({ initialPosts, labNumbers, badgeNumbers, locale = DEFAULT_LOCALE }: InnerProps) {
   const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
   const t = getDict(locale);
   // Between seasons: the lineup is framed as last year's harvest with the
@@ -47,8 +49,9 @@ function HomePageInner({ initialPosts, labNumbers, locale = DEFAULT_LOCALE }: In
     .replace("{price}", formatPrice(locale.prices.nocellara, locale));
   // Polyphenol badge under each card's flavour line, from the certificates
   // collection (via labNumbers) so the homepage carries no number of its own.
-  const polyBadges = labNumbers?.length
-    ? Object.fromEntries(labNumbers.filter((o) => o.total !== null).map((o) => [o.key, String(o.total)]))
+  const badgeSource = badgeNumbers ?? labNumbers;
+  const polyBadges = badgeSource?.length
+    ? Object.fromEntries(badgeSource.filter((o) => o.total !== null).map((o) => [o.key, String(o.total)]))
     : undefined;
 
   return (
@@ -86,10 +89,10 @@ function HomePageInner({ initialPosts, labNumbers, locale = DEFAULT_LOCALE }: In
   );
 }
 
-export default function HomePage({ initialPosts, labNumbers, locale }: { initialPosts?: InitialPost[]; labNumbers?: HomeLabOil[]; locale?: Locale }) {
+export default function HomePage({ initialPosts, labNumbers, badgeNumbers, locale }: { initialPosts?: InitialPost[]; labNumbers?: HomeLabOil[]; badgeNumbers?: HomeLabOil[]; locale?: Locale }) {
   return (
     <QueryClientProvider client={queryClient}>
-      <HomePageInner initialPosts={initialPosts} labNumbers={labNumbers} locale={locale} />
+      <HomePageInner initialPosts={initialPosts} labNumbers={labNumbers} badgeNumbers={badgeNumbers} locale={locale} />
     </QueryClientProvider>
   );
 }

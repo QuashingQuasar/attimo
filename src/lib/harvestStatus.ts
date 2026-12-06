@@ -3,8 +3,8 @@
 // upcoming.steps in the translation dictionaries (0 = first step).
 export const HARVEST_STATUS = {
   currentStep: 1,
-  updated: "2026-11-30",
+  updated: "2026-12-06",
   // New-harvest lab values (mg/kg, oleocanthal + oleacein or total, as on the
   // certificate). null shows "awaiting lab results" on the card.
-  polyphenols: { coratina: 870, peranzana: null, picual: null } as Record<"coratina" | "peranzana" | "picual", number | null>,
+  polyphenols: { coratina: 1094, peranzana: null, picual: null } as Record<"coratina" | "peranzana" | "picual", number | null>,
 };

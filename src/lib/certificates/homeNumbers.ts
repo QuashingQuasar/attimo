@@ -1,7 +1,7 @@
 // Serialisable per-oil figures for the homepage lab block. Built server-side
 // from the certificates collection and handed to the React island as a prop,
 // so the homepage carries no lab number of its own.
-import { getCertificateMap, labShort, OIL_ORDER, OIL_NAMES, certificatePath, type Oil } from "./index";
+import { getCertificateMap, getCertificates, labShort, OIL_ORDER, OIL_NAMES, certificatePath, type Oil } from "./index";
 
 export interface HomeLabOil {
   key: Oil;
@@ -25,13 +25,26 @@ const SCRIPT: Record<Oil, string> = {
   picual: "de España · Jaén",
 };
 
-export async function getHomeLabNumbers(): Promise<HomeLabOil[]> {
+/**
+ * `latest` lists oils shown on their newest harvest even while the rest of the
+ * site quotes SITE_HARVEST (the homepage shows Coratina 26/27 from 6 Dec 2026).
+ */
+export async function getHomeLabNumbers(opts: { latest?: Oil[] } = {}): Promise<HomeLabOil[]> {
   const map = await getCertificateMap();
+  if (opts.latest?.length) {
+    const all = await getCertificates();
+    for (const oil of opts.latest) {
+      const newest = all.filter((c) => c.oil === oil).sort((a, b) => b.harvest.localeCompare(a.harvest))[0];
+      if (newest) map[oil] = newest;
+    }
+  }
   return OIL_ORDER.flatMap((oil) => {
     const c = map[oil];
     if (!c) return [];
     const method =
-      c.method.name === "HPLC"
+      c.method.name === "HPLC" && /Method 2/.test(c.method.reference ?? "")
+        ? "HPLC, IOC Method 2"
+        : c.method.name === "HPLC"
         ? "HPLC, IOC method"
         : c.method.name === "Folin-Ciocalteu"
           ? "Folin-Ciocalteu, caffeic acid eq."
