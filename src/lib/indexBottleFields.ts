@@ -28,6 +28,7 @@ export const BOTTLE_FIELDS: Record<string, string> = {
   "rapunzel-polyphenolia": "#C6E0A0", // green box
   "sakellaropoulos-fyllikon": "#AFD3A6", // green label
   "the-governor-limited": "#E2C7AA", // gold and brown ribbon
+  "marina-palusci-novus-2627": "#D6DDA8", // black label, lime leaf, green oil
   "fratelli-carbone-deciso-2627": "#DDD1B2", // black label, gold logo
   "fratelli-carbone-equilibrato-2627": "#CACDC4", // grey label
 };
