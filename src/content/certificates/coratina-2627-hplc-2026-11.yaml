@@ -1,0 +1,128 @@
+# Transcribed from public/lab/Coratina2026.pdf (Chemiservice advance test
+# report 2634457, 23 pages, issued 2 December 2026, reissued with the ATTIMO sample description). Every value as printed;
+# nothing estimated. Chemistry on page 1, health-claim note on page 21.
+id: coratina-2627-hplc-2026-11
+oil: coratina
+product_url: /product/coratina
+cultivar: Coratina
+origin: Puglia, Italy
+organic: true
+producer: null
+commissioned_by: null
+harvest: "26/27"
+
+certificate:
+  lab_name: Chemiservice S.r.l.
+  lab_city: Monopoli
+  lab_country: Italy
+  accreditation_body: null
+  accreditation_number: null
+  iso_17025: true
+  recognitions:
+    - "Operating according to UNI CEI EN ISO/IEC 17025"
+    - "Laboratory recognised by the International Olive Council for the physico-chemical analysis of olive oils and olive-pomace oils, Type A: advanced testing (01/12/2025 – 30/11/2026)"
+    - "Registered in the Regione Puglia list of self-control laboratories, registration no. 10P"
+    - "AOCS Approved Chemist 2025–2026"
+    - "FOSFA International analyst member"
+  report_type: Advance test report (Anticipo del rapporto di prova)
+  report_number: "2634457"
+  lab_reference: null
+  sample_reference: "Lot XS011-26506"
+  sample_description: Olio Extra Vergine di Oliva ATTIMO Coratina Bio, harvest 2026/2027 (information supplied by the client)
+  sample_volume_ml: 250
+  sample_date: null
+  sample_received_date: "2026-11-20"
+  tests_started_date: "2026-11-23"
+  tests_completed_date: "2026-11-30"
+  report_date: "2026-12-02"
+  signed_by: dott.ssa Valentina Cardone (legal representative, Chemiservice)
+  pdf: /lab/Coratina2026.pdf
+  thumbnail: /lab/thumbs/Coratina2026.png
+
+method:
+  name: HPLC
+  reference: COI/T.20/Doc. No 29/Rev. 2 2022 (Method 2)
+  applies_to: [total, hydroxytyrosol, tyrosol, oleocanthal, oleacein, other]
+secondary_method: null
+
+phenolics:
+  unit: mg/kg
+  total: 1094
+  total_uncertainty: 120
+  total_expressed_as: tyrosol
+  total_loq: 10
+  oleocanthal: 120
+  oleacein: 187
+  hydroxytyrosol: 18
+  tyrosol: 11
+  # Page 21: "the phenolic compounds considered for the olive oil polyphenol
+  # health claim" = 555 mg/kg, 11 mg per 20 g.
+  hydroxytyrosol_and_derivatives: 555
+  other:
+    - name: 1-Acetoxypinoresinol
+      abbreviation: null
+      value: 204
+      loq: 3
+    - name: Oleuropein aglycone
+      abbreviation: 3,4-DHPEA-EA
+      value: 198
+      loq: 3
+    - name: Pinoresinol
+      abbreviation: null
+      value: 185
+      loq: 3
+    - name: Cinnamic acid
+      abbreviation: null
+      value: 71
+      loq: 3
+    - name: p-Coumaric acid
+      abbreviation: null
+      value: 46
+      loq: 3
+    - name: Ligstroside aglycone
+      abbreviation: p-HPEA-EA
+      value: 20
+      loq: 3
+    - name: Vanillic acid
+      abbreviation: null
+      value: 16
+      loq: 3
+    - name: Vanillin
+      abbreviation: null
+      value: 14
+      loq: 3
+    - name: Hydroxytyrosol acetate
+      abbreviation: null
+      value: "<3"
+      loq: 3
+    - name: Ferulic acid
+      abbreviation: null
+      value: "<3"
+      loq: 3
+    - name: Luteolin
+      abbreviation: null
+      value: "<3"
+      loq: 3
+    - name: Apigenin
+      abbreviation: null
+      value: "<3"
+      loq: 3
+
+quality:
+  free_acidity: { value: 0.20, uncertainty: 0.02 }
+  peroxide_value: { value: 2.9, uncertainty: 0.5 }
+  k232: { value: 1.81, uncertainty: 0.16 }
+  k268_or_k270: { value: 0.179, uncertainty: 0.01 }
+  k_wavelength: K268
+  delta_k: { value: -0.004, uncertainty: 0.001 }
+  limits_reference_printed: Regolamento delegato (UE) 2022/2104, Allegato I
+
+supersedes: null
+notes: >-
+  All phenolic compounds, oleocanthal (DDLA, p-HPEA-EDA) and oleacein (DDOA,
+  3,4-DHPEA-EDA) included, by COI/T.20/Doc. No 29 (Method 2). The report also
+  gives total polyphenols as tyrosol and hydroxytyrosol of 8.88 ±1.2 mg per
+  20 g by UNI 11702:2018, and states 555 mg/kg (11 mg per 20 g) of the
+  phenolic compounds that count for the EU olive oil polyphenol health claim.
+  Pages 2 to 21 carry a multi-residue pesticide screen (UNI EN 15662:2018) in
+  which every listed residue is below its 0.010 mg/kg quantification limit.
