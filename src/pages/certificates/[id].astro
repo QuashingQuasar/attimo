@@ -44,6 +44,6 @@ const page = (oilPage ?? certPage ?? pendingPage)!;
   {pendingPage
     ? <OilCertificatesBody tabs={[]} all={[]} content={pendingPage.t} locale={locale} pending={pendingPage.tab} />
     : oilPage
-    ? <OilCertificatesBody tabs={oilPage.tabs} all={oilPage.all} content={oilPage.t} locale={locale} readings={oilPage.readings} cut={oilPage.cut} />
-    : <OilCertificatesBody tabs={certOil!.tabs} all={certOil!.all} content={certOil!.t} locale={locale} readings={certOil!.readings} cut={certOil!.cut} initial={harvestAnchor(cert!.harvest)} />}
+    ? <OilCertificatesBody tabs={oilPage.tabs} all={oilPage.all} content={oilPage.t} locale={locale} readings={oilPage.readings} />
+    : <OilCertificatesBody tabs={certOil!.tabs} all={certOil!.all} content={certOil!.t} locale={locale} readings={certOil!.readings} initial={harvestAnchor(cert!.harvest)} />}
 </BaseLayout>

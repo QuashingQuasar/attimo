@@ -12,7 +12,6 @@ import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import type { Certificate } from "@/lib/certificates";
 import type { CertContent } from "@/lib/certificatesContent";
 import type { IndexReading, MethodRow } from "@/lib/certificates/standard";
-import type { BoardOil } from "@/components/IndexGallery";
 import CertificateIndexSections from "@astro/components/certificates/CertificateIndexSections.astro";
 import { GREEN } from "@/lib/certificates/ui";
 
@@ -20,14 +19,11 @@ interface Tab {
   harvest: string; label: string; anchor: string; cert: Certificate; sentence: string;
   quality: ReturnType<typeof import("@/lib/certificates").qualityRowsFor>;
   std?: IndexReading | null;
-  /** The oil as the Index board holds it; null when it is not on the Index. */
-  oil?: BoardOil | null;
 }
 interface PendingTab { harvest: string; long: string; label: string; anchor: string; name: string }
-const { tabs, all, content: t, locale = DEFAULT_LOCALE, pending, readings = [], initial = null, cut = {} } = Astro.props as {
+const { tabs, all, content: t, locale = DEFAULT_LOCALE, pending, readings = [], initial = null } = Astro.props as {
   tabs: Tab[]; all: Certificate[]; content: CertContent; locale?: Locale; pending?: PendingTab;
   readings?: MethodRow[];
-  cut?: Record<string, string>;
   /** The tab to open when the URL names none (a single report's own page). */
   initial?: string | null;
 };
@@ -48,8 +44,8 @@ const switcher = { nav, label: t.oil.navLabel, latest: t.oil.latest };
     )}
     {tabs.map((tab) => (
       <div id={tab.anchor} role="tabpanel" data-harvest-panel={tab.anchor}>
-        {t.lang === "en" && tab.std && tab.oil ? (
-          <CertificateIndexSections cert={tab.cert} content={t} quality={tab.quality} locale={locale} std={tab.std} oil={tab.oil} cut={cut} readings={readings}>
+        {t.lang === "en" && tab.std ? (
+          <CertificateIndexSections cert={tab.cert} content={t} quality={tab.quality} locale={locale} std={tab.std} readings={readings}>
             <HarvestTabs slot="nav" {...switcher} active={tab.anchor} />
           </CertificateIndexSections>
         ) : (

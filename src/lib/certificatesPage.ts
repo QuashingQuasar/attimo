@@ -4,8 +4,6 @@ import { getCertificates, certificateDate, certificateJsonPath, labShort, oilTit
 import { CERT_CONTENT, CERT_SLUGS, certHrefFor, certIndexHrefFor, fillT, type CertLang } from "./certificatesContent";
 import { harvestKey, indexEntryFor, readingsByMethod, type IndexReading } from "./certificates/standard";
 import { METHOD_NAME } from "./polyphenolStandard";
-import { buildBoardPage } from "./polyphenolIndexPage";
-import { getIndexCutouts } from "./indexCutouts";
 
 const n0 = (v: number) => Math.round(v).toLocaleString("en-US");
 /** English sentence and title on the Index's standard (IOC Method 2). Other languages keep theirs until translated. */
@@ -149,11 +147,6 @@ export async function buildOilPage(oil: Oil, lang: CertLang) {
   );
   // Every reading of this oil, by method, one column per harvest.
   const readings = readingsByMethod(tabs.map((tb) => ({ harvest: tb.harvest, entry: tb.std?.entry ?? null })));
-  // The oil as the Index board holds it (photo, figures, score), for the shared panel.
-  const board = tabs.some((tb) => tb.std) ? (await buildBoardPage()).oils : [];
-  const boardOf = (id: string | undefined) => board.find((o) => o.id === id) ?? null;
-  const tabsOut = tabs.map((tb) => ({ ...tb, oil: boardOf(tb.std?.entry.id) }));
-  const cut = board.length ? getIndexCutouts() : {};
   const name = `ATTIMO ${OIL_NAMES[oil]}`;
   const canonical = `${SITE}${certHrefFor(lang, oil)}`;
   const jsonLd = [
@@ -168,7 +161,7 @@ export async function buildOilPage(oil: Oil, lang: CertLang) {
     },
   ];
   return {
-    t, all, tabs: tabsOut, canonical, jsonLd, readings, cut,
+    t, all, tabs, canonical, jsonLd, readings,
     metaTitle: fillT(t.oil.metaTitle, { name: OIL_NAMES[oil] }),
     metaDescription: fillT(t.oil.metaDescription, { name: OIL_NAMES[oil] }),
   };
