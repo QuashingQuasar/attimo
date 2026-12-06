@@ -1,12 +1,11 @@
 ---
+import { getIndexCutouts } from "@/lib/indexCutouts";
 // Prototype of the redesigned Polyphenol Index. One page per address: the
 // root, every harvest and every oil. Each is rendered on the server with its
 // own title, heading, sentence, cards, table and structured data, so nothing
 // depends on script to be read. In the browser the board (Gallery, Lineup,
 // Head to head) moves the URL to each oil's address as it opens. noindex;
 // replaces nothing on the live site.
-import fs from "node:fs";
-import path from "node:path";
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
@@ -37,9 +36,7 @@ const verified = verifiedFor("en");
 const producers = new Set(page.oils.map((o) => o.brand)).size;
 
 // Cut-out bottle photos, by oil id or shared slug.
-const cutDir = path.join(process.cwd(), "public/images/index/cut");
-const cut: Record<string, string> = {};
-if (fs.existsSync(cutDir)) for (const f of fs.readdirSync(cutDir)) if (f.endsWith(".webp")) cut[f.replace(/\.webp$/, "")] = `/images/index/cut/${f}`;
+const cut = getIndexCutouts();
 
 const INK = "#0E1C15", PAPER = "#FFFAEA", LIME = "#CDDB2D", SAGE = "#9BAA95", LEAF = "#1B4229";
 const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";

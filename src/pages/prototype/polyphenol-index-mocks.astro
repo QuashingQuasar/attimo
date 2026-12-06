@@ -1,9 +1,8 @@
 ---
+import { getIndexCutouts } from "@/lib/indexCutouts";
 // Four mockups of the Polyphenol Index with the bottle as the main visual.
 // noindex; replaces nothing. Cut-out bottle photos are picked up from
 // public/images/index/cut/<id>.webp where they exist.
-import fs from "node:fs";
-import path from "node:path";
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
@@ -15,9 +14,7 @@ import { getDict } from "@/lib/i18n/dictionaries";
 const locale = DEFAULT_LOCALE;
 const t = getDict(locale);
 const page = await buildBoardPage();
-const dir = path.join(process.cwd(), "public/images/index/cut");
-const cut: Record<string, string> = {};
-if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (f.endsWith(".webp")) cut[f.replace(/\.webp$/, "")] = `/images/index/cut/${f}`;
+const cut = getIndexCutouts();
 const INK = "#0E1C15", PAPER = "#FFFAEA";
 ---
 
