@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "@/lib/router-stub";
 import navbarLogo from "@/assets/navbar-logo-latest.svg?url";
 import emblemLogo from "@/assets/attimo-nav-logo.svg?url";
@@ -71,6 +71,9 @@ export const Header = ({
   // hero shows through; solid only when (a) the consuming page passes
   // forceScrolled (non-hero pages like blog/contact where transparent text
   // on cream would be unreadable) or (b) the Shop dropdown is open.
+  // The switch's state for assistive tech; the look follows <html data-theme> in CSS.
+  const [isDark, setIsDark] = useState(false);
+  useEffect(() => { setIsDark(document.documentElement.getAttribute("data-theme") === "dark"); }, []);
   const [shopOpen, setShopOpen] = useState(false);
   const [dropdownVisible, setDropdownVisible] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -141,20 +144,28 @@ export const Header = ({
   const utilities = (
     <div className="flex items-center gap-3 md:gap-5">
       {themeToggle && (
+        // Light/dark switch, as on gillesdc.com: a track with a knob that
+        // shows the current theme (sun in light, moon in dark) and slides
+        // right in dark, where the track takes the page's print colour.
         <button
           type="button"
-          className="theme-toggle flex items-center justify-center hover:opacity-80 transition-opacity"
-          aria-label="Switch between light and dark"
+          role="switch"
+          aria-checked={isDark}
+          className="theme-switch"
+          aria-label="Dark mode"
           style={{ color: inkHex }}
           onClick={() => {
             const root = document.documentElement;
             const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
             root.setAttribute("data-theme", next);
+            setIsDark(next === "dark");
             try { localStorage.setItem("attimo-theme", next); } catch { /* private mode: the switch still applies to this page */ }
           }}
         >
-          <svg className="ic-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
-          <svg className="ic-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></svg>
+          <span className="theme-switch-knob" aria-hidden="true">
+            <svg className="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></svg>
+            <svg className="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+          </span>
         </button>
       )}
       <CartDrawer darkIcon={darkNav && !solidBackground} locale={locale} />

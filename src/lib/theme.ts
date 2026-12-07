@@ -78,6 +78,8 @@ export function oilThemeCss(look: ProductLook): string {
     `:root{${vars(light)}}`,
     `${D}{${vars(dark)};color-scheme:dark}`,
     // Light: the whole page in the oil's ink, header included.
+    // The light/dark switch takes the oil's print colour when on.
+    `:root{--switch-on:${look.accent}}`,
     `.pdp-theme{${tw(look.ink, CREAM)}}`,
     `${D} .pdp-theme,${D} .pdp-theme>section{${tw(d.text, d.bg, d.bg)}}`,
     `${D} body{background-color:var(--page)!important}`,
