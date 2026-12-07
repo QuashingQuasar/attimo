@@ -46,17 +46,17 @@ const components: PortableTextOptions["components"] = {
         .join("");
       const bodyRows = rows
         .map((row: any, ri: number) => {
-          const bg = ri % 2 === 0 ? "#FAF9F6" : "#f5f0e8";
+          const bg = ri % 2 === 0 ? "var(--post-page)" : "var(--post-row)";
           const cells = (row.cells || [])
             .map(
               (c: string) =>
-                `<td class="px-5 py-3" style="border-top: 1px solid #1B422915;">${escapeHtml(c)}</td>`
+                `<td class="px-5 py-3" style="border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);">${escapeHtml(c)}</td>`
             )
             .join("");
           return `<tr style="background-color: ${bg};">${cells}</tr>`;
         })
         .join("");
-      return `<div class="my-8 overflow-x-auto rounded-xl border" style="border-color: #1B422920;">
+      return `<div class="my-8 overflow-x-auto rounded-xl border" style="border-color: color-mix(in srgb, var(--ink) 13%, transparent);">
         <table class="w-full border-collapse text-left" style="font-family: 'Space Grotesk', sans-serif; font-size: 16px;">
           <thead><tr style="background-color: #1B4229; color: #fff;">${headerCells}</tr></thead>
           <tbody>${bodyRows}</tbody>
@@ -66,18 +66,18 @@ const components: PortableTextOptions["components"] = {
   },
   block: {
     h1: ({ children }) =>
-      `<h1 class="mt-14 mb-4" style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; color: #1b411c;">${children}</h1>`,
+      `<h1 class="mt-14 mb-4" style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--post-heading);">${children}</h1>`,
     h2: ({ children, value }) =>
-      `<h2 id="${nextH2Id(blockText(value))}" class="mt-14 mb-4" style="scroll-margin-top: 32px;font-family: 'UDC Working Man Sans', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; color: #1b411c; text-wrap: balance;">${children}</h2>`,
+      `<h2 id="${nextH2Id(blockText(value))}" class="mt-14 mb-4" style="scroll-margin-top: 32px;font-family: 'UDC Working Man Sans', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--post-heading); text-wrap: balance;">${children}</h2>`,
     h3: ({ children }) =>
-      `<h3 class="mt-8 mb-3" style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 19px; font-weight: 600; color: #1b411c;">${children}</h3>`,
+      `<h3 class="mt-8 mb-3" style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 19px; font-weight: 600; color: var(--post-heading);">${children}</h3>`,
     normal: ({ children }) => `<p class="mb-6">${children}</p>`,
     blockquote: ({ children }) =>
-      `<blockquote class="border-l-4 pl-6 my-8 italic" style="border-color: #CDDB2D; color: #1B4229BB;">${children}</blockquote>`,
+      `<blockquote class="border-l-4 pl-6 my-8 italic" style="border-color: #CDDB2D; color: color-mix(in srgb, var(--ink) 73%, transparent);">${children}</blockquote>`,
   },
   list: {
     bullet: ({ children }) =>
-      `<ul class="list-disc pl-6 mb-6 space-y-2" style="color: #1a1a1a;">${children}</ul>`,
+      `<ul class="list-disc pl-6 mb-6 space-y-2" style="color: var(--post-ink);">${children}</ul>`,
     number: ({ children }) => `<ol class="list-decimal pl-6 mb-6 space-y-2">${children}</ol>`,
   },
   listItem: {
@@ -86,11 +86,11 @@ const components: PortableTextOptions["components"] = {
   },
   marks: {
     strong: ({ children }) =>
-      `<strong class="font-semibold" style="color: #1B4229;">${children}</strong>`,
+      `<strong class="font-semibold" style="color: var(--ink);">${children}</strong>`,
     em: ({ children }) => `<em>${children}</em>`,
     link: ({ value, children }) => {
       const href = escapeHtml(value?.href || "#");
-      return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline" style="color: #1B4229;">${children}</a>`;
+      return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--ink);">${children}</a>`;
     },
   },
 };

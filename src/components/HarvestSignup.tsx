@@ -60,13 +60,13 @@ export const HarvestSignup = ({ locale = DEFAULT_LOCALE, line, button, tone = "d
           placeholder={t.hero.harvest.placeholder}
           aria-label={t.hero.harvest.placeholder}
           className="flex-1 min-w-0 rounded-lg px-4 py-3.5 outline-none"
-          style={{ fontFamily: SG, fontSize: "1.02rem", color: "#1B4229", backgroundColor: light ? "#FFFFFF" : "rgba(255,250,234,.96)", border: light ? "2px solid #1B4229" : "2px solid rgba(255,250,234,.6)" }}
+          style={{ fontFamily: SG, fontSize: "1.02rem", color: "var(--ink)", backgroundColor: light ? "var(--surface)" : "rgba(255,250,234,.96)", border: light ? "2px solid #1B4229" : "2px solid rgba(255,250,234,.6)" }}
         />
         <button
           type="submit"
           disabled={state === "busy"}
           className="rounded-lg px-7 py-3.5 font-semibold transition-all duration-300 hover:scale-[1.03]"
-          style={{ fontFamily: UDC, fontSize: "1.05rem", letterSpacing: ".04em", color: buttonVariant === "secondary" ? "#FFFAEA" : "#1B4229", backgroundColor: buttonVariant === "secondary" ? "#1B4229" : "#CDDB2D", border: `2px solid ${buttonVariant === "secondary" ? "#1B4229" : "#CDDB2D"}`, opacity: state === "busy" ? 0.7 : 1, whiteSpace: "nowrap" }}
+          style={{ fontFamily: UDC, fontSize: "1.05rem", letterSpacing: ".04em", color: buttonVariant === "secondary" ? "#FFFAEA" : "var(--ink)", backgroundColor: buttonVariant === "secondary" ? "#1B4229" : "#CDDB2D", border: `2px solid ${buttonVariant === "secondary" ? "#1B4229" : "#CDDB2D"}`, opacity: state === "busy" ? 0.7 : 1, whiteSpace: "nowrap" }}
         >
           {button ?? t.hero.harvest.button}
         </button>

@@ -135,7 +135,7 @@ export function MerchCard({ product }: { product: ShopifyProduct }) {
           <span
             style={{
               fontFamily: "Space Grotesk, sans-serif",
-              color: "#1B4229",
+              color: "var(--ink)",
               opacity: 0.7,
               fontSize: "0.8rem",
             }}
@@ -201,7 +201,7 @@ export function MerchCard({ product }: { product: ShopifyProduct }) {
       <h3
         style={{
           fontFamily: "UDC Working Man Sans, sans-serif",
-          color: "#1B4229",
+          color: "var(--ink)",
           fontSize: "clamp(1.25rem, 1.6vw, 1.5rem)",
           letterSpacing: "0.03em",
           textTransform: "uppercase",
@@ -218,7 +218,7 @@ export function MerchCard({ product }: { product: ShopifyProduct }) {
           <p
             style={{
               fontFamily: "Space Grotesk, sans-serif",
-              color: "#1B4229",
+              color: "var(--ink)",
               opacity: 0.7,
               fontSize: "clamp(1.05rem, 1.2vw, 1.2rem)",
             }}
@@ -235,7 +235,7 @@ export function MerchCard({ product }: { product: ShopifyProduct }) {
           className="mt-1.5"
           style={{
             fontFamily: "Space Grotesk, sans-serif",
-            color: "#1B4229",
+            color: "var(--ink)",
             opacity: 0.6,
             fontSize: "0.95rem",
           }}

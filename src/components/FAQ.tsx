@@ -48,7 +48,7 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
           <Link
             to="/blog/polyphenols-in-olive-oil-explained"
             className="underline hover:no-underline"
-            style={{ color: "#1B4229" }}
+            style={{ color: "inherit" }}
           >
             {t.a.polyphenolsLink}
           </Link>
@@ -66,7 +66,7 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
           <Link
             to={methodsHref}
             className="underline hover:no-underline"
-            style={{ color: "#1B4229" }}
+            style={{ color: "inherit" }}
           >
             {t.a.methodsLink}
           </Link>
@@ -84,7 +84,7 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
           <Link
             to={methodsHref}
             className="underline hover:no-underline"
-            style={{ color: "#1B4229" }}
+            style={{ color: "inherit" }}
           >
             {t.a.methodsLink}
           </Link>
@@ -115,7 +115,7 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:no-underline"
-              style={{ color: "#1B4229" }}
+              style={{ color: "inherit" }}
             >
               {t.a.labLinkPrefix}{varietyName}
             </a>
@@ -134,7 +134,7 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
           <Link
             to="/blog/should-you-cook-with-olive-oil"
             className="underline hover:no-underline"
-            style={{ color: "#1B4229" }}
+            style={{ color: "inherit" }}
           >
             {t.a.useLink}
           </Link>
@@ -153,7 +153,7 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
       answerElement: (
         <>
           {t.a.cancelPre}
-          <a href="mailto:hello@attimo-oil.com" className="underline hover:no-underline" style={{ color: "#1B4229" }}>
+          <a href="mailto:hello@attimo-oil.com" className="underline hover:no-underline" style={{ color: "inherit" }}>
             hello@attimo-oil.com
           </a>
           {t.a.cancelPost}
@@ -171,11 +171,11 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
       answerElement: (
         <>
           {t.a.wholesalePre}
-          <Link to={contactHref} className="underline hover:no-underline" style={{ color: "#1B4229" }}>
+          <Link to={contactHref} className="underline hover:no-underline" style={{ color: "inherit" }}>
             {t.a.wholesaleContactLink}
           </Link>
           {t.a.wholesaleMid}
-          <a href="mailto:hello@attimo-oil.com" className="underline hover:no-underline" style={{ color: "#1B4229" }}>
+          <a href="mailto:hello@attimo-oil.com" className="underline hover:no-underline" style={{ color: "inherit" }}>
             hello@attimo-oil.com
           </a>
           {t.a.wholesalePost}
@@ -192,7 +192,7 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
           <a
             href="/shipping"
             className="underline hover:no-underline"
-            style={{ color: "#1B4229" }}
+            style={{ color: "inherit" }}
           >
             {t.a.shippingLink}
           </a>
@@ -204,6 +204,10 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
 }
 
 interface FAQProps {
+  /** Text and border colour (default brand green): the label's ink on an oil's page. */
+  ink?: string;
+  /** Accordion item background (default white). */
+  itemBg?: string;
   handle?: string;
   locale?: Locale;
   /**
@@ -224,7 +228,7 @@ interface FAQProps {
   jsonLd?: boolean;
 }
 
-export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFontFamily, jsonLd = true }: FAQProps) => {
+export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFontFamily, jsonLd = true, ink = "var(--ink)", itemBg = "var(--surface)" }: FAQProps) => {
   const t = getDict(locale).faq;
   const methodsHref =
     METHODS_SLUGS[locale.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
@@ -251,7 +255,7 @@ export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFo
     })();
 
   return (
-    <section className="pt-[35px] md:pt-[51px] lg:pt-[62px] pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: "#FFFAEA" }}>
+    <section className="pt-[35px] md:pt-[51px] lg:pt-[62px] pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: "var(--page)" }}>
       {faqJsonLd && (
         <script
           type="application/ld+json"
@@ -260,18 +264,18 @@ export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFo
       )}
       <div className="container mx-auto px-6 max-w-4xl">
         <div className="text-center mb-8 md:mb-10">
-          <h2 className={headingFontFamily ? "font-bold mb-4 tracking-tight" : "font-beverly font-bold mb-4 tracking-tight"} style={{ color: "#1B4229", fontSize: "clamp(2.2rem, 3.64vw, 4.1rem)", ...(headingFontFamily ? { fontFamily: headingFontFamily } : {}) }}>
+          <h2 className={headingFontFamily ? "font-bold mb-4 tracking-tight" : "font-beverly font-bold mb-4 tracking-tight"} style={{ color: ink, fontSize: "clamp(2.2rem, 3.64vw, 4.1rem)", ...(headingFontFamily ? { fontFamily: headingFontFamily } : {}) }}>
             {heading ?? t.heading}
           </h2>
         </div>
 
         <Accordion type="single" collapsible className="space-y-4">
           {faqs.map((faq, index) => (
-            <AccordionItem key={index} value={`item-${index}`} className="border rounded-2xl px-6 overflow-hidden" style={{ borderColor: "#1B4229", backgroundColor: "white" }}>
-              <AccordionTrigger className="text-left font-medium py-6 hover:no-underline" style={{ color: "#1B4229", fontSize: "clamp(1rem, 1.3vw, 1.5rem)" }}>
+            <AccordionItem key={index} value={`item-${index}`} className="border rounded-2xl px-6 overflow-hidden" style={{ borderColor: `var(--faq-border, ${ink})`, backgroundColor: itemBg }}>
+              <AccordionTrigger className="text-left font-medium py-6 hover:no-underline" style={{ color: ink, fontSize: "clamp(1rem, 1.3vw, 1.5rem)" }}>
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="pb-6 leading-relaxed" style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229", fontSize: "clamp(0.875rem, 1.1vw, 1.25rem)" }}>
+              <AccordionContent className="pb-6 leading-relaxed" style={{ fontFamily: "Space Grotesk, sans-serif", color: ink, fontSize: "clamp(0.875rem, 1.1vw, 1.25rem)" }}>
                 {faq.answerElement || faq.answer}
               </AccordionContent>
             </AccordionItem>

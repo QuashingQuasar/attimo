@@ -25,7 +25,7 @@ const { content: c, entries, shipping, locale, heroImage, labNumbers = [] } = As
 };
 const t = getDict(locale);
 const { tier, standard, freeFrom, days, freeFromWord, fill } = guideShipping(c, locale);
-const onCream = (a = 0.6) => `rgba(27,66,41,${a})`;
+const onCream = (a = 0.6) => `color-mix(in srgb, var(--ink) ${Math.round(a * 1000) / 10}%, transparent)`;
 const onGreen = (a = 0.6) => `rgba(255,250,234,${a})`;
 const indexHref = INDEX_SLUGS[c.lang as keyof typeof INDEX_SLUGS] ?? INDEX_SLUGS.en;
 const methodsHref = METHODS_SLUGS[c.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
@@ -154,7 +154,7 @@ const shipEur = (ev: ShipEvidence): number | null => {
   return sym === "$" ? v * FX.USD : sym === "£" ? v * FX.GBP : sym === "kr" ? null : v;
 };
 const chevron = '<svg class="oil-acc-chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5 L7 9 L11 5" /></svg>';
-const detailLabel = `font-family:${UDC}; font-weight:700; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:${GREEN};`;
+const detailLabel = `font-family:${UDC}; font-weight:700; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink);`;
 const checkedHuman = new Intl.DateTimeFormat(locale.lang === "en" ? "en-GB" : locale.hreflang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(checked + "T12:00:00Z"));
 // Table columns. Widths keep all eight on one screen from 1024 px.
 const COLS = [
@@ -188,7 +188,7 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
       { label: c.nav.faq, href: "#faq" },
     ]} />
 
-  <main style={`color:${GREEN};`}>
+  <main style={`color:var(--ink);`}>
     <!-- HERO -->
     <section class="relative flex items-center overflow-hidden" style={`background-color:${DEEP}; min-height:max(80vh, 700px);`}>
       <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" poster="/images/olives-in-container-landscape-poster.jpg" aria-hidden="true">
@@ -259,14 +259,14 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
                   {per.forWho && (
                     <details class="oil-acc-item">
                       <summary><span>{c.oils.labels.forWho}</span><Fragment set:html={chevron} /></summary>
-                      <div class="oil-acc-body"><p class="rounded-xl px-4 py-3.5" style={`font-size:.95rem; line-height:1.55; color:${GREEN}; background-color:rgba(179,229,140,.38);`}>{per.forWho}</p></div>
+                      <div class="oil-acc-body"><p class="rounded-xl px-4 py-3.5" style={`font-size:.95rem; line-height:1.55; color:var(--ink); background-color:rgba(179,229,140,.38);`}>{per.forWho}</p></div>
                     </details>
                   )}
                   <details class="oil-acc-item">
                     <summary><span>{c.oils.labels.pros} · {c.oils.labels.cons}</span><span class="oil-acc-count" style={`color:${onCream(0.55)};`}>+{pros.length} −{cons.length}</span><Fragment set:html={chevron} /></summary>
                     <div class="oil-acc-body grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <ul class="grid gap-2.5 content-start">{pros.length ? pros.map((x) => (
-                        <li class="flex items-start gap-2.5" style={`font-size:.9rem; line-height:1.45; color:${GREEN};`}>
+                        <li class="flex items-start gap-2.5" style={`font-size:.9rem; line-height:1.45; color:var(--ink);`}>
                           <span aria-hidden="true" class="flex-shrink-0 inline-flex items-center justify-center rounded-full mt-px" style="width:18px; height:18px; background-color:#1A431D;"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#B3E58C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.2 L4.2 7.3 L8 2.8" /></svg></span>
                           <span>{x}</span>
                         </li>
@@ -289,19 +289,19 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
     </section>
 
     <!-- CRITERIA: what a buyer should look for -->
-    <section id="criteria" class="py-20 md:py-24 px-6 scroll-mt-24" style={`background-color:${CREAM};`}>
+    <section id="criteria" class="py-20 md:py-24 px-6 scroll-mt-24" style={`background-color:var(--page);`}>
       <div class="container mx-auto max-w-7xl">
         <p class="mb-5" style={`${eyebrow} color:${onCream(0.55)};`}>{c.criteria.eyebrow}</p>
-        <h2 class={c.criteria.intro ? "mb-5" : "mb-12"} style={`${h2} color:${GREEN};`}>{c.criteria.h2}</h2>
+        <h2 class={c.criteria.intro ? "mb-5" : "mb-12"} style={`${h2} color:var(--ink);`}>{c.criteria.h2}</h2>
         {c.criteria.intro && <p class="mb-12" style={`${lead} color:${onCream(0.78)};`}>{c.criteria.intro}</p>}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           {c.criteria.items.map((it) => (
-            <div class="flex gap-5 md:gap-6 p-6 md:p-8 rounded-2xl" style={`background-color:#FFFFFF; border:1px solid ${GREEN};`}>
+            <div class="flex gap-5 md:gap-6 p-6 md:p-8 rounded-2xl" style={`background-color:var(--surface); border:1px solid ${GREEN};`}>
               <span class="flex-shrink-0 inline-flex items-center justify-center rounded-full" style={`width:76px; height:76px; background-color:${ACCENT};`}>
                 <span aria-hidden="true" style={`display:block; width:46px; height:46px; background-color:${GREEN}; -webkit-mask:url(${it.icon}) center/contain no-repeat; mask:url(${it.icon}) center/contain no-repeat;`}></span>
               </span>
               <div class="min-w-0">
-                <p class="mb-2" style={`font-family:${UDC}; font-weight:700; font-size:1.25rem; line-height:1.2; color:${GREEN};`}>{it.title}</p>
+                <p class="mb-2" style={`font-family:${UDC}; font-weight:700; font-size:1.25rem; line-height:1.2; color:var(--ink);`}>{it.title}</p>
                 <p style={`${small} font-size:1rem; color:${onCream(0.8)};`}>{it.text}</p>
               </div>
             </div>
@@ -312,20 +312,20 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
     </section>
 
     <!-- TABLE: every oil on one screen, sortable -->
-    <section id="table" class="py-20 md:py-24 px-6 scroll-mt-24" style="background-color:#F3EFD9;">
+    <section id="table" class="py-20 md:py-24 px-6 scroll-mt-24" style="background-color:var(--page-sand);">
       <div class="container mx-auto max-w-7xl">
         <p class="mb-5" style={`${eyebrow} color:${onCream(0.55)};`}>{c.table.eyebrow}</p>
-        <h2 class="mb-5" style={`${h2} color:${GREEN};`}>{c.table.h2}</h2>
+        <h2 class="mb-5" style={`${h2} color:var(--ink);`}>{c.table.h2}</h2>
         <p class="mb-8" style={`${lead} color:${onCream(0.8)};`}>{c.table.intro}</p>
 
-        <div class="guide-table-wrap rounded-2xl" style={`background-color:#FFFFFF; border:1px solid ${onCream(0.2)};`}>
+        <div class="guide-table-wrap rounded-2xl" style={`background-color:var(--surface); border:1px solid ${onCream(0.2)};`}>
           <table class="guide-table w-full" data-sortable style={`font-family:${SG}; border-collapse:collapse;`}>
             <thead>
               <tr>
                 {COLS.map((col) => (
                   <th scope="col" class={`px-3 py-3 align-bottom ${col.num && !col.left ? "text-right" : "text-left"} ${col.key === "oil" ? "guide-sticky" : ""}`} style={`border-bottom:2px dashed ${GREEN}; width:${col.w};`} aria-sort={col.key === DEFAULT_SORT ? "descending" : undefined}>
                     <span class={`inline-flex items-end gap-1 ${col.num && !col.left ? "justify-end" : ""}`}>
-                      <button type="button" class="guide-sort text-left" data-key={col.key} data-num={col.num ? "1" : "0"} data-tip={!col.icon && col.tip ? col.tip : undefined} style={`${eyebrowSm} font-size:.68rem; line-height:1.3; letter-spacing:.08em; color:${GREEN};`}>
+                      <button type="button" class="guide-sort text-left" data-key={col.key} data-num={col.num ? "1" : "0"} data-tip={!col.icon && col.tip ? col.tip : undefined} style={`${eyebrowSm} font-size:.68rem; line-height:1.3; letter-spacing:.08em; color:var(--ink);`}>
                         <span class={!col.icon && col.tip ? "tip-text" : ""}>{col.label}</span><span class="guide-sort-arrow" aria-hidden="true">{col.key === DEFAULT_SORT ? " ↓" : ""}</span>
                       </button>
                       {col.icon && col.tip && <InfoTip text={col.tip} label={tl(col.label)} />}
@@ -339,20 +339,20 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
                 const mine = isMine(e); const ev = evidenceFor(e)!; const p = priceInfo(e); const sh = shipEur(ev);
                 return (
                   <tr data-order={i} data-oil={`${e.brand} ${e.oil}`} data-total={e.total ?? ""} data-compounds={e.compounds ?? ""} data-method={methodOf(e)} data-price={p.eur ?? ""} data-value={e.value_per_100mg ?? ""} data-ship={sh ?? ""} style={`border-bottom:1px dashed ${onCream(0.35)}; ${mine ? "background-color:rgba(179,229,140,.45);" : ""}`}>
-                    <td class="px-3 py-3 guide-sticky" style={mine ? "background-color:#E3F3D0;" : "background-color:#FFFFFF;"}>
+                    <td class="px-3 py-3 guide-sticky" style={mine ? "background-color:var(--row-mine);" : "background-color:var(--surface);"}>
                       <a href={`#oil-${e.id}`} class="flex items-center gap-3 group">
                         {e.image ? <img src={e.image} alt="" width="30" height="40" loading="lazy" class="flex-shrink-0 rounded" style={`width:30px; height:40px; object-fit:cover; border:1px solid ${onCream(0.12)};`} /> : <span class="flex-shrink-0 rounded" style={`width:30px; height:40px; background-color:${onCream(0.06)};`}></span>}
                         <span class="min-w-0">
-                          <span class="block group-hover:underline underline-offset-4" style={`font-family:${UDC}; font-weight:700; font-size:.98rem; line-height:1.15; color:${GREEN};`}>{mine ? "ATTIMO" : e.brand} <span style="font-weight:300;">{mine ? "Coratina" : e.oil}</span></span>
+                          <span class="block group-hover:underline underline-offset-4" style={`font-family:${UDC}; font-weight:700; font-size:.98rem; line-height:1.15; color:var(--ink);`}>{mine ? "ATTIMO" : e.brand} <span style="font-weight:300;">{mine ? "Coratina" : e.oil}</span></span>
                           <span class="block" style={`font-size:.8rem; color:${onCream(0.6)};`}>{e.country}</span>
                         </span>
                       </a>
                     </td>
-                    <td class="px-3 py-3 text-right whitespace-nowrap" style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; color:${GREEN};`}>{e.total !== null ? num(e.total) : "–"}</td>
-                    <td class="px-3 py-3 text-right whitespace-nowrap" style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; color:${GREEN};`}>{e.compounds !== null ? num(e.compounds) : <span style={`color:${onCream(0.35)};`}>–</span>}</td>
+                    <td class="px-3 py-3 text-right whitespace-nowrap" style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; color:var(--ink);`}>{e.total !== null ? num(e.total) : "–"}</td>
+                    <td class="px-3 py-3 text-right whitespace-nowrap" style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; color:var(--ink);`}>{e.compounds !== null ? num(e.compounds) : <span style={`color:${onCream(0.35)};`}>–</span>}</td>
                     <td class="px-3 py-3" style={`font-size:.88rem; color:${onCream(0.85)};`}><span class={tips?.method[e.method] ? "tip-text" : ""} data-tip={tips?.method[e.method]} tabindex={tips?.method[e.method] ? 0 : undefined}>{methodOf(e) === "not stated" ? c.glance.labels.notStated : methodOf(e)}</span></td>
-                    <td class="px-3 py-3 text-right whitespace-nowrap" style={`font-size:.92rem; color:${GREEN};`}>{p.eur !== null ? p.short : <span style={`color:${onCream(0.35)};`}>–</span>}</td>
-                    <td class="px-3 py-3 text-right whitespace-nowrap" style={`font-size:.92rem; color:${GREEN};`}>{valueOf(e) || <span style={`color:${onCream(0.35)};`}>–</span>}</td>
+                    <td class="px-3 py-3 text-right whitespace-nowrap" style={`font-size:.92rem; color:var(--ink);`}>{p.eur !== null ? p.short : <span style={`color:${onCream(0.35)};`}>–</span>}</td>
+                    <td class="px-3 py-3 text-right whitespace-nowrap" style={`font-size:.92rem; color:var(--ink);`}>{valueOf(e) || <span style={`color:${onCream(0.35)};`}>–</span>}</td>
                     <td class="px-3 py-3" style={`font-size:.86rem; line-height:1.35; color:${onCream(0.85)};`}>{mine && c.attimoShipping?.short ? c.attimoShipping.short : shipLine(ev)}</td>
                   </tr>
                 );
@@ -379,10 +379,10 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
     </section>
 
     <!-- THE NUMBER: how to read a polyphenol figure, with one oil tested two ways -->
-    <section id="number" class="py-20 md:py-28 px-6 scroll-mt-24" style={`background-color:${CREAM};`}>
+    <section id="number" class="py-20 md:py-28 px-6 scroll-mt-24" style={`background-color:var(--page);`}>
       <div class="container mx-auto max-w-7xl">
         <p class="mb-5" style={`${eyebrow} color:${onCream(0.55)};`}>{c.number.eyebrow}</p>
-        <h2 class="mb-5" style={`${h2} color:${GREEN};`}>{c.number.h2}</h2>
+        <h2 class="mb-5" style={`${h2} color:var(--ink);`}>{c.number.h2}</h2>
         <p class="mb-12" style={`${lead} color:${onCream(0.8)};`}>{c.number.intro}</p>
         <div class={c.number.visual && pair ? "grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16 items-start" : ""}>
           <ol class={c.number.visual && pair ? "" : "grid grid-cols-1 md:grid-cols-3 gap-8"}>
@@ -390,7 +390,7 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
               <li class={`grid grid-cols-[3.5rem_1fr] gap-4 ${c.number.visual && pair ? "py-6" : ""}`} style={c.number.visual && pair ? `border-top:1px solid ${onCream(0.18)};` : ""}>
                 <span style={`font-family:${UDC}; font-weight:300; font-size:2.6rem; line-height:.9; letter-spacing:-0.03em; color:${onCream(0.3)};`}>{String(i + 1).padStart(2, "0")}</span>
                 <span>
-                  <span class="block mb-1.5" style={`font-family:${UDC}; font-weight:700; font-size:1.2rem; line-height:1.25; color:${GREEN};`}>{st.title}</span>
+                  <span class="block mb-1.5" style={`font-family:${UDC}; font-weight:700; font-size:1.2rem; line-height:1.25; color:var(--ink);`}>{st.title}</span>
                   <span class="block" style={`${small} font-size:1rem; color:${onCream(0.8)};`}>{st.text}</span>
                 </span>
               </li>
@@ -462,14 +462,14 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
   .guide-table-wrap { overflow-x: auto; }
   .guide-sort { cursor: pointer; }
   @media (min-width: 768px) { .score-seg { flex: var(--w) 1 0; } }
-  .oil-acc-item { border-bottom: 1px solid rgba(27,66,41,.13); }
+  .oil-acc-item { border-bottom: 1px solid color-mix(in srgb, var(--ink) 13%, transparent); }
   .oil-acc-item > summary {
     display: flex; align-items: center; gap: .75rem; padding: .95rem 0; cursor: pointer; list-style: none; user-select: none;
-    font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #1B4229;
+    font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink);
   }
   .oil-acc-item > summary::-webkit-details-marker { display: none; }
   .oil-acc-item > summary > span:first-child { flex: 1; }
-  .oil-acc-item > summary:hover { color: #10221B; }
+  .oil-acc-item > summary:hover { color: var(--ink-10); }
   .oil-acc-count { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: .8rem; letter-spacing: 0; }
   .oil-acc-chev { transition: transform .2s ease; flex-shrink: 0; }
   .oil-acc-item[open] .oil-acc-chev { transform: rotate(180deg); }
@@ -478,7 +478,7 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
   @media (max-width: 1023px) {
     .guide-table { min-width: 700px; --oil-w: 150px; }
     .guide-sticky { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 rgba(27,66,41,.12); }
-    th.guide-sticky { background: #FFFFFF; }
+    th.guide-sticky { background: var(--surface); }
   }
   @media (min-width: 1024px) { .guide-table { min-width: 0; } .guide-table-wrap { overflow-x: visible; } }
 </style>

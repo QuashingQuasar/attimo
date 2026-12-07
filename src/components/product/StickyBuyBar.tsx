@@ -78,7 +78,7 @@ export const StickyBuyBar = ({ targetId, name, image, line, label, buttonColor =
           onClick={onAdd}
           tabIndex={show ? 0 : -1}
           className="rounded-lg px-3.5 sm:px-5 py-3 font-bold uppercase whitespace-nowrap flex-shrink-0 transition-opacity hover:opacity-90"
-          style={{ backgroundColor: buttonColor, color: "#1B4229", fontFamily: "UDC Working Man Sans, sans-serif", fontSize: "0.95rem", letterSpacing: "0.05em" }}
+          style={{ backgroundColor: buttonColor, color: "var(--ink)", fontFamily: "UDC Working Man Sans, sans-serif", fontSize: "0.95rem", letterSpacing: "0.05em" }}
         >
           {label}
         </button>

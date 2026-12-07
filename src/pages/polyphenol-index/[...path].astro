@@ -41,7 +41,7 @@ const cut = getIndexCutouts();
 
 const INK = "#0E1C15", PAPER = "#FFFAEA", LIME = "#CDDB2D", SAGE = "#9BAA95", LEAF = "#1B4229";
 const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
-const ink = (a: number) => `rgba(14,28,21,${a})`;
+const ink = (a: number) => `color-mix(in srgb, var(--ink-0e) ${Math.round(a * 1000) / 10}%, transparent)`;
 const cr = (a: number) => `rgba(255,250,234,${a})`;
 const fill = (s: string, vars: Record<string, string | number>) => Object.entries(vars).reduce((a, [k, v]) => a.split(`{${k}}`).join(String(v)), s);
 const n = (v: number) => Math.round(v).toLocaleString("en-US");
@@ -230,10 +230,10 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
       </section>
 
       <!-- ═══ HOW THE INDEX RANKS OILS: four checks, three outcomes ═══ -->
-      <section id="how" class="px-4 md:px-8 py-20 md:py-28" style={`background-color:${PAPER}; color:${INK};`}>
+      <section id="how" class="px-4 md:px-8 py-20 md:py-28" style={`background-color:var(--page); color:var(--ink-0e);`}>
         <div class="mx-auto" style="max-width:1240px;">
           <p style={`font-family:${SG}; font-size:.95rem; color:${ink(0.6)};`}>{P.rules.eyebrow}</p>
-          <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:20ch; color:${INK};`}>{P.rules.h2}</h2>
+          <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:20ch; color:var(--ink-0e);`}>{P.rules.h2}</h2>
           <p class="mt-5" style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.15rem); line-height:1.5; color:${ink(0.75)}; max-width:60ch;`}>{P.rules.lead}</p>
 
           <ol class="ix-gates mt-12 list-none p-0" style={`--n:${P.rules.gates.length};`}>
@@ -258,10 +258,10 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
       </section>
 
       <!-- ═══ THE INDEX SCORE: four parts, the freshness and report tables, the rules ═══ -->
-      <section id="score" class="px-4 md:px-8 pb-20 md:pb-28" style={`background-color:${PAPER}; color:${INK};`}>
-        <div class="mx-auto" style="max-width:1240px; border-top:1px solid rgba(14,28,21,.16); padding-top:clamp(56px,7vw,96px);">
+      <section id="score" class="px-4 md:px-8 pb-20 md:pb-28" style={`background-color:var(--page); color:var(--ink-0e);`}>
+        <div class="mx-auto" style="max-width:1240px; border-top:1px solid color-mix(in srgb, var(--ink-0e) 16%, transparent); padding-top:clamp(56px,7vw,96px);">
           <p style={`font-family:${SG}; font-size:.95rem; color:${ink(0.6)};`}>{P.score.eyebrow}</p>
-          <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:20ch; color:${INK};`}>{P.score.h2}</h2>
+          <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:20ch; color:var(--ink-0e);`}>{P.score.h2}</h2>
           <p class="mt-5" style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.15rem); line-height:1.5; color:${ink(0.75)}; max-width:62ch;`}>{P.score.lead}</p>
 
           <ul class="ix-parts mt-12 list-none p-0">
@@ -303,7 +303,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
           <ul class="mt-12 grid gap-3 list-none p-0" style="max-width:80ch;">
             {P.score.rules.map((r) => <li style={`font-family:${SG}; font-size:1rem; line-height:1.55; color:${ink(0.82)}; padding-left:18px; position:relative;`}><span aria-hidden="true" style={`position:absolute; left:0; top:.6em; width:8px; height:8px; border-radius:50%; background:${LEAF};`}></span>{r}</li>)}
           </ul>
-          <p class="mt-8" style={`font-family:${SG}; font-size:.9rem; color:${ink(0.62)};`}>{fill(P.score.version, { v: SCORE_VERSION, date: scoreDate })} <a href={INDEX_JSON_PATH} class="underline" style={`color:${INK};`}>{INDEX_JSON_PATH}</a>.</p>
+          <p class="mt-8" style={`font-family:${SG}; font-size:.9rem; color:${ink(0.62)};`}>{fill(P.score.version, { v: SCORE_VERSION, date: scoreDate })} <a href={INDEX_JSON_PATH} class="underline" style={`color:var(--ink-0e);`}>{INDEX_JSON_PATH}</a>.</p>
         </div>
       </section>
 
@@ -313,7 +313,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
           <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-x-14 gap-y-6 items-end">
             <div>
               <p style={`font-family:${SG}; font-size:.95rem; color:${ink(0.65)};`}>{P.methods.eyebrow}</p>
-              <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:14ch; color:${INK};`}>{P.methods.h2}</h2>
+              <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.035em; max-width:14ch; color:var(--ink-0e);`}>{P.methods.h2}</h2>
             </div>
             <p style={`font-family:${SG}; font-size:clamp(1.02rem,1.2vw,1.18rem); line-height:1.55; color:${ink(0.8)};`}>{fill(P.methods.lead, { base: n(BASE), nmr: n(pt("NMR")), m1: n(pt("IOC-1")), ms: n(pt("LC-MS/MS")) })}</p>
           </div>
@@ -322,7 +322,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
             {rows.map((r, i) => (
               <div class="grid grid-cols-1 lg:grid-cols-[19rem_minmax(0,1fr)] gap-x-10 gap-y-4 py-8" style={`border-top:1px solid ${ink(0.22)};`}>
                 <div>
-                  <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.45rem; letter-spacing:-.02em; line-height:1.05; color:${INK};`}>{r.copy.name}</h3>
+                  <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.45rem; letter-spacing:-.02em; line-height:1.05; color:var(--ink-0e);`}>{r.copy.name}</h3>
                   <p class="mt-2" style={`font-family:${SG}; font-size:.94rem; line-height:1.5; color:${ink(0.72)};`}>{r.copy.line}</p>
                 </div>
                 <div class="min-w-0">
@@ -330,7 +330,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
                   <div class="relative mt-2" style="height:56px;" role="img" aria-label={r.one ? `${r.copy.name}: ${n(BASE)} mg/kg, the scale itself` : `${r.copy.name} would print about ${n(r.point)} mg/kg, between ${n(r.band!.from)} and ${n(r.band!.to)}`}>
                     <div class="absolute left-0 right-0" style={`top:27px; height:1px; background-color:${ink(0.35)};`}></div>
                     {ticks.map((tk) => <div class="absolute" style={`left:${px(tk)}; top:22px; width:1px; height:11px; background-color:${ink(0.45)};`}></div>)}
-                    {!r.one && <div class="absolute" style={`left:${px(BASE)}; top:6px; bottom:6px; width:0; border-left:1.5px dashed ${INK}; opacity:.5;`}></div>}
+                    {!r.one && <div class="absolute" style={`left:${px(BASE)}; top:6px; bottom:6px; width:0; border-left:1.5px dashed var(--line-strong); opacity:.5;`}></div>}
                     {r.band && (
                       <>
                         <div class="absolute rounded-full" style={`left:${px(r.band.from)}; width:calc(${px(r.band.to)} - ${px(r.band.from)}); top:17px; height:22px; background-color:${ink(0.22)};`}></div>
@@ -341,7 +341,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
                     <div class="absolute rounded-full" style={`left:${px(r.point)}; top:17px; width:22px; height:22px; margin-left:-11px; background-color:${INK};`}></div>
                     {r.one && <span class="absolute pl-5" style={`left:${px(r.point)}; top:15px; font-family:${SG}; font-weight:700; font-size:1.2rem; font-variant-numeric:tabular-nums;`}>{n(r.point)}</span>}
                   </div>
-                  {!r.one && <p class="mt-1" style={`font-family:${SG}; font-size:.95rem; color:${INK}; font-variant-numeric:tabular-nums;`}>Most likely about <b>{n(r.point)} mg/kg</b></p>}
+                  {!r.one && <p class="mt-1" style={`font-family:${SG}; font-size:.95rem; color:var(--ink-0e); font-variant-numeric:tabular-nums;`}>Most likely about <b>{n(r.point)} mg/kg</b></p>}
                   <p class="mt-3" style={`font-family:${SG}; font-size:.94rem; line-height:1.55; color:${ink(0.75)}; max-width:70ch;`}>{r.one ? P.methods.factorOne : fill(P.methods.factor, { f: r.f.mid, low: r.f.low, high: r.f.high })} {r.copy.basis}</p>
                   {i === rows.length - 1 && (
                     <div class="relative mt-4" style="height:38px;" aria-hidden="true">
@@ -355,7 +355,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
           </div>
 
           <div class="mt-10 pt-8" style={`border-top:1px solid ${ink(0.22)};`}>
-            <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.45rem; letter-spacing:-.02em; color:${INK};`}>{P.methods.offH3}</h3>
+            <h3 style={`font-family:${UDC}; font-weight:700; font-size:1.45rem; letter-spacing:-.02em; color:var(--ink-0e);`}>{P.methods.offH3}</h3>
             <dl class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-6">
               {P.methods.off.map((m) => (
                 <div>
@@ -400,12 +400,12 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
       </section>
 
       <!-- ═══ SUBMIT, FAQ, SOURCES ═══ -->
-      <section id="submit" class="px-4 md:px-8 py-20 md:py-28" style={`background-color:${PAPER}; color:${INK};`}>
+      <section id="submit" class="px-4 md:px-8 py-20 md:py-28" style={`background-color:var(--page); color:var(--ink-0e);`}>
         <div class="mx-auto" style="max-width:1240px;">
           <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-x-14 gap-y-6 items-start pb-16" style={`border-bottom:1px solid ${ink(0.15)};`}>
             <div>
               <p style={`font-family:${SG}; font-size:.95rem; color:${ink(0.6)};`}>{P.submit.eyebrow}</p>
-              <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.02; letter-spacing:-.035em; max-width:18ch; color:${INK};`}>{P.submit.h2}</h2>
+              <h2 class="mt-3" style={`font-family:${UDC}; font-weight:300; font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.02; letter-spacing:-.035em; max-width:18ch; color:var(--ink-0e);`}>{P.submit.h2}</h2>
             </div>
             <div>
               <p style={`font-family:${SG}; font-size:1.05rem; line-height:1.6; color:${ink(0.8)};`}>{P.submit.body}</p>
@@ -414,7 +414,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
           </div>
 
           <div id="faq" class="pt-16 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-x-14 gap-y-8">
-            <h2 style={`font-family:${UDC}; font-weight:300; font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.02; letter-spacing:-.035em; color:${INK};`}>{c.faq.heading}</h2>
+            <h2 style={`font-family:${UDC}; font-weight:300; font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.02; letter-spacing:-.035em; color:var(--ink-0e);`}>{c.faq.heading}</h2>
             <div>
               {page.faq.map((f) => (
                 <details class="py-5" style={`border-top:1px solid ${ink(0.18)};`}>
@@ -475,17 +475,17 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
   .ix-points li{position:relative;padding-left:20px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(255,250,234,.75)}
   .ix-points li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:999px;background:#CDDB2D}
   /* The checks in a row, joined by a rule; the outcomes under them. */
-  .ix-gates{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;border-top:2px solid #0E1C15}
+  .ix-gates{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;border-top:2px solid var(--line-strong)}
   .ix-gate{position:relative;padding:22px 24px 4px 0}
   .ix-gnum{display:grid;place-items:center;width:36px;height:36px;margin-top:-41px;border-radius:999px;background:#0E1C15;color:#CDDB2D;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem}
-  .ix-gq{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;line-height:1.25;color:#0E1C15}
-  .ix-ga{margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:rgba(14,28,21,.68)}
+  .ix-gq{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;line-height:1.25;color:var(--ink-0e)}
+  .ix-ga{margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:color-mix(in srgb, var(--ink-0e) 68%, transparent)}
   .ix-outs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px}
   .ix-out{border-radius:18px;padding:18px 20px}
   .ix-ol{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;line-height:1.2}
   .ix-ow{margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:.92rem;line-height:1.45}
-  .ix-out-out{background:rgba(14,28,21,.06);color:rgba(14,28,21,.75)}
-  .ix-out-list{background:rgba(14,28,21,.12);color:#0E1C15}
+  .ix-out-out{background:rgba(14,28,21,.06);color:color-mix(in srgb, var(--ink-0e) 75%, transparent)}
+  .ix-out-list{background:rgba(14,28,21,.12);color:var(--ink-0e)}
   .ix-out-rank{background:#0E1C15;color:#FFFAEA}
   .ix-out-rank .ix-ol{color:#CDDB2D}
   .ix-out-rank .ix-ow{color:rgba(255,250,234,.8)}
@@ -493,13 +493,13 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
   .ix-part{border-radius:18px;padding:22px 22px 20px;background:#0E1C15;color:#FFFAEA}
   .ix-pts{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2.4rem;line-height:1;letter-spacing:-.04em;color:#CDDB2D;font-variant-numeric:tabular-nums}
   .ix-stab{width:100%;border-collapse:collapse;font-family:'Space Grotesk',sans-serif;font-size:.95rem}
-  .ix-stab th,.ix-stab td{text-align:left;padding:8px 16px 8px 0;border-bottom:1px solid rgba(14,28,21,.14)}
+  .ix-stab th,.ix-stab td{text-align:left;padding:8px 16px 8px 0;border-bottom:1px solid color-mix(in srgb, var(--ink-0e) 14%, transparent)}
   .ix-stab th{font-weight:600}
   .ix-stab td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   .ix-who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:64px}
   .ix-wrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid rgba(255,250,234,.16)}
   @media (max-width:900px){
-    .ix-gates{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid #0E1C15;margin-left:17px}
+    .ix-gates{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--line-strong);margin-left:17px}
     .ix-gate{padding:0 0 22px 32px}
     .ix-gnum{position:absolute;left:-19px;top:-2px;margin-top:0}
     .ix-gq{margin-top:4px}

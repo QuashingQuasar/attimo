@@ -1,9 +1,11 @@
+import type { ProductLook } from "@/lib/oilColours";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import ProductPage from "./ProductPage";
 import type { ProductFormat } from "@/components/FormatSelector";
 import type { ShopifyProduct, SellingPlan } from "@/lib/shopify";
 import type { Locale } from "@/lib/i18n/config";
+import type { PdpLab } from "@/lib/certificates/pdpLab";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, refetchOnWindowFocus: false } },
@@ -29,9 +31,14 @@ interface Props {
   initialFormat?: ProductFormat;
   /** Prototype only: stand-in product for an oil not yet in Shopify. */
   mockProduct?: ShopifyProduct;
+  /** Lab figures from a certificate (IOC Method 2), replacing the content file's. */
+  lab?: PdpLab;
+  season?: Partial<ProductLook>;
+  design?: "index" | "label" | "field" | "sheet";
+  stockState?: string;
 }
 
-export default function ProductPageWrapper({ handle, initialProducts, initialSellingPlans, initialBlogPosts, locale, initialFormat, mockProduct }: Props) {
+export default function ProductPageWrapper({ handle, initialProducts, initialSellingPlans, initialBlogPosts, locale, initialFormat, mockProduct, lab, season, design, stockState }: Props) {
   if (typeof globalThis !== "undefined") {
     (globalThis as any).__ASTRO_PARAMS__ = { handle };
   }
@@ -45,6 +52,10 @@ export default function ProductPageWrapper({ handle, initialProducts, initialSel
         locale={locale}
         initialFormat={initialFormat}
         mockProduct={mockProduct}
+        lab={lab}
+        season={season}
+        design={design}
+        stockState={stockState}
       />
       <Sonner />
     </QueryClientProvider>

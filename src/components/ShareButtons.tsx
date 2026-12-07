@@ -69,8 +69,8 @@ const ShareButtons = ({ title }: ShareButtonsProps) => {
   const btnClass =
     "w-9 h-9 flex items-center justify-center rounded-full border transition-all duration-200 cursor-pointer";
 
-  const btnStyle = { borderColor: "#1B422930", color: "#1B422966" };
-  const btnHoverStyle = { borderColor: "#1B4229", color: "#1B4229", backgroundColor: "#FAF9F6" };
+  const btnStyle = { borderColor: "color-mix(in srgb, var(--ink) 19%, transparent)", color: "color-mix(in srgb, var(--ink) 40%, transparent)" };
+  const btnHoverStyle = { borderColor: "var(--line-strong)", color: "var(--ink)", backgroundColor: "var(--post-page)" };
 
   const Btn = ({
     href,
@@ -122,7 +122,7 @@ const ShareButtons = ({ title }: ShareButtonsProps) => {
       <div className="hidden lg:flex fixed left-5 xl:left-8 top-1/2 -translate-y-1/2 flex-col items-center gap-3 z-40">
         <span
           className="font-working-man text-[9px] uppercase tracking-[0.18em] mb-1"
-          style={{ color: "#1B422950", writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+          style={{ color: "color-mix(in srgb, var(--ink) 31%, transparent)", writingMode: "vertical-rl", transform: "rotate(180deg)" }}
         >
           Share
         </span>
@@ -133,7 +133,7 @@ const ShareButtons = ({ title }: ShareButtonsProps) => {
           label={copied ? "Copied!" : "Copy link"}
           icon={
             copied ? (
-              <Check size={13} strokeWidth={2} style={{ color: "#1B4229" }} />
+              <Check size={13} strokeWidth={2} style={{ color: "var(--ink)" }} />
             ) : (
               <Link2 size={13} strokeWidth={1.5} />
             )
@@ -146,7 +146,7 @@ const ShareButtons = ({ title }: ShareButtonsProps) => {
       <div className="flex lg:hidden items-center gap-2 mt-3 mb-8">
         <span
           className="font-working-man text-[9px] uppercase tracking-[0.18em] mr-1"
-          style={{ color: "#1B422950" }}
+          style={{ color: "color-mix(in srgb, var(--ink) 31%, transparent)" }}
         >
           Share
         </span>
@@ -157,7 +157,7 @@ const ShareButtons = ({ title }: ShareButtonsProps) => {
           label={copied ? "Copied!" : "Copy link"}
           icon={
             copied ? (
-              <Check size={13} strokeWidth={2} style={{ color: "#1B4229" }} />
+              <Check size={13} strokeWidth={2} style={{ color: "var(--ink)" }} />
             ) : (
               <Link2 size={13} strokeWidth={1.5} />
             )

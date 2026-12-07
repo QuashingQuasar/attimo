@@ -8,10 +8,12 @@ interface ProductOriginStoryProps {
   };
   tileBackground?: string;
   tileAccent?: string;
+  /** Body text colour; defaults to the accent. */
+  textColor?: string;
   headlineMaxWidth?: string;
 }
 
-export const ProductOriginStory = ({ content, tileBackground, tileAccent, headlineMaxWidth }: ProductOriginStoryProps) => {
+export const ProductOriginStory = ({ content, tileBackground, tileAccent, textColor, headlineMaxWidth }: ProductOriginStoryProps) => {
   const { headline, features } = content;
   const bg = tileBackground || "#1B4229";
   const accent = tileAccent || "#ECA948";
@@ -44,7 +46,7 @@ export const ProductOriginStory = ({ content, tileBackground, tileAccent, headli
             style={{
               fontFamily: "Space Grotesk, sans-serif",
               fontSize: "clamp(1rem, 1.1vw, 1.1rem)",
-              color: accent,
+              color: textColor ?? accent,
             }}
           >
             {features[index]?.description}
@@ -64,7 +66,7 @@ export const ProductOriginStory = ({ content, tileBackground, tileAccent, headli
   );
 
   return (
-    <section className="py-10 md:py-14 lg:py-16 xl:py-24" style={{ backgroundColor: "#FFFAEA" }}>
+    <section className="py-10 md:py-14 lg:py-16 xl:py-24" style={{ backgroundColor: "var(--page)" }}>
       <div className="container mx-auto px-6">
         <div className="text-center mb-12 md:mb-16">
           <p

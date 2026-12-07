@@ -78,7 +78,7 @@ function Hero({ hero, flavours }: { hero: EHContent["hero"]; flavours: EHContent
           <a
             href="#the-range"
             className="inline-flex items-center gap-2 px-9 py-3.5 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-xl"
-            style={{ fontFamily: UDC, backgroundColor: ACCENT, color: GREEN, fontSize: "clamp(1rem, 1.3vw, 1.3rem)", letterSpacing: "0.05em" }}>
+            style={{ fontFamily: UDC, backgroundColor: ACCENT, color: "var(--ink)", fontSize: "clamp(1rem, 1.3vw, 1.3rem)", letterSpacing: "0.05em" }}>
             {hero.cta}
           </a>
         </div>
@@ -124,23 +124,23 @@ const STAGE_COLORS = ["#6E8B3D", "#7B5A6B", "#2A2530"];
 
 function RipenessSpectrum({ c }: { c: EHContent["ripeness"] }) {
   return (
-    <section id="meaning" className="pt-14 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: CREAM }}>
+    <section id="meaning" className="pt-14 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: "var(--page)" }}>
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center mb-10 md:mb-12">
-          <p className="uppercase mb-3" style={{ fontFamily: UDC, color: GREEN, opacity: 0.6, letterSpacing: "0.18em", fontSize: "clamp(0.8rem, 1vw, 1rem)" }}>
+          <p className="uppercase mb-3" style={{ fontFamily: UDC, color: "var(--ink)", opacity: 0.6, letterSpacing: "0.18em", fontSize: "clamp(0.8rem, 1vw, 1rem)" }}>
             {c.eyebrow}
           </p>
-          <h2 className="mb-5 tracking-tight" style={{ fontFamily: UDC, color: GREEN, fontSize: "clamp(1.9rem, 3vw, 3rem)", lineHeight: 1.0 }}>
+          <h2 className="mb-5 tracking-tight" style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "clamp(1.9rem, 3vw, 3rem)", lineHeight: 1.0 }}>
             {c.heading}
           </h2>
-          <p className="leading-relaxed" style={{ fontFamily: SG, color: GREEN, opacity: 0.75, fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)" }}>
+          <p className="leading-relaxed" style={{ fontFamily: SG, color: "var(--ink)", opacity: 0.75, fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)" }}>
             {c.intro}
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <div className="flex justify-between mb-2" style={{ fontFamily: UDC, color: GREEN, fontSize: "clamp(0.72rem, 0.95vw, 0.95rem)", letterSpacing: "0.06em" }}>
-            <span style={{ color: "#3B6D11" }}>{c.scaleLeft}</span>
+          <div className="flex justify-between mb-2" style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "clamp(0.72rem, 0.95vw, 0.95rem)", letterSpacing: "0.06em" }}>
+            <span style={{ color: "var(--ink-3b)" }}>{c.scaleLeft}</span>
             <span className="opacity-60 text-right">{c.scaleRight}</span>
           </div>
           <div className="flex rounded-xl overflow-hidden h-14 md:h-16">
@@ -151,19 +151,19 @@ function RipenessSpectrum({ c }: { c: EHContent["ripeness"] }) {
           <div className="grid grid-cols-3 mt-3">
             {c.stages.map((s, i) => (
               <div key={s.label} className={i === 0 ? "text-left" : i === 1 ? "text-center" : "text-right"}>
-                <div style={{ fontFamily: UDC, color: GREEN, fontSize: "clamp(0.95rem, 1.3vw, 1.3rem)" }}>{s.label}</div>
-                <div style={{ fontFamily: SG, color: GREEN, opacity: 0.55, fontSize: "clamp(0.78rem, 0.95vw, 0.95rem)" }}>{s.when}</div>
+                <div style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "clamp(0.95rem, 1.3vw, 1.3rem)" }}>{s.label}</div>
+                <div style={{ fontFamily: SG, color: "var(--ink)", opacity: 0.55, fontSize: "clamp(0.78rem, 0.95vw, 0.95rem)" }}>{s.when}</div>
               </div>
             ))}
           </div>
           {/* Marker under the GREEN third (left) — annotation, not a button. */}
           <div className="mt-3 grid grid-cols-3">
             <div className="flex flex-col items-start leading-tight">
-              <span aria-hidden="true" style={{ fontFamily: UDC, color: GREEN, fontSize: "1.35rem", lineHeight: 1 }}>↑</span>
-              <span className="uppercase" style={{ fontFamily: UDC, color: GREEN, fontWeight: 700, fontSize: "clamp(0.72rem, 0.9vw, 0.92rem)", letterSpacing: "0.08em" }}>
+              <span aria-hidden="true" style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "1.35rem", lineHeight: 1 }}>↑</span>
+              <span className="uppercase" style={{ fontFamily: UDC, color: "var(--ink)", fontWeight: 700, fontSize: "clamp(0.72rem, 0.9vw, 0.92rem)", letterSpacing: "0.08em" }}>
                 {c.markerLabel}
               </span>
-              <span style={{ fontFamily: SG, color: GREEN, opacity: 0.6, fontSize: "clamp(0.72rem, 0.85vw, 0.85rem)" }}>{c.markerSub}</span>
+              <span style={{ fontFamily: SG, color: "var(--ink)", opacity: 0.6, fontSize: "clamp(0.72rem, 0.85vw, 0.85rem)" }}>{c.markerSub}</span>
             </div>
           </div>
         </div>
@@ -185,33 +185,33 @@ function TasteSection({ c }: { c: EHContent["taste"] }) {
     <section id="taste" className="pt-14 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: LIME }}>
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center mb-10 md:mb-14">
-          <p className="uppercase mb-3" style={{ fontFamily: UDC, color: GREEN, opacity: 0.7, letterSpacing: "0.18em", fontSize: "clamp(0.8rem, 1vw, 1rem)" }}>
+          <p className="uppercase mb-3" style={{ fontFamily: UDC, color: "var(--ink)", opacity: 0.7, letterSpacing: "0.18em", fontSize: "clamp(0.8rem, 1vw, 1rem)" }}>
             {c.eyebrow}
           </p>
-          <h2 className="mb-5 tracking-tight" style={{ fontFamily: UDC, color: GREEN, fontSize: "clamp(1.9rem, 3vw, 3rem)", lineHeight: 1.0 }}>
+          <h2 className="mb-5 tracking-tight" style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "clamp(1.9rem, 3vw, 3rem)", lineHeight: 1.0 }}>
             {c.heading}
           </h2>
-          <p className="leading-relaxed" style={{ fontFamily: SG, color: "rgba(27,66,41,0.78)", fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)" }}>
+          <p className="leading-relaxed" style={{ fontFamily: SG, color: "color-mix(in srgb, var(--ink) 78%, transparent)", fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)" }}>
             {c.introPre}<em>{c.introEm}</em>{c.introPost}
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <div className="relative h-1.5 rounded-full" style={{ backgroundColor: "rgba(27,66,41,0.25)" }}>
+          <div className="relative h-1.5 rounded-full" style={{ backgroundColor: "color-mix(in srgb, var(--ink) 25%, transparent)" }}>
             {TASTE_OILS.map((o) => (
               <div key={o.handle} className="absolute -translate-x-1/2" style={{ left: `${o.pos}%`, top: "-7px" }}>
                 <div className="w-4 h-4 rounded-full" style={{ backgroundColor: GREEN }} />
               </div>
             ))}
           </div>
-          <div className="flex justify-between mt-3" style={{ fontFamily: UDC, color: GREEN, opacity: 0.6, fontSize: "clamp(0.72rem, 0.9vw, 0.9rem)", letterSpacing: "0.08em" }}>
+          <div className="flex justify-between mt-3" style={{ fontFamily: UDC, color: "var(--ink)", opacity: 0.6, fontSize: "clamp(0.72rem, 0.9vw, 0.9rem)", letterSpacing: "0.08em" }}>
             <span>{c.gentle}</span><span>{c.bold}</span>
           </div>
           <div className="grid grid-cols-3 mt-6">
             {TASTE_OILS.map((o) => (
               <div key={o.handle} className="text-center px-2">
-                <div style={{ fontFamily: UDC, color: GREEN, fontSize: "clamp(1.1rem, 1.6vw, 1.6rem)" }}>{o.name}</div>
-                <div className="uppercase" style={{ fontFamily: UDC, color: "rgba(27,66,41,0.6)", fontSize: "clamp(0.68rem, 0.85vw, 0.85rem)", letterSpacing: "0.08em" }}>{c.notes[o.handle]}</div>
+                <div style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "clamp(1.1rem, 1.6vw, 1.6rem)" }}>{o.name}</div>
+                <div className="uppercase" style={{ fontFamily: UDC, color: "color-mix(in srgb, var(--ink) 60%, transparent)", fontSize: "clamp(0.68rem, 0.85vw, 0.85rem)", letterSpacing: "0.08em" }}>{c.notes[o.handle]}</div>
               </div>
             ))}
           </div>
@@ -276,16 +276,16 @@ function FreshnessSection({ c }: { c: EHContent["freshness"] }) {
 // ── 6b. THE EVIDENCE — early-harvest-specific, peer-reviewed sources.
 function EarlyHarvestScience({ c }: { c: EHContent["evidence"] }) {
   return (
-    <section id="evidence" className="pt-14 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: CREAM }}>
+    <section id="evidence" className="pt-14 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: "var(--page)" }}>
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center mb-10 md:mb-14">
-          <p className="uppercase mb-3" style={{ fontFamily: UDC, color: GREEN, opacity: 0.6, letterSpacing: "0.18em", fontSize: "clamp(0.8rem, 1vw, 1rem)" }}>
+          <p className="uppercase mb-3" style={{ fontFamily: UDC, color: "var(--ink)", opacity: 0.6, letterSpacing: "0.18em", fontSize: "clamp(0.8rem, 1vw, 1rem)" }}>
             {c.eyebrow}
           </p>
-          <h2 className="mb-5 tracking-tight" style={{ fontFamily: UDC, color: GREEN, fontSize: "clamp(1.9rem, 3vw, 3rem)", lineHeight: 1.0 }}>
+          <h2 className="mb-5 tracking-tight" style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "clamp(1.9rem, 3vw, 3rem)", lineHeight: 1.0 }}>
             {c.heading}
           </h2>
-          <p className="leading-relaxed" style={{ fontFamily: SG, color: GREEN, opacity: 0.75, fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)" }}>
+          <p className="leading-relaxed" style={{ fontFamily: SG, color: "var(--ink)", opacity: 0.75, fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)" }}>
             {c.intro}
           </p>
         </div>
@@ -306,7 +306,7 @@ function EarlyHarvestScience({ c }: { c: EHContent["evidence"] }) {
           ))}
         </div>
 
-        <p className="mt-8 md:mt-10 max-w-3xl mx-auto text-center leading-relaxed" style={{ fontFamily: SG, color: "rgba(27,66,41,0.6)", fontSize: "clamp(0.8rem, 0.95vw, 1rem)" }}>
+        <p className="mt-8 md:mt-10 max-w-3xl mx-auto text-center leading-relaxed" style={{ fontFamily: SG, color: "color-mix(in srgb, var(--ink) 60%, transparent)", fontSize: "clamp(0.8rem, 0.95vw, 1rem)" }}>
           {c.footnote}
         </p>
       </div>
@@ -320,10 +320,10 @@ function HealthTieIn({ c, hubHref }: { c: EHContent["healthTieIn"]; hubHref: str
     <section className="py-12 md:py-16" style={{ backgroundColor: ACCENT }}>
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="mb-3 tracking-tight" style={{ fontFamily: UDC, color: GREEN, fontSize: "clamp(1.6rem, 2.6vw, 2.6rem)", lineHeight: 1.1 }}>
+          <h2 className="mb-3 tracking-tight" style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "clamp(1.6rem, 2.6vw, 2.6rem)", lineHeight: 1.1 }}>
             {c.heading}
           </h2>
-          <p className="mb-6 mx-auto leading-relaxed" style={{ fontFamily: SG, color: "rgba(27,66,41,0.8)", fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)", maxWidth: "42rem" }}>
+          <p className="mb-6 mx-auto leading-relaxed" style={{ fontFamily: SG, color: "color-mix(in srgb, var(--ink) 80%, transparent)", fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)", maxWidth: "42rem" }}>
             {c.body}
           </p>
           <a
@@ -347,13 +347,13 @@ const LAB_REPORTS = [
 
 function FreshnessProof({ c }: { c: EHContent["proof"] }) {
   return (
-    <section className="pt-14 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: CREAM }}>
+    <section className="pt-14 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: "var(--page)" }}>
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="mb-4 tracking-tight" style={{ fontFamily: UDC, color: GREEN, fontSize: "clamp(1.9rem, 3.2vw, 3.4rem)", lineHeight: 1.05 }}>
+          <h2 className="mb-4 tracking-tight" style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "clamp(1.9rem, 3.2vw, 3.4rem)", lineHeight: 1.05 }}>
             {c.heading}
           </h2>
-          <p className="mb-9 mx-auto leading-relaxed" style={{ fontFamily: SG, color: "rgba(27,66,41,0.7)", fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)", maxWidth: "42rem" }}>
+          <p className="mb-9 mx-auto leading-relaxed" style={{ fontFamily: SG, color: "color-mix(in srgb, var(--ink) 70%, transparent)", fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)", maxWidth: "42rem" }}>
             {c.intro}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -381,7 +381,7 @@ function EarlyHarvestInner({ initialPosts, locale }: { initialPosts?: InitialPos
   const hubHref = HUB_SLUGS[locale.lang];
 
   return (
-    <div className="relative min-h-screen" style={{ backgroundColor: CREAM }}>
+    <div className="relative min-h-screen" style={{ backgroundColor: "var(--page)" }}>
       <Header
         onWaitlistClick={() => setIsWaitlistOpen(true)}
         locale={locale}

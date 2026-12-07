@@ -56,7 +56,7 @@ export type ScaleCopy = {
 const DARK = "#10221B", GREEN = "#1B4229", CREAM = "#FFFAEA", LIME = "#CDDB2D", SOFT = "#B3E58C";
 const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
 const fg = (a: number) => `rgba(255,250,234,${a})`;
-const dk = (a: number) => `rgba(16,34,27,${a})`;
+const dk = (a: number) => `color-mix(in srgb, var(--ink-10) ${Math.round(a * 1000) / 10}%, transparent)`;
 const SUPERMARKET = { compounds: 65, total: 150 };
 const EU_CLAIM_TOTAL = 250;
 
@@ -294,9 +294,9 @@ export default function IndexGallery({ oils, L, defaultHarvest, nextHarvest, bas
       {/* The compare tray follows the reader once an oil is added. */}
       {pinnedOils.length > 0 && !cmpOpen && (
         <div className="ig-in fixed left-0 right-0 flex justify-center px-3" style={{ bottom: 14, zIndex: 80, pointerEvents: "none" }}>
-          <div className="flex items-center gap-2 max-w-full" style={{ pointerEvents: "auto", backgroundColor: CREAM, color: DARK, borderRadius: 999, padding: "8px 8px 8px 14px", boxShadow: "0 12px 36px rgba(0,0,0,.5)" }}>
+          <div className="flex items-center gap-2 max-w-full" style={{ pointerEvents: "auto", backgroundColor: "var(--page)", color: "var(--ink-10)", borderRadius: 999, padding: "8px 8px 8px 14px", boxShadow: "0 12px 36px rgba(0,0,0,.5)" }}>
             <span className="ig-scroll flex items-center gap-2 overflow-x-auto" style={{ whiteSpace: "nowrap" }}>
-              {pinnedOils.map((o) => <button key={o.id} type="button" onClick={() => togglePin(o.id)} aria-label={`${L.sheet.unpin}: ${o.brand} ${o.oil}`} className="flex-shrink-0" style={{ background: dk(0.1), border: "none", borderRadius: 999, padding: "6px 10px", color: DARK, cursor: "pointer", fontFamily: SG, fontSize: ".86rem" }}>{o.brand} <span style={{ opacity: 0.6 }}>×</span></button>)}
+              {pinnedOils.map((o) => <button key={o.id} type="button" onClick={() => togglePin(o.id)} aria-label={`${L.sheet.unpin}: ${o.brand} ${o.oil}`} className="flex-shrink-0" style={{ background: dk(0.1), border: "none", borderRadius: 999, padding: "6px 10px", color: "var(--ink-10)", cursor: "pointer", fontFamily: SG, fontSize: ".86rem" }}>{o.brand} <span style={{ opacity: 0.6 }}>×</span></button>)}
             </span>
             <button type="button" onClick={() => setCmpOpen(true)} disabled={pinnedOils.length < 2} className="flex-shrink-0" style={{ backgroundColor: pinnedOils.length < 2 ? dk(0.1) : DARK, color: pinnedOils.length < 2 ? dk(0.55) : LIME, border: "none", borderRadius: 999, padding: "9px 16px", cursor: pinnedOils.length < 2 ? "default" : "pointer", fontFamily: SG, fontSize: ".9rem", fontWeight: 600, whiteSpace: "nowrap" }}>{pinnedOils.length < 2 ? L.compare.needTwo : fill(L.compare.open, { n: pinnedOils.length })}</button>
           </div>
@@ -304,7 +304,7 @@ export default function IndexGallery({ oils, L, defaultHarvest, nextHarvest, bas
       )}
       {cmpOpen && pinnedOils.length >= 2 && (
         <div className="ig-fade fixed inset-0 flex items-end lg:items-center justify-center" style={{ zIndex: 90, backgroundColor: "rgba(0,0,0,.65)" }} onClick={() => setCmpOpen(false)}>
-          <div className="ig-up w-full overflow-y-auto" role="dialog" aria-modal="true" aria-label={L.compare.title} onClick={(e) => e.stopPropagation()} style={{ maxWidth: 1040, maxHeight: "92vh", backgroundColor: CREAM, color: DARK, borderRadius: 24, padding: "clamp(18px,3vw,38px)", boxShadow: "0 24px 70px rgba(0,0,0,.55)" }}>
+          <div className="ig-up w-full overflow-y-auto" role="dialog" aria-modal="true" aria-label={L.compare.title} onClick={(e) => e.stopPropagation()} style={{ maxWidth: 1040, maxHeight: "92vh", backgroundColor: "var(--page)", color: "var(--ink-10)", borderRadius: 24, padding: "clamp(18px,3vw,38px)", boxShadow: "0 24px 70px rgba(0,0,0,.55)" }}>
             {Compare()}
           </div>
         </div>
@@ -339,7 +339,7 @@ export default function IndexGallery({ oils, L, defaultHarvest, nextHarvest, bas
     return (
       <li key={o.id} className="relative min-w-0" style={{ opacity: dim(o) ? 0.3 : 1, transition: "opacity .2s" }} onMouseEnter={() => setHover(o.id)} onMouseLeave={() => setHover(null)}>
         <a {...link(harvest, o.id, false, "top")} className="ig-card block h-full overflow-hidden" style={{ borderRadius: 20, backgroundColor: fg(0.06), border: `1.5px solid ${sel === o.id ? LIME : fg(0.1)}`, textDecoration: "none", color: CREAM }}>
-          <div className="ig-photo relative overflow-hidden" style={{ aspectRatio: "4 / 4.6", backgroundColor: "#fff" }}>
+          <div className="ig-photo relative overflow-hidden" style={{ aspectRatio: "4 / 4.6", backgroundColor: "var(--surface)" }}>
             {Photo(o, "card")}
             <span className="absolute" style={{ left: 10, top: 10, minWidth: 40, height: 40, padding: "0 10px", borderRadius: 999, backgroundColor: ranked && i < 3 ? LIME : DARK, color: ranked && i < 3 ? DARK : CREAM, fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", display: "inline-flex", alignItems: "center", justifyContent: "center", fontVariantNumeric: "tabular-nums" }}>{ranked ? i + 1 : "–"}</span>
           </div>
@@ -383,7 +383,7 @@ export default function IndexGallery({ oils, L, defaultHarvest, nextHarvest, bas
     const prev = idx > 0 ? onScale[idx - 1] : null, next = idx >= 0 && idx < onScale.length - 1 ? onScale[idx + 1] : null;
     const arrow = (q: BoardOil | null, label: string, glyph: string) => {
       const st: React.CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", width: 46, height: 46, borderRadius: 999, textDecoration: "none", fontFamily: SG, fontSize: "1.2rem" };
-      return q ? <a {...link(harvest, q.id)} aria-label={`${label}: ${q.brand} ${q.oil}`} title={`${q.brand} ${q.oil}`} style={{ ...st, backgroundColor: CREAM, color: DARK }}>{glyph}</a> : <span aria-hidden="true" style={{ ...st, backgroundColor: fg(0.12), color: fg(0.35) }}>{glyph}</span>;
+      return q ? <a {...link(harvest, q.id)} aria-label={`${label}: ${q.brand} ${q.oil}`} title={`${q.brand} ${q.oil}`} style={{ ...st, backgroundColor: "var(--page)", color: "var(--ink-10)" }}>{glyph}</a> : <span aria-hidden="true" style={{ ...st, backgroundColor: fg(0.12), color: fg(0.35) }}>{glyph}</span>;
     };
     const facts = (rows: [string, React.ReactNode][], rule: string, key: string) => (
       <dl className="grid grid-cols-[6.2rem_minmax(0,1fr)] gap-x-4" style={{ fontFamily: SG, fontSize: ".97rem", lineHeight: 1.5 }}>
@@ -407,13 +407,13 @@ export default function IndexGallery({ oils, L, defaultHarvest, nextHarvest, bas
           </div>
 
           {/* The answer */}
-          <div className="flex flex-col" style={{ ...tile, backgroundColor: LIME, color: DARK }}>
+          <div className="flex flex-col" style={{ ...tile, backgroundColor: LIME, color: "var(--ink-10)" }}>
             <p style={{ fontFamily: SG, fontSize: ".95rem", fontWeight: 600, color: dk(0.75) }}>{r ? <>{L.sheet.rank} {r.pos} {fill(L.sheet.of, { n: r.of })} · {o.harvest}</> : <>{L.sheet.unranked} · {o.harvest ?? L.harvestNotStated}</>}</p>
-            <h1 className="mt-2" style={{ fontFamily: UDC, fontSize: "clamp(1.9rem,3.2vw,3rem)", letterSpacing: "-.03em", lineHeight: 1.02, color: DARK }}><span style={{ fontWeight: 700 }}>{o.brand}</span> <span style={{ fontWeight: 300 }}>{o.oil}</span></h1>
+            <h1 className="mt-2" style={{ fontFamily: UDC, fontSize: "clamp(1.9rem,3.2vw,3rem)", letterSpacing: "-.03em", lineHeight: 1.02, color: "var(--ink-10)" }}><span style={{ fontWeight: 700 }}>{o.brand}</span> <span style={{ fontWeight: 300 }}>{o.oil}</span></h1>
             <p className="mt-2" style={{ fontFamily: SG, fontSize: "1.02rem", color: dk(0.72) }}>{o.sub}</p>
 
             <div className="my-auto py-7">
-              {Figure(L.sheet.total, o.total, o.pTotal !== null ? n(o.pTotal) : null, o.pTotalMethod, true, <>{o.total && <b style={{ fontWeight: 700, color: DARK }}>{fill(L.sheet.times, { x: Math.round(o.total.v / SUPERMARKET.total) })} </b>}{here.sentence}</>)}
+              {Figure(L.sheet.total, o.total, o.pTotal !== null ? n(o.pTotal) : null, o.pTotalMethod, true, <>{o.total && <b style={{ fontWeight: 700, color: "var(--ink-10)" }}>{fill(L.sheet.times, { x: Math.round(o.total.v / SUPERMARKET.total) })} </b>}{here.sentence}</>)}
             </div>
 
             <div className="pt-6" style={{ borderTop: `1.5px solid ${dk(0.25)}` }}>
@@ -450,7 +450,7 @@ export default function IndexGallery({ oils, L, defaultHarvest, nextHarvest, bas
               {o.note && <p style={{ fontFamily: SG, fontSize: "1rem", lineHeight: 1.6, color: fg(0.8) }}>{o.note}</p>}
             </div>
           </div>
-          <div style={{ ...tile, backgroundColor: CREAM, color: DARK }}>
+          <div style={{ ...tile, backgroundColor: "var(--page)", color: "var(--ink-10)" }}>
             <p className="mb-3" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.2rem" }}>{L.sheet.buy}</p>
             {facts([
               [L.sheet.price, <>{o.price ?? L.sheet.priceNotListed}{o.availability ? ` · ${o.availability}` : ""}</>],
@@ -481,14 +481,14 @@ export default function IndexGallery({ oils, L, defaultHarvest, nextHarvest, bas
           <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.3rem" }}>{L.compare.title}</span>
           <span className="flex items-center gap-4">
             <button type="button" onClick={() => { setPinned([]); setCmpOpen(false); }} className="underline" style={{ background: "none", border: "none", cursor: "pointer", fontFamily: SG, fontSize: ".9rem", color: dk(0.7) }}>{L.compare.clear}</button>
-            <button type="button" onClick={() => setCmpOpen(false)} aria-label={L.compare.close} style={{ width: 40, height: 40, borderRadius: 999, border: `1px solid ${dk(0.25)}`, background: "none", color: DARK, fontFamily: SG, fontSize: "1.2rem", cursor: "pointer" }}>×</button>
+            <button type="button" onClick={() => setCmpOpen(false)} aria-label={L.compare.close} style={{ width: 40, height: 40, borderRadius: 999, border: `1px solid ${dk(0.25)}`, background: "none", color: "var(--ink-10)", fontFamily: SG, fontSize: "1.2rem", cursor: "pointer" }}>×</button>
           </span>
         </p>
         <div className="mt-5 overflow-x-auto">
           <div className="grid gap-x-5" style={{ gridTemplateColumns: `repeat(${pinnedOils.length}, minmax(9.5rem,1fr))` }}>
             {pinnedOils.map((o) => (
-              <a key={o.id} {...link(o.harvest, o.id, false, "top")} onClickCapture={() => setCmpOpen(false)} className="block pb-4" style={{ textDecoration: "none", color: DARK }}>
-                <div className="relative overflow-hidden mb-3" style={{ aspectRatio: "4 / 3.4", borderRadius: 16, backgroundColor: "#fff" }}>{Photo(o, "card")}</div>
+              <a key={o.id} {...link(o.harvest, o.id, false, "top")} onClickCapture={() => setCmpOpen(false)} className="block pb-4" style={{ textDecoration: "none", color: "var(--ink-10)" }}>
+                <div className="relative overflow-hidden mb-3" style={{ aspectRatio: "4 / 3.4", borderRadius: 16, backgroundColor: "var(--surface)" }}>{Photo(o, "card")}</div>
                 <span className="block" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", lineHeight: 1.1 }}>{o.brand}</span>
                 <span className="block" style={{ fontFamily: UDC, fontWeight: 300, fontSize: "1.05rem", lineHeight: 1.15 }}>{o.oil}</span>
                 <span className="block mt-1" style={lab}>{o.harvest}</span>

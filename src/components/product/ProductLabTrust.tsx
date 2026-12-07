@@ -12,13 +12,20 @@ interface ProductLabTrustProps {
   locale?: Locale;
   /** Tile background; defaults to the neutral green-grey wash. */
   tileColor?: string;
+  /** Replaces the value tiles (prototype: the figures as one ruled lab sheet). */
+  sheet?: React.ReactNode;
+  /** Draws the flask in this colour (the label's ink); default the brand green file. */
+  iconColor?: string;
 }
 
-export const ProductLabTrust = ({ content, labReportUrl, locale = DEFAULT_LOCALE, tileColor }: ProductLabTrustProps) => {
+export const ProductLabTrust = ({ content, labReportUrl, locale = DEFAULT_LOCALE, tileColor, sheet, iconColor }: ProductLabTrustProps) => {
   const { heading, subheading, values: labValues } = content;
   const t = getDict(locale).product;
+  const flask = (className: string, size: number) => iconColor
+    ? <span role="img" aria-label="Lab flask" className={`${className} inline-block`} style={{ width: size, height: size, backgroundColor: iconColor, WebkitMask: "url(/icons/flask.svg) center / contain no-repeat", mask: "url(/icons/flask.svg) center / contain no-repeat" }} />
+    : <img src="/icons/flask.svg" alt="Lab flask" className={className} style={{ width: size, height: size }} />;
   return (
-    <section className="pt-14 md:pt-20 lg:pt-24 pb-[35px] md:pb-[51px] lg:pb-[62px]" style={{ backgroundColor: '#FFFAEA' }}>
+    <section className="pt-14 md:pt-20 lg:pt-24 pb-[35px] md:pb-[51px] lg:pb-[62px]" style={{ backgroundColor: 'var(--page)' }}>
       <div className="container mx-auto px-6">
         <div className="max-w-5xl mx-auto">
           <div className="mb-12">
@@ -26,7 +33,7 @@ export const ProductLabTrust = ({ content, labReportUrl, locale = DEFAULT_LOCALE
             <div className="md:hidden">
               <div className="flex items-start justify-between gap-4 mb-4">
                 <h2 className="font-working-man font-bold text-olive-dark tracking-tight" style={{ fontSize: 'clamp(1.75rem, 3vw, 3rem)' }}>{heading}</h2>
-                <img src="/icons/flask.svg" alt="Lab flask" className="flex-shrink-0 w-[100px] h-[100px]" />
+                {flask("flex-shrink-0", 100)}
               </div>
               <p className="text-olive-medium leading-relaxed" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(1rem, 1.2vw, 1.25rem)' }}>{subheading}</p>
               {labReportUrl && (
@@ -60,10 +67,10 @@ export const ProductLabTrust = ({ content, labReportUrl, locale = DEFAULT_LOCALE
                 </a>
               )}
               </div>
-              <img src="/icons/flask.svg" alt="Lab flask" className="flex-shrink-0" style={{ width: '230px', height: '230px' }} />
+              {flask("flex-shrink-0", 230)}
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          {sheet ?? <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {labValues.map((item, index) => (
               <div key={index} className="rounded-xl p-4 flex sm:block gap-4" style={{ backgroundColor: tileColor ?? 'rgba(27, 66, 41, 0.05)' }}>
                {/* Phones: figure on the left, explanation on the right. */}
@@ -88,7 +95,7 @@ export const ProductLabTrust = ({ content, labReportUrl, locale = DEFAULT_LOCALE
                 )}
               </div>
             ))}
-          </div>
+          </div>}
         </div>
       </div>
     </section>

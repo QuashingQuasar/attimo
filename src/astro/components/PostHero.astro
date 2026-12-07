@@ -30,7 +30,7 @@ const overhang = image ? "72px" : "0px";
     <a
       href={backHref}
       class="inline-flex items-center gap-2 mb-8 text-sm hover:gap-3 transition-all duration-300"
-      style="font-family: 'UDC Working Man Sans', sans-serif; color: #1B422999;"
+      style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--ink) 60%, transparent);"
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -56,13 +56,13 @@ const overhang = image ? "72px" : "0px";
             {categoryLabel}
           </a>
         )}
-        <span class="block text-sm tracking-wide" style="font-family: 'UDC Working Man Sans', sans-serif; color: #1B422980;">
+        <span class="block text-sm tracking-wide" style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--ink) 50%, transparent);">
           {dateLabel}
         </span>
         <h1
           itemprop="headline"
           class="mt-3 tracking-tight"
-          style="font-family: 'UDC Working Man Sans', sans-serif; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.05; color: #1B4229; text-wrap: balance;"
+          style="font-family: 'UDC Working Man Sans', sans-serif; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.05; color: var(--ink); text-wrap: balance;"
         >
           {title}
         </h1>
@@ -72,6 +72,6 @@ const overhang = image ? "72px" : "0px";
 </section>
 
 <style>
-  .post-cat { background: #FFFFFF; color: #1B4229; border: 1px solid #1B422940; }
-  .post-cat:hover { background: #1B4229; color: #FFFAEA; border-color: #1B4229; }
+  .post-cat { background: var(--surface); color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+  .post-cat:hover { background: #1B4229; color: #FFFAEA; border-color: var(--line-strong); }
 </style>

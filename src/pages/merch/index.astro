@@ -26,7 +26,7 @@ const ogImage = ogRaw ? `${ogRaw}${ogRaw.includes("?") ? "&" : "?"}width=1200` :
   description="ATTIMO merch — apparel and goods for people who take their olive oil seriously."
   canonical={canonicalUrl}
   ogImage={ogImage}
-  bodyStyle="background-color: #FFFAEA;"
+  bodyStyle="background-color: var(--page);"
 >
   <MerchCollectionPage products={products} client:load />
 </BaseLayout>

@@ -65,7 +65,7 @@ function MerchGrid({ products }: { products: ShopifyProduct[] }) {
       : ordered;
 
   return (
-    <div className="relative min-h-screen" style={{ backgroundColor: "#FFFAEA" }}>
+    <div className="relative min-h-screen" style={{ backgroundColor: "var(--page)" }}>
       <Header forceScrolled locale={DEFAULT_LOCALE} />
 
       <section className="pt-32 md:pt-40 pb-20 md:pb-28 px-5 md:px-8">
@@ -76,7 +76,7 @@ function MerchGrid({ products }: { products: ShopifyProduct[] }) {
             <h1
               style={{
                 fontFamily: "UDC Working Man Sans, sans-serif",
-                color: "#1B4229",
+                color: "var(--ink)",
                 fontSize: "clamp(2rem, 4vw, 3rem)",
                 letterSpacing: "0.04em",
                 textTransform: "uppercase",
@@ -98,7 +98,7 @@ function MerchGrid({ products }: { products: ShopifyProduct[] }) {
                       }`}
                       style={{
                         fontFamily: "Space Grotesk, sans-serif",
-                        color: "#1B4229",
+                        color: "var(--ink)",
                         fontSize: "clamp(0.95rem, 1.2vw, 1.1rem)",
                         fontWeight: active ? 600 : 400,
                         borderBottom: active ? "2px solid #1B4229" : "2px solid transparent",
@@ -116,7 +116,7 @@ function MerchGrid({ products }: { products: ShopifyProduct[] }) {
               className="mt-4"
               style={{
                 fontFamily: "Space Grotesk, sans-serif",
-                color: "#1B4229",
+                color: "var(--ink)",
                 opacity: 0.6,
                 fontSize: "clamp(1rem, 1.2vw, 1.15rem)",
                 lineHeight: 1.6,
@@ -128,7 +128,7 @@ function MerchGrid({ products }: { products: ShopifyProduct[] }) {
           </div>
 
           {products.length === 0 ? (
-            <p style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229", opacity: 0.6 }}>
+            <p style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)", opacity: 0.6 }}>
               Nothing here yet — check back soon.
             </p>
           ) : (

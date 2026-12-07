@@ -45,7 +45,7 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: "#FFFAEA" }}>
+    <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: "var(--page)" }}>
       <Header onWaitlistClick={() => setIsWaitlistOpen(true)} forceScrolled locale={locale} />
 
       <main className="pt-32 pb-20 px-6 flex-1">
@@ -53,13 +53,13 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
           {/* Heading */}
           <h1
             className="text-4xl md:text-5xl font-bold mb-4"
-            style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229" }}
+            style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)" }}
           >
             {t.heading}
           </h1>
           <p
             className="text-lg md:text-xl leading-relaxed mb-12"
-            style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229", opacity: 0.7 }}
+            style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)", opacity: 0.7 }}
           >
             {t.intro}
           </p>
@@ -67,7 +67,7 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
           {submitted ? (
             <div
               className="rounded-2xl p-8 md:p-10 text-center"
-              style={{ backgroundColor: "rgba(27,66,41,0.06)" }}
+              style={{ backgroundColor: "color-mix(in srgb, var(--ink) 6%, transparent)" }}
             >
               <div
                 className="inline-flex items-center justify-center w-14 h-14 rounded-full mb-5"
@@ -77,13 +77,13 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
               </div>
               <h2
                 className="text-2xl font-semibold mb-2"
-                style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229" }}
+                style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)" }}
               >
                 {t.thanks}
               </h2>
               <p
                 className="leading-relaxed"
-                style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229", opacity: 0.7 }}
+                style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)", opacity: 0.7 }}
               >
                 {t.thanksBody}
               </p>
@@ -94,7 +94,7 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
                 <label
                   htmlFor="name"
                   className="block text-sm font-medium mb-2"
-                  style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229" }}
+                  style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)" }}
                 >
                   {t.name}
                 </label>
@@ -105,12 +105,12 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t.namePlaceholder}
-                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors focus:border-[#1B4229]"
+                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors focus:border-[color:var(--line-strong)]"
                   style={{
                     fontFamily: "Space Grotesk, sans-serif",
-                    borderColor: "rgba(27,66,41,0.2)",
-                    backgroundColor: "white",
-                    color: "#1B4229",
+                    borderColor: "color-mix(in srgb, var(--ink) 20%, transparent)",
+                    backgroundColor: "var(--surface)",
+                    color: "var(--ink)",
                   }}
                 />
               </div>
@@ -119,7 +119,7 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
                 <label
                   htmlFor="email"
                   className="block text-sm font-medium mb-2"
-                  style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229" }}
+                  style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)" }}
                 >
                   {t.email}
                 </label>
@@ -130,12 +130,12 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t.emailPlaceholder}
-                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors focus:border-[#1B4229]"
+                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors focus:border-[color:var(--line-strong)]"
                   style={{
                     fontFamily: "Space Grotesk, sans-serif",
-                    borderColor: "rgba(27,66,41,0.2)",
-                    backgroundColor: "white",
-                    color: "#1B4229",
+                    borderColor: "color-mix(in srgb, var(--ink) 20%, transparent)",
+                    backgroundColor: "var(--surface)",
+                    color: "var(--ink)",
                   }}
                 />
               </div>
@@ -144,7 +144,7 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
                 <label
                   htmlFor="message"
                   className="block text-sm font-medium mb-2"
-                  style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229" }}
+                  style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)" }}
                 >
                   {t.message}
                 </label>
@@ -155,12 +155,12 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.messagePlaceholder}
-                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors resize-none focus:border-[#1B4229]"
+                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors resize-none focus:border-[color:var(--line-strong)]"
                   style={{
                     fontFamily: "Space Grotesk, sans-serif",
-                    borderColor: "rgba(27,66,41,0.2)",
-                    backgroundColor: "white",
-                    color: "#1B4229",
+                    borderColor: "color-mix(in srgb, var(--ink) 20%, transparent)",
+                    backgroundColor: "var(--surface)",
+                    color: "var(--ink)",
                   }}
                 />
               </div>
@@ -185,12 +185,12 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
           {/* Contact details */}
           <div
             className="mt-12 pt-8 border-t flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8"
-            style={{ borderColor: "rgba(27,66,41,0.15)" }}
+            style={{ borderColor: "color-mix(in srgb, var(--ink) 15%, transparent)" }}
           >
             <a
               href="mailto:hello@attimo-oil.com"
               className="flex items-center gap-2 text-sm font-medium hover:underline"
-              style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229" }}
+              style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)" }}
             >
               <Mail size={18} strokeWidth={1.5} />
               hello@attimo-oil.com
@@ -200,7 +200,7 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm font-medium hover:underline"
-              style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229" }}
+              style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)" }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B4229" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />

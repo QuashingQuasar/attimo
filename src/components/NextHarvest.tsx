@@ -2,7 +2,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import { HarvestSignup } from "@/components/HarvestSignup";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { nhHrefFor } from "@/lib/newHarvestContent";
-import { OIL_COLOURS } from "@/lib/oilColours";
+import { OIL_COLOURS, darkTones } from "@/lib/oilColours";
 import { useHarvestSection, FONTS, C, type HarvestOil } from "@/components/harvest/useHarvestSection";
 
 // Homepage section for the next harvest (lab look "D5b-4", chosen 2026-10-25).
@@ -21,13 +21,22 @@ import { useHarvestSection, FONTS, C, type HarvestOil } from "@/components/harve
 // moves/scales the contents with a transform, so nothing re-wraps per frame.
 
 const { UDC, SG, BEVERLY } = FONTS;
-const { CREAM, GREEN } = C;
-const gr = (a: number) => `rgba(27,66,41,${a})`;
+// Theme tokens (global.css): the page and its text follow light/dark.
+const CREAM = "var(--page)";
+const GREEN = "var(--ink)";
+const gr = (a: number) => `color-mix(in srgb, var(--ink) ${Math.round(a * 100)}%, transparent)`;
+void C;
+// Each oil's panel: its field and ink in light; in dark the oil's lifted dark
+// surface with cream text (darkTones, as on the product pages).
+const PANEL_CSS = (Object.keys(OIL_COLOURS) as (keyof typeof OIL_COLOURS)[]).map((k) => {
+  const d = darkTones(OIL_COLOURS[k]);
+  return `.nh-oil-${k}{--nh-band:${OIL_COLOURS[k].field};--nh-ink:${OIL_COLOURS[k].ink}}:root[data-theme="dark"] .theme-scope .nh-oil-${k}{--nh-band:${d.surface};--nh-ink:${d.text}}`;
+}).join("");
 
 const BANDS: Record<HarvestOil["key"], { band: string; ink: string }> = {
-  coratina: { band: OIL_COLOURS.coratina.field, ink: OIL_COLOURS.coratina.ink },
-  peranzana: { band: OIL_COLOURS.peranzana.field, ink: OIL_COLOURS.peranzana.ink },
-  picual: { band: OIL_COLOURS.picual.field, ink: OIL_COLOURS.picual.ink },
+  coratina: { band: "var(--nh-band)", ink: "var(--nh-ink)" },
+  peranzana: { band: "var(--nh-band)", ink: "var(--nh-ink)" },
+  picual: { band: "var(--nh-band)", ink: "var(--nh-ink)" },
 };
 // Width/height of each bottle cut-out (src/assets/bottle-2627-*.png).
 const RATIO: Record<HarvestOil["key"], number> = { coratina: 0.3489, peranzana: 0.3611, picual: 0.3611 };
@@ -44,7 +53,7 @@ const Profile = ({ o, ink, pending, label }: { o: HarvestOil; ink: string; pendi
       <o.Flag aria-hidden="true" style={{ width: 22, height: 14, borderRadius: 2, flexShrink: 0 }} />
     </p>
     <p className="mb-6" style={{ fontFamily: SG, fontSize: "1.26rem", color: ink }}>{o.flavour}</p>
-    <div className="pt-4 mx-auto sm:mx-0" style={{ borderTop: `1px solid ${ink}33`, maxWidth: 280 }}>
+    <div className="pt-4 mx-auto sm:mx-0" style={{ borderTop: `1px solid color-mix(in srgb, ${ink} 20%, transparent)`, maxWidth: 280 }}>
       {o.polyphenols != null ? (
         <p style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.45rem", color: ink }}>{o.polyphenols} mg/kg</p>
       ) : (
@@ -113,6 +122,8 @@ export const Panels = ({ locale }: { locale: Locale }) => {
   const cancel = () => window.clearTimeout(timer.current);
   return (
     <div className="flex flex-col md:flex-row md:h-[clamp(480px,40vw,600px)]" onMouseLeave={cancel}>
+      {/* Each oil's panel colours, light and dark, travel with the panels. */}
+      <style dangerouslySetInnerHTML={{ __html: PANEL_CSS }} />
       {oils.map((o, j) => {
         const { band, ink } = BANDS[o.key];
         const on = j === i;
@@ -127,7 +138,7 @@ export const Panels = ({ locale }: { locale: Locale }) => {
             onClick={() => { cancel(); setI(j); }}
             onFocus={() => setI(j)}
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setI(j); }}
-            className="relative overflow-hidden px-6 py-10 md:p-0 md:basis-0 md:[flex-grow:var(--grow)] outline-none focus-visible:[box-shadow:inset_0_0_0_3px_var(--ink)]"
+            className={`nh-oil-${o.key} relative overflow-hidden px-6 py-10 md:p-0 md:basis-0 md:[flex-grow:var(--grow)] outline-none focus-visible:[box-shadow:inset_0_0_0_3px_var(--ink)]`}
             style={{
               backgroundColor: band,
               ["--ink" as string]: ink,

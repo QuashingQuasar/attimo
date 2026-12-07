@@ -17,13 +17,14 @@ const testimonialMeta = [
   { name: "Nicoleta A. P.", location: "Bucharest, Romania", date: "28 Nov 2025", rating: 5 },
 ];
 
-export const Testimonials = ({ headingColor = "rgb(205, 219, 45)", locale = DEFAULT_LOCALE }: { headingColor?: string; locale?: Locale }) => {
+// bg / cardBg: an oil's page passes its label colours (defaults: brand green band, white cards).
+export const Testimonials = ({ headingColor = "rgb(205, 219, 45)", locale = DEFAULT_LOCALE, bg = "#1A431D", cardBg }: { headingColor?: string; locale?: Locale; bg?: string; cardBg?: string }) => {
   const t = getDict(locale).testimonials;
   const testimonials = testimonialMeta.map((m, i) => ({ ...m, title: t.reviews[i].title, text: t.reviews[i].text }));
   const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   return (
-    <section className="py-14 md:py-20 lg:py-24 snap-start min-h-[50vh] flex items-center relative overflow-hidden" style={{ backgroundColor: "#1A431D" }}>
+    <section className="py-14 md:py-20 lg:py-24 snap-start min-h-[50vh] flex items-center relative overflow-hidden" style={{ backgroundColor: bg }}>
       <AutoplayVideo src="/videos/hero-video-3.mp4" className="absolute inset-0 w-full h-full object-cover [&::-webkit-media-controls]:hidden [&::-webkit-media-controls-enclosure]:hidden" />
       <div className="absolute inset-0 bg-black/30" />
       <div className="mx-auto relative z-10 w-full">
@@ -36,7 +37,7 @@ export const Testimonials = ({ headingColor = "rgb(205, 219, 45)", locale = DEFA
           <div className="flex">
             <div className="flex gap-7 animate-testimonial-scroll">
               {duplicatedTestimonials.map((testimonial, index) => (
-                <Card key={`${testimonial.name}-${index}`} className="flex-shrink-0 bg-white border-olive-light/20 shadow-sm w-[85vw] sm:w-[340px] lg:w-[442px]">
+                <Card key={`${testimonial.name}-${index}`} className="flex-shrink-0 bg-white border-olive-light/20 shadow-sm w-[85vw] sm:w-[340px] lg:w-[442px]" style={cardBg ? { backgroundColor: cardBg } : undefined}>
                   <CardContent className="p-7">
                     <h4 className="font-semibold text-olive-dark mb-3" style={{ fontFamily: "'UDC Working Man Sans', sans-serif", fontSize: "clamp(1.006rem, 1.15vw, 1.294rem)" }}>{testimonial.title}</h4>
                     <p className="text-sm md:text-base text-olive-dark/80 leading-relaxed mb-4" style={{ fontFamily: "Space Grotesk, sans-serif" }}>{testimonial.text}</p>
@@ -53,7 +54,7 @@ export const Testimonials = ({ headingColor = "rgb(205, 219, 45)", locale = DEFA
             </div>
             <div className="flex gap-7 animate-testimonial-scroll" aria-hidden="true">
               {duplicatedTestimonials.map((testimonial, index) => (
-                <Card key={`duplicate-${testimonial.name}-${index}`} className="flex-shrink-0 bg-white border-olive-light/20 shadow-sm w-[85vw] sm:w-[340px] lg:w-[442px]">
+                <Card key={`duplicate-${testimonial.name}-${index}`} className="flex-shrink-0 bg-white border-olive-light/20 shadow-sm w-[85vw] sm:w-[340px] lg:w-[442px]" style={cardBg ? { backgroundColor: cardBg } : undefined}>
                   <CardContent className="p-7">
                     <h4 className="font-semibold text-olive-dark mb-3" style={{ fontFamily: "'UDC Working Man Sans', sans-serif", fontSize: "clamp(1.006rem, 1.15vw, 1.294rem)" }}>{testimonial.title}</h4>
                     <p className="text-sm md:text-base text-olive-dark/80 leading-relaxed mb-4" style={{ fontFamily: "Space Grotesk, sans-serif" }}>{testimonial.text}</p>

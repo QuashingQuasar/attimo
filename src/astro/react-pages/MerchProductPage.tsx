@@ -130,7 +130,7 @@ function MerchProductInner({
   };
 
   return (
-    <div className="relative min-h-screen" style={{ backgroundColor: "#FFFAEA" }}>
+    <div className="relative min-h-screen" style={{ backgroundColor: "var(--page)" }}>
       <Header forceScrolled locale={DEFAULT_LOCALE} />
 
       {/* Back to the collection. */}
@@ -139,7 +139,7 @@ function MerchProductInner({
         className="absolute z-40 top-24 md:top-36 left-5 md:left-8 inline-flex items-center gap-2 hover:opacity-70 transition-opacity"
         style={{
           fontFamily: "UDC Working Man Sans, sans-serif",
-          color: "#1B4229",
+          color: "var(--ink)",
           textTransform: "uppercase",
           letterSpacing: "0.08em",
           fontSize: "0.8rem",
@@ -215,7 +215,7 @@ function MerchProductInner({
               className="mb-2"
               style={{
                 fontFamily: "UDC Working Man Sans, sans-serif",
-                color: "#1B4229",
+                color: "var(--ink)",
                 fontSize: "clamp(1.9rem, 3.2vw, 2.9rem)",
                 letterSpacing: "0.04em",
                 textTransform: "uppercase",
@@ -227,7 +227,7 @@ function MerchProductInner({
               className="mb-6"
               style={{
                 fontFamily: "UDC Working Man Sans, sans-serif",
-                color: "#1B4229",
+                color: "var(--ink)",
                 fontSize: "clamp(1.3rem, 1.8vw, 1.6rem)",
                 letterSpacing: "0.03em",
               }}
@@ -235,7 +235,7 @@ function MerchProductInner({
               {formatMerchPrice(unitPrice)}
             </p>
 
-            <div className="mb-6" style={{ borderTop: "1px solid rgba(27, 66, 41, 0.15)" }} />
+            <div className="mb-6" style={{ borderTop: "1px solid color-mix(in srgb, var(--ink) 15%, transparent)" }} />
 
             {realOptions.length > 0 && (
               <div className="mb-6">
@@ -253,7 +253,7 @@ function MerchProductInner({
                 className="uppercase mb-2"
                 style={{
                   fontFamily: "UDC Working Man Sans, sans-serif",
-                  color: "#1B4229",
+                  color: "var(--ink)",
                   letterSpacing: "0.1em",
                   fontSize: "0.85rem",
                   opacity: 0.7,
@@ -271,9 +271,9 @@ function MerchProductInner({
                     fontFamily: "UDC Working Man Sans, sans-serif",
                     letterSpacing: "0.05em",
                     fontSize: "0.95rem",
-                    borderColor: "#1B4229",
+                    borderColor: "var(--line-strong)",
                     backgroundColor: "transparent",
-                    color: "#1B4229",
+                    color: "var(--ink)",
                     cursor: "pointer",
                   }}
                 >
@@ -283,7 +283,7 @@ function MerchProductInner({
                   className="text-center"
                   style={{
                     fontFamily: "UDC Working Man Sans, sans-serif",
-                    color: "#1B4229",
+                    color: "var(--ink)",
                     letterSpacing: "0.05em",
                     fontSize: "0.95rem",
                     minWidth: "2rem",
@@ -300,9 +300,9 @@ function MerchProductInner({
                     fontFamily: "UDC Working Man Sans, sans-serif",
                     letterSpacing: "0.05em",
                     fontSize: "0.95rem",
-                    borderColor: "#1B4229",
+                    borderColor: "var(--line-strong)",
                     backgroundColor: "transparent",
-                    color: "#1B4229",
+                    color: "var(--ink)",
                     cursor: "pointer",
                   }}
                 >
@@ -331,7 +331,7 @@ function MerchProductInner({
 
             <p
               className="mt-4 text-center"
-              style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229", opacity: 0.6, fontSize: "1.05rem" }}
+              style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)", opacity: 0.6, fontSize: "1.05rem" }}
             >
               Printed on demand and shipped separately from olive oil orders.
             </p>
@@ -350,7 +350,7 @@ function MerchProductInner({
                     className="mb-3"
                     style={{
                       fontFamily: "Space Grotesk, sans-serif",
-                      color: "#1B4229",
+                      color: "var(--ink)",
                       opacity: 0.85,
                       lineHeight: 1.6,
                       fontSize: "1.25rem",
@@ -366,7 +366,7 @@ function MerchProductInner({
                           className="flex gap-2"
                           style={{
                             fontFamily: "Space Grotesk, sans-serif",
-                            color: "#1B4229",
+                            color: "var(--ink)",
                             opacity: 0.7,
                             lineHeight: 1.45,
                             fontSize: "1.05rem",
@@ -393,7 +393,7 @@ function MerchProductInner({
           <div className="mx-auto" style={{ maxWidth: "1200px" }}>
             <h2
               className="text-center mb-10 md:mb-12"
-              style={{ fontFamily: "Beverly Drive, serif", color: "#1B4229", fontSize: "clamp(1.8rem, 3vw, 2.6rem)" }}
+              style={{ fontFamily: "Beverly Drive, serif", color: "var(--ink)", fontSize: "clamp(1.8rem, 3vw, 2.6rem)" }}
             >
               More merch
             </h2>

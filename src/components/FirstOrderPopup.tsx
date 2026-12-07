@@ -134,7 +134,7 @@ export const FirstOrderPopup = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }
                   type="checkbox"
                   checked={agreed}
                   onChange={(e) => setAgreed(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-2 border-white/30 flex-shrink-0 appearance-none checked:bg-white checked:border-white relative after:content-['✓'] after:absolute after:inset-0 after:flex after:items-center after:justify-center after:text-[#1B4229] after:text-xs after:font-bold after:hidden checked:after:block"
+                  className="mt-0.5 h-4 w-4 rounded border-2 border-white/30 flex-shrink-0 appearance-none checked:bg-white checked:border-white relative after:content-['✓'] after:absolute after:inset-0 after:flex after:items-center after:justify-center after:text-[color:var(--ink)] after:text-xs after:font-bold after:hidden checked:after:block"
                 />
                 <span
                   style={{
@@ -189,7 +189,7 @@ export const FirstOrderPopup = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }
                 onClick={handleCopy}
                 className="rounded-md p-2 transition-colors"
                 style={{
-                  backgroundColor: "rgba(27, 66, 41, 0.6)",
+                  backgroundColor: "color-mix(in srgb, var(--ink) 60%, transparent)",
                   color: copied ? "#CDDB2D" : "hsl(45, 25%, 80%)",
                 }}
                 aria-label={t.copyAria}

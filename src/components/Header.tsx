@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "@/lib/router-stub";
 import navbarLogo from "@/assets/navbar-logo-latest.svg?url";
 import emblemLogo from "@/assets/attimo-nav-logo.svg?url";
@@ -53,12 +53,15 @@ interface HeaderProps {
   pageNavLayout?: "centered" | "leading";
   /** Site bar with the emblem centred: site links left, cart and region at the right. */
   siteNavLayout?: "default" | "centered";
+  /** Pages built on theme tokens (src/lib/theme.ts): show the light/dark switch. */
+  themeToggle?: boolean;
 }
 export const Header = ({
   onWaitlistClick: _onWaitlistClick,
   forceScrolled = false,
   forceTransparent: _forceTransparent = false,
   darkNav = false,
+  themeToggle = true,
   locale = DEFAULT_LOCALE,
   pageNav,
   pageNavLayout = "leading",
@@ -68,6 +71,9 @@ export const Header = ({
   // hero shows through; solid only when (a) the consuming page passes
   // forceScrolled (non-hero pages like blog/contact where transparent text
   // on cream would be unreadable) or (b) the Shop dropdown is open.
+  // The switch's state for assistive tech; the look follows <html data-theme> in CSS.
+  const [isDark, setIsDark] = useState(false);
+  useEffect(() => { setIsDark(document.documentElement.getAttribute("data-theme") === "dark"); }, []);
   const [shopOpen, setShopOpen] = useState(false);
   const [dropdownVisible, setDropdownVisible] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -97,7 +103,8 @@ export const Header = ({
   };
 
   const ink = darkNav && !solidBackground ? 'text-olive-dark' : 'text-white';
-  const inkHex = darkNav && !solidBackground ? '#1B4229' : '#FFFFFF';
+  // On a themed page the dark nav follows the page's text token.
+  const inkHex = darkNav && !solidBackground ? (themeToggle ? 'hsl(var(--olive-dark))' : '#1B4229') : '#FFFFFF';
   const linkCls = `${ink} hover:opacity-80 transition-opacity text-base md:text-lg font-medium whitespace-nowrap`;
   const linkStyle = { fontFamily: 'Space Grotesk, sans-serif' } as const;
   const centred = pageNav ? pageNavLayout === "centered" : siteNavLayout === "centered";
@@ -105,7 +112,13 @@ export const Header = ({
   // The pieces every layout is built from.
   const wordmark = (
     <Link to={localizeHref("/", locale)} aria-label="ATTIMO">
+      {themeToggle && darkNav && !solidBackground ? (
+        // Themed page: the wordmark drawn in the page's text colour (the oil's
+        // ink in light, cream in dark) through the logo as a mask.
+        <span role="img" aria-label="ATTIMO" className="block h-7 md:h-9 lg:h-11" style={{ aspectRatio: "825 / 162", backgroundColor: "hsl(var(--olive-dark))", WebkitMask: `url(${navbarLogo}) center / contain no-repeat`, mask: `url(${navbarLogo}) center / contain no-repeat` }} />
+      ) : (
       <img src={navbarLogo} alt="ATTIMO" width={825} height={162} className="h-7 md:h-9 lg:h-11 w-auto max-w-none" style={darkNav && !solidBackground ? { filter: 'brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1200%) hue-rotate(100deg) brightness(0.7)' } : undefined} />
+      )}
     </Link>
   );
   const emblem = (
@@ -130,6 +143,31 @@ export const Header = ({
     ));
   const utilities = (
     <div className="flex items-center gap-3 md:gap-5">
+      {themeToggle && (
+        // Light/dark switch, as on gillesdc.com: a track with a knob that
+        // shows the current theme (sun in light, moon in dark) and slides
+        // right in dark, where the track takes the page's print colour.
+        <button
+          type="button"
+          role="switch"
+          aria-checked={isDark}
+          className="theme-switch"
+          aria-label="Dark mode"
+          style={{ color: inkHex }}
+          onClick={() => {
+            const root = document.documentElement;
+            const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            setIsDark(next === "dark");
+            try { localStorage.setItem("attimo-theme", next); } catch { /* private mode: the switch still applies to this page */ }
+          }}
+        >
+          <span className="theme-switch-knob" aria-hidden="true">
+            <svg className="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></svg>
+            <svg className="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+          </span>
+        </button>
+      )}
       <CartDrawer darkIcon={darkNav && !solidBackground} locale={locale} />
       <CurrencySelector locale={locale} placement="down" triggerColor={inkHex} />
       <button

@@ -26,7 +26,12 @@ import { FormatSelector, type ProductFormat } from "@/components/FormatSelector"
 import { buildCoratina3LProduct, CORATINA_3L_VARIANT_ID, CORATINA_3L_IMAGE, CORATINA_3L_IMAGES, CORATINA_3L_HANDLE, CORATINA_3L_BOTTLE_EQUIVALENT } from "@/lib/coratina3L";
 import { NotifyMeForm } from "@/components/NotifyMeForm";
 import { StickyBuyBar } from "@/components/product/StickyBuyBar";
-import { PRODUCT_LOOKS } from "@/lib/oilColours";
+import { PRODUCT_LOOKS, pagePalette, type ProductLook } from "@/lib/oilColours";
+import { T, alpha, oilThemeCss } from "@/lib/theme";
+import { LabPanel } from "@/components/product/LabPanel";
+import { LabAnalysis, LabSection } from "@/components/product/LabAnalysis";
+import { LabSheet } from "@/components/product/LabSheet";
+import type { PdpLab } from "@/lib/certificates/pdpLab";
 import { sizedImage } from "@/lib/merchImages";
 import { YouMightAlsoLike } from "@/components/YouMightAlsoLike";
 import { BlogSection } from "@/components/BlogSection";
@@ -53,9 +58,17 @@ interface ProductPageProps {
   initialFormat?: ProductFormat;
   /** Prototype only: a stand-in product for an oil not yet in Shopify. */
   mockProduct?: ShopifyProduct;
+  /** Lab figures from a certificate on the Index standard (IOC Method 2); replaces the content file's lab numbers. */
+  lab?: PdpLab;
+  /** Prototype only: a later harvest's bottle, badge and harvest date over the season look. */
+  season?: Partial<ProductLook>;
+  /** Prototype only: the page in the Polyphenol Index's visual language. */
+  design?: "index" | "label" | "field" | "sheet";
+  /** Prototype only: the stock state shown when no ?state= is given. */
+  stockState?: string;
 }
 
-const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct }: ProductPageProps = {}) => {
+const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design, stockState }: ProductPageProps = {}) => {
   const params = useParams<{handle: string;}>();
   const handle = handleProp ?? params.handle;
   const t = getDict(locale).product;
@@ -100,10 +113,12 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   // Review aid, never on the production host: ?state=in-stock | low | sold-out |
   // all-out | box-out | unsupported forces that stock state so every state of
   // the page can be looked at on localhost and on Vercel previews.
-  const [forcedState, setForcedState] = useState<string | null>(null);
+  // A prototype page passes its stock state, so the server render already
+  // shows it and nothing waits on hydration.
+  const [forcedState, setForcedState] = useState<string | null>(stockState ?? null);
   useEffect(() => {
     if (/(^|\.)attimo-oil\.com$/.test(window.location.hostname)) return;
-    setForcedState(new URLSearchParams(window.location.search).get("state"));
+    setForcedState(new URLSearchParams(window.location.search).get("state") ?? stockState ?? null);
   }, []);
   const [countryCode, setCountryCode] = useState<string | null>(null);
   const [countryName, setCountryName] = useState<string | null>(null);
@@ -193,13 +208,40 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   }, [shopifyHandle, initialSellingPlans]);
 
   const product = mockProduct ?? products.find((p) => p.node.handle === shopifyHandle);
-  const content = getProductContent(handle, locale);
+  const baseContent = getProductContent(handle, locale);
+  // With certificate figures, every lab number on the page comes from them.
+  const content = lab
+    ? { ...baseContent, labTiles: lab.labTiles, labReportUrl: lab.labReportUrl, polyphenolValue: lab.polyphenolValue, labTrust: { ...baseContent.labTrust, values: lab.labTrustValues } }
+    : baseContent;
   // Season-2 look, for the pages that opt in (src/lib/oilColours.ts): the oil's
   // faded field and dark ink carry the page's coloured surfaces; its accent
   // (the label's vivid print colour) is the text on ink and fills the buttons.
-  const look = handle ? PRODUCT_LOOKS[handle] : undefined;
-  const accent = look ? look.accent : content.buttonColor;
-  const formTone = look ? { bg: look.field, text: look.ink, muted: `${look.ink}cc`, buttonBg: look.ink, buttonText: look.accent } : undefined;
+  const baseLook = handle ? PRODUCT_LOOKS[handle] : undefined;
+  // A harvest prototype overrides the season look: its bottle, badge and harvest date.
+  const look0 = baseLook && season ? { ...baseLook, ...season } : baseLook;
+  // Themed page (sheet design): every colour is a token (src/lib/theme.ts) set
+  // per oil for light and dark, so one render serves both modes. The look's
+  // field / ink / accent become the stage, the fill and the text on the fill.
+  const th = design === "sheet" && !!look0 && !!lab;
+  const look = th && look0 ? { ...look0, field: T.stage, ink: T.fill, accent: T.onFill } : look0;
+  const accent = th ? T.accent : look ? look.accent : content.buttonColor;
+  // Redesign prototype, light (v2): cream base and three colours from the
+  // label: the field (sage for Coratina: bottle stage, lab sheet, origin
+  // region), the ink (value-prop tiles, lab section, comparison column) and
+  // the accent (add to cart, titles on ink).
+  const pal = (design === "index" || design === "field") && look ? pagePalette(look) : null;
+  // Field design (v4): v2 below the hero; the hero is the field end to end.
+  const fp = design === "field" && pal && lab ? pal : null;
+  const ix = !!pal && !!lab;
+  // Label design (v3): the hero is the label itself (ink ground, print-colour
+  // type, the bottle in a field-coloured arch); the figures get their own band
+  // in the print colour; the rest alternates field, cream and ink.
+  const lp = design === "label" && look && lab ? { ...pagePalette(look), compInk: look.ink } : null;
+  // Sheet design (v5): v1's colours throughout; the lab figures as one ruled
+  // sheet on v1's tile wash (the field at 40%), bars against each reference.
+  const sp = th && look0 ? { ...pagePalette(look0), ink: T.text, accent: T.accent, field: T.band, cream: T.surface } : null;
+  const sheetBg = th ? T.surface : look ? `${look.field}66` : undefined;
+  const formTone = th ? { bg: T.surface, text: T.text, muted: alpha(T.text, "cc"), buttonBg: T.fill, buttonText: T.onFill } : fp ? { bg: fp.cream, text: fp.ink, muted: `${fp.ink}cc`, buttonBg: fp.ink, buttonText: fp.accent } : lp ? { bg: lp.field, text: lp.ink, muted: `${lp.ink}cc`, buttonBg: lp.ink, buttonText: lp.accent } : pal ? { bg: pal.ink, text: pal.cream, muted: `${pal.cream}cc`, buttonBg: pal.accent, buttonText: pal.ink } : look ? { bg: look.field, text: look.ink, muted: `${look.ink}cc`, buttonBg: look.ink, buttonText: look.accent } : undefined;
   const mainVariantId = product?.node.variants.edges[0]?.node.id;
 
   // Fetch live stock for the "Last bottles" low-stock badge.
@@ -272,7 +314,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
       picual: { title: "Attimo Picual Extra Virgin Olive Oil | 675mg/kg Polyphenols", description: "Single-variety Picual extra virgin olive oil from Andalusia. Early harvest, cold-pressed. 675mg/kg polyphenols — lab tested. 500ml.", image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Picual-v21.png?v=1773401549" }
     };
     const og = handle ? ogMap[handle] : undefined;
-    if (!og) return;
+    // Certificate figures: the server-rendered tags already carry them.
+    if (!og || lab) return;
     const titleEl = document.querySelector('meta[property="og:title"]');
     const descEl = document.querySelector('meta[property="og:description"]');
     const imgEl = document.querySelector('meta[property="og:image"]');
@@ -376,8 +419,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
   if (loading) {
     return (
-      <div className="min-h-screen" style={{ backgroundColor: '#FFFAEA' }}>
-        <Header onWaitlistClick={() => {}} forceScrolled locale={locale} />
+      <div className="min-h-screen" style={{ backgroundColor: 'var(--page)' }}>
+      <Header onWaitlistClick={() => {}} forceScrolled themeToggle={th} locale={locale} />
         <div className="flex items-center justify-center min-h-[60vh]">
           <p className="text-olive-medium">{t.loading}</p>
         </div>
@@ -387,8 +430,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
   if (!product) {
     return (
-      <div className="min-h-screen" style={{ backgroundColor: '#FFFAEA' }}>
-        <Header onWaitlistClick={() => {}} forceScrolled locale={locale} />
+      <div className="min-h-screen" style={{ backgroundColor: 'var(--page)' }}>
+        <Header onWaitlistClick={() => {}} forceScrolled themeToggle={th} locale={locale} />
         <div className="flex items-center justify-center min-h-[60vh]">
           <p className="text-olive-medium">{t.notFound}</p>
         </div>
@@ -486,8 +529,53 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   const buyTotal = buyQty * (isBox ? boxPrice : activePrice) * (1 - buyDiscount);
 
   return (
-    <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: "#FFFAEA" }}>
-      <Header onWaitlistClick={() => {}} forceTransparent darkNav locale={locale} />
+    <div className={`relative min-h-screen flex flex-col${lp ? " pdp-label" : ""}${fp ? " pdp-field" : ""}${th ? " pdp-theme" : " theme-off"}`} style={{ backgroundColor: th ? T.page : "#FFFAEA" }}>
+      {/* Label design: the buy column on the label's ink. Unselected options
+          are outlined, the selected one takes the field (as the lab sheet), add to cart is the only
+          print-colour fill; header links turn cream over the ink column. */}
+      {lp && <style dangerouslySetInnerHTML={{ __html: [
+        `.pdp-label .product-hero{background:${lp.ink}}`,
+        `.pdp-label .product-hero .text-olive-dark{color:${lp.cream}!important}`,
+        `.pdp-label .product-hero .text-olive-medium{color:${lp.cream}b3!important}`,
+        `.pdp-label .product-hero .text-olive-light,.pdp-label .product-hero [class*="text-olive-medium/"]{color:${lp.cream}80!important}`,
+        `.pdp-label .product-hero [class*="border-olive"]{border-color:${lp.cream}26!important}`,
+        `.pdp-label .product-hero [class*="decoration-olive"]{text-decoration-color:${lp.cream}59!important}`,
+        `.pdp-label .product-hero h1{color:${lp.accent}!important}`,
+        `.pdp-label .product-hero svg.text-olive-dark,.pdp-label .product-hero .text-olive-dark svg{color:${lp.accent}!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2{background:transparent!important;border-color:${lp.cream}2e!important;color:${lp.cream}!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2:hover{border-color:${lp.cream}66!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"]{background:${lp.field}!important;border-color:${lp.field}!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] *{color:${lp.ink}!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="text-olive-medium"],.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="opacity"]{color:${lp.ink}b3!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] .border-cream,.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="border-cream"]{border-color:${lp.ink}!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] .bg-cream,.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="bg-cream"]{background-color:${lp.ink}!important}`,
+        `.pdp-label .product-hero #pdp-add-to-cart{background:${lp.accent}!important;border-radius:12px}`,
+        `.pdp-label .product-hero #pdp-add-to-cart,.pdp-label .product-hero #pdp-add-to-cart *{color:${lp.ink}!important}`,
+        `.pdp-label .product-hero [class*="bg-white"]{background-color:transparent!important}`,
+        `.pdp-label .product-hero span.bg-olive-dark{background:${lp.accent}!important;color:${lp.ink}!important}`,
+        `@media (min-width:1024px){.pdp-label header .text-olive-dark,.pdp-label header nav a,.pdp-label header button{color:${lp.cream}!important}}`,
+      ].join("") }} />}
+      {/* Field design: the hero on the oil's field end to end. Options sit on a
+          light wash of cream, the selected one is cream with an ink edge, add to
+          cart is ink with the print colour, the lab sheet is cream. */}
+      {fp && <style dangerouslySetInnerHTML={{ __html: [
+        `.pdp-field .product-hero{background:${fp.field}}`,
+        `.pdp-field .product-hero .text-olive-medium,.pdp-field .product-hero [class*="text-olive-medium/"]{color:${fp.ink}d9!important}`,
+        `.pdp-field .product-hero .text-olive-light{color:${fp.ink}bf!important}`,
+        `.pdp-field .product-hero .text-olive-dark{color:${fp.ink}!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2{background:${fp.cream}59!important;border-color:${fp.ink}26!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2:hover{border-color:${fp.ink}66!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"]{background:${fp.cream}!important;border-color:${fp.ink}!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] *{color:${fp.ink}!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="text-olive-medium"]{color:${fp.ink}b3!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] .border-cream,.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="border-cream"]{border-color:${fp.ink}!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] .bg-cream,.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="bg-cream"]{background-color:${fp.ink}!important}`,
+        `.pdp-field .product-hero #pdp-add-to-cart{background:${fp.ink}!important;border-radius:12px}`,
+        `.pdp-field .product-hero #pdp-add-to-cart,.pdp-field .product-hero #pdp-add-to-cart *{color:${fp.accent}!important}`,
+        `.pdp-field .product-hero [class*="bg-white"]:not(button){background-color:${fp.cream}59!important}`,
+      ].join("") }} />}
+      {th && look0 && <style dangerouslySetInnerHTML={{ __html: oilThemeCss(look0) }} />}
+      <Header onWaitlistClick={() => {}} forceTransparent darkNav themeToggle={th} locale={locale} />
       
       {/* Product Hero Section */}
       <section className="product-hero lg:pt-0">
@@ -545,7 +633,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
             {/* Season-2 look: selected states take the oil's ink, and what sits on
                 the ink takes its accent. Injected as raw HTML: React escapes
                 quotes in <style> text on the server, which breaks hydration. */}
-            {look && <style dangerouslySetInnerHTML={{ __html: `.look-ink .bg-olive-dark{background-color:${look.ink}!important}.look-ink .border-olive-dark{border-color:${look.ink}!important}.look-ink .bg-olive-dark.text-cream,.look-ink .bg-olive-dark .text-cream{color:${look.accent}!important}.look-ink .bg-olive-dark [class*="text-cream/"]{color:${look.accent}cc!important}.look-ink .bg-olive-dark .border-cream{border-color:${look.accent}!important}.look-ink .bg-olive-dark .bg-cream{background-color:${look.accent}!important}` }} />}
+            {look && <style dangerouslySetInnerHTML={{ __html: `.look-ink .bg-olive-dark{background-color:${look.ink}!important}.look-ink .border-olive-dark{border-color:${look.ink}!important}.look-ink .bg-olive-dark.text-cream,.look-ink .bg-olive-dark .text-cream{color:${look.accent}!important}.look-ink .bg-olive-dark [class*="text-cream/"]{color:${th ? look.accent : alpha(look.accent, "cc")}!important}.look-ink .bg-olive-dark .border-cream{border-color:${look.accent}!important}.look-ink .bg-olive-dark .bg-cream{background-color:${look.accent}!important}` }} />}
             <div className={`${look ? "look-ink " : ""}px-6 md:px-10 lg:px-12 pt-8 md:pt-6 lg:pt-[4.55rem] pb-8 md:pb-12 space-y-4 lg:space-y-5`}>
               
               {/* Harvest Badge + Title Block */}
@@ -638,6 +726,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                           pricePerUnit={activePrice}
                           onAddToCart={handleAddToCart}
                           buttonColor={content.buttonColor}
+                          pill={th ? { bg: T.accent, text: T.onAccent } : undefined}
                           freeShippingThreshold={freeShippingThreshold}
                           variantId={forcedState ? undefined : product.node.variants.edges[0]?.node.id}
                           locale={locale} />
@@ -758,6 +847,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </>
                 )}
 
+              {sp && lab ? <LabSheet lab={lab} p={sp} bg={sheetBg} /> : lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : fp ? <LabSheet lab={lab!} p={fp} /> : ix && lab && pal ? <LabSheet lab={lab} p={pal} bg={pal.field} /> : (<>
               {/* Lab Values — minimal cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {content.labTiles.map((tile) =>
@@ -782,9 +872,9 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                             align="start"
                             className="p-4 normal-case tracking-normal"
                             style={{
-                              backgroundColor: '#FFFAEA',
-                              color: '#1B4229',
-                              borderColor: 'rgba(27, 66, 41, 0.2)',
+                              backgroundColor: 'var(--page)',
+                              color: 'var(--ink)',
+                              borderColor: 'color-mix(in srgb, var(--ink) 20%, transparent)',
                               maxWidth: '300px',
                             }}
                             onPointerDownOutside={(e) => e.preventDefault()}
@@ -814,6 +904,16 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </div>
               )}
               </div>
+              </>)}
+
+              {/* The oil's place on the Polyphenol Index, one line. */}
+              {lab?.index && (
+                <a href={lab.index.href} className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-olive-dark hover:text-olive-medium transition-colors" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.9rem, 1.05vw, 1.063rem)' }}>
+                  <span className="text-olive-medium">Polyphenol Index</span>
+                  <span className="font-bold" style={{ fontSize: '1.2em' }}>{lab.index.score}<span className="font-normal text-olive-medium" style={{ fontSize: '.75em' }}>/100</span></span>
+                  <span className="underline underline-offset-4 decoration-olive-dark/30">Rank {lab.index.rank} of {lab.index.of} in the {lab.index.harvest} harvest</span>
+                </a>
+              )}
 
               {/* Lab Report Link */}
               <div className="flex flex-col md:flex-row md:flex-wrap md:items-center gap-2 md:gap-x-6 md:gap-y-2 [&>a]:whitespace-nowrap">
@@ -867,8 +967,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
       </section>
 
       {/* Content sections below product hero */}
-      <ProductOriginStory content={content.originStory} tileBackground={look ? look.field : content.tileBackground} tileAccent={look ? look.ink : content.tileAccent} headlineMaxWidth={handle === 'nocellara' || handle === 'picual' ? '70.35rem' : undefined} />
-      <Testimonials headingColor={content.buttonColor || "#B3E58C"} locale={locale} />
+      <ProductOriginStory content={content.originStory} tileBackground={(lp ?? pal) ? (lp ?? pal)!.ink : look ? look.field : content.tileBackground} tileAccent={(lp ?? pal) ? (lp ?? pal)!.accent : look ? look.ink : content.tileAccent} textColor={(lp ?? pal) ? (lp ?? pal)!.cream : undefined} headlineMaxWidth={handle === 'nocellara' || handle === 'picual' ? '70.35rem' : undefined} />
+      <Testimonials headingColor={th ? T.accent : content.buttonColor || "#B3E58C"} bg={th ? T.reviewBand : undefined} cardBg={th ? T.reviewCard : undefined} locale={locale} />
       <ProductOriginRegion
         backgroundColor={look ? look.field : content.tileBackground}
         headingColor={look ? look.ink : content.tileAccent}
@@ -885,12 +985,13 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         markerStyle={content.originRegion?.markerStyle}
         locale={locale} />
       
-      <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} />
-      {content.polyphenolValue > 0 && <OilComparison columnHeading={content.polyphenolLabel} polyphenolDisplay={`${content.polyphenolValue} mg/kg`} locale={locale} />}
-      <FAQ handle={handle} locale={locale} />
-      <YouMightAlsoLike currentHandle={handle} accentColor={content.buttonColor} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />
+      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabSection lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} sheet={sp && lab ? <LabSheet lab={lab} p={sp} quality size="lg" bg={sheetBg} /> : undefined} iconColor={sp?.ink} />}
+      {sp && lab && <OilComparison ink={sp.ink} tone={{ column: T.column, text: T.accent, mark: T.accent, markIcon: T.column }} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab.polyphenolDisplay} note={`${content.polyphenolLabel} polyphenols measured by ${lab.analysis.method}.`} locale={locale} />}
+      {!sp && content.polyphenolValue > 0 && <OilComparison tone={(lp ?? pal) ? { column: (lp ?? pal)!.ink, text: (lp ?? pal)!.cream, mark: (lp ?? pal)!.accent, markIcon: (lp ?? pal)!.ink } : undefined} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
+      <FAQ handle={handle} locale={locale} ink={sp?.ink} itemBg={th ? T.faqItem : undefined} />
+      <YouMightAlsoLike currentHandle={handle} accentColor={content.buttonColor} ink={sp?.ink} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />
 
-      <BlogSection initialPosts={initialBlogPosts} locale={locale} mobileCarousel />
+      <BlogSection initialPosts={initialBlogPosts} locale={locale} mobileCarousel ink={sp?.ink} bg={th ? T.blogBg : undefined} button={th ? { bg: T.blogBtn, text: T.blogBtnText } : undefined} solidText={th} />
 
       <Footer locale={locale} />
       {/* Phones and tablets: buy bar while the add-to-cart button is out of view. */}

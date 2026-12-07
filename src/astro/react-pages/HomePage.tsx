@@ -55,8 +55,8 @@ function HomePageInner({ initialPosts, labNumbers, badgeNumbers, locale = DEFAUL
     : undefined;
 
   return (
-    <div className="relative min-h-screen" data-build="20260611" style={{ backgroundColor: "#FFFAEA" }}>
-      <Header onWaitlistClick={() => setIsWaitlistOpen(true)} locale={locale} />
+    <div className="relative min-h-screen theme-scope" data-build="20260611" style={{ backgroundColor: "var(--page)" }}>
+      <Header onWaitlistClick={() => setIsWaitlistOpen(true)} themeToggle locale={locale} />
       <Hero onWaitlistClick={() => setIsWaitlistOpen(true)} locale={locale} />
       <NextHarvest locale={locale} />
       <OilProductWidgets
