@@ -4,7 +4,10 @@
 // renamed, in stock) feeds the page; copy is productContentMap["peranzana"]
 // (placeholder); price in src/lib/oilColours.ts. The 26/27 results are not in
 // yet: the figures below are the 25/26 Peranzana Bio report (Chemiservice,
-// Monopoli, 2533286, 22 November 2025), as printed. That report gives no
+// Monopoli, 2533286, 22 November 2025), as printed. All three polyphenol
+// figures are the report's method 26-C (COI/T.20/Doc. No 29, IOC Method 2):
+// oleocanthal = p-HPEA-EDA 88, oleacein = 3,4-DHPEA-EDA 161. The report's
+// OLEOCANTALE 163 / OLEACINA 235 lines are internal method 13056-CH-1, not IOC. That report gives no
 // health-claim figure, so the hydroxytyrosol cell is left out. Not indexed.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
@@ -49,8 +52,8 @@ const lab: PdpLab = {
     pdf: "",
     compounds: [
       { key: "total", label: "Total polyphenols", value: 526, display: "526", unit: "mg/kg", ref: 150, refLabel: "Supermarket average ~150", refShort: "Supermarket ~150", description: "Every phenolic compound in the oil." },
-      { key: "oleocanthal", label: "Oleocanthal", value: 163, display: "163", unit: "mg/kg", ref: 45, refLabel: "Supermarket average ~45", refShort: "Supermarket ~45", description: "The compound behind the peppery catch at the back of the throat." },
-      { key: "oleacein", label: "Oleacein", value: 235, display: "235", unit: "mg/kg", ref: 20, refLabel: "Supermarket average ~20", refShort: "Supermarket ~20", description: "Oleocanthal's close relative, built on hydroxytyrosol." },
+      { key: "oleocanthal", label: "Oleocanthal", value: 88, display: "88", unit: "mg/kg", ref: 45, refLabel: "Supermarket average ~45", refShort: "Supermarket ~45", description: "The compound behind the peppery catch at the back of the throat." },
+      { key: "oleacein", label: "Oleacein", value: 161, display: "161", unit: "mg/kg", ref: 20, refLabel: "Supermarket average ~20", refShort: "Supermarket ~20", description: "Oleocanthal's close relative, built on hydroxytyrosol." },
     ],
     quality: [
       { key: "free_acidity", label: "Free acidity", value: 0.27, display: "0.27", unit: "%", max: 0.8, maxDisplay: "0.80", description: "Free fatty acids, as oleic acid. Rises when olives are damaged or wait before pressing." },
