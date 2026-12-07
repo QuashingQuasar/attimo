@@ -56,12 +56,15 @@ export function oilThemeCss(look: ProductLook): string {
     text: look.ink, accent: look.accent, "on-accent": look.ink, fill: look.ink, "on-fill": look.accent,
     column: look.ink, "blog-bg": look.accent, "blog-btn": look.ink, "blog-btn-text": look.accent,
     "review-band": look.ink, "review-card": "#FFFFFF", "faq-item": "#FFFFFF",
+    // The announcement bar above the header: the label itself, ink with the print colour.
+    "bar-bg": look.ink, "bar-text": look.accent,
   };
   const dark: Record<string, string> = {
     page: d.bg, surface: d.surface, stage: d.surface, band: look.field,
     text: d.text, accent: look.accent, "on-accent": d.bg, fill: look.accent, "on-fill": d.bg,
     column: d.surface, "blog-bg": d.surface, "blog-btn": look.accent, "blog-btn-text": d.bg,
     "review-band": d.surface, "review-card": d.bg, "faq-item": d.surface, "faq-border": "rgba(255, 250, 234, 0.1)",
+    "bar-bg": d.surface, "bar-text": look.accent,
   };
   const vars = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(";");
   const tw = (text: string, page: string, cream?: string) =>
