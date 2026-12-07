@@ -206,6 +206,8 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
 interface FAQProps {
   /** Text and border colour (default brand green): the label's ink on an oil's page. */
   ink?: string;
+  /** Accordion item background (default white). */
+  itemBg?: string;
   handle?: string;
   locale?: Locale;
   /**
@@ -226,7 +228,7 @@ interface FAQProps {
   jsonLd?: boolean;
 }
 
-export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFontFamily, jsonLd = true, ink = "#1B4229" }: FAQProps) => {
+export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFontFamily, jsonLd = true, ink = "#1B4229", itemBg = "white" }: FAQProps) => {
   const t = getDict(locale).faq;
   const methodsHref =
     METHODS_SLUGS[locale.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
@@ -269,7 +271,7 @@ export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFo
 
         <Accordion type="single" collapsible className="space-y-4">
           {faqs.map((faq, index) => (
-            <AccordionItem key={index} value={`item-${index}`} className="border rounded-2xl px-6 overflow-hidden" style={{ borderColor: ink, backgroundColor: "white" }}>
+            <AccordionItem key={index} value={`item-${index}`} className="border rounded-2xl px-6 overflow-hidden" style={{ borderColor: ink, backgroundColor: itemBg }}>
               <AccordionTrigger className="text-left font-medium py-6 hover:no-underline" style={{ color: ink, fontSize: "clamp(1rem, 1.3vw, 1.5rem)" }}>
                 {faq.question}
               </AccordionTrigger>

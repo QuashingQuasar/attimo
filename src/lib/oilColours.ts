@@ -89,3 +89,13 @@ export function pagePalette(look: ProductLook): PagePalette {
     compInk: fromHsl(ch, Math.min(0.32, s * 2.2), 0.3),
   };
 }
+
+// Dark mode of a product page (prototype v6), from the same label colours:
+//   bg       the ink deepened toward black: the page
+//   surface  bg lifted a step toward the field: cards, tiles, the bottle stage
+// Text is cream; the accent keeps its role (buttons, figures, marks).
+export interface DarkTones { bg: string; surface: string; text: string }
+export function darkTones(look: OilColours): DarkTones {
+  const bg = mix(look.ink, "#000000", 0.45);
+  return { bg, surface: mix(bg, look.field, 0.1), text: "#FFFAEA" };
+}

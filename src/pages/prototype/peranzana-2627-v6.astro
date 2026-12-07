@@ -1,0 +1,80 @@
+---
+// v6: the v5 page in dark mode (darkTones in src/lib/oilColours.ts).
+// Prototype v5 for Peranzana: v1's design in Peranzana's colours with the lab
+// sheet. Peranzana is not in Shopify: a stand-in product (Nocellara's record,
+// renamed, in stock) feeds the page; copy is productContentMap["peranzana"]
+// (placeholder); price in src/lib/oilColours.ts. The 26/27 results are not in
+// yet: the figures below are the 25/26 Peranzana Bio report (Chemiservice,
+// Monopoli, 2533286, 22 November 2025), as printed. All three polyphenol
+// figures are the report's method 26-C (COI/T.20/Doc. No 29, IOC Method 2):
+// oleocanthal = p-HPEA-EDA 88, oleacein = 3,4-DHPEA-EDA 161. The report's
+// OLEOCANTALE 163 / OLEACINA 235 lines are internal method 13056-CH-1, not IOC. That report gives no
+// health-claim figure: the hydroxytyrosol cell is a placeholder until 26/27. Not indexed.
+import { OIL_COLOURS, PRODUCT_LOOKS, darkTones } from "@/lib/oilColours";
+import BaseLayout from "@astro/layouts/BaseLayout.astro";
+import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
+import { fetchProducts } from "@/lib/shopify";
+import { sanityClient } from "@/lib/sanity";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import peranzanaCutout from "@/assets/bottle-2627-peranzana.webp?url";
+import type { PdpLab } from "@/lib/certificates/pdpLab";
+
+const locale = DEFAULT_LOCALE;
+const [allProducts, blogPosts] = await Promise.all([
+  fetchProducts(50).catch(() => []),
+  sanityClient.fetch(`*[_type == "post" && coalesce(language, "en") == "en"] | order(publishedAt desc)[0..2] { _id, title, slug, publishedAt, excerpt, coverImage }`).catch(() => []),
+]);
+const base = allProducts.find((p) => p.node.handle === "nocellara");
+const mockProduct = base ? {
+  node: {
+    ...base.node,
+    id: "prototype-peranzana",
+    handle: "peranzana",
+    title: "ATTIMO Extra Virgin Olive Oil Peranzana 500ml",
+    images: { edges: [{ node: { url: peranzanaCutout, altText: "ATTIMO Peranzana 26/27" } }] },
+    variants: { edges: base.node.variants.edges.map((v) => ({ node: { ...v.node, id: "prototype-peranzana-variant", availableForSale: true } })) },
+  },
+} : undefined;
+
+const lab: PdpLab = {
+  certId: "peranzana-2526-stand-in",
+  harvest: "25/26",
+  labReportUrl: "/certificates",
+  polyphenolValue: 526,
+  polyphenolDisplay: "526 mg/kg",
+  headline: "526 mg/kg polyphenols on IOC Method 2",
+  labTiles: [],
+  labTrustValues: [],
+  index: null,
+  analysis: {
+    lab: "Chemiservice, Monopoli",
+    reportDate: "22 November 2025",
+    method: "IOC Method 2",
+    reportUrl: "/certificates",
+    pdf: "",
+    compounds: [
+      { key: "total", label: "Total polyphenols", value: 526, display: "526", unit: "mg/kg", ref: 150, refLabel: "Supermarket average ~150", refShort: "Supermarket ~150", description: "Every phenolic compound in the oil." },
+      { key: "oleocanthal", label: "Oleocanthal", value: 88, display: "88", unit: "mg/kg", ref: 45, refLabel: "Supermarket average ~45", refShort: "Supermarket ~45", description: "The compound behind the peppery catch at the back of the throat." },
+      { key: "oleacein", label: "Oleacein", value: 161, display: "161", unit: "mg/kg", ref: 20, refLabel: "Supermarket average ~20", refShort: "Supermarket ~20", description: "Oleocanthal's close relative, built on hydroxytyrosol." },
+      { key: "hydroxytyrosol", label: "Hydroxytyrosol and derivatives", value: 0, display: "—", unit: "mg/kg", ref: 250, refLabel: "EU health claim level 250", refShort: "EU level 250", description: "The compounds the EU health claim for olive oil counts.", pending: true },
+    ],
+    quality: [
+      { key: "free_acidity", label: "Free acidity", value: 0.27, display: "0.27", unit: "%", max: 0.8, maxDisplay: "0.80", description: "Free fatty acids, as oleic acid. Rises when olives are damaged or wait before pressing." },
+      { key: "peroxide_value", label: "Peroxides", value: 7.2, display: "7.2", unit: "meq O₂/kg", max: 20, maxDisplay: "20.0", description: "The first products of oxidation in the oil." },
+      { key: "k232", label: "K232", value: 1.86, display: "1.86", unit: "", max: 2.5, maxDisplay: "2.50", description: "Ultraviolet absorbance from early oxidation products." },
+      { key: "k268_or_k270", label: "K268", value: 0.138, display: "0.138", unit: "", max: 0.22, maxDisplay: "0.22", description: "Ultraviolet absorbance from later oxidation products." },
+    ],
+  },
+};
+---
+
+<BaseLayout
+  title="Peranzana d'Italia (prototype) | ATTIMO"
+  description="Design prototype of the Peranzana product page."
+  canonical="https://attimo-oil.com/prototype/peranzana-2627-v6"
+  bodyStyle={`background-color: ${darkTones(PRODUCT_LOOKS["peranzana"] ?? OIL_COLOURS.peranzana).bg};`}
+  htmlLang="en"
+  noIndex={true}
+>
+  <ProductPageWrapper handle="peranzana" initialProducts={allProducts} initialBlogPosts={blogPosts} locale={locale} mockProduct={mockProduct} lab={lab} stockState="in-stock" design="sheet" mode="dark" client:load />
+</BaseLayout>
