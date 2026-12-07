@@ -46,8 +46,8 @@ export const T = {
  * stages, the ink for text and fills, the accent for actions. Dark (v6): the
  * ink deepened as the page, a surface lifted toward the field, cream text,
  * the accent for fills and actions. Tailwind's olive and cream colours are
- * re-pointed inside .pdp-theme only (light: its sections; dark: the header
- * too), so the cart drawer and other portals keep the brand colours.
+ * re-pointed inside .pdp-theme only, header included, so the cart drawer
+ * and other portals keep the brand colours.
  */
 export function oilThemeCss(look: ProductLook): string {
   const d = darkTones(look);
@@ -74,8 +74,8 @@ export function oilThemeCss(look: ProductLook): string {
   return [
     `:root{${vars(light)}}`,
     `${D}{${vars(dark)};color-scheme:dark}`,
-    // Light: the sections take the oil's ink; the header keeps the brand green.
-    `.pdp-theme>section{${tw(look.ink, CREAM)}}`,
+    // Light: the whole page in the oil's ink, header included.
+    `.pdp-theme{${tw(look.ink, CREAM)}}`,
     `${D} .pdp-theme,${D} .pdp-theme>section{${tw(d.text, d.bg, d.bg)}}`,
     `${D} body{background-color:var(--page)!important}`,
     // Sections that paint cream inline follow the page; white option cards the surface.

@@ -109,7 +109,13 @@ export const Header = ({
   // The pieces every layout is built from.
   const wordmark = (
     <Link to={localizeHref("/", locale)} aria-label="ATTIMO">
+      {themeToggle && darkNav && !solidBackground ? (
+        // Themed page: the wordmark drawn in the page's text colour (the oil's
+        // ink in light, cream in dark) through the logo as a mask.
+        <span role="img" aria-label="ATTIMO" className="block h-7 md:h-9 lg:h-11" style={{ aspectRatio: "825 / 162", backgroundColor: "hsl(var(--olive-dark))", WebkitMask: `url(${navbarLogo}) center / contain no-repeat`, mask: `url(${navbarLogo}) center / contain no-repeat` }} />
+      ) : (
       <img src={navbarLogo} alt="ATTIMO" width={825} height={162} className="h-7 md:h-9 lg:h-11 w-auto max-w-none" style={darkNav && !solidBackground ? { filter: 'brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1200%) hue-rotate(100deg) brightness(0.7)' } : undefined} />
+      )}
     </Link>
   );
   const emblem = (
