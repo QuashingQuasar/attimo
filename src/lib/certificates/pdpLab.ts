@@ -102,7 +102,8 @@ export async function buildPdpLab(certId: string): Promise<PdpLab> {
   const analysis: PdpAnalysis = {
     lab: `${cert.lab_name.replace(/ S\.r\.l\.$/, "")}, ${cert.lab_city}`,
     reportDate: rd,
-    method: total?.measured ? "IOC Method 2" : "IOC Method 2, estimated",
+    // No Index figure: the certificate's own method (e.g. Folin-Ciocalteu).
+    method: total ? (total.measured ? "IOC Method 2" : "IOC Method 2, estimated") : c.method.name,
     reportUrl: certificatePath(c.id),
     pdf: cert.pdf,
     compounds,
