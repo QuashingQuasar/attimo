@@ -445,7 +445,7 @@ productContentMap["peranzana"] = {
   },
   originStory: {
     headline:
-      "Peranzana is an olive from the north of Puglia. It presses a light, very fruity oil, the gentle counterpart to our Coratina.",
+      "Peranzana grows around San Severo, in the north of Puglia, where it is also called Provenzale: the olive is said to have come from Provence. It presses a light, fruity oil with notes of white fruit and toasted almond.",
     quickRef: [
       { label: "VARIETY", value: "100% Peranzana" },
       { label: "ORIGIN", value: "Puglia, Italy" },
@@ -454,7 +454,7 @@ productContentMap["peranzana"] = {
       { label: "STORE", value: "away from light and heat" },
     ],
     features: [
-      { title: "Gentle & Fruity", description: "Light and very fruity. The mild oil of our three, for anyone who finds Coratina too bold.", icon: "/icons/mortar.svg" },
+      { title: "Gentle & Fruity", description: "Notes of white fruit, crisp lettuce and toasted almond, with a soft, peppery finish.", icon: "/icons/mortar.svg" },
       { title: "Early Harvest", description: "Harvested early when the olives are highest in polyphenols that boost flavour and health benefits.", icon: "/icons/basket-2.svg" },
       { title: "100% Peranzana", description: "An olive variety native to the north of Puglia, around Foggia.", icon: "/icons/branch-2.svg" },
       { title: "Cold Pressed", description: "Pressed within hours of harvest at low temperatures to preserve every drop of flavour and nutrition.", icon: "/icons/olive.svg" },
