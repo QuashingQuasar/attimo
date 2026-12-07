@@ -51,3 +51,38 @@ export const PRODUCT_LOOKS: Record<string, ProductLook> = {
   // saturation. The ink is the label's dark green.
   nocellara: { field: "#E1D2B7", ink: "#152E1F", accent: "#ECA948", cutout: nocellaraCutout },
 };
+
+// The full palette of a product page, derived from the label's two colours
+// (ink and accent) and the field, so every variety gets its own page:
+//   tint     the accent washed into cream: a fresh surface for figures
+//   comp     the field's complementary hue, soft: the contrast surface
+//   compInk  the same hue, deep: text and marks on the contrast surface
+export interface PagePalette extends ProductLook { cream: string; tint: string; comp: string; compInk: string }
+
+const hex2rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const rgb2hex = (r: number[]) => "#" + r.map((x) => Math.round(Math.max(0, Math.min(1, x)) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+const mix = (a: string, b: string, t: number) => { const x = hex2rgb(a), y = hex2rgb(b); return rgb2hex(x.map((v, i) => v * (1 - t) + y[i] * t)); };
+function toHsl([r, g, b]: number[]) {
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  if (!d) return [0, 0, l];
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  const h = max === r ? ((g - b) / d + (g < b ? 6 : 0)) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h / 6, s, l];
+}
+function fromHsl(h: number, s: number, l: number) {
+  const f = (n: number) => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+  return rgb2hex([f(0), f(8), f(4)]);
+}
+
+export function pagePalette(look: ProductLook): PagePalette {
+  const cream = "#FFFAEA";
+  const [h, s] = toHsl(hex2rgb(look.field));
+  const ch = (h + 0.5) % 1;
+  return {
+    ...look,
+    cream,
+    tint: mix(look.accent, cream, 0.7),
+    comp: fromHsl(ch, Math.min(0.22, s * 1.6), 0.79),
+    compInk: fromHsl(ch, Math.min(0.32, s * 2.2), 0.3),
+  };
+}
