@@ -66,12 +66,12 @@ export function MethodLine({ lab, p, dark = false }: { lab: PdpLab; p: PagePalet
 }
 
 /** Hero tiles: the four polyphenol figures. */
-export function LabPanel({ lab, p, dark = false }: { lab: PdpLab; p: PagePalette; dark?: boolean }) {
+export function LabPanel({ lab, p, dark = false, tileBg }: { lab: PdpLab; p: PagePalette; dark?: boolean; tileBg?: string }) {
   return (
     <div className="space-y-3">
       <MethodLine lab={lab} p={p} dark={dark} />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-        {lab.analysis.compounds.map((c) => <CompoundTile key={c.key} c={c} p={p} bg={dark ? `${p.cream}10` : p.tint} dark={dark} />)}
+        {lab.analysis.compounds.map((c) => <CompoundTile key={c.key} c={c} p={p} bg={tileBg ?? (dark ? `${p.cream}10` : p.tint)} dark={dark && !tileBg} />)}
       </div>
     </div>
   );
