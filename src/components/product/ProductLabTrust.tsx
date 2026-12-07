@@ -12,9 +12,11 @@ interface ProductLabTrustProps {
   locale?: Locale;
   /** Tile background; defaults to the neutral green-grey wash. */
   tileColor?: string;
+  /** Replaces the value tiles (prototype: the figures as one ruled lab sheet). */
+  sheet?: React.ReactNode;
 }
 
-export const ProductLabTrust = ({ content, labReportUrl, locale = DEFAULT_LOCALE, tileColor }: ProductLabTrustProps) => {
+export const ProductLabTrust = ({ content, labReportUrl, locale = DEFAULT_LOCALE, tileColor, sheet }: ProductLabTrustProps) => {
   const { heading, subheading, values: labValues } = content;
   const t = getDict(locale).product;
   return (
@@ -63,7 +65,7 @@ export const ProductLabTrust = ({ content, labReportUrl, locale = DEFAULT_LOCALE
               <img src="/icons/flask.svg" alt="Lab flask" className="flex-shrink-0" style={{ width: '230px', height: '230px' }} />
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          {sheet ?? <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {labValues.map((item, index) => (
               <div key={index} className="rounded-xl p-4 flex sm:block gap-4" style={{ backgroundColor: tileColor ?? 'rgba(27, 66, 41, 0.05)' }}>
                {/* Phones: figure on the left, explanation on the right. */}
@@ -88,7 +90,7 @@ export const ProductLabTrust = ({ content, labReportUrl, locale = DEFAULT_LOCALE
                 )}
               </div>
             ))}
-          </div>
+          </div>}
         </div>
       </div>
     </section>

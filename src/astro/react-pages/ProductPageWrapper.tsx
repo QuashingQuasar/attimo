@@ -34,7 +34,7 @@ interface Props {
   /** Lab figures from a certificate (IOC Method 2), replacing the content file's. */
   lab?: PdpLab;
   season?: Partial<ProductLook>;
-  design?: "index" | "label" | "field";
+  design?: "index" | "label" | "field" | "sheet";
   stockState?: string;
 }
 
