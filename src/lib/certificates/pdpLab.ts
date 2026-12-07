@@ -27,6 +27,8 @@ export interface PdpCompound {
   key: string; label: string; value: number; display: string; unit: string;
   /** The reference drawn beside the figure: the supermarket average, or the EU level. */
   ref: number; refLabel: string; refShort: string; description: string;
+  /** Prototype: the figure is not in yet; the cell shows a dash and the reference only. */
+  pending?: boolean;
 }
 export interface PdpQuality { key: string; label: string; value: number; display: string; unit: string; max: number; maxDisplay: string; description: string }
 export interface PdpAnalysis {

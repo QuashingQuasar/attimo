@@ -8,7 +8,7 @@
 // figures are the report's method 26-C (COI/T.20/Doc. No 29, IOC Method 2):
 // oleocanthal = p-HPEA-EDA 88, oleacein = 3,4-DHPEA-EDA 161. The report's
 // OLEOCANTALE 163 / OLEACINA 235 lines are internal method 13056-CH-1, not IOC. That report gives no
-// health-claim figure, so the hydroxytyrosol cell is left out. Not indexed.
+// health-claim figure: the hydroxytyrosol cell is a placeholder until 26/27. Not indexed.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
 import { fetchProducts } from "@/lib/shopify";
@@ -54,6 +54,7 @@ const lab: PdpLab = {
       { key: "total", label: "Total polyphenols", value: 526, display: "526", unit: "mg/kg", ref: 150, refLabel: "Supermarket average ~150", refShort: "Supermarket ~150", description: "Every phenolic compound in the oil." },
       { key: "oleocanthal", label: "Oleocanthal", value: 88, display: "88", unit: "mg/kg", ref: 45, refLabel: "Supermarket average ~45", refShort: "Supermarket ~45", description: "The compound behind the peppery catch at the back of the throat." },
       { key: "oleacein", label: "Oleacein", value: 161, display: "161", unit: "mg/kg", ref: 20, refLabel: "Supermarket average ~20", refShort: "Supermarket ~20", description: "Oleocanthal's close relative, built on hydroxytyrosol." },
+      { key: "hydroxytyrosol", label: "Hydroxytyrosol and derivatives", value: 0, display: "—", unit: "mg/kg", ref: 250, refLabel: "EU health claim level 250", refShort: "EU level 250", description: "The compounds the EU health claim for olive oil counts.", pending: true },
     ],
     quality: [
       { key: "free_acidity", label: "Free acidity", value: 0.27, display: "0.27", unit: "%", max: 0.8, maxDisplay: "0.80", description: "Free fatty acids, as oleic acid. Rises when olives are damaged or wait before pressing." },

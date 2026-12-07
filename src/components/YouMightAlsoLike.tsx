@@ -47,6 +47,8 @@ const oilDefs = [
 interface YouMightAlsoLikeProps {
   currentHandle?: string;
   accentColor?: string;
+  /** Heading and card text colour (default brand green). */
+  ink?: string;
   locale?: Locale;
   /** Products the page already holds; seeds stock so the cards do not flash
    *  a buy button before the live check returns. */
@@ -74,7 +76,7 @@ const indexProducts = (products: ShopifyProduct[]) => {
   return { stock, byHandle };
 };
 
-export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_LOCALE, products, forceAvailable = false }: YouMightAlsoLikeProps) => {
+export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_LOCALE, products, forceAvailable = false, ink }: YouMightAlsoLikeProps) => {
   const t = getDict(locale);
   // EN keeps the component's own copy verbatim (no regression); FR pulls the
   // shared flavour/tagline from the dictionary.
@@ -114,7 +116,7 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_
 
   // Fixed light bg so the section visually separates from BlogSection below.
   const bgColor = "#FFFAEA";
-  const textColor = "#1B4229";
+  const textColor = ink ?? "#1B4229";
 
   return (
     <section

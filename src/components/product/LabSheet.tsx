@@ -32,9 +32,9 @@ function CompoundCell({ c, p, size, refBar }: { c: PdpCompound; p: PagePalette; 
   return (
     <div className="p-5 md:p-6">
       <p style={{ fontFamily: GROTESK, fontSize: "0.95rem", color: `${p.ink}b3` }}>{c.label}</p>
-      <div className="mt-2"><Figure value={c.display} unit={c.unit} p={p} size={size} /></div>
+      <div className="mt-2"><Figure value={c.display} unit={c.pending ? "" : c.unit} p={p} size={size} /></div>
       <div className="mt-4 space-y-1.5" aria-hidden="true">
-        <div style={{ width: `${(c.value / scale) * 100}%`, height: 6, borderRadius: 3, background: p.ink }} />
+        <div style={{ width: `${(c.value / scale) * 100}%`, height: 6, borderRadius: 3, background: c.pending ? "transparent" : p.ink }} />
         <div style={{ width: `${(c.ref / scale) * 100}%`, minWidth: 4, height: 6, borderRadius: 3, background: refBar }} />
       </div>
       <p className="mt-2" style={{ fontFamily: GROTESK, fontSize: "0.85rem", color: `${p.ink}b3` }}>{c.refLabel}</p>

@@ -523,7 +523,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   const buyTotal = buyQty * (isBox ? boxPrice : activePrice) * (1 - buyDiscount);
 
   return (
-    <div className={`relative min-h-screen flex flex-col${lp ? " pdp-label" : ""}${fp ? " pdp-field" : ""}`} style={{ backgroundColor: "#FFFAEA" }}>
+    <div className={`relative min-h-screen flex flex-col${lp ? " pdp-label" : ""}${fp ? " pdp-field" : ""}${sp ? " pdp-sheet" : ""}`} style={{ backgroundColor: "#FFFAEA" }}>
       {/* Label design: the buy column on the label's ink. Unselected options
           are outlined, the selected one takes the field (as the lab sheet), add to cart is the only
           print-colour fill; header links turn cream over the ink column. */}
@@ -552,6 +552,16 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
       {/* Field design: the hero on the oil's field end to end. Options sit on a
           light wash of cream, the selected one is cream with an ink edge, add to
           cart is ink with the print colour, the lab sheet is cream. */}
+      {/* Sheet design: every section's text in the label's ink (headings, body,
+          links, icons drawn in currentColor), so each oil's page reads in its own colour. */}
+      {sp && <style dangerouslySetInnerHTML={{ __html: [
+        `.pdp-sheet>section .text-olive-dark,.pdp-sheet>section.text-olive-dark{color:${sp.ink}!important}`,
+        `.pdp-sheet>section .text-olive-medium{color:${sp.ink}d9!important}`,
+        `.pdp-sheet>section .text-olive-light{color:${sp.ink}bf!important}`,
+        `.pdp-sheet>section [class*="decoration-olive-dark"]{text-decoration-color:${sp.ink}66!important}`,
+        `.pdp-sheet>section .border-olive-dark{border-color:${sp.ink}!important}`,
+        `.pdp-sheet>section [class*="border-olive-dark/"]{border-color:${sp.ink}33!important}`,
+      ].join("") }} />}
       {fp && <style dangerouslySetInnerHTML={{ __html: [
         `.pdp-field .product-hero{background:${fp.field}}`,
         `.pdp-field .product-hero .text-olive-medium,.pdp-field .product-hero [class*="text-olive-medium/"]{color:${fp.ink}d9!important}`,
@@ -719,6 +729,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                           pricePerUnit={activePrice}
                           onAddToCart={handleAddToCart}
                           buttonColor={content.buttonColor}
+                          pill={sp ? { bg: sp.accent, text: sp.ink } : undefined}
                           freeShippingThreshold={freeShippingThreshold}
                           variantId={forcedState ? undefined : product.node.variants.edges[0]?.node.id}
                           locale={locale} />
@@ -977,12 +988,13 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         markerStyle={content.originRegion?.markerStyle}
         locale={locale} />
       
-      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabSection lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} sheet={sp && lab ? <LabSheet lab={lab} p={sp} quality size="lg" bg={sheetBg} /> : undefined} />}
-      {content.polyphenolValue > 0 && <OilComparison tone={(lp ?? pal) ? { column: (lp ?? pal)!.ink, text: (lp ?? pal)!.cream, mark: (lp ?? pal)!.accent, markIcon: (lp ?? pal)!.ink } : undefined} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
-      <FAQ handle={handle} locale={locale} />
-      <YouMightAlsoLike currentHandle={handle} accentColor={content.buttonColor} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />
+      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabSection lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} sheet={sp && lab ? <LabSheet lab={lab} p={sp} quality size="lg" bg={sheetBg} /> : undefined} iconColor={sp?.ink} />}
+      {sp && lab && <OilComparison ink={sp.ink} tone={{ column: sp.ink, text: sp.accent, mark: sp.accent, markIcon: sp.ink }} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab.polyphenolDisplay} note={`${content.polyphenolLabel} polyphenols measured by ${lab.analysis.method}.`} locale={locale} />}
+      {!sp && content.polyphenolValue > 0 && <OilComparison tone={(lp ?? pal) ? { column: (lp ?? pal)!.ink, text: (lp ?? pal)!.cream, mark: (lp ?? pal)!.accent, markIcon: (lp ?? pal)!.ink } : undefined} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
+      <FAQ handle={handle} locale={locale} ink={sp?.ink} />
+      <YouMightAlsoLike currentHandle={handle} accentColor={content.buttonColor} ink={sp?.ink} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />
 
-      <BlogSection initialPosts={initialBlogPosts} locale={locale} mobileCarousel />
+      <BlogSection initialPosts={initialBlogPosts} locale={locale} mobileCarousel ink={sp?.ink} bg={sp?.accent} button={sp ? { bg: sp.ink, text: sp.accent } : undefined} />
 
       <Footer locale={locale} />
       {/* Phones and tablets: buy bar while the add-to-cart button is out of view. */}

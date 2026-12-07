@@ -11,6 +11,8 @@ interface QuantitySelectorProps {
   onAddToCart: () => void;
   buttonId?: string;
   buttonColor?: string;
+  /** Discount pill colours (default chartreuse with brand green). */
+  pill?: { bg: string; text: string };
   freeShippingThreshold?: number;
   /**
    * Shopify variant GID. When provided, the component fetches live
@@ -59,6 +61,7 @@ export const QuantitySelector = ({
   freeShippingThreshold = 2,
   variantId,
   locale = DEFAULT_LOCALE,
+  pill,
 }: QuantitySelectorProps) => {
   const t = getDict(locale).quantity;
   const totalPrice = quantity * pricePerUnit;
@@ -133,8 +136,8 @@ export const QuantitySelector = ({
                     disabled ? "opacity-40" : ""
                   }`}
                   style={{
-                    backgroundColor: "#CDDB2D",
-                    color: "#1B4229",
+                    backgroundColor: pill?.bg ?? "#CDDB2D",
+                    color: pill?.text ?? "#1B4229",
                     fontFamily: "Space Grotesk, sans-serif",
                     fontSize: "0.75rem",
                     letterSpacing: "0.04em",
