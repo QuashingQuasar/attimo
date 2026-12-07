@@ -77,6 +77,12 @@ const productJsonLd = {
   aggregateRating,
   review: reviews,
 };
+// The product page design (Dec 2026): the lab sheet with this page's own
+// lab values; the certificate gives the lab and the month.
+import { buildPdpLab } from "@/lib/certificates/pdpLab";
+const CERT_BY_OIL = { coratina: "coratina-2526-hplc-2025-11", nocellara: "nocellara-2526-hplc-2025-11", picual: "picual-2526-folin-2026-02" } as const;
+const lab = await buildPdpLab(CERT_BY_OIL["coratina" as keyof typeof CERT_BY_OIL]);
+
 ---
 
 <BaseLayout
@@ -101,6 +107,9 @@ const productJsonLd = {
     initialBlogPosts={blogPosts}
     locale={locale}
     initialFormat="box"
+    lab={lab}
+    design="sheet"
+    contentFigures
     client:load
   />
 </BaseLayout>

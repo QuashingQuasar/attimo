@@ -8,6 +8,7 @@
 import type { PdpLab, PdpCompound, PdpQuality } from "@/lib/certificates/pdpLab";
 import type { PagePalette } from "@/lib/oilColours";
 import { alpha } from "@/lib/theme";
+import type { SheetStrings } from "@/lib/pdpSheetI18n";
 
 const GROTESK = "Space Grotesk, sans-serif";
 const DISPLAY = "UDC Working Man Sans, sans-serif";
@@ -48,11 +49,11 @@ function QualityCell({ q, p, size, refBar }: { q: PdpQuality; p: PagePalette; si
   return (
     <div className="p-5 md:p-6">
       <p style={{ fontFamily: GROTESK, fontSize: "0.95rem", color: alpha(p.ink, "cc") }}>{q.label}</p>
-      <div className="mt-2"><Figure value={q.display} unit={q.unit} p={p} size={size} /></div>
+      <div className="mt-2"><Figure value={q.display} unit={q.pending ? "" : q.unit} p={p} size={size} /></div>
       <div className="mt-4 relative" aria-hidden="true" style={{ height: 6, borderRadius: 3, background: refBar }}>
-        <div style={{ width: `${Math.min(100, (q.value / q.max) * 100)}%`, height: "100%", borderRadius: 3, background: p.ink }} />
+        <div style={{ width: q.pending ? 0 : `${Math.min(100, (q.value / q.max) * 100)}%`, height: "100%", borderRadius: 3, background: p.ink }} />
       </div>
-      <p className="mt-2" style={{ fontFamily: GROTESK, fontSize: "0.85rem", color: alpha(p.ink, "cc") }}>EU limit for extra virgin {q.maxDisplay}</p>
+      <p className="mt-2" style={{ fontFamily: GROTESK, fontSize: "0.85rem", color: alpha(p.ink, "cc") }}>{q.limitLabel ?? `EU limit for extra virgin ${q.maxDisplay}`}</p>
       <p className="mt-3" style={{ fontFamily: GROTESK, fontSize: "0.95rem", color: alpha(p.ink, "d9"), lineHeight: 1.45 }}>{q.description}</p>
     </div>
   );
@@ -92,7 +93,7 @@ function Band({ title, meta, p, first }: { title: string; meta?: string; p: Page
   );
 }
 
-export function LabSheet({ lab, p, quality = false, size = "md", bg }: { lab: PdpLab; p: PagePalette; quality?: boolean; size?: "md" | "lg"; bg?: string }) {
+export function LabSheet({ lab, p, quality = false, size = "md", bg, strings }: { lab: PdpLab; p: PagePalette; quality?: boolean; size?: "md" | "lg"; bg?: string; strings?: SheetStrings }) {
   const a = lab.analysis;
   // On cream the reference bar is the field a step darker; on the field it is the ink, faded.
   const refBar = bg ? alpha(p.ink, "40") : refColour(p);
@@ -100,20 +101,20 @@ export function LabSheet({ lab, p, quality = false, size = "md", bg }: { lab: Pd
   // The short sheet in the product hero: when the polyphenol cells leave the
   // grid short (fewer than four), free acidity takes the next cell, as the
   // page's original four values had it.
-  const heroAcidity = !quality && a.compounds.length < 4 ? a.quality.find((q) => q.key === "free_acidity") : undefined;
+  const heroAcidity = !quality && a.compounds.length < 4 ? a.quality.find((q) => q.key === "free_acidity" || q.key === "acidity") : undefined;
   // Method once for the whole sheet; the lab by its short name, the month of the report.
-  const meta = [a.method, a.lab.split(",")[0].replace(/\s*\(.*?\)/g, "").replace(/\s+S\.L\.U\.$|\s+S\.r\.l\.$/i, ""), a.reportDate.replace(/^\d+\s+/, "")].filter(Boolean).join(" · ");
+  const meta = a.meta ?? [a.method, a.lab.split(",")[0].replace(/\s*\(.*?\)/g, "").replace(/\s+S\.L\.U\.$|\s+S\.r\.l\.$/i, ""), a.reportDate.replace(/^\d+\s+/, "")].filter(Boolean).join(" · ");
   return (
     <div className="rounded-2xl overflow-hidden" style={{ background: bg ?? p.cream, color: p.ink }}>
       <style dangerouslySetInnerHTML={{ __html: SHEET_CSS }} />
-      <Band title={heroAcidity ? "Lab values" : "Polyphenols"} meta={meta} p={p} first />
+      <Band title={heroAcidity ? strings?.labValues ?? "Lab values" : strings?.polyphenols ?? "Polyphenols"} meta={meta} p={p} first />
       <Ruled cols={cols} p={p}>{[
         ...a.compounds.map((c) => <CompoundCell key={c.key} c={c} p={p} size={size} refBar={refBar} />),
         ...(heroAcidity ? [<QualityCell key="acidity" q={heroAcidity} p={p} size={size} refBar={refBar} />] : []),
       ]}</Ruled>
       {quality && a.quality.length > 0 && (
         <>
-          <Band title="Freshness and quality" p={p} />
+          <Band title={strings?.freshness ?? "Freshness and quality"} p={p} />
           <Ruled cols={cols} p={p}>{a.quality.map((q) => <QualityCell key={q.key} q={q} p={p} size={size} refBar={refBar} />)}</Ruled>
         </>
       )}

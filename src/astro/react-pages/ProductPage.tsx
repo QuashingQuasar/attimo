@@ -28,6 +28,8 @@ import { NotifyMeForm } from "@/components/NotifyMeForm";
 import { StickyBuyBar } from "@/components/product/StickyBuyBar";
 import { PRODUCT_LOOKS, pagePalette, type ProductLook } from "@/lib/oilColours";
 import { T, alpha, oilThemeCss } from "@/lib/theme";
+import { sheetStrings } from "@/lib/pdpSheetI18n";
+import type { PdpAnalysis } from "@/lib/certificates/pdpLab";
 import { LabPanel } from "@/components/product/LabPanel";
 import { LabAnalysis, LabSection } from "@/components/product/LabAnalysis";
 import { LabSheet } from "@/components/product/LabSheet";
@@ -66,9 +68,11 @@ interface ProductPageProps {
   design?: "index" | "label" | "field" | "sheet";
   /** Prototype only: the stock state shown when no ?state= is given. */
   stockState?: string;
+  /** The lab sheet shows the page's own lab values (productContent, translated) instead of the certificate's; the certificate gives the lab and date. */
+  contentFigures?: boolean;
 }
 
-const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design, stockState }: ProductPageProps = {}) => {
+const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design, stockState, contentFigures }: ProductPageProps = {}) => {
   const params = useParams<{handle: string;}>();
   const handle = handleProp ?? params.handle;
   const t = getDict(locale).product;
@@ -241,6 +245,27 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   // sheet on v1's tile wash (the field at 40%), bars against each reference.
   const sp = th && look0 ? { ...pagePalette(look0), ink: T.text, accent: T.accent, field: T.band, cream: T.surface } : null;
   const sheetBg = th ? T.surface : look ? `${look.field}66` : undefined;
+  const ss = sheetStrings(locale.lang);
+  const sheetIndexHref = ss.indexHref;
+  // The lab sheet from the page's own values: the six lab values listed on the
+  // page (polyphenols, oleocanthal, oleacein, then acidity, peroxides, K270),
+  // in the page's language; the certificate gives the lab and the month.
+  const sheetLab: PdpLab | undefined = th && lab && contentFigures ? (() => {
+    const vals = baseContent.labTrust.values;
+    const num = (v: string) => parseFloat(v.replace(",", ".").replace("%", ""));
+    const pending = (v: string) => !v || v.trim() === "—" || Number.isNaN(num(v));
+    const refOf = (std: string) => { const m = std.match(/~\s*([0-9.,]+)/); return m ? num(m[1]) : 0; };
+    const keys = ["total", "oleocanthal", "oleacein"], qkeys = ["acidity", "peroxides", "k270"];
+    const labName = lab.analysis.lab.split(",")[0].replace(/\s*\(.*?\)/g, "").replace(/\s+S\.L\.U\.$|\s+S\.r\.l\.$/i, "");
+    const month = lab.analysis.reportIso ? new Date(`${lab.analysis.reportIso}T00:00:00Z`).toLocaleDateString(locale.lang, { month: "long", year: "numeric", timeZone: "UTC" }) : "";
+    const analysis: PdpAnalysis = {
+      ...lab.analysis,
+      meta: [labName, month].filter(Boolean).join(" · "),
+      compounds: vals.slice(0, 3).map((v, i) => ({ key: keys[i], label: v.label, value: pending(v.value) ? 0 : num(v.value), display: pending(v.value) ? "—" : v.value, unit: v.unit || "mg/kg", ref: refOf(v.standard), refLabel: v.standard, refShort: v.standard, description: v.description, pending: pending(v.value) })),
+      quality: vals.slice(3).map((v, i) => ({ key: qkeys[i] ?? `q${i}`, label: v.label, value: pending(v.value) ? 0 : num(v.value), display: pending(v.value) ? "—" : v.value, unit: v.unit, max: refOf(v.standard) || 1, maxDisplay: "", limitLabel: v.standard, description: v.description, pending: pending(v.value) })),
+    };
+    return { ...lab, analysis, polyphenolDisplay: `${vals[0].value} ${vals[0].unit}`.trim() };
+  })() : lab;
   const formTone = th ? { bg: T.surface, text: T.text, muted: alpha(T.text, "cc"), buttonBg: T.fill, buttonText: T.onFill } : fp ? { bg: fp.cream, text: fp.ink, muted: `${fp.ink}cc`, buttonBg: fp.ink, buttonText: fp.accent } : lp ? { bg: lp.field, text: lp.ink, muted: `${lp.ink}cc`, buttonBg: lp.ink, buttonText: lp.accent } : pal ? { bg: pal.ink, text: pal.cream, muted: `${pal.cream}cc`, buttonBg: pal.accent, buttonText: pal.ink } : look ? { bg: look.field, text: look.ink, muted: `${look.ink}cc`, buttonBg: look.ink, buttonText: look.accent } : undefined;
   const mainVariantId = product?.node.variants.edges[0]?.node.id;
 
@@ -847,7 +872,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </>
                 )}
 
-              {sp && lab ? <LabSheet lab={lab} p={sp} bg={sheetBg} /> : lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : fp ? <LabSheet lab={lab!} p={fp} /> : ix && lab && pal ? <LabSheet lab={lab} p={pal} bg={pal.field} /> : (<>
+              {sp && sheetLab ? <LabSheet lab={sheetLab} p={sp} bg={sheetBg} strings={ss} /> : lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : fp ? <LabSheet lab={lab!} p={fp} /> : ix && lab && pal ? <LabSheet lab={lab} p={pal} bg={pal.field} /> : (<>
               {/* Lab Values — minimal cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {content.labTiles.map((tile) =>
@@ -908,10 +933,10 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
               {/* The oil's place on the Polyphenol Index, one line. */}
               {lab?.index && (
-                <a href={lab.index.href} className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-olive-dark hover:text-olive-medium transition-colors" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.9rem, 1.05vw, 1.063rem)' }}>
-                  <span className="text-olive-medium">Polyphenol Index</span>
+                <a href={th ? sheetIndexHref : lab.index.href} className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-olive-dark hover:text-olive-medium transition-colors" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.9rem, 1.05vw, 1.063rem)' }}>
+                  <span className="text-olive-medium">{ss.indexName}</span>
                   <span className="font-bold" style={{ fontSize: '1.2em' }}>{lab.index.score}<span className="font-normal text-olive-medium" style={{ fontSize: '.75em' }}>/100</span></span>
-                  <span className="underline underline-offset-4 decoration-olive-dark/30">Rank {lab.index.rank} of {lab.index.of} in the {lab.index.harvest} harvest</span>
+                  <span className="underline underline-offset-4 decoration-olive-dark/30">{ss.rank(lab.index.rank, lab.index.of, lab.index.harvest)}</span>
                 </a>
               )}
 
@@ -985,8 +1010,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         markerStyle={content.originRegion?.markerStyle}
         locale={locale} />
       
-      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabSection lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} sheet={sp && lab ? <LabSheet lab={lab} p={sp} quality size="lg" bg={sheetBg} /> : undefined} iconColor={sp?.ink} />}
-      {sp && lab && <OilComparison ink={sp.ink} tone={{ column: T.column, text: T.accent, mark: T.accent, markIcon: T.column }} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab.polyphenolDisplay} note={`${content.polyphenolLabel} polyphenols measured by ${lab.analysis.method}.`} locale={locale} />}
+      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabSection lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} sheet={sp && sheetLab ? <LabSheet lab={sheetLab} p={sp} quality size="lg" bg={sheetBg} strings={ss} /> : undefined} iconColor={sp?.ink} />}
+      {sp && lab && <OilComparison ink={sp.ink} tone={{ column: T.column, text: T.accent, mark: T.accent, markIcon: T.column }} columnHeading={content.polyphenolLabel} polyphenolDisplay={sheetLab!.polyphenolDisplay} note={ss.note(content.polyphenolLabel, lab.analysis.method)} locale={locale} />}
       {!sp && content.polyphenolValue > 0 && <OilComparison tone={(lp ?? pal) ? { column: (lp ?? pal)!.ink, text: (lp ?? pal)!.cream, mark: (lp ?? pal)!.accent, markIcon: (lp ?? pal)!.ink } : undefined} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
       <FAQ handle={handle} locale={locale} ink={sp?.ink} itemBg={th ? T.faqItem : undefined} />
       <YouMightAlsoLike currentHandle={handle} accentColor={content.buttonColor} ink={sp?.ink} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />

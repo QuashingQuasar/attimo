@@ -30,9 +30,12 @@ export interface PdpCompound {
   /** Prototype: the figure is not in yet; the cell shows a dash and the reference only. */
   pending?: boolean;
 }
-export interface PdpQuality { key: string; label: string; value: number; display: string; unit: string; max: number; maxDisplay: string; description: string }
+export interface PdpQuality { key: string; label: string; value: number; display: string; unit: string; max: number; maxDisplay: string; description: string;
+  /** The line under the bar (default "EU limit for extra virgin {max}"). */ limitLabel?: string; pending?: boolean }
 export interface PdpAnalysis {
   lab: string; reportDate: string; method: string; reportUrl: string; pdf: string;
+  /** ISO report date, for dates in other languages. */ reportIso?: string;
+  /** Replaces the band's method line (the page names the method elsewhere). */ meta?: string;
   compounds: PdpCompound[];
   quality: PdpQuality[];
 }
@@ -107,6 +110,7 @@ export async function buildPdpLab(certId: string): Promise<PdpLab> {
   const analysis: PdpAnalysis = {
     lab: `${cert.lab_name.replace(/ S\.r\.l\.$/, "")}, ${cert.lab_city}`,
     reportDate: rd,
+    reportIso: cert.report_date ?? undefined,
     // No Index figure: the certificate's own method (e.g. Folin-Ciocalteu).
     method: total ? (total.measured ? "IOC Method 2" : "IOC Method 2, estimated") : c.method.name,
     reportUrl: certificatePath(c.id),
