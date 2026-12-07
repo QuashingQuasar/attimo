@@ -28,7 +28,8 @@ import { NotifyMeForm } from "@/components/NotifyMeForm";
 import { StickyBuyBar } from "@/components/product/StickyBuyBar";
 import { PRODUCT_LOOKS, pagePalette, type ProductLook } from "@/lib/oilColours";
 import { LabPanel } from "@/components/product/LabPanel";
-import { LabAnalysis } from "@/components/product/LabAnalysis";
+import { LabAnalysis, LabSection } from "@/components/product/LabAnalysis";
+import { LabSheet } from "@/components/product/LabSheet";
 import type { PdpLab } from "@/lib/certificates/pdpLab";
 import { sizedImage } from "@/lib/merchImages";
 import { YouMightAlsoLike } from "@/components/YouMightAlsoLike";
@@ -515,8 +516,30 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
   return (
     <div className={`relative min-h-screen flex flex-col${lp ? " pdp-label" : ""}`} style={{ backgroundColor: "#FFFAEA" }}>
-      {lp && <style dangerouslySetInnerHTML={{ __html: `.pdp-label .product-hero{background:${lp.ink}}.pdp-label .product-hero .text-olive-dark{color:${lp.cream}!important}.pdp-label .product-hero .text-olive-medium{color:${lp.cream}c0!important}.pdp-label .product-hero .text-olive-light{color:${lp.cream}99!important}.pdp-label .product-hero [class*="border-olive"]{border-color:${lp.cream}33!important}.pdp-label .product-hero [class*="decoration-olive"]{text-decoration-color:${lp.cream}55!important}.pdp-label .product-hero h1,.pdp-label .product-hero h1 *{color:${lp.accent}!important}.pdp-label .product-hero .look-ink .bg-olive-dark{background-color:${lp.accent}!important;color:${lp.ink}!important}.pdp-label .product-hero .look-ink .bg-olive-dark *{color:${lp.ink}!important}.pdp-label .product-hero [class*="bg-white"]{background-color:${lp.cream}12!important}.pdp-label .product-hero #pdp-add-to-cart,.pdp-label .product-hero #pdp-add-to-cart *{color:${lp.ink}!important}` }} />}
-      <Header onWaitlistClick={() => {}} forceTransparent darkNav={!lp} locale={locale} />
+      {/* Label design: the buy column on the label's ink. Unselected options
+          are outlined, the selected one is cream, add to cart is the only
+          print-colour fill; header links turn cream over the ink column. */}
+      {lp && <style dangerouslySetInnerHTML={{ __html: [
+        `.pdp-label .product-hero{background:${lp.ink}}`,
+        `.pdp-label .product-hero .text-olive-dark{color:${lp.cream}!important}`,
+        `.pdp-label .product-hero .text-olive-medium{color:${lp.cream}b3!important}`,
+        `.pdp-label .product-hero .text-olive-light,.pdp-label .product-hero [class*="text-olive-medium/"]{color:${lp.cream}80!important}`,
+        `.pdp-label .product-hero [class*="border-olive"]{border-color:${lp.cream}26!important}`,
+        `.pdp-label .product-hero [class*="decoration-olive"]{text-decoration-color:${lp.cream}59!important}`,
+        `.pdp-label .product-hero h1{color:${lp.accent}!important}`,
+        `.pdp-label .product-hero svg.text-olive-dark,.pdp-label .product-hero .text-olive-dark svg{color:${lp.accent}!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2{background:transparent!important;border-color:${lp.cream}2e!important;color:${lp.cream}!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2:hover{border-color:${lp.cream}66!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"]{background:${lp.cream}!important;border-color:${lp.cream}!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] *{color:${lp.ink}!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="text-olive-medium"],.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="opacity"]{color:${lp.ink}b3!important}`,
+        `.pdp-label .product-hero #pdp-add-to-cart{background:${lp.accent}!important;border-radius:12px}`,
+        `.pdp-label .product-hero #pdp-add-to-cart,.pdp-label .product-hero #pdp-add-to-cart *{color:${lp.ink}!important}`,
+        `.pdp-label .product-hero [class*="bg-white"]{background-color:transparent!important}`,
+        `.pdp-label .product-hero span.bg-olive-dark{background:${lp.accent}!important;color:${lp.ink}!important}`,
+        `@media (min-width:1024px){.pdp-label header .text-olive-dark,.pdp-label header nav a,.pdp-label header button{color:${lp.cream}!important}}`,
+      ].join("") }} />}
+      <Header onWaitlistClick={() => {}} forceTransparent darkNav locale={locale} />
       
       {/* Product Hero Section */}
       <section className="product-hero lg:pt-0">
@@ -787,7 +810,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </>
                 )}
 
-              {lp && lab ? <LabPanel lab={lab} p={lp} dark tileBg={lp.field} /> : ix && lab && pal ? <LabPanel lab={lab} p={pal} /> : (<>
+              {lp && lab ? <LabSheet lab={lab} p={lp} /> : ix && lab && pal ? <LabPanel lab={lab} p={pal} /> : (<>
               {/* Lab Values — minimal cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {content.labTiles.map((tile) =>
@@ -907,13 +930,13 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
       </section>
 
       {/* Content sections below product hero */}
-      <ProductOriginStory content={content.originStory} tileBackground={pal ? pal.ink : look ? look.field : content.tileBackground} tileAccent={pal ? pal.accent : look ? look.ink : content.tileAccent} textColor={pal ? pal.cream : undefined} headlineMaxWidth={handle === 'nocellara' || handle === 'picual' ? '70.35rem' : undefined} />
+      <ProductOriginStory content={content.originStory} tileBackground={(lp ?? pal) ? (lp ?? pal)!.ink : look ? look.field : content.tileBackground} tileAccent={(lp ?? pal) ? (lp ?? pal)!.accent : look ? look.ink : content.tileAccent} textColor={(lp ?? pal) ? (lp ?? pal)!.cream : undefined} headlineMaxWidth={handle === 'nocellara' || handle === 'picual' ? '70.35rem' : undefined} />
       <Testimonials headingColor={content.buttonColor || "#B3E58C"} locale={locale} />
       <ProductOriginRegion
-        backgroundColor={lp ? lp.ink : look ? look.field : content.tileBackground}
-        headingColor={lp ? lp.accent : look ? look.ink : content.tileAccent}
-        textColor={lp ? lp.cream : look ? look.ink : content.tileAccent}
-        pillTextColor={lp ? lp.ink : look?.accent}
+        backgroundColor={look ? look.field : content.tileBackground}
+        headingColor={look ? look.ink : content.tileAccent}
+        textColor={look ? look.ink : content.tileAccent}
+        pillTextColor={look?.accent}
         heading={content.originRegion?.heading}
         body={content.originRegion?.body}
         markerLon={content.originRegion?.markerLon}
@@ -925,8 +948,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         markerStyle={content.originRegion?.markerStyle}
         locale={locale} />
       
-      {lp && lab ? <LabAnalysis lab={lab} p={lp} bg={lp.cream} tileBg={`${lp.field}80`} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabAnalysis lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} />}
-      {content.polyphenolValue > 0 && <OilComparison columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
+      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabAnalysis lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} />}
+      {content.polyphenolValue > 0 && <OilComparison tone={lp ? { column: lp.ink, text: lp.cream, mark: lp.accent, markIcon: lp.ink } : undefined} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
       <FAQ handle={handle} locale={locale} />
       <YouMightAlsoLike currentHandle={handle} accentColor={content.buttonColor} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />
 

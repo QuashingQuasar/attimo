@@ -4,6 +4,7 @@
 import type { PdpLab } from "@/lib/certificates/pdpLab";
 import type { PagePalette } from "@/lib/oilColours";
 import { CompoundTile, QualityTile, MethodLine } from "./LabPanel";
+import { LabSheet } from "./LabSheet";
 
 const GROTESK = "Space Grotesk, sans-serif";
 const DISPLAY = "UDC Working Man Sans, sans-serif";
@@ -45,6 +46,41 @@ export function LabAnalysis({ lab, p, heading, subheading, bg, tileBg, showCompo
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {a.quality.map((q) => <QualityTile key={q.key} q={q} p={p} bg={tile} />)}
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Label design: the lab section on the label's ink, with the report as one
+ * sheet (polyphenols, then freshness and quality). Header as on the live page:
+ * heading, line, report links, flask.
+ */
+export function LabSection({ lab, p, heading, subheading }: { lab: PdpLab; p: PagePalette; heading: string; subheading: string }) {
+  const a = lab.analysis;
+  const pill = { fontFamily: GROTESK, fontSize: "0.95rem" } as const;
+  return (
+    <section className="py-16 md:py-24" style={{ background: p.ink, color: p.cream }}>
+      <div className="container mx-auto px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-start justify-between gap-8">
+            <div className="max-w-3xl">
+              <h2 className="font-bold tracking-tight" style={{ fontFamily: DISPLAY, color: p.accent, fontSize: "clamp(1.75rem, 3vw, 3rem)", lineHeight: 1.05 }}>{heading}</h2>
+              <p className="mt-4" style={{ fontFamily: GROTESK, color: `${p.cream}cc`, fontSize: "clamp(1rem, 1.2vw, 1.2rem)" }}>{subheading}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a href={a.reportUrl} className="rounded-full px-5 py-2.5" style={{ ...pill, background: p.accent, color: p.ink }}>View lab results</a>
+                <a href={a.pdf} className="rounded-full px-5 py-2.5" style={{ ...pill, border: `1px solid ${p.cream}4d`, color: p.cream }}>Original PDF</a>
+                {lab.index && (
+                  <a href={lab.index.href} className="rounded-full px-5 py-2.5" style={{ ...pill, border: `1px solid ${p.cream}4d`, color: p.cream }}>
+                    Polyphenol Index {lab.index.score}/100 · rank {lab.index.rank} of {lab.index.of}
+                  </a>
+                )}
+              </div>
+            </div>
+            <img src="/icons/flask.svg" alt="" className="hidden md:block flex-shrink-0" style={{ width: 190, height: 190, filter: "brightness(0) invert(97%) sepia(12%) saturate(300%) hue-rotate(5deg)" }} />
+          </div>
+          <div className="mt-10"><LabSheet lab={lab} p={p} quality size="lg" /></div>
         </div>
       </div>
     </section>
