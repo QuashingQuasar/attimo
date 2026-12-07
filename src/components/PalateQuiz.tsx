@@ -235,7 +235,7 @@ export function PalateQuiz({ locale = DEFAULT_LOCALE }: { locale?: Locale } = {}
   const canProceed = answers[currentQuestion?.id] !== undefined;
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#FFFAEA" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--page)" }}>
       {/* Header bar */}
       <div className="w-full border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-6 py-4 flex items-center justify-between">

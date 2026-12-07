@@ -17,7 +17,7 @@ const { cert, all, content, sentence, quality, locale = DEFAULT_LOCALE } = Astro
 <div class="relative min-h-screen">
   <Header client:load locale={locale} />
 
-  <main style={`color:${GREEN};`}>
+  <main style={`color:var(--ink);`}>
     <CertificateSections cert={cert} all={all} content={content} sentence={sentence} quality={quality} locale={locale} />
   </main>
 

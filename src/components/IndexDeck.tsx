@@ -92,7 +92,7 @@ export const FACE_CSS = `
 .dk-link{color:var(--rc);font-size:.95rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .dk-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rc);color:${GROUND};font-weight:500;font-size:.95rem;text-decoration:none}
 .dk-quiet{font-size:.92rem;color:${SAGE}}
-@media (hover:hover){.dk-link:hover{color:${CREAM}}.dk-btn:hover{background:${CREAM}}}
+@media (hover:hover){.dk-link:hover{color:${CREAM}}.dk-btn:hover{background:var(--page)}}
 
 .soon .dk-photo img,.soon .dk-figs{opacity:.62}
 .soon .dk-front{border-style:dashed}
@@ -107,7 +107,7 @@ ${FACE_CSS}
 .dk-tab{--rc:${LIME};display:inline-flex;align-items:baseline;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,250,234,.22);background:transparent;color:${SAGE};font:inherit;font-size:1rem;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .dk-tab .ct{font-size:.85rem;color:rgba(255,250,234,.45);font-variant-numeric:tabular-nums}
 .dk-tab[aria-current]{color:${GROUND};background:var(--rc);border-color:var(--rc)}
-.dk-tab[aria-current] .ct{color:rgba(14,28,21,.6)}
+.dk-tab[aria-current] .ct{color:color-mix(in srgb, var(--ink-0e) 60%, transparent)}
 .dk-tab:focus-visible,.dk-nav:focus-visible,.dk-seg:focus-visible{outline:2px solid ${LIME};outline-offset:3px}
 @media (hover:hover){.dk-tab:not([aria-current]):hover{color:${CREAM};border-color:var(--rc)}}
 

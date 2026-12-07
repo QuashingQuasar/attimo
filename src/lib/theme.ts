@@ -58,6 +58,8 @@ export function oilThemeCss(look: ProductLook): string {
     "review-band": look.ink, "review-card": "#FFFFFF", "faq-item": "#FFFFFF",
     // The announcement bar above the header: the label itself, ink with the print colour.
     "bar-bg": look.ink, "bar-text": look.accent,
+    // Shared site tokens, in this oil's colours.
+    ink: look.ink, "line-strong": look.ink, tile: alpha(look.ink, "0d"), "page-alt": CREAM, lime: look.accent, "on-lime": look.ink,
   };
   const dark: Record<string, string> = {
     page: d.bg, surface: d.surface, stage: d.surface, band: look.field,
@@ -65,6 +67,7 @@ export function oilThemeCss(look: ProductLook): string {
     column: d.surface, "blog-bg": d.surface, "blog-btn": look.accent, "blog-btn-text": d.bg,
     "review-band": d.surface, "review-card": d.bg, "faq-item": d.surface, "faq-border": "rgba(255, 250, 234, 0.1)",
     "bar-bg": d.surface, "bar-text": look.accent,
+    ink: d.text, "line-strong": "rgba(255, 250, 234, 0.25)", tile: d.surface, "page-alt": d.bg, lime: d.surface, "on-lime": d.text,
   };
   const vars = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(";");
   const tw = (text: string, page: string, cream?: string) =>

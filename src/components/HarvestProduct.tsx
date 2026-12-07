@@ -53,7 +53,7 @@ export const HarvestProduct = () => {
 
   if (loading) {
     return (
-      <section id="harvest-product" className="py-14 md:py-20 lg:py-24 snap-start" style={{ backgroundColor: '#FFFAEA' }}>
+      <section id="harvest-product" className="py-14 md:py-20 lg:py-24 snap-start" style={{ backgroundColor: 'var(--page)' }}>
         <div className="w-full flex items-center justify-center min-h-[600px]">
           <p className="text-olive-medium">Loading products...</p>
         </div>
@@ -63,7 +63,7 @@ export const HarvestProduct = () => {
 
   if (!product) {
     return (
-      <section id="harvest-product" className="py-14 md:py-20 lg:py-24 snap-start" style={{ backgroundColor: '#FFFAEA' }}>
+      <section id="harvest-product" className="py-14 md:py-20 lg:py-24 snap-start" style={{ backgroundColor: 'var(--page)' }}>
         <div className="w-full flex items-center justify-center min-h-[600px]">
           <p className="text-olive-medium">No products found</p>
         </div>
@@ -85,7 +85,7 @@ export const HarvestProduct = () => {
   ] as const;
 
   return (
-    <section id="harvest-product" className="py-14 md:py-20 lg:py-24 snap-start" style={{ backgroundColor: '#FFFAEA' }}>
+    <section id="harvest-product" className="py-14 md:py-20 lg:py-24 snap-start" style={{ backgroundColor: 'var(--page)' }}>
       <div className="w-full flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 items-stretch">
           {/* Product Image */}
@@ -103,7 +103,7 @@ export const HarvestProduct = () => {
                   <HoverCardTrigger asChild>
                     <button 
                       className="flex items-center gap-1.5 backdrop-blur-sm px-3 py-1.5 rounded-md border border-cream/20 cursor-help transition-all hover:opacity-100 active:opacity-100"
-                      style={{ backgroundColor: 'rgba(27, 66, 41, 0.9)' }}
+                      style={{ backgroundColor: 'color-mix(in srgb, var(--ink) 90%, transparent)' }}
                       onClick={(e) => e.currentTarget.focus()}
                     >
                       <span className="font-semibold uppercase tracking-wide" style={{ color: '#FFFAEA', fontSize: 'clamp(0.7rem, 0.9vw, 0.875rem)' }}>
@@ -205,7 +205,7 @@ export const HarvestProduct = () => {
                   <span className="flex items-center gap-1">
                     Third-party lab tested for quality and purity
                     <a href="/documents/lab-report-galega-2024.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center transition-transform hover:scale-110">
-                      <Link className="w-4 h-4" style={{ color: '#1B4229' }} strokeWidth={2.5} />
+                      <Link className="w-4 h-4" style={{ color: 'var(--ink)' }} strokeWidth={2.5} />
                     </a>
                   </span>
                 </li>

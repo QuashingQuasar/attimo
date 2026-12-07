@@ -86,7 +86,7 @@ function Hero({ hero }: { hero: HubContent["hero"] }) {
           <a
             href="#the-range"
             className="inline-flex items-center gap-2 px-9 py-3.5 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-xl"
-            style={{ fontFamily: UDC, backgroundColor: ACCENT, color: GREEN, fontSize: "clamp(1rem, 1.3vw, 1.3rem)", letterSpacing: "0.05em" }}>
+            style={{ fontFamily: UDC, backgroundColor: ACCENT, color: "var(--ink)", fontSize: "clamp(1rem, 1.3vw, 1.3rem)", letterSpacing: "0.05em" }}>
             {hero.cta}
           </a>
         </div>
@@ -183,13 +183,13 @@ function ScienceSection({ c }: { c: HubContent["science"] }) {
     <section id="science" className="pt-14 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: LIME }}>
       <div className="container mx-auto px-6">
         <div className="mb-10 md:mb-14">
-          <p className="uppercase mb-3" style={{ fontFamily: UDC, color: GREEN, opacity: 0.7, letterSpacing: "0.18em", fontSize: "clamp(0.8rem, 1vw, 1rem)" }}>
+          <p className="uppercase mb-3" style={{ fontFamily: UDC, color: "var(--ink)", opacity: 0.7, letterSpacing: "0.18em", fontSize: "clamp(0.8rem, 1vw, 1rem)" }}>
             {c.eyebrow}
           </p>
-          <h2 className="mb-5 tracking-tight" style={{ fontFamily: UDC, color: GREEN, fontSize: "clamp(1.9rem, 3vw, 3rem)", lineHeight: 1.05 }}>
+          <h2 className="mb-5 tracking-tight" style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "clamp(1.9rem, 3vw, 3rem)", lineHeight: 1.05 }}>
             {c.heading}
           </h2>
-          <p className="leading-relaxed" style={{ fontFamily: SG, color: "rgba(27,66,41,0.78)", fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)" }}>
+          <p className="leading-relaxed" style={{ fontFamily: SG, color: "color-mix(in srgb, var(--ink) 78%, transparent)", fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)" }}>
             {c.intro}
           </p>
         </div>
@@ -211,12 +211,12 @@ function ScienceSection({ c }: { c: HubContent["science"] }) {
         </div>
 
         {c.guideLink && (
-          <p className="mt-8 md:mt-10" style={{ fontFamily: UDC, color: GREEN, fontSize: "clamp(1.05rem, 1.3vw, 1.35rem)" }}>
+          <p className="mt-8 md:mt-10" style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "clamp(1.05rem, 1.3vw, 1.35rem)" }}>
             {c.guideLink}
           </p>
         )}
 
-        <p className="mt-5 leading-relaxed" style={{ fontFamily: SG, color: "rgba(27,66,41,0.6)", fontSize: "clamp(0.8rem, 0.95vw, 1rem)" }}>
+        <p className="mt-5 leading-relaxed" style={{ fontFamily: SG, color: "color-mix(in srgb, var(--ink) 60%, transparent)", fontSize: "clamp(0.8rem, 0.95vw, 1rem)" }}>
           {c.disclaimer}
         </p>
       </div>
@@ -236,10 +236,10 @@ function LabReceipts({ c }: { c: HubContent["labReceipts"] }) {
     <section className="py-14 md:py-20" style={{ backgroundColor: ACCENT }}>
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="mb-4 tracking-tight" style={{ fontFamily: UDC, color: GREEN, fontSize: "clamp(1.9rem, 3.2vw, 3.2rem)", lineHeight: 1.05 }}>
+          <h2 className="mb-4 tracking-tight" style={{ fontFamily: UDC, color: "var(--ink)", fontSize: "clamp(1.9rem, 3.2vw, 3.2rem)", lineHeight: 1.05 }}>
             {c.heading}
           </h2>
-          <p className="mb-9 mx-auto leading-relaxed" style={{ fontFamily: SG, color: "rgba(27,66,41,0.8)", fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)", maxWidth: "40rem" }}>
+          <p className="mb-9 mx-auto leading-relaxed" style={{ fontFamily: SG, color: "color-mix(in srgb, var(--ink) 80%, transparent)", fontSize: "clamp(1.05rem, 1.25vw, 1.3rem)", maxWidth: "40rem" }}>
             {c.intro}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -282,8 +282,8 @@ function IndexSection({ c, data, guides = [] }: { c: HubContent["index"]; data?:
             {fill(c.intro)}
           </p>
 
-          <div className="rounded-2xl overflow-hidden" style={{ backgroundColor: CREAM }}>
-            <table className="w-full border-collapse" style={{ fontFamily: SG, fontSize: "0.95rem", color: GREEN }}>
+          <div className="rounded-2xl overflow-hidden" style={{ backgroundColor: "var(--page)" }}>
+            <table className="w-full border-collapse" style={{ fontFamily: SG, fontSize: "0.95rem", color: "var(--ink)" }}>
               <thead>
                 <tr style={{ backgroundColor: "#10221B", color: CREAM }}>
                   {["#", c.colBrand, c.colCompounds, c.colTotal].map((h, i) => (
@@ -293,15 +293,15 @@ function IndexSection({ c, data, guides = [] }: { c: HubContent["index"]; data?:
               </thead>
               <tbody>
                 {data.rows.map((r) => (
-                  <tr key={r.rank} style={{ borderTop: "1px solid rgba(27,66,41,0.12)", backgroundColor: r.mine ? "rgba(205,219,45,0.22)" : undefined }}>
-                    <td className="p-3 md:p-4" style={{ fontFamily: UDC, color: "rgba(27,66,41,0.55)" }}>{String(r.rank).padStart(2, "0")}</td>
+                  <tr key={r.rank} style={{ borderTop: "1px solid color-mix(in srgb, var(--ink) 12%, transparent)", backgroundColor: r.mine ? "rgba(205,219,45,0.22)" : undefined }}>
+                    <td className="p-3 md:p-4" style={{ fontFamily: UDC, color: "color-mix(in srgb, var(--ink) 55%, transparent)" }}>{String(r.rank).padStart(2, "0")}</td>
                     <td className="p-3 md:p-4">
                       <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.02rem" }}>{r.brand}</span>
-                      <span style={{ color: "rgba(27,66,41,0.7)" }}> · {r.oil}</span>
-                      <span className="block" style={{ fontSize: "0.82rem", color: "rgba(27,66,41,0.6)" }}>{r.origin}</span>
+                      <span style={{ color: "color-mix(in srgb, var(--ink) 70%, transparent)" }}> · {r.oil}</span>
+                      <span className="block" style={{ fontSize: "0.82rem", color: "color-mix(in srgb, var(--ink) 60%, transparent)" }}>{r.origin}</span>
                     </td>
-                    <td className="p-3 md:p-4" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", whiteSpace: "nowrap" }}>{r.compounds}<span style={{ fontFamily: SG, fontWeight: 400, fontSize: "0.78rem", color: "rgba(27,66,41,0.6)" }}> mg/kg</span></td>
-                    <td className="p-3 md:p-4 hidden sm:table-cell" style={{ whiteSpace: "nowrap", color: "rgba(27,66,41,0.75)" }}>{r.total} · {r.method}</td>
+                    <td className="p-3 md:p-4" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", whiteSpace: "nowrap" }}>{r.compounds}<span style={{ fontFamily: SG, fontWeight: 400, fontSize: "0.78rem", color: "color-mix(in srgb, var(--ink) 60%, transparent)" }}> mg/kg</span></td>
+                    <td className="p-3 md:p-4 hidden sm:table-cell" style={{ whiteSpace: "nowrap", color: "color-mix(in srgb, var(--ink) 75%, transparent)" }}>{r.total} · {r.method}</td>
                   </tr>
                 ))}
               </tbody>
@@ -316,7 +316,7 @@ function IndexSection({ c, data, guides = [] }: { c: HubContent["index"]; data?:
             <a
               href={data.href}
               className="inline-flex items-center justify-center px-7 py-4 rounded-lg transition-transform duration-300 hover:scale-105"
-              style={{ fontFamily: UDC, backgroundColor: ACCENT, color: GREEN, fontSize: "clamp(1rem, 1.2vw, 1.2rem)", letterSpacing: "0.03em", fontWeight: 700, whiteSpace: "nowrap" }}>
+              style={{ fontFamily: UDC, backgroundColor: ACCENT, color: "var(--ink)", fontSize: "clamp(1rem, 1.2vw, 1.2rem)", letterSpacing: "0.03em", fontWeight: 700, whiteSpace: "nowrap" }}>
               {c.cta}
             </a>
           </div>
@@ -345,7 +345,7 @@ function HighPolyphenolInner({ initialPosts, locale, indexData, labNumbers }: { 
     : undefined;
 
   return (
-    <div className="relative min-h-screen" style={{ backgroundColor: CREAM }}>
+    <div className="relative min-h-screen" style={{ backgroundColor: "var(--page)" }}>
       <Header
         onWaitlistClick={() => setIsWaitlistOpen(true)}
         locale={locale}

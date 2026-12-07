@@ -25,7 +25,7 @@ export const ProductLabTrust = ({ content, labReportUrl, locale = DEFAULT_LOCALE
     ? <span role="img" aria-label="Lab flask" className={`${className} inline-block`} style={{ width: size, height: size, backgroundColor: iconColor, WebkitMask: "url(/icons/flask.svg) center / contain no-repeat", mask: "url(/icons/flask.svg) center / contain no-repeat" }} />
     : <img src="/icons/flask.svg" alt="Lab flask" className={className} style={{ width: size, height: size }} />;
   return (
-    <section className="pt-14 md:pt-20 lg:pt-24 pb-[35px] md:pb-[51px] lg:pb-[62px]" style={{ backgroundColor: '#FFFAEA' }}>
+    <section className="pt-14 md:pt-20 lg:pt-24 pb-[35px] md:pb-[51px] lg:pb-[62px]" style={{ backgroundColor: 'var(--page)' }}>
       <div className="container mx-auto px-6">
         <div className="max-w-5xl mx-auto">
           <div className="mb-12">

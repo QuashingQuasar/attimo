@@ -34,7 +34,7 @@ const switcher = { nav, label: t.oil.navLabel, latest: t.oil.latest };
 <div class="relative min-h-screen">
   <Header client:load locale={locale} />
 
-  <main style={`color:${GREEN};`} data-initial-tab={initial ?? undefined}>
+  <main style={`color:var(--ink);`} data-initial-tab={initial ?? undefined}>
     {pending && (
       <div id={pending.anchor} role="tabpanel" data-harvest-panel={pending.anchor}>
         <PendingCertificateSections name={pending.name} harvest={pending.harvest} long={pending.long} content={t}>

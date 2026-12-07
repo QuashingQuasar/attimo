@@ -61,7 +61,7 @@ export const Header = ({
   forceScrolled = false,
   forceTransparent: _forceTransparent = false,
   darkNav = false,
-  themeToggle = false,
+  themeToggle = true,
   locale = DEFAULT_LOCALE,
   pageNav,
   pageNavLayout = "leading",

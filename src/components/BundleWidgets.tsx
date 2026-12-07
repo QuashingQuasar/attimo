@@ -60,13 +60,13 @@ export const BundleWidgets = ({
       <div className="text-center mb-14 md:mb-16">
         <h2
           className="mb-4 mx-auto"
-          style={{ fontFamily: "Beverly Drive, serif", color: "#1B4229", fontSize: "clamp(2.2rem, 4.5vw, 4rem)", letterSpacing: "0.05em" }}
+          style={{ fontFamily: "Beverly Drive, serif", color: "var(--ink)", fontSize: "clamp(2.2rem, 4.5vw, 4rem)", letterSpacing: "0.05em" }}
         >
           {sectionHeading}
         </h2>
         <p
           className="mx-auto text-center"
-          style={{ fontFamily: "Space Grotesk, sans-serif", color: "#1B4229", opacity: 0.5, fontSize: "clamp(1.4rem, 1.8vw, 1.8rem)", lineHeight: 1.7, maxWidth: "800px" }}
+          style={{ fontFamily: "Space Grotesk, sans-serif", color: "var(--ink)", opacity: 0.5, fontSize: "clamp(1.4rem, 1.8vw, 1.8rem)", lineHeight: 1.7, maxWidth: "800px" }}
         >
           {sectionSubtitle}
         </p>
@@ -92,7 +92,7 @@ export const BundleWidgets = ({
                 <div className="absolute top-0 right-0 z-10 px-4 pt-4 md:px-5 md:pt-5 flex justify-end">
                   <span
                     className="oil-card-label whitespace-nowrap rounded-md px-2.5 py-1"
-                    style={{ fontFamily: "UDC Working Man Sans, sans-serif", letterSpacing: "0.1em", color: "#FFFAEA", backgroundColor: "rgba(27,66,41,0.82)" }}
+                    style={{ fontFamily: "UDC Working Man Sans, sans-serif", letterSpacing: "0.1em", color: "#FFFAEA", backgroundColor: "color-mix(in srgb, var(--ink) 82%, transparent)" }}
                   >
                     {b.badge.toUpperCase()}
                   </span>
@@ -111,12 +111,12 @@ export const BundleWidgets = ({
               </div>
 
               <div className="flex flex-col items-center text-center px-2">
-                <h3 className="mb-1.5" style={{ fontFamily: "Beverly Drive, serif", color: "#1B4229", fontSize: "clamp(1.8rem, 2.7vw, 2.7rem)", letterSpacing: "0.04em", lineHeight: 1.32 }}>
+                <h3 className="mb-1.5" style={{ fontFamily: "Beverly Drive, serif", color: "var(--ink)", fontSize: "clamp(1.8rem, 2.7vw, 2.7rem)", letterSpacing: "0.04em", lineHeight: 1.32 }}>
                   {f.cardTitleLines
                     ? f.cardTitleLines.map((line, i) => <span key={i} className="block">{line}</span>)
                     : f.title}
                 </h3>
-                <p className="uppercase mb-3 flex flex-col md:flex-row md:flex-wrap items-center justify-center gap-1.5 md:gap-x-3 md:gap-y-1" style={{ fontFamily: "UDC Working Man Sans, sans-serif", color: "#1B4229", fontSize: "clamp(1.18rem, 1.46vw, 1.46rem)", letterSpacing: "0.15em", opacity: 0.7 }}>
+                <p className="uppercase mb-3 flex flex-col md:flex-row md:flex-wrap items-center justify-center gap-1.5 md:gap-x-3 md:gap-y-1" style={{ fontFamily: "UDC Working Man Sans, sans-serif", color: "var(--ink)", fontSize: "clamp(1.18rem, 1.46vw, 1.46rem)", letterSpacing: "0.15em", opacity: 0.7 }}>
                   {b.contents.map((v) => (
                     <span key={v.handle} className="inline-flex items-center gap-1.5">
                       {v.name.split(" ")[0]}
@@ -124,7 +124,7 @@ export const BundleWidgets = ({
                     </span>
                   ))}
                 </p>
-                <p className="flex items-baseline gap-2" style={{ fontFamily: "UDC Working Man Sans, sans-serif", color: "#1B4229", fontSize: "clamp(1.35rem, 1.8vw, 1.8rem)", letterSpacing: "0.03em" }}>
+                <p className="flex items-baseline gap-2" style={{ fontFamily: "UDC Working Man Sans, sans-serif", color: "var(--ink)", fontSize: "clamp(1.35rem, 1.8vw, 1.8rem)", letterSpacing: "0.03em" }}>
                   <span>{formatPrice(price, locale)}</span>
                   <span className="line-through" style={{ opacity: 0.4, fontSize: "0.8em" }}>{formatPrice(singles, locale)}</span>
                 </p>

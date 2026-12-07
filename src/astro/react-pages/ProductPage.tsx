@@ -419,8 +419,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
   if (loading) {
     return (
-      <div className="min-h-screen" style={{ backgroundColor: '#FFFAEA' }}>
-      <Header onWaitlistClick={() => {}} forceScrolled locale={locale} />
+      <div className="min-h-screen" style={{ backgroundColor: 'var(--page)' }}>
+      <Header onWaitlistClick={() => {}} forceScrolled themeToggle={th} locale={locale} />
         <div className="flex items-center justify-center min-h-[60vh]">
           <p className="text-olive-medium">{t.loading}</p>
         </div>
@@ -430,8 +430,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
   if (!product) {
     return (
-      <div className="min-h-screen" style={{ backgroundColor: '#FFFAEA' }}>
-        <Header onWaitlistClick={() => {}} forceScrolled locale={locale} />
+      <div className="min-h-screen" style={{ backgroundColor: 'var(--page)' }}>
+        <Header onWaitlistClick={() => {}} forceScrolled themeToggle={th} locale={locale} />
         <div className="flex items-center justify-center min-h-[60vh]">
           <p className="text-olive-medium">{t.notFound}</p>
         </div>
@@ -529,7 +529,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   const buyTotal = buyQty * (isBox ? boxPrice : activePrice) * (1 - buyDiscount);
 
   return (
-    <div className={`relative min-h-screen flex flex-col${lp ? " pdp-label" : ""}${fp ? " pdp-field" : ""}${th ? " pdp-theme" : ""}`} style={{ backgroundColor: th ? T.page : "#FFFAEA" }}>
+    <div className={`relative min-h-screen flex flex-col${lp ? " pdp-label" : ""}${fp ? " pdp-field" : ""}${th ? " pdp-theme" : " theme-off"}`} style={{ backgroundColor: th ? T.page : "#FFFAEA" }}>
       {/* Label design: the buy column on the label's ink. Unselected options
           are outlined, the selected one takes the field (as the lab sheet), add to cart is the only
           print-colour fill; header links turn cream over the ink column. */}
@@ -872,9 +872,9 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                             align="start"
                             className="p-4 normal-case tracking-normal"
                             style={{
-                              backgroundColor: '#FFFAEA',
-                              color: '#1B4229',
-                              borderColor: 'rgba(27, 66, 41, 0.2)',
+                              backgroundColor: 'var(--page)',
+                              color: 'var(--ink)',
+                              borderColor: 'color-mix(in srgb, var(--ink) 20%, transparent)',
                               maxWidth: '300px',
                             }}
                             onPointerDownOutside={(e) => e.preventDefault()}

@@ -4,10 +4,11 @@ import { Footer } from "@/components/Footer";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 
-const TEXT = "#1B4229";
-const TEXT_MUTED = "#5a6e54";
-const BORDER = "rgba(27, 66, 41, 0.12)";
-const CARD_BG = "#f5edda";
+// Theme tokens (global.css): light values are the original colours.
+const TEXT = "var(--ink)";
+const TEXT_MUTED = "var(--ink-5a)";
+const BORDER = "color-mix(in srgb, var(--ink) 12%, transparent)";
+const CARD_BG = "var(--card-sand)";
 const ACCENT = "#CDDB2D";
 const CREAM = "#FFFAEA";
 
@@ -57,7 +58,7 @@ const AmbassadorsPage = ({ locale = DEFAULT_LOCALE }: AmbassadorsPageProps = {})
   return (
     <div
       className="relative min-h-screen"
-      style={{ backgroundColor: CREAM, fontFamily: FONT, color: TEXT }}
+      style={{ backgroundColor: "var(--page)", fontFamily: FONT, color: "var(--ink)" }}
     >
       <Header
         onWaitlistClick={() => setIsWaitlistOpen(true)}
@@ -165,7 +166,7 @@ const AmbassadorsPage = ({ locale = DEFAULT_LOCALE }: AmbassadorsPageProps = {})
             <a
               href="#form"
               style={{
-                color: TEXT,
+                color: "var(--ink)",
                 textDecoration: "underline",
                 textUnderlineOffset: 3,
               }}
@@ -208,7 +209,7 @@ const AmbassadorsPage = ({ locale = DEFAULT_LOCALE }: AmbassadorsPageProps = {})
           <p
             style={{
               fontSize: "clamp(17px, 1.35vw, 22px)",
-              color: TEXT,
+              color: "var(--ink)",
               fontWeight: 400,
               maxWidth: 700,
             }}
@@ -257,7 +258,7 @@ const AmbassadorsPage = ({ locale = DEFAULT_LOCALE }: AmbassadorsPageProps = {})
                 display: "inline-block",
                 padding: "18px 48px",
                 background: ACCENT,
-                color: TEXT,
+                color: "#1B4229",
                 border: "none",
                 fontFamily: FONT,
                 fontSize: 15,
@@ -320,7 +321,7 @@ const sectionHeading = {
   fontWeight: 400,
   lineHeight: 1.15,
   marginBottom: 28,
-  color: TEXT,
+  color: "var(--ink)",
   letterSpacing: "-0.5px",
   textWrap: "balance" as const,
 };
@@ -347,7 +348,7 @@ const Step = ({
       style={{
         fontSize: 15,
         fontWeight: 600,
-        color: TEXT,
+        color: "#1B4229",
         background: ACCENT,
         width: 44,
         height: 44,
@@ -367,7 +368,7 @@ const Step = ({
           fontSize: "clamp(19px, 1.5vw, 24px)",
           fontWeight: 500,
           marginBottom: 8,
-          color: TEXT,
+          color: "var(--ink)",
         }}
       >
         {title}
@@ -397,8 +398,8 @@ const DealCard = ({
 }) => (
   <div
     style={{
-      background: dark ? TEXT : CARD_BG,
-      border: `1px solid ${dark ? TEXT : BORDER}`,
+      background: dark ? "#1B4229" : CARD_BG,
+      border: `1px solid ${dark ? "#1B4229" : BORDER}`,
       borderRadius: 10,
       padding: "52px 44px",
       color: dark ? CREAM : TEXT,
@@ -465,7 +466,7 @@ const FormField = ({
     background: CARD_BG,
     border: `1px solid ${BORDER}`,
     borderRadius: 6,
-    color: TEXT,
+    color: "var(--ink)",
     outline: "none",
     transition: "border-color 0.2s ease",
     width: "100%",

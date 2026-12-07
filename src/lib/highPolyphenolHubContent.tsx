@@ -138,7 +138,7 @@ const en: HubContent = {
     guideLink: (
       <>
         Want the full picture?{" "}
-        <a href="/blog/high-polyphenol-olive-oil-guide" className="underline underline-offset-4 hover:opacity-70 transition-opacity" style={{ color: "#1B4229", fontWeight: 600 }}>Read our complete guide to high-polyphenol olive oil</a>{" "}
+        <a href="/blog/high-polyphenol-olive-oil-guide" className="underline underline-offset-4 hover:opacity-70 transition-opacity" style={{ color: "var(--ink)", fontWeight: 600 }}>Read our complete guide to high-polyphenol olive oil</a>{" "}
         <span aria-hidden="true">→</span>
       </>
     ),

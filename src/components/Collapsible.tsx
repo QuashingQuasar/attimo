@@ -16,7 +16,7 @@ export function Collapsible({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="mt-6 pt-6" style={{ borderTop: "1px solid rgba(27, 66, 41, 0.15)" }}>
+    <div className="mt-6 pt-6" style={{ borderTop: "1px solid color-mix(in srgb, var(--ink) 15%, transparent)" }}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -27,7 +27,7 @@ export function Collapsible({
           className="uppercase"
           style={{
             fontFamily: "UDC Working Man Sans, sans-serif",
-            color: "#1B4229",
+            color: "var(--ink)",
             letterSpacing: "0.1em",
             fontSize: "0.85rem",
             opacity: 0.7,
@@ -39,7 +39,7 @@ export function Collapsible({
           size={18}
           className="transition-transform duration-300 ease-out"
           style={{
-            color: "#1B4229",
+            color: "var(--ink)",
             opacity: 0.6,
             transform: open ? "rotate(180deg)" : "rotate(0deg)",
           }}

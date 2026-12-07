@@ -32,12 +32,12 @@ const pillStyle = "font-family: 'UDC Working Man Sans', sans-serif;";
 const formatDate = (dateStr: string) =>
   new Date(dateStr).toLocaleDateString(dateLocale, { month: "long", year: "numeric" });
 
-const dateStyle = "font-family: 'UDC Working Man Sans', sans-serif; font-size: 15px; color: #1B422980;";
-const titleFont = "font-family: 'UDC Working Man Sans', sans-serif; color: #1B4229; font-weight: 700; text-wrap: balance;";
-const excerptFont = "font-family: 'Space Grotesk', sans-serif; color: rgba(27,66,41,0.78);";
+const dateStyle = "font-family: 'UDC Working Man Sans', sans-serif; font-size: 15px; color: color-mix(in srgb, var(--ink) 50%, transparent);";
+const titleFont = "font-family: 'UDC Working Man Sans', sans-serif; color: var(--ink); font-weight: 700; text-wrap: balance;";
+const excerptFont = "font-family: 'Space Grotesk', sans-serif; color: color-mix(in srgb, var(--ink) 78%, transparent);";
 const button =
   "inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm transition-colors duration-200 group-hover:bg-[#1B4229] group-hover:text-[#FFFAEA]";
-const buttonStyle = "font-family: 'UDC Working Man Sans', sans-serif; background-color: #FFFFFF; color: #1B4229; border: 1px solid #1B422926;";
+const buttonStyle = "font-family: 'UDC Working Man Sans', sans-serif; background-color: var(--surface); color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);";
 ---
 
 {catKeys.length > 0 && (
@@ -57,7 +57,7 @@ const buttonStyle = "font-family: 'UDC Working Man Sans', sans-serif; background
     class="blog-tile group grid grid-cols-1 md:grid-cols-2 rounded-xl overflow-hidden"
     style={`margin-top: ${catKeys.length ? 24 : 48}px; background-color: ${BLOG_TINT};`}
   >
-    <div class="overflow-hidden" style="aspect-ratio: 16/10; background-color: #1B422910;">
+    <div class="overflow-hidden" style="aspect-ratio: 16/10; background-color: color-mix(in srgb, var(--ink) 6%, transparent);">
       {featured.coverImage && (
         <img
           src={urlFor(featured.coverImage).width(1400).auto("format").url()}
@@ -89,7 +89,7 @@ const buttonStyle = "font-family: 'UDC Working Man Sans', sans-serif; background
       class="blog-tile group flex flex-col rounded-xl overflow-hidden"
       style={`background-color: ${BLOG_TINT};`}
     >
-      <div class="overflow-hidden" style="aspect-ratio: 16/10; background-color: #1B422910;">
+      <div class="overflow-hidden" style="aspect-ratio: 16/10; background-color: color-mix(in srgb, var(--ink) 6%, transparent);">
         {post.coverImage && (
           <img
             src={urlFor(post.coverImage).width(960).auto("format").url()}
@@ -116,9 +116,9 @@ const buttonStyle = "font-family: 'UDC Working Man Sans', sans-serif; background
 </div>
 
 <style>
-  .blog-filter button { background: #FFFFFF; color: #1B4229; border-color: #1B422926; }
-  .blog-filter button:hover { border-color: #1B4229; }
-  .blog-filter button[aria-pressed="true"] { background: #1B4229; color: #FFFAEA; border-color: #1B4229; }
+  .blog-filter button { background: var(--surface); color: var(--ink); border-color: color-mix(in srgb, var(--ink) 15%, transparent); }
+  .blog-filter button:hover { border-color: var(--line-strong); }
+  .blog-filter button[aria-pressed="true"] { background: #1B4229; color: #FFFAEA; border-color: var(--line-strong); }
   .blog-tile[hidden] { display: none; }
 </style>
 

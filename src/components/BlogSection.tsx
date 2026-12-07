@@ -187,7 +187,7 @@ export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, he
               placeholder={t.emailPlaceholder}
               className="px-4 py-2.5 rounded-lg text-sm font-space-grotesk flex-1 md:w-64 outline-none transition-shadow duration-200 focus:ring-2"
               style={{
-                backgroundColor: "#FFFFFF",
+                backgroundColor: "var(--surface)",
                 color: ink,
                 border: `1px solid ${alpha(ink, "25")}`
               }} />

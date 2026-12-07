@@ -47,7 +47,7 @@ const {
   ogType = "website",
   noIndex = false,
   bodyClass = "",
-  bodyStyle = "background-color: #FAF9F6;",
+  bodyStyle = "background-color: var(--post-page);",
   jsonLd,
   hreflangPath,
   hreflangs: hreflangsProp,
@@ -260,7 +260,7 @@ const allJsonLd = [organizationJsonLd, ...jsonLdArray];
     <!-- Vercel Web Analytics: cookieless page views and sources for every visitor; it feeds no ad platform. -->
     <Analytics />
   </head>
-  <body class={bodyClass} style={bodyStyle}>
+  <body class={`theme-scope ${bodyClass}`.trim()} style={bodyStyle}>
     <!-- Google Tag Manager (noscript) -->
     <noscript>
       <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5HD4T66" height="0" width="0" style="display:none;visibility:hidden"></iframe>

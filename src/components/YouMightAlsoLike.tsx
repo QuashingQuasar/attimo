@@ -115,7 +115,7 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_
   }, []);
 
   // Fixed light bg so the section visually separates from BlogSection below.
-  const bgColor = "#FFFAEA";
+  const bgColor = "var(--page)";
   const textColor = ink ?? "var(--ink)";
 
   return (
@@ -183,7 +183,7 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_
                   style={{
                     fontFamily: "UDC Working Man Sans, sans-serif",
                     letterSpacing: "0.1em",
-                    color: "#1B4229"
+                    color: "var(--ink)"
                   }}>
                   
                     {oil.flag} {oil.origin.toUpperCase()}
@@ -193,7 +193,7 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_
                   style={{
                     fontFamily: "UDC Working Man Sans, sans-serif",
                     letterSpacing: "0.1em",
-                    color: "#1B4229"
+                    color: "var(--ink)"
                   }}>
                   
                     {t.oilCollection.size}

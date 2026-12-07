@@ -25,13 +25,13 @@ const LegalPage = ({ doc, locale = DEFAULT_LOCALE }: { doc: LegalDoc; locale?: L
   useEffect(() => { document.title = doc.metaTitle; return () => { document.title = 'ATTIMO Specialty Extra Virgin Olive Oil'; }; }, [doc.metaTitle]);
 
   return (
-    <div className="relative min-h-screen" style={{ backgroundColor: '#FFFAEA' }}>
+    <div className="relative min-h-screen" style={{ backgroundColor: 'var(--page)' }}>
       <Header onWaitlistClick={() => setIsWaitlistOpen(true)} forceScrolled locale={locale} />
       <main className="pt-32 pb-20 px-6">
         <div className="container mx-auto max-w-3xl">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif', color: '#1B4229' }}>{doc.title}</h1>
-          <p className="text-sm mb-12" style={{ fontFamily: 'Space Grotesk, sans-serif', color: '#1B4229', opacity: 0.6 }}>{doc.updated}</p>
-          <div className="space-y-10" style={{ fontFamily: 'Space Grotesk, sans-serif', color: '#1B4229' }}>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--ink)' }}>{doc.title}</h1>
+          <p className="text-sm mb-12" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--ink)', opacity: 0.6 }}>{doc.updated}</p>
+          <div className="space-y-10" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--ink)' }}>
             {doc.sections.map((s) => (
               <section key={s.h2}>
                 <h2 className="text-2xl font-semibold mb-3">{s.h2}</h2>

@@ -51,7 +51,7 @@ export function VariantSelector({ options, variants, selected, onChange }: Props
             className="uppercase mb-2"
             style={{
               fontFamily: "UDC Working Man Sans, sans-serif",
-              color: "#1B4229",
+              color: "var(--ink)",
               letterSpacing: "0.1em",
               fontSize: "0.85rem",
               opacity: 0.7,
@@ -78,9 +78,9 @@ export function VariantSelector({ options, variants, selected, onChange }: Props
                     letterSpacing: "0.05em",
                     fontSize: "0.95rem",
                     cursor: available ? "pointer" : "not-allowed",
-                    borderColor: "#1B4229",
+                    borderColor: "var(--line-strong)",
                     backgroundColor: isSelected ? "#1B4229" : "transparent",
-                    color: isSelected ? "#FFFAEA" : "#1B4229",
+                    color: isSelected ? "#FFFAEA" : "var(--ink)",
                     opacity: available ? 1 : 0.35,
                     textDecoration: available ? "none" : "line-through",
                   }}

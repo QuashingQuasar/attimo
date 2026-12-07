@@ -48,7 +48,7 @@ export const SpecialtyIntro = ({ locale = DEFAULT_LOCALE }: { locale?: Locale })
 };
 
 const CSS = `
-.si-section { background-color: #FFFAEA; color: ${GREEN}; padding: 0 1.5rem; }
+.si-section { background-color: var(--page); color:var(--ink); padding: 0 1.5rem; }
 .si-inner { max-width: 1280px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: clamp(4.5rem, 9vw, 7rem) 0 clamp(3rem, 6vw, 5rem); }
 .si-head { text-align: center; margin: 0 0 clamp(2.5rem, 5vw, 4rem); }
 .si-title {

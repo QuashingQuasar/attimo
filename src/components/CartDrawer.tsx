@@ -291,13 +291,13 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
             )}
             <p
               className="text-xs font-medium leading-tight"
-              style={{ color: '#1B4229', fontFamily: 'Space Grotesk, sans-serif' }}
+              style={{ color: 'var(--ink)', fontFamily: 'Space Grotesk, sans-serif' }}
             >
               {name}
             </p>
             <p
               className="text-xs mb-1.5"
-              style={{ color: '#1B4229', opacity: 0.75, fontFamily: 'Space Grotesk, sans-serif' }}
+              style={{ color: 'var(--ink)', opacity: 0.75, fontFamily: 'Space Grotesk, sans-serif' }}
             >
               {formatPrice(price, locale)}
             </p>
@@ -307,7 +307,7 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
               className="px-3 py-1 text-xs font-bold rounded transition-opacity hover:opacity-90"
               style={{
                 backgroundColor: 'rgb(205, 219, 45)',
-                color: '#1B4229',
+                color: 'var(--ink)',
                 fontFamily: 'UDC Working Man Sans, sans-serif',
               }}
             >
@@ -321,7 +321,7 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
 
   const recommendationsHeadingStyle = {
     fontFamily: 'UDC Working Man Sans, sans-serif',
-    color: '#1B4229',
+    color: 'var(--ink)',
     letterSpacing: '0.05em',
   } as const;
 
@@ -342,7 +342,7 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
               className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs font-semibold"
               style={{
                 backgroundColor: 'rgb(205, 219, 45)',
-                color: '#1B4229',
+                color: 'var(--ink)',
                 border: 'none'
               }}
             >
@@ -352,14 +352,14 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
         </button>
       </SheetTrigger>
 
-      <SheetContent className="w-full sm:max-w-lg flex flex-col h-full" style={{ backgroundColor: 'rgb(255, 250, 234)' }}>
+      <SheetContent className="w-full sm:max-w-lg flex flex-col h-full" style={{ backgroundColor: 'var(--page)' }}>
         <SheetHeader className="flex-shrink-0 text-left">
           <SheetTitle asChild>
             <h1
               className="font-bold uppercase tracking-tight m-0"
               style={{
                 fontFamily: 'UDC Working Man Sans, sans-serif',
-                color: '#1B4229',
+                color: 'var(--ink)',
                 fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
                 lineHeight: 1.05,
               }}
@@ -402,7 +402,7 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
                       className="px-3 py-2 rounded-md text-sm font-semibold text-center"
                       style={{
                         backgroundColor: 'rgba(205, 219, 45, 0.25)',
-                        color: '#1B4229',
+                        color: 'var(--ink)',
                         fontFamily: 'Space Grotesk, sans-serif',
                       }}
                     >
@@ -412,8 +412,8 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
                     <div
                       className="px-3 py-2 rounded-md text-sm text-center"
                       style={{
-                        backgroundColor: 'rgba(27, 66, 41, 0.06)',
-                        color: '#1B4229',
+                        backgroundColor: 'color-mix(in srgb, var(--ink) 6%, transparent)',
+                        color: 'var(--ink)',
                         fontFamily: 'Space Grotesk, sans-serif',
                       }}
                     >
@@ -442,7 +442,7 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
                         {!isOilItem(item) && item.variantTitle && item.variantTitle !== "Default Title" && (
                           <span
                             className="text-xs uppercase"
-                            style={{ fontFamily: 'UDC Working Man Sans, sans-serif', color: '#1B4229', opacity: 0.7, letterSpacing: '0.08em' }}
+                            style={{ fontFamily: 'UDC Working Man Sans, sans-serif', color: 'var(--ink)', opacity: 0.7, letterSpacing: '0.08em' }}
                           >
                             {variantLabel(item)}
                           </span>
@@ -486,8 +486,8 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
                 <div
                   className="flex-shrink-0 mb-3 px-3 py-2 rounded-md text-xs text-center"
                   style={{
-                    backgroundColor: 'rgba(27, 66, 41, 0.06)',
-                    color: '#1B4229',
+                    backgroundColor: 'color-mix(in srgb, var(--ink) 6%, transparent)',
+                    color: 'var(--ink)',
                     fontFamily: 'Space Grotesk, sans-serif',
                   }}
                 >
@@ -498,8 +498,8 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
               {/* Subtotal + Shipping rows — no combined total per spec. */}
               <div className="flex-shrink-0 space-y-1 pt-4 border-t">
                 <div className="flex justify-between items-center">
-                  <span className="text-base" style={{ color: '#1B4229' }}>{t.subtotal}</span>
-                  <span className="text-base font-semibold" style={{ color: '#1B4229' }}>
+                  <span className="text-base" style={{ color: 'var(--ink)' }}>{t.subtotal}</span>
+                  <span className="text-base font-semibold" style={{ color: 'var(--ink)' }}>
                     {hasVolumeDiscount && (
                       <span className="line-through opacity-60 font-normal mr-2">
                         {formatPrice(subtotalBeforeDiscount, locale, autoDecimals(subtotalBeforeDiscount))}
@@ -511,7 +511,7 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
                   </span>
                 </div>
                 <div className="flex justify-between items-center pb-2">
-                  <span className="text-base" style={{ color: '#1B4229' }}>{t.shipping}</span>
+                  <span className="text-base" style={{ color: 'var(--ink)' }}>{t.shipping}</span>
                   <span
                     className="text-base font-semibold"
                     style={{ color: qualifiesForFreeShipping ? '#1B4229' : 'rgba(27, 66, 41, 0.7)' }}
@@ -526,7 +526,7 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
                   disabled={items.length === 0 || isLoading}
                   style={{
                     backgroundColor: 'rgb(205, 219, 45)',
-                    color: '#1B4229',
+                    color: 'var(--ink)',
                     fontFamily: 'UDC Working Man Sans, sans-serif'
                   }}
                 >

@@ -21,5 +21,5 @@ export const stat = `font-family:${UDC}; font-weight:300; font-size:clamp(2.4rem
 export const btn = `font-family:${UDC}; font-weight:700; font-size:1.05rem; letter-spacing:.05em; border-radius:8px; padding:.95rem 1.6rem; display:inline-block;`;
 
 // Card fills per surface.
-export const cardOnCream = `background-color:#FFFFFF; border:1px solid rgba(27,66,41,.18); border-radius:1rem;`;
+export const cardOnCream = `background-color:var(--surface); border:1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius:1rem;`;
 export const cardOnGreen = `background-color:rgba(255,250,234,.07); border:1px solid rgba(255,250,234,.22); border-radius:1rem;`;

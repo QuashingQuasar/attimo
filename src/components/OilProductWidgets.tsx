@@ -269,7 +269,7 @@ export const OilProductWidgets = ({
                   style={{
                     fontFamily: "UDC Working Man Sans, sans-serif",
                     letterSpacing: "0.1em",
-                    color: "#1B4229"
+                    color: "var(--ink)"
                   }}>
                     {oil.flag} {oil.origin.toUpperCase()}
                   </span>
@@ -283,7 +283,7 @@ export const OilProductWidgets = ({
                       role="group"
                       aria-label={t.oilCollection.size}
                       style={{
-                        border: "1.5px solid rgba(27,66,41,0.3)",
+                        border: "1.5px solid color-mix(in srgb, var(--ink) 30%, transparent)",
                         borderRadius: "9999px",
                         padding: "2px",
                         gap: "2px",

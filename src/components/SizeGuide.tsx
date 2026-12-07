@@ -16,7 +16,7 @@ export function SizeGuide({ guide }: { guide: SizeGuideData }) {
         style={{
           borderCollapse: "collapse",
           fontFamily: "Space Grotesk, sans-serif",
-          color: "#1B4229",
+          color: "var(--ink)",
         }}
       >
         <thead>
@@ -32,7 +32,7 @@ export function SizeGuide({ guide }: { guide: SizeGuideData }) {
                   fontSize: "0.95rem",
                   fontWeight: 400,
                   opacity: 0.6,
-                  borderBottom: "1px solid rgba(27, 66, 41, 0.2)",
+                  borderBottom: "1px solid color-mix(in srgb, var(--ink) 20%, transparent)",
                 }}
               >
                 {h}
@@ -48,7 +48,7 @@ export function SizeGuide({ guide }: { guide: SizeGuideData }) {
                 style={{
                   fontWeight: 600,
                   fontSize: "1.25rem",
-                  borderBottom: "1px solid rgba(27, 66, 41, 0.08)",
+                  borderBottom: "1px solid color-mix(in srgb, var(--ink) 8%, transparent)",
                 }}
               >
                 {r.size}
@@ -60,7 +60,7 @@ export function SizeGuide({ guide }: { guide: SizeGuideData }) {
                   style={{
                     fontSize: "1.25rem",
                     opacity: 0.8,
-                    borderBottom: "1px solid rgba(27, 66, 41, 0.08)",
+                    borderBottom: "1px solid color-mix(in srgb, var(--ink) 8%, transparent)",
                   }}
                 >
                   {v}

@@ -27,7 +27,7 @@ const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 60
 
 const { UDC, SG } = FONTS;
 const { CREAM, GREEN, DEEP, CHARTREUSE } = C;
-const gr = (a: number) => `rgba(27,66,41,${a})`;
+const gr = (a: number) => `color-mix(in srgb, var(--ink) ${Math.round(a * 1000) / 10}%, transparent)`;
 const cr = (a: number) => `rgba(255,250,234,${a})`;
 
 const eyebrow = { fontFamily: UDC, fontWeight: 700, fontSize: "clamp(.9rem, 1.05vw, 1.05rem)", letterSpacing: ".15em", textTransform: "uppercase" } as const;
@@ -75,7 +75,7 @@ function NewHarvestInner({ locale, labNumbers }: { locale: Locale; labNumbers?: 
       answerElement: (
         <>
           {pre}
-          <a href={localizeHref(f.link.href, locale)} className="underline hover:no-underline" style={{ color: GREEN }}>{f.link.text}</a>
+          <a href={localizeHref(f.link.href, locale)} className="underline hover:no-underline" style={{ color: "var(--ink)" }}>{f.link.text}</a>
           {post}
         </>
       ),
@@ -83,7 +83,7 @@ function NewHarvestInner({ locale, labNumbers }: { locale: Locale; labNumbers?: 
   });
 
   return (
-    <div className="relative min-h-screen" style={{ backgroundColor: CREAM }}>
+    <div className="relative min-h-screen" style={{ backgroundColor: "var(--page)" }}>
       <Header
         locale={locale}
         pageNavLayout="leading"
@@ -132,11 +132,11 @@ function NewHarvestInner({ locale, labNumbers }: { locale: Locale; labNumbers?: 
       </section>
 
       {/* ═══ STATUS: the homepage timeline, then what each step means ═══ */}
-      <section id="status" className="scroll-mt-24 px-4 md:px-6 py-16 md:py-24" style={{ backgroundColor: CREAM }}>
+      <section id="status" className="scroll-mt-24 px-4 md:px-6 py-16 md:py-24" style={{ backgroundColor: "var(--page)" }}>
         <div className="mx-auto" style={{ maxWidth: 1190 }}>
           <div className="text-center mb-12">
             <p className="mb-4" style={{ ...eyebrow, color: gr(0.55) }}>{c.status.eyebrow}</p>
-            <h2 style={{ ...h2, color: GREEN }}>{c.status.h2}</h2>
+            <h2 style={{ ...h2, color: "var(--ink)" }}>{c.status.h2}</h2>
           </div>
           <Timeline locale={locale} />
           <div className="mt-14 md:mt-16 grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-14 items-center">
@@ -156,7 +156,7 @@ function NewHarvestInner({ locale, labNumbers }: { locale: Locale; labNumbers?: 
                 <li key={s.label} className="grid grid-cols-1 gap-2 py-6" style={{ borderBottom: `1px solid ${gr(0.18)}` }}>
                   <div>
                     <p className="mb-1 inline-flex items-center gap-3">
-                      <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", letterSpacing: ".08em", textTransform: "uppercase", color: GREEN }}>{s.label}</span>
+                      <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", letterSpacing: ".08em", textTransform: "uppercase", color: "var(--ink)" }}>{s.label}</span>
                       <span className="rounded-full px-2.5 py-0.5" style={{ fontFamily: UDC, fontWeight: 700, fontSize: ".72rem", letterSpacing: ".12em", textTransform: "uppercase", backgroundColor: now ? CHARTREUSE : "transparent", color: now ? GREEN : gr(0.55), border: `1px solid ${now ? CHARTREUSE : gr(0.3)}` }}>{state}</span>
                     </p>
                     <p style={{ fontFamily: SG, fontSize: "1.05rem", color: gr(0.62) }}>{s.when}</p>
@@ -171,16 +171,16 @@ function NewHarvestInner({ locale, labNumbers }: { locale: Locale; labNumbers?: 
       </section>
 
       {/* ═══ OILS: the homepage panels, then last season against this one ═══ */}
-      <section id="oils" className="scroll-mt-24" style={{ backgroundColor: CREAM }}>
+      <section id="oils" className="scroll-mt-24" style={{ backgroundColor: "var(--page)" }}>
         <div className="px-4 md:px-6 pt-4 md:pt-8 pb-12 md:pb-16 mx-auto text-center" style={{ maxWidth: 1200 }}>
           <p className="mb-4" style={{ ...eyebrow, color: gr(0.55) }}>{c.oils.eyebrow}</p>
-          <h2 className="mb-5" style={{ ...h2, color: GREEN }}>{c.oils.h2}</h2>
+          <h2 className="mb-5" style={{ ...h2, color: "var(--ink)" }}>{c.oils.h2}</h2>
           <p style={{ ...lead, color: gr(0.78) }}>{c.oils.lead}</p>
         </div>
         <Panels locale={locale} />
         <div className="px-4 md:px-6 py-14 md:py-20 mx-auto" style={{ maxWidth: 1190 }}>
-          <h3 className="mb-6" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.35rem", letterSpacing: "-.01em", color: GREEN }}>{c.oils.table.caption}</h3>
-          <div className="overflow-x-auto rounded-2xl" style={{ border: `1px solid ${gr(0.18)}`, backgroundColor: "#FFFFFF" }}>
+          <h3 className="mb-6" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.35rem", letterSpacing: "-.01em", color: "var(--ink)" }}>{c.oils.table.caption}</h3>
+          <div className="overflow-x-auto rounded-2xl" style={{ border: `1px solid ${gr(0.18)}`, backgroundColor: "var(--surface)" }}>
             <table className="w-full text-left" style={{ minWidth: 720, borderCollapse: "collapse" }}>
               <thead>
                 <tr style={{ backgroundColor: GREEN }}>
@@ -194,12 +194,12 @@ function NewHarvestInner({ locale, labNumbers }: { locale: Locale; labNumbers?: 
                   const last = LAST_SEASON[o.key];
                   return (
                     <tr key={o.key} style={{ borderTop: `1px solid ${gr(0.12)}` }}>
-                      <th scope="row" className="px-5 py-4" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.1rem", color: GREEN }}>{o.name}</th>
+                      <th scope="row" className="px-5 py-4" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.1rem", color: "var(--ink)" }}>{o.name}</th>
                       <td className="px-5 py-4" style={{ fontFamily: SG, fontSize: "1.02rem", color: gr(0.85) }}>{o.origin}</td>
                       <td className="px-5 py-4" style={{ fontFamily: SG, fontSize: "1.02rem", color: gr(0.85) }}>{o.flavour}</td>
                       <td className="px-5 py-4" style={{ fontFamily: SG, fontSize: "1.02rem", color: gr(0.85) }}>{last.value != null ? `${last.value} mg/kg` : c.oils.table.newOil}</td>
                       <td className="px-5 py-4" style={{ fontFamily: SG, fontSize: "1.02rem", color: gr(0.85) }}>{last.method ?? "—"}</td>
-                      <td className="px-5 py-4" style={{ fontFamily: SG, fontSize: "1.02rem", color: o.polyphenols != null ? GREEN : gr(0.6), fontStyle: o.polyphenols != null ? "normal" : "italic", fontWeight: o.polyphenols != null ? 600 : 400 }}>
+                      <td className="px-5 py-4" style={{ fontFamily: SG, fontSize: "1.02rem", color: o.polyphenols != null ? "var(--ink)" : gr(0.6), fontStyle: o.polyphenols != null ? "normal" : "italic", fontWeight: o.polyphenols != null ? 600 : 400 }}>
                         {o.polyphenols != null ? `${o.polyphenols} mg/kg` : t.upcoming.polyPending}
                       </td>
                     </tr>
@@ -209,7 +209,7 @@ function NewHarvestInner({ locale, labNumbers }: { locale: Locale; labNumbers?: 
             </table>
           </div>
           <p className="mt-5" style={{ fontFamily: SG, fontSize: "1rem", lineHeight: 1.6, color: gr(0.7) }}>{c.oils.table.note}</p>
-          <p className="mt-4 flex flex-wrap gap-x-8 gap-y-2" style={{ fontFamily: UDC, fontWeight: 700, fontSize: ".95rem", letterSpacing: ".06em", color: GREEN }}>
+          <p className="mt-4 flex flex-wrap gap-x-8 gap-y-2" style={{ fontFamily: UDC, fontWeight: 700, fontSize: ".95rem", letterSpacing: ".06em", color: "var(--ink)" }}>
             <a href={certHref} className="hover:opacity-70 transition-opacity">{c.oils.table.certificates}<Arrow /></a>
             <a href={methodsHref} className="hover:opacity-70 transition-opacity">{c.oils.table.methods}<Arrow /></a>
           </p>

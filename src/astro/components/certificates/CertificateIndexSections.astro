@@ -323,7 +323,7 @@ const comp = p.total ? [
 <!-- ═══ THE ORIGINAL DOCUMENT ═══ -->
 <section class="ci-paper px-4 md:px-8 py-20 md:py-28">
   <div class="mx-auto grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-10 items-start" style="max-width:1240px;">
-    <a href={c.certificate.pdf} target="_blank" rel="noopener" class="block overflow-hidden" style="border-radius:18px; border:1px solid rgba(14,28,21,.16);">
+    <a href={c.certificate.pdf} target="_blank" rel="noopener" class="block overflow-hidden" style="border-radius:18px; border:1px solid color-mix(in srgb, var(--ink-0e) 16%, transparent);">
       <img src={c.certificate.thumbnail} alt={fillT(t.detail.original.thumbAlt, { lab: c.certificate.lab_name, no: c.certificate.report_number })} width="640" height="905" loading="lazy" class="w-full h-auto" />
     </a>
     <div>
@@ -341,19 +341,19 @@ const comp = p.total ? [
 
 <style>
   .ci-dark{background-color:#0E1C15;color:#FFFAEA}
-  .ci-paper{background-color:#FFFAEA;color:#0E1C15}
+  .ci-paper{background-color:var(--page);color:var(--ink-0e)}
   .ci-lime{background-color:#CDDB2D;color:#0E1C15}
-  .ci-rule{border-top:1px solid rgba(14,28,21,.16);padding-top:clamp(56px,7vw,96px)}
+  .ci-rule{border-top:1px solid color-mix(in srgb, var(--ink-0e) 16%, transparent);padding-top:clamp(56px,7vw,96px)}
   .ci-eb-d{font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:#9BAA95}
-  .ci-eb{font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:rgba(14,28,21,.6)}
+  .ci-eb{font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:color-mix(in srgb, var(--ink-0e) 60%, transparent)}
   .ci-h1{margin-top:12px;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2.1rem,4.2vw,4rem);line-height:.98;letter-spacing:-.04em;color:#FFFAEA}
-  .ci-h2{margin-top:12px;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2rem,4vw,3.4rem);line-height:1;letter-spacing:-.035em;color:#0E1C15}
+  .ci-h2{margin-top:12px;font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(2rem,4vw,3.4rem);line-height:1;letter-spacing:-.035em;color:var(--ink-0e)}
   .ci-h2-d{font-family:'UDC Working Man Sans',sans-serif;font-weight:300;font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.03em;color:#FFFAEA}
   .ci-h3{font-family:'UDC Working Man Sans',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em}
-  .ci-lead{margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(14,28,21,.75)}
+  .ci-lead{margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:color-mix(in srgb, var(--ink-0e) 75%, transparent)}
   .ci-lead-d{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.5;color:rgba(255,250,234,.8)}
-  .ci-body{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;line-height:1.55;color:rgba(14,28,21,.82)}
-  .ci-foot{margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.55;color:rgba(14,28,21,.62)}
+  .ci-body{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;line-height:1.55;color:color-mix(in srgb, var(--ink-0e) 82%, transparent)}
+  .ci-foot{margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.55;color:color-mix(in srgb, var(--ink-0e) 62%, transparent)}
   .ci-note-d{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:.9rem;color:#9BAA95}
   .ci-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.98rem}
   .ci-btn-lime{background:#CDDB2D;color:#0E1C15;border:1px solid #CDDB2D}
@@ -361,7 +361,7 @@ const comp = p.total ? [
   .ci-btn-line:hover{border-color:#FFFAEA}
   .ci-btn-ink{background:#0E1C15;color:#FFFAEA}
   .ci-link{margin-left:6px;font-family:'Space Grotesk',sans-serif;font-size:.98rem;color:#CDDB2D;text-decoration:underline;text-underline-offset:4px}
-  .ci-ulink{font-family:'Space Grotesk',sans-serif;font-size:1rem;color:#0E1C15;text-decoration:underline;text-underline-offset:4px}
+  .ci-ulink{font-family:'Space Grotesk',sans-serif;font-size:1rem;color:var(--ink-0e);text-decoration:underline;text-underline-offset:4px}
   .ci-btn:focus-visible,.ci-link:focus-visible,.ci-ulink:focus-visible{outline:2px solid #CDDB2D;outline-offset:3px}
   .ci-labline{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);color:rgba(255,250,234,.75)}
   /* Result tiles: the Index's tile style, one result each. */
@@ -390,10 +390,10 @@ const comp = p.total ? [
   .ci-comp-h{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.05rem}
   .ci-comp-bar{display:flex;height:18px;margin-top:12px;border-radius:9px;overflow:hidden;background:rgba(14,28,21,.06)}
   .ci-comp-bar span{display:block;height:100%}
-  .ci-comp-k{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 22px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:rgba(14,28,21,.8)}
+  .ci-comp-k{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 22px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:color-mix(in srgb, var(--ink-0e) 80%, transparent)}
   .ci-comp-k li{display:inline-flex;align-items:center;gap:8px}
-  .ci-comp-k b{font-weight:600;color:#0E1C15;font-variant-numeric:tabular-nums}
-  .ci-comp-k i{font-style:normal;color:rgba(14,28,21,.55);font-variant-numeric:tabular-nums}
+  .ci-comp-k b{font-weight:600;color:var(--ink-0e);font-variant-numeric:tabular-nums}
+  .ci-comp-k i{font-style:normal;color:color-mix(in srgb, var(--ink-0e) 55%, transparent);font-variant-numeric:tabular-nums}
   .ci-sw{display:inline-block;width:12px;height:12px;border-radius:3px}
   /* Freshness: each figure against its legal limit. */
   .ci-limcol{width:22%;min-width:110px}
@@ -409,14 +409,14 @@ const comp = p.total ? [
   .ci-rng{display:block;font-weight:400;font-size:.85rem;color:#9BAA95}
   .ci-nt{color:#9BAA95}
   .ci-tab{width:100%;border-collapse:collapse;font-family:'Space Grotesk',sans-serif;font-size:.98rem}
-  .ci-tab th,.ci-tab td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid rgba(14,28,21,.14);vertical-align:top}
+  .ci-tab th,.ci-tab td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid color-mix(in srgb, var(--ink-0e) 14%, transparent);vertical-align:top}
   .ci-tab th{font-weight:600}
   .ci-tab .num{font-variant-numeric:tabular-nums;white-space:nowrap}
   .ci-tab td.num{font-weight:600}
   .ci-cname{font-weight:600}
-  .ci-csub{color:rgba(14,28,21,.55)}
-  .ci-cnote{display:block;margin-top:2px;font-size:.88rem;line-height:1.4;color:rgba(14,28,21,.6)}
-  .ci-unc{font-weight:400;color:rgba(14,28,21,.55)}
+  .ci-csub{color:color-mix(in srgb, var(--ink-0e) 55%, transparent)}
+  .ci-cnote{display:block;margin-top:2px;font-size:.88rem;line-height:1.4;color:color-mix(in srgb, var(--ink-0e) 60%, transparent)}
+  .ci-unc{font-weight:400;color:color-mix(in srgb, var(--ink-0e) 55%, transparent)}
   .ci-barcol{width:30%;min-width:120px}
   .ci-bar{display:block;margin-top:6px;height:8px;border-radius:999px;background:rgba(14,28,21,.08);overflow:hidden}
   .ci-bar span{display:block;height:100%;border-radius:999px;background:#4C8A3F}
@@ -424,23 +424,23 @@ const comp = p.total ? [
   .ci-pill{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(205,219,45,.55)}
   .ci-pill.is-out{background:#F6D2D0}
   /* Steps: the Index's numbered checks. */
-  .ci-steps{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;border-top:2px solid #0E1C15}
+  .ci-steps{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;border-top:2px solid var(--line-strong)}
   .ci-step{position:relative;padding:22px 24px 4px 0}
   .ci-snum{display:grid;place-items:center;width:36px;height:36px;margin-top:-41px;border-radius:999px;background:#0E1C15;color:#CDDB2D;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem}
-  .ci-sq{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:rgba(14,28,21,.68)}
-  .ci-sa{margin-top:4px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;color:#0E1C15}
+  .ci-sq{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:color-mix(in srgb, var(--ink-0e) 68%, transparent)}
+  .ci-sa{margin-top:4px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;color:var(--ink-0e)}
   .ci-lines{display:grid;gap:10px;margin:0;font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.45}
-  .ci-lines div{display:grid;grid-template-columns:10rem minmax(0,1fr);column-gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(14,28,21,.12)}
-  .ci-lines dt{color:rgba(14,28,21,.6)}
-  .ci-lines dd{margin:0;color:#0E1C15}
-  .ci-dots li{position:relative;padding-left:18px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.5;color:rgba(14,28,21,.75)}
+  .ci-lines div{display:grid;grid-template-columns:10rem minmax(0,1fr);column-gap:12px;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb, var(--ink-0e) 12%, transparent)}
+  .ci-lines dt{color:color-mix(in srgb, var(--ink-0e) 60%, transparent)}
+  .ci-lines dd{margin:0;color:var(--ink-0e)}
+  .ci-dots li{position:relative;padding-left:18px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.5;color:color-mix(in srgb, var(--ink-0e) 75%, transparent)}
   .ci-dots li + li{margin-top:8px}
   .ci-dots li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:#1B4229}
-  .ci-dots-l li{font-size:clamp(1.02rem,1.2vw,1.12rem);line-height:1.55;color:rgba(14,28,21,.82);max-width:80ch}
+  .ci-dots-l li{font-size:clamp(1.02rem,1.2vw,1.12rem);line-height:1.55;color:color-mix(in srgb, var(--ink-0e) 82%, transparent);max-width:80ch}
   .ci-dots-l li + li{margin-top:14px}
-  .ci-dots-l b{color:#0E1C15}
+  .ci-dots-l b{color:var(--ink-0e)}
   @media (max-width:767px){
-    .ci-steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid #0E1C15;margin-left:17px}
+    .ci-steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--line-strong);margin-left:17px}
     .ci-step{padding:0 0 22px 32px}
     .ci-snum{position:absolute;left:-19px;top:-2px;margin-top:0}
     .ci-sq{margin-top:4px}

@@ -20,8 +20,8 @@ const { text, label = "", tone = "light" } = Astro.props as Props;
     font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: .7rem; line-height: 1; letter-spacing: 0; text-transform: none;
     cursor: help; transition: background-color .15s ease, color .15s ease, border-color .15s ease;
   }
-  .info-tip-btn[data-tone="light"] { color: #1B4229; border: 1.5px solid rgba(27,66,41,.45); background: transparent; }
-  .info-tip-btn[data-tone="light"]:hover, .info-tip-btn[data-tone="light"]:focus-visible, .info-tip-btn[data-tone="light"].is-active { background: #1B4229; color: #FFFAEA; border-color: #1B4229; }
+  .info-tip-btn[data-tone="light"] { color: var(--ink); border: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent); background: transparent; }
+  .info-tip-btn[data-tone="light"]:hover, .info-tip-btn[data-tone="light"]:focus-visible, .info-tip-btn[data-tone="light"].is-active { background: #1B4229; color: #FFFAEA; border-color: var(--line-strong); }
   .info-tip-btn[data-tone="dark"] { color: #FFFAEA; border: 1.5px solid rgba(255,250,234,.5); background: transparent; }
   .info-tip-btn[data-tone="dark"]:hover, .info-tip-btn[data-tone="dark"]:focus-visible, .info-tip-btn[data-tone="dark"].is-active { background: #CDDB2D; color: #1B4229; border-color: #CDDB2D; }
   [data-tip]:not(.info-tip-btn) { cursor: help; }

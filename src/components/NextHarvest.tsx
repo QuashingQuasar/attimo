@@ -122,6 +122,8 @@ export const Panels = ({ locale }: { locale: Locale }) => {
   const cancel = () => window.clearTimeout(timer.current);
   return (
     <div className="flex flex-col md:flex-row md:h-[clamp(480px,40vw,600px)]" onMouseLeave={cancel}>
+      {/* Each oil's panel colours, light and dark, travel with the panels. */}
+      <style dangerouslySetInnerHTML={{ __html: PANEL_CSS }} />
       {oils.map((o, j) => {
         const { band, ink } = BANDS[o.key];
         const on = j === i;
@@ -182,7 +184,6 @@ export const NextHarvest = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) =>
   const { u } = useHarvestSection(locale);
   return (
     <section id="next-harvest" className="snap-start relative" style={{ backgroundColor: CREAM }}>
-      <style dangerouslySetInnerHTML={{ __html: PANEL_CSS }} />
       <div className="px-4 md:px-6 pt-16 md:pt-24 pb-10 md:pb-14 mx-auto text-center" style={{ maxWidth: 1200 }}>
         <p className="mb-4 uppercase" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "clamp(.9rem, 1.05vw, 1.05rem)", letterSpacing: ".15em", color: gr(0.55) }}>{u.eyebrow}</p>
         <h2 className="mb-5" style={{ fontFamily: UDC, fontWeight: 300, fontSize: "clamp(2.1rem, 3.5vw, 3.6rem)", lineHeight: 1.02, letterSpacing: "-.025em", color: GREEN }}>{u.heading}</h2>

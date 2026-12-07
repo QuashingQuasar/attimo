@@ -13,20 +13,20 @@ const ICONS = [
 ];
 ---
 
-<section class="py-20 md:py-24 px-4 md:px-8" style="background-color:rgba(27,66,41,.05);">
+<section class="py-20 md:py-24 px-4 md:px-8" style="background-color:color-mix(in srgb, var(--ink) 5%, transparent);">
   <div class="mx-auto max-w-[1240px]">
-    <p class="mb-5" style={`${eyebrow} color:rgba(27,66,41,.55);`}>{t.detail.caveats.eyebrow}</p>
-    <h2 class="mb-10" style={`${h2} color:${GREEN};`}>{t.detail.caveats.h2}</h2>
+    <p class="mb-5" style={`${eyebrow} color:color-mix(in srgb, var(--ink) 55%, transparent);`}>{t.detail.caveats.eyebrow}</p>
+    <h2 class="mb-10" style={`${h2} color:var(--ink);`}>{t.detail.caveats.h2}</h2>
     <div class="grid md:grid-cols-3 gap-5">
       {t.detail.caveats.items.map((it, i) => (
         <div class="p-7" style={cardOnCream}>
-          <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" style={`color:${GREEN};`} set:html={ICONS[i]} />
-          <h3 class="mt-5 mb-3" style={`font-family:${UDC}; font-weight:700; font-size:1.2rem; color:${GREEN};`}>{fillT(it.title, { method: methodName })}</h3>
-          <p style={`${body} font-size:1rem; color:rgba(27,66,41,.8);`}>{it.text}</p>
+          <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" style={`color:var(--ink);`} set:html={ICONS[i]} />
+          <h3 class="mt-5 mb-3" style={`font-family:${UDC}; font-weight:700; font-size:1.2rem; color:var(--ink);`}>{fillT(it.title, { method: methodName })}</h3>
+          <p style={`${body} font-size:1rem; color:color-mix(in srgb, var(--ink) 80%, transparent);`}>{it.text}</p>
         </div>
       ))}
     </div>
-    <p class="mt-6" style={`font-family:${SG}; font-size:.95rem; color:rgba(27,66,41,.62);`}>
+    <p class="mt-6" style={`font-family:${SG}; font-size:.95rem; color:color-mix(in srgb, var(--ink) 62%, transparent);`}>
       {t.detail.caveats.notePre} <a href={methodsHref} class="underline">{t.detail.caveats.noteLink}</a>.
     </p>
   </div>

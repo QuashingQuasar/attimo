@@ -66,7 +66,7 @@ export const ProductOriginStory = ({ content, tileBackground, tileAccent, textCo
   );
 
   return (
-    <section className="py-10 md:py-14 lg:py-16 xl:py-24" style={{ backgroundColor: "#FFFAEA" }}>
+    <section className="py-10 md:py-14 lg:py-16 xl:py-24" style={{ backgroundColor: "var(--page)" }}>
       <div className="container mx-auto px-6">
         <div className="text-center mb-12 md:mb-16">
           <p

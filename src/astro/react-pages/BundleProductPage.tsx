@@ -168,7 +168,7 @@ export default function BundleProductPage({
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: "#FFFAEA" }}>
+    <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: "var(--page)" }}>
       <Header onWaitlistClick={() => {}} forceTransparent darkNav locale={locale} />
 
       {/* HERO */}
@@ -216,13 +216,13 @@ export default function BundleProductPage({
             </p>
 
             {/* In the box */}
-            <div className="rounded-xl p-5" style={{ backgroundColor: "rgba(27, 66, 41, 0.05)" }}>
+            <div className="rounded-xl p-5" style={{ backgroundColor: "color-mix(in srgb, var(--ink) 5%, transparent)" }}>
               <p className="text-olive-dark uppercase tracking-widest mb-4" style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(0.72rem, 0.85vw, 0.85rem)", fontWeight: 600 }}>
                 {t.bundle.inTheBox}
               </p>
-              <ul className="divide-y" style={{ borderColor: "rgba(27, 66, 41, 0.1)" }}>
+              <ul className="divide-y" style={{ borderColor: "color-mix(in srgb, var(--ink) 10%, transparent)" }}>
                 {contents.map((v) => (
-                  <li key={v.handle} className="flex gap-5 py-5 first:pt-0 last:pb-0 items-center" style={{ borderColor: "rgba(27, 66, 41, 0.1)" }}>
+                  <li key={v.handle} className="flex gap-5 py-5 first:pt-0 last:pb-0 items-center" style={{ borderColor: "color-mix(in srgb, var(--ink) 10%, transparent)" }}>
                     <img src={BOTTLE_IMG[v.handle]} alt={v.name} className="w-28 md:w-32 h-32 md:h-36 flex-shrink-0 object-contain self-center" />
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
@@ -260,7 +260,7 @@ export default function BundleProductPage({
               <div className="space-y-3">
                 <div
                   className="w-full text-center px-4 md:px-6 py-3 font-bold uppercase tracking-wide"
-                  style={{ fontFamily: "UDC Working Man Sans, sans-serif", backgroundColor: "rgba(27,66,41,0.06)", color: "rgba(27,66,41,0.45)", fontSize: "clamp(0.9rem, 1.5vw, 1.1rem)", borderRadius: "0.75rem", border: "1.5px solid rgba(27,66,41,0.15)" }}
+                  style={{ fontFamily: "UDC Working Man Sans, sans-serif", backgroundColor: "color-mix(in srgb, var(--ink) 6%, transparent)", color: "color-mix(in srgb, var(--ink) 45%, transparent)", fontSize: "clamp(0.9rem, 1.5vw, 1.1rem)", borderRadius: "0.75rem", border: "1.5px solid color-mix(in srgb, var(--ink) 15%, transparent)" }}
                   aria-disabled="true"
                 >
                   {t.oilCollection.soldOut}

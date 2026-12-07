@@ -14,7 +14,7 @@ export const Solution = () => {
         </header>
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6">
           {labTiles.map((tile) => (
-            <article key={tile.key} className="rounded-2xl shadow-sm border border-olive-light/15 overflow-hidden" style={{ backgroundColor: '#FFFAEA' }}>
+            <article key={tile.key} className="rounded-2xl shadow-sm border border-olive-light/15 overflow-hidden" style={{ backgroundColor: 'var(--page)' }}>
               <div className="px-8 py-4" style={{ backgroundColor: '#4E5B2B' }}>
                 <div className="text-xs font-semibold uppercase tracking-wide" style={{ color: '#FFFFFF' }}>{tile.label}</div>
               </div>

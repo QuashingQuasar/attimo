@@ -31,7 +31,7 @@ const comparisonData = [
 
 export const QualityComparison = () => {
   return (
-    <section className="py-14 md:py-20 lg:py-24" style={{ backgroundColor: '#FFFAEA' }}>
+    <section className="py-14 md:py-20 lg:py-24" style={{ backgroundColor: 'var(--page)' }}>
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-5xl font-bold text-olive-dark mb-6 tracking-tight">
@@ -54,7 +54,7 @@ export const QualityComparison = () => {
                 <div 
                   key={index} 
                   className={`grid grid-cols-3 gap-4 p-6 border-b border-gray-100`}
-                  style={{ backgroundColor: '#FFFAEA' }}
+                  style={{ backgroundColor: 'var(--page)' }}
                 >
                   <div className="font-bold text-olive-dark text-lg flex items-center">
                     {row.category}

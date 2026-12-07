@@ -23,7 +23,7 @@ export const PolyphenolTimeline = () => {
   const currentStep = timelineSteps.find(step => step.id === activeStep) || timelineSteps[0];
 
   return (
-    <section className="py-14 md:py-20 lg:py-24" style={{ backgroundColor: '#FFFAEA' }}>
+    <section className="py-14 md:py-20 lg:py-24" style={{ backgroundColor: 'var(--page)' }}>
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-light text-slate-800 mb-6">
@@ -35,7 +35,7 @@ export const PolyphenolTimeline = () => {
         </div>
 
         <div className="max-w-4xl mx-auto mb-16">
-          <div className="rounded-2xl shadow-xl p-8 md:p-12 border border-slate-100" style={{ backgroundColor: '#FFFAEA' }}>
+          <div className="rounded-2xl shadow-xl p-8 md:p-12 border border-slate-100" style={{ backgroundColor: 'var(--page)' }}>
             <div className="text-center">
               <div className="text-6xl mb-6">{currentStep.visual}</div>
               <h3 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">{currentStep.title}</h3>
