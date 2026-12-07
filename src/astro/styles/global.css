@@ -425,7 +425,7 @@ All colors MUST be HSL.
 :root[data-theme="dark"] .theme-scope {
   --page: #0f2417; --page-alt: #0f2417; --surface: #203426; --ink: #FFFAEA;
   --ink-muted: rgba(255, 250, 234, 0.8); --band: #1B4229; --lime: #203426; --on-lime: #FFFAEA;
-  --tile: #203426;
+  --tile: #203426; --faq-border: rgba(255, 250, 234, 0.1);
   --post-page: #0f2417; --post-ink: #F2EEDD; --post-heading: #FFFAEA; --post-row: #16291d; --blog-tint: #203426;
   /* Tailwind typography inside posts */
   --tw-prose-body: #F2EEDD; --tw-prose-headings: #FFFAEA; --tw-prose-lead: #F2EEDD; --tw-prose-links: #FFFAEA;

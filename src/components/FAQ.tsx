@@ -271,7 +271,7 @@ export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFo
 
         <Accordion type="single" collapsible className="space-y-4">
           {faqs.map((faq, index) => (
-            <AccordionItem key={index} value={`item-${index}`} className="border rounded-2xl px-6 overflow-hidden" style={{ borderColor: ink, backgroundColor: itemBg }}>
+            <AccordionItem key={index} value={`item-${index}`} className="border rounded-2xl px-6 overflow-hidden" style={{ borderColor: `var(--faq-border, ${ink})`, backgroundColor: itemBg }}>
               <AccordionTrigger className="text-left font-medium py-6 hover:no-underline" style={{ color: ink, fontSize: "clamp(1rem, 1.3vw, 1.5rem)" }}>
                 {faq.question}
               </AccordionTrigger>

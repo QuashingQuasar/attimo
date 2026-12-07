@@ -61,7 +61,7 @@ export function oilThemeCss(look: ProductLook): string {
     page: d.bg, surface: d.surface, stage: d.surface, band: look.field,
     text: d.text, accent: look.accent, "on-accent": d.bg, fill: look.accent, "on-fill": d.bg,
     column: d.surface, "blog-bg": d.surface, "blog-btn": look.accent, "blog-btn-text": d.bg,
-    "review-band": d.surface, "review-card": d.bg, "faq-item": d.surface,
+    "review-band": d.surface, "review-card": d.bg, "faq-item": d.surface, "faq-border": "rgba(255, 250, 234, 0.1)",
   };
   const vars = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(";");
   const tw = (text: string, page: string, cream?: string) =>
