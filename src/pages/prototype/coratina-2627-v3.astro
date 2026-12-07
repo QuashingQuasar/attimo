@@ -1,0 +1,139 @@
+---
+import BaseLayout from "@astro/layouts/BaseLayout.astro";
+import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
+import coratina2627Cutout from "@/assets/bottle-2627-coratina.webp?url";
+import { aggregateRating, reviews } from "@/lib/reviewSchema";
+import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
+import { resolveShopifyHandle } from "@/lib/productContent";
+import { sanityClient } from "@/lib/sanity";
+import { DEFAULT_LOCALE, currentPrice, formatPrice } from "@/lib/i18n/config";
+
+// Prototype: the Coratina page for the 26/27 harvest, before it goes on sale.
+// Every lab figure comes from the 26/27 certificate on the Index standard
+// (IOC Method 2). Not indexed; replaces /product/coratina once 26/27 is in stock.
+import { buildPdpLab } from "@/lib/certificates/pdpLab";
+const handle = "coratina" as const;
+const lab = await buildPdpLab("coratina-2627-hplc-2026-11");
+// The 26/27 bottle, badge and harvest month in place of the 25/26 ones.
+const season = { cutout: coratina2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" };
+const shopifyHandle = resolveShopifyHandle(handle);
+
+const [allProducts, exactHandleProducts, sellingPlans, blogPosts] = await Promise.all([
+  fetchProducts(50).catch(() => []),
+  shopifyHandle ? fetchProducts(1, `handle:${shopifyHandle}`).catch(() => []) : Promise.resolve([]),
+  shopifyHandle ? fetchSellingPlans(shopifyHandle).catch(() => []) : Promise.resolve([]),
+  sanityClient.fetch(
+    `*[_type == "post" && coalesce(language, "en") == "en"] | order(publishedAt desc)[0..2] {
+      _id, title, slug, publishedAt, excerpt, coverImage
+    }`
+  ).catch(() => []),
+]);
+
+const initialProducts = [...allProducts, ...exactHandleProducts].filter(
+  (product, index, arr) => arr.findIndex((p) => p.node.id === product.node.id) === index
+);
+
+interface Meta {
+  title: string;
+  description: string;
+  image: string;
+  productName: string;
+  sku: string;
+  polyphenols: string;
+}
+
+const locale = DEFAULT_LOCALE;
+const priceAmount = currentPrice(locale, handle);
+const priceLabel = formatPrice(priceAmount, locale);
+
+// Real availability comes from Shopify's `availableForSale` on the matching
+// product variant. Default to true if we can't find the product (don't break
+// the JSON-LD on transient Shopify failures).
+const matchingProduct = initialProducts.find((p) => p.node.handle === shopifyHandle);
+const isInStock =
+  matchingProduct?.node.variants.edges.some((v) => v.node.availableForSale) ?? true;
+const availability = isInStock
+  ? "https://schema.org/InStock"
+  : "https://schema.org/OutOfStock";
+
+const META: Record<"coratina" | "nocellara" | "picual", Meta> = {
+  coratina: {
+    title: "Coratina | High-Polyphenol, Single-Variety, Early Harvest Olive Oil",
+    description:
+      `Coratina extra virgin olive oil, 2026/27 harvest: ${lab.headline}. Organically certified, single-variety, early harvest, cold-pressed. 500ml, ${priceLabel}.`,
+    image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Coratina-2_1_1.png?v=1773399330",
+    productName: "Attimo Coratina Extra Virgin Olive Oil 500ml",
+    sku: "ATTIMO-COR-500",
+    polyphenols: String(lab.polyphenolValue),
+  },
+  nocellara: {
+    title: "Nocellara | Single-Variety, High-Polyphenol, Early Harvest Olive Oil",
+    description:
+      `Nocellara extra virgin olive oil from Sicily. Single-variety, early harvest, cold-pressed. 400mg/kg polyphenols, lab-tested. 500ml — ${priceLabel}.`,
+    image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/NOCELLARA1_1.png?v=1772735243",
+    productName: "Attimo Nocellara Extra Virgin Olive Oil 500ml",
+    sku: "ATTIMO-NOC-500",
+    polyphenols: "400",
+  },
+  picual: {
+    title: "Picual | Single-Variety, High-Polyphenol, Early Harvest Olive Oil",
+    description:
+      `Picual extra virgin olive oil from Andalusia. Single-variety, early harvest, cold-pressed. 675mg/kg polyphenols, lab-tested. 500ml — ${priceLabel}.`,
+    image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Picual-v21.png?v=1773401549",
+    productName: "Attimo Picual Extra Virgin Olive Oil 500ml",
+    sku: "ATTIMO-PIC-500",
+    polyphenols: "675",
+  },
+};
+
+const meta = META[handle];
+const canonicalUrl = `https://attimo-oil.com/product/${handle}`;
+
+const productJsonLd = {
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  name: meta.productName,
+  description: meta.description,
+  sku: meta.sku,
+  brand: { "@type": "Brand", name: "Attimo" },
+  image: meta.image,
+  offers: {
+    "@type": "Offer",
+    url: canonicalUrl,
+    price: priceAmount.toFixed(locale.currency.decimals),
+    priceCurrency: locale.currency.code,
+    availability,
+    itemCondition: "https://schema.org/NewCondition",
+  },
+  aggregateRating,
+  review: reviews,
+};
+
+const hreflangPath = `/product/${handle}`;
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonical={canonicalUrl}
+  ogImage={meta.image}
+  ogType="product"
+  bodyStyle="background-color: #FFFAEA;"
+  noIndex={true}
+  jsonLd={productJsonLd}
+  hreflangPath={hreflangPath}
+>
+  <script is:inline define:vars={{ handle }}>
+    if (typeof window !== "undefined") window.__ASTRO_PARAMS__ = { handle };
+  </script>
+  <ProductPageWrapper
+    handle={handle}
+    initialProducts={initialProducts}
+    initialSellingPlans={sellingPlans}
+    initialBlogPosts={blogPosts}
+    lab={lab}
+    season={season}
+    design="label"
+    client:load
+  />
+</BaseLayout>

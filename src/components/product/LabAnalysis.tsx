@@ -8,24 +8,27 @@ import { CompoundTile, QualityTile, MethodLine } from "./LabPanel";
 const GROTESK = "Space Grotesk, sans-serif";
 const DISPLAY = "UDC Working Man Sans, sans-serif";
 
-export function LabAnalysis({ lab, p, heading, subheading }: { lab: PdpLab; p: PagePalette; heading: string; subheading: string }) {
+export function LabAnalysis({ lab, p, heading, subheading, bg, tileBg, showCompounds = true }: { lab: PdpLab; p: PagePalette; heading: string; subheading: string; bg?: string; tileBg?: string; showCompounds?: boolean }) {
+  const surface = bg ?? p.comp, tile = tileBg ?? p.cream;
   const a = lab.analysis;
   return (
-    <section className="py-16 md:py-24" style={{ background: p.comp, color: p.ink }}>
+    <section className="py-16 md:py-24" style={{ background: surface, color: p.ink }}>
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           <h2 className="font-bold tracking-tight" style={{ fontFamily: DISPLAY, color: p.ink, fontSize: "clamp(1.75rem, 3vw, 3rem)", lineHeight: 1.05 }}>{heading}</h2>
           <p className="mt-4 max-w-3xl" style={{ fontFamily: GROTESK, color: p.ink, opacity: 0.8, fontSize: "clamp(1rem, 1.2vw, 1.2rem)" }}>{subheading}</p>
 
+          {showCompounds && (<>
           <h3 className="mt-12" style={{ fontFamily: DISPLAY, color: p.compInk, fontSize: "1.4rem" }}>Polyphenols</h3>
           <div className="mt-2"><MethodLine lab={lab} p={p} /></div>
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {a.compounds.map((c) => <CompoundTile key={c.key} c={c} p={p} bg={p.cream} />)}
+            {a.compounds.map((c) => <CompoundTile key={c.key} c={c} p={p} bg={tile} />)}
           </div>
+          </>)}
 
-          <h3 className="mt-12" style={{ fontFamily: DISPLAY, color: p.compInk, fontSize: "1.4rem" }}>Freshness and quality</h3>
+          <h3 className="mt-12" style={{ fontFamily: DISPLAY, color: showCompounds ? p.compInk : p.ink, fontSize: "1.4rem" }}>Freshness and quality</h3>
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {a.quality.map((q) => <QualityTile key={q.key} q={q} p={p} bg={p.cream} />)}
+            {a.quality.map((q) => <QualityTile key={q.key} q={q} p={p} bg={tile} />)}
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
