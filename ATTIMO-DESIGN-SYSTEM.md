@@ -107,13 +107,32 @@ hub 15.
 
 | Token | Hex | Usage |
 |---|---|---|
-| Cream | `#FFFAEA` | Default page background. Never white, never dark. |
+| Cream | `#FFFAEA` | Default page background in light. Never white. |
 | Cream (alt) | `#FFFCEB` | Occasional second cream for adjacent sections. |
 | Green | `#1B4229` | Primary. Text on cream, dark section backgrounds, navbar, footer. |
 | Deep green | `#10221B` | Near-black green for the darkest sections (hero bands). |
 | Chartreuse | `#CDDB2D` | CTAs, accents, eyebrow text on dark, occasional full section background. |
 | Lime | `#B3E58C` | Soft accent sections and highlight chips. |
 | Amber | `#ECA948` | Nocellara's warm accent. Variety-specific only. |
+
+**Light and dark (since Dec 2026).** The site has a dark mode that follows the
+visitor: the device setting, or the switch in the header (saved per browser).
+Colours are tokens, so a page renders once for both themes:
+
+- Brand tokens live in `src/astro/styles/global.css` (`--page`, `--surface`,
+  `--ink`, `--line-strong`, `--tile` and the rest). Their light values are the
+  colours in the table above. Dark: page `#0f2417` (the brand green deepened),
+  cards `#203426`, text cream; green bands and chartreuse stay.
+- Product pages in the season-2 look write per-oil tokens (`src/lib/theme.ts`):
+  each oil's ink, field and print colour in light; the ink deepened, a lifted
+  surface and the print colour in dark.
+- New code uses the tokens (`var(--ink)`, `var(--page)`, `var(--surface)`),
+  never a hard-coded cream or green for text, page or card backgrounds.
+- A coloured card (chartreuse, lime, an oil field) stays light in dark: paint
+  it inline or add `.theme-light`, and its text stays green.
+- A page that must stay light carries a `.theme-off` element (the 25/26
+  product pages until the new design replaces them).
+- Check every text/background pair in both themes before shipping.
 
 **Contrast rules — these were violated and produced unreadable output:**
 
@@ -201,14 +220,14 @@ Closest full-page pattern for a content/authority page:
 
 ## 6. Checklist before shipping a new page
 
-1. Cream `#FFFAEA` background — never white, never dark.
+1. `var(--page)` background (cream in light), never white; checked in dark too.
 2. Every H1/H2 in UDC Working Man Sans, one font per heading, no trailing period.
 3. Body in Space Grotesk, 16px+.
 4. Beverly Drive only where an existing component already uses it.
 5. Every text/background pair contrast-checked; no green-on-green.
 6. Existing components reused rather than re-implemented.
 7. CTAs chartreuse with green text, UDC, 8px radius.
-8. No new colour tokens.
+8. No new colours; new tokens only with a light value equal to an existing colour and a dark value.
 9. Compare against the live site before calling it done.
 10. For a landing or authority page, every header re-read against
     `feedback_landing_page_rules.md` — value prop plus hook, descriptive, and the
