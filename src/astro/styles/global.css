@@ -509,6 +509,8 @@ All colors MUST be HSL.
 /* Polyphenol bars: on a dark page the ATTIMO bar takes lime so it stays the brightest. */
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .pc-bar-attimo { background-color: #B3E58C !important; }
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .pc-bar-attimo, :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .pc-bar-attimo .text-cream { color: #1B4229 !important; }
+/* Blog overview: the selected category filter in lime on a dark page. */
+:root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .blog-filter button[aria-pressed="true"] { background: #B3E58C !important; color: #1B4229 !important; border-color: #B3E58C !important; }
 /* Theme switch (as on gillesdc.com): a track and a white knob. The knob shows
    the current theme, sun in light and moon in dark; in dark it slides right
    and the track takes the page's print colour (--switch-on). */
