@@ -63,9 +63,11 @@ interface ProductPageProps {
   season?: Partial<ProductLook>;
   /** Prototype only: the page in the Polyphenol Index's visual language. */
   design?: "index" | "label";
+  /** Prototype only: the stock state shown when no ?state= is given. */
+  stockState?: string;
 }
 
-const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design }: ProductPageProps = {}) => {
+const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design, stockState }: ProductPageProps = {}) => {
   const params = useParams<{handle: string;}>();
   const handle = handleProp ?? params.handle;
   const t = getDict(locale).product;
@@ -113,7 +115,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   const [forcedState, setForcedState] = useState<string | null>(null);
   useEffect(() => {
     if (/(^|\.)attimo-oil\.com$/.test(window.location.hostname)) return;
-    setForcedState(new URLSearchParams(window.location.search).get("state"));
+    setForcedState(new URLSearchParams(window.location.search).get("state") ?? stockState ?? null);
   }, []);
   const [countryCode, setCountryCode] = useState<string | null>(null);
   const [countryName, setCountryName] = useState<string | null>(null);
@@ -647,6 +649,25 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </div>
               )}
               </div>
+
+              {/* Label design: the four lab figures in the hero, in the label's
+                  print colour; the band below the hero draws them in full. */}
+              {lp && lab && (
+                <a href="#lab-figures" className="block rounded-2xl px-5 py-4" style={{ border: `1px solid ${lp.accent}40` }}>
+                  <span className="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-4 items-end">
+                    {lab.analysis.compounds.map((c) => (
+                      <span key={c.key} className="block">
+                        <span className="block" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '0.85rem', color: `${lp.cream}c0` }}>{c.label}</span>
+                        <span className="block" style={{ fontFamily: 'UDC Working Man Sans, sans-serif', fontSize: 'clamp(1.8rem, 2.4vw, 2.4rem)', lineHeight: 1.05, color: lp.accent }}>{c.display}<span style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '0.75rem', marginLeft: 5, color: `${lp.cream}c0` }}>{c.unit}</span></span>
+                        <span className="block" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '0.8rem', color: `${lp.cream}99` }}>{c.refShort}</span>
+                      </span>
+                    ))}
+                  </span>
+                  <span className="block mt-3" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '0.8rem', color: `${lp.cream}99` }}>
+                    Polyphenols on {lab.analysis.method} · {lab.analysis.lab}, {lab.analysis.reportDate}
+                  </span>
+                </a>
+              )}
 
               {unsupportedCountry ? (
                   <UnsupportedCountryNotice

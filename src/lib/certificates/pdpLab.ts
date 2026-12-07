@@ -26,7 +26,7 @@ export interface PdpLab {
 export interface PdpCompound {
   key: string; label: string; value: number; display: string; unit: string;
   /** The reference drawn beside the figure: the supermarket average, or the EU level. */
-  ref: number; refLabel: string; description: string;
+  ref: number; refLabel: string; refShort: string; description: string;
 }
 export interface PdpQuality { key: string; label: string; value: number; display: string; unit: string; max: number; maxDisplay: string; description: string }
 export interface PdpAnalysis {
@@ -92,10 +92,10 @@ export async function buildPdpLab(certId: string): Promise<PdpLab> {
     return [{ key: r.key, label: tx.label, value: r.value, display: r.value.toFixed(dec), unit: tx.unit, max: r.max, maxDisplay: r.max.toFixed(r.decimals), description: tx.description }];
   });
   const compounds: PdpCompound[] = [
-    { key: "total", label: "Total polyphenols", value: tv, display: `${til(total)}${n0(tv)}`, unit: "mg/kg", ref: 150, refLabel: "Supermarket average ~150", description: "Every phenolic compound in the oil." },
-    oc && { key: "oleocanthal", label: "Oleocanthal", value: oc.value, display: `${til(oc)}${n0(oc.value)}`, unit: "mg/kg", ref: 45, refLabel: "Supermarket average ~45", description: "The compound behind the peppery catch at the back of the throat." },
-    oa && { key: "oleacein", label: "Oleacein", value: oa.value, display: `${til(oa)}${n0(oa.value)}`, unit: "mg/kg", ref: 20, refLabel: "Supermarket average ~20", description: "Oleocanthal's close relative, built on hydroxytyrosol." },
-    claim !== null && { key: "hydroxytyrosol", label: "Hydroxytyrosol and derivatives", value: claim, display: n0(claim), unit: "mg/kg", ref: 250, refLabel: "EU health claim level 250", description: "The compounds the EU health claim for olive oil counts." },
+    { key: "total", label: "Total polyphenols", value: tv, display: `${til(total)}${n0(tv)}`, unit: "mg/kg", ref: 150, refLabel: "Supermarket average ~150", refShort: "Supermarket ~150", description: "Every phenolic compound in the oil." },
+    oc && { key: "oleocanthal", label: "Oleocanthal", value: oc.value, display: `${til(oc)}${n0(oc.value)}`, unit: "mg/kg", ref: 45, refLabel: "Supermarket average ~45", refShort: "Supermarket ~45", description: "The compound behind the peppery catch at the back of the throat." },
+    oa && { key: "oleacein", label: "Oleacein", value: oa.value, display: `${til(oa)}${n0(oa.value)}`, unit: "mg/kg", ref: 20, refLabel: "Supermarket average ~20", refShort: "Supermarket ~20", description: "Oleocanthal's close relative, built on hydroxytyrosol." },
+    claim !== null && { key: "hydroxytyrosol", label: "Hydroxytyrosol and derivatives", value: claim, display: n0(claim), unit: "mg/kg", ref: 250, refLabel: "EU health claim level 250", refShort: "EU level 250", description: "The compounds the EU health claim for olive oil counts." },
   ].filter(Boolean) as PdpCompound[];
   const cert = c.certificate;
   const rd = cert.report_date ? new Date(cert.report_date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";

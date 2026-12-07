@@ -22,7 +22,7 @@ export function NumberBand({ lab, p }: { lab: PdpLab; p: PagePalette }) {
   const a = lab.analysis;
   const [lead, ...rest] = a.compounds;
   return (
-    <section className="py-14 md:py-20" style={{ background: p.accent, color: p.ink }}>
+    <section id="lab-figures" className="py-14 md:py-20 scroll-mt-20" style={{ background: p.accent, color: p.ink }}>
       <div className="container mx-auto px-6">
         <div className="max-w-7xl mx-auto">
           <p style={{ fontFamily: GROTESK, fontSize: "clamp(0.95rem, 1.1vw, 1.1rem)" }}>
