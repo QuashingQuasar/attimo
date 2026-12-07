@@ -112,7 +112,9 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   // Review aid, never on the production host: ?state=in-stock | low | sold-out |
   // all-out | box-out | unsupported forces that stock state so every state of
   // the page can be looked at on localhost and on Vercel previews.
-  const [forcedState, setForcedState] = useState<string | null>(null);
+  // A prototype page passes its stock state, so the server render already
+  // shows it and nothing waits on hydration.
+  const [forcedState, setForcedState] = useState<string | null>(stockState ?? null);
   useEffect(() => {
     if (/(^|\.)attimo-oil\.com$/.test(window.location.hostname)) return;
     setForcedState(new URLSearchParams(window.location.search).get("state") ?? stockState ?? null);
