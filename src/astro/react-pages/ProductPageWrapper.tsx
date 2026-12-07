@@ -35,11 +35,10 @@ interface Props {
   lab?: PdpLab;
   season?: Partial<ProductLook>;
   design?: "index" | "label" | "field" | "sheet";
-  mode?: "light" | "dark";
   stockState?: string;
 }
 
-export default function ProductPageWrapper({ handle, initialProducts, initialSellingPlans, initialBlogPosts, locale, initialFormat, mockProduct, lab, season, design, mode, stockState }: Props) {
+export default function ProductPageWrapper({ handle, initialProducts, initialSellingPlans, initialBlogPosts, locale, initialFormat, mockProduct, lab, season, design, stockState }: Props) {
   if (typeof globalThis !== "undefined") {
     (globalThis as any).__ASTRO_PARAMS__ = { handle };
   }
@@ -56,7 +55,6 @@ export default function ProductPageWrapper({ handle, initialProducts, initialSel
         lab={lab}
         season={season}
         design={design}
-        mode={mode}
         stockState={stockState}
       />
       <Sonner />

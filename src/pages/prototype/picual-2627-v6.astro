@@ -1,5 +1,6 @@
 ---
-// v6: the v5 page in dark mode (darkTones in src/lib/oilColours.ts).
+// v6: the v5 page held in dark mode (the theme tokens of src/lib/theme.ts with
+// data-theme forced to dark; v5 follows the visitor's setting and the switch).
 import { OIL_COLOURS, PRODUCT_LOOKS, darkTones } from "@/lib/oilColours";
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
@@ -130,6 +131,7 @@ const hreflangPath = `/product/${handle}`;
   <script is:inline define:vars={{ handle }}>
     if (typeof window !== "undefined") window.__ASTRO_PARAMS__ = { handle };
   </script>
+  <script is:inline>document.documentElement.setAttribute("data-theme", "dark");</script>
   <ProductPageWrapper
     handle={handle}
     initialProducts={initialProducts}
@@ -139,7 +141,6 @@ const hreflangPath = `/product/${handle}`;
     season={season}
     stockState="in-stock"
     design="sheet"
-    mode="dark"
     client:load
   />
 </BaseLayout>

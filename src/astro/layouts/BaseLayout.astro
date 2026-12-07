@@ -100,6 +100,25 @@ const allJsonLd = [organizationJsonLd, ...jsonLdArray];
 <!doctype html>
 <html lang={htmlLang}>
   <head>
+    <!-- Theme before first paint: the visitor's saved choice, else the device
+         setting. Only pages built on theme tokens (src/lib/theme.ts) react to it. -->
+    <script id="attimo-theme" is:inline>
+      (function () {
+        var root = document.documentElement, key = "attimo-theme";
+        function apply() {
+          var saved = null;
+          try { saved = localStorage.getItem(key); } catch (e) {}
+          var dark = saved ? saved === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+          root.setAttribute("data-theme", dark ? "dark" : "light");
+        }
+        apply();
+        if (window.matchMedia) {
+          var mq = matchMedia("(prefers-color-scheme: dark)");
+          var onChange = function () { var s = null; try { s = localStorage.getItem(key); } catch (e) {} if (!s) apply(); };
+          mq.addEventListener ? mq.addEventListener("change", onChange) : mq.addListener(onChange);
+        }
+      })();
+    </script>
     <script id="attimo-visit-source" is:inline>
       // Where this visit came from (first external referrer or utm_source, the
       // utm_medium and the landing page), kept for the session so a waitlist

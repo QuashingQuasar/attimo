@@ -1,4 +1,5 @@
 import { ArrowRight, Loader2 } from "lucide-react";
+import { alpha } from "@/lib/theme";
 import { useQuery } from "@tanstack/react-query";
 import { sanityClient, urlFor } from "@/lib/sanity";
 import { Link } from "@/lib/router-stub";
@@ -21,6 +22,8 @@ interface BlogSectionProps {
   /** Text colour, section background and newsletter button (defaults: brand green, lime, chartreuse); an oil's page passes its label's colours. */
   ink?: string;
   bg?: string;
+  /** Full-strength text (no faded tones): for a coloured ground where faded text loses contrast. */
+  solidText?: boolean;
   button?: { bg: string; text: string };
   initialPosts?: SanityPost[];
   locale?: Locale;
@@ -33,7 +36,7 @@ interface BlogSectionProps {
   mobileCarousel?: boolean;
 }
 
-export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, headingFontSize, mobileCarousel = false, ink = "#1B4229", bg = "#B3E58C", button }: BlogSectionProps = {}) => {
+export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, headingFontSize, mobileCarousel = false, ink = "#1B4229", bg = "#B3E58C", button, solidText = false }: BlogSectionProps = {}) => {
   const t = getDict(locale).blog;
   // Locale-prefixed blog base (e.g. "/de/blog"); default market stays "/blog".
   const blogBase = locale.slug ? `/${locale.slug}/blog` : "/blog";
@@ -111,7 +114,7 @@ export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, he
           <Link
             to={blogBase}
             className="font-working-man text-sm tracking-wide flex items-center gap-1.5 transition-opacity duration-200 hover:opacity-70 whitespace-nowrap"
-            style={{ color: `${ink}CC` }}>
+            style={{ color: (solidText ? ink : alpha(ink, "CC")) }}>
             {t.seeMore} <span className="text-base">→</span>
           </Link>
         </div>
@@ -124,7 +127,7 @@ export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, he
 
         {!isLoading && articles.length === 0 &&
         <div className="text-center py-16">
-            <p className="font-working-man text-lg" style={{ color: `${ink}99` }}>{t.noArticles}</p>
+            <p className="font-working-man text-lg" style={{ color: (solidText ? ink : alpha(ink, "99")) }}>{t.noArticles}</p>
           </div>
         }
 
@@ -143,21 +146,21 @@ export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, he
                 alt={article.title}
                 width={800} height={600} loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" /> :
-              <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: `${ink}20` }}>
-                      <span className="font-working-man text-sm" style={{ color: `${ink}66` }}>{t.noImage}</span>
+              <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: alpha(ink, "20") }}>
+                      <span className="font-working-man text-sm" style={{ color: alpha(ink, "66") }}>{t.noImage}</span>
                     </div>
               }
                 </div>
 
                 <div className="space-y-3">
-                  <div className="flex items-center gap-3 text-sm font-working-man tracking-wide" style={{ color: `${ink}99` }}>
+                  <div className="flex items-center gap-3 text-sm font-working-man tracking-wide" style={{ color: (solidText ? ink : alpha(ink, "99")) }}>
                     <span>{formatDate(article.publishedAt)}</span>
                   </div>
                   <h3 className="font-working-man text-lg md:text-xl leading-snug transition-colors duration-300" style={{ color: ink }}>
                     {article.title}
                   </h3>
                   {article.excerpt &&
-              <p className="font-space-grotesk text-base leading-relaxed line-clamp-2" style={{ color: `${ink}CC` }}>
+              <p className="font-space-grotesk text-base leading-relaxed line-clamp-2" style={{ color: (solidText ? ink : alpha(ink, "CC")) }}>
                       {article.excerpt}
                     </p>
               }
@@ -171,10 +174,10 @@ export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, he
         }
 
         {/* Newsletter signup */}
-        <div className="mt-16 pt-12 pb-0 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6" style={{ borderTop: `1px solid ${ink}30` }}>
+        <div className="mt-16 pt-12 pb-0 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6" style={{ borderTop: `1px solid ${alpha(ink, "30")}` }}>
           <p
             className="text-xl md:text-2xl leading-snug max-w-2xl font-semibold font-working-man"
-            style={{ color: `${ink}CC` }}>{t.newsletterPrompt}
+            style={{ color: (solidText ? ink : alpha(ink, "CC")) }}>{t.newsletterPrompt}
           </p>
           <form onSubmit={handleNewsletterSubmit} className="flex gap-3 w-full lg:w-auto">
             <input
@@ -186,7 +189,7 @@ export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, he
               style={{
                 backgroundColor: "#FFFFFF",
                 color: ink,
-                border: `1px solid ${ink}25`
+                border: `1px solid ${alpha(ink, "25")}`
               }} />
             
             <button

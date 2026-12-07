@@ -53,12 +53,15 @@ interface HeaderProps {
   pageNavLayout?: "centered" | "leading";
   /** Site bar with the emblem centred: site links left, cart and region at the right. */
   siteNavLayout?: "default" | "centered";
+  /** Pages built on theme tokens (src/lib/theme.ts): show the light/dark switch. */
+  themeToggle?: boolean;
 }
 export const Header = ({
   onWaitlistClick: _onWaitlistClick,
   forceScrolled = false,
   forceTransparent: _forceTransparent = false,
   darkNav = false,
+  themeToggle = false,
   locale = DEFAULT_LOCALE,
   pageNav,
   pageNavLayout = "leading",
@@ -97,7 +100,8 @@ export const Header = ({
   };
 
   const ink = darkNav && !solidBackground ? 'text-olive-dark' : 'text-white';
-  const inkHex = darkNav && !solidBackground ? '#1B4229' : '#FFFFFF';
+  // On a themed page the dark nav follows the page's text token.
+  const inkHex = darkNav && !solidBackground ? (themeToggle ? 'hsl(var(--olive-dark))' : '#1B4229') : '#FFFFFF';
   const linkCls = `${ink} hover:opacity-80 transition-opacity text-base md:text-lg font-medium whitespace-nowrap`;
   const linkStyle = { fontFamily: 'Space Grotesk, sans-serif' } as const;
   const centred = pageNav ? pageNavLayout === "centered" : siteNavLayout === "centered";
@@ -130,6 +134,23 @@ export const Header = ({
     ));
   const utilities = (
     <div className="flex items-center gap-3 md:gap-5">
+      {themeToggle && (
+        <button
+          type="button"
+          className="theme-toggle flex items-center justify-center hover:opacity-80 transition-opacity"
+          aria-label="Switch between light and dark"
+          style={{ color: inkHex }}
+          onClick={() => {
+            const root = document.documentElement;
+            const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("attimo-theme", next); } catch { /* private mode: the switch still applies to this page */ }
+          }}
+        >
+          <svg className="ic-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+          <svg className="ic-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></svg>
+        </button>
+      )}
       <CartDrawer darkIcon={darkNav && !solidBackground} locale={locale} />
       <CurrencySelector locale={locale} placement="down" triggerColor={inkHex} />
       <button

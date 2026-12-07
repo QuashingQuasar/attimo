@@ -1,5 +1,6 @@
 ---
-// v6: the v5 page in dark mode (darkTones in src/lib/oilColours.ts).
+// v6: the v5 page held in dark mode (the theme tokens of src/lib/theme.ts with
+// data-theme forced to dark; v5 follows the visitor's setting and the switch).
 // Prototype v5 for Peranzana: v1's design in Peranzana's colours with the lab
 // sheet. Peranzana is not in Shopify: a stand-in product (Nocellara's record,
 // renamed, in stock) feeds the page; copy is productContentMap["peranzana"]
@@ -76,5 +77,6 @@ const lab: PdpLab = {
   htmlLang="en"
   noIndex={true}
 >
-  <ProductPageWrapper handle="peranzana" initialProducts={allProducts} initialBlogPosts={blogPosts} locale={locale} mockProduct={mockProduct} lab={lab} stockState="in-stock" design="sheet" mode="dark" client:load />
+  <script is:inline>document.documentElement.setAttribute("data-theme", "dark");</script>
+  <ProductPageWrapper handle="peranzana" initialProducts={allProducts} initialBlogPosts={blogPosts} locale={locale} mockProduct={mockProduct} lab={lab} stockState="in-stock" design="sheet" client:load />
 </BaseLayout>
