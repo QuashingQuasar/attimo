@@ -15,8 +15,23 @@ export function LabAnalysis({ lab, p, heading, subheading, bg, tileBg, showCompo
     <section className="py-16 md:py-24" style={{ background: surface, color: p.ink }}>
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-bold tracking-tight" style={{ fontFamily: DISPLAY, color: p.ink, fontSize: "clamp(1.75rem, 3vw, 3rem)", lineHeight: 1.05 }}>{heading}</h2>
-          <p className="mt-4 max-w-3xl" style={{ fontFamily: GROTESK, color: p.ink, opacity: 0.8, fontSize: "clamp(1rem, 1.2vw, 1.2rem)" }}>{subheading}</p>
+          {/* Header as on the live page: heading, line, report links, flask. */}
+          <div className="flex items-start justify-between gap-8">
+            <div className="max-w-3xl">
+              <h2 className="font-bold tracking-tight" style={{ fontFamily: DISPLAY, color: p.ink, fontSize: "clamp(1.75rem, 3vw, 3rem)", lineHeight: 1.05 }}>{heading}</h2>
+              <p className="mt-4" style={{ fontFamily: GROTESK, color: p.ink, opacity: 0.8, fontSize: "clamp(1rem, 1.2vw, 1.2rem)" }}>{subheading}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a href={a.reportUrl} className="rounded-full px-5 py-2.5" style={{ background: p.ink, color: p.accent, fontFamily: GROTESK, fontSize: "0.95rem" }}>View lab results</a>
+                <a href={a.pdf} className="rounded-full px-5 py-2.5" style={{ border: `1px solid ${p.ink}55`, color: p.ink, fontFamily: GROTESK, fontSize: "0.95rem" }}>Original PDF</a>
+                {lab.index && (
+                  <a href={lab.index.href} className="rounded-full px-5 py-2.5" style={{ border: `1px solid ${p.ink}55`, color: p.ink, fontFamily: GROTESK, fontSize: "0.95rem" }}>
+                    Polyphenol Index {lab.index.score}/100 · rank {lab.index.rank} of {lab.index.of}
+                  </a>
+                )}
+              </div>
+            </div>
+            <img src="/icons/flask.svg" alt="" className="hidden md:block flex-shrink-0" style={{ width: 200, height: 200 }} />
+          </div>
 
           {showCompounds && (<>
           <h3 className="mt-12" style={{ fontFamily: DISPLAY, color: p.compInk, fontSize: "1.4rem" }}>Polyphenols</h3>
@@ -29,16 +44,6 @@ export function LabAnalysis({ lab, p, heading, subheading, bg, tileBg, showCompo
           <h3 className="mt-12" style={{ fontFamily: DISPLAY, color: showCompounds ? p.compInk : p.ink, fontSize: "1.4rem" }}>Freshness and quality</h3>
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {a.quality.map((q) => <QualityTile key={q.key} q={q} p={p} bg={tile} />)}
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a href={a.reportUrl} className="rounded-full px-5 py-2.5" style={{ background: p.ink, color: p.accent, fontFamily: GROTESK, fontSize: "0.95rem" }}>View lab results</a>
-            <a href={a.pdf} className="rounded-full px-5 py-2.5" style={{ border: `1px solid ${p.ink}55`, color: p.ink, fontFamily: GROTESK, fontSize: "0.95rem" }}>Original PDF</a>
-            {lab.index && (
-              <a href={lab.index.href} className="rounded-full px-5 py-2.5" style={{ border: `1px solid ${p.ink}55`, color: p.ink, fontFamily: GROTESK, fontSize: "0.95rem" }}>
-                Polyphenol Index {lab.index.score}/100 · rank {lab.index.rank} of {lab.index.of}
-              </a>
-            )}
           </div>
         </div>
       </div>

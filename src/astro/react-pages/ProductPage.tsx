@@ -29,7 +29,6 @@ import { StickyBuyBar } from "@/components/product/StickyBuyBar";
 import { PRODUCT_LOOKS, pagePalette, type ProductLook } from "@/lib/oilColours";
 import { LabPanel } from "@/components/product/LabPanel";
 import { LabAnalysis } from "@/components/product/LabAnalysis";
-import { NumberBand } from "@/components/product/NumberBand";
 import type { PdpLab } from "@/lib/certificates/pdpLab";
 import { sizedImage } from "@/lib/merchImages";
 import { YouMightAlsoLike } from "@/components/YouMightAlsoLike";
@@ -516,7 +515,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
   return (
     <div className={`relative min-h-screen flex flex-col${lp ? " pdp-label" : ""}`} style={{ backgroundColor: "#FFFAEA" }}>
-      {lp && <style dangerouslySetInnerHTML={{ __html: `.pdp-label .product-hero{background:${lp.ink}}.pdp-label .product-hero .text-olive-dark{color:${lp.cream}!important}.pdp-label .product-hero .text-olive-medium{color:${lp.cream}c0!important}.pdp-label .product-hero .text-olive-light{color:${lp.cream}99!important}.pdp-label .product-hero [class*="border-olive"]{border-color:${lp.cream}33!important}.pdp-label .product-hero [class*="decoration-olive"]{text-decoration-color:${lp.cream}55!important}.pdp-label .product-hero h1,.pdp-label .product-hero h1 *{color:${lp.accent}!important}.pdp-label .product-hero .look-ink .bg-olive-dark{background-color:${lp.accent}!important;color:${lp.ink}!important}.pdp-label .product-hero .look-ink .bg-olive-dark *{color:${lp.ink}!important}.pdp-label .product-hero [class*="bg-white"]{background-color:${lp.cream}12!important}` }} />}
+      {lp && <style dangerouslySetInnerHTML={{ __html: `.pdp-label .product-hero{background:${lp.ink}}.pdp-label .product-hero .text-olive-dark{color:${lp.cream}!important}.pdp-label .product-hero .text-olive-medium{color:${lp.cream}c0!important}.pdp-label .product-hero .text-olive-light{color:${lp.cream}99!important}.pdp-label .product-hero [class*="border-olive"]{border-color:${lp.cream}33!important}.pdp-label .product-hero [class*="decoration-olive"]{text-decoration-color:${lp.cream}55!important}.pdp-label .product-hero h1,.pdp-label .product-hero h1 *{color:${lp.accent}!important}.pdp-label .product-hero .look-ink .bg-olive-dark{background-color:${lp.accent}!important;color:${lp.ink}!important}.pdp-label .product-hero .look-ink .bg-olive-dark *{color:${lp.ink}!important}.pdp-label .product-hero [class*="bg-white"]{background-color:${lp.cream}12!important}.pdp-label .product-hero #pdp-add-to-cart,.pdp-label .product-hero #pdp-add-to-cart *{color:${lp.ink}!important}` }} />}
       <Header onWaitlistClick={() => {}} forceTransparent darkNav={!lp} locale={locale} />
       
       {/* Product Hero Section */}
@@ -525,15 +524,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
             
             {/* Left: Full-bleed sticky image */}
             <div className="lg:sticky lg:top-0 lg:self-start">
-              <div className="w-full h-[50vh] md:h-auto md:max-h-[75vh] md:aspect-[3/4] lg:max-h-none lg:aspect-auto lg:h-screen relative overflow-hidden" style={lp ? { backgroundColor: lp.ink } : look ? { backgroundColor: look.field } : undefined}>
-                {lp && !isBox && selectedImageIndex === 0 ? (
-                  // Label design: the bottle stands in an arch of the oil's field.
-                  <div className="absolute inset-0 flex items-end justify-center pt-24 lg:pt-28 px-8 lg:px-14">
-                    <div className="relative w-full h-full flex items-center justify-center" style={{ background: lp.field, borderRadius: "999px 999px 0 0", maxWidth: 560 }}>
-                      <img src={lp.cutout} alt={product.node.title} className="block w-auto" style={{ height: "clamp(260px, 78%, 680px)", filter: "drop-shadow(0 24px 26px rgba(16,34,27,.35))" }} />
-                    </div>
-                  </div>
-                ) : look && !isBox && selectedImageIndex === 0 ? (
+              <div className="w-full h-[50vh] md:h-auto md:max-h-[75vh] md:aspect-[3/4] lg:max-h-none lg:aspect-auto lg:h-screen relative overflow-hidden" style={look ? { backgroundColor: look.field } : undefined}>
+                {look && !isBox && selectedImageIndex === 0 ? (
                   // Season-2 look: the bottle stands on its colour field, as in
                   // the homepage harvest section.
                   <div className="absolute inset-0 flex items-center justify-center">
@@ -649,25 +641,6 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </div>
               )}
               </div>
-
-              {/* Label design: the four lab figures in the hero, in the label's
-                  print colour; the band below the hero draws them in full. */}
-              {lp && lab && (
-                <a href="#lab-figures" className="block rounded-2xl px-5 py-4" style={{ border: `1px solid ${lp.accent}40` }}>
-                  <span className="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-4 items-end">
-                    {lab.analysis.compounds.map((c) => (
-                      <span key={c.key} className="block">
-                        <span className="block" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '0.85rem', color: `${lp.cream}c0` }}>{c.label}</span>
-                        <span className="block" style={{ fontFamily: 'UDC Working Man Sans, sans-serif', fontSize: 'clamp(1.8rem, 2.4vw, 2.4rem)', lineHeight: 1.05, color: lp.accent }}>{c.display}<span style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '0.75rem', marginLeft: 5, color: `${lp.cream}c0` }}>{c.unit}</span></span>
-                        <span className="block" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '0.8rem', color: `${lp.cream}99` }}>{c.refShort}</span>
-                      </span>
-                    ))}
-                  </span>
-                  <span className="block mt-3" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '0.8rem', color: `${lp.cream}99` }}>
-                    Polyphenols on {lab.analysis.method} · {lab.analysis.lab}, {lab.analysis.reportDate}
-                  </span>
-                </a>
-              )}
 
               {unsupportedCountry ? (
                   <UnsupportedCountryNotice
@@ -814,7 +787,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </>
                 )}
 
-              {lp ? null : ix && lab && pal ? <LabPanel lab={lab} p={pal} /> : (<>
+              {lp && lab ? <LabPanel lab={lab} p={lp} dark /> : ix && lab && pal ? <LabPanel lab={lab} p={pal} /> : (<>
               {/* Lab Values — minimal cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {content.labTiles.map((tile) =>
@@ -874,7 +847,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
               </>)}
 
               {/* The oil's place on the Polyphenol Index, one line. */}
-              {lab?.index && !lp && (
+              {lab?.index && (
                 <a href={lab.index.href} className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-olive-dark hover:text-olive-medium transition-colors" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.9rem, 1.05vw, 1.063rem)' }}>
                   <span className="text-olive-medium">Polyphenol Index</span>
                   <span className="font-bold" style={{ fontSize: '1.2em' }}>{lab.index.score}<span className="font-normal text-olive-medium" style={{ fontSize: '.75em' }}>/100</span></span>
@@ -933,7 +906,6 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
           </div>
       </section>
 
-      {lp && lab && <NumberBand lab={lab} p={lp} />}
       {/* Content sections below product hero */}
       <ProductOriginStory content={content.originStory} tileBackground={pal ? pal.ink : look ? look.field : content.tileBackground} tileAccent={pal ? pal.accent : look ? look.ink : content.tileAccent} textColor={pal ? pal.cream : undefined} headlineMaxWidth={handle === 'nocellara' || handle === 'picual' ? '70.35rem' : undefined} />
       <Testimonials headingColor={content.buttonColor || "#B3E58C"} locale={locale} />
@@ -953,7 +925,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         markerStyle={content.originRegion?.markerStyle}
         locale={locale} />
       
-      {lp && lab ? <LabAnalysis lab={lab} p={lp} bg={lp.cream} tileBg={`${lp.field}80`} showCompounds={false} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabAnalysis lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} />}
+      {lp && lab ? <LabAnalysis lab={lab} p={lp} bg={lp.cream} tileBg={`${lp.field}80`} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabAnalysis lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} />}
       {content.polyphenolValue > 0 && <OilComparison columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
       <FAQ handle={handle} locale={locale} />
       <YouMightAlsoLike currentHandle={handle} accentColor={content.buttonColor} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />
