@@ -62,7 +62,7 @@ interface ProductPageProps {
   /** Prototype only: a later harvest's bottle, badge and harvest date over the season look. */
   season?: Partial<ProductLook>;
   /** Prototype only: the page in the Polyphenol Index's visual language. */
-  design?: "index" | "label";
+  design?: "index" | "label" | "field";
   /** Prototype only: the stock state shown when no ?state= is given. */
   stockState?: string;
 }
@@ -223,13 +223,15 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   // label: the field (sage for Coratina: bottle stage, lab sheet, origin
   // region), the ink (value-prop tiles, lab section, comparison column) and
   // the accent (add to cart, titles on ink).
-  const pal = design === "index" && look ? pagePalette(look) : null;
+  const pal = (design === "index" || design === "field") && look ? pagePalette(look) : null;
+  // Field design (v4): v2 below the hero; the hero is the field end to end.
+  const fp = design === "field" && pal && lab ? pal : null;
   const ix = !!pal && !!lab;
   // Label design (v3): the hero is the label itself (ink ground, print-colour
   // type, the bottle in a field-coloured arch); the figures get their own band
   // in the print colour; the rest alternates field, cream and ink.
   const lp = design === "label" && look && lab ? { ...pagePalette(look), compInk: look.ink } : null;
-  const formTone = lp ? { bg: lp.field, text: lp.ink, muted: `${lp.ink}cc`, buttonBg: lp.ink, buttonText: lp.accent } : pal ? { bg: pal.ink, text: pal.cream, muted: `${pal.cream}cc`, buttonBg: pal.accent, buttonText: pal.ink } : look ? { bg: look.field, text: look.ink, muted: `${look.ink}cc`, buttonBg: look.ink, buttonText: look.accent } : undefined;
+  const formTone = fp ? { bg: fp.cream, text: fp.ink, muted: `${fp.ink}cc`, buttonBg: fp.ink, buttonText: fp.accent } : lp ? { bg: lp.field, text: lp.ink, muted: `${lp.ink}cc`, buttonBg: lp.ink, buttonText: lp.accent } : pal ? { bg: pal.ink, text: pal.cream, muted: `${pal.cream}cc`, buttonBg: pal.accent, buttonText: pal.ink } : look ? { bg: look.field, text: look.ink, muted: `${look.ink}cc`, buttonBg: look.ink, buttonText: look.accent } : undefined;
   const mainVariantId = product?.node.variants.edges[0]?.node.id;
 
   // Fetch live stock for the "Last bottles" low-stock badge.
@@ -408,7 +410,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   if (loading) {
     return (
       <div className="min-h-screen" style={{ backgroundColor: '#FFFAEA' }}>
-        <Header onWaitlistClick={() => {}} forceScrolled locale={locale} />
+      <Header onWaitlistClick={() => {}} forceScrolled locale={locale} />
         <div className="flex items-center justify-center min-h-[60vh]">
           <p className="text-olive-medium">{t.loading}</p>
         </div>
@@ -517,7 +519,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   const buyTotal = buyQty * (isBox ? boxPrice : activePrice) * (1 - buyDiscount);
 
   return (
-    <div className={`relative min-h-screen flex flex-col${lp ? " pdp-label" : ""}`} style={{ backgroundColor: "#FFFAEA" }}>
+    <div className={`relative min-h-screen flex flex-col${lp ? " pdp-label" : ""}${fp ? " pdp-field" : ""}`} style={{ backgroundColor: "#FFFAEA" }}>
       {/* Label design: the buy column on the label's ink. Unselected options
           are outlined, the selected one takes the field (as the lab sheet), add to cart is the only
           print-colour fill; header links turn cream over the ink column. */}
@@ -542,6 +544,25 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         `.pdp-label .product-hero [class*="bg-white"]{background-color:transparent!important}`,
         `.pdp-label .product-hero span.bg-olive-dark{background:${lp.accent}!important;color:${lp.ink}!important}`,
         `@media (min-width:1024px){.pdp-label header .text-olive-dark,.pdp-label header nav a,.pdp-label header button{color:${lp.cream}!important}}`,
+      ].join("") }} />}
+      {/* Field design: the hero on the oil's field end to end. Options sit on a
+          light wash of cream, the selected one is cream with an ink edge, add to
+          cart is ink with the print colour, the lab sheet is cream. */}
+      {fp && <style dangerouslySetInnerHTML={{ __html: [
+        `.pdp-field .product-hero{background:${fp.field}}`,
+        `.pdp-field .product-hero .text-olive-medium,.pdp-field .product-hero [class*="text-olive-medium/"]{color:${fp.ink}d9!important}`,
+        `.pdp-field .product-hero .text-olive-light{color:${fp.ink}bf!important}`,
+        `.pdp-field .product-hero .text-olive-dark{color:${fp.ink}!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2{background:${fp.cream}59!important;border-color:${fp.ink}26!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2:hover{border-color:${fp.ink}66!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"]{background:${fp.cream}!important;border-color:${fp.ink}!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] *{color:${fp.ink}!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="text-olive-medium"]{color:${fp.ink}b3!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] .border-cream,.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="border-cream"]{border-color:${fp.ink}!important}`,
+        `.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] .bg-cream,.pdp-field .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="bg-cream"]{background-color:${fp.ink}!important}`,
+        `.pdp-field .product-hero #pdp-add-to-cart{background:${fp.ink}!important;border-radius:12px}`,
+        `.pdp-field .product-hero #pdp-add-to-cart,.pdp-field .product-hero #pdp-add-to-cart *{color:${fp.accent}!important}`,
+        `.pdp-field .product-hero [class*="bg-white"]:not(button){background-color:${fp.cream}59!important}`,
       ].join("") }} />}
       <Header onWaitlistClick={() => {}} forceTransparent darkNav locale={locale} />
       
@@ -814,7 +835,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </>
                 )}
 
-              {lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : ix && lab && pal ? <LabSheet lab={lab} p={pal} bg={pal.field} /> : (<>
+              {lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : fp ? <LabSheet lab={lab!} p={fp} /> : ix && lab && pal ? <LabSheet lab={lab} p={pal} bg={pal.field} /> : (<>
               {/* Lab Values — minimal cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {content.labTiles.map((tile) =>
