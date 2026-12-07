@@ -84,7 +84,5 @@ export function oilThemeCss(look: ProductLook): string {
     `.pdp-theme [class*="text-olive-medium/70"],.pdp-theme [class*="text-olive-medium/80"],.pdp-theme [class*="text-olive-dark/60"]{color:hsl(var(--olive-medium))!important}`,
     // Add to cart: the accent with its own text colour in both themes.
     `.pdp-theme #pdp-add-to-cart,.pdp-theme #pdp-add-to-cart *{color:var(--on-accent)!important}`,
-    // Theme toggle: show the icon of the theme you would switch to.
-    `.theme-toggle .ic-sun{display:none}${D} .theme-toggle .ic-sun{display:block}${D} .theme-toggle .ic-moon{display:none}`,
   ].join("\n");
 }

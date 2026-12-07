@@ -58,7 +58,7 @@ export const PolyphenolComparison = ({ productValue = 904, productLabel = "ATTIM
   const maxValue = Math.max(...comparisonData.map((item) => item.value));
 
   return (
-    <section className="pt-14 md:pt-20 lg:pt-24 pb-[35px] md:pb-[51px] lg:pb-[62px] snap-start" style={{ backgroundColor: '#FFFAEA' }}>
+    <section className="pt-14 md:pt-20 lg:pt-24 pb-[35px] md:pb-[51px] lg:pb-[62px] snap-start" style={{ backgroundColor: 'var(--page)' }}>
       <div>
         <div className="container mx-auto px-6">
           <div className={`${wide ? "" : "max-w-4xl "}mx-auto`} style={{ zoom: 0.88, ...(wide ? { maxWidth: 1164 } : {}) }}>
@@ -87,7 +87,7 @@ export const PolyphenolComparison = ({ productValue = 904, productLabel = "ATTIM
                     onMouseLeave={() => setHoveredBar(null)}>
                     
                     <div
-                      className={`h-16 rounded-lg ${item.color} flex items-center px-4 md:px-6 text-cream font-medium transition-all duration-700 ease-out min-w-max ${index === 3 ? 'justify-between gap-4' : ''} cursor-default`}
+                      className={`h-16 rounded-lg ${item.color} ${index < 2 ? 'text-[#1B4229]' : 'text-cream'} ${index === 3 ? 'pc-bar-attimo' : ''} flex items-center px-4 md:px-6 font-medium transition-all duration-700 ease-out min-w-max ${index === 3 ? 'justify-between gap-4' : ''} cursor-default`}
                       style={{ width }}>
                       
                       <span
@@ -113,7 +113,7 @@ export const PolyphenolComparison = ({ productValue = 904, productLabel = "ATTIM
                     <div
                       className="absolute z-50 rounded-xl shadow-xl border border-olive-dark/10 p-5 w-72 md:w-80 pointer-events-none"
                       style={{
-                        backgroundColor: '#FFFAEA',
+                        backgroundColor: 'var(--page)',
                         top: '50%',
                         transform: 'translateY(-50%)',
                         left: width,
@@ -147,7 +147,7 @@ export const PolyphenolComparison = ({ productValue = 904, productLabel = "ATTIM
                     const icons = ['/icons/lady-2.svg', '/icons/basket-2.svg', '/icons/branch-2.svg'];
 
                     return (
-                      <div key={tweet.id} className="p-6 flex flex-col h-full min-h-0 md:min-h-64 lg:min-h-96" style={{ backgroundColor: bgColors[index] }}>
+                      <div key={tweet.id} className="theme-light p-6 flex flex-col h-full min-h-0 md:min-h-64 lg:min-h-96" style={{ backgroundColor: bgColors[index] }}>
                         <div className="space-y-4 flex-grow">
                           <p className={`${textColors[index]} leading-relaxed`} style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(1.125rem, 1.1vw, 1.25rem)' }}>
                             {tweet.content}
@@ -179,7 +179,7 @@ export const PolyphenolComparison = ({ productValue = 904, productLabel = "ATTIM
                 <a
                   href={relatedLink.href}
                   className="inline-flex items-center gap-2 underline underline-offset-4 decoration-olive-dark/30 hover:decoration-olive-dark transition-colors"
-                  style={{ fontFamily: "UDC Working Man Sans, sans-serif", color: "#1B4229", fontSize: "clamp(1rem, 1.2vw, 1.3rem)", letterSpacing: "0.03em" }}>
+                  style={{ fontFamily: "UDC Working Man Sans, sans-serif", color: "var(--ink)", fontSize: "clamp(1rem, 1.2vw, 1.3rem)", letterSpacing: "0.03em" }}>
                   {relatedLink.label} <span aria-hidden="true">→</span>
                 </a>
               </div>

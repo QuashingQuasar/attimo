@@ -212,13 +212,13 @@ export const OilProductWidgets = ({
       <div className="relative z-10 mx-auto" style={{ maxWidth: "1400px", zoom: 0.79 }}>
         <div className="text-center mb-14 md:mb-20">
           {eyebrow && (
-            <p className="mb-4 uppercase" style={{ fontFamily: "UDC Working Man Sans, sans-serif", fontWeight: 700, fontSize: "clamp(1.1rem, 1.3vw, 1.3rem)", letterSpacing: ".15em", color: "rgba(27,66,41,.55)" }}>{eyebrow}</p>
+            <p className="mb-4 uppercase" style={{ fontFamily: "UDC Working Man Sans, sans-serif", fontWeight: 700, fontSize: "clamp(1.1rem, 1.3vw, 1.3rem)", letterSpacing: ".15em", color: "color-mix(in srgb, var(--ink) 55%, transparent)" }}>{eyebrow}</p>
           )}
           <h2
             className="mb-4 mx-auto collection-heading-mobile-width"
             style={{
               fontFamily: headingFontFamily,
-              color: "#1B4229",
+              color: "var(--ink)",
               fontSize: udcHeading ? "clamp(2.6rem, 4.4vw, 4.5rem)" : "clamp(2.2rem, 4.5vw, 4rem)",
               fontWeight: udcHeading ? 300 : undefined,
               lineHeight: udcHeading ? 1.02 : undefined,
@@ -229,7 +229,7 @@ export const OilProductWidgets = ({
             className={`mx-auto text-center collection-subtitle-mobile-size ${wideSubtitle ? "" : "collection-subtitle-mobile-width"}`}
             style={{
               fontFamily: "Space Grotesk, sans-serif",
-              color: "#1B4229",
+              color: "var(--ink)",
               opacity: 0.5,
               fontSize: "clamp(1.4rem, 1.8vw, 1.8rem)",
               lineHeight: 1.7,
@@ -329,7 +329,7 @@ export const OilProductWidgets = ({
                     style={{
                       fontFamily: "UDC Working Man Sans, sans-serif",
                       letterSpacing: "0.1em",
-                      color: "#1B4229"
+                      color: "var(--ink)"
                     }}>
                       {t.oilCollection.size}
                     </span>
@@ -365,7 +365,7 @@ export const OilProductWidgets = ({
                 className="mb-1.5"
                 style={{
                   fontFamily: "Beverly Drive, serif",
-                  color: "#1B4229",
+                  color: "var(--ink)",
                   fontSize: "clamp(1.8rem, 2.7vw, 2.7rem)",
                   letterSpacing: "0.04em"
                 }}>
@@ -377,7 +377,7 @@ export const OilProductWidgets = ({
                 className="uppercase mb-3"
                 style={{
                   fontFamily: "UDC Working Man Sans, sans-serif",
-                  color: "#1B4229",
+                  color: "var(--ink)",
                   fontSize: "clamp(1.18rem, 1.46vw, 1.46rem)",
                   letterSpacing: "0.15em",
                   opacity: 0.7
@@ -387,7 +387,7 @@ export const OilProductWidgets = ({
                 </p>
 
                 {polyphenols?.[oil.handle] && (
-                  <p className="mb-4 whitespace-nowrap" style={{ color: "#1B4229", lineHeight: 1.15 }}>
+                  <p className="mb-4 whitespace-nowrap" style={{ color: "var(--ink)", lineHeight: 1.15 }}>
                     <span className="block" style={{ fontFamily: "UDC Working Man Sans, sans-serif", fontWeight: 700, fontSize: "clamp(1.15rem, 1.4vw, 1.4rem)", letterSpacing: "0.02em" }}>
                       {polyphenols[oil.handle]} mg/kg
                     </span>
@@ -453,7 +453,7 @@ export const OilProductWidgets = ({
                   <p
                   style={{
                     fontFamily: "Space Grotesk, sans-serif",
-                    color: "#1B4229",
+                    color: "var(--ink)",
                     fontSize: "clamp(1.18rem, 1.46vw, 1.46rem)",
                     opacity: 0.5,
                     lineHeight: 1.6
@@ -489,7 +489,7 @@ export const OilProductWidgets = ({
             className="mb-7 text-sm md:text-base lg:text-lg"
             style={{
               fontFamily: "Space Grotesk, sans-serif",
-              color: "#1B4229",
+              color: "var(--ink)",
               fontSize: "clamp(1.4rem, 1.8vw, 1.8rem)",
               opacity: 0.85
             }}>

@@ -13,7 +13,7 @@ const SUPABASE_ANON_KEY =
     required
     placeholder="your@email.com"
     class="nl-input px-4 py-2.5 rounded-lg text-sm flex-1 md:w-64 outline-none transition-shadow duration-200 focus:ring-2"
-    style="font-family: 'Space Grotesk', sans-serif; background-color: #FFFFFF; color: #1B4229; border: 1px solid #1B422925;"
+    style="font-family: 'Space Grotesk', sans-serif; background-color: var(--surface); color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);"
   />
   <button
     type="submit"
@@ -23,7 +23,7 @@ const SUPABASE_ANON_KEY =
     Subscribe
   </button>
 </form>
-<p class="nl-status text-sm mt-3 hidden" style="font-family: 'Space Grotesk', sans-serif; color: #1B4229;"></p>
+<p class="nl-status text-sm mt-3 hidden" style="font-family: 'Space Grotesk', sans-serif; color: var(--ink);"></p>
 
 <script>
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

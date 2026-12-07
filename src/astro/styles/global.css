@@ -406,3 +406,49 @@ All colors MUST be HSL.
     .lab-col { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0.875rem; align-content: start; }
   }
 }
+
+/* ------------------------------------------------------------------------
+   Light and dark themes (Dec 2026). <html data-theme> is set before paint
+   by BaseLayout (saved choice, else device). A page opts in with the
+   .theme-scope class on its root; pages without it stay light. Product pages
+   write their own per-oil values over these (src/lib/theme.ts).
+   Brand dark: the brand green deepened 45% toward black as the page, lifted
+   10% toward sage for cards; cream text; green bands and chartreuse stay.
+   ------------------------------------------------------------------------ */
+:root {
+  --page: #FFFAEA; --page-alt: #FFFCEB; --surface: #FFFFFF; --ink: #1B4229;
+  --ink-muted: rgba(27, 66, 41, 0.78); --band: #1B4229; --lime: #B3E58C; --on-lime: #1B4229;
+  /* Blog posts */
+  --post-page: #FAF9F6; --post-ink: #1a1a1a; --post-heading: #1b411c; --post-row: #f5f0e8;
+}
+:root[data-theme="dark"] .theme-scope {
+  --page: #0f2417; --page-alt: #0f2417; --surface: #203426; --ink: #FFFAEA;
+  --ink-muted: rgba(255, 250, 234, 0.8); --band: #1B4229; --lime: #203426; --on-lime: #FFFAEA;
+  --post-page: #0f2417; --post-ink: #F2EEDD; --post-heading: #FFFAEA; --post-row: #16291d; --blog-tint: #203426;
+  /* Tailwind typography inside posts */
+  --tw-prose-body: #F2EEDD; --tw-prose-headings: #FFFAEA; --tw-prose-lead: #F2EEDD; --tw-prose-links: #FFFAEA;
+  --tw-prose-bold: #FFFAEA; --tw-prose-counters: #c3c5b5; --tw-prose-bullets: #c3c5b5; --tw-prose-hr: rgba(255, 250, 234, 0.15);
+  --tw-prose-quotes: #FFFAEA; --tw-prose-quote-borders: #CDDB2D; --tw-prose-captions: #c3c5b5; --tw-prose-code: #FFFAEA;
+  --tw-prose-th-borders: rgba(255, 250, 234, 0.2); --tw-prose-td-borders: rgba(255, 250, 234, 0.1);
+}
+:root[data-theme="dark"]:has(.theme-scope) { color-scheme: dark; }
+:root[data-theme="dark"]:has(.theme-scope) body { background-color: #0f2417 !important; }
+/* Prose sets its own colour variables on .prose: re-point them there too. */
+:root[data-theme="dark"] .theme-scope .prose { --tw-prose-body: #F2EEDD; --tw-prose-headings: #FFFAEA; --tw-prose-links: #FFFAEA; --tw-prose-bold: #FFFAEA; --tw-prose-counters: #c3c5b5; --tw-prose-bullets: #c3c5b5; --tw-prose-hr: rgba(255, 250, 234, 0.15); --tw-prose-quotes: #FFFAEA; --tw-prose-captions: #c3c5b5; --tw-prose-code: #FFFAEA; --tw-prose-th-borders: rgba(255, 250, 234, 0.2); --tw-prose-td-borders: rgba(255, 250, 234, 0.1); }
+/* Tailwind's olive text tones turn cream; green fills stay green. */
+:root[data-theme="dark"] .theme-scope { --section-light: 142.9 41.2% 10%; --olive-dark: 45.7 100% 95.9%; --olive-medium: 56.5 19.1% 82.5%; --olive-light: 67.5 12.1% 74.1%; }
+:root[data-theme="dark"] .theme-scope .bg-olive-dark { background-color: var(--band) !important; }
+:root[data-theme="dark"] .theme-scope [class*="bg-olive-dark/"] { background-color: color-mix(in srgb, var(--band) 60%, transparent) !important; }
+/* Light cards become the dark surface. */
+:root[data-theme="dark"] .theme-scope .bg-white,
+:root[data-theme="dark"] .theme-scope [class*="bg-white/"],
+:root[data-theme="dark"] .theme-scope .bg-cream { background-color: var(--surface) !important; }
+/* A light island inside a dark page (a coloured card): text tones back to green. */
+:root[data-theme="dark"] .theme-scope .theme-light { --olive-dark: 142.4 41.9% 18.2%; --olive-medium: 76 15% 40%; --olive-light: 76 10% 55%; --ink: #1B4229; }
+/* Polyphenol bars: on a dark page the ATTIMO bar takes lime so it stays the brightest. */
+:root[data-theme="dark"] .theme-scope .pc-bar-attimo { background-color: #B3E58C !important; }
+:root[data-theme="dark"] .theme-scope .pc-bar-attimo, :root[data-theme="dark"] .theme-scope .pc-bar-attimo .text-cream { color: #1B4229 !important; }
+/* Theme switch: the icon of the theme you would switch to. */
+.theme-toggle .ic-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .ic-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .ic-moon { display: none; }

@@ -73,13 +73,13 @@ export const KleiaWay = ({ locale = DEFAULT_LOCALE, heading, intro }: KleiaWayPr
         <div className="text-center mb-6 lg:mb-10">
           <h2 className="font-light mb-6 tracking-tight" style={{
             fontFamily: 'UDC Working Man Sans, sans-serif',
-            color: '#1B4229',
+            color: 'var(--ink)',
             fontSize: 'clamp(2rem, 3.5vw, 3.7rem)'
           }}>
             {heading ? heading : <>{t.kleiaWay.headingLine1}<br /><span className="font-medium italic">{t.kleiaWay.headingLine2}</span></>}
           </h2>
           {intro && (
-            <p className="max-w-3xl mx-auto leading-relaxed" style={{ fontFamily: 'Space Grotesk, sans-serif', color: '#1B4229', opacity: 0.7, fontSize: 'clamp(1.05rem, 1.25vw, 1.3rem)' }}>
+            <p className="max-w-3xl mx-auto leading-relaxed" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--ink)', opacity: 0.7, fontSize: 'clamp(1.05rem, 1.25vw, 1.3rem)' }}>
               {intro}
             </p>
           )}

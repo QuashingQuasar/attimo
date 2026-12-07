@@ -91,8 +91,8 @@ const formatDateShort = (dateStr: string) =>
   announceTier2={t.announce.freeShipping2}
   announceTier3={t.announce.freeShipping3}
 >
-  <div class="min-h-screen flex flex-col" style="background-color: #FAF9F6;">
-    <Header client:load forceScrolled locale={locale} />
+  <div class="min-h-screen flex flex-col theme-scope" style="background-color: var(--post-page);">
+    <Header client:load forceScrolled themeToggle locale={locale} />
 
     <main class="flex-1 pb-20">
       <article itemscope itemtype="https://schema.org/Article" class="post-content">
@@ -118,7 +118,7 @@ const formatDateShort = (dateStr: string) =>
             <div
               itemprop="articleBody"
               class="prose prose-lg mx-auto entry-content post-body"
-              style="font-family: 'Space Grotesk', sans-serif; color: #1a1a1a; font-size: 18px; line-height: 1.65; max-width: 860px;"
+              style="font-family: 'Space Grotesk', sans-serif; color: var(--post-ink); font-size: 18px; line-height: 1.65; max-width: 860px;"
             >
               {post.body && <PortableText value={post.body} />}
             </div>
@@ -127,19 +127,19 @@ const formatDateShort = (dateStr: string) =>
       </article>
     </main>
 
-    <section class="py-14 md:py-20 lg:py-24 px-6 md:px-12 lg:px-20" style="background-color: #B3E58C;">
+    <section class="py-14 md:py-20 lg:py-24 px-6 md:px-12 lg:px-20" style="background-color: var(--lime);">
       <div class="max-w-7xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-6">
           <h2
             class="tracking-tight leading-[0.95]"
-            style="font-family: 'Beverly Drive', cursive; font-size: clamp(2.7rem, 5.4vw, 6.3rem); color: #1B4229;"
+            style="font-family: 'Beverly Drive', cursive; font-size: clamp(2.7rem, 5.4vw, 6.3rem); color: var(--on-lime);"
           >
             Läs vidare
           </h2>
           <a
             href="/se/blog"
             class="text-sm tracking-wide flex items-center gap-1.5 transition-opacity duration-200 hover:opacity-70 whitespace-nowrap"
-            style="font-family: 'UDC Working Man Sans', sans-serif; color: #1B4229CC;"
+            style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--on-lime) 80%, transparent);"
           >
             Fler inlägg <span class="text-base">→</span>
           </a>
@@ -158,24 +158,24 @@ const formatDateShort = (dateStr: string) =>
                       class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (
-                    <div class="w-full h-full flex items-center justify-center" style="background-color: #1B422920;">
-                      <span style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 14px; color: #1B422966;">Ingen bild</span>
+                    <div class="w-full h-full flex items-center justify-center" style="background-color: color-mix(in srgb, var(--on-lime) 13%, transparent);">
+                      <span style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 14px; color: color-mix(in srgb, var(--on-lime) 40%, transparent);">Ingen bild</span>
                     </div>
                   )}
                 </div>
                 <div class="space-y-3">
-                  <div class="flex items-center gap-3 text-xs tracking-wide" style="font-family: 'UDC Working Man Sans', sans-serif; color: #1B422999;">
+                  <div class="flex items-center gap-3 text-xs tracking-wide" style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--on-lime) 60%, transparent);">
                     <span>{formatDateShort(article.publishedAt)}</span>
                   </div>
-                  <h3 class="text-lg md:text-xl leading-snug transition-colors duration-300" style="font-family: 'UDC Working Man Sans', sans-serif; color: #1B4229;">
+                  <h3 class="text-lg md:text-xl leading-snug transition-colors duration-300" style="font-family: 'UDC Working Man Sans', sans-serif; color: var(--on-lime);">
                     {article.title}
                   </h3>
                   {article.excerpt && (
-                    <p class="text-sm leading-relaxed line-clamp-2" style="font-family: 'Space Grotesk', sans-serif; color: #1B4229CC;">
+                    <p class="text-sm leading-relaxed line-clamp-2" style="font-family: 'Space Grotesk', sans-serif; color: color-mix(in srgb, var(--on-lime) 80%, transparent);">
                       {article.excerpt}
                     </p>
                   )}
-                  <span class="inline-flex items-center gap-1 text-sm group-hover:gap-2 transition-all duration-300" style="font-family: 'UDC Working Man Sans', sans-serif; color: #1B4229;">
+                  <span class="inline-flex items-center gap-1 text-sm group-hover:gap-2 transition-all duration-300" style="font-family: 'UDC Working Man Sans', sans-serif; color: var(--on-lime);">
                     Läs mer
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -188,10 +188,10 @@ const formatDateShort = (dateStr: string) =>
           </div>
         )}
 
-        <div class="mt-16 pt-12 pb-0 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6" style="border-top: 1px solid #1B422930;">
+        <div class="mt-16 pt-12 pb-0 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6" style="border-top: 1px solid color-mix(in srgb, var(--on-lime) 19%, transparent);">
           <p
             class="text-xl md:text-2xl leading-snug max-w-2xl font-semibold"
-            style="font-family: 'UDC Working Man Sans', sans-serif; color: #1B4229CC;"
+            style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--on-lime) 80%, transparent);"
           >
             Få ATTIMO-berättelser, kunskap och nyheter i din inkorg
           </p>

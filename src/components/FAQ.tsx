@@ -228,7 +228,7 @@ interface FAQProps {
   jsonLd?: boolean;
 }
 
-export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFontFamily, jsonLd = true, ink = "#1B4229", itemBg = "white" }: FAQProps) => {
+export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFontFamily, jsonLd = true, ink = "var(--ink)", itemBg = "var(--surface)" }: FAQProps) => {
   const t = getDict(locale).faq;
   const methodsHref =
     METHODS_SLUGS[locale.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
@@ -255,7 +255,7 @@ export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFo
     })();
 
   return (
-    <section className="pt-[35px] md:pt-[51px] lg:pt-[62px] pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: "#FFFAEA" }}>
+    <section className="pt-[35px] md:pt-[51px] lg:pt-[62px] pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: "var(--page)" }}>
       {faqJsonLd && (
         <script
           type="application/ld+json"

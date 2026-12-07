@@ -22,14 +22,14 @@ interface OilComparisonProps {
   locale?: Locale;
 }
 
-export const OilComparison = ({ columnHeading = "ATTIMO", polyphenolDisplay = "400-900 mg/kg", locale = DEFAULT_LOCALE, tone, ink = '#1B4229', note }: OilComparisonProps) => {
+export const OilComparison = ({ columnHeading = "ATTIMO", polyphenolDisplay = "400-900 mg/kg", locale = DEFAULT_LOCALE, tone, ink = 'var(--ink)', note }: OilComparisonProps) => {
   // The oil's own column: by default light green; a product page in its own
   // palette passes the label's ink (column) and accent (heading and marks).
   const col = tone?.column ?? '#B3E58C', colText = tone?.text ?? '#1B4229', mark = tone?.mark ?? '#1A431D', markIcon = tone?.markIcon ?? '#B3E58C';
   const t = getDict(locale);
   const comparisonData = getComparisonData(polyphenolDisplay, t.oilComparison);
 
-  return <section className="pt-[35px] md:pt-[51px] lg:pt-[62px] pb-14 md:pb-20 lg:pb-24 snap-start" style={{ backgroundColor: '#FFFAEA' }}>
+  return <section className="pt-[35px] md:pt-[51px] lg:pt-[62px] pb-14 md:pb-20 lg:pb-24 snap-start" style={{ backgroundColor: 'var(--page)' }}>
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">

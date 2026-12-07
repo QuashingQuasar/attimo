@@ -36,7 +36,7 @@ interface BlogSectionProps {
   mobileCarousel?: boolean;
 }
 
-export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, headingFontSize, mobileCarousel = false, ink = "#1B4229", bg = "#B3E58C", button, solidText = false }: BlogSectionProps = {}) => {
+export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, headingFontSize, mobileCarousel = false, ink = "var(--ink)", bg = "var(--lime)", button, solidText = false }: BlogSectionProps = {}) => {
   const t = getDict(locale).blog;
   // Locale-prefixed blog base (e.g. "/de/blog"); default market stays "/blog".
   const blogBase = locale.slug ? `/${locale.slug}/blog` : "/blog";
@@ -196,7 +196,7 @@ export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, he
               type="submit"
               disabled={isSubmitting}
               className="px-5 py-2.5 rounded-lg text-sm font-working-man tracking-wide uppercase transition-opacity duration-200 hover:opacity-90 disabled:opacity-50 whitespace-nowrap"
-              style={{ backgroundColor: button?.bg ?? "#CDDB2D", color: button?.text ?? ink }}>
+              style={{ backgroundColor: button?.bg ?? "#CDDB2D", color: button?.text ?? "#1B4229" }}>
               {isSubmitting ? "..." : t.subscribe}
             </button>
           </form>

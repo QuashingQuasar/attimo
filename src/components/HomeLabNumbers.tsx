@@ -37,7 +37,7 @@ export const HomeLabNumbers = ({ oils, locale = DEFAULT_LOCALE }: HomeLabNumbers
   if (!oils.length) return null;
   const t = getDict(locale).product;
   return (
-    <section className="snap-start pt-14 md:pt-20 lg:pt-24 pb-[35px] md:pb-[51px] lg:pb-[62px]" style={{ backgroundColor: "#FFFAEA" }}>
+    <section className="snap-start pt-14 md:pt-20 lg:pt-24 pb-[35px] md:pb-[51px] lg:pb-[62px]" style={{ backgroundColor: "var(--page)" }}>
       <div className="container mx-auto px-6">
         <div className="max-w-5xl mx-auto">
           <div className="flex items-start justify-between gap-6 md:gap-8 mb-10 md:mb-12">

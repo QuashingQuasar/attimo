@@ -116,7 +116,7 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_
 
   // Fixed light bg so the section visually separates from BlogSection below.
   const bgColor = "#FFFAEA";
-  const textColor = ink ?? "#1B4229";
+  const textColor = ink ?? "var(--ink)";
 
   return (
     <section
