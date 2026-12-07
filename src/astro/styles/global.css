@@ -418,12 +418,14 @@ All colors MUST be HSL.
 :root {
   --page: #FFFAEA; --page-alt: #FFFCEB; --surface: #FFFFFF; --ink: #1B4229;
   --ink-muted: rgba(27, 66, 41, 0.78); --band: #1B4229; --lime: #B3E58C; --on-lime: #1B4229;
+  --tile: rgba(27, 66, 41, 0.05);
   /* Blog posts */
   --post-page: #FAF9F6; --post-ink: #1a1a1a; --post-heading: #1b411c; --post-row: #f5f0e8;
 }
 :root[data-theme="dark"] .theme-scope {
   --page: #0f2417; --page-alt: #0f2417; --surface: #203426; --ink: #FFFAEA;
   --ink-muted: rgba(255, 250, 234, 0.8); --band: #1B4229; --lime: #203426; --on-lime: #FFFAEA;
+  --tile: #203426;
   --post-page: #0f2417; --post-ink: #F2EEDD; --post-heading: #FFFAEA; --post-row: #16291d; --blog-tint: #203426;
   /* Tailwind typography inside posts */
   --tw-prose-body: #F2EEDD; --tw-prose-headings: #FFFAEA; --tw-prose-lead: #F2EEDD; --tw-prose-links: #FFFAEA;

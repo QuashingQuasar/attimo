@@ -14,7 +14,7 @@ const SG = "Space Grotesk, sans-serif";
 const UDC = "UDC Working Man Sans, sans-serif";
 
 const Tile = ({ label, value, unit, avg, note }: { label: string; value: string; unit?: string; avg?: string; note: string }) => (
-  <div className="rounded-xl p-4" style={{ backgroundColor: "rgba(27, 66, 41, 0.05)" }}>
+  <div className="rounded-xl p-4" style={{ backgroundColor: "var(--tile)" }}>
     <p className="text-olive-medium uppercase tracking-widest mb-1" style={{ fontFamily: SG, fontSize: "clamp(0.875rem, 1vw, 1rem)" }}>
       {label}
     </p>
@@ -49,7 +49,8 @@ export const HomeLabNumbers = ({ oils, locale = DEFAULT_LOCALE }: HomeLabNumbers
                 Health claims without receipts are just marketing. Each harvest of each oil is independently tested after pressing, and every report is published in full.
               </p>
             </div>
-            <img src="/icons/flask.svg" alt="Lab flask" className="flex-shrink-0 w-[100px] h-[100px] md:w-[230px] md:h-[230px]" />
+            {/* The flask drawn in the text colour, so it reads in light and dark. */}
+            <span role="img" aria-label="Lab flask" className="flex-shrink-0 inline-block w-[100px] h-[100px] md:w-[230px] md:h-[230px]" style={{ backgroundColor: "var(--ink)", WebkitMask: "url(/icons/flask.svg) center / contain no-repeat", mask: "url(/icons/flask.svg) center / contain no-repeat" }} />
           </div>
 
           {/* Below lg the three oils sit in a swipeable row. */}
