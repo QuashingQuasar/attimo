@@ -27,6 +27,8 @@ import { buildCoratina3LProduct, CORATINA_3L_VARIANT_ID, CORATINA_3L_IMAGE, CORA
 import { NotifyMeForm } from "@/components/NotifyMeForm";
 import { StickyBuyBar } from "@/components/product/StickyBuyBar";
 import { PRODUCT_LOOKS, type ProductLook } from "@/lib/oilColours";
+import { LabPanel, IX } from "@/components/product/LabPanel";
+import { LabAnalysis } from "@/components/product/LabAnalysis";
 import type { PdpLab } from "@/lib/certificates/pdpLab";
 import { sizedImage } from "@/lib/merchImages";
 import { YouMightAlsoLike } from "@/components/YouMightAlsoLike";
@@ -58,9 +60,11 @@ interface ProductPageProps {
   lab?: PdpLab;
   /** Prototype only: a later harvest's bottle, badge and harvest date over the season look. */
   season?: Partial<ProductLook>;
+  /** Prototype only: the page in the Polyphenol Index's visual language. */
+  design?: "index";
 }
 
-const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season }: ProductPageProps = {}) => {
+const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design }: ProductPageProps = {}) => {
   const params = useParams<{handle: string;}>();
   const handle = handleProp ?? params.handle;
   const t = getDict(locale).product;
@@ -210,7 +214,10 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   // A harvest prototype overrides the season look: its bottle, badge and harvest date.
   const look = baseLook && season ? { ...baseLook, ...season } : baseLook;
   const accent = look ? look.accent : content.buttonColor;
-  const formTone = look ? { bg: look.field, text: look.ink, muted: `${look.ink}cc`, buttonBg: look.ink, buttonText: look.accent } : undefined;
+  // Index design: sage stays behind the bottle only; the lab figures sit in a
+  // dark panel and the other surfaces move to cream steps and ink.
+  const ix = design === "index" && !!lab;
+  const formTone = ix ? { bg: "#F1EAD2", text: IX.ink, muted: `${IX.ink}b3`, buttonBg: IX.ink, buttonText: IX.lime } : look ? { bg: look.field, text: look.ink, muted: `${look.ink}cc`, buttonBg: look.ink, buttonText: look.accent } : undefined;
   const mainVariantId = product?.node.variants.edges[0]?.node.id;
 
   // Fetch live stock for the "Last bottles" low-stock badge.
@@ -770,6 +777,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </>
                 )}
 
+              {ix && lab ? <LabPanel lab={lab} /> : (<>
               {/* Lab Values — minimal cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {content.labTiles.map((tile) =>
@@ -826,9 +834,10 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </div>
               )}
               </div>
+              </>)}
 
               {/* The oil's place on the Polyphenol Index, one line. */}
-              {lab?.index && (
+              {lab?.index && !ix && (
                 <a href={lab.index.href} className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-olive-dark hover:text-olive-medium transition-colors" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.9rem, 1.05vw, 1.063rem)' }}>
                   <span className="text-olive-medium">Polyphenol Index</span>
                   <span className="font-bold" style={{ fontSize: '1.2em' }}>{lab.index.score}<span className="font-normal text-olive-medium" style={{ fontSize: '.75em' }}>/100</span></span>
@@ -888,13 +897,13 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
       </section>
 
       {/* Content sections below product hero */}
-      <ProductOriginStory content={content.originStory} tileBackground={look ? look.field : content.tileBackground} tileAccent={look ? look.ink : content.tileAccent} headlineMaxWidth={handle === 'nocellara' || handle === 'picual' ? '70.35rem' : undefined} />
+      <ProductOriginStory content={content.originStory} tileBackground={ix ? IX.olive : look ? look.field : content.tileBackground} tileAccent={ix ? IX.lime : look ? look.ink : content.tileAccent} textColor={ix ? IX.cream : undefined} headlineMaxWidth={handle === 'nocellara' || handle === 'picual' ? '70.35rem' : undefined} />
       <Testimonials headingColor={content.buttonColor || "#B3E58C"} locale={locale} />
       <ProductOriginRegion
-        backgroundColor={look ? look.field : content.tileBackground}
-        headingColor={look ? look.ink : content.tileAccent}
-        textColor={look ? look.ink : content.tileAccent}
-        pillTextColor={look?.accent}
+        backgroundColor={ix ? IX.cream : look ? look.field : content.tileBackground}
+        headingColor={ix ? IX.ink : look ? look.ink : content.tileAccent}
+        textColor={ix ? IX.olive : look ? look.ink : content.tileAccent}
+        pillTextColor={ix ? IX.lime : look?.accent}
         heading={content.originRegion?.heading}
         body={content.originRegion?.body}
         markerLon={content.originRegion?.markerLon}
@@ -906,7 +915,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         markerStyle={content.originRegion?.markerStyle}
         locale={locale} />
       
-      <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} />
+      {ix && lab ? <LabAnalysis lab={lab} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} />}
       {content.polyphenolValue > 0 && <OilComparison columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
       <FAQ handle={handle} locale={locale} />
       <YouMightAlsoLike currentHandle={handle} accentColor={content.buttonColor} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />

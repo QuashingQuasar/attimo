@@ -34,9 +34,10 @@ interface Props {
   /** Lab figures from a certificate (IOC Method 2), replacing the content file's. */
   lab?: PdpLab;
   season?: Partial<ProductLook>;
+  design?: "index";
 }
 
-export default function ProductPageWrapper({ handle, initialProducts, initialSellingPlans, initialBlogPosts, locale, initialFormat, mockProduct, lab, season }: Props) {
+export default function ProductPageWrapper({ handle, initialProducts, initialSellingPlans, initialBlogPosts, locale, initialFormat, mockProduct, lab, season, design }: Props) {
   if (typeof globalThis !== "undefined") {
     (globalThis as any).__ASTRO_PARAMS__ = { handle };
   }
@@ -52,6 +53,7 @@ export default function ProductPageWrapper({ handle, initialProducts, initialSel
         mockProduct={mockProduct}
         lab={lab}
         season={season}
+        design={design}
       />
       <Sonner />
     </QueryClientProvider>
