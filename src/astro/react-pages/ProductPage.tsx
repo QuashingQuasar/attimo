@@ -517,7 +517,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   return (
     <div className={`relative min-h-screen flex flex-col${lp ? " pdp-label" : ""}`} style={{ backgroundColor: "#FFFAEA" }}>
       {/* Label design: the buy column on the label's ink. Unselected options
-          are outlined, the selected one is cream, add to cart is the only
+          are outlined, the selected one takes the field (as the lab sheet), add to cart is the only
           print-colour fill; header links turn cream over the ink column. */}
       {lp && <style dangerouslySetInnerHTML={{ __html: [
         `.pdp-label .product-hero{background:${lp.ink}}`,
@@ -530,7 +530,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         `.pdp-label .product-hero svg.text-olive-dark,.pdp-label .product-hero .text-olive-dark svg{color:${lp.accent}!important}`,
         `.pdp-label .product-hero .look-ink button.border-2{background:transparent!important;border-color:${lp.cream}2e!important;color:${lp.cream}!important}`,
         `.pdp-label .product-hero .look-ink button.border-2:hover{border-color:${lp.cream}66!important}`,
-        `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"]{background:${lp.cream}!important;border-color:${lp.cream}!important}`,
+        `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"]{background:${lp.field}!important;border-color:${lp.field}!important}`,
         `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] *{color:${lp.ink}!important}`,
         `.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="text-olive-medium"],.pdp-label .product-hero .look-ink button.border-2[class~="border-olive-dark"] [class*="opacity"]{color:${lp.ink}b3!important}`,
         `.pdp-label .product-hero #pdp-add-to-cart{background:${lp.accent}!important;border-radius:12px}`,
