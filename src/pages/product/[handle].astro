@@ -6,6 +6,11 @@ import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
 import { resolveShopifyHandle } from "@/lib/productContent";
 import { sanityClient } from "@/lib/sanity";
 import { DEFAULT_LOCALE, currentPrice, formatPrice } from "@/lib/i18n/config";
+import { buildPdpLab } from "@/lib/certificates/pdpLab";
+// The product page design (Dec 2026): lab figures from each oil's current
+// certificate, shown as the lab sheet, in the oil's colours, light and dark.
+const CERT_BY_OIL = { coratina: "coratina-2526-hplc-2025-11", nocellara: "nocellara-2526-hplc-2025-11", picual: "picual-2526-folin-2026-02" } as const;
+
 
 export function getStaticPaths() {
   return [
@@ -17,6 +22,7 @@ export function getStaticPaths() {
 
 const { handle } = Astro.params as { handle: "coratina" | "nocellara" | "picual" };
 const shopifyHandle = resolveShopifyHandle(handle);
+const lab = await buildPdpLab(CERT_BY_OIL[handle]);
 
 const [allProducts, exactHandleProducts, sellingPlans, blogPosts] = await Promise.all([
   fetchProducts(50).catch(() => []),
@@ -130,6 +136,8 @@ const hreflangPath = `/product/${handle}`;
     initialProducts={initialProducts}
     initialSellingPlans={sellingPlans}
     initialBlogPosts={blogPosts}
+    lab={lab}
+    design="sheet"
     client:load
   />
 </BaseLayout>
