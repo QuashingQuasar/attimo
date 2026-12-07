@@ -90,6 +90,10 @@ export function oilThemeCss(look: ProductLook): string {
     `${D} .pdp-theme header img[style*="filter"]{filter:brightness(0) invert(96%) sepia(8%) saturate(400%)!important}`,
     // Small secondary labels (Free Shipping, per bottle) at full muted tone: faded they drop under 4.5:1.
     `.pdp-theme [class*="text-olive-medium/70"],.pdp-theme [class*="text-olive-medium/80"],.pdp-theme [class*="text-olive-dark/60"]{color:hsl(var(--olive-medium))!important}`,
+    // Form fields in the hero sit on the page colour with a hairline in dark.
+    `${D} .pdp-theme .product-hero input[type="email"]{background-color:var(--page)!important;border-color:rgba(255,250,234,.16)!important}`,
+    // Stock badges: the red and green lightened on a dark page.
+    `${D} .pdp-theme .text-red-600{color:#F87171!important}${D} .pdp-theme .text-green-700,${D} .pdp-theme .text-green-600{color:#86EFAC!important}`,
     // Add to cart: the accent with its own text colour in both themes.
     `.pdp-theme #pdp-add-to-cart,.pdp-theme #pdp-add-to-cart *{color:var(--on-accent)!important}`,
   ].join("\n");
