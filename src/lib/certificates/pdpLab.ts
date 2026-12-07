@@ -22,6 +22,11 @@ export interface PdpLab {
 }
 
 const n0 = (v: number) => Math.round(v).toLocaleString("en-US");
+// Supermarket benchmark: Da Ros et al., Molecules 2019 (25 Italian supermarket
+// extra virgin blends, HPLC): ~150 total, ~45 oleocanthal, ~20 oleacein mg/kg.
+// The same figures set the Index score's zero points (polyphenolScore.ts).
+const AVG = { total: "avg. ~150", oleocanthal: "avg. ~45", oleacein: "avg. ~20" };
+const withAvg = (avg: string, method: string) => (method ? `${avg} · ${method}` : avg);
 
 export async function buildPdpLab(certId: string): Promise<PdpLab> {
   const c = (await getCertificates()).find((x) => x.id === certId);
@@ -38,9 +43,9 @@ export async function buildPdpLab(certId: string): Promise<PdpLab> {
   const claim = typeof p.hydroxytyrosol_and_derivatives === "number" ? p.hydroxytyrosol_and_derivatives : null;
 
   const labTiles: PdpLabTile[] = [
-    { key: "polyphenols", label: "Total polyphenols", value: `${til(total)}${n0(tv)}`, unit: "mg/kg", avg: `${methodOf(total)}${total?.measured && p.total_uncertainty ? ` · ±${p.total_uncertainty}` : ""}`, description: "Every phenolic compound in the oil, on the International Olive Council's standard method." },
-    oc && { key: "oleocanthal", label: "Oleocanthal", value: `${til(oc)}${n0(oc.value)}`, unit: "mg/kg", avg: methodOf(oc), description: "The compound behind the peppery catch at the back of the throat." },
-    oa && { key: "oleacin", label: "Oleacein", value: `${til(oa)}${n0(oa.value)}`, unit: "mg/kg", avg: methodOf(oa), description: "Oleocanthal's close relative, built on hydroxytyrosol." },
+    { key: "polyphenols", label: "Total polyphenols", value: `${til(total)}${n0(tv)}`, unit: "mg/kg", avg: withAvg(AVG.total, methodOf(total)), description: "Every phenolic compound in the oil, on the International Olive Council's standard method." },
+    oc && { key: "oleocanthal", label: "Oleocanthal", value: `${til(oc)}${n0(oc.value)}`, unit: "mg/kg", avg: withAvg(AVG.oleocanthal, methodOf(oc)), description: "The compound behind the peppery catch at the back of the throat." },
+    oa && { key: "oleacin", label: "Oleacein", value: `${til(oa)}${n0(oa.value)}`, unit: "mg/kg", avg: withAvg(AVG.oleacein, methodOf(oa)), description: "Oleocanthal's close relative, built on hydroxytyrosol." },
     claim !== null && { key: "claim", label: "Health-claim polyphenols", value: n0(claim), unit: "mg/kg", avg: "EU claim sets 250", description: "Hydroxytyrosol and its derivatives, the fraction the EU olive oil health claim counts." },
   ].filter(Boolean) as PdpLabTile[];
 
@@ -52,9 +57,9 @@ export async function buildPdpLab(certId: string): Promise<PdpLab> {
     return { label, value: r.value.toFixed(dec), unit, standard: `EU limit ≤ ${r.max.toFixed(r.decimals)}`, description };
   };
   const labTrustValues = [
-    { label: "Total polyphenols", value: `${til(total)}${n0(tv)}`, unit: "mg/kg", standard: methodOf(total), description: "Every phenolic compound in the oil, on the International Olive Council's standard method." },
-    oc && { label: "Oleocanthal", value: `${til(oc)}${n0(oc.value)}`, unit: "mg/kg", standard: methodOf(oc), description: "The compound behind the peppery catch at the back of the throat." },
-    oa && { label: "Oleacein", value: `${til(oa)}${n0(oa.value)}`, unit: "mg/kg", standard: methodOf(oa), description: "Oleocanthal's close relative, built on hydroxytyrosol." },
+    { label: "Total polyphenols", value: `${til(total)}${n0(tv)}`, unit: "mg/kg", standard: withAvg(`${AVG.total} mg/kg`, methodOf(total)), description: "Every phenolic compound in the oil, on the International Olive Council's standard method." },
+    oc && { label: "Oleocanthal", value: `${til(oc)}${n0(oc.value)}`, unit: "mg/kg", standard: withAvg(`${AVG.oleocanthal} mg/kg`, methodOf(oc)), description: "The compound behind the peppery catch at the back of the throat." },
+    oa && { label: "Oleacein", value: `${til(oa)}${n0(oa.value)}`, unit: "mg/kg", standard: withAvg(`${AVG.oleacein} mg/kg`, methodOf(oa)), description: "Oleocanthal's close relative, built on hydroxytyrosol." },
     qv("free_acidity", "Acidity", "%", "Free fatty acids, as oleic acid. Rises when olives are damaged or wait before pressing."),
     qv("peroxide_value", "Peroxides", "meq O₂/kg", "The first products of oxidation in the oil."),
     qv("k268_or_k270", c.quality?.k_wavelength ?? "K268", "", "Ultraviolet absorbance from later oxidation products."),
