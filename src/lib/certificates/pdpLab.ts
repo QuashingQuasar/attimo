@@ -51,7 +51,10 @@ export async function buildPdpLab(certId: string): Promise<PdpLab> {
   const e = std?.entry ?? null;
   const p = c.phenolics;
   const total = e?.std.total ?? null;
-  const oc = e?.std.oleocanthal ?? null, oa = e?.std.oleacein ?? null;
+  // An oil outside the Index (no standard entry) keeps its certificate's
+  // printed figures, as its certificate page does.
+  const printed = (v: unknown) => (typeof v === "number" ? ({ value: v, measured: true } as Est) : null);
+  const oc = e?.std.oleocanthal ?? (e ? null : printed(p.oleocanthal)), oa = e?.std.oleacein ?? (e ? null : printed(p.oleacein));
   const til = (x: { measured: boolean } | null) => (x && !x.measured ? "~" : "");
   const methodOf = (x: Est | null) =>
     x ? (x.measured ? "IOC Method 2" : `IOC Method 2, estimated from ${METHOD_NAME[x.from.method]}`) : "";

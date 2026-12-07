@@ -97,13 +97,20 @@ export function LabSheet({ lab, p, quality = false, size = "md", bg }: { lab: Pd
   // On cream the reference bar is the field a step darker; on the field it is the ink, faded.
   const refBar = bg ? alpha(p.ink, "40") : refColour(p);
   const cols = size === "lg" ? 4 : 2;
+  // The short sheet in the product hero: when the polyphenol cells leave the
+  // grid short (fewer than four), free acidity takes the next cell, as the
+  // page's original four values had it.
+  const heroAcidity = !quality && a.compounds.length < 4 ? a.quality.find((q) => q.key === "free_acidity") : undefined;
   // Method once for the whole sheet; the lab by its short name, the month of the report.
   const meta = [a.method, a.lab.split(",")[0].replace(/\s*\(.*?\)/g, "").replace(/\s+S\.L\.U\.$|\s+S\.r\.l\.$/i, ""), a.reportDate.replace(/^\d+\s+/, "")].filter(Boolean).join(" · ");
   return (
     <div className="rounded-2xl overflow-hidden" style={{ background: bg ?? p.cream, color: p.ink }}>
       <style dangerouslySetInnerHTML={{ __html: SHEET_CSS }} />
-      <Band title="Polyphenols" meta={meta} p={p} first />
-      <Ruled cols={cols} p={p}>{a.compounds.map((c) => <CompoundCell key={c.key} c={c} p={p} size={size} refBar={refBar} />)}</Ruled>
+      <Band title={heroAcidity ? "Lab values" : "Polyphenols"} meta={meta} p={p} first />
+      <Ruled cols={cols} p={p}>{[
+        ...a.compounds.map((c) => <CompoundCell key={c.key} c={c} p={p} size={size} refBar={refBar} />),
+        ...(heroAcidity ? [<QualityCell key="acidity" q={heroAcidity} p={p} size={size} refBar={refBar} />] : []),
+      ]}</Ruled>
       {quality && a.quality.length > 0 && (
         <>
           <Band title="Freshness and quality" p={p} />
