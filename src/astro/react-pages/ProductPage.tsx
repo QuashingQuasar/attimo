@@ -810,7 +810,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </>
                 )}
 
-              {lp && lab ? <LabSheet lab={lab} p={lp} /> : ix && lab && pal ? <LabPanel lab={lab} p={pal} /> : (<>
+              {lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : ix && lab && pal ? <LabPanel lab={lab} p={pal} /> : (<>
               {/* Lab Values — minimal cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {content.labTiles.map((tile) =>

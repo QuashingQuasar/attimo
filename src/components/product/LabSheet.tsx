@@ -27,7 +27,7 @@ function Figure({ value, unit, p, size }: { value: string; unit: string; p: Page
   );
 }
 
-function CompoundCell({ c, p, size }: { c: PdpCompound; p: PagePalette; size: "md" | "lg" }) {
+function CompoundCell({ c, p, size, refBar }: { c: PdpCompound; p: PagePalette; size: "md" | "lg"; refBar: string }) {
   const scale = Math.max(c.value, c.ref);
   return (
     <div className="p-5 md:p-6">
@@ -35,7 +35,7 @@ function CompoundCell({ c, p, size }: { c: PdpCompound; p: PagePalette; size: "m
       <div className="mt-2"><Figure value={c.display} unit={c.unit} p={p} size={size} /></div>
       <div className="mt-4 space-y-1.5" aria-hidden="true">
         <div style={{ width: `${(c.value / scale) * 100}%`, height: 6, borderRadius: 3, background: p.ink }} />
-        <div style={{ width: `${(c.ref / scale) * 100}%`, minWidth: 4, height: 6, borderRadius: 3, background: refColour(p) }} />
+        <div style={{ width: `${(c.ref / scale) * 100}%`, minWidth: 4, height: 6, borderRadius: 3, background: refBar }} />
       </div>
       <p className="mt-2" style={{ fontFamily: GROTESK, fontSize: "0.85rem", color: `${p.ink}b3` }}>{c.refLabel}</p>
       <p className="mt-3" style={{ fontFamily: GROTESK, fontSize: "0.95rem", color: `${p.ink}d9`, lineHeight: 1.45 }}>{c.description}</p>
@@ -43,12 +43,12 @@ function CompoundCell({ c, p, size }: { c: PdpCompound; p: PagePalette; size: "m
   );
 }
 
-function QualityCell({ q, p, size }: { q: PdpQuality; p: PagePalette; size: "md" | "lg" }) {
+function QualityCell({ q, p, size, refBar }: { q: PdpQuality; p: PagePalette; size: "md" | "lg"; refBar: string }) {
   return (
     <div className="p-5 md:p-6">
       <p style={{ fontFamily: GROTESK, fontSize: "0.95rem", color: `${p.ink}b3` }}>{q.label}</p>
       <div className="mt-2"><Figure value={q.display} unit={q.unit} p={p} size={size} /></div>
-      <div className="mt-4 relative" aria-hidden="true" style={{ height: 6, borderRadius: 3, background: `${refColour(p)}` }}>
+      <div className="mt-4 relative" aria-hidden="true" style={{ height: 6, borderRadius: 3, background: refBar }}>
         <div style={{ width: `${Math.min(100, (q.value / q.max) * 100)}%`, height: "100%", borderRadius: 3, background: p.ink }} />
       </div>
       <p className="mt-2" style={{ fontFamily: GROTESK, fontSize: "0.85rem", color: `${p.ink}b3` }}>EU limit for extra virgin {q.maxDisplay}</p>
@@ -81,11 +81,13 @@ const SHEET_CSS = `
 @media (min-width:1024px){.pdp-sheet-cell-4:nth-child(n){border-left:var(--rule)}.pdp-sheet-cell-4:nth-child(4n+1){border-left:0}}
 `;
 
-export function LabSheet({ lab, p, quality = false, size = "md" }: { lab: PdpLab; p: PagePalette; quality?: boolean; size?: "md" | "lg" }) {
+export function LabSheet({ lab, p, quality = false, size = "md", bg }: { lab: PdpLab; p: PagePalette; quality?: boolean; size?: "md" | "lg"; bg?: string }) {
   const a = lab.analysis;
+  // On cream the reference bar is the field a step darker; on the field it is the ink, faded.
+  const refBar = bg ? `${p.ink}40` : refColour(p);
   const cols = size === "lg" ? 4 : 2;
   return (
-    <div className="rounded-2xl overflow-hidden" style={{ background: p.cream, color: p.ink }}>
+    <div className="rounded-2xl overflow-hidden" style={{ background: bg ?? p.cream, color: p.ink }}>
       <style dangerouslySetInnerHTML={{ __html: SHEET_CSS }} />
       <div className="px-5 md:px-6 py-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <p style={{ fontFamily: DISPLAY, fontSize: "1.15rem" }}>Lab report, {lab.harvest} harvest</p>
@@ -93,13 +95,13 @@ export function LabSheet({ lab, p, quality = false, size = "md" }: { lab: PdpLab
           Polyphenols on {a.method} · {a.lab} · {a.reportDate}
         </p>
       </div>
-      <Ruled cols={cols} p={p}>{a.compounds.map((c) => <CompoundCell key={c.key} c={c} p={p} size={size} />)}</Ruled>
+      <Ruled cols={cols} p={p}>{a.compounds.map((c) => <CompoundCell key={c.key} c={c} p={p} size={size} refBar={refBar} />)}</Ruled>
       {quality && (
         <>
           <div className="px-5 md:px-6 py-4" style={{ borderTop: `1px solid ${p.ink}1f`, background: `${p.field}33` }}>
             <p style={{ fontFamily: DISPLAY, fontSize: "1.15rem" }}>Freshness and quality</p>
           </div>
-          <Ruled cols={cols} p={p}>{a.quality.map((q) => <QualityCell key={q.key} q={q} p={p} size={size} />)}</Ruled>
+          <Ruled cols={cols} p={p}>{a.quality.map((q) => <QualityCell key={q.key} q={q} p={p} size={size} refBar={refBar} />)}</Ruled>
         </>
       )}
     </div>
