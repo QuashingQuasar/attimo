@@ -219,10 +219,10 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   // A harvest prototype overrides the season look: its bottle, badge and harvest date.
   const look = baseLook && season ? { ...baseLook, ...season } : baseLook;
   const accent = look ? look.accent : content.buttonColor;
-  // Redesign prototype: every surface comes from the label's two colours. The
-  // field (sage for Coratina) stays the oil's colour; the ink and the accent
-  // carry the label surfaces, a wash of the accent carries the figures, and
-  // the field's complement is the one contrast surface (the lab section).
+  // Redesign prototype, light (v2): cream base and three colours from the
+  // label: the field (sage for Coratina: bottle stage, lab sheet, origin
+  // region), the ink (value-prop tiles, lab section, comparison column) and
+  // the accent (add to cart, titles on ink).
   const pal = design === "index" && look ? pagePalette(look) : null;
   const ix = !!pal && !!lab;
   // Label design (v3): the hero is the label itself (ink ground, print-colour
@@ -814,7 +814,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </>
                 )}
 
-              {lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : ix && lab && pal ? <LabPanel lab={lab} p={pal} /> : (<>
+              {lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : ix && lab && pal ? <LabSheet lab={lab} p={pal} bg={pal.field} /> : (<>
               {/* Lab Values — minimal cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {content.labTiles.map((tile) =>
@@ -952,8 +952,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         markerStyle={content.originRegion?.markerStyle}
         locale={locale} />
       
-      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabAnalysis lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} />}
-      {content.polyphenolValue > 0 && <OilComparison tone={lp ? { column: lp.ink, text: lp.cream, mark: lp.accent, markIcon: lp.ink } : undefined} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
+      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabSection lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} />}
+      {content.polyphenolValue > 0 && <OilComparison tone={(lp ?? pal) ? { column: (lp ?? pal)!.ink, text: (lp ?? pal)!.cream, mark: (lp ?? pal)!.accent, markIcon: (lp ?? pal)!.ink } : undefined} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
       <FAQ handle={handle} locale={locale} />
       <YouMightAlsoLike currentHandle={handle} accentColor={content.buttonColor} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />
 
