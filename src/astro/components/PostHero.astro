@@ -6,6 +6,7 @@ interface Props {
   backHref: string;
   backLabel: string;
   dateLabel: string;
+  author?: string;
   title: string;
   image?: string;
   /** Sanity category key; shown as a tag linking to the filtered index. */
@@ -16,7 +17,7 @@ interface Props {
   aspect?: number;
 }
 
-const { backHref, backLabel, dateLabel, title, image, category, lang = "en", graphic = false, aspect } = Astro.props;
+const { backHref, backLabel, dateLabel, author, title, image, category, lang = "en", graphic = false, aspect } = Astro.props;
 const frameStyle = graphic && aspect ? `aspect-ratio: ${aspect};` : "";
 const categoryLabel = category ? (BLOG_CATEGORIES[lang] || BLOG_CATEGORIES.en)[category] : undefined;
 const overhang = image ? "72px" : "0px";
@@ -57,7 +58,7 @@ const overhang = image ? "72px" : "0px";
           </a>
         )}
         <span class="block text-sm tracking-wide" style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--ink) 50%, transparent);">
-          {dateLabel}
+          {author ? <span itemprop="author">{author}</span> : null}{author ? " · " : ""}{dateLabel}
         </span>
         <h1
           itemprop="headline"

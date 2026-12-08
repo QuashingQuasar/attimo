@@ -8,6 +8,7 @@ import PostNav from "@astro/components/PostNav.astro";
 import NewsletterForm from "@astro/components/NewsletterForm.astro";
 import PortableText from "@astro/components/PortableText.astro";
 import { faqJsonLd } from "@/lib/faq";
+import { AUTHOR_LD, AUTHOR_NAME, breadcrumbJsonLd } from "@/lib/blogSchema";
 import { getAllPosts, getPostBySlug, getMorePosts, getBlogHreflangs, urlFor } from "@/lib/sanity";
 
 export async function getStaticPaths() {
@@ -46,7 +47,8 @@ const jsonLd: Record<string, unknown> = {
   description: pageDescription,
   datePublished: post.publishedAt,
   dateModified: updatedAt || post.publishedAt,
-  author: { "@type": "Person", name: "Attimo", url: "https://attimo-oil.com" },
+  inLanguage: "en",
+  author: AUTHOR_LD,
   publisher: {
     "@type": "Organization",
     name: "ATTIMO Specialty Olive Oil",
@@ -62,7 +64,8 @@ if (post.coverImage) {
 
 // FAQ sections are eligible for rich results; emitted alongside the Article.
 const faqLd = faqJsonLd(post.body);
-const pageJsonLd = faqLd ? [jsonLd, faqLd] : jsonLd;
+const crumbsLd = breadcrumbJsonLd("", post.title, canonicalUrl);
+const pageJsonLd = faqLd ? [jsonLd, faqLd, crumbsLd] : [jsonLd, crumbsLd];
 
 const formatDate = (dateStr: string) =>
   new Date(dateStr).toLocaleDateString("en-US", { month: "long", year: "numeric" });
@@ -94,6 +97,7 @@ const formatDateShort = (dateStr: string) =>
               ? `Last updated: ${formatDate(updatedAt)}`
               : formatDate(post.publishedAt)}
           title={post.title}
+          author={AUTHOR_NAME}
           category={post.category}
           graphic={post.coverFit === "graphic"}
           aspect={post.coverAspect}

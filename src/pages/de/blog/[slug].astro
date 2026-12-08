@@ -8,6 +8,7 @@ import PostNav from "@astro/components/PostNav.astro";
 import NewsletterForm from "@astro/components/NewsletterForm.astro";
 import PortableText from "@astro/components/PortableText.astro";
 import { faqJsonLd } from "@/lib/faq";
+import { AUTHOR_LD, AUTHOR_NAME, breadcrumbJsonLd } from "@/lib/blogSchema";
 import { getPostsByLang, getPostBySlug, getMorePosts, getBlogHreflangs, urlFor } from "@/lib/sanity";
 import { SLUG_TO_LOCALE } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
@@ -53,7 +54,7 @@ const jsonLd: Record<string, unknown> = {
   datePublished: post.publishedAt,
   dateModified: updatedAt || post.publishedAt,
   inLanguage: "de",
-  author: { "@type": "Person", name: "Attimo", url: "https://attimo-oil.com" },
+  author: AUTHOR_LD,
   publisher: {
     "@type": "Organization",
     name: "ATTIMO Specialty Olive Oil",
@@ -69,7 +70,8 @@ if (post.coverImage) {
 
 // FAQ sections are eligible for rich results; emitted alongside the Article.
 const faqLd = faqJsonLd(post.body);
-const pageJsonLd = faqLd ? [jsonLd, faqLd] : jsonLd;
+const crumbsLd = breadcrumbJsonLd("/de", post.title, canonicalUrl);
+const pageJsonLd = faqLd ? [jsonLd, faqLd, crumbsLd] : [jsonLd, crumbsLd];
 
 const formatDate = (dateStr: string) =>
   new Date(dateStr).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
@@ -104,6 +106,7 @@ const formatDateShort = (dateStr: string) =>
               ? `Zuletzt aktualisiert: ${formatDate(updatedAt)}`
               : formatDate(post.publishedAt)}
           title={post.title}
+          author={AUTHOR_NAME}
           category={post.category}
           graphic={post.coverFit === "graphic"}
           aspect={post.coverAspect}
