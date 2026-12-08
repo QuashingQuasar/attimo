@@ -1,6 +1,6 @@
 // Shared structured data for blog posts: the named author and the breadcrumb trail.
 
-export const AUTHOR_NAME = "Gilles De Clerck";
+export const AUTHOR_NAME = "Gilles DC";
 
 export const AUTHOR_LD = {
   "@type": "Person",
