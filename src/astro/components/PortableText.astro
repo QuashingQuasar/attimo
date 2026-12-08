@@ -103,7 +103,18 @@ const components: PortableTextOptions["components"] = {
 
 // The TL;DR heading and the bullet list after it sit in one tinted panel. Matches the heading text used in each locale.
 const TLDR = /(<h2[^>]*>(?:TL;DR|Kurz gefasst|Kurz gesagt|En bref|L&#039;essentiel|L'essentiel|In het kort|Kort fortalt|Kort sagt|I korthet|Sammanfattning)<\/h2>\s*<ul[\s\S]*?<\/ul>)/;
-const html = toHTML(value || [], { components }).replace(TLDR, '<div class="pt-tldr">$1</div>');
+const withTldr = toHTML(value || [], { components }).replace(TLDR, '<div class="pt-tldr">$1</div>');
+// The FAQ (its heading up to the next h2, or the end) sits in its own card. Same localised headings as lib/faq.ts.
+const FAQ_H2 = /<h2[^>]*>(?:FAQ|Frequently asked|Häufig|Questions fréquentes|Vanliga frågor|Ofte stillede|Veelgestelde|Preguntas)[^<]*<\/h2>/i;
+function wrapFaq(h: string): string {
+  const m = h.match(FAQ_H2);
+  if (!m || m.index === undefined) return h;
+  const start = m.index;
+  const next = h.indexOf("<h2", start + m[0].length);
+  const end = next < 0 ? h.length : next;
+  return h.slice(0, start) + '<div class="pt-faq">' + h.slice(start, end) + "</div>" + h.slice(end);
+}
+const html = wrapFaq(withTldr);
 const hasTweet = (value || []).some((b: any) => b?._type === "tweet");
 ---
 
@@ -118,6 +129,31 @@ const hasTweet = (value || []).some((b: any) => b?._type === "tweet");
   }
   .pt-tldr h2 {
     margin-top: 0 !important;
+  }
+  /* FAQ: an outlined card with a hairline between questions, where the TL;DR is a filled one. */
+  .pt-faq {
+    border: 1px solid color-mix(in srgb, var(--post-heading) 18%, transparent);
+    border-radius: 12px;
+    padding: 28px 28px 4px;
+    margin: 56px 0 40px;
+  }
+  .pt-faq h2 {
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+  }
+  .pt-faq h3,
+  .pt-faq > p:has(> strong:first-child) {
+    border-top: 1px solid color-mix(in srgb, var(--post-heading) 12%, transparent);
+    padding-top: 24px;
+    margin-top: 24px !important;
+  }
+  .pt-faq h3 + p:has(> strong:first-child) {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0 !important;
+  }
+  @media (max-width: 640px) {
+    .pt-faq { padding: 20px 20px 0; }
   }
   .fig-dark {
     display: none;
