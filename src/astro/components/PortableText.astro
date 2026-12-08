@@ -2,6 +2,7 @@
 import { toHTML, type PortableTextOptions } from "@portabletext/to-html";
 import { urlFor } from "@/lib/sanity";
 import { blockText, createIdAllocator } from "@/lib/headingIds";
+import { DARK_FIGURES } from "@/lib/darkFigures";
 
 interface Props {
   value: any[];
@@ -25,6 +26,11 @@ const components: PortableTextOptions["components"] = {
       if (!value?.asset) return "";
       const src = urlFor(value).width(1200).auto("format").url();
       const alt = value.alt ? escapeHtml(value.alt) : "";
+      // Charts with a dark version swap with the theme; the hidden one is lazy, so it never loads.
+      const ref = value.asset._ref as string | undefined;
+      if (ref && DARK_FIGURES.has(ref)) {
+        return `<div class="my-8 rounded-xl overflow-hidden"><img src="${src}" alt="${alt}" class="fig-light w-full h-auto" loading="lazy" /><img src="/figures/dark/${ref}.png" alt="${alt}" class="fig-dark w-full h-auto" loading="lazy" /></div>`;
+      }
       return `<div class="my-8 rounded-xl overflow-hidden"><img src="${src}" alt="${alt}" class="w-full h-auto" loading="lazy" /></div>`;
     },
     tweet: ({ value }) => {
@@ -112,6 +118,15 @@ const hasTweet = (value || []).some((b: any) => b?._type === "tweet");
   }
   .pt-tldr h2 {
     margin-top: 0 !important;
+  }
+  .fig-dark {
+    display: none;
+  }
+  :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .fig-dark {
+    display: block;
+  }
+  :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .fig-light {
+    display: none;
   }
 </style>
 

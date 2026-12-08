@@ -22,7 +22,7 @@ export const stdCopy = {
     totalMeasured: "Measured on IOC Method 2, ±{u}",
     totalEstimated: "Estimated on IOC Method 2 from the {v} mg/kg the lab printed by {m}",
     pairSub: "Oleocanthal {oc} · oleacein {oa}",
-    claim: "Health-claim polyphenols",
+    claim: "Hydroxytyrosol and derivatives",
     claimSub: "Hydroxytyrosol and its derivatives. The EU health claim sets 250",
     acidity: "Free acidity",
     aciditySub: "As oleic acid · EU limit for extra virgin ≤ {max}",
