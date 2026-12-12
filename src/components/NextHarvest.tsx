@@ -59,7 +59,7 @@ const Profile = ({ o, ink, pending, label }: { o: HarvestOil; ink: string; pendi
       ) : (
         <p style={{ fontFamily: SG, fontSize: "1.18rem", fontStyle: "italic", color: ink, opacity: 0.72 }}>{pending}</p>
       )}
-      <p className="mt-1 uppercase" style={{ fontFamily: UDC, fontWeight: 700, fontSize: ".84rem", letterSpacing: ".15em", color: ink, opacity: 0.6 }}>{label}</p>
+      <p className="mt-1 uppercase" style={{ fontFamily: UDC, fontWeight: 700, fontSize: ".84rem", letterSpacing: ".15em", color: ink, opacity: 0.6 }}>{o.polyphenols != null && o.method ? `${label} · ${o.method}` : label}</p>
     </div>
   </div>
 );

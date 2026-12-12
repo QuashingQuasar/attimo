@@ -12,13 +12,12 @@ import { sanityClient } from "@/lib/sanity";
 import { DEFAULT_LOCALE, currentPrice, formatPrice } from "@/lib/i18n/config";
 
 // Prototype v5 for Picual: the 26/27 bottle and badge with the lab sheet.
-// No 26/27 Picual certificate yet: the figures are the 25/26 Tello report
-// (total only, Folin-Ciocalteu, IOC Method 2 estimated through the Index).
-// Every lab figure comes from the 26/27 certificate on the Index standard
-// (IOC Method 2). Not indexed; replaces /product/coratina once 26/27 is in stock.
-import { buildPdpLab } from "@/lib/certificates/pdpLab";
+// Lab figures: the 26/27 Tello report (11 Dec 2026) as measured, on IOC
+// Method 1 (./_picual2627Lab.ts). Freshness figures not in yet.
+// Not indexed; replaces /product/picual once 26/27 is in stock.
+import { picual2627Lab } from "./_picual2627Lab";
 const handle = "picual" as const;
-const lab = await buildPdpLab("picual-2526-folin-2026-02");
+const lab = await picual2627Lab();
 // The 26/27 bottle, badge and harvest month in place of the 25/26 ones.
 const season = { cutout: picual2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" };
 const shopifyHandle = resolveShopifyHandle(handle);
@@ -83,11 +82,11 @@ const META: Record<"coratina" | "nocellara" | "picual", Meta> = {
   picual: {
     title: "Picual | Single-Variety, High-Polyphenol, Early Harvest Olive Oil",
     description:
-      `Picual extra virgin olive oil from Andalusia. Single-variety, early harvest, cold-pressed. 675mg/kg polyphenols, lab-tested. 500ml — ${priceLabel}.`,
+      `Picual extra virgin olive oil from Andalusia. Single-variety, early harvest, cold-pressed. 389mg/kg polyphenols (IOC Method 1), lab-tested. 500ml — ${priceLabel}.`,
     image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Picual-v21.png?v=1773401549",
     productName: "Attimo Picual Extra Virgin Olive Oil 500ml",
     sku: "ATTIMO-PIC-500",
-    polyphenols: "675",
+    polyphenols: "389",
   },
 };
 

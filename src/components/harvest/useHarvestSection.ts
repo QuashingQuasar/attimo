@@ -19,6 +19,8 @@ export type HarvestOil = {
   Flag: typeof IT;
   flavour: string;
   polyphenols: number | null;
+  /** The method the value was measured on ("IOC Method 1"), or null. */
+  method: string | null;
 };
 
 export function useHarvestSection(locale: Locale) {
@@ -37,10 +39,11 @@ export function useHarvestSection(locale: Locale) {
   const estimate = parts.filter((x) => !x.includes("{date}")).join(" ");
   const updatedLine = (parts.find((x) => x.includes("{date}")) ?? "").replace("{date}", updated).replace(/\.$/, "");
   const p = HARVEST_STATUS.polyphenols;
+  const m = HARVEST_STATUS.methods;
   const oils: HarvestOil[] = [
-    { key: "coratina", name: "Coratina", image: coratina, tag: u.returning, isNew: false, origin: u.origins.coratina, Flag: IT, flavour: flavour.coratina, polyphenols: p.coratina },
-    { key: "peranzana", name: "Peranzana", image: peranzana, tag: u.new, isNew: true, origin: u.origins.peranzana, Flag: IT, flavour: flavour.nocellara, polyphenols: p.peranzana },
-    { key: "picual", name: "Picual", image: picual, tag: u.returning, isNew: false, origin: u.origins.picual, Flag: ES, flavour: flavour.picual, polyphenols: p.picual },
+    { key: "coratina", name: "Coratina", image: coratina, tag: u.returning, isNew: false, origin: u.origins.coratina, Flag: IT, flavour: flavour.coratina, polyphenols: p.coratina, method: m.coratina },
+    { key: "peranzana", name: "Peranzana", image: peranzana, tag: u.new, isNew: true, origin: u.origins.peranzana, Flag: IT, flavour: flavour.nocellara, polyphenols: p.peranzana, method: m.peranzana },
+    { key: "picual", name: "Picual", image: picual, tag: u.returning, isNew: false, origin: u.origins.picual, Flag: ES, flavour: flavour.picual, polyphenols: p.picual, method: m.picual },
   ];
   return { u, oils, current, note, estimate, updatedLine, steps: u.steps };
 }

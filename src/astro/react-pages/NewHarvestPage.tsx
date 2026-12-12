@@ -200,7 +200,7 @@ function NewHarvestInner({ locale, labNumbers }: { locale: Locale; labNumbers?: 
                       <td className="px-5 py-4" style={{ fontFamily: SG, fontSize: "1.02rem", color: gr(0.85) }}>{last.value != null ? `${last.value} mg/kg` : c.oils.table.newOil}</td>
                       <td className="px-5 py-4" style={{ fontFamily: SG, fontSize: "1.02rem", color: gr(0.85) }}>{last.method ?? "—"}</td>
                       <td className="px-5 py-4" style={{ fontFamily: SG, fontSize: "1.02rem", color: o.polyphenols != null ? "var(--ink)" : gr(0.6), fontStyle: o.polyphenols != null ? "normal" : "italic", fontWeight: o.polyphenols != null ? 600 : 400 }}>
-                        {o.polyphenols != null ? `${o.polyphenols} mg/kg` : t.upcoming.polyPending}
+                        {o.polyphenols != null ? `${o.polyphenols} mg/kg${o.method ? ` (${o.method})` : ""}` : t.upcoming.polyPending}
                       </td>
                     </tr>
                   );
