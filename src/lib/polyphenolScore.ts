@@ -9,8 +9,8 @@
 // the same code.
 //
 //   Entry       a public lab report for that oil and harvest, else no score
-//   Pair        oleocanthal + oleacein, 70 points, log scale 65 → 1,000 mg/kg
-//   Total       total polyphenols on IOC Method 2, 20 points, log 150 → 1,500
+//   Pair        oleocanthal + oleacein, 50 points, log scale 65 → 1,000 mg/kg
+//   Total       total polyphenols on IOC Method 2, 40 points, log 150 → 1,500
 //   Proof       10 points: measured on IOC Method 2 4, or on IOC Method 1 (or an
 //               IOC method without its variant) 3, other methods 0; harvest on
 //               the report 3; lot or tank on the report 3
@@ -24,7 +24,7 @@
 export const SCORE_VERSION = "3.0";
 export const SCORE_DATE = "2026-12-17";
 
-export const SCORE_WEIGHTS = { pair: 70, total: 20, freshness: 0, proof: 10 } as const;
+export const SCORE_WEIGHTS = { pair: 50, total: 40, freshness: 0, proof: 10 } as const;
 export const PAIR_SCALE = { floor: 65, cap: 1000 } as const;
 export const TOTAL_SCALE = { floor: 150, cap: 1500 } as const;
 
