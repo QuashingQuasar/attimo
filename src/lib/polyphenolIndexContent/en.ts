@@ -195,7 +195,7 @@ export const en: IndexContent = {
     "deliba-ottobratico": "A Calabrian mill publishing its full report under the EU method, with the two compounds printed under their chemical names. Small figures, complete documentation.",
     "laconiko-zoi": "The most striking compound figure in this index, oleocanthal at more than twenty times the average supermarket oil, documented. Greek-grown, US-sold, and regularly sold out.",
     "the-governor-limited": "Corfiot Lianolia with the strongest fully documented compound pair in the index, in both grades.",
-    "attimo-coratina": "Our own oil, held to the same format as everyone else's. These values come from the chromatography family, which in the one published same-oil comparison on this page read oleocanthal well below NMR. This row is measured by the conservative method.",
+    "attimo-coratina": "These values come from the chromatography family, which in the one published same-oil comparison on this page read oleocanthal well below NMR. This row is measured by the conservative method.",
     "kyoord-high-phenolic": "A US brand pressing Corfiot Lianolia, with compound values ahead of oils carrying much larger totals.",
     "pamako-monovarietal": "The largest total in the index, and the clearest demonstration of why this page doesn't rank by totals. The 2,000 rides mostly on other derivative compounds, while the two headline molecules sit mid-field. High-altitude organic Tsounati.",
     "olvlimits-green-machine": "A Dutch brand bottling early-harvest Puglian Coratina. A four-figure total with the two headline compounds at roughly a third of it.",

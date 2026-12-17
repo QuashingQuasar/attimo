@@ -26,7 +26,7 @@ price_currency: EUR
 price_ml: 500
 regions: [EU, UK]
 availability: null
-note: Our own oil, held to the same format as everyone else's. These values come from the chromatography family, which in the one published same-oil comparison on this page read oleocanthal well below NMR. This row is measured by the conservative method.
+note: These values come from the chromatography family, which in the one published same-oil comparison on this page read oleocanthal well below NMR. This row is measured by the conservative method.
 also: null
 attimo_certificate: coratina-2526-hplc-2025-11
 # Score inputs, read from the public report (6 Dec 2026).

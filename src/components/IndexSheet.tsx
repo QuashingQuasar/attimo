@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { BoardOil } from "./IndexGallery";
-import { FRESHNESS, FRESH_KEYS, SCORE_WEIGHTS, type FreshKey } from "@/lib/polyphenolScore";
+import { FRESH_KEYS, PROOF_POINTS, SCORE_WEIGHTS, type FreshKey } from "@/lib/polyphenolScore";
 import { bottleField } from "@/lib/indexBottleFields";
 
 // One oil as the Polyphenol Index shows it: the bottle photo with its score,
@@ -130,10 +130,10 @@ export function OilSheet({ q, actions, rank = null }: { q: BoardOil; actions?: R
     : [{ k: "Acidity, peroxides, K values", v: <i>Not published</i> }];
   const p = s?.proof;
   const proof: Cell[] = p ? [
-    { k: "Accreditation", v: Frac(p.accreditation, 8), tip: ACCR[p.accreditation], off: !p.accreditation },
-    { k: "Harvest", v: Frac(p.harvest, 3), tip: p.harvest ? "The report states the harvest" : "The report does not state the harvest", off: !p.harvest },
-    { k: "Lot", v: Frac(p.lot, 3), tip: p.lot ? `The report states the lot${q.scoreInputs.lot ? `: ${q.scoreInputs.lot}` : ""}` : "The report does not state a lot or tank", off: !p.lot },
-    { k: "IOC Method 2", v: Frac(p.method2, 6), tip: p.method2 ? "The total is measured on IOC Method 2" : "The total is converted to IOC Method 2 from another method", off: !p.method2 },
+    { k: "Accreditation", v: Frac(p.accreditation, PROOF_POINTS.in_scope), tip: ACCR[p.accreditation], off: !p.accreditation },
+    { k: "Harvest", v: Frac(p.harvest, PROOF_POINTS.harvest), tip: p.harvest ? "The report states the harvest" : "The report does not state the harvest", off: !p.harvest },
+    { k: "Lot", v: Frac(p.lot, PROOF_POINTS.lot), tip: p.lot ? `The report states the lot${q.scoreInputs.lot ? `: ${q.scoreInputs.lot}` : ""}` : "The report does not state a lot or tank", off: !p.lot },
+    { k: "IOC Method 2", v: Frac(p.method2, PROOF_POINTS.method2), tip: p.method2 ? "The total is measured on IOC Method 2" : "The total is converted to IOC Method 2 from another method", off: !p.method2 },
   ] : [];
   const report = q.reportStatus === "viewable" ? <a className="ix-link" href={q.reportHref} target="_blank" rel="noopener">lab report</a> : q.reportStatus === "pending" ? "report not yet published" : "no public report";
   const ships = q.regions.length ? q.regions.map((r) => REGIONS[r] ?? r).join(", ") : q.availability ?? "not stated";
@@ -165,7 +165,7 @@ export function OilSheet({ q, actions, rank = null }: { q: BoardOil; actions?: R
       <p className="mt-4" style={{ ...label, maxWidth: "62ch" }}>
         {t.est
           ? <>Estimated on IOC Method 2 from the {q.pTotal !== null ? `${n(q.pTotal)} mg/kg` : "figure"} its lab printed by {q.pTotalMethod}. Likely between {n(t.low)} and {n(t.high)}.</>
-          : <>Measured by {q.pTotalMethod}.</>}
+          : <>Measured by {q.pTotalMethod}</>}
       </p>
 
       <div className="mt-6 pt-6 flex items-end gap-3" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
