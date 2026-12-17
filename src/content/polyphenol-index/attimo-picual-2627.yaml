@@ -22,10 +22,10 @@ report:
   label: Laboratorio Tello certificate 61211161526
 source_url: https://attimo-oil.com/new-harvest
 image: null
-price: null
-price_amount: null
-price_currency: null
-price_ml: null
+price: "€23 / 500ml"
+price_amount: 23
+price_currency: EUR
+price_ml: 500
 regions: [EU, UK]
 availability: null
 note: Measured by IOC Method 1, so its Method 2 figures are estimated.

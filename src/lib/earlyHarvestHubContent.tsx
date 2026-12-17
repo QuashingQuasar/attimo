@@ -61,7 +61,7 @@ const en: EHContent = {
   meta: {
     title: "Early Harvest Olive Oil | Green, Fresh & High in Polyphenols",
     description:
-      "Shop early-harvest olive oil — olives picked green and young, cold-pressed within hours. Single-variety, this year's harvest, high in polyphenols. From €22.",
+      "Shop early-harvest olive oil — olives picked green and young, cold-pressed within hours. Single-variety, this year's harvest, high in polyphenols. From €23.",
   },
   hero: {
     eyebrow: "Category · Extra Virgin Olive Oil",
@@ -178,7 +178,7 @@ const de: EHContent = {
   meta: {
     title: "Frühe-Ernte-Olivenöl | Grün, frisch & polyphenolreich",
     description:
-      "Frühe-Ernte-Olivenöl kaufen — grün und jung gepflückte Oliven, binnen Stunden kalt gepresst. Sortenrein, aus diesjähriger Ernte, polyphenolreich. Ab 22 €.",
+      "Frühe-Ernte-Olivenöl kaufen — grün und jung gepflückte Oliven, binnen Stunden kalt gepresst. Sortenrein, aus diesjähriger Ernte, polyphenolreich. Ab 23 €.",
   },
   hero: {
     eyebrow: "Kategorie · Natives Olivenöl Extra",
@@ -303,7 +303,7 @@ const fr: EHContent = {
   meta: {
     title: "Huile d'Olive de Récolte Précoce | Verte, Fraîche & Riche en Polyphénols",
     description:
-      "Achetez une huile d'olive de récolte précoce — olives cueillies vertes et jeunes, pressées à froid en quelques heures. Monovariétale, récolte de l'année, riche en polyphénols. Dès 22 €.",
+      "Achetez une huile d'olive de récolte précoce — olives cueillies vertes et jeunes, pressées à froid en quelques heures. Monovariétale, récolte de l'année, riche en polyphénols. Dès 23 €.",
   },
   hero: {
     eyebrow: "Catégorie · Huile d'Olive Vierge Extra",
@@ -428,7 +428,7 @@ const sv: EHContent = {
   meta: {
     title: "Tidig Skörd Olivolja | Grön, Färsk & Polyfenolrik",
     description:
-      "Köp tidig skörd olivolja — oliver plockade gröna och unga, kallpressade inom timmar. Sortren, årets skörd, polyfenolrik. Från 250 kr.",
+      "Köp tidig skörd olivolja — oliver plockade gröna och unga, kallpressade inom timmar. Sortren, årets skörd, polyfenolrik. Från 270 kr.",
   },
   hero: {
     eyebrow: "Kategori · Extra Jungfruolivolja",
@@ -553,7 +553,7 @@ const da: EHContent = {
   meta: {
     title: "Tidlig Høst Olivenolie | Grøn, Frisk & Polyfenolrig",
     description:
-      "Køb tidlig høst olivenolie — oliven plukket grønne og unge, koldpresset inden for få timer. Enkeltsorts, dette års høst, polyfenolrig. Fra 170 kr.",
+      "Køb tidlig høst olivenolie — oliven plukket grønne og unge, koldpresset inden for få timer. Enkeltsorts, dette års høst, polyfenolrig. Fra 185 kr.",
   },
   hero: {
     eyebrow: "Kategori · Ekstra Jomfru Olivenolie",
@@ -678,7 +678,7 @@ const nl: EHContent = {
   meta: {
     title: "Vroege Oogst Olijfolie | Groen, Vers & Rijk aan Polyfenolen",
     description:
-      "Koop olijfolie van de vroege oogst — olijven groen en jong geplukt, binnen enkele uren koudgeperst. Eén variëteit, de oogst van dit jaar, rijk aan polyfenolen. Vanaf €22.",
+      "Koop olijfolie van de vroege oogst — olijven groen en jong geplukt, binnen enkele uren koudgeperst. Eén variëteit, de oogst van dit jaar, rijk aan polyfenolen. Vanaf €23.",
   },
   hero: {
     eyebrow: "Categorie · Extra Vierge Olijfolie",

@@ -22,10 +22,10 @@ report:
   label: Chemiservice report 2634457
 source_url: https://attimo-oil.com/product/coratina
 image: /images/index/attimo-coratina.jpg
-price: null
-price_amount: null
-price_currency: null
-price_ml: null
+price: "€26 / 500ml"
+price_amount: 26
+price_currency: EUR
+price_ml: 500
 regions: [EU, UK]
 availability: null
 note: The 2026/27 harvest is measured by IOC Method 2, so its figures appear as the lab printed them.

@@ -123,10 +123,19 @@ const PER500: Record<string, string> = { en: "per 500 ml", nl: "per 500 ml", fr:
 const FOR: Record<string, string> = { en: "for", nl: "voor", fr: "pour", de: "für", da: "for", sv: "för" };
 const SYM: Record<string, string> = { EUR: "€", USD: "$", GBP: "£" };
 const dec = (v: number) => (c.lang === "en" ? v.toFixed(2) : v.toFixed(2).replace(".", ","));
+/** Units of local currency per euro (ECB, 16 Dec 2026), for our own DK/SE price. */
+const LOCAL_FX: Record<string, number> = { DKK: 7.4758, SEK: 11.3685 };
 const money = (v: number, sym = "€") => (Number.isInteger(v) ? `${sym}${v}` : `${sym}${dec(v)}`);
 /** Price per 500 ml in euros; the original price as the reference when it differs. */
 const priceInfo = (e: IndexEntry) => {
-  if (isMine(e)) { const v = locale.prices.coratina; return { eur: v, short: money(v), main: `${money(v)} ${PER500[c.lang] ?? PER500.en}`, original: "" }; }
+  if (isMine(e)) {
+    const v = locale.prices.coratina;
+    if (locale.currency.code === "EUR") return { eur: v, short: money(v), main: `${money(v)} ${PER500[c.lang] ?? PER500.en}`, original: "" };
+    // DK/SE pay their own Shopify price: show it in euros like the other oils, with the local price as the reference.
+    const ev = Math.round((v / (LOCAL_FX[locale.currency.code] ?? 1)) * 100) / 100;
+    const short = `≈ ${money(Math.round(ev))}`;
+    return { eur: ev, short, main: `${short} ${PER500[c.lang] ?? PER500.en}`, original: `${formatPrice(v, locale)} ${FOR[c.lang] ?? "for"} 500 ml` };
+  }
   if (e.price_eur_500ml === null || !e.price_amount || !e.price_currency || !e.price_ml) {
     const txt = priceOf(e); return { eur: null, short: "", main: txt || c.glance.labels.notStated, original: "" };
   }

@@ -61,7 +61,7 @@ const en: HubContent = {
   meta: {
     title: "High-Polyphenol Olive Oil | Lab-Tested 400–900 mg/kg",
     description:
-      "Shop high-polyphenol olive oil, lab-tested at 400–900 mg/kg — three single-variety, polyphenol-rich extra virgin oils ranked by polyphenols. From €22.",
+      "Shop high-polyphenol olive oil, lab-tested at 400–900 mg/kg — three single-variety, polyphenol-rich extra virgin oils ranked by polyphenols. From €23.",
   },
   hero: {
     eyebrow: "Category · Extra Virgin Olive Oil",
@@ -176,7 +176,7 @@ const de: HubContent = {
   meta: {
     title: "Polyphenolreiches Olivenöl | Laborgeprüft 400–900 mg/kg",
     description:
-      "Polyphenolreiches Olivenöl kaufen, laborgeprüft mit 400–900 mg/kg — drei sortenreine, polyphenolreiche native Olivenöle nach Polyphenolgehalt gereiht. Ab 22 €.",
+      "Polyphenolreiches Olivenöl kaufen, laborgeprüft mit 400–900 mg/kg — drei sortenreine, polyphenolreiche native Olivenöle nach Polyphenolgehalt gereiht. Ab 23 €.",
   },
   hero: {
     eyebrow: "Kategorie · Natives Olivenöl Extra",
@@ -290,7 +290,7 @@ const fr: HubContent = {
   meta: {
     title: "Huile d'Olive Riche en Polyphénols | Testée en Labo 400–900 mg/kg",
     description:
-      "Achetez une huile d'olive riche en polyphénols, testée en laboratoire à 400–900 mg/kg — trois huiles vierges extra monovariétales, classées par teneur en polyphénols. Dès 22 €.",
+      "Achetez une huile d'olive riche en polyphénols, testée en laboratoire à 400–900 mg/kg — trois huiles vierges extra monovariétales, classées par teneur en polyphénols. Dès 23 €.",
   },
   hero: {
     eyebrow: "Catégorie · Huile d'Olive Vierge Extra",
@@ -402,7 +402,7 @@ const sv: HubContent = {
   meta: {
     title: "Polyfenolrik Olivolja | Labbtestad 400–900 mg/kg",
     description:
-      "Köp polyfenolrik olivolja, labbtestad till 400–900 mg/kg — tre sortrena, polyfenolrika extra jungfruoljor rangordnade efter polyfenolhalt. Från 250 kr.",
+      "Köp polyfenolrik olivolja, labbtestad till 400–900 mg/kg — tre sortrena, polyfenolrika extra jungfruoljor rangordnade efter polyfenolhalt. Från 270 kr.",
   },
   hero: {
     eyebrow: "Kategori · Extra Jungfruolivolja",
@@ -514,7 +514,7 @@ const da: HubContent = {
   meta: {
     title: "Polyfenolrig Olivenolie | Labtestet 400–900 mg/kg",
     description:
-      "Køb polyfenolrig olivenolie, labtestet til 400–900 mg/kg — tre enkeltsorts, polyfenolrige ekstra jomfruolier rangeret efter polyfenolindhold. Fra 170 kr.",
+      "Køb polyfenolrig olivenolie, labtestet til 400–900 mg/kg — tre enkeltsorts, polyfenolrige ekstra jomfruolier rangeret efter polyfenolindhold. Fra 185 kr.",
   },
   hero: {
     eyebrow: "Kategori · Ekstra Jomfru Olivenolie",
@@ -626,7 +626,7 @@ const nl: HubContent = {
   meta: {
     title: "Polyfenolrijke Olijfolie | Labgetest 400–900 mg/kg",
     description:
-      "Koop polyfenolrijke olijfolie, labgetest op 400–900 mg/kg — drie polyfenolrijke extra vierge olijfoliën van één variëteit, gerangschikt op polyfenolgehalte. Vanaf €22.",
+      "Koop polyfenolrijke olijfolie, labgetest op 400–900 mg/kg — drie polyfenolrijke extra vierge olijfoliën van één variëteit, gerangschikt op polyfenolgehalte. Vanaf €23.",
   },
   hero: {
     eyebrow: "Categorie · Extra Vierge Olijfolie",

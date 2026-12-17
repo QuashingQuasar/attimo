@@ -29,6 +29,8 @@ export type Locale = {
     coratina: number;
     nocellara: number;
     picual: number;
+    // Peranzana (26/27, replaces Nocellara). Optional until every page reads it.
+    peranzana?: number;
     // End-of-season sale price for Nocellara (25/26 harvest sell-down). When
     // set, the homepage card and PDP show it with the regular price struck
     // through. FRONT-END ONLY until the Shopify price is changed to match.
@@ -39,8 +41,8 @@ export type Locale = {
     picualSale?: number;
     // 3L bag-in-box (separate Shopify product referenced from the Coratina
     // PDP). Optional so nothing outside the Coratina page depends on it;
-    // populated for every locale below. EUR markets share €89; DK/SE mirror
-    // the fixed Shopify Markets price-list overrides (700 DKK / 1000 SEK).
+    // populated for every locale below. EUR markets share €95; DK/SE mirror
+    // the fixed Shopify Markets price-list overrides (770 DKK / 1080 SEK).
     coratina3L?: number;
     // Trio bundle ("The Full Collection") — separate Shopify product, one of
     // each single variety. EUR markets €60 (vs €69 apart, save €9). DK/SE must
@@ -77,13 +79,12 @@ export const DEFAULT_LOCALE: Locale = {
     decimals: 0,
   },
   prices: {
-    coratina: 24,
+    coratina: 26,
     nocellara: 23,
     nocellaraSale: 20,
-    coratinaSale: 21,
-    picual: 22,
-    picualSale: 19,
-    coratina3L: 89,
+    picual: 23,
+    peranzana: 25,
+    coratina3L: 95,
     // 25/26 sell-down: bundles carry the singles' sale cut (regular 60 / 42).
     trio: 51,
     duo: 36,
@@ -119,13 +120,12 @@ export const LOCALES: Locale[] = [
       decimals: 0,
     },
     prices: {
-      coratina: 24,
+      coratina: 26,
       nocellara: 23,
       nocellaraSale: 20,
-      coratinaSale: 21,
-      picual: 22,
-      picualSale: 19,
-      coratina3L: 89,
+      picual: 23,
+      peranzana: 25,
+      coratina3L: 95,
       // 25/26 sell-down: bundles carry the singles' sale cut (regular 60 / 42).
       trio: 51,
       duo: 36,
@@ -159,13 +159,12 @@ export const LOCALES: Locale[] = [
       decimals: 0,
     },
     prices: {
-      coratina: 24,
+      coratina: 26,
       nocellara: 23,
       nocellaraSale: 20,
-      coratinaSale: 21,
-      picual: 22,
-      picualSale: 19,
-      coratina3L: 89,
+      picual: 23,
+      peranzana: 25,
+      coratina3L: 95,
       // 25/26 sell-down: bundles carry the singles' sale cut (regular 60 / 42).
       trio: 51,
       duo: 36,
@@ -197,13 +196,12 @@ export const LOCALES: Locale[] = [
       decimals: 0,
     },
     prices: {
-      coratina: 24,
+      coratina: 26,
       nocellara: 23,
       nocellaraSale: 20,
-      coratinaSale: 21,
-      picual: 22,
-      picualSale: 19,
-      coratina3L: 89,
+      picual: 23,
+      peranzana: 25,
+      coratina3L: 95,
       // 25/26 sell-down: bundles carry the singles' sale cut (regular 60 / 42).
       trio: 51,
       duo: 36,
@@ -233,14 +231,13 @@ export const LOCALES: Locale[] = [
       decimals: 0,
     },
     prices: {
-      coratina: 190,
+      coratina: 210,
       nocellara: 180,
       nocellaraSale: 155,
-      coratinaSale: 165,
-      picual: 170,
-      picualSale: 145,
-      // Fixed Shopify Markets override on the Denmark price list (700 DKK).
-      coratina3L: 700,
+      picual: 185,
+      peranzana: 200,
+      // Fixed Shopify Markets override on the Denmark price list (770 DKK).
+      coratina3L: 770,
       // Trio: must match a fixed Denmark price-list override on the trio
       // product (470 DKK) before publishing — otherwise FX will mismatch.
       // 25/26 sell-down (regular 470 / 330), matching the Denmark overrides.
@@ -272,14 +269,13 @@ export const LOCALES: Locale[] = [
       decimals: 0,
     },
     prices: {
-      coratina: 290,
+      coratina: 295,
       nocellara: 280,
       nocellaraSale: 245,
-      coratinaSale: 255,
       picual: 270,
-      picualSale: 235,
-      // Fixed Shopify Markets override on the Sweden price list (1000 SEK).
-      coratina3L: 1000,
+      peranzana: 285,
+      // Fixed Shopify Markets override on the Sweden price list (1080 SEK).
+      coratina3L: 1080,
       // Trio: must match a fixed Sweden price-list override on the trio
       // product (720 SEK) — fixed Shopify override set 2026-08-26.
       // 25/26 sell-down (regular 720 / 500), matching the Sweden overrides.

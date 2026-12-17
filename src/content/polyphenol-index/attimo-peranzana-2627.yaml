@@ -23,10 +23,10 @@ report:
 # No Peranzana product page yet: /new-harvest until launch.
 source_url: https://attimo-oil.com/new-harvest
 image: null
-price: null
-price_amount: null
-price_currency: null
-price_ml: null
+price: "€25 / 500ml"
+price_amount: 25
+price_currency: EUR
+price_ml: 500
 regions: [EU, UK]
 availability: null
 note: The 2026/27 harvest is measured by IOC Method 2, so its figures appear as the lab printed them.

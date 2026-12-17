@@ -361,7 +361,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   // 25/26 end-of-season sale (Shopify price set to match): the sale price is
   // the price; the regular one shows struck through.
   // A prototype oil that is not in the price list yet carries its own price.
-  const REGULAR_PRICE = PRODUCT_LOOKS[productSlug]?.price ?? locale.prices[productSlug];
+  const REGULAR_PRICE = (locale.prices as Record<string, number | undefined>)[handle ?? "coratina"] ?? PRODUCT_LOOKS[productSlug]?.price ?? locale.prices[productSlug];
   // Forced review states show the regular season price, except ?state=sale.
   const SALE_PRICE = forcedState && forcedState !== "sale" && forcedState !== "sold-out" && forcedState !== "all-out" ? undefined : salePrice(locale, productSlug);
   const ONE_TIME_PRICE = SALE_PRICE ?? REGULAR_PRICE;
