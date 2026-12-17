@@ -95,13 +95,11 @@ const nav = harvests.map(({ anchor, label }) => ({ anchor, label }));
                   : e && e.std.total ? S.facts.measured
                   : [`${S.readings.asPrinted}, ${printedMethod(c)}`, asText].filter(Boolean).join(", ");
                 const showPrinted = !!(e && e.std.total && !e.std.total.measured && printedTotal !== null);
-                const score = e?.score ?? null;
                 return (
                   <li>
                     <article class="ix-card" style={`--rc:#CDDB2D; --field:${bottleField(cutId, cutId) === "#D3CFC4" ? look.field : bottleField(cutId, cutId)};`} aria-labelledby={`${c.id}-n`}>
                       <div class="dk-face dk-front">
                         <div class="dk-photo">
-                          <p class="dk-rank">{score ? <b title={S.facts.score}><data value={String(score.display)}>{score.display}</data></b> : <span class="ns">{S.facts.noScore}</span>}</p>
                           <img src={bottle} alt="" decoding="async" draggable="false" />
                         </div>
                         <div class="dk-body">
