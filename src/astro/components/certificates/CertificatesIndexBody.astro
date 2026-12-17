@@ -1,27 +1,28 @@
 ---
 // Body of /certificates and its localised variants: one tab per harvest,
-// newest first, each tab a row of oil cards built like the Polyphenol Index
-// cards: the bottle on a tile in the oil's field colour, then the name, then
-// the figures as label and value rows (total first, oleocanthal and oleacein
-// side by side). Without JavaScript every harvest renders in turn.
+// newest first, each tab a row of cards. The cards ARE the Polyphenol Index
+// card front (FACE_CSS and its markup from IndexDeck, the gallery tile size
+// from IndexMocks), filled with the certificate's own printed figures.
+// Without JavaScript every harvest renders in turn.
 // Every string comes from `content`; every figure from the collection.
 import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
 import HarvestTabs from "@astro/components/certificates/HarvestTabs.astro";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
-import { asNumber, certificateDate, formatDateFor, expressedAsFor, labLine, OIL_ORDER, OIL_NAMES, type Certificate } from "@/lib/certificates";
+import { asNumber, expressedAsFor, OIL_ORDER, OIL_NAMES, type Certificate } from "@/lib/certificates";
 import { stdCopyFor } from "@/lib/certificatesContent/standard";
 import { harvestKey } from "@/lib/certificates/standard";
 import { harvestAnchor } from "@/lib/certificatesPage";
 import { certHrefFor, fillT, type CertContent } from "@/lib/certificatesContent";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
 import { PRODUCT_LOOKS } from "@/lib/oilColours";
+import { FACE_CSS } from "@/components/IndexDeck";
+import { bottleField } from "@/lib/indexBottleFields";
 import { UDC, SG, h1, eyebrow, eyebrowSm, lead, body, small } from "@/lib/certificates/ui";
 import pic2526 from "@/assets/bottle-2526-picual-site.webp?url";
 import noc2526 from "@/assets/bottle-2526-nocellara-site.webp?url";
 
 const { certs, content: t, locale = DEFAULT_LOCALE } = Astro.props as { certs: Certificate[]; content: CertContent; locale?: Locale };
-const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
 const nf = (v: number) => v.toLocaleString(t.dateLocale);
 const M = stdCopyFor(t.lang).readings.measures;
@@ -47,8 +48,8 @@ const nav = harvests.map(({ anchor, label }) => ({ anchor, label }));
   <Header client:load locale={locale} darkNav />
 
   <main style={`color:var(--ink);`}>
-    <section class="px-6" style={`background-color:var(--page); padding-top:124px;`}>
-      <div class="container mx-auto max-w-6xl pt-10 pb-10">
+    <section class="px-4 md:px-8" style={`background-color:var(--page); padding-top:124px;`}>
+      <div class="mx-auto pt-10 pb-10" style="max-width:1240px;">
         <p class="mb-4" style={`${eyebrow} color:color-mix(in srgb, var(--ink) 65%, transparent);`}>{t.index.eyebrow}</p>
         <h1 class="mb-5" style={`${h1} font-weight:700; color:var(--ink);`}>{t.index.h1}</h1>
         <p class="mb-10" style={`${lead} color:color-mix(in srgb, var(--ink) 80%, transparent);`}>{t.index.lead}</p>
@@ -60,49 +61,53 @@ const nav = harvests.map(({ anchor, label }) => ({ anchor, label }));
       </div>
     </section>
 
-    <section class="px-6 pb-16 md:pb-20" style={`background-color:var(--page);`}>
-      <div class="container mx-auto max-w-6xl">
+    <section class="ix-top px-4 md:px-8 pb-16 md:pb-20" style={`background-color:var(--page);`}>
+      <div class="mx-auto" style="max-width:1240px;">
         {harvests.map((h, i) => (
           <div id={h.anchor} role="tabpanel" data-harvest-panel={h.anchor} data-active={i === 0 ? "true" : "false"} class="mb-14 scroll-mt-28">
             <h2 class="sr-only">{h.label}</h2>
             <p class="no-js-only mb-5" style={`${eyebrowSm} color:color-mix(in srgb, var(--ink) 60%, transparent);`}>{h.label}</p>
-            <div class="cert-row">
+            <ol class="cert-row list-none p-0 m-0">
               {h.certs.map((c) => {
                 const look = PRODUCT_LOOKS[c.oil] ?? fallbackLook;
                 const bottle = BOTTLES[c.harvest]?.[c.oil] ?? look.cutout;
+                const cutId = `attimo-${c.oil}${c.harvest === "26/27" ? "-2627" : ""}`;
                 const total = asNumber(c.phenolics.total);
                 const oc = asNumber(c.phenolics.oleocanthal);
                 const oa = asNumber(c.phenolics.oleacein);
+                const how = [c.method.name, c.phenolics.total_expressed_as ? `${t.index.asPrefix} ${expressedAsFor(c.phenolics.total_expressed_as, t.lang)}` : null].filter(Boolean).join(", ");
                 return (
-                  <a href={certHrefFor(t.lang, c.id)} class="cert-card" style={`--field:${look.field}; --oil:${look.ink}; --oil-print:${look.accent};`}>
-                    <div class="cc-photo">
-                      <span class="cc-method">{c.method.name}</span>
-                      <img src={bottle} alt="" decoding="async" />
-                    </div>
-                    <div class="cc-body">
-                      <h3 class="cc-name"><b>{OIL_NAMES[c.oil]}</b> <span>{c.harvest}</span></h3>
-                      <p class="cc-from">{c.origin}</p>
-                      <dl class="cc-figs">
-                        <div class="cc-total">
-                          <dt class="cc-lab">{M.total}{c.phenolics.total_expressed_as && <span class="cc-how">{t.index.asPrefix} {expressedAsFor(c.phenolics.total_expressed_as, t.lang)}</span>}</dt>
-                          <dd>{total !== null ? <b><data value={String(total)}>{nf(total)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd>
+                  <li>
+                    <article class="ix-card" style={`--rc:#CDDB2D; --field:${bottleField(cutId, cutId) === "#D3CFC4" ? look.field : bottleField(cutId, cutId)};`} aria-labelledby={`${c.id}-n`}>
+                      <div class="dk-face dk-front">
+                        <div class="dk-photo">
+                          <p class="dk-rank"><span class="ns">{c.method.name}</span></p>
+                          <img src={bottle} alt="" decoding="async" draggable="false" />
                         </div>
-                        {oc === null && oa === null ? (
-                          <div class="cc-pair cc-wide"><dt class="cc-lab">{M.pair}</dt><dd><b class="na">{t.index.noCompounds}</b></dd></div>
-                        ) : (
-                          <>
-                            <div class="cc-pair"><dt class="cc-lab">{M.oleocanthal}</dt><dd>{oc !== null ? <b><data value={String(oc)}>{nf(oc)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
-                            <div class="cc-pair"><dt class="cc-lab">{M.oleacein}</dt><dd>{oa !== null ? <b><data value={String(oa)}>{nf(oa)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
-                          </>
-                        )}
-                      </dl>
-                      <p class="cc-lab-line">{labLine(c)} · {c.certificate.sample_date ? fillT(t.index.sampled, { d: d(c.certificate.sample_date) }) : fillT(t.index.received, { d: d(certificateDate(c)) })}</p>
-                      <p class="cc-link">{t.index.read}</p>
-                    </div>
-                  </a>
+                        <div class="dk-body">
+                          <div>
+                            <h3 class="dk-name" id={`${c.id}-n`}><a class="dk-namebtn" href={certHrefFor(t.lang, c.id)}><b>{OIL_NAMES[c.oil]}</b> <span>{c.harvest}</span></a></h3>
+                            <p class="dk-from">{c.origin}</p>
+                          </div>
+                          <dl class="dk-figs">
+                            <div class="dk-total"><dt class="dk-lab">{M.total}</dt><dd>{total !== null ? <b><data value={String(total)}>{nf(total)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
+                            <div class="dk-print"><dt class="dk-lab">{how}</dt></div>
+                            {oc === null && oa === null ? (
+                              <div class="dk-pair" style="grid-column:1/-1"><dt class="dk-lab">{M.pair}</dt><dd><b class="na">{t.index.noCompounds}</b></dd></div>
+                            ) : (
+                              <>
+                                <div class="dk-pair"><dt class="dk-lab">{M.oleocanthal}</dt><dd>{oc !== null ? <b><data value={String(oc)}>{nf(oc)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
+                                <div class="dk-pair"><dt class="dk-lab">{M.oleacein}</dt><dd>{oa !== null ? <b><data value={String(oa)}>{nf(oa)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
+                              </>
+                            )}
+                          </dl>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
                 );
               })}
-            </div>
+            </ol>
           </div>
         ))}
 
@@ -123,49 +128,17 @@ const nav = harvests.map(({ anchor, label }) => ({ anchor, label }));
   <Footer locale={locale} />
 </div>
 
+<style is:inline set:html={FACE_CSS}></style>
 <style>
-  .cert-row { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 1023px) { .cert-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 639px) {
-    .cert-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -1.5rem; padding: 0 1.5rem 4px; scroll-padding-left: 1.5rem; }
-    .cert-row::-webkit-scrollbar { display: none; }
-    .cert-row > .cert-card { flex: 0 0 86%; scroll-snap-align: start; }
-    .cc-total dd > b { font-size: 1.75rem; }
-  }
-  .cert-card { display: flex; flex-direction: column; padding: 10px; border-radius: 22px; background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--ink) 12%, transparent); color: var(--ink); text-decoration: none; transition: transform .22s cubic-bezier(.2,.7,.2,1), border-color .22s, box-shadow .22s; }
-  .cert-card:hover { transform: translateY(-4px); border-color: var(--oil); box-shadow: 0 18px 36px -18px rgba(16, 34, 27, .35); }
-  .cc-photo { position: relative; flex: none; height: 250px; border-radius: 15px; overflow: hidden; background: var(--field); }
-  .cc-photo::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 14px; height: 12px; border-radius: 50%; background: rgba(14, 28, 21, .28); filter: blur(6px); }
-  .cc-photo img { position: absolute; left: 50%; bottom: 18px; z-index: 1; transform: translateX(-50%); height: 196px; max-width: 64%; width: auto; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 10px 12px rgba(14, 28, 21, .3)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-  .cert-card:hover .cc-photo img { transform: translateX(-50%) scale(1.04); }
-  .cc-method { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 6px 12px; border-radius: 999px; background: var(--oil); color: #FFFAEA; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: .78rem; line-height: 1; }
-  .cc-body { flex: 1; display: flex; flex-direction: column; padding: 16px 10px 8px; font-family: 'Space Grotesk', sans-serif; }
-  .cc-name { margin: 0; font-family: 'UDC Working Man Sans', sans-serif; font-size: 1.55rem; line-height: 1.05; letter-spacing: -.015em; }
-  .cc-name b { font-weight: 700; } .cc-name span { font-weight: 300; }
-  .cc-from { margin: 5px 0 0; font-size: .9rem; color: color-mix(in srgb, var(--ink) 60%, transparent); }
-  .cc-figs { margin: 16px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); padding-top: 12px; }
-  .cc-figs dd { margin: 0; }
-  .cc-lab { display: block; font-size: .8rem; line-height: 1.25; color: color-mix(in srgb, var(--ink) 60%, transparent); }
-  .cc-how { display: block; margin-top: 2px; font-size: .78rem; color: color-mix(in srgb, var(--ink) 50%, transparent); }
-  .cc-total { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 8px; }
-  .cc-total dd { margin-left: auto; }
-  .cc-total dd > b { display: block; white-space: nowrap; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 2rem; line-height: 1; letter-spacing: -.035em; color: var(--oil); font-variant-numeric: tabular-nums; }
-  .cc-total dd > b small, .cc-pair b small { font-family: 'Space Grotesk', sans-serif; font-size: .8rem; font-weight: 500; letter-spacing: 0; color: color-mix(in srgb, var(--ink) 60%, transparent); margin-left: 4px; }
-  .cc-pair { margin-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); padding-top: 10px; }
-  .cc-pair + .cc-pair { padding-left: 14px; border-left: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
-  .cc-wide { grid-column: 1 / -1; }
-  /* Dark theme: the label's dark ink would vanish on the dark surface, so the
-     figures and hover edge take the label's print colour instead. */
-  :global(:root[data-theme="dark"]) .cc-total dd > b { color: var(--oil-print); }
-  :global(:root[data-theme="dark"]) .cert-card:hover { border-color: var(--oil-print); }
-  .cc-pair b { display: block; margin-top: 3px; font-weight: 600; font-size: 1.2rem; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .cc-pair b.na, .cc-total b.na { font-size: .9rem; font-weight: 500; white-space: normal; color: color-mix(in srgb, var(--ink) 60%, transparent); }
-  .cc-lab-line { margin: 16px 0 0; font-size: .85rem; line-height: 1.5; color: color-mix(in srgb, var(--ink) 62%, transparent); }
-  .cc-link { margin: auto 0 0; padding-top: 14px; font-size: .95rem; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  /* The Index gallery's grid and tile (IndexMocks .ix-gal / .ix-card). */
+  .cert-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 28px 20px; }
+  .ix-card { position: relative; display: block; width: 100%; height: 500px; border-radius: 22px; --dim: 0; transition: transform .25s ease-out; }
+  .ix-card :global(.dk-face) { height: 100%; }
+  @media (hover: hover) { .ix-card:hover { transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .ix-card { transition: none; } .ix-card:hover { transform: none; } }
   .cert-tabs :global(.harvest-switch) { margin-bottom: 0; background: #10221B; border-color: #10221B; }
   :global(.js-harvest-tabs) [data-harvest-panel]:not([data-active="true"]) { display: none; }
   :global(.js-harvest-tabs) .no-js-only { display: none; }
-  @media (prefers-reduced-motion: reduce) { .cert-card, .cc-photo img { transition: none; } .cert-card:hover, .cert-card:hover .cc-photo img { transform: translateX(-50%); } .cert-card:hover { transform: none; } }
 </style>
 
 <script>
