@@ -1,19 +1,18 @@
 // The Polyphenol Index score: one number per oil and harvest that adds up what
 // its public lab report proves. Rules agreed with Gilles on 6 Dec 2026
-// (~/brain/Attimo/handoff-index-score-2026-12-06.md). Pure functions, no data
+// (~/brain/Attimo/handoff-index-score-2026-12-06.md); version 2.0 (17 Dec 2026)
+// drops freshness from the score. Freshness figures stay on each card as
+// published, unscored: an oil that publishes none loses nothing. Pure functions, no data
 // access, so the page, the board in the browser and the JSON export all use
 // the same code.
 //
 //   Entry       a public lab report for that oil and harvest, else no score
-//   Pair        oleocanthal + oleacein, 45 points, log scale 65 → 1,000 mg/kg
-//   Total       total polyphenols on IOC Method 2, 15 points, log 150 → 1,500
-//   Freshness   20 points: acidity, peroxides, K232, K268/K270, 5 each, linear
-//               from a best-practice level (full) to the EU limit (zero); only
-//               from an accredited lab, else 0
-//   Proof       20 points: accreditation of the polyphenol test 8 (in scope)
-//               or 4 (lab accredited, test outside its scope), harvest on the
-//               report 3, lot or tank on the report 3, total measured on IOC
-//               Method 2 6
+//   Pair        oleocanthal + oleacein, 56 points, log scale 65 → 1,000 mg/kg
+//   Total       total polyphenols on IOC Method 2, 19 points, log 150 → 1,500
+//   Proof       25 points: accreditation of the polyphenol test 10 (in scope)
+//               or 5 (lab accredited, test outside its scope), harvest on the
+//               report 4, lot or tank on the report 4, total measured on IOC
+//               Method 2 7
 //   Raw         the sum, 0 to 100
 //   Displayed   50 + raw / 2, rounded (50 = supermarket oil, nothing proven)
 //   Order       displayed score, then total on Method 2; per harvest
@@ -21,25 +20,25 @@
 // Scores are computed on the rounded figures the page shows, so a reader can
 // recompute any score from the card.
 
-export const SCORE_VERSION = "1.0";
-export const SCORE_DATE = "2026-12-06";
+export const SCORE_VERSION = "2.0";
+export const SCORE_DATE = "2026-12-17";
 
-export const SCORE_WEIGHTS = { pair: 45, total: 15, freshness: 20, proof: 20 } as const;
+export const SCORE_WEIGHTS = { pair: 56, total: 19, freshness: 0, proof: 25 } as const;
 export const PAIR_SCALE = { floor: 65, cap: 1000 } as const;
 export const TOTAL_SCALE = { floor: 150, cap: 1500 } as const;
 
 export type FreshKey = "acidity" | "peroxides" | "k232" | "k268";
 /** Full points at `best`, zero at `limit` (the EU extra virgin limit). */
 export const FRESHNESS: Record<FreshKey, { best: number; limit: number; points: number }> = {
-  acidity: { best: 0.1, limit: 0.8, points: 5 },
-  peroxides: { best: 3, limit: 20, points: 5 },
-  k232: { best: 1.5, limit: 2.5, points: 5 },
-  k268: { best: 0.1, limit: 0.22, points: 5 },
+  acidity: { best: 0.1, limit: 0.8, points: 0 },
+  peroxides: { best: 3, limit: 20, points: 0 },
+  k232: { best: 1.5, limit: 2.5, points: 0 },
+  k268: { best: 0.1, limit: 0.22, points: 0 },
 };
 export const FRESH_KEYS: FreshKey[] = ["acidity", "peroxides", "k232", "k268"];
 
 export type Accreditation = "in_scope" | "lab_only" | "none";
-export const PROOF_POINTS = { in_scope: 8, lab_only: 4, none: 0, harvest: 3, lot: 3, method2: 6 } as const;
+export const PROOF_POINTS = { in_scope: 10, lab_only: 5, none: 0, harvest: 4, lot: 4, method2: 7 } as const;
 
 export interface ScoreInputs {
   reportPublic: boolean;

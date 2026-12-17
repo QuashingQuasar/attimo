@@ -1,0 +1,46 @@
+id: attimo-picual-2627
+brand: ATTIMO
+oil: Picual
+variety: Picual
+origin: Jaén, Spain
+country: Spain
+harvest: "2026/27"
+harvest_note: October 2026
+# Laboratorio Tello certificate 61211161526 / M1/I (11 Dec 2026): biophenols by
+# HPLC per COI/T.20/Doc.29 as tyrosol (IOC Method 1) 389, oleocanthal 38.8,
+# oleacein 80.7. Converted onto IOC Method 2 by the Index like any Method 1 oil.
+method: COI
+index_method: IOC-1
+lab: Laboratorio Tello
+total: 389
+total_secondary: null
+oleocanthal: 38.8
+oleacein: 80.7
+report:
+  status: viewable
+  url: /certificates/picual-2627-hplc-2026-12
+  label: Laboratorio Tello certificate 61211161526
+source_url: https://attimo-oil.com/new-harvest
+image: null
+price: null
+price_amount: null
+price_currency: null
+price_ml: null
+regions: [EU, UK]
+availability: null
+note: Our own oil, held to the same format as everyone else's. Measured by IOC Method 1, so its Method 2 figures are estimated.
+also: null
+attimo_certificate: null
+supersedes: null
+mine: true
+# Score inputs, read from the public report (17 Dec 2026). The polyphenol test
+# carries the report's asterisk; Tello is IOC-recognised (stated on its
+# 25/26 report), so lab_only. Harvest printed ("cosecha temprana 2026/27");
+# no lot. No freshness figures.
+quality: null
+proof:
+  polyphenol_accreditation: "lab_only"
+  harvest_on_report: true
+  lot_on_report: null
+  assumed: false
+verified: "2026-12"

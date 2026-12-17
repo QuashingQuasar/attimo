@@ -1,0 +1,64 @@
+# Transcribed from public/lab/Picual2026.pdf (Laboratorio Tello certificate of
+# analysis 61211161526 / M1/I, 2 pages, issued 11 December 2026). Every value
+# as printed; nothing estimated. Biophenols by HPLC per COI/T.20/Doc.29,
+# expressed as tyrosol: IOC Method 1. No freshness figures on this report.
+id: picual-2627-hplc-2026-12
+oil: picual
+product_url: /product/picual
+cultivar: Picual
+origin: Jaén, Spain
+organic: null
+producer: Aceites Fertínez (Paco García), Ibros, Jaén
+commissioned_by: null
+harvest: "26/27"
+
+certificate:
+  lab_name: Laboratorio Juan Antonio Tello S.L.U.
+  lab_city: Jaén
+  lab_country: Spain
+  accreditation_body: null
+  accreditation_number: null
+  iso_17025: null
+  recognitions:
+    - "Laboratory authorised by the Ministry of Agriculture and Fisheries, no. A'052-AU"
+  report_type: Certificate of analysis
+  report_number: 61211161526 / M1/I
+  lab_reference: 1/7.943
+  sample_reference: ATTIMO Picual cosecha temprana 2026/27
+  sample_description: Aceite de oliva virgen extra, variedad Picual, cosecha temprana 2026/27, productor Aceites Fertínez (Paco García), Ibros, Jaén; 100 ml PET bottle (information supplied by the client)
+  sample_volume_ml: 100
+  sample_date: null
+  sample_received_date: "2026-12-01"
+  tests_started_date: null
+  tests_completed_date: "2026-12-10"
+  report_date: "2026-12-11"
+  signed_by: null
+  pdf: /lab/Picual2026.pdf
+  thumbnail: /lab/thumbs/Picual2026.png
+
+method:
+  name: HPLC
+  reference: COI/T.20/Doc. No 29 (Method 1, expressed as tyrosol)
+  applies_to: [total, hydroxytyrosol, tyrosol, oleocanthal, oleacein]
+secondary_method: null
+
+phenolics:
+  unit: mg/kg
+  total: 389
+  total_uncertainty: null
+  total_expressed_as: tyrosol
+  total_loq: null
+  oleocanthal: 38.8
+  oleacein: 80.7
+  hydroxytyrosol: 3.3
+  tyrosol: 4.4
+  hydroxytyrosol_and_derivatives: null
+  other: []
+
+quality: null
+
+supersedes: null
+notes: >-
+  Biophenols measured by HPLC per COI/T.20/Doc.29 and expressed as tyrosol (IOC
+  Method 1). The report carries no freshness figures (acidity, peroxides, K
+  values).

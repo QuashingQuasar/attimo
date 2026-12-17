@@ -52,7 +52,7 @@ export const stdCopy = {
   score: {
     eyebrow: "Index score",
     h2: "How this oil scores {d} of 100",
-    lead: "The Polyphenol Index scores every oil on what its public lab report proves, in four parts.",
+    lead: "The Polyphenol Index scores every oil on what its public lab report proves, in three parts.",
     of: "of",
     parts: {
       pair: "Oleocanthal and oleacein",

@@ -59,6 +59,7 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
   { loc: "/certificates/coratina-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
   { loc: "/certificates/coratina-2627-hplc-2026-11", changefreq: "monthly", priority: "0.7" },
   { loc: "/certificates/peranzana-2627-hplc-2026-12", changefreq: "monthly", priority: "0.7" },
+  { loc: "/certificates/picual-2627-hplc-2026-12", changefreq: "monthly", priority: "0.7" },
   { loc: "/certificates/nocellara-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
   { loc: "/certificates/picual-2526-folin-2026-02", changefreq: "monthly", priority: "0.7" },
   { loc: "/certificates/coratina", changefreq: "monthly", priority: "0.7" },

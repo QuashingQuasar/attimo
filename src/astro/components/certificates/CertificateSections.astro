@@ -33,7 +33,7 @@ const estLine = (x: Est | null) => !x ? "" : x.measured ? (x === e?.std.total &&
 const sc = e?.score ?? null;
 const FK = ["acidity", "peroxides", "k232", "k268"] as const;
 const QK: Record<string, (typeof FK)[number]> = { free_acidity: "acidity", peroxide_value: "peroxides", k232: "k232", k268_or_k270: "k268" };
-const parts = sc ? (["pair", "total", "freshness", "proof"] as const).map((k) => ({ k, pts: sc.parts[k], of: SCORE_WEIGHTS[k] })) : [];
+const parts = sc ? (["pair", "total", "proof"] as const).map((k) => ({ k, pts: sc.parts[k], of: SCORE_WEIGHTS[k] })) : [];
 const proofRows = sc && e?.proof ? [
   { label: S.score.proof[e.proof.polyphenol_accreditation], pts: sc.proof.accreditation, of: PROOF_POINTS.in_scope },
   { label: e.proof.harvest_on_report ? S.score.proof.harvest : S.score.proof.noHarvest, pts: sc.proof.harvest, of: PROOF_POINTS.harvest },
@@ -325,7 +325,7 @@ const seriesPoints = c.series
         <table class="w-full border-collapse" style={`font-family:${SG}; font-size:1.05rem;`}>
           <thead>
             <tr style={`border-bottom:2px dashed ${GREEN};`}>
-              {[...t.detail.quality.cols, ...(sc ? [S.qualityPoints] : [])].map((th) => (
+              {t.detail.quality.cols.map((th) => (
                 <th class="text-left p-4 md:p-5" style={`font-family:${SG}; font-weight:600; font-size:1rem; color:var(--ink);`}>{th}</th>
               ))}
             </tr>
@@ -339,7 +339,6 @@ const seriesPoints = c.series
                   {q.uncertainty !== null && <span style="color:color-mix(in srgb, var(--ink) 60%, transparent);"> ±{q.uncertainty}</span>}
                 </td>
                 <td class="p-4 md:p-5" style="color:color-mix(in srgb, var(--ink) 80%, transparent);">≤ {q.max.toFixed(q.decimals)}</td>
-                {sc && <td class="p-4 md:p-5" style="color:color-mix(in srgb, var(--ink) 80%, transparent); font-variant-numeric:tabular-nums;">{QK[q.key] ? `${sc.freshness[QK[q.key]].points.toFixed(1)} ${S.score.of} ${FRESH_MAX[QK[q.key]]}` : S.notScored}</td>}
               </tr>
             ))}
           </tbody>

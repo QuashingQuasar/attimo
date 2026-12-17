@@ -3,8 +3,8 @@
 // by HPLC per COI/T.20/Doc.29 expressed as tyrosol, i.e. IOC Method 1. ATTIMO's
 // own pages quote the measured figures and name the method; only the Polyphenol
 // Index converts onto IOC Method 2. Freshness figures (acidity, peroxides, K)
-// were requested from the lab on 11 Dec and are not in yet. The report is not
-// published on the site yet, so the links keep the Picual certificate page.
+// were requested from the lab on 11 Dec and are not in yet. Links and the Index
+// rank come from the 26/27 certificate record picual-2627-hplc-2026-12.
 import { buildPdpLab, type PdpLab } from "@/lib/certificates/pdpLab";
 
 const METHOD = "IOC Method 1";
@@ -12,8 +12,8 @@ const FIG = { total: 389, oleocanthal: 38.8, oleacein: 80.7 };
 const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
 
 export async function picual2627Lab(): Promise<PdpLab> {
-  // The 25/26 Picual record gives the shape and the certificate link.
-  const base = await buildPdpLab("picual-2526-folin-2026-02");
+  // The 26/27 certificate record gives the shape, the links and the Index rank.
+  const base = await buildPdpLab("picual-2627-hplc-2026-12");
   const avg = (a: string) => `${a} · ${METHOD}`;
   return {
     ...base,
@@ -21,7 +21,6 @@ export async function picual2627Lab(): Promise<PdpLab> {
     polyphenolValue: FIG.total,
     polyphenolDisplay: `${fmt(FIG.total)} mg/kg`,
     headline: `${fmt(FIG.total)} mg/kg polyphenols on ${METHOD}`,
-    index: null,
     labTiles: [
       { key: "polyphenols", label: "Total polyphenols", value: fmt(FIG.total), unit: "mg/kg", avg: avg("avg. ~150"), description: "Every phenolic compound in the oil, measured by HPLC." },
       { key: "oleocanthal", label: "Oleocanthal", value: fmt(FIG.oleocanthal), unit: "mg/kg", avg: avg("avg. ~45"), description: "The compound behind the peppery catch at the back of the throat." },

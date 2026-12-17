@@ -27,7 +27,6 @@ export const board = {
     scoreParts: [
       { key: "pair", name: "Oleocanthal and oleacein", note: "The two most-researched polyphenols, and the figure that compares best across lab methods" },
       { key: "total", name: "Total polyphenols", note: "All polyphenols together. Totals vary more between lab methods, so they count less" },
-      { key: "freshness", name: "Freshness", note: "Four tests for oxidation, from an accredited lab" },
       { key: "proof", name: "Lab report", note: "An accredited test, with the harvest and lot printed on it" },
     ],
     points: "points",
@@ -37,7 +36,7 @@ export const board = {
       "Each harvest is ranked on its own",
       "Every figure links to the producer's page or lab report",
     ],
-    sub: "The score adds up what each oil's public lab report proves: oleocanthal and oleacein, total polyphenols, freshness and the report itself. Each harvest is ranked on its own. Every figure links back to the producer's page or lab report.",
+    sub: "The score adds up what each oil's public lab report proves: oleocanthal and oleacein, total polyphenols and the report itself. Each harvest is ranked on its own. Every figure links back to the producer's page or lab report.",
     updated: "Updated {date}",
   },
   board: {
@@ -172,7 +171,7 @@ export const board = {
     heading: "Questions about the index",
     items: [
       { question: "Which olive oil has the highest polyphenol content?", answer: "The highest totals on IOC Method 2, per harvest: {leaders} A figure with ~ is estimated from another lab method. Higher totals exist in award registries, up to 3,400 mg/kg by NMR, but their producers publish nothing themselves." },
-      { question: "How is the Index score calculated?", answer: "The score adds up what an oil's public lab report proves, in four parts: oleocanthal and oleacein (45 points), total polyphenols on IOC Method 2 (15), freshness figures from an accredited lab (20) and the report itself (20). The page shows 50 plus half of that sum, so 50 is a supermarket oil with nothing proven. An oil without a public lab report gets no score. The formula and every input are published with the index." },
+      { question: "How is the Index score calculated?", answer: "The score adds up what an oil's public lab report proves, in three parts: oleocanthal and oleacein (56 points), total polyphenols on IOC Method 2 (19) and the report itself (25). Freshness figures appear on each card where the producer publishes them and do not count toward the score. The page shows 50 plus half of that sum, so 50 is a supermarket oil with nothing proven. An oil without a public lab report gets no score. The formula and every input are published with the index." },
       { question: "What counts as a high polyphenol content?", answer: "The EU's approved health claim requires 5 mg of hydroxytyrosol and derivatives per 20 g of oil, roughly 250 mg/kg total polyphenols. The average supermarket oil sits at about 150 mg/kg. Everything in this index clears the claim threshold; the top entries carry around ten times a supermarket bottle." },
       { question: "Why do two labs give the same oil different numbers?", answer: "They use different methods. IOC Method 2 and NMR weigh each compound itself. IOC Method 1 reports every compound as if it were tyrosol, which the IOC states may underestimate the true value. Folin-Ciocalteu estimates all phenolic compounds together with a colour reaction. Two brands in this index publish the same oil under two methods, 20% and 48% apart. On the three oils measured both ways, oleocanthal by NMR and by calibrated HPLC agreed within about 10%." },
       { question: "What does ~ in front of a figure mean?", answer: "The lab used a method other than IOC Method 2, and the figure is our estimate of what Method 2 would read. The figure as the lab printed it is one click away on every oil. The estimate comes with a range, because each factor rests on the few oils that were tested by two methods." },
@@ -189,6 +188,7 @@ export const board = {
   entryNotes: {
     "attimo-coratina-2627": "Our own oil. Measured by IOC Method 2, so its figures appear as the lab printed them.",
     "attimo-peranzana-2627": "Our own oil, new this harvest. Measured by IOC Method 2, so its figures appear as the lab printed them.",
+    "attimo-picual-2627": "Our own oil. Measured by IOC Method 1, so its Method 2 figures are estimated.",
     "attimo-coratina": "Our own oil. The figures we published for this harvest, 471 oleocanthal and 336 oleacein, came from the lab's internal method. The same report gives 190 and 151 by IOC Method 1, and the index ranks it on those.",
     "olvlimits-green-machine-2627": "A Dutch brand bottling early-harvest Puglian Coratina. The certificate reads 1,733 in total by NMR, with the two compounds at about a sixth of it.",
     "laconiko-zoi-2627": "Greek Kalamon with the highest oleocanthal on record in this index, 1,147 mg/kg on the 2026/27 certificate. US-sold and regularly sold out.",

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { BoardOil } from "./IndexGallery";
 import { bottleField } from "@/lib/indexBottleFields";
-import { scoreOrder } from "@/lib/polyphenolScore";
+import { scoreOrder, SCORE_WEIGHTS } from "@/lib/polyphenolScore";
 
 /** Board order within a harvest: Index score, then total on IOC Method 2; oils without a score last. */
 export const boardOrder = (a: BoardOil, b: BoardOil) => scoreOrder({ score: a.score, total: a.total?.v ?? null }, { score: b.score, total: b.total?.v ?? null });
@@ -329,7 +329,7 @@ const pt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
 function ScoreBadge({ q, harvest }: { q: BoardOil; harvest: string }) {
   const s = q.score!;
   const tip = `${cardId(q)}-score`;
-  const rows: [string, number, number][] = [["Oleocanthal + oleacein", s.parts.pair, 45], ["Total polyphenols", s.parts.total, 15], ["Freshness", s.parts.freshness, 20], ["The report", s.parts.proof, 20]];
+  const rows: [string, number, number][] = [["Oleocanthal + oleacein", s.parts.pair, SCORE_WEIGHTS.pair], ["Total polyphenols", s.parts.total, SCORE_WEIGHTS.total], ["The report", s.parts.proof, SCORE_WEIGHTS.proof]];
   return (
     <span className="dk-score" tabIndex={0} aria-describedby={tip}>
       <b><data value={String(s.display)}>{s.display}</data></b>
@@ -666,7 +666,7 @@ export default function IndexDeck({ oils, cut, basePath = "/polyphenol-index", o
       <div className="dk-face dk-back">
         <p className="dk-bh"><b>{q.score?.display ?? "–"}</b>{q.brand} {q.oil}</p>
 
-        <p className="dk-sum">{q.brand} {q.oil} holds <b>{total(q)} mg/kg</b> of total polyphenols on IOC Method 2. {q.score ? <>Index score <b>{q.score.display}</b>: oleocanthal and oleacein {q.score.parts.pair} of 45, total {q.score.parts.total} of 15, freshness {q.score.parts.freshness} of 20, report {q.score.parts.proof} of 20. Rank {rank} of {q.of} in the {G.key} harvest.</> : <>No score: no public lab report.</>}</p>
+        <p className="dk-sum">{q.brand} {q.oil} holds <b>{total(q)} mg/kg</b> of total polyphenols on IOC Method 2. {q.score ? <>Index score <b>{q.score.display}</b>: oleocanthal and oleacein {q.score.parts.pair} of {SCORE_WEIGHTS.pair}, total {q.score.parts.total} of {SCORE_WEIGHTS.total}, report {q.score.parts.proof} of {SCORE_WEIGHTS.proof}. Rank {rank} of {q.of} in the {G.key} harvest.</> : <>No score: no public lab report.</>}</p>
         <dl className="dk-path">
           {t.est ? (
             <>

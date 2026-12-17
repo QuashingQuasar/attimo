@@ -126,7 +126,7 @@ export function OilSheet({ q, actions, rank = null }: { q: BoardOil; actions?: R
     ? [{ k: "On IOC Method 2", v: mg(T(q)), tip: `Estimated from the lab's ${q.pTotalMethod} figure; likely between ${n(t.low)} and ${n(t.high)} mg/kg` }, { k: `Printed by ${q.pTotalMethod}`, v: mg(q.pTotal !== null ? n(q.pTotal) : null) }]
     : [{ k: "Measured by", v: q.pTotalMethod }, { k: "Total", v: mg(T(q)) }];
   const fresh: Cell[] = hasFresh
-    ? FRESH_KEYS.filter((k) => qi![k] !== null).map((k) => ({ k: FRESH_NAME[k], v: <>{fmtFresh(k, qi![k]!)} {s && <i>{pv(s.freshness[k].points)}/{FRESHNESS[k].points}</i>}</> }))
+    ? FRESH_KEYS.filter((k) => qi![k] !== null).map((k) => ({ k: FRESH_NAME[k], v: <>{fmtFresh(k, qi![k]!)}</> }))
     : [{ k: "Acidity, peroxides, K values", v: <i>Not published</i> }];
   const p = s?.proof;
   const proof: Cell[] = p ? [
@@ -177,7 +177,7 @@ export function OilSheet({ q, actions, rank = null }: { q: BoardOil; actions?: R
       <div className="ix-tiles mt-5">
         <Tile name="Oleocanthal + oleacein" pts={s ? [s.parts.pair, SCORE_WEIGHTS.pair] : null} cells={pair} />
         <Tile name="Total polyphenols" pts={s ? [s.parts.total, SCORE_WEIGHTS.total] : null} cells={total} />
-        {s && <Tile name="Freshness" pts={[s.parts.freshness, SCORE_WEIGHTS.freshness]} cells={fresh} foot={hasFresh && !qi!.accredited ? "Not from an accredited lab, so no points" : undefined} />}
+        {hasFresh && <Tile name="Freshness" pts={null} cells={fresh} foot="Shown as published; not part of the score" />}
         {s && <Tile name="The report" pts={[s.parts.proof, SCORE_WEIGHTS.proof]} cells={proof} foot={q.scoreInputs.proofAssumed ? "Certificate not yet read by us; points assumed" : undefined} />}
       </div>
 

@@ -44,11 +44,11 @@ export const pageCopy = {
   score: {
     eyebrow: "The Index score",
     h2: "The score adds up what each lab report proves",
-    lead: "Each oil earns up to 100 points in four parts. The page shows 50 plus half of that sum, the 50 to 100 scale wine and specialty coffee are scored on. A supermarket oil with nothing proven sits at 50.",
+    lead: "Each oil earns up to 100 points in three parts. The page shows 50 plus half of that sum, the 50 to 100 scale wine and specialty coffee are scored on. A supermarket oil with nothing proven sits at 50.",
     parts: {
       pair: { name: "Oleocanthal and oleacein", line: "The two most-researched polyphenols in olive oil, added together. Zero points at 65 mg/kg, the average supermarket oil. Full points at 1,000 mg/kg. An oil that publishes neither gets 0 of these points." },
       total: { name: "Total polyphenols", line: "On IOC Method 2. Zero points at 150 mg/kg, the average supermarket oil. Full points at 1,500 mg/kg." },
-      freshness: { name: "Freshness", line: "Four lab figures that rise as oil ages or is damaged, 5 points each. Full points at a best-practice level, zero at the legal limit for extra virgin. They count only when an accredited lab measured them." },
+      freshness: { name: "Freshness", line: "Four lab figures that rise as oil ages or is damaged. Each card shows them where the producer publishes them. They do not count toward the score." },
       proof: { name: "The report", line: "What the report itself proves about the oil and the test." },
     },
     points: "{n} points",
@@ -62,10 +62,11 @@ export const pageCopy = {
       { key: "lot", line: "The report states the lot or tank" },
       { key: "method2", line: "The total is measured on IOC Method 2, with no conversion" },
     ],
-    proofNote: "The first two lines are alternatives: an oil earns 8 or 4 for accreditation, or 0 when none is stated or listed on a national accreditation register.",
+    proofNote: "The first two lines are alternatives: an oil earns 10 or 5 for accreditation, or 0 when none is stated or listed on a national accreditation register.",
     rules: [
       "An oil without a public lab report keeps its figures on the page and gets no score.",
-      "An oil can lead on polyphenols and still lose points on the report: a certificate that states no accreditation and no lot earns 3 of those 20 points.",
+      "An oil can lead on polyphenols and still lose points on the report: a certificate that states no accreditation and no lot earns 4 of those 25 points.",
+      "Freshness figures (acidity, peroxides, K232, K268) appear as published and do not count toward the score.",
       "Equal scores: the oil with more total polyphenols on IOC Method 2 ranks first.",
       "Each harvest is scored and ranked on its own.",
     ],

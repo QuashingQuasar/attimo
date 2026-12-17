@@ -10,7 +10,7 @@
 import { getCollection } from "astro:content";
 import { getCertificates, SITE } from "./certificates";
 import { valueOf, type IndexEntryData } from "./polyphenolIndex";
-import { computeScore, scoreOrder, SCORE_VERSION, SCORE_DATE, SCORE_WEIGHTS, PAIR_SCALE, TOTAL_SCALE, FRESHNESS, PROOF_POINTS, type Score, type ScoreInputs } from "./polyphenolScore";
+import { computeScore, scoreOrder, SCORE_VERSION, SCORE_DATE, SCORE_WEIGHTS, PAIR_SCALE, TOTAL_SCALE, PROOF_POINTS, type Score, type ScoreInputs } from "./polyphenolScore";
 
 export type MethodId = "IOC-2" | "IOC-1" | "IOC" | "NMR" | "HPLC" | "LC-MS/MS" | "Folin-Ciocalteu" | "Internal" | "not stated";
 export const STANDARD: MethodId = "IOC-2";
@@ -343,7 +343,7 @@ export const scoreFormulaExport = () => ({
   weights: SCORE_WEIGHTS,
   oleocanthal_plus_oleacein: { scale: "log", zero_at_mg_kg: PAIR_SCALE.floor, full_at_mg_kg: PAIR_SCALE.cap },
   total_on_ioc_method_2: { scale: "log", zero_at_mg_kg: TOTAL_SCALE.floor, full_at_mg_kg: TOTAL_SCALE.cap },
-  freshness: { scale: "linear, full at best, zero at the EU extra virgin limit; only from an accredited lab", markers: FRESHNESS },
+  freshness: { scored: false, note: "Shown on each entry as published; not part of the score since version 2.0 (17 Dec 2026)" },
   proof: PROOF_POINTS,
   displayed: "round(50 + raw / 2)",
   order: "Displayed score, then total on IOC Method 2, within each harvest",

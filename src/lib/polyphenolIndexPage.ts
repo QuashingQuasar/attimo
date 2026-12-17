@@ -4,6 +4,7 @@
 import { getIndexEntries, INDEX_EDITION, INDEX_JSON_PATH } from "./polyphenolIndex";
 import { INDEX_CONTENT, INDEX_SLUGS, type IndexContent } from "./polyphenolIndexContent";
 import { SITE } from "./certificates";
+import { SCORE_WEIGHTS } from "./polyphenolScore";
 
 export const INDEX_COVER = "https://cdn.sanity.io/images/25tuybj3/production/3c74c939657a3112cfc7f7c35cc6d7bde550603f-1448x1086.jpg";
 
@@ -201,7 +202,7 @@ export async function buildBoardPage() {
       const comp = cmp ? ` Its oleocanthal + oleacein: ${cmp.measured ? "" : "about "}${num(cmp.value)} mg/kg.` : "";
       const sentence = `${total}${rankLine}${comp}`;
       const props = [
-        e.score ? { "@type": "PropertyValue", name: "Polyphenol Index score", value: e.score.display, minValue: 50, maxValue: 100, description: `Oleocanthal + oleacein ${e.score.parts.pair} of 45, total polyphenols ${e.score.parts.total} of 15, freshness ${e.score.parts.freshness} of 20, report ${e.score.parts.proof} of 20; raw ${e.score.raw} of 100` } : null,
+        e.score ? { "@type": "PropertyValue", name: "Polyphenol Index score", value: e.score.display, minValue: 50, maxValue: 100, description: `Oleocanthal + oleacein ${e.score.parts.pair} of ${SCORE_WEIGHTS.pair}, total polyphenols ${e.score.parts.total} of ${SCORE_WEIGHTS.total}, report ${e.score.parts.proof} of ${SCORE_WEIGHTS.proof}; raw ${e.score.raw} of 100` } : null,
         t ? { "@type": "PropertyValue", name: "Total polyphenols, on IOC Method 2", value: t.value, unitText: "mg/kg", ...(t.measured ? {} : { minValue: t.low, maxValue: t.high, description: `Estimated from ${t.from.total} mg/kg printed by ${mName(t.from)}` }) } : null,
         cmp ? { "@type": "PropertyValue", name: "Oleocanthal + oleacein, on IOC Method 2", value: cmp.value, unitText: "mg/kg", ...(cmp.measured ? {} : { minValue: cmp.low, maxValue: cmp.high }) } : null,
         ...e.readings.flatMap((r) => [
