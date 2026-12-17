@@ -9,7 +9,7 @@ import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
 import HarvestTabs from "@astro/components/certificates/HarvestTabs.astro";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
-import { asNumber, expressedAsFor, OIL_ORDER, OIL_NAMES, type Certificate } from "@/lib/certificates";
+import { asNumber, certificateDate, formatDateFor, expressedAsFor, labShort, OIL_ORDER, OIL_NAMES, type Certificate } from "@/lib/certificates";
 import { stdCopyFor } from "@/lib/certificatesContent/standard";
 import { harvestKey } from "@/lib/certificates/standard";
 import { METHOD_NAME } from "@/lib/polyphenolStandard";
@@ -27,6 +27,7 @@ const { certs, content: t, locale = DEFAULT_LOCALE } = Astro.props as { certs: C
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
 const nf = (v: number) => v.toLocaleString(t.dateLocale);
 const S = stdCopyFor(t.lang);
+const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
 const M = S.readings.measures;
 // The figures as the certificate prints them, with the method named as the lab
 // reference gives it (IOC Method 1 or 2), else the record's own method name.
@@ -110,6 +111,10 @@ const nav = harvests.map(({ anchor, label }) => ({ anchor, label }));
                             )}
                           </dl>
                         </div>
+                        <div class="dk-foot cc-foot">
+                          <span class="dk-quiet">{labShort(c)} · {c.certificate.sample_date ? fillT(t.index.sampled, { d: d(c.certificate.sample_date) }) : fillT(t.index.received, { d: d(certificateDate(c)) })}</span>
+                          <span class="dk-link">{t.index.read}</span>
+                        </div>
                       </div>
                     </article>
                   </li>
@@ -140,10 +145,14 @@ const nav = harvests.map(({ anchor, label }) => ({ anchor, label }));
 <style>
   /* The Index gallery's grid and tile (IndexMocks .ix-gal / .ix-card). */
   .cert-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 28px 20px; }
-  .ix-card { position: relative; display: block; width: 100%; height: 500px; border-radius: 22px; --dim: 0; transition: transform .25s ease-out; }
+  .ix-card { position: relative; display: block; width: 100%; height: 590px; border-radius: 22px; --dim: 0; transition: transform .25s ease-out; }
   .ix-card :global(.dk-face) { height: 100%; }
   @media (hover: hover) { .ix-card:hover { transform: translateY(-4px); } }
   @media (prefers-reduced-motion: reduce) { .ix-card { transition: none; } .ix-card:hover { transform: none; } }
+  /* Lab and date, then the link to the certificate page, as the Index card's foot. */
+  .cc-foot { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 8px 8px; border-top: 1px solid color-mix(in srgb, var(--ix-fg, #FFFAEA) 10%, transparent); margin-top: 12px; }
+  .cc-foot .dk-quiet { font-size: .85rem; line-height: 1.4; }
+  .ix-card:hover .dk-link { color: var(--ix-fg, #FFFAEA); }
   .cert-tabs :global(.harvest-switch) { margin-bottom: 0; background: #10221B; border-color: #10221B; }
   :global(.js-harvest-tabs) [data-harvest-panel]:not([data-active="true"]) { display: none; }
   :global(.js-harvest-tabs) .no-js-only { display: none; }
