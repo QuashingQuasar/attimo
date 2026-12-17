@@ -41,7 +41,7 @@ export const certificatesIndexPath = "/certificates";
 export const certificatePath = (id: string) => `/certificates/${id}`;
 export const certificateJsonPath = (id: string) => `/certificates/${id}.json`;
 
-const asNumber = (v: number | string | null | undefined): number | null =>
+export const asNumber = (v: number | string | null | undefined): number | null =>
   typeof v === "number" ? v : null;
 
 const sha256 = (publicPath: string) =>
