@@ -1,24 +1,22 @@
 ---
 // Body of /certificates and its localised variants: one tab per harvest,
-// newest first, each tab a row of oil cards in the oil's own label colours
-// (field behind the bottle, ink panel with the accent figures), as on the
-// season-2 product pages. Without JavaScript every harvest renders in turn.
+// newest first, each tab a row of oil cards built like the Polyphenol Index
+// cards: the bottle on a tile in the oil's field colour, then the name, then
+// the figures as label and value rows (total first, oleocanthal and oleacein
+// side by side). Without JavaScript every harvest renders in turn.
 // Every string comes from `content`; every figure from the collection.
 import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
 import HarvestTabs from "@astro/components/certificates/HarvestTabs.astro";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
-import { certificateDate, formatDateFor, expressedAsFor, labLine, OIL_ORDER, OIL_NAMES, type Certificate } from "@/lib/certificates";
+import { asNumber, certificateDate, formatDateFor, expressedAsFor, labLine, OIL_ORDER, OIL_NAMES, type Certificate } from "@/lib/certificates";
+import { stdCopyFor } from "@/lib/certificatesContent/standard";
 import { harvestKey } from "@/lib/certificates/standard";
 import { harvestAnchor } from "@/lib/certificatesPage";
 import { certHrefFor, fillT, type CertContent } from "@/lib/certificatesContent";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
 import { PRODUCT_LOOKS } from "@/lib/oilColours";
-import { UDC, SG, h1, eyebrow, eyebrowSm, lead, body, small, stat } from "@/lib/certificates/ui";
-import cor2627 from "@/assets/bottle-2627-coratina.webp?url";
-import per2627 from "@/assets/bottle-2627-peranzana.webp?url";
-import pic2627 from "@/assets/bottle-2627-picual.webp?url";
-import cor2526 from "@/assets/bottle-2526-coratina-site.webp?url";
+import { UDC, SG, h1, eyebrow, eyebrowSm, lead, body, small } from "@/lib/certificates/ui";
 import pic2526 from "@/assets/bottle-2526-picual-site.webp?url";
 import noc2526 from "@/assets/bottle-2526-nocellara-site.webp?url";
 
@@ -26,11 +24,13 @@ const { certs, content: t, locale = DEFAULT_LOCALE } = Astro.props as { certs: C
 const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
 const nf = (v: number) => v.toLocaleString(t.dateLocale);
+const M = stdCopyFor(t.lang).readings.measures;
 
 // The bottle each harvest was sold in.
 const BOTTLES: Record<string, Record<string, string>> = {
-  "26/27": { coratina: cor2627, peranzana: per2627, picual: pic2627 },
-  "25/26": { coratina: cor2526, picual: pic2526, nocellara: noc2526 },
+  // The same cut-outs the Polyphenol Index shows.
+  "26/27": { coratina: "/images/index/cut/attimo-coratina-2627.webp", peranzana: "/images/index/cut/attimo-peranzana-2627.webp", picual: "/images/index/cut/attimo-picual-2627.webp" },
+  "25/26": { coratina: "/images/index/cut/attimo-coratina.webp", picual: pic2526, nocellara: noc2526 },
 };
 const fallbackLook = PRODUCT_LOOKS.coratina;
 
@@ -70,37 +70,34 @@ const nav = harvests.map(({ anchor, label }) => ({ anchor, label }));
               {h.certs.map((c) => {
                 const look = PRODUCT_LOOKS[c.oil] ?? fallbackLook;
                 const bottle = BOTTLES[c.harvest]?.[c.oil] ?? look.cutout;
-                const total = c.phenolics.total;
-                const pair = c.oleocanthal_plus_oleacein;
-                const onInk = (a: number) => `color-mix(in srgb, ${look.accent} ${a}%, transparent)`;
+                const total = asNumber(c.phenolics.total);
+                const oc = asNumber(c.phenolics.oleocanthal);
+                const oa = asNumber(c.phenolics.oleacein);
                 return (
-                  <a href={certHrefFor(t.lang, c.id)} class="cert-card group flex flex-col rounded-2xl overflow-hidden" style={`background-color:var(--surface); border:1px solid color-mix(in srgb, var(--ink) 14%, transparent);`}>
-                    <div class="relative flex items-end justify-center" style={`background-color:${look.field}; height:clamp(220px,26vw,280px); padding-top:22px;`}>
-                      <span class="absolute top-4 left-4 rounded-full px-3 py-1.5" style={`${eyebrowSm} font-size:.75rem; line-height:1; background-color:${look.ink}; color:${look.accent};`}>{c.method.name}</span>
-                      <img src={bottle} alt="" width="400" height="600" loading="lazy" decoding="async" class="cert-bottle" style="height:100%; width:auto; object-fit:contain; object-position:bottom;" />
+                  <a href={certHrefFor(t.lang, c.id)} class="cert-card" style={`--field:${look.field}; --oil:${look.ink};`}>
+                    <div class="cc-photo">
+                      <span class="cc-method">{c.method.name}</span>
+                      <img src={bottle} alt="" decoding="async" />
                     </div>
-                    <div class="flex flex-col flex-1 p-6">
-                      <h3 style={`font-family:${UDC}; font-weight:700; font-size:clamp(1.4rem,2.2vw,1.7rem); letter-spacing:-0.02em; line-height:1.05; color:var(--ink);`}>{OIL_NAMES[c.oil]} <span style="font-weight:300;">{c.harvest}</span></h3>
-                      <p class="mt-1.5 mb-5" style={`font-family:${SG}; font-size:.92rem; line-height:1.4; color:color-mix(in srgb, var(--ink) 65%, transparent);`}>{c.origin}</p>
-
-                      <div class="rounded-xl grid grid-cols-2 mb-5" style={`background-color:${look.ink};`}>
-                        <div class="min-w-0 p-4">
-                          <p class="mb-2.5" style={`${eyebrowSm} font-size:.72rem; line-height:1.4; color:${onInk(70)};`}>{t.index.totalPhenols}</p>
-                          <p style={`${stat} font-size:clamp(1.8rem,2.6vw,2.3rem); color:${look.accent};`}>{total !== null && total !== undefined ? nf(total) : "—"}</p><p class="mt-1" style={`font-family:${SG}; font-size:.8rem; color:${onInk(70)};`}>mg/kg</p>
-                          {c.phenolics.total_expressed_as && <p class="mt-1.5" style={`font-family:${SG}; font-size:.78rem; line-height:1.35; color:${onInk(65)};`}>{t.index.asPrefix} {expressedAsFor(c.phenolics.total_expressed_as, t.lang)}</p>}
+                    <div class="cc-body">
+                      <h3 class="cc-name"><b>{OIL_NAMES[c.oil]}</b> <span>{c.harvest}</span></h3>
+                      <p class="cc-from">{c.origin}</p>
+                      <dl class="cc-figs">
+                        <div class="cc-total">
+                          <dt class="cc-lab">{M.total}{c.phenolics.total_expressed_as && <span class="cc-how">{t.index.asPrefix} {expressedAsFor(c.phenolics.total_expressed_as, t.lang)}</span>}</dt>
+                          <dd>{total !== null ? <b><data value={String(total)}>{nf(total)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd>
                         </div>
-                        <div class="min-w-0 p-4" style={`border-left:1px solid ${onInk(22)};`}>
-                          <p class="mb-2.5" style={`${eyebrowSm} font-size:.72rem; line-height:1.4; color:${onInk(70)};`}>{t.index.sum}</p>
-                          {pair !== null
-                            ? <p style={`${stat} font-size:clamp(1.8rem,2.6vw,2.3rem); color:${look.accent};`}>{nf(pair)}</p><p class="mt-1" style={`font-family:${SG}; font-size:.8rem; color:${onInk(70)};`}>mg/kg</p>
-                            : <p style={`font-family:${SG}; font-size:.85rem; line-height:1.45; color:${onInk(75)};`}>{t.index.noCompounds}</p>}
-                        </div>
-                      </div>
-
-                      <p class="mb-4" style={`${small} font-size:.88rem; line-height:1.5; color:color-mix(in srgb, var(--ink) 68%, transparent);`}>
-                        {labLine(c)} · {c.certificate.sample_date ? fillT(t.index.sampled, { d: d(c.certificate.sample_date) }) : fillT(t.index.received, { d: d(certificateDate(c)) })}
-                      </p>
-                      <p class="mt-auto underline underline-offset-4 group-hover:opacity-70 transition-opacity" style={`${small} font-weight:500; color:var(--ink);`}>{t.index.read}</p>
+                        {oc === null && oa === null ? (
+                          <div class="cc-pair cc-wide"><dt class="cc-lab">{M.pair}</dt><dd><b class="na">{t.index.noCompounds}</b></dd></div>
+                        ) : (
+                          <>
+                            <div class="cc-pair"><dt class="cc-lab">{M.oleocanthal}</dt><dd>{oc !== null ? <b><data value={String(oc)}>{nf(oc)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
+                            <div class="cc-pair"><dt class="cc-lab">{M.oleacein}</dt><dd>{oa !== null ? <b><data value={String(oa)}>{nf(oa)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
+                          </>
+                        )}
+                      </dl>
+                      <p class="cc-lab-line">{labLine(c)} · {c.certificate.sample_date ? fillT(t.index.sampled, { d: d(c.certificate.sample_date) }) : fillT(t.index.received, { d: d(certificateDate(c)) })}</p>
+                      <p class="cc-link">{t.index.read}</p>
                     </div>
                   </a>
                 );
@@ -132,16 +129,39 @@ const nav = harvests.map(({ anchor, label }) => ({ anchor, label }));
   @media (max-width: 639px) {
     .cert-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -1.5rem; padding: 0 1.5rem 4px; scroll-padding-left: 1.5rem; }
     .cert-row::-webkit-scrollbar { display: none; }
-    .cert-row > .cert-card { flex: 0 0 84%; scroll-snap-align: start; }
+    .cert-row > .cert-card { flex: 0 0 86%; scroll-snap-align: start; }
+    .cc-total dd > b { font-size: 1.75rem; }
   }
-  .cert-card { transition: transform .2s ease, box-shadow .2s ease; }
-  .cert-card:hover { box-shadow: 0 10px 30px -12px rgba(16, 34, 27, .35); }
-  .cert-bottle { transition: transform .3s ease; transform-origin: bottom center; }
-  .cert-card:hover .cert-bottle { transform: scale(1.03); }
+  .cert-card { display: flex; flex-direction: column; padding: 10px; border-radius: 22px; background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--ink) 12%, transparent); color: var(--ink); text-decoration: none; transition: transform .22s cubic-bezier(.2,.7,.2,1), border-color .22s, box-shadow .22s; }
+  .cert-card:hover { transform: translateY(-4px); border-color: var(--oil); box-shadow: 0 18px 36px -18px rgba(16, 34, 27, .35); }
+  .cc-photo { position: relative; flex: none; height: 250px; border-radius: 15px; overflow: hidden; background: var(--field); }
+  .cc-photo::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 14px; height: 12px; border-radius: 50%; background: rgba(14, 28, 21, .28); filter: blur(6px); }
+  .cc-photo img { position: absolute; left: 50%; bottom: 18px; z-index: 1; transform: translateX(-50%); height: 196px; max-width: 64%; width: auto; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 10px 12px rgba(14, 28, 21, .3)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .cert-card:hover .cc-photo img { transform: translateX(-50%) scale(1.04); }
+  .cc-method { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 6px 12px; border-radius: 999px; background: var(--oil); color: #FFFAEA; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: .78rem; line-height: 1; }
+  .cc-body { flex: 1; display: flex; flex-direction: column; padding: 16px 10px 8px; font-family: 'Space Grotesk', sans-serif; }
+  .cc-name { margin: 0; font-family: 'UDC Working Man Sans', sans-serif; font-size: 1.55rem; line-height: 1.05; letter-spacing: -.015em; }
+  .cc-name b { font-weight: 700; } .cc-name span { font-weight: 300; }
+  .cc-from { margin: 5px 0 0; font-size: .9rem; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+  .cc-figs { margin: 16px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); padding-top: 12px; }
+  .cc-figs dd { margin: 0; }
+  .cc-lab { display: block; font-size: .8rem; line-height: 1.25; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+  .cc-how { display: block; margin-top: 2px; font-size: .78rem; color: color-mix(in srgb, var(--ink) 50%, transparent); }
+  .cc-total { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 8px; }
+  .cc-total dd { margin-left: auto; }
+  .cc-total dd > b { display: block; white-space: nowrap; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 2rem; line-height: 1; letter-spacing: -.035em; color: var(--oil); font-variant-numeric: tabular-nums; }
+  .cc-total dd > b small, .cc-pair b small { font-family: 'Space Grotesk', sans-serif; font-size: .8rem; font-weight: 500; letter-spacing: 0; color: color-mix(in srgb, var(--ink) 60%, transparent); margin-left: 4px; }
+  .cc-pair { margin-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); padding-top: 10px; }
+  .cc-pair + .cc-pair { padding-left: 14px; border-left: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+  .cc-wide { grid-column: 1 / -1; }
+  .cc-pair b { display: block; margin-top: 3px; font-weight: 600; font-size: 1.2rem; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cc-pair b.na, .cc-total b.na { font-size: .9rem; font-weight: 500; white-space: normal; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+  .cc-lab-line { margin: 16px 0 0; font-size: .85rem; line-height: 1.5; color: color-mix(in srgb, var(--ink) 62%, transparent); }
+  .cc-link { margin: auto 0 0; padding-top: 14px; font-size: .95rem; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .cert-tabs :global(.harvest-switch) { margin-bottom: 0; background: #10221B; border-color: #10221B; }
   :global(.js-harvest-tabs) [data-harvest-panel]:not([data-active="true"]) { display: none; }
   :global(.js-harvest-tabs) .no-js-only { display: none; }
-  @media (prefers-reduced-motion: reduce) { .cert-card, .cert-bottle { transition: none; } .cert-card:hover .cert-bottle { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .cert-card, .cc-photo img { transition: none; } .cert-card:hover, .cert-card:hover .cc-photo img { transform: translateX(-50%); } .cert-card:hover { transform: none; } }
 </style>
 
 <script>
