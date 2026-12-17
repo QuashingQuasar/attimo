@@ -218,6 +218,7 @@ export async function getStandardIndex(): Promise<{ harvests: HarvestGroup[]; ra
           totalMeasured: std.total.measured,
           quality: d.quality as ScoreInputs["quality"],
           proof: d.proof ? { accreditation: d.proof.polyphenol_accreditation, harvest: d.proof.harvest_on_report, lot: d.proof.lot_on_report !== null } : null,
+          method: readings.some((r) => r.method === "IOC-2") ? "ioc2" : readings.some((r) => r.method === "IOC-1" || r.method === "IOC") ? "ioc1" : "other",
         })
       : null;
     return {

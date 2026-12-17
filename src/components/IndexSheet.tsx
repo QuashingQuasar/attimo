@@ -73,7 +73,7 @@ const Big = (v: string | null, size: string, color = CREAM) => (
 const FRESH_NAME: Record<FreshKey, string> = { acidity: "Acidity", peroxides: "Peroxides", k232: "K232", k268: "K268" };
 const FRESH_DEC: Record<FreshKey, number> = { acidity: 2, peroxides: 1, k232: 2, k268: 3 };
 const fmtFresh = (k: FreshKey, v: number) => v.toFixed(Math.max(FRESH_DEC[k], (String(v).split(".")[1] ?? "").length));
-const ACCR: Record<number, string> = { 8: "The polyphenol test is inside the lab's accreditation", 4: "The lab is accredited, the polyphenol test is outside its scope", 0: "No accreditation stated or found" };
+const METHOD_TIP: Record<number, string> = { 4: "Measured on IOC Method 2", 3: "Measured on IOC Method 1, or an IOC method without its variant", 0: "Not measured on an IOC method" };
 const pv = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
 const Frac = (v: number, of: number) => <span className="ix-frac">{pv(v)}<i>/{of}</i></span>;
 type Cell = { k: string; v: React.ReactNode; tip?: string; off?: boolean };
@@ -130,10 +130,9 @@ export function OilSheet({ q, actions, rank = null }: { q: BoardOil; actions?: R
     : [{ k: "Acidity, peroxides, K values", v: <i>Not published</i> }];
   const p = s?.proof;
   const proof: Cell[] = p ? [
-    { k: "Accreditation", v: Frac(p.accreditation, PROOF_POINTS.in_scope), tip: ACCR[p.accreditation], off: !p.accreditation },
+    { k: "IOC method", v: Frac(p.method, PROOF_POINTS.method2), tip: METHOD_TIP[p.method], off: !p.method },
     { k: "Harvest", v: Frac(p.harvest, PROOF_POINTS.harvest), tip: p.harvest ? "The report states the harvest" : "The report does not state the harvest", off: !p.harvest },
     { k: "Lot", v: Frac(p.lot, PROOF_POINTS.lot), tip: p.lot ? `The report states the lot${q.scoreInputs.lot ? `: ${q.scoreInputs.lot}` : ""}` : "The report does not state a lot or tank", off: !p.lot },
-    { k: "IOC Method 2", v: Frac(p.method2, PROOF_POINTS.method2), tip: p.method2 ? "The total is measured on IOC Method 2" : "The total is converted to IOC Method 2 from another method", off: !p.method2 },
   ] : [];
   const report = q.reportStatus === "viewable" ? <a className="ix-link" href={q.reportHref} target="_blank" rel="noopener">lab report</a> : q.reportStatus === "pending" ? "report not yet published" : "no public report";
   const ships = q.regions.length ? q.regions.map((r) => REGIONS[r] ?? r).join(", ") : q.availability ?? "not stated";

@@ -35,10 +35,9 @@ const FK = ["acidity", "peroxides", "k232", "k268"] as const;
 const QK: Record<string, (typeof FK)[number]> = { free_acidity: "acidity", peroxide_value: "peroxides", k232: "k232", k268_or_k270: "k268" };
 const parts = sc ? (["pair", "total", "proof"] as const).map((k) => ({ k, pts: sc.parts[k], of: SCORE_WEIGHTS[k] })) : [];
 const proofRows = sc && e?.proof ? [
-  { label: S.score.proof[e.proof.polyphenol_accreditation], pts: sc.proof.accreditation, of: PROOF_POINTS.in_scope },
+  { label: sc.proof.method === PROOF_POINTS.method2 ? S.score.proof.method2 : sc.proof.method ? S.score.proof.method1 : S.score.proof.noMethod2, pts: sc.proof.method, of: PROOF_POINTS.method2 },
   { label: e.proof.harvest_on_report ? S.score.proof.harvest : S.score.proof.noHarvest, pts: sc.proof.harvest, of: PROOF_POINTS.harvest },
   { label: e.proof.lot_on_report ? S.score.proof.lot : S.score.proof.noLot, pts: sc.proof.lot, of: PROOF_POINTS.lot },
-  { label: sc.proof.method2 ? S.score.proof.method2 : S.score.proof.noMethod2, pts: sc.proof.method2, of: PROOF_POINTS.method2 },
 ] : [];
 // This harvest's readings only: one row per method the lab used on it.
 // Every method this oil has been read with, in the same order on every tab;
