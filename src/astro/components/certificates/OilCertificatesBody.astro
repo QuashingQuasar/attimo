@@ -44,7 +44,7 @@ const switcher = { nav, label: t.oil.navLabel, latest: t.oil.latest };
     )}
     {tabs.map((tab) => (
       <div id={tab.anchor} role="tabpanel" data-harvest-panel={tab.anchor}>
-        {t.lang === "en" && tab.std ? (
+        {tab.std ? (
           <CertificateIndexSections cert={tab.cert} content={t} quality={tab.quality} locale={locale} std={tab.std} readings={readings}>
             <HarvestTabs slot="nav" {...switcher} active={tab.anchor} />
           </CertificateIndexSections>
