@@ -11,7 +11,8 @@ import HarvestTabs from "@astro/components/certificates/HarvestTabs.astro";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { asNumber, expressedAsFor, OIL_ORDER, OIL_NAMES, type Certificate } from "@/lib/certificates";
 import { stdCopyFor } from "@/lib/certificatesContent/standard";
-import { harvestKey } from "@/lib/certificates/standard";
+import { harvestKey, indexEntryFor } from "@/lib/certificates/standard";
+import { METHOD_NAME, type Est } from "@/lib/polyphenolStandard";
 import { harvestAnchor } from "@/lib/certificatesPage";
 import { certHrefFor, fillT, type CertContent } from "@/lib/certificatesContent";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
@@ -25,7 +26,16 @@ import noc2526 from "@/assets/bottle-2526-nocellara-site.webp?url";
 const { certs, content: t, locale = DEFAULT_LOCALE } = Astro.props as { certs: Certificate[]; content: CertContent; locale?: Locale };
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
 const nf = (v: number) => v.toLocaleString(t.dateLocale);
-const M = stdCopyFor(t.lang).readings.measures;
+const S = stdCopyFor(t.lang);
+const M = S.readings.measures;
+// Each card states the oil as its certificate page does: the Index's reading
+// (IOC Method 2, ~ when estimated, with the lab's printed figure and method
+// beside it), else the figures as printed with the method that printed them.
+const entries = new Map(await Promise.all(certs.map(async (c) => [c.id, (await indexEntryFor(c))?.entry ?? null] as const)));
+type Shown = { v: number; est: boolean } | null;
+const est = (x: Est | null): Shown => (x ? { v: x.value, est: !x.measured } : null);
+const printedMethod = (c: Certificate) =>
+  c.method.name === "HPLC" ? (/Method 2/.test(c.method.reference ?? "") ? METHOD_NAME["IOC-2"] : /Method 1/.test(c.method.reference ?? "") ? METHOD_NAME["IOC-1"] : METHOD_NAME.IOC) : c.method.name;
 
 // The bottle each harvest was sold in.
 const BOTTLES: Record<string, Record<string, string>> = {
@@ -72,16 +82,26 @@ const nav = harvests.map(({ anchor, label }) => ({ anchor, label }));
                 const look = PRODUCT_LOOKS[c.oil] ?? fallbackLook;
                 const bottle = BOTTLES[c.harvest]?.[c.oil] ?? look.cutout;
                 const cutId = `attimo-${c.oil}${c.harvest === "26/27" ? "-2627" : ""}`;
-                const total = asNumber(c.phenolics.total);
-                const oc = asNumber(c.phenolics.oleocanthal);
-                const oa = asNumber(c.phenolics.oleacein);
-                const how = [c.method.name, c.phenolics.total_expressed_as ? `${t.index.asPrefix} ${expressedAsFor(c.phenolics.total_expressed_as, t.lang)}` : null].filter(Boolean).join(", ");
+                const e = entries.get(c.id) ?? null;
+                const num = (v: number | string | null) => { const x = asNumber(v); return x === null ? null : { v: x, est: false }; };
+                const total: Shown = e ? est(e.std.total) : num(c.phenolics.total);
+                const oc: Shown = e ? est(e.std.oleocanthal) : num(c.phenolics.oleocanthal);
+                const oa: Shown = e ? est(e.std.oleacein) : num(c.phenolics.oleacein);
+                const printedTotal = asNumber(c.phenolics.total);
+                const asText = c.phenolics.total_expressed_as ? `${t.index.asPrefix} ${expressedAsFor(c.phenolics.total_expressed_as, t.lang)}` : null;
+                // Second line: how the total was measured, or what the lab printed when the Index converted it.
+                const printLabel = e && e.std.total && !e.std.total.measured
+                  ? `${S.readings.asPrinted}, ${METHOD_NAME[e.std.total.from.method]}`
+                  : e && e.std.total ? S.facts.measured
+                  : [`${S.readings.asPrinted}, ${printedMethod(c)}`, asText].filter(Boolean).join(", ");
+                const showPrinted = !!(e && e.std.total && !e.std.total.measured && printedTotal !== null);
+                const score = e?.score ?? null;
                 return (
                   <li>
                     <article class="ix-card" style={`--rc:#CDDB2D; --field:${bottleField(cutId, cutId) === "#D3CFC4" ? look.field : bottleField(cutId, cutId)};`} aria-labelledby={`${c.id}-n`}>
                       <div class="dk-face dk-front">
                         <div class="dk-photo">
-                          <p class="dk-rank"><span class="ns">{c.method.name}</span></p>
+                          <p class="dk-rank">{score ? <b title={S.facts.score}><data value={String(score.display)}>{score.display}</data></b> : <span class="ns">{S.facts.noScore}</span>}</p>
                           <img src={bottle} alt="" decoding="async" draggable="false" />
                         </div>
                         <div class="dk-body">
@@ -90,14 +110,14 @@ const nav = harvests.map(({ anchor, label }) => ({ anchor, label }));
                             <p class="dk-from">{c.origin}</p>
                           </div>
                           <dl class="dk-figs">
-                            <div class="dk-total"><dt class="dk-lab">{M.total}</dt><dd>{total !== null ? <b><data value={String(total)}>{nf(total)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
-                            <div class="dk-print"><dt class="dk-lab">{how}</dt></div>
+                            <div class="dk-total"><dt class="dk-lab">{M.total}</dt><dd>{total !== null ? <b><data value={String(total.v)}>{total.est ? "~" : ""}{nf(total.v)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
+                            <div class="dk-print"><dt class="dk-lab">{printLabel}</dt>{showPrinted && <dd><b><data value={String(printedTotal)}>{nf(printedTotal!)}</data><small>mg/kg</small></b></dd>}</div>
                             {oc === null && oa === null ? (
                               <div class="dk-pair" style="grid-column:1/-1"><dt class="dk-lab">{M.pair}</dt><dd><b class="na">{t.index.noCompounds}</b></dd></div>
                             ) : (
                               <>
-                                <div class="dk-pair"><dt class="dk-lab">{M.oleocanthal}</dt><dd>{oc !== null ? <b><data value={String(oc)}>{nf(oc)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
-                                <div class="dk-pair"><dt class="dk-lab">{M.oleacein}</dt><dd>{oa !== null ? <b><data value={String(oa)}>{nf(oa)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
+                                <div class="dk-pair"><dt class="dk-lab">{M.oleocanthal}</dt><dd>{oc !== null ? <b><data value={String(oc.v)}>{oc.est ? "~" : ""}{nf(oc.v)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
+                                <div class="dk-pair"><dt class="dk-lab">{M.oleacein}</dt><dd>{oa !== null ? <b><data value={String(oa.v)}>{oa.est ? "~" : ""}{nf(oa.v)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>
                               </>
                             )}
                           </dl>
