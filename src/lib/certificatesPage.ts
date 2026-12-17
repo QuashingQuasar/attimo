@@ -4,17 +4,18 @@ import { getCertificates, certificateDate, certificateJsonPath, labShort, oilTit
 import { CERT_CONTENT, CERT_SLUGS, certHrefFor, certIndexHrefFor, fillT, type CertLang } from "./certificatesContent";
 import { harvestKey, indexEntryFor, readingsByMethod, type IndexReading } from "./certificates/standard";
 import { METHOD_NAME } from "./polyphenolStandard";
+import { stdCopyFor } from "./certificatesContent/standard";
 
-const n0 = (v: number) => Math.round(v).toLocaleString("en-US");
-/** English sentence and title on the Index's standard (IOC Method 2). Other languages keep theirs until translated. */
-function standardLines(c: Certificate, std: IndexReading) {
+/** Sentence and title on the Index's standard (IOC Method 2), in the page's language. */
+function standardLines(c: Certificate, std: IndexReading, lang: CertLang) {
+  const L = stdCopyFor(lang).lines;
+  const n0 = (v: number) => Math.round(v).toLocaleString(CERT_CONTENT[lang].dateLocale);
   const e = std.entry, t = e.std.total, k = e.std.compounds, title = oilTitle(c);
-  const harvest = `the ${e.harvestKey} harvest`;
-  const totalPart = t ? (t.measured ? `${n0(t.value)} mg/kg of polyphenols on IOC Method 2` : `about ${n0(t.value)} mg/kg of polyphenols on IOC Method 2, estimated from the ${n0(t.from.total!)} mg/kg the lab printed by ${METHOD_NAME[t.from.method]}`) : null;
-  const pairPart = k ? `${k.measured ? "" : "about "}${n0(k.value)} mg/kg oleocanthal and oleacein` : null;
-  const scorePart = e.score ? ` Its Polyphenol Index score is ${e.score.display} of 100, rank ${e.rank} of ${std.of} in ${harvest}.` : "";
-  const sentence = `${title.replace(` ${c.harvest}`, "")} from ${harvest} holds ${[totalPart, pairPart].filter(Boolean).join(", with ")}.${scorePart} Tested at ${labShort(c)}.`;
-  const metaTitle = t ? `${title} lab certificate: ${t.measured ? "" : "~"}${n0(t.value)} mg/kg polyphenols on IOC Method 2 | ATTIMO` : null;
+  const totalPart = t ? (t.measured ? fillT(L.totalMeasured, { v: n0(t.value) }) : fillT(L.totalEstimated, { v: n0(t.value), from: n0(t.from.total!), m: METHOD_NAME[t.from.method] })) : null;
+  const pairPart = k ? fillT(k.measured ? L.pairMeasured : L.pairEstimated, { v: n0(k.value) }) : null;
+  const scorePart = e.score ? fillT(L.score, { d: e.score.display, r: e.rank, n: std.of, h: e.harvestKey }) : "";
+  const sentence = fillT(L.sentence, { name: title.replace(` ${c.harvest}`, ""), h: e.harvestKey, parts: [totalPart, pairPart].filter(Boolean).join(L.join), score: scorePart, lab: labShort(c) });
+  const metaTitle = t ? fillT(L.metaTitle, { title, v: `${t.measured ? "" : "~"}${n0(t.value)}` }) : null;
   return { sentence, metaTitle };
 }
 
@@ -25,7 +26,7 @@ export async function buildCertificatePage(c: Certificate, lang: CertLang) {
   const title = oilTitle(c);
   const canonical = `${SITE}${certHrefFor(lang, c.id)}`;
   const std = await indexEntryFor(c);
-  const lines = std && lang === "en" ? standardLines(c, std) : null;
+  const lines = std ? standardLines(c, std, lang) : null;
   const sentence = lines?.sentence ?? summarySentenceFor(c, t);
   const quality = qualityRowsFor(c, t);
   const numeric = (v: number | string | null) => (typeof v === "number" ? v : null);

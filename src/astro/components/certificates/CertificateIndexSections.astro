@@ -3,7 +3,7 @@
 // language (dark ground, lime figures, Space Grotesk tiles, its tables, steps
 // and lists). The page is about the analysis: its results lead, stated on IOC
 // Method 2; the Index appears as one score line with a link. Used for oils on
-// the Index; other oils and languages keep CertificateSections for now.
+// the Index, in every language; other oils keep CertificateSections.
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { certificateJsonPath, formatDateFor, expressedAsFor, formatValue, labShort, oilTitle, type Certificate } from "@/lib/certificates";
 import { LIMIT_SOURCES } from "@/lib/certificates/evooLimits";
@@ -12,7 +12,8 @@ import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
 import { harvestKey, type Fig, type IndexReading, type MethodRow } from "@/lib/certificates/standard";
 import { METHOD_NAME } from "@/lib/polyphenolStandard";
 import { FRESHNESS } from "@/lib/polyphenolScore";
-import { stdCopy as S } from "@/lib/certificatesContent/standard.en";
+import { stdCopyFor } from "@/lib/certificatesContent/standard";
+import { INDEX_PATH } from "@/lib/polyphenolIndex";
 
 const { cert: c, content: t, quality, locale = DEFAULT_LOCALE, std, readings = [] } = Astro.props as {
   cert: Certificate; content: CertContent;
@@ -23,7 +24,12 @@ const e = std.entry;
 const p = c.phenolics;
 const hk = harvestKey(c.harvest);
 const title = oilTitle(c).replace(` ${c.harvest}`, "");
-const n0 = (v: number) => Math.round(v).toLocaleString("en-US");
+const S = stdCopyFor(t.lang);
+// Numbers in the reader's own notation: 1,094 / 1.094 / 1 094; 0.26 / 0,26.
+const n0 = (v: number) => Math.round(v).toLocaleString(t.dateLocale);
+const nf = (v: number, dec: number) => v.toLocaleString(t.dateLocale, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const nv = (v: number) => v.toLocaleString(t.dateLocale, { maximumFractionDigits: 3 });
+const country = (c2: string | null) => (c2 ? S.countries[c2] ?? c2 : c2);
 const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
 const primaryMethod = METHOD_NAME[e.primary.method];
@@ -70,7 +76,7 @@ const steps = [
 const labLines: [string, string][] = [
   [t.detail.tested.method, `${primaryMethod}${c.method.reference ? `, ${c.method.reference}` : ""}`],
   ...(c.secondary_method ? [[S.cert.secondary, c.secondary_method.name] as [string, string]] : []),
-  [t.detail.tested.laboratory, [c.certificate.lab_name, c.certificate.lab_city, c.certificate.lab_country].filter(Boolean).join(", ")],
+  [t.detail.tested.laboratory, [c.certificate.lab_name, c.certificate.lab_city, country(c.certificate.lab_country)].filter(Boolean).join(", ")],
   [t.detail.tested.iso, c.certificate.iso_17025 === null ? t.detail.tested.isoNotStated : c.certificate.iso_17025 ? t.detail.tested.isoYes : t.detail.tested.isoNo],
   [t.detail.tested.report, `${c.certificate.report_number}${c.certificate.report_type ? `, ${c.certificate.report_type}` : ""}`],
   ...(c.certificate.sample_reference ? [[S.cert.sample, c.certificate.sample_reference] as [string, string]] : []),
@@ -93,7 +99,7 @@ const claim = typeof p.hydroxytyrosol_and_derivatives === "number" ? p.hydroxyty
 const acid = quality.find((r) => r.key === "free_acidity") ?? null;
 const labLine = fillT(H.labLine, {
   lab: c.certificate.lab_name.replace(/ S\.r\.l\.$/, ""),
-  place: c.certificate.lab_city ?? c.certificate.lab_country,
+  place: c.certificate.lab_city ?? country(c.certificate.lab_country),
   iso: c.certificate.iso_17025 ? " · ISO/IEC 17025" : "",
   no: c.certificate.report_number,
   date: d(c.certificate.report_date),
@@ -150,8 +156,8 @@ const comp = p.total ? [
       {acid && (
         <div class="ci-r">
           <dt>{H.acidity}</dt>
-          <dd class="ci-rv"><b>{acid.value.toFixed(acid.decimals)}</b><span>%</span></dd>
-          <dd class="ci-rs">{fillT(H.aciditySub, { max: acid.max.toFixed(acid.decimals) })}</dd>
+          <dd class="ci-rv"><b>{nf(acid.value, acid.decimals)}</b><span>%</span></dd>
+          <dd class="ci-rs">{fillT(H.aciditySub, { max: nf(acid.max, acid.decimals) })}</dd>
         </div>
       )}
     </dl>
@@ -162,7 +168,7 @@ const comp = p.total ? [
         <a href={buyHref} class="ci-btn ci-btn-line">{t.detail.buy}</a>
       </div>
       {sc && (
-        <a href={S.indexHref} class="ci-index">
+        <a href={INDEX_PATH} class="ci-index">
           <span class="ci-index-l">{H.indexLabel}</span>
           <span class="ci-index-v">{sc.display}<i>/100</i></span>
           {rank && <span class="ci-index-r">{rank}</span>}
@@ -184,7 +190,7 @@ const comp = p.total ? [
                 <th scope="row">{row.method === "std" ? S.readings.std : `${row.label}, ${S.readings.asPrinted.toLowerCase()}`}</th>
                 {MEAS.map((m) => {
                   const f = cell[m];
-                  return <td class="num">{fig(f)}{f?.est && f.low !== null && <span class="ci-rng">{`${n0(f.low)} to ${n0(f.high!)}`}</span>}</td>;
+                  return <td class="num">{fig(f)}{f?.est && f.low !== null && <span class="ci-rng">{fillT(S.range, { a: n0(f.low), b: n0(f.high!) })}</span>}</td>;
                 })}
               </tr>
             ))}
@@ -227,7 +233,7 @@ const comp = p.total ? [
                     {r.note && <span class="ci-cnote">{r.note}</span>}
                   </td>
                   <td class="ci-barcol"><span class="ci-bar" aria-hidden="true"><span style={`width:${pct(r.value)}%;`} class={r.key === "total" ? "is-total" : ""}></span></span></td>
-                  <td class="num">{typeof r.value === "number" ? r.value.toLocaleString("en-US") : formatValue(r.value)}{r.key === "total" && p.total_uncertainty !== null && <span class="ci-unc">{` ±${p.total_uncertainty}`}</span>}</td>
+                  <td class="num">{typeof r.value === "number" ? nv(r.value) : formatValue(r.value)}{r.key === "total" && p.total_uncertainty !== null && <span class="ci-unc">{` ±${p.total_uncertainty}`}</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -253,10 +259,10 @@ const comp = p.total ? [
           {quality.map((r) => (
             <tr>
               <td><span class="ci-cname">{r.label}</span>{r.unit && <span class="ci-csub">{` · ${r.unit}`}</span>}</td>
-              <td class="num"><span class={r.within ? "ci-pill" : "ci-pill is-out"}>{r.value.toFixed(r.key === "k268_or_k270" || r.key === "delta_k" ? 3 : r.decimals)}</span>{r.uncertainty !== null && <span class="ci-unc">{` ±${r.uncertainty}`}</span>}</td>
+              <td class="num"><span class={r.within ? "ci-pill" : "ci-pill is-out"}>{nf(r.value, r.key === "k268_or_k270" || r.key === "delta_k" ? 3 : r.decimals)}</span>{r.uncertainty !== null && <span class="ci-unc">{` ±${nv(r.uncertainty)}`}</span>}</td>
               <td class="ci-limcol"><span class="ci-lim" aria-hidden="true"><span class={r.within ? "" : "is-out"} style={`width:${Math.min(100, (Math.abs(r.value) / r.max) * 100)}%;`}></span></span></td>
-              <td class="num">≤ {r.max.toFixed(r.decimals)}</td>
-              <td class="num">{QK[r.key] && sc ? `${sc.freshness[QK[r.key]].points.toFixed(1)} of ${FRESHNESS[QK[r.key]].points}` : S.notScored}</td>
+              <td class="num">≤ {nf(r.max, r.decimals)}</td>
+              <td class="num">{QK[r.key] && sc ? fillT(S.pointsOf, { p: nf(sc.freshness[QK[r.key]].points, 1), n: FRESHNESS[QK[r.key]].points }) : S.notScored}</td>
             </tr>
           ))}
         </tbody>
@@ -273,7 +279,7 @@ const comp = p.total ? [
 <section class="ci-paper px-4 md:px-8 pb-20 md:pb-28">
   <div class="mx-auto ci-rule" style="max-width:1240px;">
     <p class="ci-eb">{S.cert.testedEb}</p>
-    <h2 class="ci-h2">{fillT(t.detail.tested.h2, { method: primaryMethod, lab: labShort(c), place: c.certificate.lab_city ?? c.certificate.lab_country })}</h2>
+    <h2 class="ci-h2">{fillT(t.detail.tested.h2, { method: primaryMethod, lab: labShort(c), place: c.certificate.lab_city ?? country(c.certificate.lab_country) })}</h2>
     <ol class="ci-steps mt-14 list-none p-0" style={`--n:${steps.length};`}>
       {steps.map(([label, date], i) => (
         <li class="ci-step">

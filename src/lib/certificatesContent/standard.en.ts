@@ -1,6 +1,6 @@
 // English copy for the certificate page's Index blocks: the headline facts on
-// IOC Method 2, the Index score and every reading by method. The five other
-// languages get their versions before this ships; until then they read these.
+// IOC Method 2, the Index score and every reading by method. The other five
+// languages are in standard.{de,fr,nl,sv,da}.ts; stdCopyFor() picks one.
 export const stdCopy = {
   eyebrow: "Lab certificate",
   h1: "{name}, {h} harvest",
@@ -93,4 +93,21 @@ export const stdCopy = {
   },
   qualityPoints: "Index points",
   notScored: "Not scored",
+  pointsOf: "{p} of {n}",
+  range: "{a} to {b}",
+  countries: { Italy: "Italy", Spain: "Spain" } as Record<string, string>,
+  // The quotable sentence (meta description, JSON-LD) and the meta title.
+  lines: {
+    sentence: "{name} from the {h} harvest holds {parts}.{score} Tested at {lab}.",
+    totalMeasured: "{v} mg/kg of polyphenols on IOC Method 2",
+    totalEstimated: "about {v} mg/kg of polyphenols on IOC Method 2, estimated from the {from} mg/kg the lab printed by {m}",
+    pairMeasured: "{v} mg/kg oleocanthal and oleacein",
+    pairEstimated: "about {v} mg/kg oleocanthal and oleacein",
+    join: ", with ",
+    score: " Its Polyphenol Index score is {d} of 100, rank {r} of {n} in the {h} harvest.",
+    metaTitle: "{title} lab certificate: {v} mg/kg polyphenols on IOC Method 2 | ATTIMO",
+  },
 };
+
+/** The keys every language carries (the score block is English-only, used by the older body). */
+export type StdPage = Omit<typeof stdCopy, "score" | "indexLink" | "indexHref">;
