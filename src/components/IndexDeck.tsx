@@ -19,7 +19,9 @@ export const rankText = (q: BoardOil) => (q.rank ? `${q.rank} of ${q.of}` : "No 
 // momentum, tilt, readout) runs imperatively, as in the brief, so a move never
 // re-renders the cards.
 
-const GROUND = "#0E1C15", LEAF = "#1B4229", CREAM = "#FFFAEA", LIME = "#CDDB2D", SAGE = "#9BAA95";
+const GROUND = "#0E1C15", LEAF = "#1B4229", LIME = "#CDDB2D";
+// Theme tokens for the Index top (light and dark values in global.css, .ix-top); the fallbacks are the dark look.
+const CREAM = "var(--ix-fg,#FFFAEA)", SAGE = "var(--ix-mute,#9BAA95)", GRD = "var(--ix-ground,#0E1C15)", PNL = "var(--ix-panel,${PNL})", RCT = "var(--ix-rct,var(--rc))", ACC = "var(--ix-acc,#CDDB2D)";
 const GROUP_COLOURS = [LIME, "#B3E58C", "#9DAE84", "#E6D28A"];
 const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
 const REGIONS: Record<string, string> = { EU: "Europe", UK: "the United Kingdom", US: "the United States" };
@@ -31,11 +33,11 @@ const til = (est?: boolean) => (est ? "~" : "");
 export const FACE_CSS = `
 .dk-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .dk-face{grid-area:1/1;position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
-  background:#152D20;border:1.5px solid color-mix(in srgb,var(--rc) 55%,transparent);
-  box-shadow:0 24px 48px rgba(0,0,0,.45),inset 0 0 0 6px rgba(14,28,21,.35)}
-.dk-face::after{content:"";position:absolute;inset:-2px;background:${GROUND};opacity:calc(var(--dim) * 1.05);pointer-events:none;z-index:7;border-radius:22px}
+  background:${PNL};border:1.5px solid color-mix(in srgb,var(--rc) 55%,transparent);
+  box-shadow:var(--ix-shadow,0 24px 48px rgba(0,0,0,.45)),var(--ix-inset,inset 0 0 0 6px rgba(14,28,21,.35))}
+.dk-face::after{content:"";position:absolute;inset:-2px;background:${GRD};opacity:calc(var(--dim) * 1.05);pointer-events:none;z-index:7;border-radius:22px}
 .dk-eye{margin:0;font-size:.9rem;color:${SAGE};position:relative;z-index:1}
-.dk-eye b{font-weight:600;color:var(--rc);margin-right:8px;font-variant-numeric:tabular-nums}
+.dk-eye b{font-weight:600;color:${RCT};margin-right:8px;font-variant-numeric:tabular-nums}
 .dk-eye b::before{content:"No. "}
 
 /* Front, top to bottom in the order a reader asks: which oil and where it ranks (the photo with its rank),
@@ -46,7 +48,7 @@ export const FACE_CSS = `
   }
 .dk-photo::after{content:"";position:absolute;left:28%;right:28%;bottom:12px;height:12px;border-radius:50%;background:rgba(14,28,21,.28);filter:blur(6px)}
 .dk-photo img{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:180px;max-width:64%;width:auto;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px rgba(14,28,21,.3))}
-.dk-photo .none{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:180px;aspect-ratio:1/3.4;border-radius:40% 40% 9px 9px/18% 18% 9px 9px;background:${LEAF};box-shadow:inset 0 0 0 1px rgba(255,250,234,.16)}
+.dk-photo .none{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);height:180px;aspect-ratio:1/3.4;border-radius:40% 40% 9px 9px/18% 18% 9px 9px;background:${LEAF};box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ix-fg,#FFFAEA) 16%,transparent)}
 .dk-rank{position:absolute;left:14px;top:10px;z-index:5;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
 .dk-rank b{font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.04em;color:${LEAF}}
 .dk-rank span{font-size:.85rem;color:#5C6B57}
@@ -55,13 +57,13 @@ export const FACE_CSS = `
 .dk-score{position:relative;display:block;cursor:help;border-radius:6px}
 .dk-score:focus-visible{outline:2px solid ${LEAF};outline-offset:3px}
 .dk-rank .dk-tip{position:absolute;left:0;top:calc(100% + 8px);width:232px;padding:10px 12px;border-radius:10px;background:${GROUND};
-  display:grid;gap:4px;font-size:.8rem;line-height:1.3;color:${CREAM};opacity:0;visibility:hidden;transform:translateY(-4px);
+  display:grid;gap:4px;font-size:.8rem;line-height:1.3;color:#FFFAEA;opacity:0;visibility:hidden;transform:translateY(-4px);
   transition:opacity .15s ease-out,transform .15s ease-out,visibility .15s;pointer-events:none;letter-spacing:0}
 .dk-score:hover .dk-tip,.dk-score:focus .dk-tip{opacity:1;visibility:visible;transform:none}
 .dk-rank .dk-tip span{font-size:inherit;color:inherit}
 .dk-rank .dk-tip .h{font-weight:600;margin-bottom:2px}
 .dk-rank .dk-tip .r{display:flex;justify-content:space-between;gap:12px}
-.dk-rank .dk-tip .r span:first-child{color:${SAGE}}
+.dk-rank .dk-tip .r span:first-child{color:#9BAA95}
 .dk-rank .dk-tip .r span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.dk-rank .dk-tip{transition:none;transform:none}}
 .dk-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 8px 2px}
@@ -70,9 +72,9 @@ export const FACE_CSS = `
 .dk-name b{font-weight:700}.dk-name span{font-weight:300}
 .dk-namebtn{all:unset;cursor:pointer}
 .dk-namebtn::after{content:"";position:absolute;inset:0;z-index:4;border-radius:22px}
-.dk-namebtn:focus-visible::after{outline:2px solid ${LIME};outline-offset:3px}
+.dk-namebtn:focus-visible::after{outline:2px solid ${ACC};outline-offset:3px}
 .dk-from{margin:5px 0 0;font-size:.9rem;line-height:1.3;color:${SAGE};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dk-figs{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;border-top:1px solid rgba(255,250,234,.14);padding-top:12px}
+.dk-figs{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;border-top:1px solid color-mix(in srgb,var(--ix-fg,#FFFAEA) 14%,transparent);padding-top:12px}
 .dk-figs dd{margin:0}
 .dk-lab{display:block;font-size:.8rem;line-height:1.2;color:${SAGE}}
 .dk-total,.dk-print{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -80,23 +82,23 @@ export const FACE_CSS = `
 .dk-total .dk-lab,.dk-print .dk-lab{white-space:nowrap}
 .dk-print dd > b{font-weight:600;font-size:1.05rem;line-height:1.1;color:${CREAM};font-variant-numeric:tabular-nums;white-space:nowrap}
 .dk-print dd > b small{font-size:.72rem;font-weight:500;color:${SAGE};margin-left:3px}
-.dk-total dd > b{display:block;white-space:nowrap;font-weight:700;font-size:1.8rem;line-height:1;letter-spacing:-.035em;color:var(--rc);font-variant-numeric:tabular-nums}
+.dk-total dd > b{display:block;white-space:nowrap;font-weight:700;font-size:1.8rem;line-height:1;letter-spacing:-.035em;color:${RCT};font-variant-numeric:tabular-nums}
 .dk-total dd > b small{font-size:.9rem;font-weight:500;letter-spacing:0;color:${SAGE};margin-left:5px}
-.dk-how{display:block;margin-top:4px;font-size:.8rem;line-height:1.25;color:rgba(255,250,234,.72)}
-.dk-pair{margin-top:12px;border-top:1px solid rgba(255,250,234,.1);padding-top:10px}
-.dk-pair + .dk-pair{padding-left:14px;border-left:1px solid rgba(255,250,234,.1)}
+.dk-how{display:block;margin-top:4px;font-size:.8rem;line-height:1.25;color:color-mix(in srgb,var(--ix-fg,#FFFAEA) 72%,transparent)}
+.dk-pair{margin-top:12px;border-top:1px solid color-mix(in srgb,var(--ix-fg,#FFFAEA) 10%,transparent);padding-top:10px}
+.dk-pair + .dk-pair{padding-left:14px;border-left:1px solid color-mix(in srgb,var(--ix-fg,#FFFAEA) 10%,transparent)}
 .dk-pair b{display:block;margin-top:2px;font-weight:600;font-size:1.2rem;line-height:1.1;color:${CREAM};font-variant-numeric:tabular-nums}
 .dk-pair b small{font-size:.75rem;font-weight:500;color:${SAGE};margin-left:3px}
 .dk-pair b.na{font-size:.9rem;font-weight:500;color:${SAGE}}
 .dk-foot{margin-top:auto;position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding-top:12px}
-.dk-link{color:var(--rc);font-size:.95rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.dk-link{color:${RCT};font-size:.95rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .dk-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rc);color:${GROUND};font-weight:500;font-size:.95rem;text-decoration:none}
 .dk-quiet{font-size:.92rem;color:${SAGE}}
 @media (hover:hover){.dk-link:hover{color:${CREAM}}.dk-btn:hover{background:var(--page)}}
 
 .soon .dk-photo img,.soon .dk-figs{opacity:.62}
 .soon .dk-front{border-style:dashed}
-.dk-stamp{position:absolute;right:16px;top:168px;z-index:3;transform:rotate(-12deg);padding:6px 12px;border:2px solid var(--rc);border-radius:6px;color:var(--rc);font-size:.95rem;font-weight:500;background:color-mix(in srgb,var(--rc) 12%,${GROUND})}
+.dk-stamp{position:absolute;right:16px;top:168px;z-index:3;transform:rotate(-12deg);padding:6px 12px;border:2px solid var(--rc);border-radius:6px;color:${RCT};font-size:.95rem;font-weight:500;background:color-mix(in srgb,var(--rc) 12%,${GRD})}
 
 `;
 
@@ -104,20 +106,20 @@ const CSS = `
 ${FACE_CSS}
 .dk{--cardh:500px;color:${CREAM};font-family:${SG}}
 .dk-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.dk-tab{--rc:${LIME};display:inline-flex;align-items:baseline;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,250,234,.22);background:transparent;color:${SAGE};font:inherit;font-size:1rem;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
-.dk-tab .ct{font-size:.85rem;color:rgba(255,250,234,.45);font-variant-numeric:tabular-nums}
-.dk-tab[aria-current]{color:${GROUND};background:var(--rc);border-color:var(--rc)}
+.dk-tab{--rc:${LIME};display:inline-flex;align-items:baseline;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ix-fg,#FFFAEA) 22%,transparent);background:transparent;color:${SAGE};font:inherit;font-size:1rem;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.dk-tab .ct{font-size:.85rem;color:color-mix(in srgb,var(--ix-fg,#FFFAEA) 45%,transparent);font-variant-numeric:tabular-nums}
+.dk-tab[aria-current]{color:${GROUND};background:var(--rc);border-color:${RCT}}
 .dk-tab[aria-current] .ct{color:color-mix(in srgb, var(--ink-0e) 60%, transparent)}
-.dk-tab:focus-visible,.dk-nav:focus-visible,.dk-seg:focus-visible{outline:2px solid ${LIME};outline-offset:3px}
-@media (hover:hover){.dk-tab:not([aria-current]):hover{color:${CREAM};border-color:var(--rc)}}
+.dk-tab:focus-visible,.dk-nav:focus-visible,.dk-seg:focus-visible{outline:2px solid ${ACC};outline-offset:3px}
+@media (hover:hover){.dk-tab:not([aria-current]):hover{color:${CREAM};border-color:${RCT}}}
 
 .dk-stage{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:16px;outline:none;--glow:${LIME};transition:--glow .7s ease}
-.dk-stage:focus-visible .dk-deck{outline:1px dashed rgba(255,250,234,.25);outline-offset:14px;border-radius:24px}
+.dk-stage:focus-visible .dk-deck{outline:1px dashed color-mix(in srgb,var(--ix-fg,#FFFAEA) 25%,transparent);outline-offset:14px;border-radius:24px}
 @property --glow{syntax:'<color>';inherits:true;initial-value:#CDDB2D}
 @property --dim{syntax:'<number>';inherits:true;initial-value:0}
 .dk-deck{position:relative;z-index:1;height:calc(var(--cardh) + 64px);perspective:1400px;overflow-x:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.dk-nav{position:relative;z-index:1;display:grid;place-items:center;width:52px;height:52px;border-radius:999px;border:1px solid rgba(255,250,234,.22);background:${GROUND};color:${CREAM};font-size:1.6rem;line-height:1;cursor:pointer;touch-action:manipulation;transition:border-color .2s,color .2s}
-@media (hover:hover){.dk-nav:hover{border-color:${LIME};color:${LIME}}}
+.dk-nav{position:relative;z-index:1;display:grid;place-items:center;width:52px;height:52px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ix-fg,#FFFAEA) 22%,transparent);background:${GRD};color:${CREAM};font-size:1.6rem;line-height:1;cursor:pointer;touch-action:manipulation;transition:border-color .2s,color .2s}
+@media (hover:hover){.dk-nav:hover{border-color:${ACC};color:${ACC}}}
 
 .dk-card{--rc:${LIME};--dim:0;position:absolute;left:50%;top:50%;width:330px;transform-origin:50% 50%;cursor:pointer;will-change:transform;
   transition:transform .55s cubic-bezier(.2,1,.3,1),--dim .45s,opacity .35s}
@@ -148,34 +150,34 @@ ${FACE_CSS}
    then what a bottle costs and where to get it. */
 .dk-back{padding:12px 18px 14px;gap:0}
 .dk-bh{display:flex;align-items:baseline;gap:8px;min-height:30px;padding-left:40px;font-size:.88rem;color:${SAGE};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dk-bh b{font-weight:700;color:var(--rc);font-variant-numeric:tabular-nums}
+.dk-bh b{font-weight:700;color:${RCT};font-variant-numeric:tabular-nums}
 .dk-sum{margin:8px 0 0;font-size:.9rem;line-height:1.4;color:${CREAM}}
-.dk-sum b{font-weight:700;color:var(--rc);font-variant-numeric:tabular-nums}
+.dk-sum b{font-weight:700;color:${RCT};font-variant-numeric:tabular-nums}
 /* The figure's path: what the lab printed, then the Index figure, joined by a short rail. */
 .dk-path{position:relative;margin:12px 0 0;display:flex;flex-direction:column;gap:10px;padding-left:16px}
 .dk-path:not(:has(.dk-step + .dk-step))::before{display:none}
-.dk-path::before{content:"";position:absolute;left:3px;top:8px;bottom:22px;width:1.5px;background:rgba(255,250,234,.3)}
+.dk-path::before{content:"";position:absolute;left:3px;top:8px;bottom:22px;width:1.5px;background:color-mix(in srgb,var(--ix-fg,#FFFAEA) 30%,transparent)}
 .dk-step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}
 .dk-step dd{margin:0}
-.dk-step::before{content:"";position:absolute;left:-16px;top:5px;width:8px;height:8px;border-radius:50%;background:${GROUND};box-shadow:inset 0 0 0 1.5px rgba(255,250,234,.45)}
+.dk-step::before{content:"";position:absolute;left:-16px;top:5px;width:8px;height:8px;border-radius:50%;background:${GRD};box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ix-fg,#FFFAEA) 45%,transparent)}
 .dk-step.on::before{background:var(--rc);box-shadow:none}
 .dk-step .k{font-size:.82rem;line-height:1.3;color:${SAGE}}
 .dk-step .v{font-weight:600;font-size:1.05rem;color:${CREAM};font-variant-numeric:tabular-nums;white-space:nowrap}
-.dk-step.on .v{font-size:1.35rem;font-weight:700;color:var(--rc)}
+.dk-step.on .v{font-size:1.35rem;font-weight:700;color:${RCT}}
 .dk-step .v small{font-size:.72rem;font-weight:500;color:${SAGE};margin-left:3px}
-.dk-step .dk-note{grid-column:1/-1;margin:2px 0 0;font-size:.78rem;line-height:1.35;color:rgba(255,250,234,.6)}
-.dk-facts{margin:12px 0 0;border-top:1px solid rgba(255,250,234,.12)}
-.dk-facts > div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,250,234,.12);align-items:baseline}
+.dk-step .dk-note{grid-column:1/-1;margin:2px 0 0;font-size:.78rem;line-height:1.35;color:color-mix(in srgb,var(--ix-fg,#FFFAEA) 60%,transparent)}
+.dk-facts{margin:12px 0 0;border-top:1px solid color-mix(in srgb,var(--ix-fg,#FFFAEA) 12%,transparent)}
+.dk-facts > div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--ix-fg,#FFFAEA) 12%,transparent);align-items:baseline}
 .dk-facts dt{font-size:.8rem;color:${SAGE}}
 .dk-facts dd{margin:0;font-size:.86rem;line-height:1.3;color:${CREAM};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dk-facts dd .dk-link{font-size:.86rem}
 /* Buying: its own panel at the foot of the card. */
-.dk-buy{margin-top:auto;border-radius:14px;padding:12px 14px 12px;background:color-mix(in srgb,var(--rc) 9%,rgba(14,28,21,.7));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 25%,transparent)}
+.dk-buy{margin-top:auto;border-radius:14px;padding:12px 14px 12px;background:color-mix(in srgb,var(--rc) 9%,var(--ix-buy,rgba(14,28,21,.7)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 25%,transparent)}
 .dk-price{display:flex;align-items:baseline;gap:6px}
 .dk-price b{font-weight:700;font-size:1.6rem;line-height:1;letter-spacing:-.02em;color:${CREAM};font-variant-numeric:tabular-nums}
 .dk-price span{font-size:.82rem;color:${SAGE}}
 .dk-price b.na{font-size:1rem;font-weight:600}
-.dk-ship{margin:4px 0 0;font-size:.8rem;line-height:1.35;color:rgba(255,250,234,.72);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dk-ship{margin:4px 0 0;font-size:.8rem;line-height:1.35;color:color-mix(in srgb,var(--ix-fg,#FFFAEA) 72%,transparent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dk-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:10px}
 .dk-btn{min-height:40px;padding:0 16px;font-size:.88rem;white-space:nowrap}
 .dk-copy{flex:none;min-height:40px;padding:0 4px;border:0;background:transparent;color:${SAGE};font:inherit;font-size:.84rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
@@ -204,8 +206,8 @@ ${FACE_CSS}
   transition:width .32s cubic-bezier(.2,1.3,.4,1),height .32s cubic-bezier(.2,1.3,.4,1);touch-action:none;border-bottom-right-radius:20px;overflow:hidden}
 .dk-ear.back{right:auto;bottom:auto;left:0;top:0;border-radius:20px 0 0 0}
 .dk-under,.dk-flap{position:absolute;inset:0}
-.dk-under{clip-path:polygon(100% 0,100% 100%,0 100%);background:color-mix(in srgb,var(--rc) 18%,${GROUND})}
-.dk-under i{position:absolute;right:8px;bottom:6px;font-style:normal;white-space:nowrap;font-size:9px;color:var(--rc);opacity:0;transition:opacity .2s}
+.dk-under{clip-path:polygon(100% 0,100% 100%,0 100%);background:color-mix(in srgb,var(--rc) 18%,${GRD})}
+.dk-under i{position:absolute;right:8px;bottom:6px;font-style:normal;white-space:nowrap;font-size:9px;color:${RCT};opacity:0;transition:opacity .2s}
 .dk-flap{clip-path:polygon(0 0,100% 0,0 100%);background:var(--rc);filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))}
 .dk-ico{position:absolute;left:10%;top:10%;width:44%;height:44%;color:${GROUND}}
 .dk-ico svg{width:100%;height:100%;display:block}
@@ -222,7 +224,7 @@ ${FACE_CSS}
 
 /* Deal-in: face down while stacked; the back shows a cover until it turns face up. */
 .dk-deck.dealing .dk-card.facedown .dk-back > *{opacity:0}
-.dk-deck.dealing .dk-card .dk-back{background:#152D20},${GROUND})}
+.dk-deck.dealing .dk-card .dk-back{background:${PNL}},${GRD})}
 
 .dk-index{margin-top:18px;display:flex;flex-direction:column;gap:12px}
 .dk-where{margin:0;font-size:.95rem;color:${SAGE}}
@@ -232,8 +234,8 @@ ${FACE_CSS}
 .dk-seg.soon{background:color-mix(in srgb,var(--rc) 20%,transparent)}
 .dk-seg[aria-current]{height:14px;background:var(--rc)}
 @media (hover:hover){.dk-seg:hover{height:11px}}
-.dk-keys{margin:0;font-size:.85rem;color:rgba(255,250,234,.5);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.dk-keys kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;border:1px solid rgba(255,250,234,.22);font-family:${SG};font-size:.8rem;color:${SAGE}}
+.dk-keys{margin:0;font-size:.85rem;color:color-mix(in srgb,var(--ix-fg,#FFFAEA) 50%,transparent);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dk-keys kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;border:1px solid color-mix(in srgb,var(--ix-fg,#FFFAEA) 22%,transparent);font-family:${SG};font-size:.8rem;color:${SAGE}}
 .dk-keys kbd + span{margin-right:10px}
 
 @media (max-width:760px){

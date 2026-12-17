@@ -21,11 +21,13 @@ import { OilPhoto, OilSheet } from "./IndexSheet";
 // Mockups only: no addresses or structured data. `cut` maps an oil id (or the
 // slug it shares with its other harvests) to a cut-out bottle photo.
 
-const GROUND = "#0E1C15", LEAF = "#1B4229", CREAM = "#FFFAEA", LIME = "#CDDB2D", SAGE = "#9BAA95";
+const GROUND = "#0E1C15", LEAF = "#1B4229", LIME = "#CDDB2D";
+// Theme tokens for the Index top (global.css, .ix-top); the fallbacks are the dark look.
+const CREAM = "var(--ix-fg,#FFFAEA)", SAGE = "var(--ix-mute,#9BAA95)", GRD = "var(--ix-ground,#0E1C15)", ACC = "var(--ix-acc,#CDDB2D)";
 const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
-const cr = (a: number) => `rgba(255,250,234,${a})`;
+const cr = (a: number) => `color-mix(in srgb,${CREAM} ${Math.round(a * 1000) / 10}%,transparent)`;
 const LIQUID = "#4C8A3F";
-const PANEL = "#152D20";
+const PANEL = "var(--ix-panel,#152D20)";
 const REGIONS: Record<string, string> = { EU: "Europe", UK: "United Kingdom", US: "United States" };
 const n = (v: number) => Math.round(v).toLocaleString("en-US");
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -41,7 +43,7 @@ const CSS = `
 .ix-in{animation:ix-in .32s cubic-bezier(.2,.7,.2,1) both}
 @keyframes ix-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .ix-btn{cursor:pointer;transition:background-color .2s ease-out,color .2s ease-out,border-color .2s ease-out}
-.ix-btn:focus-visible,.ix-col:focus-visible,.ix-thumb:focus-visible,.ix-tile:focus-visible,.ix-sel:focus-visible,.ix-link:focus-visible{outline:2px solid #CDDB2D;outline-offset:3px}
+.ix-btn:focus-visible,.ix-col:focus-visible,.ix-thumb:focus-visible,.ix-tile:focus-visible,.ix-sel:focus-visible,.ix-link:focus-visible{outline:2px solid var(--ix-acc,#CDDB2D);outline-offset:3px}
 .ix-col{cursor:pointer;background:none;border:none;padding:0;color:inherit}
 .ix-col .ix-bottle,.ix-tile .ix-bottle{transition:transform .25s ease-out}
 .ix-col:hover .ix-bottle,.ix-tile:hover .ix-bottle{transform:translateY(-5px)}
@@ -49,8 +51,8 @@ const CSS = `
 .ix-col:hover .ix-lvl{opacity:.85!important}
 .ix-tile{cursor:pointer;transition:border-color .2s ease-out}
 .ix-tile:hover{border-color:rgba(205,219,45,.55)}
-.ix-link{color:#CDDB2D;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.ix-link:hover{color:#FFFAEA}
+.ix-link{color:var(--ix-acc,#CDDB2D);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ix-link:hover{color:var(--ix-fg,#FFFAEA)}
 .ix-scroll{scrollbar-width:none;-webkit-overflow-scrolling:touch}.ix-scroll::-webkit-scrollbar{display:none}
 .ix-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-auto-flow:row dense;gap:28px 20px}
 .ix-card{position:relative;display:block;width:100%;height:500px;border-radius:22px;--dim:0;
@@ -64,22 +66,22 @@ const CSS = `
 @media (min-width:900px){.ix-feat{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px;align-items:start}.ix-feat .ix-photo{position:sticky;top:96px}}
 .ix-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:520px){.ix-tiles{grid-template-columns:1fr}}
-.ix-tile-s{border-radius:16px;padding:14px 14px 12px;background:rgba(255,250,234,.05);border:1px solid rgba(255,250,234,.08)}
-.ix-tname{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;line-height:1.25;color:#FFFAEA}
-.ix-frac{font-family:'Space Grotesk',sans-serif;color:#FFFAEA;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ix-frac i{font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:400;font-size:.8em;color:#9BAA95}
-.ix-meter{margin-top:10px;height:5px;border-radius:3px;background:rgba(255,250,234,.1);overflow:hidden}
+.ix-tile-s{border-radius:16px;padding:14px 14px 12px;background:color-mix(in srgb,var(--ix-fg,#FFFAEA) 5%,transparent);border:1px solid color-mix(in srgb,var(--ix-fg,#FFFAEA) 8%,transparent)}
+.ix-tname{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;line-height:1.25;color:var(--ix-fg,#FFFAEA)}
+.ix-frac{font-family:'Space Grotesk',sans-serif;color:var(--ix-fg,#FFFAEA);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ix-frac i{font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:400;font-size:.8em;color:var(--ix-mute,#9BAA95)}
+.ix-meter{margin-top:10px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ix-fg,#FFFAEA) 10%,transparent);overflow:hidden}
 .ix-meter span{display:block;height:100%;border-radius:3px;background:#CDDB2D}
 .ix-cells{margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
 .ix-cell{min-width:0}
-.ix-cell dt{font-family:'Space Grotesk',sans-serif;font-size:.78rem;line-height:1.2;color:#9BAA95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ix-cell dd{margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;line-height:1.2;color:#FFFAEA;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ix-cell dd i{font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:400;font-size:.8em;color:#9BAA95}
+.ix-cell dt{font-family:'Space Grotesk',sans-serif;font-size:.78rem;line-height:1.2;color:var(--ix-mute,#9BAA95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ix-cell dd{margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;line-height:1.2;color:var(--ix-fg,#FFFAEA);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ix-cell dd i{font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:400;font-size:.8em;color:var(--ix-mute,#9BAA95)}
 .ix-cell[title]{cursor:help}
-.ix-tnote{font-family:'Space Grotesk',sans-serif;font-size:.82rem;line-height:1.35;color:#9BAA95}
-.ix-lines{display:grid;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:#FFFAEA}
+.ix-tnote{font-family:'Space Grotesk',sans-serif;font-size:.82rem;line-height:1.35;color:var(--ix-mute,#9BAA95)}
+.ix-lines{display:grid;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:var(--ix-fg,#FFFAEA)}
 .ix-lines p{display:grid;grid-template-columns:6.2rem minmax(0,1fr);column-gap:8px}
-.ix-lines p > span:first-child{color:#9BAA95}
+.ix-lines p > span:first-child{color:var(--ix-mute,#9BAA95)}
 .ix-duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a b" "m m";column-gap:16px;row-gap:32px;align-items:start}
 .ix-da{grid-area:a}.ix-db{grid-area:b}.ix-dm{grid-area:m}
 @media (min-width:1024px){.ix-duel{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"a m b";column-gap:40px}}
@@ -164,7 +166,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
 
   const label: React.CSSProperties = { fontFamily: SG, fontSize: ".92rem", lineHeight: 1.4, color: SAGE };
   const body: React.CSSProperties = { fontFamily: SG, fontSize: "1rem", lineHeight: 1.5, color: CREAM };
-  const btn = (on: boolean): React.CSSProperties => ({ fontFamily: SG, fontSize: "1rem", fontWeight: 500, minHeight: 44, padding: "0 1.15rem", borderRadius: 999, border: `1px solid ${on ? CREAM : cr(0.22)}`, background: on ? CREAM : "transparent", color: on ? GROUND : CREAM, whiteSpace: "nowrap", flexShrink: 0 });
+  const btn = (on: boolean): React.CSSProperties => ({ fontFamily: SG, fontSize: "1rem", fontWeight: 500, minHeight: 44, padding: "0 1.15rem", borderRadius: 999, border: `1px solid ${on ? CREAM : cr(0.22)}`, background: on ? CREAM : "transparent", color: on ? GRD : CREAM, whiteSpace: "nowrap", flexShrink: 0 });
   const seg = (on: boolean): React.CSSProperties => ({ ...btn(on), minHeight: 40, border: "1px solid transparent", background: on ? LIME : "transparent", color: on ? GROUND : CREAM, fontWeight: on ? 600 : 500 });
   const round: React.CSSProperties = { ...btn(false), width: 48, padding: 0, fontSize: "1.5rem", lineHeight: 1 };
   const Name = (q: BoardOil, size: string) => (
@@ -209,7 +211,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
           </p>
         </div> : (
           // Harvests as one segmented control, so they read apart from the view pills on the right.
-          <div className="ix-scroll inline-flex gap-1 overflow-x-auto max-w-full" role="group" aria-label="Harvest" style={{ padding: 4, borderRadius: 999, border: `1px solid ${cr(0.22)}`, background: "rgba(16,34,27,.55)" }}>
+          <div className="ix-scroll inline-flex gap-1 overflow-x-auto max-w-full" role="group" aria-label="Harvest" style={{ padding: 4, borderRadius: 999, border: `1px solid ${cr(0.22)}`, background: "var(--ix-chip,rgba(16,34,27,.55))" }}>
             {harvests.map((h) => {
               const n = oils.filter((o) => o.harvest === h && o.total).length;
               const inner = <>Harvest {h}<span style={{ fontSize: ".85rem", fontWeight: 400, opacity: 0.6, marginLeft: 8 }}>{n === 1 ? "1 oil" : `${n} oils`}</span></>;
@@ -249,7 +251,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
                     return (
                       <button key={q.id} type="button" data-i={i} role="option" aria-selected={on} tabIndex={on ? 0 : -1} className="ix-col relative flex-1 h-full" style={{ minWidth: 88 }} onClick={() => setSel(i)} aria-label={`${q.brand} ${q.oil}, ${q.score ? `score ${q.score.display}` : "no score"}, ${T(q)} mg/kg`}>
                         <div className="absolute" style={{ left: "14%", right: "14%", top: 0, bottom: 0 }}>{pct > 0 && Level(q, { delay: j * 45, dim: !on, radius: 14, pct })}</div>
-                        <span className="absolute left-0 right-0 text-center" style={{ bottom: `max(calc(${pct}% + 8px), calc(clamp(128px,16vw,184px) + 14px))`, zIndex: 1, fontFamily: order === "score" ? SG : UDC, fontWeight: on ? 700 : order === "score" ? 500 : 300, fontSize: order === "score" && !q.score ? ".9rem" : on ? "1.45rem" : "1.1rem", letterSpacing: "-.02em", color: on ? LIME : CREAM, fontVariantNumeric: "tabular-nums", transition: "color .2s ease-out" }}>{lineTop(q)}</span>
+                        <span className="absolute left-0 right-0 text-center" style={{ bottom: `max(calc(${pct}% + 8px), calc(clamp(128px,16vw,184px) + 14px))`, zIndex: 1, fontFamily: order === "score" ? SG : UDC, fontWeight: on ? 700 : order === "score" ? 500 : 300, fontSize: order === "score" && !q.score ? ".9rem" : on ? "1.45rem" : "1.1rem", letterSpacing: "-.02em", color: on ? ACC : CREAM, fontVariantNumeric: "tabular-nums", transition: "color .2s ease-out" }}>{lineTop(q)}</span>
                         <span className="absolute left-0 right-0 bottom-0 flex justify-center" style={{ paddingBottom: 6 }}>{Bottle(q, "clamp(128px,16vw,184px)")}</span>
                       </button>
                     );
@@ -352,7 +354,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
               <div key={q.id} className="ix-in">{Box(q, i, "clamp(300px,40vw,460px)")}</div>
               <label className="block mt-4">
                 <span className="sr-only">Oil on the {side}</span>
-                <select className="ix-sel w-full" value={i} onChange={(e) => set(Number(e.target.value))} style={{ fontFamily: SG, fontSize: ".95rem", fontWeight: 500, minHeight: 44, color: GROUND, background: CREAM, border: "none", borderRadius: 999, padding: "0 .9rem", cursor: "pointer", textOverflow: "ellipsis" }}>
+                <select className="ix-sel w-full" value={i} onChange={(e) => set(Number(e.target.value))} style={{ fontFamily: SG, fontSize: ".95rem", fontWeight: 500, minHeight: 44, color: GRD, background: CREAM, border: "none", borderRadius: 999, padding: "0 .9rem", cursor: "pointer", textOverflow: "ellipsis" }}>
                   {list.map((x, j) => <option key={x.id} value={j}>{x.rank ? `${x.rank}. ` : ""}{x.brand} {x.oil}</option>)}
                 </select>
               </label>
@@ -373,7 +375,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
                   const aw = both && (r.low ? r.av! < r.bv! : r.av! > r.bv!);
                   const bw = both && !aw;
                   const cell = (v: string, win: boolean, align: "right" | "left") => (
-                    <span style={{ textAlign: align, fontFamily: UDC, fontWeight: win ? 700 : 300, fontSize: "clamp(1.4rem,2.6vw,2.2rem)", letterSpacing: "-.03em", lineHeight: 1, color: win ? LIME : CREAM, fontVariantNumeric: "tabular-nums" }}>{v}</span>
+                    <span style={{ textAlign: align, fontFamily: UDC, fontWeight: win ? 700 : 300, fontSize: "clamp(1.4rem,2.6vw,2.2rem)", letterSpacing: "-.03em", lineHeight: 1, color: win ? ACC : CREAM, fontVariantNumeric: "tabular-nums" }}>{v}</span>
                   );
                   return (
                     <div key={r.k} className="py-4" style={{ borderTop: `1px solid ${cr(0.14)}` }}>

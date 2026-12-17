@@ -435,6 +435,21 @@ All colors MUST be HSL.
   --tw-prose-th-borders: rgba(255, 250, 234, 0.2); --tw-prose-td-borders: rgba(255, 250, 234, 0.1);
 }
 :root[data-theme="dark"]:has(.theme-scope):not(:has(.theme-off, .pdp-theme)) { color-scheme: dark; }
+/* Polyphenol Index top (header, score bar, gallery, lineup, head to head, oil sheets).
+   Light: cream ground, white cards, ink text, greens for accents (lime stays a fill).
+   Dark: the original look, a near-black green ground with cream text and lime accents.
+   The components fall back to the dark values when no .ix-top is around them. */
+.ix-top {
+  --ix-ground: #FFFAEA; --ix-fg: #0E1C15; --ix-mute: #5C6E45; --ix-panel: #FFFFFF; --ix-acc: #3B6D11;
+  --ix-rct: #1B4229; --ix-chip: rgba(14, 28, 21, 0.04); --ix-buy: #F3EFD9; --ix-bar: #1B4229; --ix-hover: #B3E58C;
+  --ix-shadow: 0 14px 34px rgba(14, 28, 21, 0.1); --ix-inset: inset 0 0 0 0 transparent;
+}
+:root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .ix-top {
+  --ix-ground: #0E1C15; --ix-fg: #FFFAEA; --ix-mute: #9BAA95; --ix-panel: #152D20; --ix-acc: #CDDB2D;
+  --ix-rct: var(--rc); --ix-chip: rgba(16, 34, 27, 0.55); --ix-buy: rgba(14, 28, 21, 0.7); --ix-bar: #CDDB2D; --ix-hover: #FFFAEA;
+  --ix-shadow: 0 24px 48px rgba(0, 0, 0, 0.45); --ix-inset: inset 0 0 0 6px rgba(14, 28, 21, 0.35);
+}
+
 :root[data-theme="dark"]:has(.theme-scope):not(:has(.theme-off, .pdp-theme)) body { background-color: #0f2417 !important; }
 /* Prose sets its own colour variables on .prose: re-point them there too. */
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .prose { --tw-prose-body: #F2EEDD; --tw-prose-headings: #FFFAEA; --tw-prose-links: #FFFAEA; --tw-prose-bold: #FFFAEA; --tw-prose-counters: #c3c5b5; --tw-prose-bullets: #c3c5b5; --tw-prose-hr: rgba(255, 250, 234, 0.15); --tw-prose-quotes: #FFFAEA; --tw-prose-captions: #c3c5b5; --tw-prose-code: #FFFAEA; --tw-prose-th-borders: rgba(255, 250, 234, 0.2); --tw-prose-td-borders: rgba(255, 250, 234, 0.1); }

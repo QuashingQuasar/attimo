@@ -8,9 +8,11 @@ import { bottleField } from "@/lib/indexBottleFields";
 // price and shipping). The Index board and the certificate pages both render
 // these, so one oil reads the same wherever it appears.
 
-const LEAF = "#1B4229", CREAM = "#FFFAEA", LIME = "#CDDB2D", SAGE = "#9BAA95";
+const LEAF = "#1B4229", LIME = "#CDDB2D";
+// Theme tokens for the Index top (global.css, .ix-top); the fallbacks are the dark look.
+const CREAM = "var(--ix-fg,#FFFAEA)", SAGE = "var(--ix-mute,#9BAA95)", GRD = "var(--ix-ground,#0E1C15)", ACC = "var(--ix-acc,#CDDB2D)";
 const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
-const cr = (a: number) => `rgba(255,250,234,${a})`;
+const cr = (a: number) => `color-mix(in srgb,${CREAM} ${Math.round(a * 1000) / 10}%,transparent)`;
 const REGIONS: Record<string, string> = { EU: "Europe", UK: "United Kingdom", US: "United States" };
 const n = (v: number) => Math.round(v).toLocaleString("en-US");
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -22,29 +24,29 @@ const eur = (v: number) => (Math.abs(v - Math.round(v)) < 0.005 ? `€${Math.rou
 
 /** Styles the sheet and photo need; the board adds its own on top. */
 export const SHEET_CSS = `
-.ix-link{color:#CDDB2D;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.ix-link:hover{color:#FFFAEA}
-.ix-link:focus-visible{outline:2px solid #CDDB2D;outline-offset:3px}
+.ix-link{color:var(--ix-acc,#CDDB2D);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ix-link:hover{color:var(--ix-fg,#FFFAEA)}
+.ix-link:focus-visible{outline:2px solid var(--ix-acc,#CDDB2D);outline-offset:3px}
 .ix-feat{display:grid;grid-template-columns:1fr;gap:24px}
 @media (min-width:900px){.ix-feat{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px;align-items:start}.ix-feat .ix-photo{position:sticky;top:96px}}
 .ix-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:520px){.ix-tiles{grid-template-columns:1fr}}
-.ix-tile-s{border-radius:16px;padding:14px 14px 12px;background:rgba(255,250,234,.05);border:1px solid rgba(255,250,234,.08)}
-.ix-tname{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;line-height:1.25;color:#FFFAEA}
-.ix-frac{font-family:'Space Grotesk',sans-serif;color:#FFFAEA;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ix-frac i{font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:400;font-size:.8em;color:#9BAA95}
-.ix-meter{margin-top:10px;height:5px;border-radius:3px;background:rgba(255,250,234,.1);overflow:hidden}
+.ix-tile-s{border-radius:16px;padding:14px 14px 12px;background:color-mix(in srgb,var(--ix-fg,#FFFAEA) 5%,transparent);border:1px solid color-mix(in srgb,var(--ix-fg,#FFFAEA) 8%,transparent)}
+.ix-tname{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;line-height:1.25;color:var(--ix-fg,#FFFAEA)}
+.ix-frac{font-family:'Space Grotesk',sans-serif;color:var(--ix-fg,#FFFAEA);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ix-frac i{font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:400;font-size:.8em;color:var(--ix-mute,#9BAA95)}
+.ix-meter{margin-top:10px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ix-fg,#FFFAEA) 10%,transparent);overflow:hidden}
 .ix-meter span{display:block;height:100%;border-radius:3px;background:#CDDB2D}
 .ix-cells{margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
 .ix-cell{min-width:0}
-.ix-cell dt{font-family:'Space Grotesk',sans-serif;font-size:.78rem;line-height:1.2;color:#9BAA95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ix-cell dd{margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;line-height:1.2;color:#FFFAEA;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ix-cell dd i{font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:400;font-size:.8em;color:#9BAA95}
+.ix-cell dt{font-family:'Space Grotesk',sans-serif;font-size:.78rem;line-height:1.2;color:var(--ix-mute,#9BAA95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ix-cell dd{margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;line-height:1.2;color:var(--ix-fg,#FFFAEA);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ix-cell dd i{font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:400;font-size:.8em;color:var(--ix-mute,#9BAA95)}
 .ix-cell[title]{cursor:help}
-.ix-tnote{font-family:'Space Grotesk',sans-serif;font-size:.82rem;line-height:1.35;color:#9BAA95}
-.ix-lines{display:grid;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:#FFFAEA}
+.ix-tnote{font-family:'Space Grotesk',sans-serif;font-size:.82rem;line-height:1.35;color:var(--ix-mute,#9BAA95)}
+.ix-lines{display:grid;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;line-height:1.45;color:var(--ix-fg,#FFFAEA)}
 .ix-lines p{display:grid;grid-template-columns:6.2rem minmax(0,1fr);column-gap:8px}
-.ix-lines p > span:first-child{color:#9BAA95}
+.ix-lines p > span:first-child{color:var(--ix-mute,#9BAA95)}
 .dk-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 `;
 
@@ -150,7 +152,7 @@ export function OilSheet({ q, actions, rank = null }: { q: BoardOil; actions?: R
       <div className="mt-6 flex flex-wrap items-end gap-x-10 gap-y-5">
         <div>
           <p style={label}>Total polyphenols, mg/kg</p>
-          <p className="mt-1">{Big(T(q), "clamp(3rem,5.4vw,4.6rem)", LIME)}</p>
+          <p className="mt-1">{Big(T(q), "clamp(3rem,5.4vw,4.6rem)", ACC)}</p>
         </div>
         <div>
           <p style={label}>Oleocanthal, mg/kg</p>
@@ -169,7 +171,7 @@ export function OilSheet({ q, actions, rank = null }: { q: BoardOil; actions?: R
 
       <div className="mt-6 pt-6 flex items-end gap-3" style={{ borderTop: `1px solid ${cr(0.14)}` }}>
         {s
-          ? <><p style={{ fontFamily: SG, fontWeight: 700, fontSize: "clamp(2.6rem,4vw,3.4rem)", lineHeight: 0.9, letterSpacing: "-.04em", color: LIME, fontVariantNumeric: "tabular-nums" }}>{s.display}<span style={{ fontWeight: 400, fontSize: ".4em", letterSpacing: 0, color: SAGE }}>/100</span></p><p style={{ ...label, paddingBottom: 2 }}>Index score{rank ? ` · ${rank}` : ""}</p></>
+          ? <><p style={{ fontFamily: SG, fontWeight: 700, fontSize: "clamp(2.6rem,4vw,3.4rem)", lineHeight: 0.9, letterSpacing: "-.04em", color: ACC, fontVariantNumeric: "tabular-nums" }}>{s.display}<span style={{ fontWeight: 400, fontSize: ".4em", letterSpacing: 0, color: SAGE }}>/100</span></p><p style={{ ...label, paddingBottom: 2 }}>Index score{rank ? ` · ${rank}` : ""}</p></>
           : <p style={{ ...label, fontSize: "1rem" }}>No Index score: no lab report is public for this oil and harvest.</p>}
       </div>
 
