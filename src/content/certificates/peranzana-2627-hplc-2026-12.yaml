@@ -1,0 +1,129 @@
+# Transcribed from public/lab/Peranzana2026.pdf (Chemiservice advance test
+# report 2635847, 23 pages, issued 10 December 2026). Every value as printed;
+# nothing estimated. Chemistry on page 1, health-claim note on page 21.
+id: peranzana-2627-hplc-2026-12
+oil: peranzana
+# No Peranzana product page yet: the buy link goes to /new-harvest until launch.
+product_url: /new-harvest
+cultivar: Peranzana
+origin: Puglia, Italy
+organic: true
+producer: null
+commissioned_by: null
+harvest: "26/27"
+
+certificate:
+  lab_name: Chemiservice S.r.l.
+  lab_city: Monopoli
+  lab_country: Italy
+  accreditation_body: null
+  accreditation_number: null
+  iso_17025: true
+  recognitions:
+    - "Operating according to UNI CEI EN ISO/IEC 17025"
+    - "Laboratory recognised by the International Olive Council for the physico-chemical analysis of olive oils and olive-pomace oils, Type A: advanced testing (01/12/2025 – 30/11/2026)"
+    - "Registered in the Regione Puglia list of self-control laboratories, registration no. 10P"
+    - "AOCS Approved Chemist 2025–2026"
+    - "FOSFA International analyst member"
+  report_type: Advance test report (Anticipo del rapporto di prova)
+  report_number: "2635847"
+  lab_reference: null
+  sample_reference: null
+  sample_description: Olio Extra Vergine di Oliva Fruttato Medio 100% Italiano Monocultivar Peranzana Bio (information supplied by the client)
+  sample_volume_ml: 500
+  sample_date: null
+  sample_received_date: "2026-12-01"
+  tests_started_date: "2026-12-01"
+  tests_completed_date: "2026-12-09"
+  report_date: "2026-12-10"
+  signed_by: null
+  pdf: /lab/Peranzana2026.pdf
+  thumbnail: /lab/thumbs/Peranzana2026.png
+
+method:
+  name: HPLC
+  reference: COI/T.20/Doc. No 29/Rev. 2 2022 (Method 2)
+  applies_to: [total, hydroxytyrosol, tyrosol, oleocanthal, oleacein, other]
+secondary_method: null
+
+phenolics:
+  unit: mg/kg
+  total: 598
+  total_uncertainty: 120
+  total_expressed_as: tyrosol
+  total_loq: 10
+  oleocanthal: 58
+  oleacein: 128
+  hydroxytyrosol: 19
+  tyrosol: 12
+  # Page 21: "the phenolic compounds considered for the olive oil polyphenol
+  # health claim" = 319 mg/kg, 6.4 mg per 20 g.
+  hydroxytyrosol_and_derivatives: 319
+  other:
+    - name: Pinoresinol
+      abbreviation: null
+      value: 151
+      loq: 3
+    - name: Oleuropein aglycone
+      abbreviation: 3,4-DHPEA-EA
+      value: 78
+      loq: 3
+    - name: 1-Acetoxypinoresinol
+      abbreviation: null
+      value: 41
+      loq: 3
+    - name: Cinnamic acid
+      abbreviation: null
+      value: 30
+      loq: 3
+    - name: p-Coumaric acid
+      abbreviation: null
+      value: 29
+      loq: 3
+    - name: Hydroxytyrosol acetate
+      abbreviation: null
+      value: 18
+      loq: 3
+    - name: Vanillin
+      abbreviation: null
+      value: 12
+      loq: 3
+    - name: Vanillic acid
+      abbreviation: null
+      value: 10
+      loq: 3
+    - name: Ligstroside aglycone
+      abbreviation: p-HPEA-EA
+      value: 6.7
+      loq: 3
+    - name: Ferulic acid
+      abbreviation: null
+      value: "<3"
+      loq: 3
+    - name: Luteolin
+      abbreviation: null
+      value: "<3"
+      loq: 3
+    - name: Apigenin
+      abbreviation: null
+      value: "<3"
+      loq: 3
+
+quality:
+  free_acidity: { value: 0.26, uncertainty: 0.03 }
+  peroxide_value: { value: 4.9, uncertainty: 0.8 }
+  k232: { value: 1.86, uncertainty: 0.16 }
+  k268_or_k270: { value: 0.142, uncertainty: 0.009 }
+  k_wavelength: K268
+  delta_k: { value: -0.0045, uncertainty: 0.001 }
+  limits_reference_printed: Regolamento delegato (UE) 2022/2104, Allegato I
+
+supersedes: null
+notes: >-
+  All phenolic compounds, oleocanthal (DDLA, p-HPEA-EDA) and oleacein (DDOA,
+  3,4-DHPEA-EDA) included, by COI/T.20/Doc. No 29 (Method 2). The report also
+  gives total polyphenols as tyrosol and hydroxytyrosol of 5.94 mg per 20 g by
+  UNI 11702:2018, and states 319 mg/kg (6.4 mg per 20 g) of the phenolic
+  compounds that count for the EU olive oil polyphenol health claim. Pages 1
+  to 21 carry a multi-residue pesticide screen (UNI EN 15662:2018) in which
+  every listed residue is below its 0.010 mg/kg quantification limit.

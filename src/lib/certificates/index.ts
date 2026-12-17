@@ -28,11 +28,12 @@ export const RENDER_PRODUCER = false;
 // "hydroxytyrosol and derivatives" figure, never with a total.
 export const EFSA_THRESHOLD_MG_KG = 250;
 
-export const OIL_ORDER: Oil[] = ["coratina", "nocellara", "picual"];
+export const OIL_ORDER: Oil[] = ["coratina", "peranzana", "nocellara", "picual"];
 export const OIL_NAMES: Record<Oil, string> = {
   coratina: "Coratina",
   nocellara: "Nocellara",
   picual: "Picual",
+  peranzana: "Peranzana",
 };
 
 export const SITE = "https://attimo-oil.com";

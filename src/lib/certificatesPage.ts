@@ -173,7 +173,7 @@ export async function buildOilPage(oil: Oil, lang: CertLang) {
  * it before the lab results land. Drop the entry once its YAML exists.
  */
 export interface PendingOil { slug: string; name: string; harvest: string }
-export const PENDING_OILS: PendingOil[] = [{ slug: "peranzana", name: "Peranzana", harvest: "26/27" }];
+export const PENDING_OILS: PendingOil[] = [];
 
 export async function getPendingOils(): Promise<PendingOil[]> {
   const have = new Set<string>((await getCertificates()).map((c) => c.oil));

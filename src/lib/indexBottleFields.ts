@@ -12,6 +12,7 @@ export const BOTTLE_FIELD_DEFAULT = "#D3CFC4";
 export const BOTTLE_FIELDS: Record<string, string> = {
   "attimo-coratina": OIL_COLOURS.coratina.field, // dark green label, bright green print
   "attimo-coratina-2627": OIL_COLOURS.coratina.field,
+  "attimo-peranzana-2627": OIL_COLOURS.peranzana.field,
   "blueprint-snake-oil": "#D2CCC0", // black and white label: warm stone
   "deliba-ottobratico": "#E0D2A8", // cream and gold print
   "kyoord-high-phenolic": "#E2CBAE", // white bottle, wooden cap

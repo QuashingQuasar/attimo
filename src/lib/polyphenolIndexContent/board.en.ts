@@ -188,6 +188,7 @@ export const board = {
   },
   entryNotes: {
     "attimo-coratina-2627": "Our own oil. Measured by IOC Method 2, so its figures appear as the lab printed them.",
+    "attimo-peranzana-2627": "Our own oil, new this harvest. Measured by IOC Method 2, so its figures appear as the lab printed them.",
     "attimo-coratina": "Our own oil. The figures we published for this harvest, 471 oleocanthal and 336 oleacein, came from the lab's internal method. The same report gives 190 and 151 by IOC Method 1, and the index ranks it on those.",
     "olvlimits-green-machine-2627": "A Dutch brand bottling early-harvest Puglian Coratina. The certificate reads 1,733 in total by NMR, with the two compounds at about a sixth of it.",
     "laconiko-zoi-2627": "Greek Kalamon with the highest oleocanthal on record in this index, 1,147 mg/kg on the 2026/27 certificate. US-sold and regularly sold out.",

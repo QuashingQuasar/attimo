@@ -23,6 +23,7 @@ const SCRIPT: Record<Oil, string> = {
   coratina: "d'Italia · Puglia",
   nocellara: "di Sicilia",
   picual: "de España · Jaén",
+  peranzana: "d'Italia · Puglia",
 };
 
 /**

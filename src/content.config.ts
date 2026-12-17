@@ -20,7 +20,7 @@ const certificates = defineCollection({
   loader: glob({ pattern: "*.yaml", base: "./src/content/certificates" }),
   schema: z.object({
     id: z.string(),
-    oil: z.enum(["coratina", "nocellara", "picual"]),
+    oil: z.enum(["coratina", "nocellara", "picual", "peranzana"]),
     product_url: z.string(),
     cultivar: z.string(),
     origin: z.string(),
