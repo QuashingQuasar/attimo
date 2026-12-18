@@ -96,6 +96,9 @@ export function oilThemeCss(look: ProductLook): string {
     `${D} .pdp-theme .product-hero input[type="email"]:focus{border-color:#FFFFFF!important}`,
     // Stock badges: the red and green lightened on a dark page.
     `${D} .pdp-theme .text-red-600{color:#F87171!important}${D} .pdp-theme .text-green-700,${D} .pdp-theme .text-green-600{color:#86EFAC!important}`,
+    // Lab sheet band meta (lab · date): in dark the band is the field over the surface, a mid tone
+    // where 80% cream drops under 4.5:1 for light fields (Picual, Nocellara); full cream there.
+    `${D} .pdp-theme .lab-band-meta{color:var(--text)!important}`,
     // Cart drawer: portalled outside .pdp-theme, so in dark its Tailwind colours (titles, prices,
     // count line, quantity buttons) still pointed at the light greens on the dark drawer. Give it the
     // page's dark tones; chartreuse chips and the checkout button keep the oil's ink as in light.
