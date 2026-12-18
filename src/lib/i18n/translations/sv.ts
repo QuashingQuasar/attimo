@@ -149,7 +149,7 @@ export const sv: Dict = {
     steps: [
       { label: "Pressning", when: "mitten av oktober" },
       { label: "Labbanalys", when: "mitten av november" },
-      { label: "Buteljering", when: "början av december" },
+      { label: "Buteljering", when: "mitten av december" },
       { label: "Beställningar öppnar", when: "slutet av december" },
       { label: "Leverans", when: "början av januari" },
     ],

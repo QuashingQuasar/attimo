@@ -149,7 +149,7 @@ export const nl: Dict = {
     steps: [
       { label: "Persen", when: "half oktober" },
       { label: "Labanalyse", when: "half november" },
-      { label: "Bottelen", when: "begin december" },
+      { label: "Bottelen", when: "half december" },
       { label: "Bestellingen open", when: "eind december" },
       { label: "Verzending", when: "begin januari" },
     ],
