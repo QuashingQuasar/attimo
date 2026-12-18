@@ -132,17 +132,31 @@ export const useCartStore = create<CartStore>()(
       // spinning checkout button that never recovered.
       partialize: (state) => ({ items: state.items, cartId: state.cartId }),
       // Carts saved before the partialize above still carry isLoading and
-      // checkoutUrl; never take those from storage.
+      // checkoutUrl; never take those from storage. Keeping this tab's own
+      // values also matters for the cross-tab rehydrate below, which must not
+      // reset a checkout that is in flight here.
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<CartStore>;
         return {
           ...current,
           items: p.items === undefined ? current.items : sanitizeItems(p.items),
           cartId: p.cartId ?? current.cartId,
-          isLoading: false,
-          checkoutUrl: null,
+          isLoading: current.isLoading,
+          checkoutUrl: current.checkoutUrl,
         };
       },
     }
   )
 );
+
+// Keep open tabs on one cart. Each tab holds the cart in memory and writes the
+// whole thing back on every change, so adding a product in a second tab
+// overwrote (and lost) what the first tab had added. Reload from storage
+// whenever another tab writes it.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'shopify-cart' && e.storageArea === window.localStorage) {
+      void useCartStore.persist.rehydrate();
+    }
+  });
+}
