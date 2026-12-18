@@ -23,7 +23,7 @@ import { getProductContent, resolveShopifyHandle } from "@/lib/productContent";
 import { QuantitySelector, getVolumeDiscountPercent } from "@/components/QuantitySelector";
 import { PurchaseOptions } from "@/components/PurchaseOptions";
 import { FormatSelector, type ProductFormat } from "@/components/FormatSelector";
-import { buildCoratina3LProduct, CORATINA_3L_VARIANT_ID, CORATINA_3L_IMAGE, CORATINA_3L_IMAGES, CORATINA_3L_HANDLE, CORATINA_3L_BOTTLE_EQUIVALENT } from "@/lib/coratina3L";
+import { buildCoratina3LProduct, CORATINA_3L_VARIANT_ID, CORATINA_3L_IMAGE, CORATINA_3L_THUMB, CORATINA_3L_IMAGES, CORATINA_3L_HANDLE, CORATINA_3L_BOTTLE_EQUIVALENT } from "@/lib/coratina3L";
 import { NotifyMeForm } from "@/components/NotifyMeForm";
 import { StickyBuyBar } from "@/components/product/StickyBuyBar";
 import { PRODUCT_LOOKS, pagePalette, type ProductLook } from "@/lib/oilColours";
@@ -543,7 +543,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
       bottlePrice={ONE_TIME_PRICE}
       boxPrice={boxPrice}
       bottleImage={sizedImage(productImages[0]?.node?.url, 240)}
-      boxImage={CORATINA_3L_IMAGE}
+      boxImage={CORATINA_3L_THUMB}
       bottleInStock={isInStock}
       boxInStock={boxInStock}
       locale={locale} />

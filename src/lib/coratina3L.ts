@@ -20,6 +20,10 @@ export const CORATINA_3L_HANDLE =
 // NOTE: extension is uppercase .JPG to match the files in public/ exactly —
 // Vercel/Linux is case-sensitive, so "/box-coratina-3l.jpg" would 404.
 export const CORATINA_3L_IMAGE = "/box-coratina-3l.JPG";
+// Same packshot at 168px wide (3x the 56px format-picker tile), so the PDP
+// format picker does not download the full 770 KB JPG for a thumbnail.
+// Regenerate from CORATINA_3L_IMAGE if that file changes.
+export const CORATINA_3L_THUMB = "/box-coratina-3l-thumb.webp";
 
 // Full gallery for the box: packshot first, lifestyle/table shot second. Used
 // for the main PDP image + thumbnails when the box format is selected. Mirror
