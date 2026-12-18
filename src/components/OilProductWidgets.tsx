@@ -342,6 +342,8 @@ export const OilProductWidgets = ({
                   return (
                     <img
                       src={showBox ? CORATINA_3L_IMAGE : oil.image}
+                      loading="lazy"
+                      decoding="async"
                       alt={showBox ? `${oil.name} 3L bag-in-box` : `${oil.name} olive oil bottle`}
                       // Both fill the tile with object-cover; the box gets a
                       // lighter zoom than the bottle so the whole box stays in

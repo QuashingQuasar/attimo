@@ -159,6 +159,8 @@ export const Panels = ({ locale }: { locale: Locale }) => {
                 {o.isNew && <NewNote ink={ink} text={u.new} />}
                 <img
                   src={o.image}
+                  loading="lazy"
+                  decoding="async"
                   alt={`ATTIMO ${o.name} 26/27`}
                   style={{ height: "var(--bh)", width: "var(--bw)", display: "block", filter: "drop-shadow(0 20px 22px rgba(16,34,27,.24))" }}
                 />

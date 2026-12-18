@@ -202,6 +202,8 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_
 
                 <img
                 src={oil.image}
+                loading="lazy"
+                decoding="async"
                 alt={`${oil.name} olive oil bottle`}
                 className="w-full h-full object-cover relative z-[2] transition-transform duration-700 scale-[1.25] group-hover:scale-[1.28]"
                 style={soldOut ? SOLD_OUT_IMAGE_STYLE : undefined} />
