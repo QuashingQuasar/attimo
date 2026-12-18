@@ -22,6 +22,13 @@ export default defineConfig({
     "/products/attimo-early-harvest-25-italian-duo": "/product/duo",
     "/products/attimo-early-harvest-25-full-collection": "/product/trio",
     "/products/[handle]": "/merch/[handle]",
+    // Earlier slugs Google still shows in Search Console (404 on the live site,
+    // 2026-12-18). Each goes to the post that replaced it.
+    "/blog/how-much-olive-oil-per-day-bryan-johnson-takes-15-of-his-calories": "/blog/how-much-olive-oil-per-day",
+    "/blog/how-to-read-an-olive-oil-lab-report-coa-explained": "/blog/how-to-read-olive-oil-lab-analysis",
+    "/blog/is-bryan-johnson-s-olive-oil-worth-the-price-an-evidence-based-review-for-europeans": "/blog/bryan-johnson-olive-oil",
+    "/de/blog/bryan-johnsons-olivenoel": "/de/blog/bryan-johnson-olivenoel",
+    "/nl/products/coratina": "/nl/product/coratina",
   },
   integrations: [
     react(),
