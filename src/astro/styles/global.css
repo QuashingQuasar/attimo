@@ -461,6 +461,7 @@ All colors MUST be HSL.
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .bg-white,
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) [class*="bg-white/"],
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .bg-cream { background-color: var(--surface) !important; }
+:root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .attimo-toast { background-color: var(--surface) !important; border-color: rgba(255, 250, 234, 0.25) !important; }
 /* A light island inside a dark page (a coloured card, or anything painted inline in a light
    brand colour): its tokens go back to the light values, so its text stays green. */
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .theme-light,
