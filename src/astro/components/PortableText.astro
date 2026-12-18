@@ -3,6 +3,15 @@ import { toHTML, type PortableTextOptions } from "@portabletext/to-html";
 import { urlFor } from "@/lib/sanity";
 import { blockText, createIdAllocator } from "@/lib/headingIds";
 import { DARK_FIGURES } from "@/lib/darkFigures";
+import fs from "node:fs";
+import path from "node:path";
+
+// Dark figures: a lossless WebP next to the PNG is ~25% smaller with identical
+// pixels. Use it when present (checked at build time), else the PNG.
+const darkFigureSrc = (ref: string) =>
+  fs.existsSync(path.join(process.cwd(), "public/figures/dark", `${ref}.webp`))
+    ? `/figures/dark/${ref}.webp`
+    : `/figures/dark/${ref}.png`;
 
 interface Props {
   value: any[];
@@ -29,7 +38,7 @@ const components: PortableTextOptions["components"] = {
       // Charts with a dark version swap with the theme; the hidden one is lazy, so it never loads.
       const ref = value.asset._ref as string | undefined;
       if (ref && DARK_FIGURES.has(ref)) {
-        return `<div class="my-8 rounded-xl overflow-hidden"><img src="${src}" alt="${alt}" class="fig-light w-full h-auto" loading="lazy" /><img src="/figures/dark/${ref}.png" alt="${alt}" class="fig-dark w-full h-auto" loading="lazy" /></div>`;
+        return `<div class="my-8 rounded-xl overflow-hidden"><img src="${src}" alt="${alt}" class="fig-light w-full h-auto" loading="lazy" /><img src="${darkFigureSrc(ref)}" alt="${alt}" class="fig-dark w-full h-auto" loading="lazy" /></div>`;
       }
       return `<div class="my-8 rounded-xl overflow-hidden"><img src="${src}" alt="${alt}" class="w-full h-auto" loading="lazy" /></div>`;
     },
