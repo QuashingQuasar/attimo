@@ -97,6 +97,24 @@ export const useCartStore = create<CartStore>()(
     }),
     {
       name: 'shopify-cart',
+      // Persist the cart contents only. isLoading and checkoutUrl describe one
+      // checkout attempt in one tab: persisting them meant a tab closed (or
+      // killed by the phone) while cartCreate was in flight left
+      // isLoading:true in storage, and every later visit showed a disabled,
+      // spinning checkout button that never recovered.
+      partialize: (state) => ({ items: state.items, cartId: state.cartId }),
+      // Carts saved before the partialize above still carry isLoading and
+      // checkoutUrl; never take those from storage.
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<CartStore>;
+        return {
+          ...current,
+          items: p.items ?? current.items,
+          cartId: p.cartId ?? current.cartId,
+          isLoading: false,
+          checkoutUrl: null,
+        };
+      },
     }
   )
 );
