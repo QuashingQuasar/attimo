@@ -94,6 +94,11 @@ export function oilThemeCss(look: ProductLook): string {
     `${D} .pdp-theme .product-hero input[type="email"]{background-color:var(--page)!important;border-color:rgba(255,250,234,.16)!important}`,
     // Stock badges: the red and green lightened on a dark page.
     `${D} .pdp-theme .text-red-600{color:#F87171!important}${D} .pdp-theme .text-green-700,${D} .pdp-theme .text-green-600{color:#86EFAC!important}`,
+    // Cart drawer: portalled outside .pdp-theme, so in dark its Tailwind colours (titles, prices,
+    // count line, quantity buttons) still pointed at the light greens on the dark drawer. Give it the
+    // page's dark tones; chartreuse chips and the checkout button keep the oil's ink as in light.
+    `${D} .cart-drawer{${tw(d.text, d.bg)};--foreground:${hslTriplet(d.text)};--muted-foreground:${hslTriplet(mix(d.text, d.bg, 0.15))};--background:${hslTriplet(d.bg)};--border:135.8 17.1% 21.8%;--input:135.8 17.1% 21.8%;color:hsl(var(--foreground))}`,
+    `${D} [style*="background-color: rgb(205, 219, 45)"]{--ink:${look.ink}}`,
     // Add to cart: the accent with its own text colour in both themes.
     `.pdp-theme #pdp-add-to-cart,.pdp-theme #pdp-add-to-cart *{color:var(--on-accent)!important}`,
   ].join("\n");
