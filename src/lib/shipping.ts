@@ -71,9 +71,3 @@ export async function detectCountry(): Promise<GeoResult> {
     return { countryCode: null, countryName: null };
   }
 }
-
-// Keep backward-compat alias
-export async function detectCountryCode(): Promise<string | null> {
-  const { countryCode } = await detectCountry();
-  return countryCode;
-}
