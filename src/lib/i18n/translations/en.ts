@@ -166,7 +166,7 @@ export const en = {
     steps: [
       { label: "Pressing", when: "mid-October" },
       { label: "Lab analysis", when: "mid-November" },
-      { label: "Bottling", when: "early December" },
+      { label: "Bottling", when: "mid-December" },
       { label: "Orders open", when: "late December" },
       { label: "Shipping", when: "early January" },
     ],

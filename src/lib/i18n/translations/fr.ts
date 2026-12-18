@@ -150,7 +150,7 @@ export const fr: Dict = {
     steps: [
       { label: "Pressage", when: "mi-octobre" },
       { label: "Analyse en labo", when: "mi-novembre" },
-      { label: "Mise en bouteille", when: "début décembre" },
+      { label: "Mise en bouteille", when: "mi-décembre" },
       { label: "Ouverture des commandes", when: "fin décembre" },
       { label: "Expédition", when: "début janvier" },
     ],

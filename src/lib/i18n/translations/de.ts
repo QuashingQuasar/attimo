@@ -156,7 +156,7 @@ export const de: Dict = {
     steps: [
       { label: "Pressen", when: "Mitte Oktober" },
       { label: "Laboranalyse", when: "Mitte November" },
-      { label: "Abfüllung", when: "Anfang Dezember" },
+      { label: "Abfüllung", when: "Mitte Dezember" },
       { label: "Bestellungen öffnen", when: "Ende Dezember" },
       { label: "Versand", when: "Anfang Januar" },
     ],

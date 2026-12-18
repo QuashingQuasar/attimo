@@ -149,7 +149,7 @@ export const da: Dict = {
     steps: [
       { label: "Presning", when: "midt i oktober" },
       { label: "Laboratorieanalyse", when: "midt i november" },
-      { label: "Aftapning", when: "start december" },
+      { label: "Aftapning", when: "midt i december" },
       { label: "Bestillinger åbner", when: "slutningen af december" },
       { label: "Forsendelse", when: "start januar" },
     ],
