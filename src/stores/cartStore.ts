@@ -23,6 +23,34 @@ interface CartStore {
   createCheckout: (context?: ShopifyContext) => Promise<void>;
 }
 
+// A cart line read back from localStorage is untrusted: it may come from an
+// older build with a different shape, or be corrupted. The drawer reads
+// product.node.title, price.amount and quantity on every line, and one bad
+// line threw during render and took the whole header island (nav + cart)
+// down on every page. Keep only lines the drawer and cartCreate can use, with
+// a positive whole quantity.
+function sanitizeItems(raw: unknown): CartItem[] {
+  if (!Array.isArray(raw)) return [];
+  const out: CartItem[] = [];
+  for (const it of raw) {
+    if (!it || typeof it !== 'object') continue;
+    const line = it as Partial<CartItem>;
+    const qty = Math.floor(Number(line.quantity));
+    if (
+      typeof line.variantId !== 'string' || !line.variantId ||
+      !line.product?.node || typeof line.product.node.title !== 'string' ||
+      !line.price || !Number.isFinite(parseFloat(line.price.amount)) ||
+      !Number.isFinite(qty) || qty < 1
+    ) continue;
+    out.push({
+      ...(line as CartItem),
+      quantity: qty,
+      selectedOptions: Array.isArray(line.selectedOptions) ? line.selectedOptions : [],
+    });
+  }
+  return out;
+}
+
 export const useCartStore = create<CartStore>()(
   persist(
     (set, get) => ({
@@ -109,7 +137,7 @@ export const useCartStore = create<CartStore>()(
         const p = (persisted ?? {}) as Partial<CartStore>;
         return {
           ...current,
-          items: p.items ?? current.items,
+          items: p.items === undefined ? current.items : sanitizeItems(p.items),
           cartId: p.cartId ?? current.cartId,
           isLoading: false,
           checkoutUrl: null,
