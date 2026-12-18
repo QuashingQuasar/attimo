@@ -1,7 +1,7 @@
 import { ArrowRight, Loader2 } from "lucide-react";
 import { alpha } from "@/lib/theme";
 import { useQuery } from "@tanstack/react-query";
-import { sanityClient, urlFor } from "@/lib/sanity";
+import { urlFor } from "@/lib/sanityImage";
 import { Link } from "@/lib/router-stub";
 import { useState } from "react";
 import { getSupabase } from "@/integrations/supabase/lazy";
@@ -45,8 +45,10 @@ export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, he
 
   const { data: articles = [], isLoading } = useQuery({
     queryKey: ["blog-posts-homepage", locale.lang],
-    queryFn: () =>
-    sanityClient.fetch<SanityPost[]>(
+    // Only runs when the page passed no initialPosts; the Sanity client is
+    // fetched then, so it stays out of the page's bundle.
+    queryFn: async () =>
+    (await import("@/lib/sanity")).sanityClient.fetch<SanityPost[]>(
       `*[_type == "post" && coalesce(language, "en") == $lang] | order(publishedAt desc)[0..2] {
           _id, title, slug, publishedAt, excerpt, coverImage
         }`,
