@@ -4,7 +4,7 @@
 import CertificateCaveats from "@astro/components/certificates/CertificateCaveats.astro";
 import SeriesChart from "@astro/components/certificates/SeriesChart.astro";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
-import { certificateJsonPath, certificateDate, formatDateFor, expressedAsFor, formatValue, labShort, oilTitle, RENDER_PRODUCER, type Certificate } from "@/lib/certificates";
+import { certBuyHref, certificateJsonPath, certificateDate, formatDateFor, expressedAsFor, formatValue, labShort, oilTitle, RENDER_PRODUCER, type Certificate } from "@/lib/certificates";
 import { LIMIT_SOURCES } from "@/lib/certificates/evooLimits";
 import { certIndexHrefFor, fillT, type CertContent } from "@/lib/certificatesContent";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
@@ -125,7 +125,7 @@ const seriesPoints = c.series
       </div>
     </dl>
     <div class="flex flex-wrap items-center gap-3 mt-10">
-      <a href={locale.slug ? `/${locale.slug}${c.product_url}` : c.product_url} class="cs-btn cs-btn-lime">{t.detail.buy}</a>
+      <a href={certBuyHref(c.product_url, locale)} class="cs-btn cs-btn-lime">{t.detail.buy}</a>
       <a href={c.certificate.pdf} target="_blank" rel="noopener" class="cs-btn cs-btn-line">{t.detail.pdf}</a>
       {sc && <a href={indexHref} class="cs-link">{S.indexLink}</a>}
     </div>
@@ -152,7 +152,7 @@ const seriesPoints = c.series
 
     <div class="flex flex-wrap gap-3">
       <a href={c.certificate.pdf} target="_blank" rel="noopener" style={`${btn} background-color:transparent; color:${CREAM}; border:1px solid rgba(255,250,234,.5);`}>{t.detail.pdf}</a>
-      <a href={locale.slug ? `/${locale.slug}${c.product_url}` : c.product_url} style={`${btn} background-color:${ACCENT}; color:${GREEN};`}>{t.detail.buy}</a>
+      <a href={certBuyHref(c.product_url, locale)} style={`${btn} background-color:${ACCENT}; color:${GREEN};`}>{t.detail.buy}</a>
     </div>
   </div>
 </section>

@@ -7,6 +7,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { EVOO_LIMITS, type QualityKey } from "./evooLimits";
+import { localizeHref, type Locale } from "@/lib/i18n/config";
+import { NH_SLUGS, nhHrefFor } from "@/lib/newHarvestContent";
 
 export type CertificateData = CollectionEntry<"certificates">["data"];
 export type Oil = CertificateData["oil"];
@@ -40,6 +42,13 @@ export const SITE = "https://attimo-oil.com";
 export const certificatesIndexPath = "/certificates";
 export const certificatePath = (id: string) => `/certificates/${id}`;
 export const certificateJsonPath = (id: string) => `/certificates/${id}.json`;
+
+// The "buy this oil" link on a certificate page, in the page's language.
+// product_url is the English path: /product/<oil> takes the locale prefix,
+// /new-harvest goes to that language's own new-harvest slug (a bare
+// "/de/new-harvest" does not exist), any other path stays as it is.
+export const certBuyHref = (productUrl: string, locale: Locale): string =>
+  productUrl === NH_SLUGS.en ? nhHrefFor(locale.lang) : localizeHref(productUrl, locale);
 
 export const asNumber = (v: number | string | null | undefined): number | null =>
   typeof v === "number" ? v : null;
