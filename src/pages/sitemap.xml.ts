@@ -2,6 +2,9 @@ import type { APIRoute } from "astro";
 import { getAllPostMeta, blogPath } from "@/lib/sanity";
 import { fetchMerchProducts } from "@/lib/shopify";
 import { LOCALES, pathHasLocaleVariants } from "@/lib/i18n/config";
+import { getCertificates } from "@/lib/certificates";
+import { getCertificateOils, getPendingOils } from "@/lib/certificatesPage";
+import { CERT_SLUGS, certHrefFor, type CertLang } from "@/lib/certificatesContent";
 
 const SITE = "https://attimo-oil.com";
 
@@ -14,6 +17,7 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
   // until then the page returns 404 in every language.
   { loc: "/product/trio", changefreq: "weekly", priority: "0.9" },
   { loc: "/product/duo", changefreq: "weekly", priority: "0.9" },
+  { loc: "/product/coratina-3l", changefreq: "weekly", priority: "0.9" },
   { loc: "/high-polyphenol-olive-oil", changefreq: "weekly", priority: "0.9" },
   { loc: "/polyphenol-methods", changefreq: "monthly", priority: "0.8" },
   // Localised methods pages (translated slugs, standalone entries like the
@@ -23,23 +27,10 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
   { loc: "/se/polyfenol-analysmetoder", changefreq: "monthly", priority: "0.8" },
   { loc: "/dk/polyfenol-analysemetoder", changefreq: "monthly", priority: "0.8" },
   { loc: "/nl/polyfenol-analysemethoden", changefreq: "monthly", priority: "0.8" },
-  // Lab certificate pages: one per certificate in src/content/certificates,
-  // plus one per oil with a tab per harvest.
-  { loc: "/de/contact", changefreq: "yearly", priority: "0.4" },
-  { loc: "/fr/contact", changefreq: "yearly", priority: "0.4" },
-  { loc: "/se/contact", changefreq: "yearly", priority: "0.4" },
-  { loc: "/dk/contact", changefreq: "yearly", priority: "0.4" },
-  { loc: "/nl/contact", changefreq: "yearly", priority: "0.4" },
-  { loc: "/de/privacy", changefreq: "yearly", priority: "0.3" },
-  { loc: "/de/terms", changefreq: "yearly", priority: "0.3" },
-  { loc: "/fr/privacy", changefreq: "yearly", priority: "0.3" },
-  { loc: "/fr/terms", changefreq: "yearly", priority: "0.3" },
-  { loc: "/se/privacy", changefreq: "yearly", priority: "0.3" },
-  { loc: "/se/terms", changefreq: "yearly", priority: "0.3" },
-  { loc: "/dk/privacy", changefreq: "yearly", priority: "0.3" },
-  { loc: "/dk/terms", changefreq: "yearly", priority: "0.3" },
-  { loc: "/nl/privacy", changefreq: "yearly", priority: "0.3" },
-  { loc: "/nl/terms", changefreq: "yearly", priority: "0.3" },
+  // /<locale>/contact, /privacy, /terms are emitted by the locale-variant
+  // expansion of the unprefixed entries below (with their hreflang cluster);
+  // listing them here as well duplicated every <loc>. Lab certificate pages
+  // are generated from the certificates collection in certificateUrls().
   { loc: "/polyphenol-index", changefreq: "monthly", priority: "0.8" },
   { loc: "/de/olivenoel-polyphenol-index", changefreq: "monthly", priority: "0.8" },
   { loc: "/fr/index-polyphenols-huile-olive", changefreq: "monthly", priority: "0.8" },
@@ -55,57 +46,6 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
   { loc: "/de/polyphenolreiches-olivenoel-kaufen-deutschland", changefreq: "monthly", priority: "0.7" },
   { loc: "/dk/polyfenolrig-olivenolie-koeb-i-danmark", changefreq: "monthly", priority: "0.7" },
   { loc: "/se/kop-polyfenolrik-olivolja-i-sverige", changefreq: "monthly", priority: "0.7" },
-  { loc: "/certificates", changefreq: "monthly", priority: "0.7" },
-  { loc: "/certificates/coratina-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/certificates/coratina-2627-hplc-2026-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/certificates/peranzana-2627-hplc-2026-12", changefreq: "monthly", priority: "0.7" },
-  { loc: "/certificates/picual-2627-hplc-2026-12", changefreq: "monthly", priority: "0.7" },
-  { loc: "/certificates/nocellara-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/certificates/picual-2526-folin-2026-02", changefreq: "monthly", priority: "0.7" },
-  { loc: "/certificates/coratina", changefreq: "monthly", priority: "0.7" },
-  { loc: "/certificates/nocellara", changefreq: "monthly", priority: "0.7" },
-  { loc: "/certificates/picual", changefreq: "monthly", priority: "0.7" },
-  { loc: "/certificates/peranzana", changefreq: "monthly", priority: "0.7" },
-  { loc: "/de/zertifikate", changefreq: "monthly", priority: "0.7" },
-  { loc: "/de/zertifikate/coratina-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/de/zertifikate/nocellara-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/de/zertifikate/picual-2526-folin-2026-02", changefreq: "monthly", priority: "0.7" },
-  { loc: "/de/zertifikate/coratina", changefreq: "monthly", priority: "0.7" },
-  { loc: "/de/zertifikate/nocellara", changefreq: "monthly", priority: "0.7" },
-  { loc: "/de/zertifikate/picual", changefreq: "monthly", priority: "0.7" },
-  { loc: "/de/zertifikate/peranzana", changefreq: "monthly", priority: "0.7" },
-  { loc: "/fr/certificats", changefreq: "monthly", priority: "0.7" },
-  { loc: "/fr/certificats/coratina-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/fr/certificats/nocellara-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/fr/certificats/picual-2526-folin-2026-02", changefreq: "monthly", priority: "0.7" },
-  { loc: "/fr/certificats/coratina", changefreq: "monthly", priority: "0.7" },
-  { loc: "/fr/certificats/nocellara", changefreq: "monthly", priority: "0.7" },
-  { loc: "/fr/certificats/picual", changefreq: "monthly", priority: "0.7" },
-  { loc: "/fr/certificats/peranzana", changefreq: "monthly", priority: "0.7" },
-  { loc: "/se/certifikat", changefreq: "monthly", priority: "0.7" },
-  { loc: "/se/certifikat/coratina-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/se/certifikat/nocellara-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/se/certifikat/picual-2526-folin-2026-02", changefreq: "monthly", priority: "0.7" },
-  { loc: "/se/certifikat/coratina", changefreq: "monthly", priority: "0.7" },
-  { loc: "/se/certifikat/nocellara", changefreq: "monthly", priority: "0.7" },
-  { loc: "/se/certifikat/picual", changefreq: "monthly", priority: "0.7" },
-  { loc: "/se/certifikat/peranzana", changefreq: "monthly", priority: "0.7" },
-  { loc: "/dk/certifikater", changefreq: "monthly", priority: "0.7" },
-  { loc: "/dk/certifikater/coratina-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/dk/certifikater/nocellara-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/dk/certifikater/picual-2526-folin-2026-02", changefreq: "monthly", priority: "0.7" },
-  { loc: "/dk/certifikater/coratina", changefreq: "monthly", priority: "0.7" },
-  { loc: "/dk/certifikater/nocellara", changefreq: "monthly", priority: "0.7" },
-  { loc: "/dk/certifikater/picual", changefreq: "monthly", priority: "0.7" },
-  { loc: "/dk/certifikater/peranzana", changefreq: "monthly", priority: "0.7" },
-  { loc: "/nl/certificaten", changefreq: "monthly", priority: "0.7" },
-  { loc: "/nl/certificaten/coratina-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/nl/certificaten/nocellara-2526-hplc-2025-11", changefreq: "monthly", priority: "0.7" },
-  { loc: "/nl/certificaten/picual-2526-folin-2026-02", changefreq: "monthly", priority: "0.7" },
-  { loc: "/nl/certificaten/coratina", changefreq: "monthly", priority: "0.7" },
-  { loc: "/nl/certificaten/nocellara", changefreq: "monthly", priority: "0.7" },
-  { loc: "/nl/certificaten/picual", changefreq: "monthly", priority: "0.7" },
-  { loc: "/nl/certificaten/peranzana", changefreq: "monthly", priority: "0.7" },
   // Localised polyphenol hubs (translated slugs, not prefix variants — so they
   // sit here as standalone entries; the EN↔DE hreflang cluster is emitted in
   // each page's <head> via HUB_HREFLANGS).
@@ -130,10 +70,28 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
   { loc: "/blog", changefreq: "weekly", priority: "0.8" },
   { loc: "/quiz", changefreq: "weekly", priority: "0.6" },
   { loc: "/contact", changefreq: "weekly", priority: "0.5" },
+  // English only: the /<locale>/ambassadors variants canonicalise to this.
+  { loc: "/ambassadors", changefreq: "monthly", priority: "0.4" },
   { loc: "/shipping", changefreq: "monthly", priority: "0.4" },
   { loc: "/privacy", changefreq: "yearly", priority: "0.3" },
   { loc: "/terms", changefreq: "yearly", priority: "0.3" },
 ];
+
+// Every lab certificate page in every language, built from the same lists the
+// certificate routes use for getStaticPaths: the index, one page per report,
+// one per oil (tab per harvest) and one per oil whose report is pending. A
+// hand-kept list here missed new reports in the translated sections.
+async function certificateUrls(): Promise<string[]> {
+  const ids = [
+    ...(await getCertificates()).map((c) => c.id),
+    ...(await getCertificateOils()).map(({ oil }) => oil),
+    ...(await getPendingOils()).map((p) => p.slug),
+  ];
+  return (Object.keys(CERT_SLUGS) as CertLang[]).flatMap((lang) => [
+    CERT_SLUGS[lang],
+    ...ids.map((id) => certHrefFor(lang, id)),
+  ]);
+}
 
 // Build the xhtml:link block listing every hreflang variant for a given
 // unprefixed locale-variant path. Used per <url> entry so search engines see
@@ -157,6 +115,7 @@ export const GET: APIRoute = async () => {
   // Merch PDPs (English-only, no locale variants). Degrades to none if Shopify
   // is unreachable.
   const merch = await fetchMerchProducts().catch(() => []);
+  const certUrls = await certificateUrls();
 
   // Locale-variant URLs (homepage, /product/*, /shipping) are emitted once
   // per locale, each with the full hreflang cluster. Non-variant URLs (blog,
@@ -206,6 +165,13 @@ export const GET: APIRoute = async () => {
     })
     .join("\n");
 
+  const certEntries = certUrls
+    .map(
+      (loc) =>
+        `  <url>\n    <loc>${SITE}${loc}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`,
+    )
+    .join("\n");
+
   const merchEntries = merch
     .map(
       (p) =>
@@ -213,7 +179,7 @@ export const GET: APIRoute = async () => {
     )
     .join("\n");
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${staticEntries}\n${postEntries}\n${merchEntries}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${staticEntries}\n${certEntries}\n${postEntries}\n${merchEntries}\n</urlset>\n`;
 
   return new Response(xml, {
     headers: { "Content-Type": "application/xml; charset=utf-8" },
