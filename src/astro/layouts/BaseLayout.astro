@@ -199,6 +199,9 @@ const allJsonLd = [organizationJsonLd, ...jsonLdArray];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    <!-- UDC Working Man Sans sets every H1/H2, the nav and the top bar: fetch it
+         with the HTML instead of after the CSS is parsed. -->
+    <link rel="preload" href="/fonts/UDC_Working_Man_Sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" />
