@@ -105,7 +105,7 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t.namePlaceholder}
-                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors focus:border-[color:var(--line-strong)]"
+                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors focus:!border-[color:var(--ink)]"
                   style={{
                     fontFamily: "Space Grotesk, sans-serif",
                     borderColor: "color-mix(in srgb, var(--ink) 20%, transparent)",
@@ -130,7 +130,7 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t.emailPlaceholder}
-                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors focus:border-[color:var(--line-strong)]"
+                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors focus:!border-[color:var(--ink)]"
                   style={{
                     fontFamily: "Space Grotesk, sans-serif",
                     borderColor: "color-mix(in srgb, var(--ink) 20%, transparent)",
@@ -155,7 +155,7 @@ const ContactPage = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.messagePlaceholder}
-                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors resize-none focus:border-[color:var(--line-strong)]"
+                  className="w-full rounded-xl border-2 px-4 py-3 text-sm outline-none transition-colors resize-none focus:!border-[color:var(--ink)]"
                   style={{
                     fontFamily: "Space Grotesk, sans-serif",
                     borderColor: "color-mix(in srgb, var(--ink) 20%, transparent)",
