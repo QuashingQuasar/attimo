@@ -132,7 +132,7 @@ export const en = {
       placeholder: "Email",
       button: "Get it fresh from the press",
       secondary: "Last Season Sale",
-      success: "You're on the list. First email when pre-orders open.",
+      success: "You're on the list. First email when orders open.",
     },
     cta: "Shop 25/26 Harvest", // REVIEW
     // Rotating ticker badges along the bottom of the hero.
@@ -151,7 +151,7 @@ export const en = {
     eyebrow: "Harvest 26/27 on the way",
     heading: "Fresh harvest olive oil",
     intro: "Three cultivars, picked green and pressed within hours for maximum flavour and health benefits.",
-    formLine: "Sign up and hear first when pre-orders open.",
+    formLine: "Sign up and hear first when orders open.",
     button: "Get it fresh",
     polyLabel: "Polyphenols",
     polyPending: "Awaiting lab results",
@@ -167,8 +167,8 @@ export const en = {
       { label: "Pressing", when: "mid-October" },
       { label: "Lab analysis", when: "mid-November" },
       { label: "Bottling", when: "early December" },
-      { label: "Pre-orders open", when: "early December" },
-      { label: "Shipping", when: "mid-December" },
+      { label: "Orders open", when: "late December" },
+      { label: "Shipping", when: "early January" },
     ],
     note: "Estimates are updated as the oil moves. Last updated {date}.",
     pageLink: "Follow the 26/27 harvest step by step",
