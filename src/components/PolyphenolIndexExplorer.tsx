@@ -53,7 +53,7 @@ export default function PolyphenolIndexExplorer({ rows, labels: L, lang }: { row
   }, [rows, q, country, region, band, sort]);
 
   const chip = (active: boolean, onClick: () => void, text: string, key: string) => (
-    <button key={key} type="button" onClick={onClick} className="rounded-full px-3 py-1.5 transition-colors"
+    <button key={key} type="button" onClick={onClick} className="ix-chip rounded-full px-3 py-1.5 transition-colors"
       style={{ fontFamily: SG, fontSize: ".88rem", border: `1px solid ${active ? GREEN : "color-mix(in srgb, var(--ink) 25%, transparent)"}`, backgroundColor: active ? GREEN : "transparent", color: active ? CREAM : "var(--ink)", cursor: "pointer" }} aria-pressed={active}>
       {text}
     </button>
