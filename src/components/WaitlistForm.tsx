@@ -7,7 +7,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
 import { X } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { z } from "zod";
 
 const waitlistSchema = z.object({
@@ -31,6 +31,7 @@ export const WaitlistForm = ({ isOpen, onClose }: WaitlistFormProps) => {
     setIsSubmitting(true);
     try {
       const validatedData = waitlistSchema.parse({ name, contactValue, contactMethod, gdprConsent });
+      const supabase = await getSupabase();
       const { error } = await supabase.from('waitlist').insert({
         name: validatedData.name,
         contact_method: validatedData.contactMethod,

@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { sanityClient, urlFor } from "@/lib/sanity";
 import { Link } from "@/lib/router-stub";
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { toast } from "sonner";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
@@ -76,6 +76,7 @@ export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, he
     }
     setIsSubmitting(true);
     try {
+      const supabase = await getSupabase();
       const { error } = await supabase.from("newsletter_subscribers").insert({
         email: trimmed,
       });

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { X, Copy, Check } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { useCartStore } from "@/stores/cartStore";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
@@ -37,6 +37,7 @@ export const FirstOrderPopup = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }
 
     setSubmitting(true);
     try {
+      const supabase = await getSupabase();
       // Fire both API calls in parallel
       await Promise.all([
         supabase.functions.invoke("add-brevo-contact", {

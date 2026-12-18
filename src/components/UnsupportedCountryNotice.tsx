@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { toast } from "sonner";
 import { MapPin } from "lucide-react";
 
@@ -33,6 +33,7 @@ export const UnsupportedCountryNotice = ({
 
     setLoading(true);
     try {
+      const supabase = await getSupabase();
       const { error } = await supabase
         .from("shipping_expansion_requests")
         .insert({
