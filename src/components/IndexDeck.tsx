@@ -94,7 +94,7 @@ export const FACE_CSS = `
 .dk-link{color:${RCT};font-size:.95rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .dk-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rc);color:${GROUND};font-weight:500;font-size:.95rem;text-decoration:none}
 .dk-quiet{font-size:.92rem;color:${SAGE}}
-@media (hover:hover){.dk-link:hover{color:${CREAM}}.dk-btn:hover{background:var(--page)}}
+@media (hover:hover){.dk-link:hover{color:${CREAM}}.dk-btn:hover{background:var(--ix-hover,#FFFAEA)}}
 
 .soon .dk-photo img,.soon .dk-figs{opacity:.62}
 .soon .dk-front{border-style:dashed}
