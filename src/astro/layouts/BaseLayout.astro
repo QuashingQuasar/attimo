@@ -71,6 +71,9 @@ const announceLinks = announceLinksProp ?? [
   { label: barDict.announce.lastSeasonSale, href: `${barHome}#oil-collection` },
 ];
 
+const GOOGLE_FONTS_CSS =
+  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap";
+
 const socialTitle = ogTitle ?? title;
 
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, "https://attimo-oil.com").toString();
@@ -204,10 +207,10 @@ const allJsonLd = [organizationJsonLd, ...jsonLdArray];
     <link rel="preload" href="/fonts/UDC_Working_Man_Sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" />
-    <!-- Cormorant Garamond sets <em>/<i> (global.css). Caladea, Inter and Playfair
-         Display were dropped: no element on the site renders in them. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&display=swap" />
+    <!-- Google Fonts: Space Grotesk (body) and Cormorant Garamond (<em>/<i>, global.css)
+         in one request. Kept render-blocking on purpose: loading it async moved
+         first paint earlier but added layout shift (CLS) when the body font swapped in. -->
+    <link rel="stylesheet" href={GOOGLE_FONTS_CSS} />
     <link rel="icon" type="image/png" href="/favicon.png?v=3" />
 
     {allJsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}
