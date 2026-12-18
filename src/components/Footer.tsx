@@ -100,7 +100,7 @@ export const Footer = ({ locale = DEFAULT_LOCALE }: FooterProps = {}) => {
 
   const Column = ({ heading, links }: { heading: string; links: { label: string; href: string }[] }) => (
     <div>
-      <h4 className="mb-4" style={headingStyle}>{heading}</h4>
+      <h3 className="mb-4" style={headingStyle}>{heading}</h3>
       <ul className="flex flex-col gap-2.5">
         {links.map((l) => (
           <li key={l.label}>

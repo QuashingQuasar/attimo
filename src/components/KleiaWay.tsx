@@ -43,11 +43,11 @@ export const KleiaWay = ({ locale = DEFAULT_LOCALE, heading, intro }: KleiaWayPr
           }}
         />
         <div className="flex flex-col gap-1 md:gap-2 md:items-center">
-          <h4 className="font-bold" style={{
+          <h3 className="font-bold" style={{
             fontFamily: 'UDC Working Man Sans, sans-serif',
             color: '#B3E58C',
             fontSize: 'clamp(1.1rem, 1.33vw, 1.41rem)'
-          }}>{tiles[index].title}</h4>
+          }}>{tiles[index].title}</h3>
           <p className="leading-normal" style={{
             fontFamily: 'Space Grotesk, sans-serif',
             color: '#B3E58C',
