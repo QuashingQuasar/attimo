@@ -8,14 +8,19 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { toast } from "@/hooks/use-toast";
 import { X } from "lucide-react";
 import { getSupabase } from "@/integrations/supabase/lazy";
-import { z } from "zod";
 
-const waitlistSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
-  contactValue: z.string().trim().min(1, "Contact information is required").max(255, "Contact must be less than 255 characters"),
-  contactMethod: z.enum(["email", "phone"]),
-  gdprConsent: z.boolean().refine((val) => val === true, "You must agree to receive marketing messages")
-});
+// zod (~53 KB raw) is only needed to validate a submit, so it loads then
+// instead of shipping with every page that includes this (closed) modal.
+const loadWaitlistSchema = async () => {
+  const { z } = await import("zod");
+  const schema = z.object({
+    name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
+    contactValue: z.string().trim().min(1, "Contact information is required").max(255, "Contact must be less than 255 characters"),
+    contactMethod: z.enum(["email", "phone"]),
+    gdprConsent: z.boolean().refine((val) => val === true, "You must agree to receive marketing messages")
+  });
+  return { schema, ZodError: z.ZodError };
+};
 interface WaitlistFormProps {
   isOpen: boolean;
   onClose: () => void;
@@ -29,8 +34,11 @@ export const WaitlistForm = ({ isOpen, onClose }: WaitlistFormProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    let ZodError: (typeof import("zod"))["ZodError"] | undefined;
     try {
-      const validatedData = waitlistSchema.parse({ name, contactValue, contactMethod, gdprConsent });
+      const loaded = await loadWaitlistSchema();
+      ZodError = loaded.ZodError;
+      const validatedData = loaded.schema.parse({ name, contactValue, contactMethod, gdprConsent });
       const supabase = await getSupabase();
       const { error } = await supabase.from('waitlist').insert({
         name: validatedData.name,
@@ -48,7 +56,7 @@ export const WaitlistForm = ({ isOpen, onClose }: WaitlistFormProps) => {
       console.error('Error submitting waitlist form:', error);
       toast({
         title: "Error",
-        description: error instanceof z.ZodError ? error.errors[0].message : "Failed to join waitlist. Please try again.",
+        description: ZodError && error instanceof ZodError ? error.errors[0].message : "Failed to join waitlist. Please try again.",
         variant: "destructive"
       });
     } finally {
