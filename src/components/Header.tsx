@@ -130,7 +130,7 @@ export const Header = ({
   const siteLinks = (
     <>
       <div className="relative" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-        <Link to={`${localizeHref("/", locale)}#shop`} className={linkCls} style={linkStyle}>{t.nav.shop}</Link>
+        <Link to={`${localizeHref("/", locale)}#oil-collection`} className={linkCls} style={linkStyle}>{t.nav.shop}</Link>
       </div>
       <Link to={localizeHref("/blog", locale)} className={linkCls} style={linkStyle}>{t.nav.blog}</Link>
       <Link to={localizeHref("/quiz", locale)} className={linkCls} style={linkStyle}>{t.nav.quiz}</Link>
