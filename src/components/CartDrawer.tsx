@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -232,31 +232,70 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
     });
   };
 
+  // One checkout at a time. The button only disables after React re-renders,
+  // so quick repeated taps each started their own cartCreate (one Shopify
+  // cart per tap) and raced each other to the redirect. The flag also holds
+  // the button disabled while the browser leaves for Shopify; it is cleared
+  // when the page comes back from the back/forward cache (Back from checkout).
+  const checkoutBusy = useRef(false);
+  const [redirecting, setRedirecting] = useState(false);
+  useEffect(() => {
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        checkoutBusy.current = false;
+        setRedirecting(false);
+      }
+    };
+    window.addEventListener('pageshow', onPageShow);
+    return () => window.removeEventListener('pageshow', onPageShow);
+  }, []);
+
+  // Hold the button while the browser leaves for Shopify. If the page is still
+  // here after 15 s (navigation stopped or cancelled), release it again.
+  const leaveFor = (url: string) => {
+    setRedirecting(true);
+    window.setTimeout(() => {
+      checkoutBusy.current = false;
+      setRedirecting(false);
+    }, 15000);
+    window.location.href = url;
+  };
+
   const handleCheckout = async () => {
-    // GA4 begin_checkout and Meta InitiateCheckout (Tag Manager, after consent).
-    const w = window as unknown as { dataLayer?: unknown[] };
-    w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({ event: 'begin_checkout' });
-    // Pass the active locale's full Shopify context: country pins the
-    // checkout market/currency AND language sets the checkout language
-    // (France → French/EUR). default/dk/se resolve to undefined → English
-    // checkout, unchanged. Resolved from the SSR-provided `locale` prop, so
-    // it's correct on first paint without waiting on client state.
-    // createCheckout handles its own errors (toast + resets loading), so a
-    // failure surfaces to the user AND leaves checkoutUrl null below.
-    await createCheckout(shopifyContextForLocale(locale));
-    const checkoutUrl = useCartStore.getState().checkoutUrl;
-    if (checkoutUrl) {
-      window.location.href = checkoutUrl;
-      return;
-    }
-    // Creation failed or timed out (the store already showed an error toast).
-    // Rather than strand the customer, fall back to a direct Shopify cart
-    // permalink so they can still reach checkout. This is exactly the case
-    // that lost us sales: a Storefront hiccup → infinite spinner → giving up.
-    const fallbackUrl = buildCartPermalink(items);
-    if (fallbackUrl) {
-      window.location.href = fallbackUrl;
+    if (checkoutBusy.current) return;
+    checkoutBusy.current = true;
+    let leaving = false;
+    try {
+      // GA4 begin_checkout and Meta InitiateCheckout (Tag Manager, after consent).
+      const w = window as unknown as { dataLayer?: unknown[] };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ event: 'begin_checkout' });
+      // Pass the active locale's full Shopify context: country pins the
+      // checkout market/currency AND language sets the checkout language
+      // (France → French/EUR). default/dk/se resolve to undefined → English
+      // checkout, unchanged. Resolved from the SSR-provided `locale` prop, so
+      // it's correct on first paint without waiting on client state.
+      // createCheckout handles its own errors (toast + resets loading), so a
+      // failure surfaces to the user AND leaves checkoutUrl null below.
+      await createCheckout(shopifyContextForLocale(locale));
+      const checkoutUrl = useCartStore.getState().checkoutUrl;
+      if (checkoutUrl) {
+        leaving = true;
+        leaveFor(checkoutUrl);
+        return;
+      }
+      // Creation failed or timed out (the store already showed an error toast).
+      // Rather than strand the customer, fall back to a direct Shopify cart
+      // permalink so they can still reach checkout. This is exactly the case
+      // that lost us sales: a Storefront hiccup → infinite spinner → giving up.
+      const fallbackUrl = buildCartPermalink(items);
+      if (fallbackUrl) {
+        leaving = true;
+        leaveFor(fallbackUrl);
+        return;
+      }
+    } finally {
+      if (!leaving) checkoutBusy.current = false;
     }
   };
 
@@ -523,14 +562,14 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
                 <Button
                   onClick={handleCheckout}
                   className="w-full h-14 text-lg font-bold hover:opacity-90 transition-opacity"
-                  disabled={items.length === 0 || isLoading}
+                  disabled={items.length === 0 || isLoading || redirecting}
                   style={{
                     backgroundColor: 'rgb(205, 219, 45)',
                     color: 'var(--ink)',
                     fontFamily: 'UDC Working Man Sans, sans-serif'
                   }}
                 >
-                  {isLoading ? (
+                  {isLoading || redirecting ? (
                     <>
                       <Loader2 className="w-5 h-5 mr-2 animate-spin" />
                       {t.creatingCheckout}
