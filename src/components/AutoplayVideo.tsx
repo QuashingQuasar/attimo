@@ -47,6 +47,31 @@ export const AutoplayVideo = ({ src, className, poster, style, priority = false,
   // `active` = the video has its source and plays. A video inside a hidden
   // (display: none) wrapper never becomes active, so it is never downloaded.
   const [active, setActive] = useState(priority);
+  // `near` = within ~two screens: the poster is set then. A poster attribute
+  // downloads at once, even off-screen or hidden, so below-the-fold videos
+  // no longer fetch their poster images on page load.
+  const [near, setNear] = useState(priority);
+
+  useEffect(() => {
+    if (near) return;
+    const video = videoRef.current;
+    if (!video) return;
+    if (!("IntersectionObserver" in window)) {
+      setNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "1200px 0px" },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [near]);
 
   useEffect(() => {
     if (active) return;
@@ -111,7 +136,7 @@ export const AutoplayVideo = ({ src, className, poster, style, priority = false,
       disablePictureInPicture
       disableRemotePlayback
       className={className}
-      poster={poster ?? POSTERS[src]}
+      poster={near || active ? poster ?? POSTERS[src] : undefined}
       style={{ pointerEvents: "none", ...style }}
       aria-hidden="true"
       tabIndex={-1}
