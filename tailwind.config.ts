@@ -3,6 +3,9 @@ import type { Config } from "tailwindcss";
 export default {
 	darkMode: ["class"],
 	content: ["./src/**/*.{astro,ts,tsx,html,md,mdx,jsx,js}"],
+	// Classes that arrive inside Shopify descriptionHtml (merch PDPs), not in
+	// any source file, so the content scan alone would not generate them.
+	safelist: ["break-words"],
 	prefix: "",
 	theme: {
 		container: {
