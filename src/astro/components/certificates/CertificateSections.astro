@@ -11,7 +11,7 @@ import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
 import { GREEN, CREAM, ACCENT, LIME, UDC, SG, h1, h2, eyebrow, eyebrowSm, lead, body, small, stat, btn, cardOnCream } from "@/lib/certificates/ui";
 import { harvestKey, type Fig, type IndexReading, type MethodRow } from "@/lib/certificates/standard";
 import { METHOD_NAME, type Est } from "@/lib/polyphenolStandard";
-import { FRESHNESS, PROOF_POINTS, SCORE_WEIGHTS } from "@/lib/polyphenolScore";
+import { PROOF_POINTS, SCORE_WEIGHTS } from "@/lib/polyphenolScore";
 import { stdCopy } from "@/lib/certificatesContent/standard.en";
 
 const { cert: c, all, content: t, sentence, quality, locale = DEFAULT_LOCALE, std = null, readings = [] } = Astro.props as {
@@ -46,7 +46,6 @@ const mine = readings.map((row) => ({ row, cell: row.cells[c.harvest] ?? null })
 const MEAS = ["pair", "oleocanthal", "oleacein", "total"] as const;
 const fig = (f: Fig | null) => (f ? `${f.est ? "~" : ""}${n0(f.v)}` : "–");
 const indexHref = "/polyphenol-index";
-const FRESH_MAX = Object.fromEntries(FK.map((k) => [k, FRESHNESS[k].points])) as Record<(typeof FK)[number], number>;
 const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
 const title = oilTitle(c);
@@ -171,9 +170,6 @@ const seriesPoints = c.series
           <dd class="cs-meter" aria-hidden="true"><span style={`width:${(pt.pts / pt.of) * 100}%;`}></span></dd>
           {pt.k === "pair" && <dd>{fillT(S.score.pairWhy, { v: `${til(e!.std.compounds?.measured ? null : { est: true })}${n0(e!.pairShown ?? 0)}` })}</dd>}
           {pt.k === "total" && e!.std.total && <dd>{fillT(S.score.totalWhy, { v: `${til(e!.std.total.measured ? null : { est: true })}${n0(e!.std.total.value)}` })}</dd>}
-          {pt.k === "freshness" && (
-            <dd><ul class="cs-sub">{FK.map((k) => <li><span>{`${S.score.fresh[k]} ${sc.freshness[k].value ?? "–"}`}</span><span>{`${sc.freshness[k].points.toFixed(1)} ${S.score.of} ${FRESH_MAX[k]}`}</span></li>)}</ul></dd>
-          )}
           {pt.k === "proof" && (
             <dd><ul class="cs-sub">{proofRows.map((r) => <li><span>{r.label}</span><span>{`${r.pts} ${S.score.of} ${r.of}`}</span></li>)}</ul></dd>
           )}
