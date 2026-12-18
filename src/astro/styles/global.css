@@ -529,6 +529,10 @@ All colors MUST be HSL.
 /* Market guide: ATTIMO's table row. Its lime wash turns mid-green on the dark page under cream text
    (4.06:1); dark paints it like the row's own sticky first cell, var(--row-mine). */
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .guide-row-mine { background-color: var(--row-mine) !important; }
+/* Certificate value pills: a light chip in both themes. The 55% chartreuse wash turns olive on the
+   dark page and cream text on it falls under 4.5:1, so dark paints the chartreuse solid with green text. */
+:root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .ci-pill { background: #CDDB2D; color: #0E1C15; }
+:root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .ci-pill.is-out { background: #F6D2D0; }
 /* Polyphenol bars: on a dark page the ATTIMO bar takes lime so it stays the brightest. */
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .pc-bar-attimo { background-color: #B3E58C !important; }
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .pc-bar-attimo, :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .pc-bar-attimo .text-cream { color: #1B4229 !important; }
