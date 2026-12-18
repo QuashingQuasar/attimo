@@ -127,7 +127,7 @@ export const de: Dict = {
       placeholder: "E-Mail",
       button: "Frisch aus der Presse holen",
       secondary: "Sale der letzten Saison",
-      success: "Du stehst auf der Liste. Erste Mail, sobald die Vorbestellung öffnet.",
+      success: "Du stehst auf der Liste. Erste Mail, sobald die Bestellungen öffnen.",
     },
     cta: "Ernte 25/26 entdecken", // REVIEW
     badges: [
@@ -145,7 +145,7 @@ export const de: Dict = {
     eyebrow: "Ernte 26/27 ist unterwegs",
     heading: "Olivenöl aus frischer Ernte",
     intro: "Drei Sorten, grün gepflückt und innerhalb weniger Stunden gepresst, für maximalen Geschmack und gesundheitliche Vorteile.",
-    formLine: "Trag dich ein und erfahre zuerst, wann die Vorbestellung öffnet.",
+    formLine: "Trag dich ein und erfahre zuerst, wann die Bestellungen öffnen.",
     button: "Frisch sichern",
     polyLabel: "Polyphenole",
     polyPending: "Laborergebnisse folgen",
@@ -157,8 +157,8 @@ export const de: Dict = {
       { label: "Pressen", when: "Mitte Oktober" },
       { label: "Laboranalyse", when: "Mitte November" },
       { label: "Abfüllung", when: "Anfang Dezember" },
-      { label: "Vorbestellung öffnet", when: "Anfang Dezember" },
-      { label: "Versand", when: "Mitte Dezember" },
+      { label: "Bestellungen öffnen", when: "Ende Dezember" },
+      { label: "Versand", when: "Anfang Januar" },
     ],
     note: "Die Schätzungen werden aktualisiert, während das Öl unterwegs ist. Zuletzt aktualisiert: {date}.",
     pageLink: "Verfolge die Ernte 26/27 Schritt für Schritt",

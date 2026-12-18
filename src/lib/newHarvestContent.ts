@@ -40,12 +40,12 @@ const en: NewHarvestContent = {
   meta: {
     title: "New Harvest Olive Oil 26/27: Status and Shipping Date | ATTIMO",
     description:
-      "Where ATTIMO's 26/27 early-harvest olive oil stands today: pressing from mid-October, lab analysis in mid-November, shipping from mid-December. Coratina, Peranzana and Picual.",
+      "Where ATTIMO's 26/27 early-harvest olive oil stands today: pressing from mid-October, lab analysis in mid-November, shipping from early January. Coratina, Peranzana and Picual.",
   },
   nav: { status: "Status", oils: "Oils", freshness: "Freshness", faq: "FAQ" },
   hero: {
     eyebrow: "Harvest 26/27",
-    h1: "New harvest olive oil: pressed in October, shipping mid-December",
+    h1: "New harvest olive oil: pressed in October, shipping early January",
     lead: "Three high-polyphenol olive oils, harvested early and pressed within hours. Follow every step from the press to your door, and be the first to get them.",
     now: "Now",
     updated: "Updated {date}",
@@ -58,8 +58,8 @@ const en: NewHarvestContent = {
       "The olives are picked while still green and pressed within hours. Green olives give less oil and more polyphenols.",
       "A sample of each oil goes to an independent lab before bottling. Last season's Coratina was tested by HPLC at an ISO 17025 lab recognised by the International Olive Council.",
       "Each oil is bottled once its lab result is in.",
-      "Everyone on the list gets an email the day pre-orders open.",
-      "Pre-orders ship first.",
+      "Everyone on the list gets an email the day orders open.",
+      "Orders ship in the order they come in.",
     ],
   },
   oils: {
@@ -79,7 +79,7 @@ const en: NewHarvestContent = {
     eyebrow: "Freshness",
     h2: "Why we wait for the new harvest",
     body1: "Polyphenols start to fall the day an oil is pressed. Light, heat and air speed it up, and nothing stops it.",
-    body2: "So we only sell the latest harvest. What is left of 25/26 is on sale now, and the 26/27 oil ships from mid-December.",
+    body2: "So we only sell the latest harvest. What is left of 25/26 is on sale now, and the 26/27 oil ships from early January.",
     saleLink: "Last Season Sale",
     chart: {
       title: "Polyphenols fade after pressing",
@@ -95,15 +95,15 @@ const en: NewHarvestContent = {
     items: [
       {
         question: "When does the 26/27 harvest ship?",
-        answer: "From mid-December 2026. Pressing started in mid-October, lab analysis follows in mid-November and pre-orders open in early December. These are estimates, and this page is updated as the oil moves.",
+        answer: "From early January 2027. Pressing started in mid-October, lab analysis follows in mid-November and orders open in late December. These are estimates, and this page is updated as the oil moves.",
       },
       {
         question: "Which oils are in the 26/27 harvest?",
         answer: "Three single-variety oils: Coratina from Puglia (bold and punchy), Peranzana from Puglia (gentle and fruity, new this harvest) and Picual from Andalusia (green and grassy).",
       },
       {
-        question: "Can I pre-order the new harvest?",
-        answer: "Pre-orders open in early December. Leave your email on this page and you get an email the day they open.",
+        question: "When can I order the new harvest?",
+        answer: "Orders open in late December. Leave your email on this page and you get an email the day they open.",
       },
       {
         question: "Will there be a new Nocellara for the next harvest?",
@@ -122,7 +122,7 @@ const en: NewHarvestContent = {
   },
   closing: {
     h2: "Be the first to get the 26/27 harvest",
-    lead: "We email you the day pre-orders open.",
+    lead: "We email you the day orders open.",
   },
 };
 
@@ -136,12 +136,12 @@ const de: NewHarvestContent = {
   meta: {
     title: "Olivenöl aus neuer Ernte 26/27: Status und Versanddatum | ATTIMO",
     description:
-      "Wo das Olivenöl aus früher Ernte 26/27 von ATTIMO heute steht: Pressen ab Mitte Oktober, Laboranalyse Mitte November, Versand ab Mitte Dezember. Coratina, Peranzana und Picual.",
+      "Wo das Olivenöl aus früher Ernte 26/27 von ATTIMO heute steht: Pressen ab Mitte Oktober, Laboranalyse Mitte November, Versand ab Anfang Januar. Coratina, Peranzana und Picual.",
   },
   nav: { status: "Status", oils: "Öle", freshness: "Frische", faq: "FAQ" },
   hero: {
     eyebrow: "Ernte 26/27",
-    h1: "Olivenöl aus neuer Ernte: gepresst im Oktober, Versand ab Mitte Dezember",
+    h1: "Olivenöl aus neuer Ernte: gepresst im Oktober, Versand ab Anfang Januar",
     lead: "Drei Olivenöle mit hohem Polyphenolgehalt, früh geerntet und innerhalb weniger Stunden gepresst. Verfolge jeden Schritt von der Presse bis zu deiner Haustür und hol sie dir zuerst.",
     now: "Jetzt",
     updated: "Aktualisiert am {date}",
@@ -154,8 +154,8 @@ const de: NewHarvestContent = {
       "Die Oliven werden noch grün gepflückt und innerhalb weniger Stunden gepresst. Grüne Oliven geben weniger Öl und mehr Polyphenole.",
       "Eine Probe jedes Öls geht vor der Abfüllung an ein unabhängiges Labor. Die Coratina der letzten Saison wurde per HPLC in einem ISO-17025-Labor getestet, das vom Internationalen Olivenrat anerkannt ist.",
       "Jedes Öl wird abgefüllt, sobald sein Laborergebnis vorliegt.",
-      "Alle auf der Liste bekommen eine E-Mail, sobald die Vorbestellung öffnet.",
-      "Vorbestellungen werden zuerst verschickt.",
+      "Alle auf der Liste bekommen eine E-Mail, sobald die Bestellungen öffnen.",
+      "Bestellungen werden in der Reihenfolge ihres Eingangs verschickt.",
     ],
   },
   oils: {
@@ -175,7 +175,7 @@ const de: NewHarvestContent = {
     eyebrow: "Frische",
     h2: "Warum wir auf die neue Ernte warten",
     body1: "Polyphenole beginnen an dem Tag zu sinken, an dem ein Öl gepresst wird. Licht, Wärme und Luft beschleunigen das, und nichts hält es auf.",
-    body2: "Deshalb verkaufen wir nur die neueste Ernte. Was von 25/26 übrig ist, gibt es jetzt im Sale, und das Öl der Ernte 26/27 wird ab Mitte Dezember verschickt.",
+    body2: "Deshalb verkaufen wir nur die neueste Ernte. Was von 25/26 übrig ist, gibt es jetzt im Sale, und das Öl der Ernte 26/27 wird ab Anfang Januar verschickt.",
     saleLink: "Sale der letzten Saison",
     chart: {
       title: "Polyphenole sinken nach dem Pressen",
@@ -191,15 +191,15 @@ const de: NewHarvestContent = {
     items: [
       {
         question: "Wann wird die Ernte 26/27 verschickt?",
-        answer: "Ab Mitte Dezember 2026. Gepresst wird seit Mitte Oktober, die Laboranalyse folgt Mitte November und die Vorbestellung öffnet Anfang Dezember. Das sind Schätzungen, und diese Seite wird aktualisiert, während das Öl unterwegs ist.",
+        answer: "Ab Anfang Januar 2027. Gepresst wird seit Mitte Oktober, die Laboranalyse folgt Mitte November und die Bestellungen öffnen Ende Dezember. Das sind Schätzungen, und diese Seite wird aktualisiert, während das Öl unterwegs ist.",
       },
       {
         question: "Welche Öle gibt es in der Ernte 26/27?",
         answer: "Drei sortenreine Öle: Coratina aus Apulien (kräftig und intensiv), Peranzana aus Apulien (mild und fruchtig, neu in dieser Ernte) und Picual aus Andalusien (grün und grasig).",
       },
       {
-        question: "Kann ich die neue Ernte vorbestellen?",
-        answer: "Die Vorbestellung öffnet Anfang Dezember. Trag deine E-Mail-Adresse auf dieser Seite ein, dann bekommst du am Tag der Öffnung eine E-Mail.",
+        question: "Wann kann ich die neue Ernte bestellen?",
+        answer: "Die Bestellungen öffnen Ende Dezember. Trag deine E-Mail-Adresse auf dieser Seite ein, dann bekommst du am Tag der Öffnung eine E-Mail.",
       },
       {
         question: "Gibt es in der nächsten Ernte eine neue Nocellara?",
@@ -218,7 +218,7 @@ const de: NewHarvestContent = {
   },
   closing: {
     h2: "Sichere dir die Ernte 26/27 zuerst",
-    lead: "Wir schicken dir eine E-Mail, sobald die Vorbestellung öffnet.",
+    lead: "Wir schicken dir eine E-Mail, sobald die Bestellungen öffnen.",
   },
 };
 
@@ -227,12 +227,12 @@ const fr: NewHarvestContent = {
   meta: {
     title: "Huile d'olive de nouvelle récolte 26/27 : statut et date d'expédition | ATTIMO",
     description:
-      "Où en est l'huile d'olive de récolte précoce 26/27 d'ATTIMO : pressage dès la mi-octobre, analyse en laboratoire mi-novembre, expédition à partir de la mi-décembre. Coratina, Peranzana et Picual.",
+      "Où en est l'huile d'olive de récolte précoce 26/27 d'ATTIMO : pressage dès la mi-octobre, analyse en laboratoire mi-novembre, expédition à partir de début janvier. Coratina, Peranzana et Picual.",
   },
   nav: { status: "Statut", oils: "Huiles", freshness: "Fraîcheur", faq: "FAQ" },
   hero: {
     eyebrow: "Récolte 26/27",
-    h1: "Huile d'olive de nouvelle récolte : pressée en octobre, expédiée dès la mi-décembre",
+    h1: "Huile d'olive de nouvelle récolte : pressée en octobre, expédiée dès début janvier",
     lead: "Trois huiles d'olive riches en polyphénols, récoltées tôt et pressées en quelques heures. Suivez chaque étape, du pressoir à votre porte, et recevez-les en premier.",
     now: "En cours",
     updated: "Mis à jour le {date}",
@@ -245,8 +245,8 @@ const fr: NewHarvestContent = {
       "Les olives sont cueillies encore vertes et pressées en quelques heures. Les olives vertes donnent moins d'huile et plus de polyphénols.",
       "Un échantillon de chaque huile part dans un laboratoire indépendant avant la mise en bouteille. La Coratina de la saison dernière a été analysée par HPLC dans un laboratoire ISO 17025 reconnu par le Conseil oléicole international.",
       "Chaque huile est mise en bouteille dès que son résultat de laboratoire est disponible.",
-      "Toutes les personnes inscrites reçoivent un e-mail le jour de l'ouverture des précommandes.",
-      "Les précommandes sont expédiées en premier.",
+      "Toutes les personnes inscrites reçoivent un e-mail le jour de l'ouverture des commandes.",
+      "Les commandes sont expédiées dans leur ordre d'arrivée.",
     ],
   },
   oils: {
@@ -266,7 +266,7 @@ const fr: NewHarvestContent = {
     eyebrow: "Fraîcheur",
     h2: "Pourquoi nous attendons la nouvelle récolte",
     body1: "Les polyphénols commencent à baisser le jour où une huile est pressée. La lumière, la chaleur et l'air accélèrent cette baisse, et rien ne l'arrête.",
-    body2: "C'est pourquoi nous ne vendons que la dernière récolte. Ce qui reste de 25/26 est en soldes, et l'huile 26/27 est expédiée à partir de la mi-décembre.",
+    body2: "C'est pourquoi nous ne vendons que la dernière récolte. Ce qui reste de 25/26 est en soldes, et l'huile 26/27 est expédiée à partir de début janvier.",
     saleLink: "Soldes de fin de saison",
     chart: {
       title: "Les polyphénols baissent après le pressage",
@@ -282,15 +282,15 @@ const fr: NewHarvestContent = {
     items: [
       {
         question: "Quand la récolte 26/27 sera-t-elle expédiée ?",
-        answer: "À partir de la mi-décembre 2026. Le pressage a commencé mi-octobre, l'analyse en laboratoire suit mi-novembre et les précommandes ouvrent début décembre. Ce sont des estimations, et cette page est mise à jour au fil du parcours de l'huile.",
+        answer: "À partir de début janvier 2027. Le pressage a commencé mi-octobre, l'analyse en laboratoire suit mi-novembre et les commandes ouvrent fin décembre. Ce sont des estimations, et cette page est mise à jour au fil du parcours de l'huile.",
       },
       {
         question: "Quelles huiles compte la récolte 26/27 ?",
         answer: "Trois huiles monovariétales : la Coratina des Pouilles (corsée et intense), la Peranzana des Pouilles (douce et fruitée, nouvelle cette récolte) et la Picual d'Andalousie (verte et herbacée).",
       },
       {
-        question: "Puis-je précommander la nouvelle récolte ?",
-        answer: "Les précommandes ouvrent début décembre. Laissez votre e-mail sur cette page et vous recevrez un e-mail le jour de leur ouverture.",
+        question: "Quand puis-je commander la nouvelle récolte ?",
+        answer: "Les commandes ouvrent fin décembre. Laissez votre e-mail sur cette page et vous recevrez un e-mail le jour de leur ouverture.",
       },
       {
         question: "Y aura-t-il une nouvelle Nocellara pour la prochaine récolte ?",
@@ -309,7 +309,7 @@ const fr: NewHarvestContent = {
   },
   closing: {
     h2: "Recevez la récolte 26/27 en premier",
-    lead: "Nous vous écrivons le jour de l'ouverture des précommandes.",
+    lead: "Nous vous écrivons le jour de l'ouverture des commandes.",
   },
 };
 
@@ -318,12 +318,12 @@ const nl: NewHarvestContent = {
   meta: {
     title: "Olijfolie van de nieuwe oogst 26/27: status en verzenddatum | ATTIMO",
     description:
-      "Waar de olijfolie van vroege oogst 26/27 van ATTIMO vandaag staat: persen vanaf half oktober, labanalyse half november, verzending vanaf half december. Coratina, Peranzana en Picual.",
+      "Waar de olijfolie van vroege oogst 26/27 van ATTIMO vandaag staat: persen vanaf half oktober, labanalyse half november, verzending vanaf begin januari. Coratina, Peranzana en Picual.",
   },
   nav: { status: "Status", oils: "Oliën", freshness: "Versheid", faq: "FAQ" },
   hero: {
     eyebrow: "Oogst 26/27",
-    h1: "Olijfolie van de nieuwe oogst: geperst in oktober, verzonden vanaf half december",
+    h1: "Olijfolie van de nieuwe oogst: geperst in oktober, verzonden vanaf begin januari",
     lead: "Drie olijfoliën rijk aan polyfenolen, vroeg geoogst en binnen enkele uren geperst. Volg elke stap van de pers tot aan je deur, en krijg ze als eerste.",
     now: "Nu",
     updated: "Bijgewerkt op {date}",
@@ -336,8 +336,8 @@ const nl: NewHarvestContent = {
       "De olijven worden nog groen geplukt en binnen enkele uren geperst. Groene olijven geven minder olie en meer polyfenolen.",
       "Een monster van elke olie gaat vóór het bottelen naar een onafhankelijk lab. De Coratina van vorig seizoen werd met HPLC getest in een ISO 17025-lab dat erkend is door de Internationale Olijfraad.",
       "Elke olie wordt gebotteld zodra het labresultaat binnen is.",
-      "Iedereen op de lijst krijgt een e-mail op de dag dat de voorverkoop opent.",
-      "Voorverkooporders worden als eerste verzonden.",
+      "Iedereen op de lijst krijgt een e-mail op de dag dat de bestellingen openen.",
+      "Bestellingen worden verzonden in de volgorde waarin ze binnenkomen.",
     ],
   },
   oils: {
@@ -357,7 +357,7 @@ const nl: NewHarvestContent = {
     eyebrow: "Versheid",
     h2: "Waarom we op de nieuwe oogst wachten",
     body1: "Polyfenolen beginnen te dalen op de dag dat een olie geperst wordt. Licht, warmte en lucht versnellen dat, en niets houdt het tegen.",
-    body2: "Daarom verkopen we alleen de nieuwste oogst. Wat er over is van 25/26 is nu in de uitverkoop, en de olie van 26/27 wordt verzonden vanaf half december.",
+    body2: "Daarom verkopen we alleen de nieuwste oogst. Wat er over is van 25/26 is nu in de uitverkoop, en de olie van 26/27 wordt verzonden vanaf begin januari.",
     saleLink: "Uitverkoop vorig seizoen",
     chart: {
       title: "Polyfenolen dalen na het persen",
@@ -373,15 +373,15 @@ const nl: NewHarvestContent = {
     items: [
       {
         question: "Wanneer wordt de oogst 26/27 verzonden?",
-        answer: "Vanaf half december 2026. Het persen begon half oktober, de labanalyse volgt half november en de voorverkoop opent begin december. Dit zijn schattingen, en deze pagina wordt bijgewerkt naarmate de olie vordert.",
+        answer: "Vanaf begin januari 2027. Het persen begon half oktober, de labanalyse volgt half november en de bestellingen openen eind december. Dit zijn schattingen, en deze pagina wordt bijgewerkt naarmate de olie vordert.",
       },
       {
         question: "Welke oliën zitten in de oogst 26/27?",
         answer: "Drie oliën van één olijfras: Coratina uit Apulië (krachtig en pittig), Peranzana uit Apulië (zacht en fruitig, nieuw deze oogst) en Picual uit Andalusië (groen en grassig).",
       },
       {
-        question: "Kan ik de nieuwe oogst vooraf bestellen?",
-        answer: "De voorverkoop opent begin december. Laat je e-mailadres achter op deze pagina, dan krijg je een e-mail op de dag dat ze opent.",
+        question: "Wanneer kan ik de nieuwe oogst bestellen?",
+        answer: "De bestellingen openen eind december. Laat je e-mailadres achter op deze pagina, dan krijg je een e-mail op de dag dat ze opent.",
       },
       {
         question: "Komt er een nieuwe Nocellara bij de volgende oogst?",
@@ -400,7 +400,7 @@ const nl: NewHarvestContent = {
   },
   closing: {
     h2: "Krijg de oogst 26/27 als eerste",
-    lead: "We mailen je op de dag dat de voorverkoop opent.",
+    lead: "We mailen je op de dag dat de bestellingen openen.",
   },
 };
 
@@ -409,12 +409,12 @@ const da: NewHarvestContent = {
   meta: {
     title: "Olivenolie fra ny høst 26/27: status og afsendelsesdato | ATTIMO",
     description:
-      "Hvor ATTIMOs olivenolie fra tidlig høst 26/27 står i dag: presning fra midt i oktober, laboratorieanalyse i midten af november, forsendelse fra midten af december. Coratina, Peranzana og Picual.",
+      "Hvor ATTIMOs olivenolie fra tidlig høst 26/27 står i dag: presning fra midt i oktober, laboratorieanalyse i midten af november, forsendelse fra starten af januar. Coratina, Peranzana og Picual.",
   },
   nav: { status: "Status", oils: "Olier", freshness: "Friskhed", faq: "FAQ" },
   hero: {
     eyebrow: "Høst 26/27",
-    h1: "Olivenolie fra ny høst: presset i oktober, afsendes fra midten af december",
+    h1: "Olivenolie fra ny høst: presset i oktober, afsendes fra starten af januar",
     lead: "Tre olivenolier med højt indhold af polyfenoler, høstet tidligt og presset inden for få timer. Følg hvert trin fra pressen til din dør, og få dem først.",
     now: "Nu",
     updated: "Opdateret {date}",
@@ -427,8 +427,8 @@ const da: NewHarvestContent = {
       "Oliverne plukkes, mens de stadig er grønne, og presses inden for få timer. Grønne oliven giver mindre olie og flere polyfenoler.",
       "En prøve af hver olie sendes til et uafhængigt laboratorium før aftapning. Sidste sæsons Coratina blev testet med HPLC på et ISO 17025-laboratorium, der er anerkendt af Det Internationale Olivenråd.",
       "Hver olie aftappes, når laboratorieresultatet foreligger.",
-      "Alle på listen får en e-mail den dag, forudbestillingen åbner.",
-      "Forudbestillinger sendes først.",
+      "Alle på listen får en e-mail den dag, bestillingerne åbner.",
+      "Bestillinger sendes i den rækkefølge, de kommer ind.",
     ],
   },
   oils: {
@@ -448,7 +448,7 @@ const da: NewHarvestContent = {
     eyebrow: "Friskhed",
     h2: "Hvorfor vi venter på den nye høst",
     body1: "Polyfenoler begynder at falde den dag, en olie presses. Lys, varme og luft får det til at gå hurtigere, og intet stopper det.",
-    body2: "Derfor sælger vi kun den nyeste høst. Det, der er tilbage af 25/26, er på udsalg nu, og olien fra 26/27 sendes fra midten af december.",
+    body2: "Derfor sælger vi kun den nyeste høst. Det, der er tilbage af 25/26, er på udsalg nu, og olien fra 26/27 sendes fra starten af januar.",
     saleLink: "Udsalg fra sidste sæson",
     chart: {
       title: "Polyfenoler falder efter presning",
@@ -464,15 +464,15 @@ const da: NewHarvestContent = {
     items: [
       {
         question: "Hvornår sendes høsten 26/27?",
-        answer: "Fra midten af december 2026. Presningen begyndte midt i oktober, laboratorieanalysen følger i midten af november, og forudbestillingen åbner i starten af december. Det er estimater, og siden opdateres, efterhånden som olien er på vej.",
+        answer: "Fra starten af januar 2027. Presningen begyndte midt i oktober, laboratorieanalysen følger i midten af november, og bestillingerne åbner i slutningen af december. Det er estimater, og siden opdateres, efterhånden som olien er på vej.",
       },
       {
         question: "Hvilke olier er med i høsten 26/27?",
         answer: "Tre olier af én sort: Coratina fra Apulien (kraftig og intens), Peranzana fra Apulien (mild og frugtig, ny i denne høst) og Picual fra Andalusien (grøn og græsagtig).",
       },
       {
-        question: "Kan jeg forudbestille den nye høst?",
-        answer: "Forudbestillingen åbner i starten af december. Skriv din e-mail på denne side, så får du en e-mail den dag, den åbner.",
+        question: "Hvornår kan jeg bestille den nye høst?",
+        answer: "Bestillingerne åbner i slutningen af december. Skriv din e-mail på denne side, så får du en e-mail den dag, den åbner.",
       },
       {
         question: "Kommer der en ny Nocellara i den næste høst?",
@@ -491,7 +491,7 @@ const da: NewHarvestContent = {
   },
   closing: {
     h2: "Få høsten 26/27 først",
-    lead: "Vi sender dig en e-mail den dag, forudbestillingen åbner.",
+    lead: "Vi sender dig en e-mail den dag, bestillingerne åbner.",
   },
 };
 
@@ -500,12 +500,12 @@ const sv: NewHarvestContent = {
   meta: {
     title: "Olivolja från ny skörd 26/27: status och leveransdatum | ATTIMO",
     description:
-      "Var ATTIMOs olivolja från tidig skörd 26/27 står i dag: pressning från mitten av oktober, labbanalys i mitten av november, leverans från mitten av december. Coratina, Peranzana och Picual.",
+      "Var ATTIMOs olivolja från tidig skörd 26/27 står i dag: pressning från mitten av oktober, labbanalys i mitten av november, leverans från början av januari. Coratina, Peranzana och Picual.",
   },
   nav: { status: "Status", oils: "Oljor", freshness: "Färskhet", faq: "FAQ" },
   hero: {
     eyebrow: "Skörd 26/27",
-    h1: "Olivolja från ny skörd: pressad i oktober, levereras från mitten av december",
+    h1: "Olivolja från ny skörd: pressad i oktober, levereras från början av januari",
     lead: "Tre olivoljor med hög halt av polyfenoler, skördade tidigt och pressade inom några timmar. Följ varje steg från pressen till din dörr, och få dem först.",
     now: "Nu",
     updated: "Uppdaterad {date}",
@@ -518,8 +518,8 @@ const sv: NewHarvestContent = {
       "Oliverna plockas medan de fortfarande är gröna och pressas inom några timmar. Gröna oliver ger mindre olja och mer polyfenoler.",
       "Ett prov av varje olja skickas till ett oberoende labb före buteljering. Förra säsongens Coratina testades med HPLC i ett ISO 17025-labb som är erkänt av Internationella olivrådet.",
       "Varje olja buteljeras när labbresultatet har kommit.",
-      "Alla på listan får ett mejl samma dag som förbeställningen öppnar.",
-      "Förbeställningar skickas först.",
+      "Alla på listan får ett mejl samma dag som beställningarna öppnar.",
+      "Beställningar skickas i den ordning de kommer in.",
     ],
   },
   oils: {
@@ -539,7 +539,7 @@ const sv: NewHarvestContent = {
     eyebrow: "Färskhet",
     h2: "Varför vi väntar på den nya skörden",
     body1: "Polyfenoler börjar minska samma dag som en olja pressas. Ljus, värme och luft gör att det går snabbare, och ingenting stoppar det.",
-    body2: "Därför säljer vi bara den senaste skörden. Det som finns kvar av 25/26 är på rea nu, och oljan från 26/27 skickas från mitten av december.",
+    body2: "Därför säljer vi bara den senaste skörden. Det som finns kvar av 25/26 är på rea nu, och oljan från 26/27 skickas från början av januari.",
     saleLink: "Rea på förra säsongen",
     chart: {
       title: "Polyfenoler minskar efter pressning",
@@ -555,15 +555,15 @@ const sv: NewHarvestContent = {
     items: [
       {
         question: "När levereras skörden 26/27?",
-        answer: "Från mitten av december 2026. Pressningen började i mitten av oktober, labbanalysen följer i mitten av november och förbeställningen öppnar i början av december. Det är uppskattningar, och sidan uppdateras allteftersom oljan är på väg.",
+        answer: "Från början av januari 2027. Pressningen började i mitten av oktober, labbanalysen följer i mitten av november och beställningarna öppnar i slutet av december. Det är uppskattningar, och sidan uppdateras allteftersom oljan är på väg.",
       },
       {
         question: "Vilka oljor ingår i skörden 26/27?",
         answer: "Tre oljor från en enda sort: Coratina från Apulien (kraftig och intensiv), Peranzana från Apulien (mjuk och fruktig, ny i den här skörden) och Picual från Andalusien (grön och gräsig).",
       },
       {
-        question: "Kan jag förbeställa den nya skörden?",
-        answer: "Förbeställningen öppnar i början av december. Lämna din mejladress på den här sidan så får du ett mejl samma dag som den öppnar.",
+        question: "När kan jag beställa den nya skörden?",
+        answer: "Beställningarna öppnar i slutet av december. Lämna din mejladress på den här sidan så får du ett mejl samma dag som den öppnar.",
       },
       {
         question: "Kommer det en ny Nocellara i nästa skörd?",
@@ -582,7 +582,7 @@ const sv: NewHarvestContent = {
   },
   closing: {
     h2: "Få skörden 26/27 först",
-    lead: "Vi mejlar dig samma dag som förbeställningen öppnar.",
+    lead: "Vi mejlar dig samma dag som beställningarna öppnar.",
   },
 };
 

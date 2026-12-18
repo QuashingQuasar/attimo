@@ -121,7 +121,7 @@ export const fr: Dict = {
       placeholder: "E-mail",
       button: "Recevez-la fraîche du pressoir",
       secondary: "Soldes de fin de saison",
-      success: "Vous êtes sur la liste. Premier e-mail à l'ouverture des précommandes.",
+      success: "Vous êtes sur la liste. Premier e-mail à l'ouverture des commandes.",
     },
     cta: "Découvrir la récolte 25/26", // REVIEW
     badges: [
@@ -139,7 +139,7 @@ export const fr: Dict = {
     eyebrow: "Récolte 26/27 en route",
     heading: "Huile d'olive de la nouvelle récolte",
     intro: "Trois cultivars, cueillis verts et pressés en quelques heures pour un maximum de saveur et de bienfaits pour la santé.",
-    formLine: "Inscrivez-vous et soyez prévenu en premier à l'ouverture des précommandes.",
+    formLine: "Inscrivez-vous et soyez prévenu en premier à l'ouverture des commandes.",
     button: "La recevoir fraîche",
     polyLabel: "Polyphénols",
     polyPending: "Résultats du labo à venir",
@@ -151,8 +151,8 @@ export const fr: Dict = {
       { label: "Pressage", when: "mi-octobre" },
       { label: "Analyse en labo", when: "mi-novembre" },
       { label: "Mise en bouteille", when: "début décembre" },
-      { label: "Ouverture des précommandes", when: "début décembre" },
-      { label: "Expédition", when: "mi-décembre" },
+      { label: "Ouverture des commandes", when: "fin décembre" },
+      { label: "Expédition", when: "début janvier" },
     ],
     note: "Les estimations sont mises à jour au fil du parcours de l'huile. Dernière mise à jour : {date}.",
     pageLink: "Suivez la récolte 26/27 étape par étape",

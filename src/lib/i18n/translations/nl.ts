@@ -120,7 +120,7 @@ export const nl: Dict = {
       placeholder: "E-mail",
       button: "Haal ze vers van de pers",
       secondary: "Uitverkoop vorig seizoen",
-      success: "Je staat op de lijst. Eerste mail zodra de voorverkoop opent.",
+      success: "Je staat op de lijst. Eerste mail zodra de bestellingen openen.",
     },
     cta: "Shop de 25/26-oogst", // REVIEW
     badges: [
@@ -138,7 +138,7 @@ export const nl: Dict = {
     eyebrow: "Oogst 26/27 is onderweg",
     heading: "Olijfolie van de verse oogst",
     intro: "Drie cultivars, groen geplukt en binnen enkele uren geperst voor maximale smaak en gezondheidsvoordelen.",
-    formLine: "Schrijf je in en hoor als eerste wanneer de voorverkoop opent.",
+    formLine: "Schrijf je in en hoor als eerste wanneer de bestellingen openen.",
     button: "Vers binnenhalen",
     polyLabel: "Polyfenolen",
     polyPending: "Labresultaten volgen",
@@ -150,8 +150,8 @@ export const nl: Dict = {
       { label: "Persen", when: "half oktober" },
       { label: "Labanalyse", when: "half november" },
       { label: "Bottelen", when: "begin december" },
-      { label: "Voorverkoop open", when: "begin december" },
-      { label: "Verzending", when: "half december" },
+      { label: "Bestellingen open", when: "eind december" },
+      { label: "Verzending", when: "begin januari" },
     ],
     note: "Schattingen worden bijgewerkt naarmate de olie vordert. Laatst bijgewerkt: {date}.",
     pageLink: "Volg de oogst 26/27 stap voor stap",
