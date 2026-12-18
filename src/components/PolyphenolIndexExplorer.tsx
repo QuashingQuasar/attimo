@@ -54,7 +54,7 @@ export default function PolyphenolIndexExplorer({ rows, labels: L, lang }: { row
 
   const chip = (active: boolean, onClick: () => void, text: string, key: string) => (
     <button key={key} type="button" onClick={onClick} className="rounded-full px-3 py-1.5 transition-colors"
-      style={{ fontFamily: SG, fontSize: ".88rem", border: `1px solid ${active ? GREEN : "rgba(27,66,41,.25)"}`, backgroundColor: active ? GREEN : "transparent", color: active ? CREAM : GREEN, cursor: "pointer" }}>
+      style={{ fontFamily: SG, fontSize: ".88rem", border: `1px solid ${active ? GREEN : "color-mix(in srgb, var(--ink) 25%, transparent)"}`, backgroundColor: active ? GREEN : "transparent", color: active ? CREAM : "var(--ink)", cursor: "pointer" }} aria-pressed={active}>
       {text}
     </button>
   );
@@ -66,6 +66,9 @@ export default function PolyphenolIndexExplorer({ rows, labels: L, lang }: { row
   );
   const th = (text: string, key?: SortKey, right = false) => (
     <th key={text} className={`px-3 py-3 align-bottom ${right ? "text-right" : "text-left"}`} style={{ fontFamily: UDC, fontWeight: 700, fontSize: ".8rem", lineHeight: 1.15, cursor: key ? "pointer" : "default", userSelect: "none" }}
+      aria-sort={key && sort.key === key ? (sort.dir === -1 ? "descending" : "ascending") : undefined}
+      tabIndex={key ? 0 : undefined}
+      onKeyDown={key ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : -1 })); } } : undefined}
       onClick={key ? () => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : -1 })) : undefined}>
       {text}{key && sort.key === key ? (sort.dir === -1 ? " ↓" : " ↑") : ""}
     </th>
@@ -76,7 +79,7 @@ export default function PolyphenolIndexExplorer({ rows, labels: L, lang }: { row
     <div>
       <div className="grid gap-4 mb-6">
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={L.search} aria-label={L.search}
-          className="w-full rounded-lg px-4 py-3 outline-none" style={{ fontFamily: SG, fontSize: "1rem", color: "var(--ink)", backgroundColor: "var(--surface)", border: "1px solid color-mix(in srgb, var(--ink) 25%, transparent)" }} />
+          className="w-full rounded-lg px-4 py-3" style={{ fontFamily: SG, fontSize: "1rem", color: "var(--ink)", backgroundColor: "var(--surface)", border: "1px solid color-mix(in srgb, var(--ink) 25%, transparent)" }} />
         {group(L.origin, [{ key: "all", text: L.all, active: !country, onClick: () => setCountry(null) }, ...countries.map((c) => ({ key: c, text: c, active: country === c, onClick: () => setCountry(country === c ? null : c) }))])}
         {group(L.availability, [{ key: "all", text: L.all, active: !region, onClick: () => setRegion(null) }, ...["EU", "UK", "US", "none"].map((r) => ({ key: r, text: r === "none" ? L.noneRegion : regionLabel[r], active: region === r, onClick: () => setRegion(region === r ? null : r) }))])}
         {group(L.price, [{ key: "all", text: L.all, active: band === null, onClick: () => setBand(null) }, ...L.bands.map((b, i) => ({ key: b, text: b, active: band === i, onClick: () => setBand(band === i ? null : i) }))])}
