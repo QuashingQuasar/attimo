@@ -526,6 +526,9 @@ All colors MUST be HSL.
    (site pages and product pages alike) it follows the drawer's text token instead. */
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off)) .cart-ship-value[data-free="true"] { color: var(--ink) !important; }
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off)) .cart-ship-value[data-free="false"] { color: color-mix(in srgb, var(--ink) 70%, transparent) !important; }
+/* Market guide: ATTIMO's table row. Its lime wash turns mid-green on the dark page under cream text
+   (4.06:1); dark paints it like the row's own sticky first cell, var(--row-mine). */
+:root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .guide-row-mine { background-color: var(--row-mine) !important; }
 /* Polyphenol bars: on a dark page the ATTIMO bar takes lime so it stays the brightest. */
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .pc-bar-attimo { background-color: #B3E58C !important; }
 :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .pc-bar-attimo, :root[data-theme="dark"] .theme-scope:not(:has(.theme-off, .pdp-theme)) .pc-bar-attimo .text-cream { color: #1B4229 !important; }
