@@ -493,7 +493,9 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   const boxImages = CORATINA_3L_IMAGES.map((url) => ({
     node: { url, altText: "ATTIMO Coratina 3L bag-in-box" },
   }));
-  const activeImages = isBox ? boxImages : productImages;
+  // 26/27 pages show the new bottle only: the other Shopify photos carry last
+  // season's labels until new ones are shot.
+  const activeImages = isBox ? boxImages : season ? productImages.slice(0, 1) : productImages;
   const currencyCode = product.node.priceRange.minVariantPrice.currencyCode;
 
   const isInStock = forcedState === "in-stock" || forcedState === "sale" || forcedState === "low" || forcedState === "box-out" || forcedState === "unsupported"

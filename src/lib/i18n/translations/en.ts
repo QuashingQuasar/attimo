@@ -385,7 +385,7 @@ export const en = {
     soldOut: "Sold Out",
     comingSoon: "Coming Soon",
     backSoon: "Back Soon",
-    newBatchHeading: "New Harvest on the Way", // REVIEW
+    newBatchHeading: "New Harvest Arriving In ~1 Week", // REVIEW
     // {name} = variety ("Coratina").
     newBatchSubtitle:
       "Leave your email and we'll write the day the 26/27 {name} is available.", // REVIEW
