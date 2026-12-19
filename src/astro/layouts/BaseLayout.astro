@@ -258,12 +258,38 @@ const allJsonLd = [organizationJsonLd, ...jsonLdArray];
       // Live site only, so localhost and preview deployments send nothing to
       // GA4, Google Ads or Meta. Tag Assistant's preview mode (it adds
       // gtm_debug to the URL) still loads the container anywhere.
+      //
+      // Delayed load: the container (GA4, Google Ads, Meta pixel, ~530 KB)
+      // used to start parsing while the page was still hydrating, costing
+      // ~400 ms of main-thread time on a mid-range phone. It now loads at the
+      // first of: any interaction, the browser going idle after the load
+      // event, or 3.5 s after this script runs. Every dataLayer push and
+      // consent command made before then is queued and replayed in order when
+      // the container starts, so no event or consent state is lost.
       if (location.hostname === 'attimo-oil.com' || /[?&]gtm_debug=/.test(location.search)) {
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-T5HD4T66');
+        (function (w, d) {
+          w.dataLayer = w.dataLayer || [];
+          w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var done = false;
+          var events = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove'];
+          function load() {
+            if (done) return;
+            done = true;
+            events.forEach(function (e) { w.removeEventListener(e, load, true); });
+            var j = d.createElement('script');
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T5HD4T66';
+            d.head.appendChild(j);
+          }
+          events.forEach(function (e) { w.addEventListener(e, load, { capture: true, passive: true, once: true }); });
+          function whenIdle() {
+            if ('requestIdleCallback' in w) w.requestIdleCallback(load, { timeout: 2000 });
+            else w.setTimeout(load, 1000);
+          }
+          if (d.readyState === 'complete') whenIdle();
+          else w.addEventListener('load', whenIdle, { once: true });
+          w.setTimeout(load, 3500);
+        })(window, document);
       }
     </script>
     <!-- End Google Tag Manager -->
