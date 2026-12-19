@@ -16,7 +16,7 @@ import { sanityClient } from "@/lib/sanity";
 import { DEFAULT_LOCALE, formatPrice } from "@/lib/i18n/config";
 import { buildPdpLab } from "@/lib/certificates/pdpLab";
 // Same design and lab sheet as the Coratina bottle page.
-const lab = await buildPdpLab("coratina-2526-hplc-2025-11");
+const lab = await buildPdpLab("coratina-2627-hplc-2026-11");
 
 const locale = DEFAULT_LOCALE;
 const bottleShopifyHandle = resolveShopifyHandle("coratina");
@@ -50,7 +50,7 @@ const priceAmount = locale.prices.coratina3L ?? 89;
 const priceLabel = formatPrice(priceAmount, locale);
 
 const title = "Coratina 3L Bag-in-Box | High-Polyphenol Early Harvest Olive Oil";
-const description = `The 3L bag-in-box of our Coratina — 847mg/kg polyphenols, single-variety, early harvest. 200 servings, best value per litre. Also available as a 500ml bottle. ${priceLabel}.`;
+const description = `The 3L bag-in-box of our Coratina, 2026/27 harvest: 1,094 mg/kg polyphenols (IOC Method 2), single-variety, early harvest. 200 servings, best value per litre. Also available as a 500ml bottle. ${priceLabel}.`;
 const canonicalUrl = "https://attimo-oil.com/product/coratina-3l";
 
 const productJsonLd = {
@@ -96,6 +96,7 @@ const productJsonLd = {
     initialBlogPosts={blogPosts}
     initialFormat="box"
     lab={lab}
+    season={{ harvestBadge: "Harvest 26/27", harvestDate: "October 2026" }}
     design="sheet"
     contentFigures
     client:load

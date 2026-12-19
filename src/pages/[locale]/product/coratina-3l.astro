@@ -53,7 +53,7 @@ const priceAmount = locale.prices.coratina3L ?? 89;
 const priceLabel = formatPrice(priceAmount, locale);
 
 const title = "Coratina 3L Bag-in-Box | High-Polyphenol Early Harvest Olive Oil";
-const description = `The 3L bag-in-box of our Coratina — 847mg/kg polyphenols, single-variety, early harvest. 200 servings, best value per litre. Also available as a 500ml bottle. ${priceLabel}.`;
+const description = `The 3L bag-in-box of our Coratina, 2026/27 harvest: 1,094 mg/kg polyphenols (IOC Method 2), single-variety, early harvest. 200 servings, best value per litre. Also available as a 500ml bottle. ${priceLabel}.`;
 const canonicalUrl = `https://attimo-oil.com/${locale.slug}/product/coratina-3l`;
 
 const productJsonLd = {
@@ -80,8 +80,8 @@ const productJsonLd = {
 // The product page design (Dec 2026): the lab sheet with this page's own
 // lab values; the certificate gives the lab and the month.
 import { buildPdpLab } from "@/lib/certificates/pdpLab";
-const CERT_BY_OIL = { coratina: "coratina-2526-hplc-2025-11", nocellara: "nocellara-2526-hplc-2025-11", picual: "picual-2526-folin-2026-02" } as const;
-const lab = await buildPdpLab(CERT_BY_OIL["coratina" as keyof typeof CERT_BY_OIL]);
+// The 3L box carries the 26/27 Coratina.
+const lab = await buildPdpLab("coratina-2627-hplc-2026-11");
 
 ---
 
@@ -109,6 +109,7 @@ const lab = await buildPdpLab(CERT_BY_OIL["coratina" as keyof typeof CERT_BY_OIL
     locale={locale}
     initialFormat="box"
     lab={lab}
+    season={{ harvestBadge: "Harvest 26/27", harvestDate: "October 2026" }}
     design="sheet"
     contentFigures
     client:load

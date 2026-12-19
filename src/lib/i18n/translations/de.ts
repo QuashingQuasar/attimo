@@ -367,6 +367,9 @@ export const de: Dict = {
     backSoon: "Bald zurück",
     newBatchHeading: "Neue Ernte unterwegs",
     newBatchSubtitle: "Wir schicken dir eine E-Mail, sobald {name} aus der neuen Ernte verfügbar ist.",
+    betweenSeasonBadge: "Ausverkauft", // TRANSLATE once the English is approved
+    pastSeasonHeading: "Nocellara 25/26 has sold out", // TRANSLATE once the English is approved
+    pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // TRANSLATE once the English is approved
     attrVariety: "Sorte",
     attrOrigin: "Herkunft",
     attrHarvest: "Ernte",
@@ -614,7 +617,7 @@ export const de: Dict = {
   productMeta: {
     coratina: {
       title: "Coratina | Sortenreines Olivenöl, reich an Polyphenolen, frühe Ernte", // REVIEW
-      description: "Natives Olivenöl extra Coratina mit 847mg/kg Polyphenolen – unser höchster Wert. Bio-zertifiziert, sortenrein, frühe Ernte, kalt gepresst. 500ml.", // REVIEW
+      description: "Natives Olivenöl extra Coratina mit 1.094 mg/kg Polyphenolen (IOC Method 2) – unser höchster Wert. Bio-zertifiziert, sortenrein, frühe Ernte, kalt gepresst. 500ml.", // REVIEW
       productName: "Attimo Coratina Natives Olivenöl extra 500ml",
     },
     nocellara: {
@@ -624,7 +627,7 @@ export const de: Dict = {
     },
     picual: {
       title: "Picual | Sortenreines Olivenöl, reich an Polyphenolen, frühe Ernte", // REVIEW
-      description: "Natives Olivenöl extra Picual aus Andalusien. Sortenrein, frühe Ernte, kalt gepresst. 675mg/kg Polyphenole, im Labor getestet. 500ml.", // REVIEW
+      description: "Natives Olivenöl extra Picual aus Andalusien. Sortenrein, frühe Ernte, kalt gepresst. 389 mg/kg Polyphenole (IOC Method 1), im Labor getestet. 500ml.", // REVIEW
       productName: "Attimo Picual Natives Olivenöl extra 500ml",
     },
   },

@@ -12,7 +12,7 @@ import { DEFAULT_LOCALE, currentPrice, formatPrice } from "@/lib/i18n/config";
 // Lab figures: the 26/27 Tello report (11 Dec 2026) as measured, on IOC
 // Method 1 (./_picual2627Lab.ts). Freshness figures not in yet.
 // Not indexed; replaces /product/picual once 26/27 is in stock.
-import { picual2627Lab } from "./_picual2627Lab";
+import { picual2627Lab } from "@/lib/certificates/picual2627Lab";
 const handle = "picual" as const;
 const lab = await picual2627Lab();
 // The 26/27 bottle, badge and harvest month in place of the 25/26 ones.

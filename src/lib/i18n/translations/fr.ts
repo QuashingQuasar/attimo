@@ -361,6 +361,9 @@ export const fr: Dict = {
     backSoon: "Bientôt de retour",
     newBatchHeading: "Nouvelle récolte en route",
     newBatchSubtitle: "Nous vous enverrons un e-mail dès que la {name} de la nouvelle récolte sera disponible.",
+    betweenSeasonBadge: "Épuisé", // TRANSLATE once the English is approved
+    pastSeasonHeading: "Nocellara 25/26 has sold out", // TRANSLATE once the English is approved
+    pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // TRANSLATE once the English is approved
     attrVariety: "Variété",
     attrOrigin: "Origine",
     attrHarvest: "Récolte",
@@ -605,7 +608,7 @@ export const fr: Dict = {
   productMeta: {
     coratina: {
       title: "Coratina | Huile d'olive monovariétale, riche en polyphénols, récolte précoce", // REVIEW
-      description: "Huile d'olive vierge extra Coratina à 847mg/kg de polyphénols — notre plus élevée. Certifiée bio, monovariétale, récolte précoce, pressée à froid. 500ml.", // REVIEW
+      description: "Huile d'olive vierge extra Coratina à 1 094 mg/kg de polyphénols (IOC Method 2) — notre plus élevée. Certifiée bio, monovariétale, récolte précoce, pressée à froid. 500ml.", // REVIEW
       productName: "Huile d'olive vierge extra Attimo Coratina 500ml",
     },
     nocellara: {
@@ -615,7 +618,7 @@ export const fr: Dict = {
     },
     picual: {
       title: "Picual | Huile d'olive monovariétale, riche en polyphénols, récolte précoce", // REVIEW
-      description: "Huile d'olive vierge extra Picual d'Andalousie. Monovariétale, récolte précoce, pressée à froid. 675mg/kg de polyphénols, testée en laboratoire. 500ml.", // REVIEW
+      description: "Huile d'olive vierge extra Picual d'Andalousie. Monovariétale, récolte précoce, pressée à froid. 389 mg/kg de polyphénols (IOC Method 1), testée en laboratoire. 500ml.", // REVIEW
       productName: "Huile d'olive vierge extra Attimo Picual 500ml",
     },
   },
