@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
-import { aggregateRating, reviews } from "@/lib/reviewSchema";
+import { getProductReviews, reviewJsonLd } from "@/lib/junip";
 import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
 import { resolveShopifyHandle } from "@/lib/productContent";
 import { sanityClient } from "@/lib/sanity";
@@ -22,6 +22,8 @@ export function getStaticPaths() {
 
 const { handle } = Astro.params as { handle: "coratina" | "nocellara" | "picual" };
 const shopifyHandle = resolveShopifyHandle(handle);
+// This product's own Junip reviews: shown in the reviews band and marked up below.
+const reviews = await getProductReviews(shopifyHandle);
 const lab = await buildPdpLab(CERT_BY_OIL[handle]);
 
 const [allProducts, exactHandleProducts, sellingPlans, blogPosts] = await Promise.all([
@@ -111,8 +113,7 @@ const productJsonLd = {
     availability,
     itemCondition: "https://schema.org/NewCondition",
   },
-  aggregateRating,
-  review: reviews,
+  ...reviewJsonLd(reviews),
 };
 
 const hreflangPath = `/product/${handle}`;
@@ -140,5 +141,6 @@ const hreflangPath = `/product/${handle}`;
     design="sheet"
     contentFigures
     client:load
+    reviews={reviews}
   />
 </BaseLayout>

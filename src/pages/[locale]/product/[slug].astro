@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
-import { aggregateRating, reviews } from "@/lib/reviewSchema";
+import { getProductReviews, reviewJsonLd } from "@/lib/junip";
 import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
 import { resolveShopifyHandle } from "@/lib/productContent";
 import { sanityClient } from "@/lib/sanity";
@@ -28,6 +28,8 @@ export function getStaticPaths() {
 const { locale, handle } = Astro.props as { locale: Locale; handle: Handle };
 const shopifyHandle = resolveShopifyHandle(handle);
 const shopCtx = shopifyContextForLocale(locale);
+// This product's own Junip reviews: shown in the reviews band and marked up below.
+const reviews = await getProductReviews(shopifyHandle);
 
 const [allProducts, exactHandleProducts, sellingPlans, blogPosts] = await Promise.all([
   fetchProducts(50, undefined, shopCtx).catch(() => []),
@@ -151,8 +153,7 @@ const productJsonLd = {
       },
     },
   },
-  aggregateRating,
-  review: reviews,
+  ...reviewJsonLd(reviews),
 };
 // The product page design (Dec 2026): the lab sheet with this page's own
 // lab values; the certificate gives the lab and the month.
@@ -188,5 +189,6 @@ const lab = await buildPdpLab(CERT_BY_OIL[handle as keyof typeof CERT_BY_OIL]);
     design="sheet"
     contentFigures
     client:load
+    reviews={reviews}
   />
 </BaseLayout>

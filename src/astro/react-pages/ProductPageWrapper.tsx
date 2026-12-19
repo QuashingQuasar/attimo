@@ -6,6 +6,7 @@ import type { ProductFormat } from "@/components/FormatSelector";
 import type { ShopifyProduct, SellingPlan } from "@/lib/shopify";
 import type { Locale } from "@/lib/i18n/config";
 import type { PdpLab } from "@/lib/certificates/pdpLab";
+import type { ProductReview } from "@/lib/junip";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, refetchOnWindowFocus: false } },
@@ -37,9 +38,11 @@ interface Props {
   design?: "index" | "label" | "field" | "sheet";
   stockState?: string;
   contentFigures?: boolean;
+  /** This product's own Junip reviews, shown in the reviews band and marked up by the page. */
+  reviews?: ProductReview[];
 }
 
-export default function ProductPageWrapper({ handle, initialProducts, initialSellingPlans, initialBlogPosts, locale, initialFormat, mockProduct, lab, season, design, stockState, contentFigures }: Props) {
+export default function ProductPageWrapper({ handle, initialProducts, initialSellingPlans, initialBlogPosts, locale, initialFormat, mockProduct, lab, season, design, stockState, contentFigures, reviews }: Props) {
   if (typeof globalThis !== "undefined") {
     (globalThis as any).__ASTRO_PARAMS__ = { handle };
   }
@@ -58,6 +61,7 @@ export default function ProductPageWrapper({ handle, initialProducts, initialSel
         design={design}
         contentFigures={contentFigures}
         stockState={stockState}
+        reviews={reviews}
       />
       <Sonner />
     </QueryClientProvider>

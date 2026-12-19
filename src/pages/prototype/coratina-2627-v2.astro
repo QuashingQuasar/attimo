@@ -2,7 +2,6 @@
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
 import coratina2627Cutout from "@/assets/bottle-2627-coratina.webp?url";
-import { aggregateRating, reviews } from "@/lib/reviewSchema";
 import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
 import { resolveShopifyHandle } from "@/lib/productContent";
 import { sanityClient } from "@/lib/sanity";
@@ -105,8 +104,6 @@ const productJsonLd = {
     availability,
     itemCondition: "https://schema.org/NewCondition",
   },
-  aggregateRating,
-  review: reviews,
 };
 
 const hreflangPath = `/product/${handle}`;

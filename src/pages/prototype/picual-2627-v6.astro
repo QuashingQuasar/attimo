@@ -5,7 +5,6 @@ import { OIL_COLOURS, PRODUCT_LOOKS, darkTones } from "@/lib/oilColours";
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
 import picual2627Cutout from "@/assets/bottle-2627-picual.webp?url";
-import { aggregateRating, reviews } from "@/lib/reviewSchema";
 import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
 import { resolveShopifyHandle } from "@/lib/productContent";
 import { sanityClient } from "@/lib/sanity";
@@ -109,8 +108,6 @@ const productJsonLd = {
     availability,
     itemCondition: "https://schema.org/NewCondition",
   },
-  aggregateRating,
-  review: reviews,
 };
 
 const hreflangPath = `/product/${handle}`;
