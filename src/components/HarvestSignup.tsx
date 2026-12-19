@@ -59,8 +59,8 @@ export const HarvestSignup = ({ locale = DEFAULT_LOCALE, line, button, tone = "d
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t.hero.harvest.placeholder}
           aria-label={t.hero.harvest.placeholder}
-          className="flex-1 min-w-0 rounded-lg px-4 py-3.5 outline-none"
-          style={{ fontFamily: SG, fontSize: "1.02rem", color: "var(--ink)", backgroundColor: light ? "var(--surface)" : "rgba(255,250,234,.96)", border: light ? "2px solid #1B4229" : "2px solid rgba(255,250,234,.6)" }}
+          className="flex-1 min-w-0 rounded-lg px-4 py-3.5"
+          style={{ fontFamily: SG, fontSize: "1.02rem", color: light ? "var(--ink)" : "#1B4229", backgroundColor: light ? "var(--surface)" : "rgba(255,250,234,.96)", border: light ? "2px solid #1B4229" : "2px solid rgba(255,250,234,.6)" }}
         />
         <button
           type="submit"

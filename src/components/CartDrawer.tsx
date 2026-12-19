@@ -391,7 +391,7 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
         </button>
       </SheetTrigger>
 
-      <SheetContent className="w-full sm:max-w-lg flex flex-col h-full" style={{ backgroundColor: 'var(--page)' }}>
+      <SheetContent className="cart-drawer w-full sm:max-w-lg flex flex-col h-full" style={{ backgroundColor: 'var(--page)' }}>
         <SheetHeader className="flex-shrink-0 text-left">
           <SheetTitle asChild>
             <h1
@@ -552,7 +552,8 @@ export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { dark
                 <div className="flex justify-between items-center pb-2">
                   <span className="text-base" style={{ color: 'var(--ink)' }}>{t.shipping}</span>
                   <span
-                    className="text-base font-semibold"
+                    className="cart-ship-value text-base font-semibold"
+                    data-free={qualifiesForFreeShipping ? "true" : "false"}
                     style={{ color: qualifiesForFreeShipping ? '#1B4229' : 'rgba(27, 66, 41, 0.7)' }}
                   >
                     {qualifiesForFreeShipping ? t.free : t.calculatedAtCheckout}

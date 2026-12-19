@@ -369,6 +369,8 @@ const comp = p.total ? [
   .ci-link{margin-left:6px;font-family:'Space Grotesk',sans-serif;font-size:.98rem;color:#CDDB2D;text-decoration:underline;text-underline-offset:4px}
   .ci-ulink{font-family:'Space Grotesk',sans-serif;font-size:1rem;color:var(--ink-0e);text-decoration:underline;text-underline-offset:4px}
   .ci-btn:focus-visible,.ci-link:focus-visible,.ci-ulink:focus-visible{outline:2px solid #CDDB2D;outline-offset:3px}
+  /* On the light paper the chartreuse ring is 1.46:1 against cream, under the 3:1 a focus indicator needs; there it takes the ink. Dark keeps chartreuse. */
+  :global(:root:not([data-theme="dark"])) .ci-paper .ci-btn:focus-visible,:global(:root:not([data-theme="dark"])) .ci-paper .ci-ulink:focus-visible{outline-color:#0E1C15}
   .ci-labline{margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.02rem,1.2vw,1.15rem);color:rgba(255,250,234,.75)}
   /* Result tiles: the Index's tile style, one result each. */
   .ci-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:12px;margin:40px 0 0}

@@ -10,7 +10,7 @@ interface FooterProps {
 }
 
 const InstagramIcon = () => (
-  <a href="https://www.instagram.com/attimo.oil" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity inline-flex">
+  <a href="https://www.instagram.com/attimo.oil" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity inline-flex" aria-label="Instagram">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B3E58C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -100,7 +100,7 @@ export const Footer = ({ locale = DEFAULT_LOCALE }: FooterProps = {}) => {
 
   const Column = ({ heading, links }: { heading: string; links: { label: string; href: string }[] }) => (
     <div>
-      <h4 className="mb-4" style={headingStyle}>{heading}</h4>
+      <h3 className="mb-4" style={headingStyle}>{heading}</h3>
       <ul className="flex flex-col gap-2.5">
         {links.map((l) => (
           <li key={l.label}>

@@ -96,7 +96,7 @@ const linkStyle = "font-family: 'Space Grotesk', sans-serif; color: #B3E58C; fon
 
       {columns.map((col) => (
         <div>
-          <h4 class="mb-4" style={headingStyle}>{col.heading}</h4>
+          <h3 class="mb-4" style={headingStyle}>{col.heading}</h3>
           <ul class="flex flex-col gap-2.5">
             {col.links.map((l) => (
               <li><a href={l.href} class="hover:underline transition-colors" style={linkStyle}>{l.label}</a></li>

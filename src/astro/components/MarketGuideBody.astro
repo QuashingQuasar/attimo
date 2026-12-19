@@ -347,7 +347,7 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
               {glanceRows.map((e, i) => {
                 const mine = isMine(e); const ev = evidenceFor(e)!; const p = priceInfo(e); const sh = shipEur(ev);
                 return (
-                  <tr data-order={i} data-oil={`${e.brand} ${e.oil}`} data-total={e.total ?? ""} data-compounds={e.compounds ?? ""} data-method={methodOf(e)} data-price={p.eur ?? ""} data-value={e.value_per_100mg ?? ""} data-ship={sh ?? ""} style={`border-bottom:1px dashed ${onCream(0.35)}; ${mine ? "background-color:rgba(179,229,140,.45);" : ""}`}>
+                  <tr data-order={i} data-oil={`${e.brand} ${e.oil}`} data-total={e.total ?? ""} data-compounds={e.compounds ?? ""} data-method={methodOf(e)} data-price={p.eur ?? ""} data-value={e.value_per_100mg ?? ""} data-ship={sh ?? ""} class={mine ? "guide-row-mine" : undefined} style={`border-bottom:1px dashed ${onCream(0.35)}; ${mine ? "background-color:rgba(179,229,140,.45);" : ""}`}>
                     <td class="px-3 py-3 guide-sticky" style={mine ? "background-color:var(--row-mine);" : "background-color:var(--surface);"}>
                       <a href={`#oil-${e.id}`} class="flex items-center gap-3 group">
                         {e.image ? <img src={e.image} alt="" width="30" height="40" loading="lazy" class="flex-shrink-0 rounded" style={`width:30px; height:40px; object-fit:cover; border:1px solid ${onCream(0.12)};`} /> : <span class="flex-shrink-0 rounded" style={`width:30px; height:40px; background-color:${onCream(0.06)};`}></span>}
