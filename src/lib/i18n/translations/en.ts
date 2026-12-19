@@ -388,9 +388,9 @@ export const en = {
     newBatchHeading: "New Harvest on the Way", // REVIEW
     // {name} = variety ("Coratina").
     newBatchSubtitle:
-      "Orders open once the 26/27 {name} is bottled. Leave your email and we'll write the day they open.", // REVIEW
-    // Badge on a 26/27 page before the oil is bottled (between seasons).
-    betweenSeasonBadge: "Not yet bottled", // REVIEW
+      "Leave your email and we'll write the day the 26/27 {name} is available.", // REVIEW
+    // Badge on a 26/27 page while the oil is not yet on sale (between seasons).
+    betweenSeasonBadge: "Available in ~1 week", // REVIEW
     // Nocellara: sold out, not part of the 26/27 harvest. No email form.
     pastSeasonHeading: "Nocellara 25/26 has sold out", // REVIEW
     pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // REVIEW
