@@ -99,46 +99,56 @@ export async function storefrontApiRequest(query: string, variables: any = {}, a
   // cartCreate normally resolves in well under a second.
   // Guard AbortSignal.timeout — it exists in all browsers since mid-2022, but on
   // an older one (iOS 15 etc.) calling it would throw and break EVERY storefront
-  // request (product/inventory fetches included), not just checkout. On those
-  // browsers we simply skip the timeout and keep the prior (no-timeout) behaviour.
-  const timeoutSignal =
-    typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
-      ? AbortSignal.timeout(12000)
-      : undefined;
+  // request (product/inventory fetches included), not just checkout. Those
+  // browsers get the same 12s limit from an AbortController + timer (available
+  // since iOS 11.3), so a stalled cartCreate can't spin forever there either.
+  let timeoutSignal: AbortSignal | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+    timeoutSignal = AbortSignal.timeout(12000);
+  } else if (typeof AbortController !== "undefined") {
+    const controller = new AbortController();
+    timer = setTimeout(() => controller.abort(), 12000);
+    timeoutSignal = controller.signal;
+  }
   const endpoint = apiVersion
     ? `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/api/${apiVersion}/graphql.json`
     : SHOPIFY_STOREFRONT_URL;
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT_TOKEN
-    },
-    body: JSON.stringify({
-      query,
-      variables,
-    }),
-    signal: timeoutSignal,
-  });
-
-  if (response.status === 402) {
-    toast.error("Shopify: Payment required", {
-      description: "Shopify API access requires an active billing plan."
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT_TOKEN
+      },
+      body: JSON.stringify({
+        query,
+        variables,
+      }),
+      signal: timeoutSignal,
     });
-    return;
-  }
 
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
+    if (response.status === 402) {
+      toast.error("Shopify: Payment required", {
+        description: "Shopify API access requires an active billing plan."
+      });
+      return;
+    }
 
-  const data = await response.json();
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
   
-  if (data.errors) {
-    throw new Error(`Error calling Shopify: ${data.errors.map((e: any) => e.message).join(', ')}`);
-  }
+    if (data.errors) {
+      throw new Error(`Error calling Shopify: ${data.errors.map((e: any) => e.message).join(', ')}`);
+    }
 
-  return data;
+    return data;
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
 }
 
 const PRODUCTS_QUERY = `
