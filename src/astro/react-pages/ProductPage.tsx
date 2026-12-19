@@ -250,7 +250,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   const sheetBg = th ? T.surface : look ? `${look.field}66` : undefined;
   const ss = sheetStrings(locale.lang);
   // The lab sheet in the oil's print colour: the band and the oil's bars.
-  const sheetTone = { band: T.accent, bandText: T.onAccent, bar: T.accent };
+  // Bars: the oil's dark ink in light (the print colour is too pale on cream), its print colour in dark.
+  const sheetTone = { band: T.accent, bandText: T.onAccent, bar: T.fill };
   const sheetIndexHref = ss.indexHref;
   // The lab sheet from the page's own values: the six lab values listed on the
   // page (polyphenols, oleocanthal, oleacein, then acidity, peroxides, K270),
