@@ -969,11 +969,10 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
               {/* The oil's place on the Polyphenol Index, one line. */}
               {lab?.index && (
-                <a href={th ? sheetIndexHref : lab.index.href} className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-olive-dark hover:text-olive-medium transition-colors" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.9rem, 1.05vw, 1.063rem)' }}>
+                <p className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-olive-dark" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.9rem, 1.05vw, 1.063rem)' }}>
                   <span className="text-olive-medium">{ss.indexName}</span>
-                  <span className="font-bold" style={{ fontSize: '1.2em' }}>{lab.index.score}<span className="font-normal text-olive-medium" style={{ fontSize: '.75em' }}>/100</span></span>
-                  <span className="underline underline-offset-4 decoration-olive-dark/30">{ss.rank(lab.index.rank, lab.index.of, lab.index.harvest)}</span>
-                </a>
+                  <a href={th ? sheetIndexHref : lab.index.href} className="font-bold underline underline-offset-4 decoration-olive-dark/30 hover:text-olive-medium transition-colors" style={{ fontSize: '1.2em' }}>{lab.index.score}<span className="font-normal text-olive-medium" style={{ fontSize: '.75em' }}>/100</span></a>
+                </p>
               )}
 
               {/* Lab Report Link */}
