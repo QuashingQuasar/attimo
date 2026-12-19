@@ -60,6 +60,9 @@ export const Testimonials = ({ headingColor = "rgb(205, 219, 45)", locale = DEFA
   // Too few cards to fill the scrolling row: show them side by side instead.
   const scroll = testimonials.length >= 4;
   const duplicatedTestimonials = [...testimonials, ...testimonials];
+  // The reel moved at 40s a loop for the original 7 cards; scale the loop with
+  // the card count so more reviews keep the same reading speed.
+  const reelDuration = { animationDuration: `${Math.round((40 * testimonials.length) / 7)}s` };
 
   return (
     <section className="py-14 md:py-20 lg:py-24 snap-start min-h-[50vh] flex items-center relative overflow-hidden" style={{ backgroundColor: bg }}>
@@ -74,12 +77,12 @@ export const Testimonials = ({ headingColor = "rgb(205, 219, 45)", locale = DEFA
             <div className="absolute left-0 top-0 bottom-0 w-32 z-20 pointer-events-none" style={{ background: "linear-gradient(to right, rgba(0, 0, 0, 0.6), transparent)" }} />
             <div className="absolute right-0 top-0 bottom-0 w-32 z-20 pointer-events-none" style={{ background: "linear-gradient(to left, rgba(0, 0, 0, 0.6), transparent)" }} />
             <div className="flex">
-              <div className="flex gap-7 animate-testimonial-scroll">
+              <div className="flex gap-7 animate-testimonial-scroll" style={reelDuration}>
                 {duplicatedTestimonials.map((item, index) => (
                   <TestimonialCard key={`${item.name}-${index}`} item={item} cardBg={cardBg} />
                 ))}
               </div>
-              <div className="flex gap-7 animate-testimonial-scroll" aria-hidden="true">
+              <div className="flex gap-7 animate-testimonial-scroll" style={reelDuration} aria-hidden="true">
                 {duplicatedTestimonials.map((item, index) => (
                   <TestimonialCard key={`duplicate-${item.name}-${index}`} item={item} cardBg={cardBg} />
                 ))}
