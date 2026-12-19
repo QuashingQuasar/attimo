@@ -12,7 +12,7 @@ import type { SheetStrings } from "@/lib/pdpSheetI18n";
 
 const GROTESK = "Space Grotesk, sans-serif";
 
-/** Optional colour accents: the band in the oil's print colour, the oil's bars in it too. */
+/** Optional colour accents: the band in the oil's print colour, the oil's bars in it too, the cells a light tint of it. */
 export interface SheetTone { band: string; bandText: string; bar: string }
 const DISPLAY = "UDC Working Man Sans, sans-serif";
 
@@ -108,7 +108,7 @@ export function LabSheet({ lab, p, quality = false, size = "md", bg, strings, to
   // Method once for the whole sheet; the lab by its short name, the month of the report.
   const meta = a.meta ?? [a.method, a.lab.split(",")[0].replace(/\s*\(.*?\)/g, "").replace(/\s+S\.L\.U\.$|\s+S\.r\.l\.$/i, ""), a.reportDate.replace(/^\d+\s+/, "")].filter(Boolean).join(" · ");
   return (
-    <div className="rounded-2xl overflow-hidden" style={{ background: bg ?? p.cream, color: p.ink }}>
+    <div className="rounded-2xl overflow-hidden" style={{ background: tone ? `color-mix(in srgb, ${tone.band} 9%, ${bg ?? p.cream})` : bg ?? p.cream, color: p.ink }}>
       <style dangerouslySetInnerHTML={{ __html: SHEET_CSS }} />
       <Band title={heroAcidity ? strings?.labValues ?? "Lab values" : strings?.polyphenols ?? "Polyphenols"} meta={meta} p={p} first tone={tone} />
       <Ruled cols={cols} p={p}>{[
