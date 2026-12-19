@@ -8,6 +8,7 @@ import nocellaraBottle from "@/assets/bottle-nocellara-transparent.webp?url";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Testimonials } from "@/components/Testimonials";
+import type { ProductReview } from "@/lib/junip";
 import { FAQ } from "@/components/FAQ";
 import { OilComparison } from "@/components/OilComparison";
 import { ProductOriginStory } from "@/components/product/ProductOriginStory";
@@ -65,6 +66,8 @@ interface Props {
   // time so the first paint and JSON-LD are correct. Revalidated on mount.
   initialAvailable?: boolean;
   initialAltAvailable?: boolean;
+  /** The bundle's own Junip reviews (the ones in the page's JSON-LD), if it has any. */
+  reviews?: ProductReview[];
 }
 
 export default function BundleProductPage({
@@ -72,6 +75,7 @@ export default function BundleProductPage({
   locale = DEFAULT_LOCALE,
   initialAvailable = true,
   initialAltAvailable = true,
+  reviews,
 }: Props) {
   const addItem = useCartStore((s) => s.addItem);
   const t = getDict(locale);
@@ -393,7 +397,7 @@ export default function BundleProductPage({
       <ProductOriginStory content={originStory} tileBackground="#10221B" tileAccent="#B3E58C" />
 
       {/* Structure: origin-story grid → testimonials → ATTIMO vs others → FAQ. */}
-      <Testimonials headingColor={ACCENT} locale={locale} />
+      <Testimonials headingColor={ACCENT} locale={locale} reviews={reviews} />
       <OilComparison polyphenolDisplay={cfg.polyphenolDisplay} locale={locale} />
       <FAQ locale={locale} heading={t.faq.heading} />
       <YouMightAlsoLike currentHandle={cfg.ymalHandle} accentColor={ACCENT} locale={locale} />

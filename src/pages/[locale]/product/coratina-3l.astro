@@ -6,7 +6,7 @@
 // full rationale. Canonical → self.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
-import { aggregateRating, reviews } from "@/lib/reviewSchema";
+import { getProductReviews, reviewJsonLd } from "@/lib/junip";
 import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
 import { resolveShopifyHandle } from "@/lib/productContent";
 import { CORATINA_3L_HANDLE } from "@/lib/coratina3L";
@@ -56,6 +56,9 @@ const title = "Coratina 3L Bag-in-Box | High-Polyphenol Early Harvest Olive Oil"
 const description = `The 3L bag-in-box of our Coratina, 2026/27 harvest: 1,094 mg/kg polyphenols (IOC Method 2), single-variety, early harvest. 200 servings, best value per litre. Also available as a 500ml bottle. ${priceLabel}.`;
 const canonicalUrl = `https://attimo-oil.com/${locale.slug}/product/coratina-3l`;
 
+// This product's own Junip reviews: shown in the reviews band and marked up below.
+const reviews = await getProductReviews(CORATINA_3L_HANDLE);
+
 const productJsonLd = {
   "@context": "https://schema.org/",
   "@type": "Product",
@@ -74,8 +77,7 @@ const productJsonLd = {
       : "https://schema.org/OutOfStock",
     itemCondition: "https://schema.org/NewCondition",
   },
-  aggregateRating,
-  review: reviews,
+  ...reviewJsonLd(reviews),
 };
 // The product page design (Dec 2026): the lab sheet with this page's own
 // lab values; the certificate gives the lab and the month.
@@ -113,5 +115,6 @@ const lab = await buildPdpLab("coratina-2627-hplc-2026-11");
     design="sheet"
     contentFigures
     client:load
+    reviews={reviews}
   />
 </BaseLayout>

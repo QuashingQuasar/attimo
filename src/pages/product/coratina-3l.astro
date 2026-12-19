@@ -8,7 +8,7 @@
 // carry its own schema). Canonical points to itself.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
-import { aggregateRating, reviews } from "@/lib/reviewSchema";
+import { getProductReviews, reviewJsonLd } from "@/lib/junip";
 import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
 import { resolveShopifyHandle } from "@/lib/productContent";
 import { CORATINA_3L_HANDLE } from "@/lib/coratina3L";
@@ -20,6 +20,8 @@ const lab = await buildPdpLab("coratina-2627-hplc-2026-11");
 
 const locale = DEFAULT_LOCALE;
 const bottleShopifyHandle = resolveShopifyHandle("coratina");
+// This product's own Junip reviews: shown in the reviews band and marked up below.
+const reviews = await getProductReviews(CORATINA_3L_HANDLE);
 
 // Clean white packshot hosted on the Shopify CDN — same asset used as the
 // feeds' image_link; ideal for og / JSON-LD.
@@ -71,8 +73,7 @@ const productJsonLd = {
       : "https://schema.org/OutOfStock",
     itemCondition: "https://schema.org/NewCondition",
   },
-  aggregateRating,
-  review: reviews,
+  ...reviewJsonLd(reviews),
 };
 ---
 
@@ -100,5 +101,6 @@ const productJsonLd = {
     design="sheet"
     contentFigures
     client:load
+    reviews={reviews}
   />
 </BaseLayout>

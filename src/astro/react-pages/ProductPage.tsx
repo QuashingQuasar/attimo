@@ -34,6 +34,7 @@ import { LabPanel } from "@/components/product/LabPanel";
 import { LabAnalysis, LabSection } from "@/components/product/LabAnalysis";
 import { LabSheet } from "@/components/product/LabSheet";
 import type { PdpLab } from "@/lib/certificates/pdpLab";
+import type { ProductReview } from "@/lib/junip";
 import { sizedImage } from "@/lib/merchImages";
 import { YouMightAlsoLike } from "@/components/YouMightAlsoLike";
 import { BlogSection } from "@/components/BlogSection";
@@ -70,9 +71,11 @@ interface ProductPageProps {
   stockState?: string;
   /** The lab sheet shows the page's own lab values (productContent, translated) instead of the certificate's; the certificate gives the lab and date. */
   contentFigures?: boolean;
+  /** This product's own Junip reviews (the ones in the page's JSON-LD), shown in the reviews band. */
+  reviews?: ProductReview[];
 }
 
-const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design, stockState, contentFigures }: ProductPageProps = {}) => {
+const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design, stockState, contentFigures, reviews }: ProductPageProps = {}) => {
   const params = useParams<{handle: string;}>();
   const handle = handleProp ?? params.handle;
   const t = getDict(locale).product;
@@ -1028,7 +1031,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
       {/* Content sections below product hero */}
       <ProductOriginStory content={content.originStory} tileBackground={(lp ?? pal) ? (lp ?? pal)!.ink : look ? look.field : content.tileBackground} tileAccent={(lp ?? pal) ? (lp ?? pal)!.accent : look ? look.ink : content.tileAccent} textColor={(lp ?? pal) ? (lp ?? pal)!.cream : undefined} headlineMaxWidth={handle === 'nocellara' || handle === 'picual' ? '70.35rem' : undefined} />
-      <Testimonials headingColor={th ? T.accent : content.buttonColor || "#B3E58C"} bg={th ? T.reviewBand : undefined} cardBg={th ? T.reviewCard : undefined} locale={locale} />
+      <Testimonials headingColor={th ? T.accent : content.buttonColor || "#B3E58C"} bg={th ? T.reviewBand : undefined} cardBg={th ? T.reviewCard : undefined} locale={locale} reviews={reviews} />
       <ProductOriginRegion
         backgroundColor={look ? look.field : content.tileBackground}
         headingColor={look ? look.ink : content.tileAccent}
