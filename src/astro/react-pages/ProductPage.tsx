@@ -249,6 +249,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   const sp = th && look0 ? { ...pagePalette(look0), ink: T.text, accent: T.accent, field: T.band, cream: T.surface } : null;
   const sheetBg = th ? T.surface : look ? `${look.field}66` : undefined;
   const ss = sheetStrings(locale.lang);
+  // The lab sheet in the oil's print colour: the band and the oil's bars.
+  const sheetTone = { band: T.accent, bandText: T.onAccent, bar: T.accent };
   const sheetIndexHref = ss.indexHref;
   // The lab sheet from the page's own values: the six lab values listed on the
   // page (polyphenols, oleocanthal, oleacein, then acidity, peroxides, K270),
@@ -913,7 +915,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   </>
                 )}
 
-              {sp && sheetLab ? <LabSheet lab={sheetLab} p={sp} bg={sheetBg} strings={ss} /> : lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : fp ? <LabSheet lab={lab!} p={fp} /> : ix && lab && pal ? <LabSheet lab={lab} p={pal} bg={pal.field} /> : (<>
+              {sp && sheetLab ? <LabSheet lab={sheetLab} p={sp} bg={sheetBg} strings={ss} tone={sheetTone} /> : lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : fp ? <LabSheet lab={lab!} p={fp} /> : ix && lab && pal ? <LabSheet lab={lab} p={pal} bg={pal.field} /> : (<>
               {/* Lab Values — minimal cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {content.labTiles.map((tile) =>
@@ -1050,7 +1052,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         markerStyle={content.originRegion?.markerStyle}
         locale={locale} />
       
-      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabSection lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} sheet={sp && sheetLab ? <LabSheet lab={sheetLab} p={sp} quality size="lg" bg={sheetBg} strings={ss} /> : undefined} iconColor={sp?.ink} />}
+      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabSection lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} sheet={sp && sheetLab ? <LabSheet lab={sheetLab} p={sp} quality size="lg" bg={sheetBg} strings={ss} tone={sheetTone} /> : undefined} iconColor={sp?.ink} />}
       {sp && lab && <OilComparison ink={sp.ink} tone={{ column: T.column, text: T.accent, mark: T.accent, markIcon: T.column }} columnHeading={content.polyphenolLabel} polyphenolDisplay={sheetLab!.polyphenolDisplay} note={ss.note(content.polyphenolLabel, lab.analysis.method)} locale={locale} />}
       {!sp && content.polyphenolValue > 0 && <OilComparison tone={(lp ?? pal) ? { column: (lp ?? pal)!.ink, text: (lp ?? pal)!.cream, mark: (lp ?? pal)!.accent, markIcon: (lp ?? pal)!.ink } : undefined} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
       <FAQ handle={handle} locale={locale} ink={sp?.ink} itemBg={th ? T.faqItem : undefined} />
