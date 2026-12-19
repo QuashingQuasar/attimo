@@ -7,6 +7,24 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// Client builds get src/lib/i18n/dictionaries.client.ts in place of
+// dictionaries.ts, so the browser downloads only the page's language instead
+// of all six dictionaries. The server build keeps the static imports.
+const DICT_SERVER = path.resolve(__dirname, "src/lib/i18n/dictionaries.ts");
+const DICT_CLIENT = path.resolve(__dirname, "src/lib/i18n/dictionaries.client.ts");
+const clientDictionaries = {
+  name: "attimo-client-dictionaries",
+  enforce: "pre",
+  async resolveId(source, importer, options) {
+    if (options?.ssr) return null;
+    if (!/i18n\/dictionaries(\.ts)?$/.test(source)) return null;
+    if (importer && path.resolve(importer) === DICT_CLIENT) return null;
+    const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+    if (resolved && resolved.id.split("?")[0] === DICT_SERVER) return DICT_CLIENT;
+    return null;
+  },
+};
+
 export default defineConfig({
   site: "https://attimo-oil.com",
   output: "static",
@@ -41,6 +59,9 @@ export default defineConfig({
     // to `undefined` in the browser and the Supabase client throws on
     // import, killing all React hydration.
     envPrefix: ["PUBLIC_", "VITE_"],
+    plugins: [clientDictionaries],
+    // Top-level await (dictionaries.client.ts) needs ES2022 output.
+    build: { target: ["es2022", "safari15", "chrome89", "firefox89", "edge89"] },
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "src"),
