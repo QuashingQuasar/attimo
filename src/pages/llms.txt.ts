@@ -57,7 +57,7 @@ async function buyingSection(): Promise<string[]> {
   ];
   if (!products.length) return lines;
   lines.push("### Products and availability", "");
-  if (!anyInStock && newest) lines.push(`All oils are out of stock until the ${newest} harvest is bottled.`, "");
+  if (!anyInStock && newest) lines.push(`All oils are out of stock until the ${newest} harvest is available.`, "");
   for (const p of products) {
     const path = SITE_PATH[p.node.handle];
     const url = path ? `${SITE}${path}` : `${SHOP}/products/${p.node.handle}`;
