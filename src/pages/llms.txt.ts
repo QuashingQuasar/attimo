@@ -33,7 +33,11 @@ const variantNumber = (gid: string) => gid.split("/").pop() ?? gid;
 /** Buying section: product pages, checkout, agent endpoints, cart permalinks with the
  * build's Shopify variant IDs and availability. */
 async function buyingSection(): Promise<string[]> {
-  const products = (await fetchProducts(100).catch(() => [])).filter((p) => p.node.productType !== "Merch");
+  // Past-season products (Nocellara, which does not return, and the 25/26
+  // bundles) stay off the buying list so it reads as this season's range.
+  const pastSeason = (p: { node: { handle: string; title: string } }) =>
+    /nocellara/i.test(p.node.handle) || /25\/26/.test(p.node.title);
+  const products = (await fetchProducts(100).catch(() => [])).filter((p) => p.node.productType !== "Merch" && !pastSeason(p));
   // Newest harvest with a published lab certificate: the harvest the next stock comes from.
   const harvests = (await getCollection("certificates").catch(() => [])).map((c) => String(c.data.harvest ?? ""));
   const newest = harvests.filter(Boolean).sort().pop();
