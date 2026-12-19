@@ -7,6 +7,7 @@ import { resolveShopifyHandle } from "@/lib/productContent";
 import { sanityClient } from "@/lib/sanity";
 import { LOCALES, currentPrice, shopifyContextForLocale, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
+import { offerShippingDetails } from "@/lib/shippingZones";
 
 type Handle = "coratina" | "nocellara" | "picual";
 const PRODUCTS: Handle[] = ["coratina", "nocellara", "picual"];
@@ -129,35 +130,7 @@ const productJsonLd = {
     priceCurrency: locale.currency.code,
     availability,
     itemCondition: "https://schema.org/NewCondition",
-    shippingDetails: {
-      "@type": "OfferShippingDetails",
-      shippingDestination: {
-        "@type": "DefinedRegion",
-        addressCountry: locale.country,
-      },
-      shippingRate: {
-        "@type": "MonetaryAmount",
-        value: locale.shipping.standard.toFixed(locale.currency.decimals),
-        currency: locale.currency.code,
-      },
-      // Matches the site's stated promise: orders ship the next business day
-      // (handling 0–1 day) and arrive in 2–7 business days across the EU.
-      deliveryTime: {
-        "@type": "ShippingDeliveryTime",
-        handlingTime: {
-          "@type": "QuantitativeValue",
-          minValue: 0,
-          maxValue: 1,
-          unitCode: "DAY",
-        },
-        transitTime: {
-          "@type": "QuantitativeValue",
-          minValue: 2,
-          maxValue: 7,
-          unitCode: "DAY",
-        },
-      },
-    },
+    shippingDetails: offerShippingDetails(locale, 1),
   },
   ...reviewJsonLd(reviews),
 };

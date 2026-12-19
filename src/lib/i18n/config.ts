@@ -54,9 +54,11 @@ export type Locale = {
     // (330 DKK / 500 SEK) — fixed Shopify overrides set 2026-08-26.
     duo?: number;
   };
-  shipping: {
+  // Only for markets that charge shipping in their own currency (DKK, SEK):
+  // Shopify's fixed local standard rate to that country. Every other rate,
+  // threshold and delivery window lives in src/lib/shippingData.ts.
+  shipping?: {
     standard: number;
-    freeThreshold: number;
   };
   flag: string;
   // ISO-style code for the flat SVG flag shown in the locale selector
@@ -88,10 +90,6 @@ export const DEFAULT_LOCALE: Locale = {
     // 25/26 sell-down: bundles carry the singles' sale cut (regular 60 / 42).
     trio: 51,
     duo: 36,
-  },
-  shipping: {
-    standard: 7,
-    freeThreshold: 48,
   },
   flag: "🇪🇺",
   flagCode: "EU",
@@ -130,10 +128,6 @@ export const LOCALES: Locale[] = [
       trio: 51,
       duo: 36,
     },
-    shipping: {
-      standard: 10,
-      freeThreshold: 48,
-    },
     flag: "🇩🇪",
     flagCode: "DE",
   },
@@ -169,10 +163,6 @@ export const LOCALES: Locale[] = [
       trio: 51,
       duo: 36,
     },
-    shipping: {
-      standard: 15,
-      freeThreshold: 48,
-    },
     flag: "🇫🇷",
     flagCode: "FR",
   },
@@ -205,10 +195,6 @@ export const LOCALES: Locale[] = [
       // 25/26 sell-down: bundles carry the singles' sale cut (regular 60 / 42).
       trio: 51,
       duo: 36,
-    },
-    shipping: {
-      standard: 10,
-      freeThreshold: 48,
     },
     flag: "🇳🇱",
     flagCode: "NL",
@@ -246,7 +232,6 @@ export const LOCALES: Locale[] = [
     },
     shipping: {
       standard: 112,
-      freeThreshold: 380,
     },
     flag: "🇩🇰",
     flagCode: "DK",
@@ -286,7 +271,6 @@ export const LOCALES: Locale[] = [
     // at checkout unless a fixed SEK shipping override is set in Shopify Markets.
     shipping: {
       standard: 168,
-      freeThreshold: 540,
     },
     flag: "🇸🇪",
     flagCode: "SE",

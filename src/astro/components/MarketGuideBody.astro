@@ -362,7 +362,7 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
                     <td class="px-3 py-3" style={`font-size:.88rem; color:${onCream(0.85)};`}><span class={tips?.method[e.method] ? "tip-text" : ""} data-tip={tips?.method[e.method]} tabindex={tips?.method[e.method] ? 0 : undefined}>{methodOf(e) === "not stated" ? c.glance.labels.notStated : methodOf(e)}</span></td>
                     <td class="px-3 py-3 text-right whitespace-nowrap" style={`font-size:.92rem; color:var(--ink);`}>{p.eur !== null ? p.short : <span style={`color:${onCream(0.35)};`}>–</span>}</td>
                     <td class="px-3 py-3 text-right whitespace-nowrap" style={`font-size:.92rem; color:var(--ink);`}>{valueOf(e) || <span style={`color:${onCream(0.35)};`}>–</span>}</td>
-                    <td class="px-3 py-3" style={`font-size:.86rem; line-height:1.35; color:${onCream(0.85)};`}>{mine && c.attimoShipping?.short ? c.attimoShipping.short : shipLine(ev)}</td>
+                    <td class="px-3 py-3" style={`font-size:.86rem; line-height:1.35; color:${onCream(0.85)};`}>{mine && c.attimoShipping?.short ? fill(c.attimoShipping.short) : shipLine(ev)}</td>
                   </tr>
                 );
               })}

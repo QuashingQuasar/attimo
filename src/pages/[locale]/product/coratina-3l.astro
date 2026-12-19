@@ -1,4 +1,6 @@
 ---
+import { offerShippingDetails } from "@/lib/shippingZones";
+import { CORATINA_3L_BOTTLE_EQUIVALENT } from "@/lib/coratina3L";
 // Localized (dk/se/fr/de) dedicated landing page for the Coratina 3L
 // bag-in-box. Same idea as /product/coratina-3l but per-locale price/currency
 // and link, so each market's feed can point at a page whose structured data
@@ -78,6 +80,7 @@ const productJsonLd = {
       ? "https://schema.org/InStock"
       : "https://schema.org/OutOfStock",
     itemCondition: "https://schema.org/NewCondition",
+    shippingDetails: offerShippingDetails(locale, CORATINA_3L_BOTTLE_EQUIVALENT),
   },
   ...reviewJsonLd(reviews),
 };

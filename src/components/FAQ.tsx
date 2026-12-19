@@ -4,6 +4,7 @@ import { Link } from "@/lib/router-stub";
 import { DEFAULT_LOCALE, localizeHref, type Locale } from "@/lib/i18n/config";
 import { getDict, type Dict } from "@/lib/i18n/dictionaries";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
+import { fillShipping } from "@/lib/shippingZones";
 
 export interface FaqItem {
   question: string;
@@ -19,7 +20,8 @@ export interface FaqItem {
 
 type VarietyKey = "coratina" | "nocellara" | "picual";
 
-function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string, contactHref: string): FaqItem[] {
+function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string, contactHref: string, locale: Locale): FaqItem[] {
+  const shippingText = fillShipping(t.a.shippingText, locale);
   const h = (handle || "") as VarietyKey | "";
   const isVariety = (k: string): k is VarietyKey =>
     k === "coratina" || k === "nocellara" || k === "picual";
@@ -185,12 +187,12 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
     {
       question: t.q.shipping,
       answer: null,
-      jsonText: t.a.shippingText,
+      jsonText: shippingText,
       answerElement: (
         <>
-          {t.a.shippingText}{" "}
+          {shippingText}{" "}
           <a
-            href="/shipping"
+            href={localizeHref("/shipping", locale)}
             className="underline hover:no-underline"
             style={{ color: "inherit" }}
           >
@@ -232,7 +234,7 @@ export const FAQ = ({ handle, locale = DEFAULT_LOCALE, items, heading, headingFo
   const t = getDict(locale).faq;
   const methodsHref =
     METHODS_SLUGS[locale.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
-  const faqs = items ?? getFaqs(handle, t, methodsHref, localizeHref("/contact", locale));
+  const faqs = items ?? getFaqs(handle, t, methodsHref, localizeHref("/contact", locale), locale);
 
   // Accordion panels only mount when opened, so without this the answers never
   // reach a crawler or an AI assistant — only the questions do.

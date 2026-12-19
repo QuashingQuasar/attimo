@@ -1,4 +1,5 @@
 ---
+import { offerShippingDetails } from "@/lib/shippingZones";
 // Dedicated PDP for the trio bundle ("The Full Collection") — one bottle of
 // each single variety. Built from shared components (see BundleTrioPage), same
 // pattern as the 3L box route. The bundle is a SEPARATE Shopify product
@@ -51,6 +52,7 @@ const productJsonLd = {
       ? "https://schema.org/OutOfStock"
       : "https://schema.org/InStock",
     itemCondition: "https://schema.org/NewCondition",
+    shippingDetails: offerShippingDetails(locale, 3),
   },
   ...reviewJsonLd(reviews),
 };

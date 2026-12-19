@@ -487,7 +487,8 @@ export const en = {
       wholesaleMid: " or write directly to ",
       wholesalePost: " and we'll take it from there.", // REVIEW
       // Q: shipping — text (numbers stay), then link, then a period.
-      shippingText: "We ship across the European Union. Shipping starts at €7 for core countries and goes up to €40 for more remote destinations — but most orders qualify for free shipping when you order 2–3 bottles depending on your location. Orders placed today ship tomorrow, and delivery takes 2–7 business days depending on where you are.", // REVIEW
+      // Delivery tokens ({standard}, {free}, {deliveryText}, {total}…) are filled from src/lib/shippingData.ts.
+      shippingText: "We ship to {total} countries: all {euCount} EU member states, plus {nonEuList}. Shipping costs {minCost} to {maxCost} depending on the country, and in {freeCount} of them it is free from {freeFrom} bottles. Orders ship the next business day; delivery takes {daysRangeAll}, depending on the country.", // REVIEW
       shippingLink: "View full shipping details",
     },
   },
@@ -500,8 +501,9 @@ export const en = {
     harvestDetails: "Harvest Details",
     bestUses: "Best Uses",
     shippingDelivery: "Shipping & Delivery",
+    // Delivery tokens are filled from src/lib/shippingData.ts.
     shippingBody:
-      "We ship across Europe. Orders are carefully packed and dispatched the next business day. Delivery typically takes 2–7 business days depending on your location. Most multi-bottle orders qualify for free shipping.", // REVIEW
+      "Orders are carefully packed and dispatched the next business day. Delivery takes {daysRangeAll}, depending on the country. In {freeCount} of the {total} countries we ship to, shipping is free from {freeFrom} bottles.", // REVIEW
     shippingLink: "View full shipping rates & delivery times →",
   },
 
@@ -616,7 +618,7 @@ export const en = {
     processingP1:
       "Orders placed before the end of the day are packed and shipped the following business day. You'll receive a tracking link by email as soon as your order leaves our facility.", // REVIEW
     processingP2:
-      "Delivery times depend on your location. Most Core countries (Belgium, Germany, Luxembourg, Netherlands) receive their order within 2–3 business days. For other EU destinations, expect 3–7 business days depending on the carrier and destination. Orders to the United Kingdom typically arrive within 6–8 business days; olive oil enters the UK free of import duties and VAT, so nothing extra is charged on delivery.", // REVIEW
+      "Delivery times depend on the destination country and are listed above. Olive oil enters the United Kingdom free of import duty and VAT, so nothing extra is charged on delivery.", // REVIEW
     returnsHeading: "Returns & damages",
     returnsP1:
       "Olive oil is a food product, so the standard EU 14-day right of withdrawal does not apply to it.",
@@ -632,23 +634,20 @@ export const en = {
     countriesSub: "Rates and delivery times per country, A to Z.",
     colCountry: "Country", colRate: "Shipping", colFree: "Free from", colDelivery: "Delivery",
     faqHeading: "Shipping questions",
-    // {standard}, {free}, {delivery} are filled from the locale config at render time.
+    // Delivery tokens ({standard}, {free}, {delivery}, {total}…) are filled from src/lib/shippingData.ts at render time.
     faq: [
-      { q: "Do you ship to my country?", a: "We ship to all 27 EU member states, the United Kingdom, Norway, Switzerland and Liechtenstein, 31 countries in all. Each one is listed above with its rate and delivery time." },
-      { q: "How much does shipping cost?", a: "From €7 in Belgium to €40 for Norway, Switzerland, Liechtenstein and Malta. Shipping is free from 2 bottles in Belgium, Germany, Luxembourg, the Netherlands and most of the EU, and from 3 bottles in the United Kingdom, Greece, Italy, Ireland, Portugal, Romania, Cyprus, Latvia and Lithuania." },
-      { q: "How long does delivery take?", a: "2 to 3 business days in Belgium, 3 to 5 in Germany, Luxembourg and the Netherlands, 4 to 8 elsewhere in Europe and 6 to 8 in the United Kingdom. Orders ship the next business day with a tracking link." },
+      { q: "Do you ship to my country?", a: "We ship to {total} countries: all {euCount} EU member states, plus {nonEuList}. Each one is listed above with its rate and delivery time." },
+      { q: "How much does shipping cost?", a: "From {minCost} in {minCostCountries} to {maxCost} in {maxCostCountries}. In {freeCount} countries shipping is free from {freeFrom} bottles; each country's threshold is listed above." },
+      { q: "How long does delivery take?", a: "{daysRangeAll}, depending on the country; each one is listed above. Orders ship the next business day with a tracking link." },
       { q: "Are there customs charges or import VAT?", a: "Within the EU, none. Olive oil enters the United Kingdom free of import duty and VAT, so nothing is charged on delivery. Orders to Norway, Switzerland and Liechtenstein may be subject to local import VAT on delivery." },
     ],
     freeFromBottles: "{n} bottles",
     tierNames: { core: "Core", tier1: "Tier 1", tier2: "Tier 2", tier3: "Tier 3", tier4: "Tier 4", tier5: "Tier 5" },
-    delivery: {
-      core: "2–3 business days",
-      tier1: "3–5 business days",
-      tier2: "4–6 business days",
-      tier3: "5–8 business days",
-      tier4: "6–8 business days",
-      tier5: "5–8 business days",
-    },
+    // Delivery windows, filled from src/lib/shippingData.ts: tables and pills, then prose.
+    daysRange: "{min}–{max} business days",
+    daysText: "{min} to {max} business days",
+    // Country names inside a sentence, where the language needs an article.
+    proseNames: { Netherlands: "the Netherlands", UnitedKingdom: "the United Kingdom" } as Record<string, string>,
     // EU country names shown as chips per tier.
     countries: {
       Belgium: "Belgium", Germany: "Germany", Luxembourg: "Luxembourg", Netherlands: "Netherlands",

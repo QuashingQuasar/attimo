@@ -1,11 +1,12 @@
 import type { LegalDoc } from "./types";
+import { termsDeliveryItems, termsShippingText } from "@/lib/shippingZones";
 
 export const termsDe: LegalDoc = {
   lang: "de",
   metaTitle: "Allgemeine Geschäftsbedingungen | ATTIMO Natives Olivenöl Extra",
   metaDescription: "Allgemeine Geschäftsbedingungen von ATTIMO: Bestellungen, Preise, Versand, Rückgabe, Zahlung und anwendbares Recht.",
   title: "Allgemeine Geschäftsbedingungen",
-  updated: "Zuletzt aktualisiert: November 2026",
+  updated: "Zuletzt aktualisiert: Dezember 2026",
   sections: [
     { h2: "Über ATTIMO", blocks: [
       { kind: "p", text: "ATTIMO ist ein Online-Shop für Olivenöl, der von Ablaze Growth Studio CV betrieben wird, einem in Belgien eingetragenen Unternehmen mit Sitz in Gelijkheidstraat 5, 2018 Antwerpen (USt-IdNr.: BE0732.647.334). Mit der Aufgabe einer Bestellung oder der Nutzung unserer Website erklären Sie sich mit diesen Bedingungen einverstanden." },
@@ -17,8 +18,9 @@ export const termsDe: LegalDoc = {
       { kind: "p", text: "Wenn Sie eine Bestellung aufgeben, erhalten Sie eine E-Mail-Bestätigung mit Ihren Bestelldaten. Diese Bestätigung stellt einen verbindlichen Vertrag zwischen Ihnen und ATTIMO dar. Wir behalten uns das Recht vor, Bestellungen bei Betrugsverdacht, Lagerbestandsproblemen oder Preisfehlern abzulehnen oder zu stornieren. Wenn wir Ihre Bestellung stornieren, erhalten Sie eine vollständige Erstattung." },
     ]},
     { h2: "Versand", blocks: [
-      { kind: "p", text: "Wir liefern derzeit nach Belgien, in die gesamte Europäische Union und in das Vereinigte Königreich. Die voraussichtlichen Lieferzeiten sind:" },
-      { kind: "ul", items: ["**Belgien**, 2–4 Werktage", "**EU-Länder**, 5–10 Werktage", "**Vereinigtes Königreich**, 6–8 Werktage"] },
+      // Countries and delivery days come from src/lib/shippingData.ts.
+      { kind: "p", text: termsShippingText("Wir liefern derzeit in die {total} unten aufgeführten Länder, alle {euCount} EU-Mitgliedstaaten eingeschlossen. Die voraussichtlichen Lieferzeiten sind:", "de") },
+      { kind: "ul", items: termsDeliveryItems("de") },
       { kind: "p", text: "Lieferzeiten sind Schätzungen und können je nach Ihrem Standort und der Verfügbarkeit des Versanddienstleisters variieren. Versandkosten werden, sofern sie anfallen, an der Kasse angezeigt, bevor Sie Ihren Kauf abschließen. Die Gefahr des Verlusts geht mit der Lieferung auf Sie über." },
     ]},
     { h2: "Rückgabe und Erstattung", blocks: [

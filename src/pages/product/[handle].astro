@@ -1,4 +1,5 @@
 ---
+import { offerShippingDetails } from "@/lib/shippingZones";
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
 import { getBandReviews, getProductReviews, reviewJsonLd } from "@/lib/junip";
@@ -132,6 +133,7 @@ const productJsonLd = {
     priceCurrency: locale.currency.code,
     availability,
     itemCondition: "https://schema.org/NewCondition",
+    shippingDetails: offerShippingDetails(locale, 1),
   },
   ...reviewJsonLd(reviews),
 };

@@ -1,11 +1,12 @@
 import type { LegalDoc } from "./types";
+import { termsDeliveryItems, termsShippingText } from "@/lib/shippingZones";
 
 export const termsNl: LegalDoc = {
   lang: "nl",
   metaTitle: "Algemene voorwaarden | ATTIMO Specialty Extra Vierge Olijfolie",
   metaDescription: "Algemene voorwaarden van ATTIMO: bestellingen, prijzen, verzending, retouren, betaling en toepasselijk recht.",
   title: "Algemene voorwaarden",
-  updated: "Laatst bijgewerkt: november 2026",
+  updated: "Laatst bijgewerkt: december 2026",
   sections: [
     { h2: "Over ATTIMO", blocks: [
       { kind: "p", text: "ATTIMO is een online olijfoliewinkel die wordt geëxploiteerd door Ablaze Growth Studio CV, een in België geregistreerde vennootschap, gevestigd te Gelijkheidstraat 5, 2018 Antwerpen (btw: BE0732.647.334). Door een bestelling te plaatsen of onze website te gebruiken, ga je akkoord met deze voorwaarden." },
@@ -17,8 +18,9 @@ export const termsNl: LegalDoc = {
       { kind: "p", text: "Wanneer je een bestelling plaatst, ontvang je een bevestiging per e-mail met de details van je bestelling. Deze bevestiging vormt een bindende overeenkomst tussen jou en ATTIMO. We behouden ons het recht voor bestellingen te weigeren of te annuleren bij vermoeden van fraude, voorraadproblemen of prijsfouten. Als we je bestelling annuleren, krijg je het volledige bedrag terugbetaald." },
     ]},
     { h2: "Verzending", blocks: [
-      { kind: "p", text: "We leveren momenteel in België, in de hele Europese Unie en in het Verenigd Koninkrijk. De geschatte levertijden zijn:" },
-      { kind: "ul", items: ["**België**, 2–4 werkdagen", "**EU-landen**, 5–10 werkdagen", "**Verenigd Koninkrijk**, 6–8 werkdagen"] },
+      // Countries and delivery days come from src/lib/shippingData.ts.
+      { kind: "p", text: termsShippingText("We leveren momenteel in de {total} landen hieronder, alle {euCount} EU-lidstaten inbegrepen. De geschatte levertijden zijn:", "nl") },
+      { kind: "ul", items: termsDeliveryItems("nl") },
       { kind: "p", text: "Levertijden zijn schattingen en kunnen variëren afhankelijk van je locatie en de beschikbaarheid van vervoerders. Eventuele verzendkosten worden bij het afrekenen getoond voordat je je aankoop afrondt. Het risico van verlies gaat bij levering op jou over." },
     ]},
     { h2: "Retouren en terugbetalingen", blocks: [

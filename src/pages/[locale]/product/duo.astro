@@ -1,4 +1,5 @@
 ---
+import { offerShippingDetails } from "@/lib/shippingZones";
 // Localized (dk/se/fr/de/nl) PDP for the duo bundle (Coratina + Nocellara).
 // Same page as /product/duo but per-locale price/currency/language, so the
 // shop menu's localized bundle link resolves instead of 404ing. Mirrors
@@ -57,6 +58,7 @@ const productJsonLd = {
       ? "https://schema.org/OutOfStock"
       : "https://schema.org/InStock",
     itemCondition: "https://schema.org/NewCondition",
+    shippingDetails: offerShippingDetails(locale, 2),
   },
   ...reviewJsonLd(reviews),
 };

@@ -5,7 +5,7 @@ import { WaitlistForm } from "@/components/WaitlistForm";
 import { Truck, Package, ShieldCheck, Clock } from "lucide-react";
 import { DEFAULT_LOCALE, formatPrice, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
-import { TIERS, countryRows, shippingFaq } from "@/lib/shippingZones";
+import { TIERS, countryRows, shippingFaq, shippingTokens, dayRange, daysFor, freeFromLabel } from "@/lib/shippingZones";
 
 const UDC = "UDC Working Man Sans, sans-serif";
 const SG = "Space Grotesk, sans-serif";
@@ -21,18 +21,25 @@ const ShippingPage = ({ locale = DEFAULT_LOCALE }: ShippingPageProps = {}) => {
   const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
   useEffect(() => { document.title = t.title; return () => { document.title = `ATTIMO ${getDict(locale).product.titleSuffix}`; }; }, [t.title, locale]);
 
-  const tiers = TIERS.map((tier) => ({
-    ...tier,
-    name: t.tierNames[tier.key],
-    delivery: t.delivery[tier.key],
-    freeFrom: t.freeFromBottles.replace("{n}", String(tier.freeFromN)),
-  }));
+  // A tier's window spans its countries' own windows (the Netherlands is faster than its tier).
+  const tiers = TIERS.map((tier) => {
+    const days = tier.countries.map((c) => daysFor(c, tier));
+    return {
+      ...tier,
+      name: t.tierNames[tier.key],
+      shippingCost: formatPrice(tier.costEur, DEFAULT_LOCALE),
+      delivery: dayRange([Math.min(...days.map((d) => d[0])), Math.max(...days.map((d) => d[1]))], locale),
+      freeFrom: freeFromLabel(tier.freeFromN, locale),
+    };
+  });
 
   const isLocalized = locale.slug !== "";
   const rows = isLocalized ? [] : countryRows(locale);
   const faq = shippingFaq(locale);
-  const localStandard = formatPrice(locale.shipping.standard, locale);
-  const localFreeFrom = formatPrice(locale.shipping.freeThreshold, locale);
+  const tokens = shippingTokens(locale);
+  const localStandard = tokens["{standard}"];
+  const localFreeFrom = tokens["{free}"];
+  const localDelivery = tokens["{delivery}"];
 
   return (
     <div className="relative min-h-screen" style={{ backgroundColor: "var(--page)" }}>
@@ -98,6 +105,12 @@ const ShippingPage = ({ locale = DEFAULT_LOCALE }: ShippingPageProps = {}) => {
                         style={{ fontFamily: "Space Grotesk, sans-serif", backgroundColor: "#B3E58C", color: "#1B4229" }}
                       >
                         {locale.countryName}
+                      </span>
+                      <span
+                        className="text-sm"
+                        style={{ fontFamily: "Space Grotesk, sans-serif", color: "#FFFAEA", opacity: 0.7 }}
+                      >
+                        {t.estLabel} {localDelivery}
                       </span>
                     </div>
                     <div className="flex items-center gap-4">

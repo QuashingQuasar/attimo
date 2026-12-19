@@ -1,5 +1,6 @@
 import { next } from "@vercel/edge";
 import { COUNTRY_TO_LOCALE, LOCALES } from "./src/lib/i18n/config.js";
+import { tierForIso } from "./src/lib/shippingData.js";
 import {
   CLICK_COOKIE,
   CLICK_WINDOW_SECONDS,
@@ -19,22 +20,16 @@ export const config = {
 };
 
 // Cookie digit doubles as the free-shipping bottle threshold (parsed by
-// ProductPage/CartDrawer). Countries in the FedEx band (MT/NO/LI/CH) have no
-// free shipping — they get no cookie, which also keeps the announce bar hidden.
-const TIER_2 = new Set([
-  "BE", "DE", "NL", "LU", "FR", "AT", "CZ", "DK",
-  "HR", "ES", "FI", "BG", "EE", "SE", "PL", "HU", "SK", "SI",
-]);
-
-const TIER_3 = new Set([
-  "IT", "GR", "LT", "LV", "PT", "RO", "IE", "CY",
-]);
-
-// FedEx band (MT/NO/LI/CH): €40 flat, no free shipping at any quantity. Given an
-// explicit "99" cookie so the front-end reliably suppresses the free-shipping
-// nudge/badge without depending on client-side geo detection. 99 = the
-// NO_FREE_SHIPPING sentinel in src/lib/shipping.ts.
-const TIER_NONE = new Set(["MT", "NO", "LI", "CH"]);
+// ProductPage/CartDrawer), read from the one source of delivery facts
+// (src/lib/shippingData.ts). Tiers with no free shipping (the FedEx band) get
+// "99", the NO_FREE_SHIPPING sentinel in src/lib/shipping.ts, so the front-end
+// suppresses the free-shipping nudge without client-side geo detection.
+// Countries we do not ship to get no cookie.
+function shippingTierCookieValue(country: string): string {
+  const tier = country ? tierForIso(country) : null;
+  if (!tier) return "";
+  return tier.freeFromN > 0 ? String(tier.freeFromN) : "99";
+}
 
 export default function middleware(request: Request) {
   const country = request.headers.get("x-vercel-ip-country") ?? "";
@@ -63,10 +58,7 @@ export default function middleware(request: Request) {
     }
   }
 
-  let tier = "";
-  if (TIER_2.has(country)) tier = "2";
-  else if (TIER_3.has(country)) tier = "3";
-  else if (TIER_NONE.has(country)) tier = "99";
+  const tier = shippingTierCookieValue(country);
 
   // Cookie is readable by client JS (no HttpOnly) so the inline script
   // in BaseLayout can pick the right message. 1-day TTL is plenty —
