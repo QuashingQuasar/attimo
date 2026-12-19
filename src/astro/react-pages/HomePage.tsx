@@ -8,6 +8,7 @@ import { IndustryProblem } from "@/components/IndustryProblem";
 import { KleiaWay } from "@/components/KleiaWay";
 import { HomeLabNumbers } from "@/components/HomeLabNumbers";
 import type { HomeLabOil } from "@/lib/certificates/homeNumbers";
+import type { ProductReview } from "@/lib/junip";
 import { PolyphenolComparison } from "@/components/PolyphenolComparison";
 import { OilComparison } from "@/components/OilComparison";
 import { Testimonials } from "@/components/Testimonials";
@@ -36,9 +37,11 @@ interface InnerProps {
   /** Figures for the last-harvest product badges, when they differ from the lab block's. */
   badgeNumbers?: HomeLabOil[];
   locale?: Locale;
+  /** Every published Junip review, for the reviews band (shown only, no markup). */
+  reviews?: ProductReview[];
 }
 
-function HomePageInner({ initialPosts, labNumbers, badgeNumbers, locale = DEFAULT_LOCALE }: InnerProps) {
+function HomePageInner({ initialPosts, labNumbers, badgeNumbers, locale = DEFAULT_LOCALE, reviews }: InnerProps) {
   const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
   const t = getDict(locale);
   // Between seasons: the lineup is framed as last year's harvest with the
@@ -73,7 +76,7 @@ function HomePageInner({ initialPosts, labNumbers, badgeNumbers, locale = DEFAUL
       <IndustryProblem locale={locale} />
       <KleiaWay locale={locale} />
       <OilComparison locale={locale} />
-      <Testimonials locale={locale} />
+      <Testimonials locale={locale} reviews={reviews} />
       <PolyphenolComparison
         locale={locale}
         wide
@@ -89,10 +92,10 @@ function HomePageInner({ initialPosts, labNumbers, badgeNumbers, locale = DEFAUL
   );
 }
 
-export default function HomePage({ initialPosts, labNumbers, badgeNumbers, locale }: { initialPosts?: InitialPost[]; labNumbers?: HomeLabOil[]; badgeNumbers?: HomeLabOil[]; locale?: Locale }) {
+export default function HomePage({ initialPosts, labNumbers, badgeNumbers, locale, reviews }: { initialPosts?: InitialPost[]; labNumbers?: HomeLabOil[]; badgeNumbers?: HomeLabOil[]; locale?: Locale; reviews?: ProductReview[] }) {
   return (
     <QueryClientProvider client={queryClient}>
-      <HomePageInner initialPosts={initialPosts} labNumbers={labNumbers} badgeNumbers={badgeNumbers} locale={locale} />
+      <HomePageInner initialPosts={initialPosts} labNumbers={labNumbers} badgeNumbers={badgeNumbers} locale={locale} reviews={reviews} />
     </QueryClientProvider>
   );
 }

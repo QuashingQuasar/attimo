@@ -5,6 +5,7 @@ import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import HomePage from "@astro/react-pages/HomePage";
 import { sanityClient } from "@/lib/sanity";
 import { getHomeLabNumbers } from "@/lib/certificates/homeNumbers";
+import { getBandReviews } from "@/lib/junip";
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
@@ -21,6 +22,7 @@ const homepagePosts = await sanityClient.fetch(
   }`
 ); 
 const labNumbers = await getHomeLabNumbers();
+const reviews = await getBandReviews();
 ---
 
 <BaseLayout
@@ -31,5 +33,5 @@ const labNumbers = await getHomeLabNumbers();
   jsonLd={websiteJsonLd}
   hreflangPath="/"
 >
-  <HomePage initialPosts={homepagePosts} labNumbers={labNumbers} client:load />
+  <HomePage initialPosts={homepagePosts} labNumbers={labNumbers} reviews={reviews} client:load />
 </BaseLayout>

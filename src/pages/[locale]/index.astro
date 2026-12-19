@@ -4,6 +4,7 @@ import HomePage from "@astro/react-pages/HomePage";
 import { sanityClient } from "@/lib/sanity";
 import { LOCALES, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
+import { getBandReviews } from "@/lib/junip";
 
 export function getStaticPaths() {
   return LOCALES
@@ -33,6 +34,7 @@ const homepagePosts = await sanityClient.fetch(
 
 const canonical = `https://attimo-oil.com/${locale.slug}/`;
 const t = getDict(locale);
+const reviews = await getBandReviews();
 ---
 
 <BaseLayout
@@ -46,5 +48,5 @@ const t = getDict(locale);
   announceTier2={t.announce.freeShipping2}
   announceTier3={t.announce.freeShipping3}
 >
-  <HomePage initialPosts={homepagePosts} locale={locale} client:load />
+  <HomePage initialPosts={homepagePosts} locale={locale} reviews={reviews} client:load />
 </BaseLayout>
