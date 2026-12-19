@@ -1,11 +1,12 @@
 import type { LegalDoc } from "./types";
+import { termsDeliveryItems, termsShippingText } from "@/lib/shippingZones";
 
 export const termsDa: LegalDoc = {
   lang: "da",
   metaTitle: "Handelsbetingelser | ATTIMO Specialty Extra Virgin Olive Oil",
   metaDescription: "ATTIMO handelsbetingelser: ordrer, priser, levering, returnering, betaling og lovvalg.",
   title: "Handelsbetingelser",
-  updated: "Senest opdateret: november 2026",
+  updated: "Senest opdateret: december 2026",
   sections: [
     { h2: "Om ATTIMO", blocks: [
       { kind: "p", text: "ATTIMO er en online olivenoliebutik, der drives af Ablaze Growth Studio CV, et selskab registreret i Belgien på Gelijkheidstraat 5, 2018 Antwerpen (Moms: BE0732.647.334). Ved at afgive en ordre eller bruge vores hjemmeside accepterer du disse betingelser." },
@@ -17,8 +18,9 @@ export const termsDa: LegalDoc = {
       { kind: "p", text: "Når du afgiver en ordre, modtager du en ordrebekræftelse på e-mail med dine ordreoplysninger. Denne bekræftelse udgør en bindende aftale mellem dig og ATTIMO. Vi forbeholder os retten til at afvise eller annullere ordrer ved mistanke om svindel, lagerproblemer eller prisfejl. Hvis vi annullerer din ordre, får du det fulde beløb refunderet." },
     ]},
     { h2: "Levering", blocks: [
-      { kind: "p", text: "Vi leverer i øjeblikket til Belgien, hele EU og Storbritannien. De forventede leveringstider er:" },
-      { kind: "ul", items: ["**Belgien**, 2–4 hverdage", "**EU-lande**, 5–10 hverdage", "**Storbritannien**, 6–8 hverdage"] },
+      // Countries and delivery days come from src/lib/shippingData.ts.
+      { kind: "p", text: termsShippingText("Vi leverer i øjeblikket til de {total} lande nedenfor, herunder alle {euCount} EU-medlemslande. De forventede leveringstider er:", "da") },
+      { kind: "ul", items: termsDeliveryItems("da") },
       { kind: "p", text: "Leveringstider er vejledende og kan variere afhængigt af din adresse og transportørens kapacitet. Eventuelle fragtomkostninger vises ved kassen, før du gennemfører dit køb. Risikoen for varen overgår til dig ved levering." },
     ]},
     { h2: "Returnering og refundering", blocks: [

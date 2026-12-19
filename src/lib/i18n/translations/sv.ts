@@ -440,7 +440,8 @@ export const sv: Dict = {
       wholesaleContactLink: "kontaktformulär",
       wholesaleMid: " eller skriv direkt till ",
       wholesalePost: " så tar vi det därifrån.",
-      shippingText: "Vi skickar över hela EU. Frakten börjar på 7 € för kärnländer och går upp till 40 € för mer avlägsna destinationer – men de flesta beställningar kvalificerar för fri frakt när du beställer 2–3 flaskor beroende på var du bor. Beställningar idag skickas imorgon, och leverans tar 2–7 arbetsdagar beroende på var du är.",
+      // Delivery tokens ({standard}, {free}, {deliveryText}, {total}…) are filled from src/lib/shippingData.ts.
+      shippingText: "Frakt till Sverige kostar {standard}, och från {free} är den fri. Beställningar skickas nästa arbetsdag, och leverans tar {deliveryText}. Vi levererar till {total} länder, däribland alla {euCount} EU-länder.", // REVIEW
       shippingLink: "Se fullständiga fraktdetaljer",
     },
   },
@@ -450,8 +451,9 @@ export const sv: Dict = {
     harvestDetails: "Skördedetaljer",
     bestUses: "Bästa användning",
     shippingDelivery: "Frakt & Leverans",
+    // Delivery tokens are filled from src/lib/shippingData.ts.
     shippingBody:
-      "Vi skickar över hela Europa. Beställningar packas noggrant och skickas nästa arbetsdag. Leverans tar vanligtvis 2–7 arbetsdagar beroende på var du bor. De flesta beställningar med flera flaskor kvalificerar för fri frakt.",
+      "Beställningar packas noggrant och skickas nästa arbetsdag. Leverans till Sverige tar {deliveryText}. Frakten kostar {standard}, och från {free} är den fri.", // REVIEW
     shippingLink: "Se fullständiga fraktpriser & leveranstider →",
   },
 
@@ -557,7 +559,7 @@ export const sv: Dict = {
     processingP1:
       "Beställningar som läggs före dagens slut packas och skickas nästa arbetsdag. Du får en spårningslänk via e-post så snart din beställning lämnar vårt lager.",
     processingP2:
-      "Leveranstider beror på var du bor. De flesta kärnländer (Belgien, Tyskland, Luxemburg, Nederländerna) får sin beställning inom 2–3 arbetsdagar. För andra EU-destinationer, räkna med 3–7 arbetsdagar beroende på transportör och destination. Beställningar till Storbritannien kommer vanligtvis fram inom 6–8 arbetsdagar; olivolja är befriad från importtullar och moms i Storbritannien, så inga extra avgifter tillkommer vid leverans.",
+      "Leveranstiden beror på destinationslandet och står ovan. Olivolja är befriad från importtullar och moms i Storbritannien, så inga extra avgifter tillkommer vid leverans.", // REVIEW
     returnsHeading: "Returer & skador",
     returnsP1:
       "Olivolja är ett livsmedel, så EU:s vanliga 14-dagars ångerrätt gäller inte för den.",
@@ -572,23 +574,20 @@ export const sv: Dict = {
     countriesSub: "Fraktkostnader och leveranstider per land, från A till Ö.",
     colCountry: "Land", colRate: "Frakt", colFree: "Fri från", colDelivery: "Leverans",
     faqHeading: "Frågor om frakt",
-    // {standard}, {free}, {delivery} are filled from the locale config at render time.
+    // Delivery tokens ({standard}, {free}, {delivery}, {total}…) are filled from src/lib/shippingData.ts at render time.
     faq: [
       { q: "Levererar ni till Sverige?", a: "Ja. Frakt till Sverige kostar {standard}, och från {free} är den fri. Leveranstid {delivery}. Vi levererar också till alla 27 EU-länder, Storbritannien, Norge, Schweiz och Liechtenstein." },
-      { q: "Vad kostar frakten?", a: "{standard} till Sverige, fri från {free}, alltså från två flaskor. Frakten beräknas automatiskt i kassan utifrån leveransland." },
+      { q: "Vad kostar frakten?", a: "{standard} till Sverige, fri från {free}. Frakten beräknas automatiskt i kassan utifrån leveransland." },
       { q: "Hur lång är leveranstiden?", a: "{delivery} till Sverige. Beställningar skickas nästa vardag med en spårningslänk via e-post." },
       { q: "Tillkommer tull eller importmoms?", a: "Inom EU, nej. Priset i kassan är slutpriset." },
     ],
     freeFromBottles: "{n} flaskor",
     tierNames: { core: "Kärna", tier1: "Nivå 1", tier2: "Nivå 2", tier3: "Nivå 3", tier4: "Nivå 4", tier5: "Nivå 5" },
-    delivery: {
-      core: "2–3 arbetsdagar",
-      tier1: "3–5 arbetsdagar",
-      tier2: "4–6 arbetsdagar",
-      tier3: "5–8 arbetsdagar",
-      tier4: "6–8 arbetsdagar",
-      tier5: "5–8 arbetsdagar",
-    },
+    // Delivery windows, filled from src/lib/shippingData.ts: tables and pills, then prose.
+    daysRange: "{min}–{max} arbetsdagar",
+    daysText: "{min} till {max} arbetsdagar",
+    // Country names inside a sentence, where the language needs an article.
+    proseNames: {},
     countries: {
       Belgium: "Belgien", Germany: "Tyskland", Luxembourg: "Luxemburg", Netherlands: "Nederländerna",
       Austria: "Österrike", Bulgaria: "Bulgarien", Croatia: "Kroatien", Czechia: "Tjeckien", Denmark: "Danmark",

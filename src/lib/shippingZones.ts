@@ -1,100 +1,189 @@
-// Shipping zones: one source for the shipping page, the per-country list and
-// the structured data. Countries are keyed by the dictionary's country labels.
-import { formatPrice, type Locale } from "@/lib/i18n/config";
+// Delivery facts in words and markup, generated from shippingData.ts (the one
+// source). The shipping pages, terms, FAQ answers, product tabs, JSON-LD and
+// market guides all fill their text from here, so no surface states a delivery
+// number of its own.
+import { DEFAULT_LOCALE, LOCALES, formatPrice, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
+import {
+  ALL_COUNTRIES, EU_ISO, HANDLING_DAYS, ISO, TIERS,
+  countryForIso, daysFor, tierForCountry,
+} from "./shippingData";
 
-export type TierKey = "core" | "tier1" | "tier2" | "tier3" | "tier4" | "tier5";
+export * from "./shippingData";
 
-export interface Tier {
-  key: TierKey;
-  countries: string[];
-  shippingCost: string;
-  costEur: number;
-  freeFromN: number;
-  /** Business days, min and max. */
-  days: [number, number];
-  highlight?: boolean;
+const eur = (n: number) => formatPrice(n, DEFAULT_LOCALE);
+const localeForLang = (lang: string): Locale => LOCALES.find((l) => l.lang === lang) ?? DEFAULT_LOCALE;
+const list = (items: string[], lang: string, type: "conjunction" | "disjunction" = "conjunction") =>
+  new Intl.ListFormat(lang === "en" ? "en-GB" : lang, { style: "long", type }).format(items);
+const uniqSorted = (ns: number[]) => [...new Set(ns)].sort((a, b) => a - b);
+
+/** Country label in the locale's language; `prose` adds articles where the language needs them ("the Netherlands"). */
+export function countryLabel(country: string, locale: Locale, prose = false): string {
+  const t = getDict(locale).shippingPage;
+  const prosey = prose ? (t.proseNames as Record<string, string>)[country] : undefined;
+  return prosey ?? (t.countries as Record<string, string>)[country] ?? country;
 }
 
-/** Per-country delivery days where they differ from the tier (Gilles's own
- * shipping record: parcels to the Netherlands arrive in 1 to 2 days). */
-export const DAYS_BY_COUNTRY: Record<string, [number, number]> = { Netherlands: [1, 2] };
-export const daysFor = (country: string, tier: Tier): [number, number] => DAYS_BY_COUNTRY[country] ?? tier.days;
+const sortByLabel = (countries: string[], locale: Locale) =>
+  [...countries].sort((a, b) => countryLabel(a, locale).localeCompare(countryLabel(b, locale), locale.lang));
 
-export const TIERS: Tier[] = [
-  { key: "core", countries: ["Belgium"], shippingCost: "€7", costEur: 7, freeFromN: 2, days: [2, 3], highlight: true },
-  { key: "tier1", countries: ["Germany", "Luxembourg", "Netherlands"], shippingCost: "€10", costEur: 10, freeFromN: 2, days: [3, 5] },
-  { key: "tier2", countries: ["Austria", "Bulgaria", "Croatia", "Czechia", "Denmark", "Estonia", "Finland", "France", "Hungary", "Poland", "Slovakia", "Slovenia", "Spain", "Sweden"], shippingCost: "€15", costEur: 15, freeFromN: 2, days: [4, 6] },
-  { key: "tier3", countries: ["Greece", "Italy", "Latvia", "Lithuania", "UnitedKingdom"], shippingCost: "€20", costEur: 20, freeFromN: 3, days: [5, 8] },
-  { key: "tier4", countries: ["Cyprus", "Ireland", "Portugal", "Romania"], shippingCost: "€25", costEur: 25, freeFromN: 3, days: [6, 8] },
-  { key: "tier5", countries: ["Liechtenstein", "Malta", "Norway", "Switzerland"], shippingCost: "€40", costEur: 40, freeFromN: 0, days: [5, 8] },
-];
+/** "3–5 business days" (tables, pills) and "3 to 5 business days" (prose). */
+export function dayRange(days: [number, number], locale: Locale, prose = false): string {
+  const t = getDict(locale).shippingPage;
+  return (prose ? t.daysText : t.daysRange).replace("{min}", String(days[0])).replace("{max}", String(days[1]));
+}
 
-export const ISO: Record<string, string> = {
-  Belgium: "BE", Germany: "DE", Luxembourg: "LU", Netherlands: "NL", Austria: "AT", Bulgaria: "BG", Croatia: "HR", Czechia: "CZ",
-  Denmark: "DK", Estonia: "EE", Finland: "FI", France: "FR", Hungary: "HU", Poland: "PL", Slovakia: "SK", Slovenia: "SI", Spain: "ES",
-  Sweden: "SE", UnitedKingdom: "GB", Greece: "GR", Italy: "IT", Latvia: "LV", Lithuania: "LT", Cyprus: "CY", Ireland: "IE", Portugal: "PT",
-  Romania: "RO", Liechtenstein: "LI", Malta: "MT", Norway: "NO", Switzerland: "CH",
-};
+/** The market a localized page describes: its own country. The default (English) page describes Belgium. */
+export function homeCountry(locale: Locale): string {
+  return countryForIso(locale.country) ?? "Belgium";
+}
 
-/** The tier the localized shipping page describes. */
-const LOCAL_TIER: Record<string, TierKey> = { de: "tier1", fr: "tier2", nl: "tier1", dk: "tier2", se: "tier2" };
-export const tierForCountry = (country: string): Tier | null => TIERS.find((t) => t.countries.includes(country)) ?? null;
-export const localTier = (locale: Locale): Tier | null =>
-  locale.slug ? TIERS.find((t) => t.key === LOCAL_TIER[locale.slug]) ?? null : null;
+/** Standard rate to a country, in the locale's currency. Non-EUR markets (DKK, SEK) use Shopify's fixed
+ * local rate for their own country (locale.shipping.standard); every other amount is the EUR rate. */
+export function rateFor(country: string, locale: Locale): { amount: number; currency: string; label: string } {
+  const tier = tierForCountry(country);
+  const local = locale.currency.code !== "EUR" && country === homeCountry(locale) && locale.shipping;
+  if (local) return { amount: local.standard, currency: locale.currency.code, label: formatPrice(local.standard, locale) };
+  const amount = tier?.costEur ?? 0;
+  return { amount, currency: "EUR", label: eur(amount) };
+}
 
-/** Swap the tier's day numbers in a localized delivery string for a country override. */
-const withDays = (s: string, from: [number, number], to: [number, number]) =>
-  from[0] === to[0] && from[1] === to[1] ? s : s.replace(String(from[0]), String(to[0])).replace(String(from[1]), String(to[1]));
+export const freeFromLabel = (n: number, locale: Locale) =>
+  n ? getDict(locale).shippingPage.freeFromBottles.replace("{n}", String(n)) : "—";
 
 /** Every country with its rate, threshold and delivery window, sorted by the locale's label. */
 export function countryRows(locale: Locale) {
-  const t = getDict(locale).shippingPage;
-  const labels = t.countries as Record<string, string>;
   return TIERS.flatMap((tier) =>
     tier.countries.map((c) => ({
       key: c,
       iso: ISO[c],
-      label: labels[c] ?? c,
-      rate: tier.shippingCost,
-      freeFrom: tier.freeFromN ? t.freeFromBottles.replace("{n}", String(tier.freeFromN)) : "—",
-      delivery: withDays(t.delivery[tier.key], tier.days, daysFor(c, tier)),
+      label: countryLabel(c, locale),
+      rate: eur(tier.costEur),
+      freeFrom: freeFromLabel(tier.freeFromN, locale),
+      delivery: dayRange(daysFor(c, tier), locale),
     })),
   ).sort((a, b) => a.label.localeCompare(b.label, locale.lang));
+}
+
+/** Countries grouped by delivery window, fastest first: the terms list and the policy draft. */
+export function dayGroups(locale: Locale) {
+  const groups = new Map<string, { days: [number, number]; countries: string[] }>();
+  for (const c of ALL_COUNTRIES) {
+    const d = daysFor(c);
+    const k = d.join("-");
+    if (!groups.has(k)) groups.set(k, { days: d, countries: [] });
+    groups.get(k)!.countries.push(c);
+  }
+  return [...groups.values()]
+    .sort((a, b) => a.days[0] - b.days[0] || a.days[1] - b.days[1])
+    .map((g) => ({ ...g, countries: sortByLabel(g.countries, locale) }));
+}
+
+/** Terms of service: one bullet per delivery window, "**Germany and Luxembourg**: 3–5 business days". */
+export function termsDeliveryItems(lang: string): string[] {
+  const locale = localeForLang(lang);
+  return dayGroups(locale).map(
+    (g) => `**${list(g.countries.map((c) => countryLabel(c, locale)), locale.lang)}**: ${dayRange(g.days, locale)}`,
+  );
+}
+
+/** Terms of service text with delivery tokens filled, by language. */
+export const termsShippingText = (s: string, lang: string) => fillShipping(s, localeForLang(lang));
+
+/** Every token a delivery string can carry, for the locale's own market and for the whole range. */
+export function shippingTokens(locale: Locale): Record<string, string> {
+  const home = homeCountry(locale);
+  const homeTier = tierForCountry(home);
+  const costs = uniqSorted(TIERS.map((t) => t.costEur));
+  const minCost = costs[0];
+  const maxCost = costs[costs.length - 1];
+  const countriesAt = (cost: number) =>
+    sortByLabel(TIERS.filter((t) => t.costEur === cost).flatMap((t) => t.countries), locale).map((c) => countryLabel(c, locale, true));
+  const allDays = ALL_COUNTRIES.map((c) => daysFor(c));
+  const minDays = Math.min(...allDays.map((d) => d[0]));
+  const maxDays = Math.max(...allDays.map((d) => d[1]));
+  const freeTiers = TIERS.filter((t) => t.freeFromN > 0);
+  const nonEu = sortByLabel(ALL_COUNTRIES.filter((c) => !EU_ISO.has(ISO[c])), locale);
+  const noFree = sortByLabel(TIERS.filter((t) => !t.freeFromN).flatMap((t) => t.countries), locale);
+  return {
+    // The locale's own market.
+    "{standard}": rateFor(home, locale).label,
+    "{free}": homeTier?.freeFromN ? freeFromLabel(homeTier.freeFromN, locale) : "—",
+    "{delivery}": dayRange(daysFor(home), locale),
+    "{deliveryText}": dayRange(daysFor(home), locale, true),
+    // The whole range.
+    "{total}": String(ALL_COUNTRIES.length),
+    "{euCount}": String(ALL_COUNTRIES.filter((c) => EU_ISO.has(ISO[c])).length),
+    "{nonEuList}": list(nonEu.map((c) => countryLabel(c, locale, true)), locale.lang),
+    "{minCost}": eur(minCost),
+    "{maxCost}": eur(maxCost),
+    "{minCostCountries}": list(countriesAt(minCost), locale.lang),
+    "{maxCostCountries}": list(countriesAt(maxCost), locale.lang),
+    "{freeFrom}": list(uniqSorted(freeTiers.map((t) => t.freeFromN)).map(String), locale.lang, "disjunction"),
+    "{freeCount}": String(freeTiers.flatMap((t) => t.countries).length),
+    "{noFreeList}": list(noFree.map((c) => countryLabel(c, locale, true)), locale.lang),
+    "{minDays}": String(minDays),
+    "{maxDays}": String(maxDays),
+    "{daysRangeAll}": dayRange([minDays, maxDays], locale, true),
+  };
+}
+
+/** Fill every delivery token in a string. */
+export function fillShipping(s: string, locale: Locale): string {
+  const tokens = shippingTokens(locale);
+  return s.replace(/\{[a-zA-Z]+\}/g, (m) => tokens[m] ?? m);
 }
 
 /** FAQ with the locale's own rate, threshold and delivery filled in. */
 export function shippingFaq(locale: Locale) {
   const t = getDict(locale).shippingPage;
-  const tier = localTier(locale);
-  const fill = (s: string) =>
-    s
-      .replace("{standard}", formatPrice(locale.shipping.standard, locale))
-      .replace("{free}", formatPrice(locale.shipping.freeThreshold, locale))
-      .replace("{delivery}", tier ? t.delivery[tier.key] : "");
-  return t.faq.map((f) => ({ q: fill(f.q), a: fill(f.a) }));
+  return t.faq.map((f) => ({ q: fillShipping(f.q, locale), a: fillShipping(f.a, locale) }));
 }
 
+const deliveryTime = (days: [number, number]) => ({
+  "@type": "ShippingDeliveryTime",
+  handlingTime: { "@type": "QuantitativeValue", minValue: HANDLING_DAYS[0], maxValue: HANDLING_DAYS[1], unitCode: "DAY" },
+  transitTime: { "@type": "QuantitativeValue", minValue: days[0], maxValue: days[1], unitCode: "DAY" },
+});
+
+/**
+ * OfferShippingDetails for a product offer, one entry per destination group with the same rate and
+ * delivery window. `bottles` is the order's bottle count (a single bottle 1, Duetto 2, Terzetto 3, the
+ * 3 L box its bottle equivalent), so a product that already ships free says so.
+ * EUR pages list every destination in EUR; DKK and SEK pages list their own country in local currency,
+ * because Google wants the shipping rate in the offer's currency.
+ */
+export function offerShippingDetails(locale: Locale, bottles = 1) {
+  const countries = locale.currency.code === "EUR" ? ALL_COUNTRIES : [homeCountry(locale)];
+  const groups = new Map<string, { rate: { amount: number; currency: string }; days: [number, number]; isos: string[] }>();
+  for (const c of countries) {
+    const tier = tierForCountry(c);
+    if (!tier) continue;
+    const free = tier.freeFromN > 0 && bottles >= tier.freeFromN;
+    const r = rateFor(c, locale);
+    const rate = { amount: free ? 0 : r.amount, currency: r.currency };
+    const days = daysFor(c, tier);
+    const k = `${rate.amount}-${rate.currency}-${days.join("-")}`;
+    if (!groups.has(k)) groups.set(k, { rate, days, isos: [] });
+    groups.get(k)!.isos.push(ISO[c]);
+  }
+  return [...groups.values()].map((g) => ({
+    "@type": "OfferShippingDetails",
+    shippingRate: { "@type": "MonetaryAmount", value: g.rate.amount, currency: g.rate.currency },
+    shippingDestination: g.isos.map((iso) => ({ "@type": "DefinedRegion", addressCountry: iso })),
+    deliveryTime: deliveryTime(g.days),
+  }));
+}
+
+/** Shipping page markup: the FAQ. Rates and delivery windows live on each product's Offer. */
 export function shippingJsonLd(locale: Locale) {
   const faq = shippingFaq(locale);
-  const tiers = locale.slug ? [localTier(locale)].filter((x): x is Tier => !!x) : TIERS;
-  const offers = tiers.map((tier) => ({
-    "@context": "https://schema.org",
-    "@type": "OfferShippingDetails",
-    shippingRate: { "@type": "MonetaryAmount", value: tier.costEur, currency: "EUR" },
-    shippingDestination: tier.countries.map((c) => ({ "@type": "DefinedRegion", addressCountry: ISO[c] })),
-    deliveryTime: {
-      "@type": "ShippingDeliveryTime",
-      handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
-      transitTime: { "@type": "QuantitativeValue", minValue: tier.days[0], maxValue: tier.days[1], unitCode: "DAY" },
-    },
-  }));
   return [
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
-    ...offers,
   ];
 }
+

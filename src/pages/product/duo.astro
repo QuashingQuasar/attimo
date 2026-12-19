@@ -1,4 +1,5 @@
 ---
+import { offerShippingDetails } from "@/lib/shippingZones";
 // Dedicated PDP for the duo bundle (Coratina + Nocellara), built from the
 // shared BundleProductPage. Same pattern as the trio route. The duo is a
 // separate Shopify product (DRAFT / off Storefront) referenced by hardcoded
@@ -45,6 +46,7 @@ const productJsonLd = {
       ? "https://schema.org/OutOfStock"
       : "https://schema.org/InStock",
     itemCondition: "https://schema.org/NewCondition",
+    shippingDetails: offerShippingDetails(locale, 2),
   },
   aggregateRating,
   review: reviews,

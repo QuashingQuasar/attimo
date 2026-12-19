@@ -1,11 +1,12 @@
 import type { LegalDoc } from "./types";
+import { termsDeliveryItems, termsShippingText } from "@/lib/shippingZones";
 
 export const termsEn: LegalDoc = {
   lang: "en",
   metaTitle: "Terms of Service | ATTIMO Specialty Extra Virgin Olive Oil",
   metaDescription: "ATTIMO terms of service: orders, pricing, shipping, returns, payment and governing law.",
   title: "Terms of Service",
-  updated: "Last updated: November 2026",
+  updated: "Last updated: December 2026",
   sections: [
     { h2: "About ATTIMO", blocks: [
       { kind: "p", text: "ATTIMO is an online olive oil shop operated by Ablaze Growth Studio CV, a company registered in Belgium at Gelijkheidstraat 5, 2018 Antwerp (VAT: BE0732.647.334). By placing an order or using our website, you agree to these terms." },
@@ -17,8 +18,9 @@ export const termsEn: LegalDoc = {
       { kind: "p", text: "When you place an order, you will receive an email confirmation with your order details. This confirmation constitutes a binding agreement between you and ATTIMO. We reserve the right to refuse or cancel orders in case of suspected fraud, stock issues, or pricing errors. If we cancel your order, you will be fully refunded." },
     ]},
     { h2: "Shipping", blocks: [
-      { kind: "p", text: "We currently ship to Belgium, throughout the European Union, and to the United Kingdom. Estimated delivery times are:" },
-      { kind: "ul", items: ["**Belgium**, 2–4 business days", "**EU countries**, 5–10 business days", "**United Kingdom**, 6–8 business days"] },
+      // Countries and delivery days come from src/lib/shippingData.ts.
+      { kind: "p", text: termsShippingText("We currently ship to the {total} countries listed below, all {euCount} EU member states included. Estimated delivery times are:", "en") },
+      { kind: "ul", items: termsDeliveryItems("en") },
       { kind: "p", text: "Delivery times are estimates and may vary depending on your location and carrier availability. Shipping costs, if applicable, are shown at checkout before you complete your purchase. Risk of loss passes to you upon delivery." },
     ]},
     { h2: "Returns and refunds", blocks: [

@@ -447,7 +447,8 @@ export const nl: Dict = {
       wholesaleContactLink: "contactformulier",
       wholesaleMid: " of schrijf rechtstreeks naar ",
       wholesalePost: " en wij regelen de rest.", // REVIEW
-      shippingText: "We verzenden door de hele Europese Unie. Verzending begint bij €7 voor de kernlanden en loopt op tot €40 voor verder gelegen bestemmingen — maar de meeste bestellingen komen in aanmerking voor gratis verzending vanaf 2–3 flessen, afhankelijk van je locatie. Vandaag besteld is morgen verzonden, en de levering duurt 2–7 werkdagen, afhankelijk van waar je woont.", // REVIEW
+      // Delivery tokens ({standard}, {free}, {deliveryText}, {total}…) are filled from src/lib/shippingData.ts.
+      shippingText: "Verzending naar Nederland kost {standard}, vanaf {free} is ze gratis. Bestellingen gaan de volgende werkdag de deur uit; de levering duurt {deliveryText}. We leveren in {total} landen, waaronder alle {euCount} EU-landen.", // REVIEW
       shippingLink: "Bekijk alle verzenddetails",
     },
   },
@@ -457,8 +458,9 @@ export const nl: Dict = {
     harvestDetails: "Oogstdetails",
     bestUses: "Beste toepassingen",
     shippingDelivery: "Verzending & levering",
+    // Delivery tokens are filled from src/lib/shippingData.ts.
     shippingBody:
-      "We verzenden door heel Europa. Bestellingen worden zorgvuldig verpakt en de volgende werkdag verzonden. Levering duurt doorgaans 2–7 werkdagen, afhankelijk van je locatie. De meeste bestellingen van meerdere flessen komen in aanmerking voor gratis verzending.", // REVIEW
+      "Bestellingen worden zorgvuldig verpakt en de volgende werkdag verzonden. Levering naar Nederland duurt {deliveryText}. Verzending kost {standard}, vanaf {free} is ze gratis.", // REVIEW
     shippingLink: "Bekijk alle verzendtarieven & levertijden →",
   },
 
@@ -564,7 +566,7 @@ export const nl: Dict = {
     processingP1:
       "Bestellingen die voor het einde van de dag worden geplaatst, worden de volgende werkdag ingepakt en verzonden. Je ontvangt per e-mail een track & trace-link zodra je bestelling ons pand verlaat.", // REVIEW
     processingP2:
-      "Levertijden hangen af van je locatie. De meeste kernlanden (België, Duitsland, Luxemburg, Nederland) ontvangen hun bestelling binnen 2–3 werkdagen. Voor andere EU-bestemmingen reken je op 3–7 werkdagen, afhankelijk van vervoerder en bestemming. Bestellingen naar het Verenigd Koninkrijk komen doorgaans binnen 6–8 werkdagen aan; olijfolie is bij invoer in het VK vrijgesteld van invoerrechten en btw, dus je betaalt niets extra bij levering.", // REVIEW
+      "De levertijd hangt af van het bestemmingsland en staat hierboven. Olijfolie is bij invoer in het VK vrijgesteld van invoerrechten en btw, dus je betaalt niets extra bij levering.", // REVIEW
     returnsHeading: "Retouren & schade",
     returnsP1:
       "Olijfolie is een levensmiddel; het standaard Europese herroepingsrecht van 14 dagen geldt er dus niet voor.", // REVIEW
@@ -579,23 +581,20 @@ export const nl: Dict = {
     countriesSub: "Verzendkosten en levertijden per land, van A tot Z.",
     colCountry: "Land", colRate: "Verzending", colFree: "Gratis vanaf", colDelivery: "Levering",
     faqHeading: "Vragen over verzending",
-    // {standard}, {free}, {delivery} are filled from the locale config at render time.
+    // Delivery tokens ({standard}, {free}, {delivery}, {total}…) are filled from src/lib/shippingData.ts at render time.
     faq: [
       { q: "Leveren jullie in Nederland?", a: "Ja. Verzending naar Nederland kost {standard}, vanaf {free} is het gratis. Levertijd {delivery}. We leveren ook in alle 27 EU-landen, het Verenigd Koninkrijk, Noorwegen, Zwitserland en Liechtenstein." },
-      { q: "Wat kost verzending?", a: "{standard} naar Nederland, gratis vanaf {free}, dus vanaf twee flessen. Verzendkosten worden bij het afrekenen automatisch berekend op basis van het leverland." },
+      { q: "Wat kost verzending?", a: "{standard} naar Nederland, gratis vanaf {free}. Verzendkosten worden bij het afrekenen automatisch berekend op basis van het leverland." },
       { q: "Hoe lang duurt de levering?", a: "{delivery} naar Nederland. Bestellingen gaan de volgende werkdag de deur uit, met een track-and-tracelink per e-mail." },
       { q: "Zijn er douanekosten of invoer-btw?", a: "Binnen de EU niet. De prijs bij het afrekenen is de eindprijs." },
     ],
     freeFromBottles: "{n} flessen",
     tierNames: { core: "Kern", tier1: "Zone 1", tier2: "Zone 2", tier3: "Zone 3", tier4: "Zone 4", tier5: "Zone 5" },
-    delivery: {
-      core: "2–3 werkdagen",
-      tier1: "3–5 werkdagen",
-      tier2: "4–6 werkdagen",
-      tier3: "5–8 werkdagen",
-      tier4: "6–8 werkdagen",
-      tier5: "5–8 werkdagen",
-    },
+    // Delivery windows, filled from src/lib/shippingData.ts: tables and pills, then prose.
+    daysRange: "{min}–{max} werkdagen",
+    daysText: "{min} tot {max} werkdagen",
+    // Country names inside a sentence, where the language needs an article.
+    proseNames: {},
     countries: {
       Belgium: "België", Germany: "Duitsland", Luxembourg: "Luxemburg", Netherlands: "Nederland",
       Austria: "Oostenrijk", Bulgaria: "Bulgarije", Croatia: "Kroatië", Czechia: "Tsjechië", Denmark: "Denemarken",

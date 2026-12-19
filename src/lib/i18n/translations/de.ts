@@ -452,7 +452,8 @@ export const de: Dict = {
       wholesaleContactLink: "Kontaktformular",
       wholesaleMid: " oder schreiben Sie direkt an ",
       wholesalePost: " und wir kümmern uns um den Rest.", // REVIEW
-      shippingText: "Wir liefern in die gesamte Europäische Union. Der Versand beginnt bei 7 € für die Kernländer und reicht bis 40 € für weiter entfernte Ziele – doch die meisten Bestellungen erhalten Gratisversand ab 2 bis 3 Flaschen, je nach Standort. Heute aufgegebene Bestellungen werden morgen verschickt, und die Lieferung dauert 2 bis 7 Werktage, je nach Region.", // REVIEW
+      // Delivery tokens ({standard}, {free}, {deliveryText}, {total}…) are filled from src/lib/shippingData.ts.
+      shippingText: "Der Versand nach Deutschland kostet {standard} und ist ab {free} kostenlos. Bestellungen werden am nächsten Werktag verschickt; die Lieferung dauert {deliveryText}. Insgesamt liefern wir in {total} Länder, alle {euCount} EU-Länder eingeschlossen.", // REVIEW
       shippingLink: "Alle Lieferdetails ansehen",
     },
   },
@@ -462,8 +463,9 @@ export const de: Dict = {
     harvestDetails: "Ernte-Details",
     bestUses: "Beste Verwendung",
     shippingDelivery: "Versand & Lieferung",
+    // Delivery tokens are filled from src/lib/shippingData.ts.
     shippingBody:
-      "Wir liefern in ganz Europa. Bestellungen werden sorgfältig verpackt und am nächsten Werktag versandt. Die Lieferung dauert in der Regel 2 bis 7 Werktage, je nach Standort. Die meisten Mehrflaschen-Bestellungen erhalten Gratisversand.", // REVIEW
+      "Bestellungen werden sorgfältig verpackt und am nächsten Werktag versandt. Die Lieferung nach Deutschland dauert {deliveryText}. Der Versand kostet {standard} und ist ab {free} kostenlos.", // REVIEW
     shippingLink: "Alle Versandkosten und Lieferzeiten ansehen →",
   },
 
@@ -569,7 +571,7 @@ export const de: Dict = {
     processingP1:
       "Bestellungen, die vor Tagesende aufgegeben werden, werden am nächsten Werktag verpackt und versandt. Sie erhalten per E-Mail einen Tracking-Link, sobald Ihre Bestellung unser Haus verlässt.", // REVIEW
     processingP2:
-      "Die Lieferzeiten hängen von Ihrem Standort ab. Die meisten Kernländer (Belgien, Deutschland, Luxemburg, Niederlande) erhalten ihre Bestellung in 2 bis 3 Werktagen. Für andere EU-Ziele rechnen Sie mit 3 bis 7 Werktagen, je nach Versanddienst und Ziel. Bestellungen ins Vereinigte Königreich kommen in der Regel innerhalb von 6–8 Werktagen an; Olivenöl ist bei der Einfuhr ins Vereinigte Königreich von Zöllen und Mehrwertsteuer befreit, es fallen also keine zusätzlichen Kosten bei der Zustellung an.", // REVIEW
+      "Die Lieferzeit hängt vom Zielland ab und steht oben. Olivenöl ist bei der Einfuhr ins Vereinigte Königreich von Zöllen und Mehrwertsteuer befreit, es fallen also keine zusätzlichen Kosten bei der Zustellung an.", // REVIEW
     returnsHeading: "Rückgabe & Schäden",
     returnsP1:
       "Olivenöl ist ein Lebensmittel, daher gilt das übliche 14-tägige EU-Widerrufsrecht dafür nicht.", // REVIEW
@@ -584,23 +586,20 @@ export const de: Dict = {
     countriesSub: "Versandkosten und Lieferzeiten pro Land, von A bis Z.",
     colCountry: "Land", colRate: "Versand", colFree: "Kostenlos ab", colDelivery: "Lieferung",
     faqHeading: "Fragen zum Versand",
-    // {standard}, {free}, {delivery} are filled from the locale config at render time.
+    // Delivery tokens ({standard}, {free}, {delivery}, {total}…) are filled from src/lib/shippingData.ts at render time.
     faq: [
       { q: "Liefern Sie nach Deutschland?", a: "Ja. Versand nach Deutschland kostet {standard}, ab {free} ist er kostenlos. Lieferzeit {delivery}. Außerdem liefern wir in alle 27 EU-Länder, nach Großbritannien, Norwegen, in die Schweiz und nach Liechtenstein." },
-      { q: "Was kostet der Versand?", a: "{standard} nach Deutschland, kostenlos ab {free}, also ab zwei Flaschen. Die Versandkosten werden an der Kasse automatisch nach Lieferland berechnet." },
+      { q: "Was kostet der Versand?", a: "{standard} nach Deutschland, kostenlos ab {free}. Die Versandkosten werden an der Kasse automatisch nach Lieferland berechnet." },
       { q: "Wie lange dauert die Lieferung?", a: "{delivery} nach Deutschland. Bestellungen werden am nächsten Werktag verschickt, der Sendungsverfolgungslink kommt per E-Mail." },
       { q: "Fallen Zoll oder Einfuhrsteuern an?", a: "Innerhalb der EU nicht. Der Preis an der Kasse ist der Endpreis." },
     ],
     freeFromBottles: "{n} Flaschen",
     tierNames: { core: "Kern", tier1: "Stufe 1", tier2: "Stufe 2", tier3: "Stufe 3", tier4: "Stufe 4", tier5: "Stufe 5" },
-    delivery: {
-      core: "2–3 Werktage",
-      tier1: "3–5 Werktage",
-      tier2: "4–6 Werktage",
-      tier3: "5–8 Werktage",
-      tier4: "6–8 Werktage",
-      tier5: "5–8 Werktage",
-    },
+    // Delivery windows, filled from src/lib/shippingData.ts: tables and pills, then prose.
+    daysRange: "{min}–{max} Werktage",
+    daysText: "{min} bis {max} Werktage",
+    // Country names inside a sentence, where the language needs an article.
+    proseNames: {},
     countries: {
       Belgium: "Belgien", Germany: "Deutschland", Luxembourg: "Luxemburg", Netherlands: "Niederlande",
       Austria: "Österreich", Bulgaria: "Bulgarien", Croatia: "Kroatien", Czechia: "Tschechien", Denmark: "Dänemark",

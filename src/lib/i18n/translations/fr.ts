@@ -443,7 +443,8 @@ export const fr: Dict = {
       wholesaleContactLink: "formulaire de contact",
       wholesaleMid: " ou écrivez directement à ",
       wholesalePost: " et nous nous occupons du reste.", // REVIEW
-      shippingText: "Nous livrons dans toute l'Union européenne. La livraison débute à 7 € pour les pays principaux et va jusqu'à 40 € pour les destinations plus éloignées — mais la plupart des commandes bénéficient de la livraison gratuite à partir de 2 à 3 bouteilles selon votre localisation. Les commandes passées aujourd'hui sont expédiées demain, et la livraison prend de 2 à 7 jours ouvrés selon votre région.", // REVIEW
+      // Delivery tokens ({standard}, {free}, {deliveryText}, {total}…) are filled from src/lib/shippingData.ts.
+      shippingText: "La livraison en France coûte {standard} et elle est offerte dès {free}. Les commandes partent le jour ouvré suivant ; la livraison prend {deliveryText}. Nous livrons dans {total} pays, dont les {euCount} pays de l'UE.", // REVIEW
       shippingLink: "Voir tous les détails de livraison",
     },
   },
@@ -453,8 +454,9 @@ export const fr: Dict = {
     harvestDetails: "Détails de la récolte",
     bestUses: "Meilleurs usages",
     shippingDelivery: "Livraison & expédition",
+    // Delivery tokens are filled from src/lib/shippingData.ts.
     shippingBody:
-      "Nous livrons dans toute l'Europe. Les commandes sont soigneusement emballées et expédiées le jour ouvré suivant. La livraison prend généralement de 2 à 7 jours ouvrés selon votre localisation. La plupart des commandes de plusieurs bouteilles bénéficient de la livraison gratuite.", // REVIEW
+      "Les commandes sont soigneusement emballées et expédiées le jour ouvré suivant. La livraison en France prend {deliveryText}. Elle coûte {standard} et elle est offerte dès {free}.", // REVIEW
     shippingLink: "Voir tous les tarifs et délais de livraison →",
   },
 
@@ -560,7 +562,7 @@ export const fr: Dict = {
     processingP1:
       "Les commandes passées avant la fin de la journée sont emballées et expédiées le jour ouvré suivant. Vous recevrez un lien de suivi par e-mail dès que votre commande quitte nos locaux.", // REVIEW
     processingP2:
-      "Les délais de livraison dépendent de votre localisation. La plupart des pays principaux (Belgique, Allemagne, Luxembourg, Pays-Bas) reçoivent leur commande sous 2 à 3 jours ouvrés. Pour les autres destinations de l'UE, comptez de 3 à 7 jours ouvrés selon le transporteur et la destination. Les commandes vers le Royaume-Uni arrivent généralement sous 6 à 8 jours ouvrés ; l'huile d'olive entre au Royaume-Uni sans droits de douane ni TVA, aucun frais supplémentaire n'est donc facturé à la livraison.", // REVIEW
+      "Le délai de livraison dépend du pays de destination et figure ci-dessus. L'huile d'olive entre au Royaume-Uni sans droits de douane ni TVA, aucun frais supplémentaire n'est donc facturé à la livraison.", // REVIEW
     returnsHeading: "Retours & dommages",
     returnsP1:
       "L'huile d'olive est un produit alimentaire ; le droit de rétractation standard de 14 jours de l'UE ne s'y applique donc pas.", // REVIEW
@@ -575,23 +577,20 @@ export const fr: Dict = {
     countriesSub: "Frais de port et délais par pays, de A à Z.",
     colCountry: "Pays", colRate: "Livraison", colFree: "Offerte dès", colDelivery: "Délai",
     faqHeading: "Questions sur la livraison",
-    // {standard}, {free}, {delivery} are filled from the locale config at render time.
+    // Delivery tokens ({standard}, {free}, {delivery}, {total}…) are filled from src/lib/shippingData.ts at render time.
     faq: [
       { q: "Livrez-vous en France ?", a: "Oui. La livraison en France coûte {standard}, elle est offerte dès {free}. Délai {delivery}. Nous livrons aussi dans les 27 pays de l'UE, au Royaume-Uni, en Norvège, en Suisse et au Liechtenstein." },
-      { q: "Combien coûte la livraison ?", a: "{standard} pour la France, offerte dès {free}, soit à partir de deux bouteilles. Les frais de port sont calculés automatiquement au paiement selon le pays de livraison." },
+      { q: "Combien coûte la livraison ?", a: "{standard} pour la France, offerte dès {free}. Les frais de port sont calculés automatiquement au paiement selon le pays de livraison." },
       { q: "Quel est le délai de livraison ?", a: "{delivery} pour la France. Les commandes partent le jour ouvré suivant, avec un lien de suivi envoyé par e-mail." },
       { q: "Y a-t-il des frais de douane ou une TVA à l'import ?", a: "Au sein de l'UE, aucun. Le prix affiché au paiement est le prix final." },
     ],
     freeFromBottles: "{n} bouteilles",
     tierNames: { core: "Principal", tier1: "Palier 1", tier2: "Palier 2", tier3: "Palier 3", tier4: "Palier 4", tier5: "Palier 5" },
-    delivery: {
-      core: "2–3 jours ouvrés",
-      tier1: "3–5 jours ouvrés",
-      tier2: "4–6 jours ouvrés",
-      tier3: "5–8 jours ouvrés",
-      tier4: "6–8 jours ouvrés",
-      tier5: "5–8 jours ouvrés",
-    },
+    // Delivery windows, filled from src/lib/shippingData.ts: tables and pills, then prose.
+    daysRange: "{min}–{max} jours ouvrés",
+    daysText: "{min} à {max} jours ouvrés",
+    // Country names inside a sentence, where the language needs an article.
+    proseNames: {},
     countries: {
       Belgium: "Belgique", Germany: "Allemagne", Luxembourg: "Luxembourg", Netherlands: "Pays-Bas",
       Austria: "Autriche", Bulgaria: "Bulgarie", Croatia: "Croatie", Czechia: "Tchéquie", Denmark: "Danemark",

@@ -1,14 +1,9 @@
-// Country-based free shipping threshold tiers (mirrors Shopify zones, 2026-08).
-// Free from 2 bottles for zones charging €7–15; from 3 for €20–25 zones; the
-// FedEx band (€40 flat) has no free shipping at all.
-const THRESHOLD_2: string[] = [
-  "BE", "DE", "LU", "NL",
-  "FR", "AT", "CZ", "DK", "HR", "ES", "FI", "BG", "EE", "SE", "PL", "HU", "SK", "SI",
-];
-const THRESHOLD_3: string[] = ["IT", "GR", "LT", "LV", "PT", "RO", "IE", "CY", "GB"];
-const NO_FREE: string[] = ["MT", "NO", "LI", "CH"];
+// Country-based free shipping threshold, read from the one source of delivery
+// facts (src/lib/shippingData.ts). Tiers with no free shipping (the FedEx band)
+// return NO_FREE_SHIPPING.
+import { ISO, tierForIso } from "./shippingData";
 
-const SUPPORTED_COUNTRIES = [...THRESHOLD_2, ...THRESHOLD_3, ...NO_FREE];
+const SUPPORTED_COUNTRIES = Object.values(ISO);
 
 // Fallback when geo is unknown (no middleware cookie AND ipapi lookup failed).
 // Default to the core-market threshold (2) — Belgium/Germany/NL are the bulk of
@@ -23,11 +18,9 @@ export const NO_FREE_SHIPPING = 99;
 
 export function getFreeShippingThreshold(countryCode: string | null): number {
   if (!countryCode) return DEFAULT_THRESHOLD;
-  const code = countryCode.toUpperCase();
-  if (THRESHOLD_2.includes(code)) return 2;
-  if (THRESHOLD_3.includes(code)) return 3;
-  if (NO_FREE.includes(code)) return NO_FREE_SHIPPING;
-  return DEFAULT_THRESHOLD;
+  const tier = tierForIso(countryCode);
+  if (!tier) return DEFAULT_THRESHOLD;
+  return tier.freeFromN > 0 ? tier.freeFromN : NO_FREE_SHIPPING;
 }
 
 // Read the free-shipping bottle threshold from the middleware-set cookie.

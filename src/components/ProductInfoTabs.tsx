@@ -3,6 +3,7 @@ import { Flower2, Sprout, UtensilsCrossed, Truck } from "lucide-react";
 import { ProductContent } from "@/lib/productContent";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
+import { fillShipping } from "@/lib/shippingZones";
 
 interface ProductInfoTabsProps {
   content: ProductContent;
@@ -79,7 +80,7 @@ export const ProductInfoTabs = ({ content, locale = DEFAULT_LOCALE }: ProductInf
           </AccordionTrigger>
           <AccordionContent>
             <div className="text-olive-medium leading-relaxed pt-1 pb-2" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.875rem, 1.1vw, 1.125rem)' }}>
-              <p>{t.shippingBody}</p>
+              <p>{fillShipping(t.shippingBody, locale)}</p>
               <p className="mt-3">
                 <a href="/shipping" className="underline hover:no-underline text-olive-dark font-medium">{t.shippingLink}</a>
               </p>

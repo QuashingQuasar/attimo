@@ -1,11 +1,12 @@
 import type { LegalDoc } from "./types";
+import { termsDeliveryItems, termsShippingText } from "@/lib/shippingZones";
 
 export const termsSv: LegalDoc = {
   lang: "sv",
   metaTitle: "Allmänna villkor | ATTIMO sortren extra jungfruolja",
   metaDescription: "ATTIMO allmänna villkor: beställningar, priser, frakt, returer, betalning och tillämplig lag.",
   title: "Allmänna villkor",
-  updated: "Senast uppdaterad: november 2026",
+  updated: "Senast uppdaterad: december 2026",
   sections: [
     { h2: "Om ATTIMO", blocks: [
       { kind: "p", text: "ATTIMO är en webbutik för olivolja som drivs av Ablaze Growth Studio CV, ett bolag registrerat i Belgien med adress Gelijkheidstraat 5, 2018 Antwerpen (Momsnr: BE0732.647.334). Genom att lägga en beställning eller använda vår webbplats godkänner du dessa villkor." },
@@ -17,8 +18,9 @@ export const termsSv: LegalDoc = {
       { kind: "p", text: "När du lägger en beställning får du en orderbekräftelse via e-post med dina beställningsuppgifter. Denna bekräftelse utgör ett bindande avtal mellan dig och ATTIMO. Vi förbehåller oss rätten att neka eller annullera beställningar vid misstänkt bedrägeri, lagerproblem eller prisfel. Om vi annullerar din beställning återbetalas hela beloppet." },
     ]},
     { h2: "Frakt", blocks: [
-      { kind: "p", text: "Vi levererar för närvarande till Belgien, hela Europeiska unionen och Storbritannien. Uppskattade leveranstider är:" },
-      { kind: "ul", items: ["**Belgien**, 2–4 vardagar", "**EU-länder**, 5–10 vardagar", "**Storbritannien**, 6–8 vardagar"] },
+      // Countries and delivery days come from src/lib/shippingData.ts.
+      { kind: "p", text: termsShippingText("Vi levererar för närvarande till de {total} länderna nedan, alla {euCount} EU-medlemsländer inräknade. Uppskattade leveranstider är:", "sv") },
+      { kind: "ul", items: termsDeliveryItems("sv") },
       { kind: "p", text: "Leveranstiderna är uppskattningar och kan variera beroende på var du bor och transportörens tillgänglighet. Eventuella fraktkostnader visas i kassan innan du slutför ditt köp. Risken för varan övergår på dig vid leverans." },
     ]},
     { h2: "Returer och återbetalning", blocks: [

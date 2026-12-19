@@ -440,7 +440,8 @@ export const da: Dict = {
       wholesaleContactLink: "kontaktformular",
       wholesaleMid: " eller skriv direkte til ",
       wholesalePost: " så tager vi den derfra.",
-      shippingText: "Vi sender i hele EU. Fragten starter ved 7 € for kernelande og går op til 40 € for mere fjerne destinationer – men de fleste ordrer kvalificerer til fri fragt, når du bestiller 2–3 flasker afhængigt af, hvor du bor. Ordrer i dag sendes i morgen, og levering tager 2–7 hverdage afhængigt af, hvor du er.",
+      // Delivery tokens ({standard}, {free}, {deliveryText}, {total}…) are filled from src/lib/shippingData.ts.
+      shippingText: "Fragt til Danmark koster {standard}, og fra {free} er den gratis. Ordrer sendes næste hverdag, og levering tager {deliveryText}. Vi leverer til {total} lande, heriblandt alle {euCount} EU-lande.", // REVIEW
       shippingLink: "Se fulde fragtdetaljer",
     },
   },
@@ -450,8 +451,9 @@ export const da: Dict = {
     harvestDetails: "Høstdetaljer",
     bestUses: "Bedste anvendelse",
     shippingDelivery: "Fragt & Levering",
+    // Delivery tokens are filled from src/lib/shippingData.ts.
     shippingBody:
-      "Vi sender i hele Europa. Ordrer pakkes omhyggeligt og afsendes næste hverdag. Levering tager typisk 2–7 hverdage afhængigt af, hvor du bor. De fleste ordrer med flere flasker kvalificerer til fri fragt.",
+      "Ordrer pakkes omhyggeligt og afsendes næste hverdag. Levering til Danmark tager {deliveryText}. Fragten koster {standard}, og fra {free} er den gratis.", // REVIEW
     shippingLink: "Se fulde fragtpriser & leveringstider →",
   },
 
@@ -556,7 +558,7 @@ export const da: Dict = {
     processingP1:
       "Ordrer afgivet inden dagens slutning pakkes og sendes næste hverdag. Du modtager et sporingslink via e-mail, så snart din ordre forlader vores lager.",
     processingP2:
-      "Leveringstider afhænger af, hvor du bor. De fleste kernelande (Belgien, Tyskland, Luxembourg, Holland) modtager deres ordre inden for 2–3 hverdage. For andre EU-destinationer, forvent 3–7 hverdage afhængigt af transportør og destination. Ordrer til Storbritannien ankommer typisk inden for 6–8 hverdage; olivenolie er fritaget for importtold og moms i Storbritannien, så der opkræves ikke ekstra gebyrer ved levering.",
+      "Leveringstiden afhænger af destinationslandet og står ovenfor. Olivenolie er fritaget for importtold og moms i Storbritannien, så der opkræves ikke ekstra gebyrer ved levering.", // REVIEW
     returnsHeading: "Returnering & skader",
     returnsP1:
       "Olivenolie er en fødevare, så EU's almindelige 14-dages fortrydelsesret gælder ikke for den.",
@@ -571,23 +573,20 @@ export const da: Dict = {
     countriesSub: "Fragtpriser og leveringstider pr. land, fra A til Å.",
     colCountry: "Land", colRate: "Fragt", colFree: "Gratis fra", colDelivery: "Levering",
     faqHeading: "Spørgsmål om fragt",
-    // {standard}, {free}, {delivery} are filled from the locale config at render time.
+    // Delivery tokens ({standard}, {free}, {delivery}, {total}…) are filled from src/lib/shippingData.ts at render time.
     faq: [
       { q: "Leverer I til Danmark?", a: "Ja. Fragt til Danmark koster {standard}, og fra {free} er den gratis. Leveringstid {delivery}. Vi leverer også til alle 27 EU-lande, Storbritannien, Norge, Schweiz og Liechtenstein." },
-      { q: "Hvad koster fragten?", a: "{standard} til Danmark, gratis fra {free}, altså fra to flasker. Fragten beregnes automatisk ved kassen ud fra leveringslandet." },
+      { q: "Hvad koster fragten?", a: "{standard} til Danmark, gratis fra {free}. Fragten beregnes automatisk ved kassen ud fra leveringslandet." },
       { q: "Hvor lang er leveringstiden?", a: "{delivery} til Danmark. Ordrer sendes næste hverdag med et sporingslink på e-mail." },
       { q: "Er der told eller importmoms?", a: "Inden for EU, nej. Prisen ved kassen er den endelige pris." },
     ],
     freeFromBottles: "{n} flasker",
     tierNames: { core: "Kerne", tier1: "Niveau 1", tier2: "Niveau 2", tier3: "Niveau 3", tier4: "Niveau 4", tier5: "Niveau 5" },
-    delivery: {
-      core: "2–3 hverdage",
-      tier1: "3–5 hverdage",
-      tier2: "4–6 hverdage",
-      tier3: "5–8 hverdage",
-      tier4: "6–8 hverdage",
-      tier5: "5–8 hverdage",
-    },
+    // Delivery windows, filled from src/lib/shippingData.ts: tables and pills, then prose.
+    daysRange: "{min}–{max} hverdage",
+    daysText: "{min} til {max} hverdage",
+    // Country names inside a sentence, where the language needs an article.
+    proseNames: {},
     countries: {
       Belgium: "Belgien", Germany: "Tyskland", Luxembourg: "Luxembourg", Netherlands: "Holland",
       Austria: "Østrig", Bulgaria: "Bulgarien", Croatia: "Kroatien", Czechia: "Tjekkiet", Denmark: "Danmark",

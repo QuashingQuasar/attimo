@@ -1,11 +1,12 @@
 import type { LegalDoc } from "./types";
+import { termsDeliveryItems, termsShippingText } from "@/lib/shippingZones";
 
 export const termsFr: LegalDoc = {
   lang: "fr",
   metaTitle: "Conditions générales de vente | ATTIMO Huile d'olive vierge extra",
   metaDescription: "Conditions générales de vente ATTIMO : commandes, prix, livraison, retours, paiement et droit applicable.",
   title: "Conditions générales de vente",
-  updated: "Dernière mise à jour : novembre 2026",
+  updated: "Dernière mise à jour : décembre 2026",
   sections: [
     { h2: "À propos d'ATTIMO", blocks: [
       { kind: "p", text: "ATTIMO est une boutique en ligne d'huile d'olive exploitée par Ablaze Growth Studio CV, société immatriculée en Belgique, Gelijkheidstraat 5, 2018 Anvers (TVA : BE0732.647.334). En passant une commande ou en utilisant notre site web, vous acceptez les présentes conditions." },
@@ -17,8 +18,9 @@ export const termsFr: LegalDoc = {
       { kind: "p", text: "Lorsque vous passez une commande, vous recevez un e-mail de confirmation reprenant les détails de votre commande. Cette confirmation constitue un accord contraignant entre vous et ATTIMO. Nous nous réservons le droit de refuser ou d'annuler une commande en cas de suspicion de fraude, de problème de stock ou d'erreur de prix. Si nous annulons votre commande, vous serez intégralement remboursé." },
     ]},
     { h2: "Livraison", blocks: [
-      { kind: "p", text: "Nous livrons actuellement en Belgique, dans toute l'Union européenne et au Royaume-Uni. Les délais de livraison estimés sont :" },
-      { kind: "ul", items: ["**Belgique**, 2–4 jours ouvrés", "**Pays de l'UE**, 5–10 jours ouvrés", "**Royaume-Uni**, 6–8 jours ouvrés"] },
+      // Countries and delivery days come from src/lib/shippingData.ts.
+      { kind: "p", text: termsShippingText("Nous livrons actuellement dans les {total} pays ci-dessous, dont les {euCount} États membres de l'UE. Les délais de livraison estimés sont :", "fr") },
+      { kind: "ul", items: termsDeliveryItems("fr") },
       { kind: "p", text: "Les délais de livraison sont donnés à titre indicatif et peuvent varier selon votre localisation et la disponibilité des transporteurs. Les frais de livraison, le cas échéant, sont affichés au moment du paiement, avant la finalisation de votre achat. Le risque de perte vous est transféré à la livraison." },
     ]},
     { h2: "Retours et remboursements", blocks: [

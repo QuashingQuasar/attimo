@@ -34,8 +34,8 @@ export const europe: MarketGuideContent = {
   market: "Europe",
   country: "Europe",
   regional: true,
-  // ATTIMO's own range across its shipping tiers (see shippingZones.ts).
-  attimoShipping: { cost: "€7 to €40 by country", freeFrom: "2 or 3 bottles in 27 countries", days: "2–8 business days", daysText: "2 to 8 business days", short: "€7 to €40 by country" },
+  // ATTIMO's own range across its shipping tiers, filled from src/lib/shippingData.ts.
+  attimoShipping: { cost: "{minCost} to {maxCost} by country", freeFrom: "{freeFrom} bottles in {freeCount} countries", days: "{minDays}–{maxDays} business days", daysText: "{daysRangeAll}", short: "{minCost} to {maxCost} by country" },
   siblings: [],
   updated: "9 November 2026",
   meta: {
