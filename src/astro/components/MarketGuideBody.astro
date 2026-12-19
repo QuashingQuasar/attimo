@@ -36,7 +36,7 @@ const DETAILS: Record<string, string> = { en: "Details and sources", nl: "Detail
 const isMine = (e: IndexEntry) => e.attimo_certificate !== null;
 // Thousands separator: a comma in English, a point elsewhere.
 const SEP = c.lang === "en" ? "," : ".";
-const num = (n: number | null) => (n === null ? "" : n >= 1000 ? `${String(n).slice(0, -3)}${SEP}${String(n).slice(-3)}` : String(n));
+const num = (x: number | null, n = x === null ? null : Math.round(x)) => (n === null ? "" : n >= 1000 ? `${String(n).slice(0, -3)}${SEP}${String(n).slice(-3)}` : String(n));
 
 // ATTIMO's own evidence: the shipping tier for this market.
 // A regional guide (Europe) counts an EU-wide statement in full; a seller that

@@ -25,7 +25,7 @@ import noc2526 from "@/assets/bottle-2526-nocellara-site.webp?url";
 
 const { certs, content: t, locale = DEFAULT_LOCALE } = Astro.props as { certs: Certificate[]; content: CertContent; locale?: Locale };
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
-const nf = (v: number) => v.toLocaleString(t.dateLocale);
+const nf = (v: number) => Math.round(v).toLocaleString(t.dateLocale);
 const S = stdCopyFor(t.lang);
 const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
 const M = S.readings.measures;

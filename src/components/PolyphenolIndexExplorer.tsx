@@ -19,7 +19,7 @@ const GREEN = "#1B4229", CREAM = "#FFFAEA", ACCENT = "#CDDB2D";
 const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-serif";
 type SortKey = "rank" | "compounds" | "total" | "priceEur500" | "value";
 
-const fmt = (n: number | null, lang: string) => (n === null ? "" : n >= 1000 ? `${String(n).slice(0, -3)}${["de", "nl", "da"].includes(lang) ? "." : lang === "en" ? "," : " "}${String(n).slice(-3)}` : String(n));
+const fmt = (x: number | null, lang: string, n = x === null ? null : Math.round(x)) => (n === null ? "" : n >= 1000 ? `${String(n).slice(0, -3)}${["de", "nl", "da"].includes(lang) ? "." : lang === "en" ? "," : " "}${String(n).slice(-3)}` : String(n));
 const eur = (v: number, lang: string) => `€${v.toFixed(2).replace(".", lang === "en" ? "." : ",")}`;
 
 export default function PolyphenolIndexExplorer({ rows, labels: L, lang }: { rows: ExplorerRow[]; labels: ExplorerLabels; lang: string }) {
