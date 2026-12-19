@@ -2,7 +2,7 @@
 // SANDBOX — three looks of the homepage next-harvest section, for review.
 // NOT production, not linked anywhere, noindex. Delete with src/pages/lab/.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
-import HarvestLooks from "./_HarvestLooks";
+import HarvestLooksView from "./_HarvestLooks";
 ---
 
 <BaseLayout
@@ -11,5 +11,5 @@ import HarvestLooks from "./_HarvestLooks";
   noIndex={true}
   bodyStyle="background-color: #FFFAEA;"
 >
-  <HarvestLooks client:load />
+  <HarvestLooksView client:load />
 </BaseLayout>

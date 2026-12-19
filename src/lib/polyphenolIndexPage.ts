@@ -170,7 +170,7 @@ export async function buildBoardPage() {
   // The same component renders all of them and moves between them in place.
   const hSlug = (h: string | null) => (h ? h.replace("/", "-") : "not-stated");
   const hName = (h: string | null) => (h ? `${h} harvest` : "harvest not stated");
-  type State = { path: string; harvest: string | null; oilId: string | null; title: string; h1: string; sentence: string; description: string; jsonLd: unknown[] };
+  type State = { path: string; harvest: string | null; oilId: string | null; title: string; h1: string; sentence: string; description: string; jsonLd: Record<string, unknown>[] };
   const states: State[] = [];
   const list = (h: (typeof harvests)[number]) => ({
     "@context": "https://schema.org", "@type": "ItemList", name: `${c.hero.eyebrow}, ${hName(h.key)}, ranked by Index score`, url: `${canonical}/${hSlug(h.key)}`,

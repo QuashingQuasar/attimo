@@ -39,7 +39,6 @@ export const OIL_NAMES: Record<Oil, string> = {
 };
 
 export const SITE = "https://attimo-oil.com";
-export const certificatesIndexPath = "/certificates";
 export const certificatePath = (id: string) => `/certificates/${id}`;
 export const certificateJsonPath = (id: string) => `/certificates/${id}.json`;
 

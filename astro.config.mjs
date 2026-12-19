@@ -48,7 +48,7 @@ export default defineConfig({
       },
     },
     ssr: {
-      noExternal: ["lucide-react", "@radix-ui/*", "embla-carousel-react", "sonner", "vaul", "cmdk"],
+      noExternal: ["lucide-react", "@radix-ui/*", "sonner"],
     },
   },
   build: {

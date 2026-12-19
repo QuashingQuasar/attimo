@@ -62,5 +62,3 @@ const guideSlugs = new Set(Object.values(MARKET_GUIDES).map((g) => g.content.slu
 for (const link of Object.values(GUIDE_FOOTER_LINKS).flat()) {
   if (!guideSlugs.has(link.href)) throw new Error(`Footer guide link ${link.href} matches no market guide slug`);
 }
-/** Back-compat: the first guide of a language, or null. */
-export const marketGuideFor = (lang: string): GuideLink | null => marketGuidesFor(lang)[0] ?? null;
