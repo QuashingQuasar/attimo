@@ -59,7 +59,7 @@ const label: React.CSSProperties = { fontFamily: SG, fontSize: ".92rem", lineHei
 
 export function Bottle({ q, cut, h }: { q: BoardOil; cut: Record<string, string>; h: number | string }) {
   const src = cut[q.id] ?? cut[q.slug];
-  if (src) return <img className="ix-bottle" src={src} alt={`${q.brand} ${q.oil}`} style={{ height: h, maxHeight: sharpHeight(src) ?? undefined, alignSelf: "flex-end", width: "auto", maxWidth: "100%", display: "block", objectFit: "contain", objectPosition: "center bottom", filter: "drop-shadow(0 12px 14px rgba(14,28,21,.3))" }} />;
+  if (src) return <img className="ix-bottle" src={src} loading="lazy" decoding="async" alt={`${q.brand} ${q.oil}`} style={{ height: h, maxHeight: sharpHeight(src) ?? undefined, alignSelf: "flex-end", width: "auto", maxWidth: "100%", display: "block", objectFit: "contain", objectPosition: "center bottom", filter: "drop-shadow(0 12px 14px rgba(14,28,21,.3))" }} />;
   return <span className="ix-bottle" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} style={{ height: h, aspectRatio: "1 / 3.1", maxWidth: "100%", display: "block", borderRadius: "38% 38% 10px 10px / 22% 22% 10px 10px", background: LEAF, border: `1px solid ${cr(0.18)}` }} />;
 }
 

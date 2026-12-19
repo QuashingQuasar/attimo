@@ -1,7 +1,7 @@
 /* UDC Working Man Sans Custom Fonts */
 @font-face {
   font-family: 'UDC Working Man Sans';
-  src: url('/fonts/UDC_Working_Man_Sans.otf') format('opentype');
+  src: url('/fonts/UDC_Working_Man_Sans.woff2') format('woff2'), url('/fonts/UDC_Working_Man_Sans.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -77,7 +77,7 @@
 
 @font-face {
   font-family: 'UDC Working Man Sans Light';
-  src: url('/fonts/UDC_Working_Man_Sans_Light.otf') format('opentype');
+  src: url('/fonts/UDC_Working_Man_Sans_Light.woff2') format('woff2'), url('/fonts/UDC_Working_Man_Sans_Light.otf') format('opentype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -85,7 +85,7 @@
 
 @font-face {
   font-family: 'UDC Working Man Sans Rough';
-  src: url('/fonts/UDC_Working_Man_Sans_Rough.otf') format('opentype');
+  src: url('/fonts/UDC_Working_Man_Sans_Rough.woff2') format('woff2'), url('/fonts/UDC_Working_Man_Sans_Rough.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -93,7 +93,7 @@
 
 @font-face {
   font-family: 'Beverly Drive';
-  src: url('/fonts/BeverlyDriveRight-Regular.otf') format('opentype');
+  src: url('/fonts/BeverlyDriveRight-Regular.woff2') format('woff2'), url('/fonts/BeverlyDriveRight-Regular.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -101,7 +101,7 @@
 
 @font-face {
   font-family: 'Beverly Drive';
-  src: url('/fonts/BeverlyDriveRight-Bold.otf') format('opentype');
+  src: url('/fonts/BeverlyDriveRight-Bold.woff2') format('woff2'), url('/fonts/BeverlyDriveRight-Bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -109,7 +109,7 @@
 
 @font-face {
   font-family: 'Beverly Drive';
-  src: url('/fonts/BeverlyDriveRight-Extrabold.otf') format('opentype');
+  src: url('/fonts/BeverlyDriveRight-Extrabold.woff2') format('woff2'), url('/fonts/BeverlyDriveRight-Extrabold.otf') format('opentype');
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -117,7 +117,7 @@
 
 @font-face {
   font-family: 'Beverly Drive';
-  src: url('/fonts/BeverlyDriveRight-Black.otf') format('opentype');
+  src: url('/fonts/BeverlyDriveRight-Black.woff2') format('woff2'), url('/fonts/BeverlyDriveRight-Black.otf') format('opentype');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
