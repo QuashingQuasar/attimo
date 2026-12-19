@@ -13,7 +13,11 @@ export function getStaticPaths() {
 }
 
 const { locale } = Astro.props as { locale: Locale };
-const canonical = `https://attimo-oil.com/${locale.slug}/ambassadors`;
+// The page body is English in every locale (only header/footer follow the
+// locale), so the variants are duplicates of /ambassadors: canonical points
+// there and no hreflang is declared. Restore a self canonical + hreflangPath
+// once the page is translated.
+const canonical = "https://attimo-oil.com/ambassadors";
 ---
 
 <BaseLayout
@@ -21,7 +25,6 @@ const canonical = `https://attimo-oil.com/${locale.slug}/ambassadors`;
   description="Become an ATTIMO ambassador. Share a personal discount code — your people get 10% off and you earn 10% on every bottle."
   canonical={canonical}
   bodyStyle="background-color: var(--page);"
-  hreflangPath="/ambassadors"
 >
   <AmbassadorsPage locale={locale} client:load />
 </BaseLayout>

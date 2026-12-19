@@ -5,7 +5,7 @@
 // Method 2; the Index appears as one score line with a link. Used for oils on
 // the Index, in every language; other oils keep CertificateSections.
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
-import { certificateJsonPath, formatDateFor, expressedAsFor, formatValue, labShort, oilTitle, type Certificate } from "@/lib/certificates";
+import { certBuyHref, certificateJsonPath, formatDateFor, expressedAsFor, formatValue, labShort, oilTitle, type Certificate } from "@/lib/certificates";
 import { LIMIT_SOURCES } from "@/lib/certificates/evooLimits";
 import { certIndexHrefFor, fillT, type CertContent } from "@/lib/certificatesContent";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
@@ -82,7 +82,7 @@ const labLines: [string, string][] = [
   ...(c.certificate.sample_reference ? [[S.cert.sample, c.certificate.sample_reference] as [string, string]] : []),
   ...(c.certificate.signed_by ? [[t.detail.tested.signed, c.certificate.signed_by] as [string, string]] : []),
 ];
-const buyHref = locale.slug ? `/${locale.slug}${c.product_url}` : c.product_url;
+const buyHref = certBuyHref(c.product_url, locale);
 
 // The headline results of this analysis, on IOC Method 2.
 const H = S.hero;
