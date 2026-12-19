@@ -360,6 +360,9 @@ export const nl: Dict = {
     backSoon: "Binnenkort terug",
     newBatchHeading: "Nieuwe oogst onderweg",
     newBatchSubtitle: "We sturen je een e-mail zodra {name} van de nieuwe oogst beschikbaar is.",
+    betweenSeasonBadge: "Uitverkocht", // TRANSLATE once the English is approved
+    pastSeasonHeading: "Nocellara 25/26 has sold out", // TRANSLATE once the English is approved
+    pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // TRANSLATE once the English is approved
     attrVariety: "Variëteit",
     attrOrigin: "Herkomst",
     attrHarvest: "Oogst",
@@ -609,7 +612,7 @@ export const nl: Dict = {
   productMeta: {
     coratina: {
       title: "Coratina | Monocultivar olijfolie, rijk aan polyfenolen, vroege oogst", // REVIEW
-      description: "Coratina extra vierge olijfolie met 847mg/kg polyfenolen — onze hoogste. Biologisch gecertificeerd, monocultivar, vroege oogst, koudgeperst. 500ml.", // REVIEW
+      description: "Coratina extra vierge olijfolie met 1.094 mg/kg polyfenolen (IOC Method 2) — onze hoogste. Biologisch gecertificeerd, monocultivar, vroege oogst, koudgeperst. 500ml.", // REVIEW
       productName: "Attimo Coratina extra vierge olijfolie 500ml",
     },
     nocellara: {
@@ -619,7 +622,7 @@ export const nl: Dict = {
     },
     picual: {
       title: "Picual | Monocultivar olijfolie, rijk aan polyfenolen, vroege oogst", // REVIEW
-      description: "Picual extra vierge olijfolie uit Andalusië. Monocultivar, vroege oogst, koudgeperst. 675mg/kg polyfenolen, lab-getest. 500ml.", // REVIEW
+      description: "Picual extra vierge olijfolie uit Andalusië. Monocultivar, vroege oogst, koudgeperst. 389 mg/kg polyfenolen (IOC Method 1), lab-getest. 500ml.", // REVIEW
       productName: "Attimo Picual extra vierge olijfolie 500ml",
     },
   },

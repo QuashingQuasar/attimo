@@ -9,7 +9,8 @@ import { buildPdpLab, type PdpLab } from "@/lib/certificates/pdpLab";
 
 const METHOD = "IOC Method 1";
 const FIG = { total: 389, oleocanthal: 38.8, oleacein: 80.7 };
-const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
+// Whole numbers on the page, as for every other oil (38.8 shows as 39).
+const fmt = (v: number) => String(Math.round(v));
 
 export async function picual2627Lab(): Promise<PdpLab> {
   // The 26/27 certificate record gives the shape, the links and the Index rank.

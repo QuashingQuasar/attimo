@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
-import { aggregateRating, reviews } from "@/lib/reviewSchema";
+import { getBandReviews, getProductReviews, reviewJsonLd } from "@/lib/junip";
 import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
 import { resolveShopifyHandle } from "@/lib/productContent";
 import { sanityClient } from "@/lib/sanity";
@@ -28,6 +28,10 @@ export function getStaticPaths() {
 const { locale, handle } = Astro.props as { locale: Locale; handle: Handle };
 const shopifyHandle = resolveShopifyHandle(handle);
 const shopCtx = shopifyContextForLocale(locale);
+// This product's own Junip reviews: shown in the reviews band and marked up below.
+const reviews = await getProductReviews(shopifyHandle);
+// Shown in the reviews band: every review, this product's first. Markup stays on `reviews`.
+const bandReviews = await getBandReviews(shopifyHandle);
 
 const [allProducts, exactHandleProducts, sellingPlans, blogPosts] = await Promise.all([
   fetchProducts(50, undefined, shopCtx).catch(() => []),
@@ -57,11 +61,11 @@ const META: Record<Handle, Meta> = {
   coratina: {
     title: "Coratina | High-Polyphenol, Single-Variety, Early Harvest Olive Oil",
     description:
-      "Coratina extra virgin olive oil with 847mg/kg polyphenols — our highest. Organically certified, single-variety, early harvest, cold-pressed. 500ml.",
+      "Coratina extra virgin olive oil, 2026/27 harvest: 1,094 mg/kg polyphenols on IOC Method 2. Organically certified, single-variety, early harvest, cold-pressed. 500ml.",
     image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Coratina-2_1_1.png?v=1773399330",
     productName: "Attimo Coratina Extra Virgin Olive Oil 500ml",
     sku: "ATTIMO-COR-500",
-    polyphenols: "847",
+    polyphenols: "1094",
   },
   nocellara: {
     title: "Nocellara | Single-Variety, High-Polyphenol, Early Harvest Olive Oil",
@@ -75,11 +79,11 @@ const META: Record<Handle, Meta> = {
   picual: {
     title: "Picual | Single-Variety, High-Polyphenol, Early Harvest Olive Oil",
     description:
-      "Picual extra virgin olive oil from Andalusia. Single-variety, early harvest, cold-pressed. 675mg/kg polyphenols, lab-tested. 500ml.",
+      "Picual extra virgin olive oil from Andalusia, 2026/27 harvest. Single-variety, early harvest, cold-pressed. 389mg/kg polyphenols (IOC Method 1), lab-tested. 500ml.",
     image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Picual-v21.png?v=1773401549",
     productName: "Attimo Picual Extra Virgin Olive Oil 500ml",
     sku: "ATTIMO-PIC-500",
-    polyphenols: "675",
+    polyphenols: "389",
   },
 };
 
@@ -102,9 +106,13 @@ const priceAmount = currentPrice(locale, handle);
 const matchingProduct = initialProducts.find((p) => p.node.handle === shopifyHandle);
 const isInStock =
   matchingProduct?.node.variants.edges.some((v) => v.node.availableForSale) ?? true;
-const availability = isInStock
-  ? "https://schema.org/InStock"
-  : "https://schema.org/OutOfStock";
+// Nocellara does not return for 26/27: Discontinued, so agents stop
+// treating it as a current product.
+const availability = handle === "nocellara"
+  ? "https://schema.org/Discontinued"
+  : isInStock
+    ? "https://schema.org/InStock"
+    : "https://schema.org/OutOfStock";
 
 const productJsonLd = {
   "@context": "https://schema.org/",
@@ -151,14 +159,26 @@ const productJsonLd = {
       },
     },
   },
-  aggregateRating,
-  review: reviews,
+  ...reviewJsonLd(reviews),
 };
 // The product page design (Dec 2026): the lab sheet with this page's own
 // lab values; the certificate gives the lab and the month.
+// Coratina and Picual carry the 26/27 harvest; Nocellara stays on 25/26.
 import { buildPdpLab } from "@/lib/certificates/pdpLab";
-const CERT_BY_OIL = { coratina: "coratina-2526-hplc-2025-11", nocellara: "nocellara-2526-hplc-2025-11", picual: "picual-2526-folin-2026-02" } as const;
-const lab = await buildPdpLab(CERT_BY_OIL[handle as keyof typeof CERT_BY_OIL]);
+import { picual2627Lab } from "@/lib/certificates/picual2627Lab";
+import coratina2627Cutout from "@/assets/bottle-2627-coratina.webp?url";
+import picual2627Cutout from "@/assets/bottle-2627-picual.webp?url";
+const LAB_BY_OIL = {
+  coratina: () => buildPdpLab("coratina-2627-hplc-2026-11"),
+  nocellara: () => buildPdpLab("nocellara-2526-hplc-2025-11"),
+  picual: () => picual2627Lab(),
+} as const;
+const SEASON_BY_OIL: Partial<Record<Handle, { cutout: string; harvestBadge: string; harvestDate: string }>> = {
+  coratina: { cutout: coratina2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" },
+  picual: { cutout: picual2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" },
+};
+const lab = await LAB_BY_OIL[handle as keyof typeof LAB_BY_OIL]();
+const season = SEASON_BY_OIL[handle];
 
 ---
 
@@ -185,8 +205,10 @@ const lab = await buildPdpLab(CERT_BY_OIL[handle as keyof typeof CERT_BY_OIL]);
     initialBlogPosts={blogPosts}
     locale={locale}
     lab={lab}
+    season={season}
     design="sheet"
     contentFigures
     client:load
+    reviews={bandReviews}
   />
 </BaseLayout>

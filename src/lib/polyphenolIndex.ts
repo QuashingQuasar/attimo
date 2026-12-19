@@ -49,7 +49,8 @@ export const INDEX_NEXT = "2026/27";
 export const INDEX_MODIFIED = "2026-12-06";
 export const INDEX_UPDATE_NOTE = "Updated regularly as new results and harvests come in";
 
-export const num = (n: number) =>
+// mg/kg figures in page text: whole numbers (38.8 shows as 39).
+export const num = (x: number, n = Math.round(x)) =>
   n >= 1000 ? `${String(n).slice(0, -3)},${String(n).slice(-3)}` : String(n);
 
 export async function getIndexEntries(): Promise<{ ranked: IndexEntry[]; unranked: IndexEntry[]; all: IndexEntry[] }> {

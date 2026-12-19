@@ -233,7 +233,7 @@ const comp = p.total ? [
                     {r.note && <span class="ci-cnote">{r.note}</span>}
                   </td>
                   <td class="ci-barcol"><span class="ci-bar" aria-hidden="true"><span style={`width:${pct(r.value)}%;`} class={r.key === "total" ? "is-total" : ""}></span></span></td>
-                  <td class="num">{typeof r.value === "number" ? nv(r.value) : formatValue(r.value)}{r.key === "total" && p.total_uncertainty !== null && <span class="ci-unc">{` ±${p.total_uncertainty}`}</span>}</td>
+                  <td class="num">{typeof r.value === "number" ? nv(Math.round(r.value)) : formatValue(r.value)}{r.key === "total" && p.total_uncertainty !== null && <span class="ci-unc">{` ±${p.total_uncertainty}`}</span>}</td>
                 </tr>
               ))}
             </tbody>

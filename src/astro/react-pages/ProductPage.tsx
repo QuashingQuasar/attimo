@@ -34,12 +34,13 @@ import { LabPanel } from "@/components/product/LabPanel";
 import { LabAnalysis, LabSection } from "@/components/product/LabAnalysis";
 import { LabSheet } from "@/components/product/LabSheet";
 import type { PdpLab } from "@/lib/certificates/pdpLab";
+import type { ProductReview } from "@/lib/junip";
 import { sizedImage } from "@/lib/merchImages";
 import { YouMightAlsoLike } from "@/components/YouMightAlsoLike";
 import { BlogSection } from "@/components/BlogSection";
 import { detectCountry, getFreeShippingThreshold, freeShippingAvailable, readShippingTierCookie, isCountrySupported, GeoResult } from "@/lib/shipping";
 import { UnsupportedCountryNotice } from "@/components/UnsupportedCountryNotice";
-import { DEFAULT_LOCALE, currentPrice, formatPrice, salePrice, shopifyContextForLocale, type Locale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, currentPrice, formatPrice, localizeHref, salePrice, shopifyContextForLocale, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 
 interface BlogPost {
@@ -70,9 +71,11 @@ interface ProductPageProps {
   stockState?: string;
   /** The lab sheet shows the page's own lab values (productContent, translated) instead of the certificate's; the certificate gives the lab and date. */
   contentFigures?: boolean;
+  /** Junip reviews shown in the reviews band (every review, this product's first); the JSON-LD is built from the product's own. */
+  reviews?: ProductReview[];
 }
 
-const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design, stockState, contentFigures }: ProductPageProps = {}) => {
+const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design, stockState, contentFigures, reviews }: ProductPageProps = {}) => {
   const params = useParams<{handle: string;}>();
   const handle = handleProp ?? params.handle;
   const t = getDict(locale).product;
@@ -246,12 +249,34 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   const sp = th && look0 ? { ...pagePalette(look0), ink: T.text, accent: T.accent, field: T.band, cream: T.surface } : null;
   const sheetBg = th ? T.surface : look ? `${look.field}66` : undefined;
   const ss = sheetStrings(locale.lang);
+  // The lab sheet in the oil's print colour: the band and the oil's bars.
+  const sheetTone = { band: T.accent, bandText: T.onAccent, bar: T.accent };
   const sheetIndexHref = ss.indexHref;
   // The lab sheet from the page's own values: the six lab values listed on the
   // page (polyphenols, oleocanthal, oleacein, then acidity, peroxides, K270),
   // in the page's language; the certificate gives the lab and the month.
   const sheetLab: PdpLab | undefined = th && lab && contentFigures ? (() => {
-    const vals = baseContent.labTrust.values;
+    // Labels, references and descriptions in the page's language; the figures
+    // from the certificate. A figure the certificate lacks shows as pending,
+    // never as last harvest's value.
+    const labVals = lab.labTrustValues;
+    const fromLab = (i: number) => {
+      const want = [/polyphenol/i, /oleocanthal/i, /oleacein/i, /acidity/i, /peroxide/i, /^K2/i][i];
+      return want ? labVals.find((x) => want.test(x.label)) : undefined;
+    };
+    const vals = baseContent.labTrust.values.map((v, i) => {
+      const lv = fromLab(i);
+      // Certificate figures are written the English way (1,094 · 0.20); show
+      // them in the page's number format.
+      const loc = (x: string) => {
+        const m = x.match(/^(~?)([0-9.,]+)$/);
+        if (!m) return x;
+        const n = parseFloat(m[2].replace(/,/g, ""));
+        const dec = (m[2].split(".")[1] ?? "").length;
+        return m[1] + new Intl.NumberFormat(locale.lang, { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n);
+      };
+      return { ...v, value: lv ? lv.value.replace(/,/g, "") : "—", shown: lv ? loc(lv.value) : "—", label: i === 5 && lv ? lv.label : v.label };
+    });
     const num = (v: string) => parseFloat(v.replace(",", ".").replace("%", ""));
     const pending = (v: string) => !v || v.trim() === "—" || Number.isNaN(num(v));
     const refOf = (std: string) => { const m = std.match(/~\s*([0-9.,]+)/); return m ? num(m[1]) : 0; };
@@ -261,10 +286,10 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
     const analysis: PdpAnalysis = {
       ...lab.analysis,
       meta: [labName, month].filter(Boolean).join(" · "),
-      compounds: vals.slice(0, 3).map((v, i) => ({ key: keys[i], label: v.label, value: pending(v.value) ? 0 : num(v.value), display: pending(v.value) ? "—" : v.value, unit: v.unit || "mg/kg", ref: refOf(v.standard), refLabel: v.standard, refShort: v.standard, description: v.description, pending: pending(v.value) })),
-      quality: vals.slice(3).map((v, i) => ({ key: qkeys[i] ?? `q${i}`, label: v.label, value: pending(v.value) ? 0 : num(v.value), display: pending(v.value) ? "—" : v.value, unit: v.unit, max: refOf(v.standard) || 1, maxDisplay: "", limitLabel: v.standard, description: v.description, pending: pending(v.value) })),
+      compounds: vals.slice(0, 3).map((v, i) => ({ key: keys[i], label: v.label, value: pending(v.value) ? 0 : num(v.value), display: pending(v.value) ? "—" : v.shown, unit: v.unit || "mg/kg", ref: refOf(v.standard), refLabel: v.standard, refShort: v.standard, description: v.description, pending: pending(v.value) })),
+      quality: vals.slice(3).map((v, i) => ({ key: qkeys[i] ?? `q${i}`, label: v.label, value: pending(v.value) ? 0 : num(v.value), display: pending(v.value) ? "—" : v.shown, unit: v.unit, max: refOf(v.standard) || 1, maxDisplay: "", limitLabel: v.standard, description: v.description, pending: pending(v.value) })),
     };
-    return { ...lab, analysis, polyphenolDisplay: `${vals[0].value} ${vals[0].unit}`.trim() };
+    return { ...lab, analysis, polyphenolDisplay: `${vals[0].shown} ${vals[0].unit}`.trim() };
   })() : lab;
   const formTone = th ? { bg: T.surface, text: T.text, muted: alpha(T.text, "cc"), buttonBg: T.fill, buttonText: T.onFill } : fp ? { bg: fp.cream, text: fp.ink, muted: `${fp.ink}cc`, buttonBg: fp.ink, buttonText: fp.accent } : lp ? { bg: lp.field, text: lp.ink, muted: `${lp.ink}cc`, buttonBg: lp.ink, buttonText: lp.accent } : pal ? { bg: pal.ink, text: pal.cream, muted: `${pal.cream}cc`, buttonBg: pal.accent, buttonText: pal.ink } : look ? { bg: look.field, text: look.ink, muted: `${look.ink}cc`, buttonBg: look.ink, buttonText: look.accent } : undefined;
   const mainVariantId = product?.node.variants.edges[0]?.node.id;
@@ -335,8 +360,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   useEffect(() => {
     const ogMap: Record<string, { title: string; description: string; image: string }> = {
       nocellara: { title: "Attimo Nocellara Extra Virgin Olive Oil | 400mg/kg Polyphenols", description: "Single-variety Nocellara extra virgin olive oil from Sicily. Early harvest, cold-pressed. 400mg/kg polyphenols — lab tested. 500ml.", image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/NOCELLARA1_1.png?v=1772735243" },
-      coratina: { title: "Attimo Coratina Extra Virgin Olive Oil | 847mg/kg Polyphenols", description: "Single-variety Coratina extra virgin olive oil from Puglia. Early harvest, cold-pressed. 847mg/kg polyphenols — lab tested. Certified organic. 500ml.", image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Coratina-2_1_1.png?v=1773399330" },
-      picual: { title: "Attimo Picual Extra Virgin Olive Oil | 675mg/kg Polyphenols", description: "Single-variety Picual extra virgin olive oil from Andalusia. Early harvest, cold-pressed. 675mg/kg polyphenols — lab tested. 500ml.", image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Picual-v21.png?v=1773401549" }
+      coratina: { title: "Attimo Coratina Extra Virgin Olive Oil | 1,094 mg/kg Polyphenols", description: "Single-variety Coratina extra virgin olive oil from Puglia, 2026/27 harvest. Early harvest, cold-pressed. 1,094 mg/kg polyphenols (IOC Method 2), lab-tested. Certified organic. 500ml.", image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Coratina-2_1_1.png?v=1773399330" },
+      picual: { title: "Attimo Picual Extra Virgin Olive Oil | 389 mg/kg Polyphenols", description: "Single-variety Picual extra virgin olive oil from Andalusia, 2026/27 harvest. Early harvest, cold-pressed. 389 mg/kg polyphenols (IOC Method 1), lab-tested. 500ml.", image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Picual-v21.png?v=1773401549" }
     };
     const og = handle ? ogMap[handle] : undefined;
     // Certificate figures: the server-rendered tags already carry them.
@@ -470,7 +495,9 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   const boxImages = CORATINA_3L_IMAGES.map((url) => ({
     node: { url, altText: "ATTIMO Coratina 3L bag-in-box" },
   }));
-  const activeImages = isBox ? boxImages : productImages;
+  // 26/27 pages show the new bottle only: the other Shopify photos carry last
+  // season's labels until new ones are shot.
+  const activeImages = isBox ? boxImages : season ? productImages.slice(0, 1) : productImages;
   const currencyCode = product.node.priceRange.minVariantPrice.currencyCode;
 
   const isInStock = forcedState === "in-stock" || forcedState === "sale" || forcedState === "low" || forcedState === "box-out" || forcedState === "unsupported"
@@ -480,7 +507,11 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
       : product.node.variants.edges.some(v => v.node.availableForSale);
   // Box availability (Coratina only). boxQty is null when the storefront can't
   // read inventory — treat unknown as available so we never wrongly hide it.
-  const boxInStock = forcedState === "all-out" || forcedState === "box-out" ? false : forcedState ? true : boxQty === null ? true : boxQty > 0;
+  // Before the live quantity arrives (server render, first paint), fall back to
+  // the box's availableForSale from the build data, so the static HTML that
+  // crawlers and agents read states the real stock.
+  const boxFromBuild = (initialProducts ?? []).find((p) => p.node.handle === CORATINA_3L_HANDLE)?.node.variants.edges.some((v) => v.node.availableForSale);
+  const boxInStock = forcedState === "all-out" || forcedState === "box-out" ? false : forcedState ? true : boxQty === null ? (boxFromBuild ?? true) : boxQty > 0;
   // Whether the CURRENTLY selected format is buyable. Bottle out of stock but
   // box selected → box is buyable; box selected only exists for Coratina.
   const selectionInStock = isBox ? boxInStock : isInStock;
@@ -490,7 +521,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   // Between seasons (Oct 2026): Coratina and Picual 25/26 are sold out; the
   // form signs people up for the new harvest of that variety.
   const newHarvestCopy = (name: string) => ({
-    badge: t.soldOut,
+    badge: t.betweenSeasonBadge,
     badgeClass: "text-olive-dark",
     formHeading: t.newBatchHeading,
     formSubtitle: t.newBatchSubtitle.replace("{name}", name),
@@ -855,6 +886,17 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                     </div>
                       </>
                     ) : (
+                      handle === "nocellara" ? (
+                      <div id="notify" className="scroll-mt-32 rounded-xl p-5" style={{ backgroundColor: content.tileBackground }}>
+                        <h3 className="font-bold mb-2" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(1.05rem, 1.3vw, 1.25rem)', color: accent }}>{t.pastSeasonHeading}</h3>
+                        <p className="mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.875rem, 1.05vw, 1.063rem)', color: accent }}>{t.pastSeasonBody}</p>
+                        <div className="flex flex-wrap gap-2">
+                          {(["coratina", "picual"] as const).map((h) => (
+                            <a key={h} href={localizeHref(`/product/${h}`, locale)} className="rounded-full px-4 py-2 font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', backgroundColor: accent, color: content.tileBackground }}>{h === "coratina" ? "Coratina 26/27" : "Picual 26/27"}</a>
+                          ))}
+                        </div>
+                      </div>
+                      ) : (
                       <div id="notify" className="scroll-mt-32">
                       <NotifyMeForm
                         tone={formTone}
@@ -867,12 +909,13 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                         locale={locale}
                       />
                       </div>
+                      )
                     )}
                     {nothingBuyable && formatPicker}
                   </>
                 )}
 
-              {sp && sheetLab ? <LabSheet lab={sheetLab} p={sp} bg={sheetBg} strings={ss} /> : lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : fp ? <LabSheet lab={lab!} p={fp} /> : ix && lab && pal ? <LabSheet lab={lab} p={pal} bg={pal.field} /> : (<>
+              {sp && sheetLab ? <LabSheet lab={sheetLab} p={sp} bg={sheetBg} strings={ss} tone={sheetTone} /> : lp && lab ? <LabSheet lab={lab} p={lp} bg={lp.field} /> : fp ? <LabSheet lab={lab!} p={fp} /> : ix && lab && pal ? <LabSheet lab={lab} p={pal} bg={pal.field} /> : (<>
               {/* Lab Values — minimal cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {content.labTiles.map((tile) =>
@@ -933,11 +976,10 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
               {/* The oil's place on the Polyphenol Index, one line. */}
               {lab?.index && (
-                <a href={th ? sheetIndexHref : lab.index.href} className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-olive-dark hover:text-olive-medium transition-colors" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.9rem, 1.05vw, 1.063rem)' }}>
+                <p className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-olive-dark" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.9rem, 1.05vw, 1.063rem)' }}>
                   <span className="text-olive-medium">{ss.indexName}</span>
-                  <span className="font-bold" style={{ fontSize: '1.2em' }}>{lab.index.score}<span className="font-normal text-olive-medium" style={{ fontSize: '.75em' }}>/100</span></span>
-                  <span className="underline underline-offset-4 decoration-olive-dark/30">{ss.rank(lab.index.rank, lab.index.of, lab.index.harvest)}</span>
-                </a>
+                  <a href={th ? sheetIndexHref : lab.index.href} className="font-bold underline underline-offset-4 decoration-olive-dark/30 hover:text-olive-medium transition-colors" style={{ fontSize: '1.2em' }}>{lab.index.score}<span className="font-normal text-olive-medium" style={{ fontSize: '.75em' }}>/100</span></a>
+                </p>
               )}
 
               {/* Lab Report Link */}
@@ -993,7 +1035,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
       {/* Content sections below product hero */}
       <ProductOriginStory content={content.originStory} tileBackground={(lp ?? pal) ? (lp ?? pal)!.ink : look ? look.field : content.tileBackground} tileAccent={(lp ?? pal) ? (lp ?? pal)!.accent : look ? look.ink : content.tileAccent} textColor={(lp ?? pal) ? (lp ?? pal)!.cream : undefined} headlineMaxWidth={handle === 'nocellara' || handle === 'picual' ? '70.35rem' : undefined} />
-      <Testimonials headingColor={th ? T.accent : content.buttonColor || "#B3E58C"} bg={th ? T.reviewBand : undefined} cardBg={th ? T.reviewCard : undefined} locale={locale} />
+      <Testimonials headingColor={th ? T.accent : content.buttonColor || "#B3E58C"} bg={th ? T.reviewBand : undefined} cardBg={th ? T.reviewCard : undefined} locale={locale} reviews={reviews} />
       <ProductOriginRegion
         backgroundColor={look ? look.field : content.tileBackground}
         headingColor={look ? look.ink : content.tileAccent}
@@ -1010,7 +1052,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         markerStyle={content.originRegion?.markerStyle}
         locale={locale} />
       
-      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabSection lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} sheet={sp && sheetLab ? <LabSheet lab={sheetLab} p={sp} quality size="lg" bg={sheetBg} strings={ss} /> : undefined} iconColor={sp?.ink} />}
+      {lp && lab ? <LabSection lab={lab} p={lp} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : ix && lab && pal ? <LabSection lab={lab} p={pal} heading={content.labTrust.heading} subheading={content.labTrust.subheading} /> : <ProductLabTrust content={content.labTrust} labReportUrl={content.labReportUrl} locale={locale} tileColor={look ? `${look.field}66` : undefined} sheet={sp && sheetLab ? <LabSheet lab={sheetLab} p={sp} quality size="lg" bg={sheetBg} strings={ss} tone={sheetTone} /> : undefined} iconColor={sp?.ink} />}
       {sp && lab && <OilComparison ink={sp.ink} tone={{ column: T.column, text: T.accent, mark: T.accent, markIcon: T.column }} columnHeading={content.polyphenolLabel} polyphenolDisplay={sheetLab!.polyphenolDisplay} note={ss.note(content.polyphenolLabel, lab.analysis.method)} locale={locale} />}
       {!sp && content.polyphenolValue > 0 && <OilComparison tone={(lp ?? pal) ? { column: (lp ?? pal)!.ink, text: (lp ?? pal)!.cream, mark: (lp ?? pal)!.accent, markIcon: (lp ?? pal)!.ink } : undefined} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
       <FAQ handle={handle} locale={locale} ink={sp?.ink} itemBg={th ? T.faqItem : undefined} />

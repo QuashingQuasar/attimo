@@ -1,6 +1,6 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { HarvestSignup } from "@/components/HarvestSignup";
-import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, localizeHref, type Locale } from "@/lib/i18n/config";
 import { nhHrefFor } from "@/lib/newHarvestContent";
 import { OIL_COLOURS, darkTones } from "@/lib/oilColours";
 import { useHarvestSection, FONTS, C, type HarvestOil } from "@/components/harvest/useHarvestSection";
@@ -151,6 +151,10 @@ export const Panels = ({ locale }: { locale: Locale }) => {
               transition: `flex-grow ${DUR} ${EASE}`,
             } as CSSProperties}
           >
+            {/* Oils with a 26/27 product page link to it; Peranzana has none yet. */}
+            {o.key !== "peranzana" && (
+              <a href={localizeHref(`/product/${o.key}`, locale)} className="absolute inset-0 z-10" aria-label={`ATTIMO ${o.name} 26/27`} />
+            )}
             <div
               className="flex flex-col sm:flex-row items-center sm:items-start justify-center md:justify-start md:w-max md:absolute md:left-1/2 md:top-1/2 md:[transform:var(--t)]"
               style={{ transformOrigin: "calc(var(--bw) / 2) 55%", transition: `transform ${DUR} ${EASE}`, willChange: "transform" }}

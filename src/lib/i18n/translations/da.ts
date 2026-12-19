@@ -358,6 +358,9 @@ export const da: Dict = {
     backSoon: "Snart igen",
     newBatchHeading: "Ny høst på vej",
     newBatchSubtitle: "Vi sender dig en e-mail, så snart {name} fra den nye høst er tilgængelig.",
+    betweenSeasonBadge: "Udsolgt", // TRANSLATE once the English is approved
+    pastSeasonHeading: "Nocellara 25/26 has sold out", // TRANSLATE once the English is approved
+    pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // TRANSLATE once the English is approved
     attrVariety: "Sort",
     attrOrigin: "Oprindelse",
     attrHarvest: "Høst",
@@ -601,7 +604,7 @@ export const da: Dict = {
   productMeta: {
     coratina: {
       title: "Coratina | Polyfenolrig, enkeltsorts ekstra jomfruolie fra tidlig høst",
-      description: "Coratina ekstra jomfruolie med 847 mg/kg polyfenoler – vores højeste. Økologisk certificeret, enkeltsorts, tidlig høst, koldpresset. 500ml.",
+      description: "Coratina ekstra jomfruolie med 1.094 mg/kg polyfenoler (IOC Method 2) – vores højeste. Økologisk certificeret, enkeltsorts, tidlig høst, koldpresset. 500ml.",
       productName: "Attimo Coratina Extra Virgin Olive Oil 500ml",
     },
     nocellara: {
@@ -611,7 +614,7 @@ export const da: Dict = {
     },
     picual: {
       title: "Picual | Enkeltsorts, polyfenolrig ekstra jomfruolie fra tidlig høst",
-      description: "Picual ekstra jomfruolie fra Andalusien. Enkeltsorts, tidlig høst, koldpresset. 675 mg/kg polyfenoler, labtestet. 500ml.",
+      description: "Picual ekstra jomfruolie fra Andalusien. Enkeltsorts, tidlig høst, koldpresset. 389 mg/kg polyfenoler (IOC Method 1), labtestet. 500ml.",
       productName: "Attimo Picual Extra Virgin Olive Oil 500ml",
     },
   },

@@ -6,7 +6,7 @@
 // canonical -> self, hreflang cluster via /product/trio.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import BundleTrioPageWrapper from "@astro/react-pages/BundleTrioPageWrapper";
-import { aggregateRating, reviews } from "@/lib/reviewSchema";
+import { getBandReviews, getProductReviews, reviewJsonLd } from "@/lib/junip";
 import { LOCALES, formatPrice, type Locale } from "@/lib/i18n/config";
 import { trioSinglesTotal, TRIO_CONFIG } from "@/lib/trioBundle";
 import { DUO_CONFIG } from "@/lib/duoBundle";
@@ -30,6 +30,10 @@ const priceLabel = formatPrice(price, locale);
 // no market context is needed for availableForSale.
 const trioAvailable = (await fetchProductAvailabilityByHandle(TRIO_CONFIG.handle)) ?? true;
 const duoAvailable = (await fetchProductAvailabilityByHandle(DUO_CONFIG.handle)) ?? true;
+// This product's own Junip reviews: shown in the reviews band and marked up below.
+const reviews = await getProductReviews(TRIO_CONFIG.handle);
+// Shown in the reviews band: every review, this product's first. Markup stays on `reviews`.
+const bandReviews = await getBandReviews(TRIO_CONFIG.handle);
 const soldOut = Boolean(TRIO_CONFIG.soldOut) || !trioAvailable;
 
 const framing = TRIO_CONFIG.framing[locale.lang] ?? TRIO_CONFIG.framing.en;
@@ -56,8 +60,7 @@ const productJsonLd = {
       : "https://schema.org/InStock",
     itemCondition: "https://schema.org/NewCondition",
   },
-  aggregateRating,
-  review: reviews,
+  ...reviewJsonLd(reviews),
 };
 ---
 
@@ -75,5 +78,5 @@ const productJsonLd = {
   announceTier2={dict.announce.freeShipping2}
   announceTier3={dict.announce.freeShipping3}
 >
-  <BundleTrioPageWrapper locale={locale} client:load initialAvailable={trioAvailable} initialAltAvailable={duoAvailable} />
+  <BundleTrioPageWrapper locale={locale} client:load initialAvailable={trioAvailable} initialAltAvailable={duoAvailable} reviews={bandReviews} />
 </BaseLayout>

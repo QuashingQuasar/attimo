@@ -385,10 +385,15 @@ export const en = {
     soldOut: "Sold Out",
     comingSoon: "Coming Soon",
     backSoon: "Back Soon",
-    newBatchHeading: "New Harvest on the Way", // REVIEW
+    newBatchHeading: "New Harvest Arriving In ~1 Week", // REVIEW
     // {name} = variety ("Coratina").
     newBatchSubtitle:
-      "We'll send you an email as soon as new harvest {name} is available.", // REVIEW
+      "Leave your email and we'll write the day the 26/27 {name} is available.", // REVIEW
+    // Badge on a 26/27 page while the oil is not yet on sale (between seasons).
+    betweenSeasonBadge: "Available in ~1 week", // REVIEW
+    // Nocellara: sold out, not part of the 26/27 harvest. No email form.
+    pastSeasonHeading: "Nocellara 25/26 has sold out", // REVIEW
+    pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // REVIEW
     attrVariety: "Variety",
     attrOrigin: "Origin",
     attrHarvest: "Harvest",
@@ -659,7 +664,7 @@ export const en = {
   productMeta: {
     coratina: {
       title: "Coratina | High-Polyphenol, Single-Variety, Early Harvest Olive Oil", // REVIEW
-      description: "Coratina extra virgin olive oil with 847mg/kg polyphenols — our highest. Organically certified, single-variety, early harvest, cold-pressed. 500ml.", // REVIEW
+      description: "Coratina extra virgin olive oil with 1,094 mg/kg polyphenols (IOC Method 2) — our highest. Organically certified, single-variety, early harvest, cold-pressed. 500ml.", // REVIEW
       productName: "Attimo Coratina Extra Virgin Olive Oil 500ml",
     },
     nocellara: {
@@ -669,7 +674,7 @@ export const en = {
     },
     picual: {
       title: "Picual | Single-Variety, High-Polyphenol, Early Harvest Olive Oil", // REVIEW
-      description: "Picual extra virgin olive oil from Andalusia. Single-variety, early harvest, cold-pressed. 675mg/kg polyphenols, lab-tested. 500ml.", // REVIEW
+      description: "Picual extra virgin olive oil from Andalusia. Single-variety, early harvest, cold-pressed. 389 mg/kg polyphenols (IOC Method 1), lab-tested. 500ml.", // REVIEW
       productName: "Attimo Picual Extra Virgin Olive Oil 500ml",
     },
   },

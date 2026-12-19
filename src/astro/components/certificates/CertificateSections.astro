@@ -51,6 +51,8 @@ const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHO
 const title = oilTitle(c);
 const p = c.phenolics;
 const numeric = (v: number | string | null) => (typeof v === "number" ? v : null);
+// mg/kg figures show as whole numbers on the page; the JSON keeps the lab's decimals.
+const whole = (v: number | string | null | undefined) => (typeof v === "number" ? String(Math.round(v)) : formatValue(v));
 
 const labBadge = c.certificate.iso_17025
   ? t.detail.labBadge.iso
@@ -58,8 +60,8 @@ const labBadge = c.certificate.iso_17025
     ? t.detail.labBadge.ioc
     : t.detail.labBadge.none;
 const tiles = [
-  p.total !== null && { value: String(p.total), unit: p.unit, label: `${t.detail.tiles.total}${p.total_uncertainty !== null ? ` · ±${p.total_uncertainty}` : ""}` },
-  c.oleocanthal_plus_oleacein !== null && { value: String(c.oleocanthal_plus_oleacein), unit: p.unit, label: t.detail.tiles.sum },
+  p.total !== null && { value: whole(p.total), unit: p.unit, label: `${t.detail.tiles.total}${p.total_uncertainty !== null ? ` · ±${p.total_uncertainty}` : ""}` },
+  c.oleocanthal_plus_oleacein !== null && { value: whole(c.oleocanthal_plus_oleacein), unit: p.unit, label: t.detail.tiles.sum },
   { value: c.method.name, unit: "", label: `${t.detail.tiles.method}${c.method.reference ? ` · ${c.method.reference}` : ""}` },
   { value: labBadge, unit: "", label: `${t.detail.tiles.lab} · ${labShort(c)}` },
 ].filter(Boolean) as { value: string; unit: string; label: string }[];
@@ -243,7 +245,7 @@ const seriesPoints = c.series
                       <rect x="0" y="0" width={pct(r.value)} height="10" rx="1.2" fill={r.key === "total" ? GREEN : r.key === "oleocanthal" || r.key === "oleacein" ? "#5C6E45" : "#8A9B6F"} />
                     </svg>
                     <span class="whitespace-nowrap" style={`font-family:${SG}; font-weight:600; font-size:1.1rem; font-variant-numeric:tabular-nums; color:var(--ink); min-width:5.5rem; text-align:right;`}>
-                      {formatValue(r.value)}{r.key === "total" && p.total_uncertainty !== null && <span style={`font-family:${SG}; font-weight:400; font-size:.9rem; color:color-mix(in srgb, var(--ink) 60%, transparent);`}> ±{p.total_uncertainty}</span>}
+                      {whole(r.value)}{r.key === "total" && p.total_uncertainty !== null && <span style={`font-family:${SG}; font-weight:400; font-size:.9rem; color:color-mix(in srgb, var(--ink) 60%, transparent);`}> ±{p.total_uncertainty}</span>}
                     </span>
                   </div>
                 </td>

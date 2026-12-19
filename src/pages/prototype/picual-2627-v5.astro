@@ -2,7 +2,6 @@
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
 import picual2627Cutout from "@/assets/bottle-2627-picual.webp?url";
-import { aggregateRating, reviews } from "@/lib/reviewSchema";
 import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
 import { resolveShopifyHandle } from "@/lib/productContent";
 import { sanityClient } from "@/lib/sanity";
@@ -12,7 +11,7 @@ import { DEFAULT_LOCALE, currentPrice, formatPrice } from "@/lib/i18n/config";
 // Lab figures: the 26/27 Tello report (11 Dec 2026) as measured, on IOC
 // Method 1 (./_picual2627Lab.ts). Freshness figures not in yet.
 // Not indexed; replaces /product/picual once 26/27 is in stock.
-import { picual2627Lab } from "./_picual2627Lab";
+import { picual2627Lab } from "@/lib/certificates/picual2627Lab";
 const handle = "picual" as const;
 const lab = await picual2627Lab();
 // The 26/27 bottle, badge and harvest month in place of the 25/26 ones.
@@ -106,8 +105,6 @@ const productJsonLd = {
     availability,
     itemCondition: "https://schema.org/NewCondition",
   },
-  aggregateRating,
-  review: reviews,
 };
 
 const hreflangPath = `/product/${handle}`;
