@@ -38,7 +38,7 @@ interface Props {
   design?: "index" | "label" | "field" | "sheet";
   stockState?: string;
   contentFigures?: boolean;
-  /** This product's own Junip reviews, shown in the reviews band and marked up by the page. */
+  /** Junip reviews shown in the reviews band; the page marks up only the product's own. */
   reviews?: ProductReview[];
 }
 

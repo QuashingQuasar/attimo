@@ -8,7 +8,7 @@
 // the offer goes live.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import BundleTrioPageWrapper from "@astro/react-pages/BundleTrioPageWrapper";
-import { getProductReviews, reviewJsonLd } from "@/lib/junip";
+import { getBandReviews, getProductReviews, reviewJsonLd } from "@/lib/junip";
 import { DEFAULT_LOCALE, formatPrice } from "@/lib/i18n/config";
 import { TRIO_IMAGE, trioSinglesTotal, TRIO_CONFIG } from "@/lib/trioBundle";
 import { DUO_CONFIG } from "@/lib/duoBundle";
@@ -25,6 +25,8 @@ const trioAvailable = (await fetchProductAvailabilityByHandle(TRIO_CONFIG.handle
 const duoAvailable = (await fetchProductAvailabilityByHandle(DUO_CONFIG.handle)) ?? true;
 // This product's own Junip reviews: shown in the reviews band and marked up below.
 const reviews = await getProductReviews(TRIO_CONFIG.handle);
+// Shown in the reviews band: every review, this product's first. Markup stays on `reviews`.
+const bandReviews = await getBandReviews(TRIO_CONFIG.handle);
 const soldOut = Boolean(TRIO_CONFIG.soldOut) || !trioAvailable;
 
 const title = "25/26 Early Harvest Terzetto | Trio of Single-Variety Olive Oils";
@@ -65,5 +67,5 @@ const productJsonLd = {
   noIndex={false}
   hreflangPath="/product/trio"
 >
-  <BundleTrioPageWrapper client:load initialAvailable={trioAvailable} initialAltAvailable={duoAvailable} reviews={reviews} />
+  <BundleTrioPageWrapper client:load initialAvailable={trioAvailable} initialAltAvailable={duoAvailable} reviews={bandReviews} />
 </BaseLayout>

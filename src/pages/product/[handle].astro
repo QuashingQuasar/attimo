@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
-import { getProductReviews, reviewJsonLd } from "@/lib/junip";
+import { getBandReviews, getProductReviews, reviewJsonLd } from "@/lib/junip";
 import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
 import { resolveShopifyHandle } from "@/lib/productContent";
 import { sanityClient } from "@/lib/sanity";
@@ -37,6 +37,8 @@ const { handle } = Astro.params as { handle: "coratina" | "nocellara" | "picual"
 const shopifyHandle = resolveShopifyHandle(handle);
 // This product's own Junip reviews: shown in the reviews band and marked up below.
 const reviews = await getProductReviews(shopifyHandle);
+// Shown in the reviews band: every review, this product's first. Markup stays on `reviews`.
+const bandReviews = await getBandReviews(shopifyHandle);
 const lab = await LAB_BY_OIL[handle]();
 const season = handle === "nocellara" ? undefined : SEASON_BY_OIL[handle];
 
@@ -160,6 +162,6 @@ const hreflangPath = `/product/${handle}`;
     design="sheet"
     contentFigures
     client:load
-    reviews={reviews}
+    reviews={bandReviews}
   />
 </BaseLayout>

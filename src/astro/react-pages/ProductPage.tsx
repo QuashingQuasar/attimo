@@ -71,7 +71,7 @@ interface ProductPageProps {
   stockState?: string;
   /** The lab sheet shows the page's own lab values (productContent, translated) instead of the certificate's; the certificate gives the lab and date. */
   contentFigures?: boolean;
-  /** This product's own Junip reviews (the ones in the page's JSON-LD), shown in the reviews band. */
+  /** Junip reviews shown in the reviews band (every review, this product's first); the JSON-LD is built from the product's own. */
   reviews?: ProductReview[];
 }
 

@@ -2,8 +2,8 @@
 // (the same read-only endpoints the Junip widgets call in the Shopify theme,
 // authenticated with the store's public store key from the theme embed).
 //
-// Each product page shows, and marks up, only its own Shopify product's
-// reviews. If Junip is down or slow the build carries on with no reviews:
+// Each product page marks up only its own Shopify product's reviews; its
+// reviews band shows every review (getBandReviews). If Junip is down or slow the build carries on with no reviews:
 // never a failed build, never stand-in reviews.
 
 const JUNIP_API = "https://api.juniphq.com/v1";
@@ -114,6 +114,42 @@ function loadAll(): Promise<Map<string, ProductReview[]>> {
     return byHandle;
   })();
   return cache;
+}
+
+let storeCache: Promise<ProductReview[]> | null = null;
+
+/** Published Junip store reviews (about the shop, no product), newest first. Never throws. */
+function loadStore(): Promise<ProductReview[]> {
+  if (storeCache) return storeCache;
+  storeCache = (async () => {
+    try {
+      const reviews = await getAll<JunipReview>("/store_reviews?include=customer", "store_reviews");
+      return reviews
+        .filter((r) => r.body?.trim() && r.rating >= 1 && r.rating <= 5)
+        .map((r) => ({ id: r.id, author: authorName(r), date: r.created_at.slice(0, 10), title: r.title?.trim() || null, body: r.body!.trim(), rating: r.rating }))
+        .sort((a, b) => b.date.localeCompare(a.date));
+    } catch (err) {
+      console.warn(`[junip] store reviews unavailable: ${(err as Error).message}`);
+      return [];
+    }
+  })();
+  return storeCache;
+}
+
+/**
+ * Every published Junip review, for the reviews band people read: this
+ * product's own first, then every other product's and the store reviews,
+ * newest first. Shown only; the page's JSON-LD keeps to the product's own
+ * reviews (getProductReviews), as Google's review-snippet rules require.
+ */
+export async function getBandReviews(shopifyHandle?: string): Promise<ProductReview[]> {
+  const byHandle = await loadAll();
+  const own = shopifyHandle ? byHandle.get(shopifyHandle) ?? [] : [];
+  const seen = new Set(own.map((r) => r.id));
+  const rest = [...[...byHandle.values()].flat(), ...(await loadStore())]
+    .filter((r) => !seen.has(r.id) && (seen.add(r.id), true))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  return [...own, ...rest];
 }
 
 /** Published Junip reviews of one Shopify product (by its Shopify handle). Never throws. */

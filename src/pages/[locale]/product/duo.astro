@@ -6,7 +6,7 @@
 // canonical -> self, hreflang cluster via /product/duo.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import BundleDuoPageWrapper from "@astro/react-pages/BundleDuoPageWrapper";
-import { getProductReviews, reviewJsonLd } from "@/lib/junip";
+import { getBandReviews, getProductReviews, reviewJsonLd } from "@/lib/junip";
 import { LOCALES, formatPrice, type Locale } from "@/lib/i18n/config";
 import { DUO_CONFIG } from "@/lib/duoBundle";
 import { TRIO_CONFIG } from "@/lib/trioBundle";
@@ -30,6 +30,8 @@ const duoAvailable = (await fetchProductAvailabilityByHandle(DUO_CONFIG.handle))
 const trioAvailable = (await fetchProductAvailabilityByHandle(TRIO_CONFIG.handle)) ?? true;
 // This product's own Junip reviews: shown in the reviews band and marked up below.
 const reviews = await getProductReviews(DUO_CONFIG.handle);
+// Shown in the reviews band: every review, this product's first. Markup stays on `reviews`.
+const bandReviews = await getBandReviews(DUO_CONFIG.handle);
 const soldOut = Boolean(DUO_CONFIG.soldOut) || !duoAvailable;
 
 const framing = DUO_CONFIG.framing[locale.lang] ?? DUO_CONFIG.framing.en;
@@ -74,5 +76,5 @@ const productJsonLd = {
   announceTier2={dict.announce.freeShipping2}
   announceTier3={dict.announce.freeShipping3}
 >
-  <BundleDuoPageWrapper locale={locale} client:load initialAvailable={duoAvailable} initialAltAvailable={trioAvailable} reviews={reviews} />
+  <BundleDuoPageWrapper locale={locale} client:load initialAvailable={duoAvailable} initialAltAvailable={trioAvailable} reviews={bandReviews} />
 </BaseLayout>

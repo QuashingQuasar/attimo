@@ -6,7 +6,7 @@
 // full rationale. Canonical → self.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import ProductPageWrapper from "@astro/react-pages/ProductPageWrapper";
-import { getProductReviews, reviewJsonLd } from "@/lib/junip";
+import { getBandReviews, getProductReviews, reviewJsonLd } from "@/lib/junip";
 import { fetchProducts, fetchSellingPlans } from "@/lib/shopify";
 import { resolveShopifyHandle } from "@/lib/productContent";
 import { CORATINA_3L_HANDLE } from "@/lib/coratina3L";
@@ -58,6 +58,8 @@ const canonicalUrl = `https://attimo-oil.com/${locale.slug}/product/coratina-3l`
 
 // This product's own Junip reviews: shown in the reviews band and marked up below.
 const reviews = await getProductReviews(CORATINA_3L_HANDLE);
+// Shown in the reviews band: every review, this product's first. Markup stays on `reviews`.
+const bandReviews = await getBandReviews(CORATINA_3L_HANDLE);
 
 const productJsonLd = {
   "@context": "https://schema.org/",
@@ -115,6 +117,6 @@ const lab = await buildPdpLab("coratina-2627-hplc-2026-11");
     design="sheet"
     contentFigures
     client:load
-    reviews={reviews}
+    reviews={bandReviews}
   />
 </BaseLayout>

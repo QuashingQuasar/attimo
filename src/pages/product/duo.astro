@@ -6,7 +6,7 @@
 // the product is published. noIndex while it's a draft.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import BundleDuoPageWrapper from "@astro/react-pages/BundleDuoPageWrapper";
-import { getProductReviews, reviewJsonLd } from "@/lib/junip";
+import { getBandReviews, getProductReviews, reviewJsonLd } from "@/lib/junip";
 import { DEFAULT_LOCALE, formatPrice } from "@/lib/i18n/config";
 import { DUO_IMAGE, duoSinglesTotal, DUO_CONFIG } from "@/lib/duoBundle";
 import { TRIO_CONFIG } from "@/lib/trioBundle";
@@ -24,6 +24,8 @@ const trioAvailable = (await fetchProductAvailabilityByHandle(TRIO_CONFIG.handle
 const soldOut = Boolean(DUO_CONFIG.soldOut) || !duoAvailable;
 // This product's own Junip reviews: shown in the reviews band and marked up below.
 const reviews = await getProductReviews(DUO_CONFIG.handle);
+// Shown in the reviews band: every review, this product's first. Markup stays on `reviews`.
+const bandReviews = await getBandReviews(DUO_CONFIG.handle);
 
 const title = "25/26 Early Harvest Duetto | Coratina + Nocellara Olive Oil";
 const description = `Two single-variety olive oils from our 25/26 harvest: Coratina and Nocellara. Early-harvest, lab-tested, 2 × 500ml, ${priceLabel}.`;
@@ -63,5 +65,5 @@ const productJsonLd = {
   noIndex={false}
   hreflangPath="/product/duo"
 >
-  <BundleDuoPageWrapper client:load initialAvailable={duoAvailable} initialAltAvailable={trioAvailable} reviews={reviews} />
+  <BundleDuoPageWrapper client:load initialAvailable={duoAvailable} initialAltAvailable={trioAvailable} reviews={bandReviews} />
 </BaseLayout>
