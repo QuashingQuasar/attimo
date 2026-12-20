@@ -268,7 +268,7 @@ export default function BundleProductPage({
                   style={{ fontFamily: "UDC Working Man Sans, sans-serif", backgroundColor: "color-mix(in srgb, var(--ink) 6%, transparent)", color: "color-mix(in srgb, var(--ink) 45%, transparent)", fontSize: "clamp(0.9rem, 1.5vw, 1.1rem)", borderRadius: "0.75rem", border: "1.5px solid color-mix(in srgb, var(--ink) 15%, transparent)" }}
                   aria-disabled="true"
                 >
-                  {t.oilCollection.soldOut}
+                  {t.product.newHarvestSoon}
                 </div>
                 {(() => {
                   // When a bundle is off sale, point to the other bundle if it's
