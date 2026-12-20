@@ -217,7 +217,7 @@ export const LOCALES: Locale[] = [
       // Fixed Shopify Markets override on the Denmark price list (770 DKK).
       coratina3L: 770,
       // Trio/duo: must match the fixed Denmark price-list overrides on the
-      // bundle products, or FX will mismatch. 26/27: derived from €63/€45.
+      // bundle products, or FX will mismatch. 26/27: set by Gilles 2026-12-20.
       trio: 505,
       duo: 360,
     },
@@ -252,7 +252,7 @@ export const LOCALES: Locale[] = [
       // Fixed Shopify Markets override on the Sweden price list (1080 SEK).
       coratina3L: 1080,
       // Trio/duo: must match the fixed Sweden price-list overrides on the
-      // bundle products. 26/27: derived from €63/€45.
+      // bundle products. 26/27: set by Gilles 2026-12-20.
       trio: 725,
       duo: 510,
     },
