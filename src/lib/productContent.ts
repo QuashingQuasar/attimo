@@ -414,12 +414,12 @@ productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
   benefits: [
     "100% Peranzana olives harvested early and pressed within hours",
     "Third-party lab tested for quality and purity",
-    "From the same family producer in Puglia as our Coratina",
+    "Directly sourced from a small family grove in Puglia, Italy",
   ],
   benefitTooltip:
     "Polyphenols are natural compounds in olive oil that provide the health benefits you've heard about: anti-inflammatory properties, heart health support and antioxidant protection.",
   labReportUrl: "/certificates",
-  sourceLine: "From the same family producer in Puglia as our Coratina",
+  sourceLine: "Directly sourced from a small family grove in Puglia, Italy",
   labelDisclosure: "",
   labTiles: [
     { key: "polyphenols", label: "BIOACTIVE POLYPHENOLS", value: "—", unit: "mg/kg", avg: "avg. ~180mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
@@ -447,7 +447,7 @@ productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
   },
   originStory: {
     headline:
-      "Peranzana grows around San Severo, in the north of Puglia, where it is also called Provenzale: the olive is said to have come from Provence. It presses a light, fruity oil with notes of white fruit and toasted almond.",
+      "Peranzana grows around San Severo, in the north of Puglia, where it is also called Provenzale, from its origins in the French Provence. It presses a light, fruity oil with notes of white fruit and toasted almond.",
     quickRef: [
       { label: "VARIETY", value: "100% Peranzana" },
       { label: "ORIGIN", value: "Puglia, Italy" },
@@ -460,7 +460,7 @@ productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       { title: "Early Harvest", description: "Harvested early when the olives are highest in polyphenols that boost flavour and health benefits.", icon: "/icons/basket-2.svg" },
       { title: "100% Peranzana", description: "An olive variety native to the north of Puglia, around Foggia.", icon: "/icons/branch-2.svg" },
       { title: "Cold Pressed", description: "Pressed within hours of harvest at low temperatures to preserve every drop of flavour and nutrition.", icon: "/icons/olive.svg" },
-      { title: "Organic", description: "Grown organically, by the same family producer as our Coratina.", icon: "/icons/bread-2.svg" },
+      { title: "Organic", description: "Grown organically, without synthetic pesticides or fertilisers. The lab's pesticide screen found no residue above 0.01 mg/kg.", icon: "/icons/bread-2.svg" },
     ],
   },
   labTrust: {
@@ -481,7 +481,7 @@ productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
   tileAccent: "#DACAC0",
   originRegion: {
     heading: "From grove to bottle",
-    body: "ATTIMO Peranzana comes from the same family producer in Puglia as our Coratina.\n\nPeranzana is native to the north of the region, around Foggia. It is the producer's second-best seller after Coratina.",
+    body: "ATTIMO Peranzana is directly sourced from a small family grove in Puglia, Italy. The variety is native to the north of the region, on the Tavoliere plain around San Severo and Foggia. After the Po Valley, the Tavoliere is the largest plain in Italy.\n\nThe plain lies between the Gargano promontory to the east and the Daunian Mountains to the west. Its summers are long, hot and dry. Peranzana grows here both as an oil olive and as a table olive. Picked early in October and pressed within hours, it gives a light, fruity oil with a soft, peppery finish.",
     markerLon: 15.55,
     markerLat: 41.6,
     markerLabel: "Puglia",
