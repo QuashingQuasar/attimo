@@ -287,9 +287,9 @@ export const da: Dict = {
       blueprintDesc:
         "Bryan Johnson bruger millioner på at optimere sit helbred for livslængde. Hans Blueprint-olivenolie, med 400 mg/kg polyfenoler, er en af de mest kendte polyfenolrige olier på markedet.",
       attimoTitle: "ATTIMO Olivenolie",
-      attimoSub: "400–900 mg/kg polyfenoler",
+      attimoSub: "400–1.000+ mg/kg polyfenoler",
       attimoDesc:
-        "Vores olivenolier ligger mellem 400 og 900 mg/kg polyfenoler afhængigt af sorten.",
+        "Vores olivenolier indeholder 400 til over 1.000 mg/kg polyfenoler afhængigt af sorten.",
     },
     cards: [
       {

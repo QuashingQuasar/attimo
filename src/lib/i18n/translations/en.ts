@@ -309,9 +309,9 @@ export const en = {
       blueprintDesc:
         "Bryan Johnson spends millions optimizing his health for longevity. His Blueprint olive oil, at 400 mg/kg polyphenols, is one of the most recognized high-polyphenol oils on the market.", // REVIEW
       attimoTitle: "ATTIMO Olive Oil",
-      attimoSub: "400–900 mg/kg polyphenols",
+      attimoSub: "400–1,000+ mg/kg polyphenols",
       attimoDesc:
-        "Our olive oils range between 400 and 900 mg/kg polyphenols depending on the variety.", // REVIEW
+        "Our olive oils range from 400 to over 1,000 mg/kg polyphenols depending on the variety.", // REVIEW
     },
     // Three educational cards ("tweets"). Name/handle/avatar stay verbatim.
     cards: [

@@ -294,9 +294,9 @@ export const de: Dict = {
       blueprintDesc:
         "Bryan Johnson gibt Millionen aus, um seine Gesundheit auf Langlebigkeit zu optimieren. Sein Blueprint-Olivenöl mit 400 mg/kg Polyphenolen ist eines der bekanntesten polyphenolreichen Öle auf dem Markt.", // REVIEW
       attimoTitle: "ATTIMO Olivenöl",
-      attimoSub: "400–900 mg/kg Polyphenole",
+      attimoSub: "400–1.000+ mg/kg Polyphenole",
       attimoDesc:
-        "Unsere Olivenöle liegen je nach Sorte zwischen 400 und 900 mg/kg Polyphenolen.", // REVIEW
+        "Unsere Olivenöle enthalten je nach Sorte 400 bis über 1.000 mg/kg Polyphenole.", // REVIEW
     },
     cards: [
       {

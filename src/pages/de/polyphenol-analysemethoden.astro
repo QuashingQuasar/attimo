@@ -14,7 +14,7 @@ import { SLUG_TO_LOCALE } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 
 const locale = SLUG_TO_LOCALE["de"];
-const certs = await getCertificateMap();
+const certs = await getCertificateMap("25/26");
 const content = fillMethodsContent(METHODS_CONTENT.de, certs);
 const t = getDict(locale);
 const canonical = `https://attimo-oil.com${METHODS_SLUGS.de}`;

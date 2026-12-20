@@ -1,6 +1,6 @@
 // Serialisable slice of the Polyphenol Index for the high-polyphenol hub
 // island: the ranked entries and ATTIMO's position, built server-side.
-import { getIndexEntries, verifiedFor, num } from "./polyphenolIndex";
+import { getIndexEntries, verifiedFor, num, isAttimo } from "./polyphenolIndex";
 import { indexHrefFor } from "./polyphenolIndexContent";
 
 export interface HubIndexRow {
@@ -23,8 +23,8 @@ export interface HubIndexData {
 }
 
 export async function getHubIndexData(lang = "en"): Promise<HubIndexData> {
-  const { ranked, all } = await getIndexEntries();
-  const mine = ranked.find((e) => e.attimo_certificate !== null);
+  const { ranked, all } = await getIndexEntries({ latest: true });
+  const mine = ranked.find(isAttimo);
   return {
     rows: ranked.map((e) => ({
       rank: e.rank!,
@@ -34,7 +34,7 @@ export async function getHubIndexData(lang = "en"): Promise<HubIndexData> {
       compounds: num(e.compounds!),
       total: e.total === null ? "—" : num(e.total),
       method: e.method,
-      mine: e.attimo_certificate !== null,
+      mine: isAttimo(e),
     })),
     attimoRank: mine?.rank ?? null,
     rankedCount: ranked.length,

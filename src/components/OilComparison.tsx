@@ -22,7 +22,9 @@ interface OilComparisonProps {
   locale?: Locale;
 }
 
-export const OilComparison = ({ columnHeading = "ATTIMO", polyphenolDisplay = "400-900 mg/kg", locale = DEFAULT_LOCALE, tone, ink = 'var(--ink)', note }: OilComparisonProps) => {
+export const OilComparison = ({ columnHeading = "ATTIMO", polyphenolDisplay, locale = DEFAULT_LOCALE, tone, ink = 'var(--ink)', note }: OilComparisonProps) => {
+  // The range claim: comma thousands separator in English, point elsewhere.
+  polyphenolDisplay ??= locale.lang === "en" ? "400-1,000+ mg/kg" : "400-1.000+ mg/kg";
   // The oil's own column: by default light green; a product page in its own
   // palette passes the label's ink (column) and accent (heading and marks).
   const col = tone?.column ?? '#B3E58C', colText = tone?.text ?? '#1B4229', mark = tone?.mark ?? '#1A431D', markIcon = tone?.markIcon ?? '#B3E58C';

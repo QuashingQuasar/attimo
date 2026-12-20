@@ -54,7 +54,7 @@ export const en: MarketGuideContent = {
     introPre: "Richest in oleocanthal and oleacein first, as in the ",
     introLink: "Polyphenol Index",
     introPost: ". These are the two best-studied polyphenols. Labs measure them the same way, whichever method they use. Oils that publish only a total come last.",
-    labels: { value: "€ per 100 mg oleocanthal + oleacein", attimoName: "ATTIMO Coratina", attimoSub: "Belgian brand · also Nocellara and Picual", price: "Price", priceNote: "producer's price, {verified}", method: "Measured with", methodLink: "what does this mean?", compounds: "Oleocanthal + oleacein", total: "Total polyphenols", buy: "Buy", cost: "Shipping", days: "Delivery", source: "Source", notStated: "not stated", attimoAlso: "Also {nocellara} and {picual}" },
+    labels: { value: "€ per 100 mg oleocanthal + oleacein", attimoName: "ATTIMO Coratina", attimoSub: "Belgian brand · also Peranzana and Picual", price: "Price", priceNote: "producer's price, {verified}", method: "Measured with", methodLink: "what does this mean?", compounds: "Oleocanthal + oleacein", total: "Total polyphenols", buy: "Buy", cost: "Shipping", days: "Delivery", source: "Source", notStated: "not stated", attimoAlso: "Also {peranzana} and {picual}" },
   },
   criteria: {
     eyebrow: "What to check",
@@ -129,7 +129,7 @@ export const en: MarketGuideContent = {
     heading: "Frequently asked questions",
     items: [
       { question: "Does ATTIMO ship to the Netherlands?", answer: "Yes. Shipping costs {standard} and is free from {freeFrom}. Orders arrive within {daysText}." },
-      { question: "Which oil in the Netherlands has the highest polyphenol figure?", answer: "It depends on how it was measured. The table shows every published figure with its method, and the two main compounds in their own column. ATTIMO Coratina 25/26 measures 847 mg/kg (HPLC), of which 807 mg/kg oleocanthal plus oleacein." },
+      { question: "Which oil in the Netherlands has the highest polyphenol figure?", answer: "It depends on how it was measured. The table shows every published figure with its method, and the two main compounds in their own column. ATTIMO Coratina 26/27 measures 1,094 mg/kg (HPLC), of which 307 mg/kg oleocanthal plus oleacein." },
       { question: "How do I compare different brands?", answer: "The way this guide does it. First a real harvest date on the bottle, so you know how old the oil is. Then a polyphenol figure with the lab report behind it, and the method it was measured with, because different methods give different figures for the same oil; when methods differ, compare on oleocanthal + oleacein, which every lab reports separately. Then whether the brand ships to {market}, in how many days and at what cost, in its own words." },
       { question: "Can I buy ATTIMO in a shop in the Netherlands?", answer: "For now through the web shop. Shops that stock ATTIMO will be listed here as soon as there are any." },
       { question: "When does the new harvest arrive?", answer: "The olives are picked green in October and pressed at the end of October. Leave your email on the homepage and you hear first." },
