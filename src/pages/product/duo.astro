@@ -1,6 +1,6 @@
 ---
 import { offerShippingDetails } from "@/lib/shippingZones";
-// Dedicated PDP for the duo bundle (Coratina + Nocellara), built from the
+// Dedicated PDP for the duo bundle (Coratina + Peranzana), built from the
 // shared BundleProductPage. Same pattern as the trio route. The duo is a
 // separate Shopify product (DRAFT / off Storefront) referenced by hardcoded
 // variant id in lib/duoBundle.ts, so the page renders and adds to cart before
@@ -28,15 +28,15 @@ const reviews = await getProductReviews(DUO_CONFIG.handle);
 // Shown in the reviews band: every review, this product's first. Markup stays on `reviews`.
 const bandReviews = await getBandReviews(DUO_CONFIG.handle);
 
-const title = "25/26 Early Harvest Duetto | Coratina + Nocellara Olive Oil";
-const description = `Two single-variety olive oils from our 25/26 harvest: Coratina and Nocellara. Early-harvest, lab-tested, 2 × 500ml, ${priceLabel}.`;
+const title = "26/27 Early Harvest Duetto | Coratina + Peranzana Olive Oil";
+const description = `Two single-variety olive oils from our 26/27 harvest: Coratina and Peranzana. Early-harvest, lab-tested, 2 × 500ml, ${priceLabel}.`;
 const canonicalUrl = "https://attimo-oil.com/product/duo";
 const ogImage = "https://attimo-oil.com/duo-collection.png";
 
 const productJsonLd = {
   "@context": "https://schema.org/",
   "@type": "Product",
-  name: "ATTIMO 25/26 Early Harvest Duetto",
+  name: "ATTIMO 26/27 Early Harvest Duetto",
   description,
   sku: "ATTIMO-DUO-2x500",
   brand: { "@type": "Brand", name: "Attimo" },

@@ -45,14 +45,14 @@ export type Locale = {
     // populated for every locale below. EUR markets share €95; DK/SE mirror
     // the fixed Shopify Markets price-list overrides (770 DKK / 1080 SEK).
     coratina3L?: number;
-    // Trio bundle ("The Full Collection") — separate Shopify product, one of
-    // each single variety. EUR markets €60 (vs €69 apart, save €9). DK/SE must
-    // mirror fixed Shopify Markets price-list overrides (470 DKK / 720 SEK) —
-    // set those on the trio product before publishing, or FX will mismatch.
+    // Trio bundle (Terzetto): Coratina + Picual + Peranzana from 26/27.
+    // EUR markets €65 (vs €74 apart, save €9, the launch saving). DK/SE must
+    // mirror fixed Shopify Markets price-list overrides on the trio product,
+    // or FX will mismatch.
     trio?: number;
-    // Duo bundle (Coratina + Nocellara) — separate Shopify product. EUR €42 (vs
-    // €47 apart, save €5). DK/SE mirror fixed Shopify Markets overrides
-    // (330 DKK / 500 SEK) — fixed Shopify overrides set 2026-08-26.
+    // Duo bundle (Duetto): Coratina + Peranzana from 26/27. EUR €46 (vs €51
+    // apart, save €5, the launch saving). DK/SE mirror fixed Shopify Markets
+    // overrides on the duo product.
     duo?: number;
   };
   // Only for markets that charge shipping in their own currency (DKK, SEK):
@@ -88,8 +88,8 @@ export const DEFAULT_LOCALE: Locale = {
     peranzana: 25,
     coratina3L: 95,
     // 25/26 sell-down: bundles carry the singles' sale cut (regular 60 / 42).
-    trio: 51,
-    duo: 36,
+    trio: 65,
+    duo: 46,
   },
   flag: "🇪🇺",
   flagCode: "EU",
@@ -124,8 +124,8 @@ export const LOCALES: Locale[] = [
       peranzana: 25,
       coratina3L: 95,
       // 25/26 sell-down: bundles carry the singles' sale cut (regular 60 / 42).
-      trio: 51,
-      duo: 36,
+      trio: 65,
+      duo: 46,
     },
     flag: "🇩🇪",
     flagCode: "DE",
@@ -158,8 +158,8 @@ export const LOCALES: Locale[] = [
       peranzana: 25,
       coratina3L: 95,
       // 25/26 sell-down: bundles carry the singles' sale cut (regular 60 / 42).
-      trio: 51,
-      duo: 36,
+      trio: 65,
+      duo: 46,
     },
     flag: "🇫🇷",
     flagCode: "FR",
@@ -190,8 +190,8 @@ export const LOCALES: Locale[] = [
       peranzana: 25,
       coratina3L: 95,
       // 25/26 sell-down: bundles carry the singles' sale cut (regular 60 / 42).
-      trio: 51,
-      duo: 36,
+      trio: 65,
+      duo: 46,
     },
     flag: "🇳🇱",
     flagCode: "NL",
@@ -223,8 +223,8 @@ export const LOCALES: Locale[] = [
       // Trio: must match a fixed Denmark price-list override on the trio
       // product (470 DKK) before publishing — otherwise FX will mismatch.
       // 25/26 sell-down (regular 470 / 330), matching the Denmark overrides.
-      trio: 395,
-      duo: 280,
+      trio: 525,
+      duo: 370,
     },
     shipping: {
       standard: 112,
@@ -259,8 +259,8 @@ export const LOCALES: Locale[] = [
       // Trio: must match a fixed Sweden price-list override on the trio
       // product (720 SEK) — fixed Shopify override set 2026-08-26.
       // 25/26 sell-down (regular 720 / 500), matching the Sweden overrides.
-      trio: 615,
-      duo: 430,
+      trio: 745,
+      duo: 525,
     },
     // Mid-EU €15 rate ≈168 SEK; free from 2 bottles (2×270 SEK). FX-converted
     // at checkout unless a fixed SEK shipping override is set in Shopify Markets.

@@ -3,33 +3,33 @@ import { DEFAULT_LOCALE, currentPrice, type Locale } from "@/lib/i18n/config";
 import type { BundleConfig } from "@/lib/bundleTypes";
 import { TRIO_CONTENTS } from "@/lib/trioBundle";
 
-// The Duo (Coratina + Nocellara) is a SEPARATE Shopify product, same pattern as
+// The Duo (Coratina + Peranzana) is a SEPARATE Shopify product, same pattern as
 // the trio / 3L box (hardcoded ids; DRAFT until published to Storefront).
 //
 // BEFORE PUBLISHING: set fixed price-list overrides on the duo product for
 // Denmark (330 DKK) and Sweden (500 SEK) so checkout matches the hardcoded
 // per-locale prices in i18n/config.ts, or Shopify FX will drift them apart.
-// Native Shopify bundle (components: Coratina + Nocellara). Inventory derives
+// Native Shopify bundle (components: Coratina + Peranzana). Inventory derives
 // from the scarcest component; buying it decrements each single.
 export const DUO_PRODUCT_ID = "gid://shopify/Product/15859718127999";
 export const DUO_VARIANT_ID = "gid://shopify/ProductVariant/58273031389567";
 export const DUO_HANDLE = "attimo-early-harvest-25-italian-duo";
 
-// Real styled duo shot (Coratina + Nocellara).
+// Real styled duo shot (Coratina + Peranzana).
 export const DUO_IMAGE = "/duo-collection.webp";
 
-// Reuse the single source of oil data; the duo is Coratina + Nocellara.
+// Reuse the single source of oil data; the duo is Coratina + Peranzana.
 export const DUO_CONTENTS = TRIO_CONTENTS.filter(
-  (c) => c.handle === "coratina" || c.handle === "nocellara",
+  (c) => c.handle === "coratina" || c.handle === "peranzana",
 );
 
 export function duoSinglesTotal(locale: Locale = DEFAULT_LOCALE): number {
-  return currentPrice(locale, "coratina") + currentPrice(locale, "nocellara");
+  return currentPrice(locale, "coratina") + currentPrice(locale, "peranzana");
 }
 
 export function buildDuoProduct(
   locale: Locale = DEFAULT_LOCALE,
-  title = "ATTIMO 25/26 Early Harvest Duetto",
+  title = "ATTIMO 26/27 Early Harvest Duetto",
   imageUrl: string = DUO_IMAGE,
 ): ShopifyProduct {
   const price = {
@@ -78,110 +78,110 @@ export const DUO_CONFIG: BundleConfig = {
   contentId: "duo",
   handle: DUO_HANDLE,
   ymalHandle: "duo",
-  polyphenolDisplay: "400–847 mg/kg",
+  polyphenolDisplay: "598–1094 mg/kg",
   framing: {
     en: {
-      title: "25/26 Early Harvest Duetto",
-      cardTitleLines: ["25/26 Early Harvest", "Duetto"],
-      subtitle: "Puglia meets Sicily",
+      title: "26/27 Early Harvest Duetto",
+      cardTitleLines: ["26/27 Early Harvest", "Duetto"],
+      subtitle: "Two groves, one harvest",
       description:
-        "The Italian pair from our 25/26 harvest season. Two single varieties with opposite characters: bold and gentle.",
+        "The Italian pair from our 26/27 harvest season. Two single varieties with opposite characters: bold and gentle.",
       originHeadline:
         "Two single varieties from one early harvest, pressed cold, lab-tested and never blended. The same standard in every bottle.",
       singleVarietyText:
         "Two cultivars, two bottles, never a blend. Each oil is 100% one variety, pressed on its own.",
       whatsInside:
-        "Two 500ml bottles: Coratina d'Italia and Nocellara d'Italia. A litre of oil in all, both from the same early harvest.",
+        "Two 500ml bottles: Coratina d'Italia and Peranzana d'Italia. A litre of oil in all, both from the same early harvest.",
       bestUses:
-        "Coratina for finishing and the morning spoon, Nocellara for the everyday table. Two oils covering both ends of the range.",
+        "Coratina for finishing and the morning spoon, Peranzana for the everyday table. Two oils covering both ends of the range.",
       toastName: "Added the Duetto to your cart",
-      imageAlt: "ATTIMO Coratina and Nocellara single-variety olive oils",
+      imageAlt: "ATTIMO Coratina and Peranzana single-variety olive oils",
     },
     // Danish — for Gilles's review. Tagline (subtitle) especially: shape freely.
     da: {
-      title: "25/26 Tidlig høst Duetto",
-      cardTitleLines: ["25/26 Tidlig høst", "Duetto"],
-      subtitle: "Puglia møder Sicilien",
+      title: "26/27 Tidlig høst Duetto",
+      cardTitleLines: ["26/27 Tidlig høst", "Duetto"],
+      subtitle: "To lunde, én høst",
       description:
-        "Det italienske par fra vores 25/26-høst. To enkeltsorter med modsatte karakterer: kraftig og mild.",
+        "Det italienske par fra vores 26/27-høst. To enkeltsorter med modsatte karakterer: kraftig og mild.",
       originHeadline:
         "To enkeltsorter fra én tidlig høst, koldpresset, labtestet og aldrig blandet. Samme standard i hver flaske.",
       singleVarietyText:
         "To sorter, to flasker, aldrig en blanding. Hver olie er 100 % én sort, presset for sig.",
       whatsInside:
-        "To 500 ml-flasker: Coratina d'Italia og Nocellara d'Italia. En liter olie i alt, begge fra samme tidlige høst.",
+        "To 500 ml-flasker: Coratina d'Italia og Peranzana d'Italia. En liter olie i alt, begge fra samme tidlige høst.",
       bestUses:
-        "Coratina til det sidste pift og morgenskeen, Nocellara til det daglige bord. To olier, der dækker begge ender af skalaen.",
+        "Coratina til det sidste pift og morgenskeen, Peranzana til det daglige bord. To olier, der dækker begge ender af skalaen.",
       toastName: "Duetto er lagt i kurven",
-      imageAlt: "ATTIMO Coratina og Nocellara enkeltsorts-olivenolier",
+      imageAlt: "ATTIMO Coratina og Peranzana enkeltsorts-olivenolier",
     },
     de: {
-      title: "25/26 Frühe Ernte Duetto",
-      cardTitleLines: ["25/26 Frühe Ernte", "Duetto"],
-      subtitle: "Apulien trifft Sizilien",
+      title: "26/27 Frühe Ernte Duetto",
+      cardTitleLines: ["26/27 Frühe Ernte", "Duetto"],
+      subtitle: "Zwei Haine, eine Ernte",
       description:
-        "Das italienische Paar unserer 25/26er-Ernte. Zwei sortenreine Öle mit gegensätzlichem Charakter: kräftig und mild.",
+        "Das italienische Paar unserer 26/27er-Ernte. Zwei sortenreine Öle mit gegensätzlichem Charakter: kräftig und mild.",
       originHeadline:
         "Zwei sortenreine Öle aus einer frühen Ernte, kaltgepresst, laborgeprüft und niemals verschnitten. Der gleiche Standard in jeder Flasche.",
       singleVarietyText:
         "Zwei Sorten, zwei Flaschen, niemals ein Verschnitt. Jedes Öl ist 100 % eine Sorte, für sich gepresst.",
       whatsInside:
-        "Zwei 500-ml-Flaschen: Coratina d'Italia und Nocellara d'Italia. Ein Liter Öl insgesamt, beide aus derselben frühen Ernte.",
+        "Zwei 500-ml-Flaschen: Coratina d'Italia und Peranzana d'Italia. Ein Liter Öl insgesamt, beide aus derselben frühen Ernte.",
       bestUses:
-        "Coratina zum Verfeinern und für den Morgenlöffel, Nocellara für den täglichen Tisch. Zwei Öle, die beide Enden der Bandbreite abdecken.",
+        "Coratina zum Verfeinern und für den Morgenlöffel, Peranzana für den täglichen Tisch. Zwei Öle, die beide Enden der Bandbreite abdecken.",
       toastName: "Duetto in den Warenkorb gelegt",
-      imageAlt: "Sortenreine ATTIMO-Olivenöle Coratina und Nocellara",
+      imageAlt: "Sortenreine ATTIMO-Olivenöle Coratina und Peranzana",
     },
     fr: {
-      title: "25/26 Récolte précoce Duetto",
-      cardTitleLines: ["25/26 Récolte précoce", "Duetto"],
-      subtitle: "Les Pouilles rencontrent la Sicile",
+      title: "26/27 Récolte précoce Duetto",
+      cardTitleLines: ["26/27 Récolte précoce", "Duetto"],
+      subtitle: "Deux vergers, une récolte",
       description:
-        "Le duo italien de notre récolte 25/26. Deux mono-variétés aux caractères opposés : puissante et douce.",
+        "Le duo italien de notre récolte 26/27. Deux mono-variétés aux caractères opposés : puissante et douce.",
       originHeadline:
         "Deux mono-variétés d'une même récolte précoce, pressées à froid, testées en laboratoire et jamais assemblées. La même exigence dans chaque bouteille.",
       singleVarietyText:
         "Deux variétés, deux bouteilles, jamais d'assemblage. Chaque huile est 100 % mono-variété, pressée à part.",
       whatsInside:
-        "Deux bouteilles de 500 ml : Coratina d'Italia et Nocellara d'Italia. Un litre d'huile en tout, toutes deux de la même récolte précoce.",
+        "Deux bouteilles de 500 ml : Coratina d'Italia et Peranzana d'Italia. Un litre d'huile en tout, toutes deux de la même récolte précoce.",
       bestUses:
-        "La Coratina pour la finition et la cuillère du matin, la Nocellara pour la table de tous les jours. Deux huiles qui couvrent les deux extrêmes de la gamme.",
+        "La Coratina pour la finition et la cuillère du matin, la Peranzana pour la table de tous les jours. Deux huiles qui couvrent les deux extrêmes de la gamme.",
       toastName: "Duetto ajouté au panier",
-      imageAlt: "Huiles d'olive mono-variétés ATTIMO Coratina et Nocellara",
+      imageAlt: "Huiles d'olive mono-variétés ATTIMO Coratina et Peranzana",
     },
     nl: {
-      title: "25/26 Vroege oogst Duetto",
-      cardTitleLines: ["25/26 Vroege oogst", "Duetto"],
-      subtitle: "Puglia ontmoet Sicilië",
+      title: "26/27 Vroege oogst Duetto",
+      cardTitleLines: ["26/27 Vroege oogst", "Duetto"],
+      subtitle: "Twee gaarden, één oogst",
       description:
-        "Het Italiaanse paar uit onze 25/26-oogst. Twee enkelvoudige variëteiten met tegengestelde karakters: krachtig en zacht.",
+        "Het Italiaanse paar uit onze 26/27-oogst. Twee enkelvoudige variëteiten met tegengestelde karakters: krachtig en zacht.",
       originHeadline:
         "Twee enkele variëteiten uit één vroege oogst, koudgeperst, labgetest en nooit gemengd. Dezelfde standaard in elke fles.",
       singleVarietyText:
         "Twee variëteiten, twee flessen, nooit een melange. Elke olie is 100% één variëteit, apart geperst.",
       whatsInside:
-        "Twee flessen van 500 ml: Coratina d'Italia en Nocellara d'Italia. Eén liter olie in totaal, beide uit dezelfde vroege oogst.",
+        "Twee flessen van 500 ml: Coratina d'Italia en Peranzana d'Italia. Eén liter olie in totaal, beide uit dezelfde vroege oogst.",
       bestUses:
-        "Coratina om af te maken en voor de ochtendlepel, Nocellara voor de dagelijkse tafel. Twee oliën die beide uiteinden van het spectrum dekken.",
+        "Coratina om af te maken en voor de ochtendlepel, Peranzana voor de dagelijkse tafel. Twee oliën die beide uiteinden van het spectrum dekken.",
       toastName: "Duetto toegevoegd aan je winkelmandje",
-      imageAlt: "Enkelvoudige ATTIMO-olijfoliën Coratina en Nocellara",
+      imageAlt: "Enkelvoudige ATTIMO-olijfoliën Coratina en Peranzana",
     },
     sv: {
-      title: "25/26 Tidig skörd Duetto",
-      cardTitleLines: ["25/26 Tidig skörd", "Duetto"],
-      subtitle: "Puglia möter Sicilien",
+      title: "26/27 Tidig skörd Duetto",
+      cardTitleLines: ["26/27 Tidig skörd", "Duetto"],
+      subtitle: "Två lundar, en skörd",
       description:
-        "Det italienska paret från vår 25/26-skörd. Två ensorter med motsatta karaktärer: kraftig och mild.",
+        "Det italienska paret från vår 26/27-skörd. Två ensorter med motsatta karaktärer: kraftig och mild.",
       originHeadline:
         "Två ensorter från en tidig skörd, kallpressade, labbtestade och aldrig blandade. Samma standard i varje flaska.",
       singleVarietyText:
         "Två sorter, två flaskor, aldrig en blandning. Varje olja är 100 % en sort, pressad för sig.",
       whatsInside:
-        "Två flaskor på 500 ml: Coratina d'Italia och Nocellara d'Italia. En liter olja totalt, båda från samma tidiga skörd.",
+        "Två flaskor på 500 ml: Coratina d'Italia och Peranzana d'Italia. En liter olja totalt, båda från samma tidiga skörd.",
       bestUses:
-        "Coratina för finish och morgonskeden, Nocellara för det dagliga bordet. Två oljor som täcker båda ändarna av skalan.",
+        "Coratina för finish och morgonskeden, Peranzana för det dagliga bordet. Två oljor som täcker båda ändarna av skalan.",
       toastName: "Duetto tillagd i varukorgen",
-      imageAlt: "Ensorts ATTIMO-olivoljor Coratina och Nocellara",
+      imageAlt: "Ensorts ATTIMO-olivoljor Coratina och Peranzana",
     },
   },
 };

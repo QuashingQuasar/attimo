@@ -30,15 +30,15 @@ const reviews = await getProductReviews(TRIO_CONFIG.handle);
 const bandReviews = await getBandReviews(TRIO_CONFIG.handle);
 const soldOut = Boolean(TRIO_CONFIG.soldOut) || !trioAvailable;
 
-const title = "25/26 Early Harvest Terzetto | Trio of Single-Variety Olive Oils";
-const description = `One bottle of each single-variety olive oil — Coratina, Picual and Nocellara. The whole range of a single harvest, lab-tested and early-harvest. 3 × 500ml — ${priceLabel} (save vs ${formatPrice(singlesTotal, locale)} apart).`;
+const title = "26/27 Early Harvest Terzetto | Trio of Single-Variety Olive Oils";
+const description = `One bottle of each single-variety olive oil: Coratina, Picual and Peranzana. The whole range of a single harvest, lab-tested and early-harvest. 3 × 500ml, ${priceLabel} (save vs ${formatPrice(singlesTotal, locale)} apart).`;
 const canonicalUrl = "https://attimo-oil.com/product/trio";
 const ogImage = "https://attimo-oil.com/trio-collection.png";
 
 const productJsonLd = {
   "@context": "https://schema.org/",
   "@type": "Product",
-  name: "ATTIMO 25/26 Early Harvest Terzetto — Trio of Single-Variety Olive Oils",
+  name: "ATTIMO 26/27 Early Harvest Terzetto: Trio of Single-Variety Olive Oils",
   description,
   sku: "ATTIMO-TRIO-3x500",
   brand: { "@type": "Brand", name: "Attimo" },

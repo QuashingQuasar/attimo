@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { ShieldCheck, Truck, Sprout, UtensilsCrossed, PackageOpen } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import coratinaBottle from "@/assets/bottle-coratina-transparent.webp?url";
-import picualBottle from "@/assets/bottle-picual-transparent.webp?url";
-import nocellaraBottle from "@/assets/bottle-nocellara-transparent.webp?url";
+// 26/27 bottle cut-outs, the bottles the bundles hold this season.
+import coratinaBottle from "@/assets/bottle-2627-coratina.webp?url";
+import picualBottle from "@/assets/bottle-2627-picual.webp?url";
+import peranzanaBottle from "@/assets/bottle-2627-peranzana.webp?url";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -35,14 +36,14 @@ const ACCENT = "#CDDB2D";
 const FLAG: Record<string, string> = {
   coratina: "🇮🇹",
   picual: "🇪🇸",
-  nocellara: "🇮🇹",
+  peranzana: "🇮🇹",
 };
 
 // Transparent bottle cut-outs (the site's own assets), keyed by oil handle.
 const BOTTLE_IMG: Record<string, string> = {
   coratina: coratinaBottle,
   picual: picualBottle,
-  nocellara: nocellaraBottle,
+  peranzana: peranzanaBottle,
 };
 
 // Brand-value tiles for the reused ProductOriginStory grid. Titles + copy come
