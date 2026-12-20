@@ -396,18 +396,21 @@ export const nl: Dict = {
       coratina: "ATTIMO Coratina komt rechtstreeks van een kleine familie-olijfgaard in Puglia, Italië — de grootste olijfolieregio van het land, bekend om haar eeuwenoude bomen en uitzonderlijke kwaliteit.", // REVIEW
       nocellara: "ATTIMO Nocellara komt rechtstreeks van een kleine familie-olijfgaard in de Belice-vallei op Sicilië — een regio die bekendstaat om haar mineraalrijke bodems en ideale mediterrane groeiomstandigheden.", // REVIEW
       picual: "ATTIMO Picual komt rechtstreeks van een kleine familie-olijfgaard in Jaén, Spanje — de grootste olijfolieregio ter wereld, waar Picual al eeuwenlang wordt geteeld.", // REVIEW
+      peranzana: "ATTIMO Peranzana is directly sourced from a small family grove in Puglia, Italy. Peranzana is native to the north of the region, around Foggia and San Severo.", // TRANSLATE once the English is approved
       generic: "ATTIMO koopt in bij kleine familie-olijfgaarden in mediterrane regio's die bekendstaan om uitzonderlijke olijfolie. Elke fles komt van één gaard en wordt nooit gemengd, dus je kunt precies traceren waar je olie is geproduceerd.", // REVIEW
     },
     flavour: {
       coratina: "Coratina is een van de meest intens smakende olijfvariëteiten. Verwacht uitgesproken tonen van verse kruiden, artisjok en zwarte peper, met een ultrahoge dosis polyfenolen en een droge, lang aanhoudende afdronk. Het is de olijfolie die liefhebbers per lepel nemen.", // REVIEW
       nocellara: "Nocellara geeft een zachte, fruitige olie met tonen van verse tomaat, amandel en groene appel. Soepel en toegankelijk, met een milde peperige afdronk — perfect voor wie een zachter smaakprofiel verkiest.", // REVIEW
       picual: "Picual levert een robuuste, grassige olie met tonen van versgesneden kruiden, vijgenblad en een zuivere peperige afdronk. Een veelzijdige allrounder, boordevol polyfenolen en perfect voor dagelijks gebruik.", // REVIEW
+      peranzana: "Peranzana produces a light, fruity oil with notes of white fruit, crisp lettuce and toasted almond. The finish is soft and lightly peppery, so it suits people who prefer a milder olive oil.", // TRANSLATE once the English is approved
       generic: "Die bitterheid en peperige kick komen van polyfenolen; de stoffen die olijfolie gezond maken. De meeste mensen zijn gewend aan flauwe, oververwerkte oliën. Echte extra vierge hoort karakter te hebben: intens, vers en complex.", // REVIEW
     },
     use: {
       coratina: "Coratina gebruik je het best als afwerkingsolie om het meeste uit de krachtige smaak en gezondheidsvoordelen te halen. Sprenkel de olie over steak, gegrilde groenten, stevige soepen, bruschetta of zelfs ijs. Het lekkerst rauw of toegevoegd na het koken, want hoge hitte kan de polyfenolen afbreken.", // REVIEW
       nocellara: "Nocellara is een veelzijdige olie voor elke dag. Sprenkel de olie over salades, vis, pasta en vers brood. Het zachte karakter maakt deze olie ideaal voor lichtere gerechten waar je smaak wilt zonder het eten te overheersen. Het lekkerst rauw of toegevoegd na het koken.", // REVIEW
       picual: "Picual is een geweldige allrounder. Werk er geroosterde groenten mee af, sprenkel de olie over hummus, breng er granen en peulvruchten mee op smaak, of dip er knapperig brood in. Het robuuste karakter houdt goed stand, maar de olie is het lekkerst rauw of toegevoegd na het koken om de polyfenolen te behouden.", // REVIEW
+      peranzana: "Peranzana is gentle enough to use every day. Drizzle it over salads, fish, pasta and fresh bread, or cook with it. Raw or added after cooking, it keeps the most polyphenols.", // TRANSLATE once the English is approved
       generic: "Gebruik ATTIMO als afwerkingsolie om het meeste uit de smaak en gezondheidsvoordelen te halen. Sprenkel de olie over salades, gekookte groenten, pasta, brood of gegrild vlees. Het lekkerst rauw of toegevoegd na het koken, want hoge hitte kan de polyfenolen afbreken die de olie zo bijzonder maken.", // REVIEW
     },
     q: {
@@ -623,6 +626,11 @@ export const nl: Dict = {
       title: "Picual | Monocultivar olijfolie, rijk aan polyfenolen, vroege oogst", // REVIEW
       description: "Picual extra vierge olijfolie uit Andalusië. Monocultivar, vroege oogst, koudgeperst. 389 mg/kg polyfenolen (IOC Method 1), lab-getest. 500ml.", // REVIEW
       productName: "Attimo Picual extra vierge olijfolie 500ml",
+    },
+    peranzana: {
+      title: "Peranzana | Single-Variety, High-Polyphenol, Early Harvest Olive Oil", // TRANSLATE once the English is approved
+      description: "Peranzana extra virgin olive oil from Puglia, 2026/27 harvest: 598 mg/kg polyphenols on IOC Method 2. Organically certified, single-variety, early harvest, cold-pressed. Gentle and fruity. 500ml.", // TRANSLATE once the English is approved
+      productName: "Attimo Peranzana Extra Virgin Olive Oil 500ml",
     },
   },
 

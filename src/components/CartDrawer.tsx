@@ -33,7 +33,7 @@ const PRODUCT_DISPLAY_NAMES: Record<string, string> = {
   nocellara: "Nocellara",
 };
 
-const PRODUCT_ORDER = ["coratina", "picual", "nocellara"];
+const PRODUCT_ORDER = ["coratina", "peranzana", "picual", "nocellara"];
 
 // Oil vs merch. Oils carry the locale price table + volume discount + count
 // toward free shipping; merch (Printful, productType "Merch") does none of

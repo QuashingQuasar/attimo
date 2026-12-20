@@ -402,18 +402,21 @@ export const de: Dict = {
       coratina: "ATTIMO Coratina stammt direkt aus einem kleinen Familienhain in Apulien, Italien – der größten Olivenöl-Region des Landes, bekannt für ihre jahrhundertealten Bäume und außergewöhnliche Qualität.", // REVIEW
       nocellara: "ATTIMO Nocellara stammt direkt aus einem kleinen Familienhain im Belice-Tal in Sizilien – einer Region, die für ihre mineralreichen Böden und idealen mediterranen Anbaubedingungen bekannt ist.", // REVIEW
       picual: "ATTIMO Picual stammt direkt aus einem kleinen Familienhain in Jaén, Spanien – der größten Olivenöl-Region der Welt, wo Picual seit Jahrhunderten angebaut wird.", // REVIEW
+      peranzana: "ATTIMO Peranzana is directly sourced from a small family grove in Puglia, Italy. Peranzana is native to the north of the region, around Foggia and San Severo.", // TRANSLATE once the English is approved
       generic: "ATTIMO bezieht von kleinen Familienhainen in mediterranen Regionen, die für ihr außergewöhnliches Olivenöl bekannt sind. Jede Flasche stammt aus einem einzigen Hain und wird nie verschnitten – so können Sie genau zurückverfolgen, wo Ihr Öl erzeugt wurde.", // REVIEW
     },
     flavour: {
       coratina: "Coratina ist eine der geschmacksintensivsten Olivensorten. Erwarten Sie klare Noten von frischen Kräutern, Artischocke und schwarzem Pfeffer, mit ultrahohem Polyphenolgehalt und einem trockenen, anhaltenden Abgang. Das ist das Olivenöl, das Kenner löffelweise zu sich nehmen.", // REVIEW
       nocellara: "Nocellara ergibt ein mildes, fruchtiges Öl mit Noten von frischer Tomate, Mandel und grünem Apfel. Geschmeidig und zugänglich, mit einem leicht pfeffrigen Abgang – perfekt für alle, die ein milderes Profil bevorzugen.", // REVIEW
       picual: "Picual liefert ein kräftiges, grasiges Öl mit Noten von frisch geschnittenem Gras, Feigenblatt und einem klaren, pfeffrigen Abgang. Der vielseitige Allrounder schlechthin, reich an Polyphenolen und perfekt für den täglichen Gebrauch.", // REVIEW
+      peranzana: "Peranzana produces a light, fruity oil with notes of white fruit, crisp lettuce and toasted almond. The finish is soft and lightly peppery, so it suits people who prefer a milder olive oil.", // TRANSLATE once the English is approved
       generic: "Diese Bitterkeit und pfeffrige Schärfe stammen von den Polyphenolen – den Verbindungen, die Olivenöl gesund machen. Die meisten Menschen sind fade, überverarbeitete Öle gewohnt. Ein echtes natives Olivenöl extra muss Charakter haben: Es ist intensiv, frisch und komplex.", // REVIEW
     },
     use: {
       coratina: "Coratina verwendet man am besten als Finishing-Öl, um ihren kraftvollen Geschmack und ihre Vorteile voll auszuschöpfen. Träufeln Sie sie über ein Steak, gegrilltes Gemüse, kräftige Suppen, Bruschetta oder sogar Eiscreme. Am besten roh genießen oder nach dem Kochen hinzufügen, da starke Hitze die Polyphenole zerstören kann.", // REVIEW
       nocellara: "Nocellara ist ein vielseitiges Alltagsöl. Träufeln Sie sie über Salate, Fisch, Pasta und frisches Brot. Ihr mildes Wesen macht sie ideal für leichte Gerichte, bei denen man Geschmack möchte, ohne die Speisen zu überdecken. Am besten roh oder nach dem Kochen hinzugefügt.", // REVIEW
       picual: "Picual ist ein großartiger Allrounder. Verwenden Sie sie, um geröstetes Gemüse zu vollenden, Hummus zu verfeinern, Getreide und Hülsenfrüchte zu würzen oder knuspriges Brot darin zu tunken. Ihr robustes Wesen hält stand, doch am besten roh genießen oder nach dem Kochen hinzufügen, um die Polyphenole zu bewahren.", // REVIEW
+      peranzana: "Peranzana is gentle enough to use every day. Drizzle it over salads, fish, pasta and fresh bread, or cook with it. Raw or added after cooking, it keeps the most polyphenols.", // TRANSLATE once the English is approved
       generic: "Verwenden Sie ATTIMO als Finishing-Öl, um Geschmack und Vorteile voll auszuschöpfen. Träufeln Sie es über Salate, gekochtes Gemüse, Pasta, Brot oder gegrilltes Fleisch. Am besten roh genießen oder nach dem Kochen hinzufügen, da starke Hitze die Polyphenole zerstören kann, die es so besonders machen.", // REVIEW
     },
     q: {
@@ -628,6 +631,11 @@ export const de: Dict = {
       title: "Picual | Sortenreines Olivenöl, reich an Polyphenolen, frühe Ernte", // REVIEW
       description: "Natives Olivenöl extra Picual aus Andalusien. Sortenrein, frühe Ernte, kalt gepresst. 389 mg/kg Polyphenole (IOC Method 1), im Labor getestet. 500ml.", // REVIEW
       productName: "Attimo Picual Natives Olivenöl extra 500ml",
+    },
+    peranzana: {
+      title: "Peranzana | Single-Variety, High-Polyphenol, Early Harvest Olive Oil", // TRANSLATE once the English is approved
+      description: "Peranzana extra virgin olive oil from Puglia, 2026/27 harvest: 598 mg/kg polyphenols on IOC Method 2. Organically certified, single-variety, early harvest, cold-pressed. Gentle and fruity. 500ml.", // TRANSLATE once the English is approved
+      productName: "Attimo Peranzana Extra Virgin Olive Oil 500ml",
     },
   },
 

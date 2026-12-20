@@ -427,18 +427,21 @@ export const en = {
       coratina: "ATTIMO Coratina is directly sourced from a small family grove in Puglia, Italy — the country's largest olive oil producing region, known for its centuries-old trees and exceptional quality.", // REVIEW
       nocellara: "ATTIMO Nocellara is directly sourced from a small family grove in the Belice Valley, Sicily — a region renowned for its mineral-rich soils and ideal Mediterranean growing conditions.", // REVIEW
       picual: "ATTIMO Picual is directly sourced from a small family grove in Jaén, Spain — the world's largest olive oil producing region, where Picual has been cultivated for centuries.", // REVIEW
+      peranzana: "ATTIMO Peranzana is directly sourced from a small family grove in Puglia, Italy. Peranzana is native to the north of the region, around Foggia and San Severo.",
       generic: "ATTIMO sources from small, family-owned groves in Mediterranean regions known for exceptional olive oil. Each bottle comes from a single grove and is never blended, so you can trace exactly where your oil was produced.", // REVIEW
     },
     flavour: {
       coratina: "Coratina is one of the most intensely flavoured olive varieties. Expect bold notes of fresh herbs, artichoke and black pepper, with an ultra-high polyphenol kick and a dry, lingering finish. It's the olive oil aficionados take by the spoon.", // REVIEW
       nocellara: "Nocellara produces a gentle, fruity oil with notes of fresh tomato, almond, and green apple. It's smooth and approachable with a mild peppery finish — perfect for those who prefer a softer flavour profile.", // REVIEW
       picual: "Picual delivers a robust, grassy oil with notes of fresh-cut herbs, fig leaf, and a clean peppery finish. It's a versatile all-rounder, packed with polyphenols and perfect for everyday use.", // REVIEW
+      peranzana: "Peranzana produces a light, fruity oil with notes of white fruit, crisp lettuce and toasted almond. The finish is soft and lightly peppery, so it suits people who prefer a milder olive oil.",
       generic: "That bitterness and peppery kick come from polyphenols; the compounds that make olive oil healthy. Most people are used to bland, over-processed oils. Real extra virgin should have character: it's intense, fresh, and complex.", // REVIEW
     },
     use: {
       coratina: "Coratina is best used as a finishing oil to get the most from its bold flavour and health benefits. Drizzle it over steak, grilled vegetables, hearty soups, bruschetta, or even ice cream. It's best enjoyed raw or added after cooking, as high heat can break down the polyphenols.", // REVIEW
       nocellara: "Nocellara is a versatile everyday oil. Drizzle it over salads, fish, pasta, and fresh bread. Its gentle character makes it great for lighter dishes where you want flavour without overpowering the food. Best enjoyed raw or added after cooking.", // REVIEW
       picual: "Picual is a brilliant all-rounder. Use it to finish roasted vegetables, drizzle over hummus, dress grains and legumes, or dip with crusty bread. Its robust character holds up well, but it's best enjoyed raw or added after cooking to preserve the polyphenols.", // REVIEW
+      peranzana: "Peranzana is gentle enough to use every day. Drizzle it over salads, fish, pasta and fresh bread, or cook with it. Raw or added after cooking, it keeps the most polyphenols.",
       generic: "Use ATTIMO as a finishing oil to get the most from its flavour and health benefits. Drizzle it over salads, cooked vegetables, pasta, bread, or grilled meats. It's best enjoyed raw or added after cooking, as high heat can break down the polyphenols that make it special.", // REVIEW
     },
     q: {
@@ -675,6 +678,11 @@ export const en = {
       title: "Picual | Single-Variety, High-Polyphenol, Early Harvest Olive Oil", // REVIEW
       description: "Picual extra virgin olive oil from Andalusia. Single-variety, early harvest, cold-pressed. 389 mg/kg polyphenols (IOC Method 1), lab-tested. 500ml.", // REVIEW
       productName: "Attimo Picual Extra Virgin Olive Oil 500ml",
+    },
+    peranzana: {
+      title: "Peranzana | Single-Variety, High-Polyphenol, Early Harvest Olive Oil",
+      description: "Peranzana extra virgin olive oil from Puglia, 2026/27 harvest: 598 mg/kg polyphenols on IOC Method 2. Organically certified, single-variety, early harvest, cold-pressed. Gentle and fruity. 500ml.",
+      productName: "Attimo Peranzana Extra Virgin Olive Oil 500ml",
     },
   },
 

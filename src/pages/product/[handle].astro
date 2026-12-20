@@ -11,17 +11,20 @@ import { buildPdpLab } from "@/lib/certificates/pdpLab";
 import { picual2627Lab } from "@/lib/certificates/picual2627Lab";
 import coratina2627Cutout from "@/assets/bottle-2627-coratina.webp?url";
 import picual2627Cutout from "@/assets/bottle-2627-picual.webp?url";
+import peranzana2627Cutout from "@/assets/bottle-2627-peranzana.webp?url";
 // The product page design (Dec 2026): lab figures from each oil's current
 // certificate, shown as the lab sheet, in the oil's colours, light and dark.
-// Coratina and Picual carry the 26/27 harvest (bottle, badge, lab figures);
-// Nocellara stays on 25/26 and does not return.
+// Coratina, Peranzana and Picual carry the 26/27 harvest (bottle, badge, lab
+// figures); Nocellara stays on 25/26 and does not return.
 const LAB_BY_OIL = {
   coratina: () => buildPdpLab("coratina-2627-hplc-2026-11"),
   nocellara: () => buildPdpLab("nocellara-2526-hplc-2025-11"),
+  peranzana: () => buildPdpLab("peranzana-2627-hplc-2026-12"),
   picual: () => picual2627Lab(),
 } as const;
 const SEASON_BY_OIL = {
   coratina: { cutout: coratina2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" },
+  peranzana: { cutout: peranzana2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" },
   picual: { cutout: picual2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" },
 } as const;
 
@@ -30,11 +33,12 @@ export function getStaticPaths() {
   return [
     { params: { handle: "coratina" } },
     { params: { handle: "nocellara" } },
+    { params: { handle: "peranzana" } },
     { params: { handle: "picual" } },
   ];
 }
 
-const { handle } = Astro.params as { handle: "coratina" | "nocellara" | "picual" };
+const { handle } = Astro.params as { handle: "coratina" | "nocellara" | "peranzana" | "picual" };
 const shopifyHandle = resolveShopifyHandle(handle);
 // This product's own Junip reviews: shown in the reviews band and marked up below.
 const reviews = await getProductReviews(shopifyHandle);
@@ -103,6 +107,15 @@ const META: Record<typeof handle, Meta> = {
     productName: "Attimo Nocellara Extra Virgin Olive Oil 500ml",
     sku: "ATTIMO-NOC-500",
     polyphenols: "400",
+  },
+  peranzana: {
+    title: "Peranzana | Single-Variety, High-Polyphenol, Early Harvest Olive Oil",
+    description:
+      `Peranzana extra virgin olive oil from Puglia, 2026/27 harvest: ${lab.headline}. Organically certified, single-variety, early harvest, cold-pressed. Gentle and fruity. 500ml, ${priceLabel}.`,
+    image: `https://attimo-oil.com${peranzana2627Cutout}`,
+    productName: "Attimo Peranzana Extra Virgin Olive Oil 500ml",
+    sku: "PER-500",
+    polyphenols: String(lab.polyphenolValue),
   },
   picual: {
     title: "Picual | Single-Variety, High-Polyphenol, Early Harvest Olive Oil",

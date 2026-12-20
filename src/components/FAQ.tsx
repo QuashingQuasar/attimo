@@ -18,13 +18,13 @@ export interface FaqItem {
   jsonText?: string;
 }
 
-type VarietyKey = "coratina" | "nocellara" | "picual";
+type VarietyKey = "coratina" | "nocellara" | "peranzana" | "picual";
 
 function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string, contactHref: string, locale: Locale): FaqItem[] {
   const shippingText = fillShipping(t.a.shippingText, locale);
   const h = (handle || "") as VarietyKey | "";
   const isVariety = (k: string): k is VarietyKey =>
-    k === "coratina" || k === "nocellara" || k === "picual";
+    k === "coratina" || k === "nocellara" || k === "peranzana" || k === "picual";
   const varietyName = h ? h.charAt(0).toUpperCase() + h.slice(1) : "";
 
   return [

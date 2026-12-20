@@ -151,10 +151,8 @@ export const Panels = ({ locale }: { locale: Locale }) => {
               transition: `flex-grow ${DUR} ${EASE}`,
             } as CSSProperties}
           >
-            {/* Oils with a 26/27 product page link to it; Peranzana has none yet. */}
-            {o.key !== "peranzana" && (
-              <a href={localizeHref(`/product/${o.key}`, locale)} className="absolute inset-0 z-10" aria-label={`ATTIMO ${o.name} 26/27`} />
-            )}
+            {/* Each oil links to its 26/27 product page. */}
+            <a href={localizeHref(`/product/${o.key}`, locale)} className="absolute inset-0 z-10" aria-label={`ATTIMO ${o.name} 26/27`} />
             <div
               className="flex flex-col sm:flex-row items-center sm:items-start justify-center md:justify-start md:w-max md:absolute md:left-1/2 md:top-1/2 md:[transform:var(--t)]"
               style={{ transformOrigin: "calc(var(--bw) / 2) 55%", transition: `transform ${DUR} ${EASE}`, willChange: "transform" }}

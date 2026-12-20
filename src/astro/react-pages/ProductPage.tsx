@@ -344,11 +344,12 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
     const nameMap: Record<string, string> = {
       nocellara: 'Nocellara del Belice',
       coratina: 'Coratina',
+      peranzana: 'Peranzana',
       picual: 'Picual',
     };
     const productName = nameMap[handle];
     if (!productName) return;
-    const slug = handle as "coratina" | "nocellara" | "picual";
+    const slug = handle as "coratina" | "nocellara" | "peranzana" | "picual";
     (window as any).fbq?.('track', 'ViewContent', {
       content_name: productName,
       content_ids: [handle],
@@ -383,7 +384,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
     };
   }, [handle]);
 
-  const productSlug = (handle ?? "coratina") as "coratina" | "nocellara" | "picual";
+  const productSlug = (handle ?? "coratina") as "coratina" | "nocellara" | "peranzana" | "picual";
   // 25/26 end-of-season sale (Shopify price set to match): the sale price is
   // the price; the regular one shows struck through.
   // A prototype oil that is not in the price list yet carries its own price.
@@ -411,6 +412,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
     const nameMap: Record<string, string> = {
       nocellara: 'Nocellara del Belice',
       coratina: 'Coratina',
+      peranzana: 'Peranzana',
       picual: 'Picual',
     };
     const pixelName = nameMap[handle || ''] || handle || '';
@@ -535,6 +537,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
   }> = {
     picual: newHarvestCopy("Picual"),
     coratina: newHarvestCopy("Coratina"),
+    peranzana: newHarvestCopy("Peranzana"),
   };
   const oosCopy = handle ? OOS_COPY[handle] : undefined;
 
@@ -892,8 +895,8 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                         <h3 className="font-bold mb-2" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(1.05rem, 1.3vw, 1.25rem)', color: accent }}>{t.pastSeasonHeading}</h3>
                         <p className="mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.875rem, 1.05vw, 1.063rem)', color: accent }}>{t.pastSeasonBody}</p>
                         <div className="flex flex-wrap gap-2">
-                          {(["coratina", "picual"] as const).map((h) => (
-                            <a key={h} href={localizeHref(`/product/${h}`, locale)} className="rounded-full px-4 py-2 font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', backgroundColor: accent, color: content.tileBackground }}>{h === "coratina" ? "Coratina 26/27" : "Picual 26/27"}</a>
+                          {(["coratina", "peranzana", "picual"] as const).map((h) => (
+                            <a key={h} href={localizeHref(`/product/${h}`, locale)} className="rounded-full px-4 py-2 font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', backgroundColor: accent, color: content.tileBackground }}>{`${h.charAt(0).toUpperCase()}${h.slice(1)} 26/27`}</a>
                           ))}
                         </div>
                       </div>

@@ -390,18 +390,21 @@ export const sv: Dict = {
       coratina: "ATTIMO Coratina kommer direkt från en liten familjelund i Puglia, Italien – landets största olivoljeproducerande region, känd för sina hundraåriga träd och exceptionella kvalitet.",
       nocellara: "ATTIMO Nocellara kommer direkt från en liten familjelund i Belice-dalen på Sicilien – en region känd för sin mineralrika jord och idealiska medelhavsförhållanden.",
       picual: "ATTIMO Picual kommer direkt från en liten familjelund i Jaén, Spanien – världens största olivoljeproducerande region, där Picual odlats i århundraden.",
+      peranzana: "ATTIMO Peranzana is directly sourced from a small family grove in Puglia, Italy. Peranzana is native to the north of the region, around Foggia and San Severo.", // TRANSLATE once the English is approved
       generic: "ATTIMO köper från små, familjeägda lundar i medelhavsregioner kända för exceptionell olivolja. Varje flaska kommer från en enda lund och blandas aldrig, så du kan spåra exakt var din olja producerats.",
     },
     flavour: {
       coratina: "Coratina är en av de mest intensivt smakrika olivsorterna. Förvänta dig kraftfulla toner av färska örter, kronärtskocka och svartpeppar, med en extremt hög polyfenolkick och en torr, långvarig eftersmak. Det är olivoljan kännare tar med sked.",
       nocellara: "Nocellara ger en mjuk, fruktig olja med toner av färsk tomat, mandel och grönt äpple. Den är len och lättillgänglig med en mild pepprig eftersmak – perfekt för dem som föredrar en mjukare smakprofil.",
       picual: "Picual bjuder på en robust, gräsig olja med toner av nyklippta örter, fikonblad och en ren pepprig eftersmak. En mångsidig allroundolja, fullproppad med polyfenoler och perfekt för vardagsbruk.",
+      peranzana: "Peranzana produces a light, fruity oil with notes of white fruit, crisp lettuce and toasted almond. The finish is soft and lightly peppery, so it suits people who prefer a milder olive oil.", // TRANSLATE once the English is approved
       generic: "Den där beskan och pepprigheten kommer från polyfenoler – ämnena som gör olivolja nyttig. De flesta är vana vid smaklösa, överbearbetade oljor. Riktig extra jungfru ska ha karaktär: intensiv, färsk och komplex.",
     },
     use: {
       coratina: "Coratina används bäst som finisholja för att få ut mest av dess kraftfulla smak och hälsofördelar. Ringla den över biff, grillade grönsaker, matiga soppor, bruschetta eller till och med glass. Den njuts bäst rå eller tillsatt efter tillagning, eftersom hög värme kan bryta ner polyfenolerna.",
       nocellara: "Nocellara är en mångsidig vardagsolja. Ringla den över sallader, fisk, pasta och färskt bröd. Dess milda karaktär gör den utmärkt för lättare rätter där du vill ha smak utan att överrösta maten. Njuts bäst rå eller tillsatt efter tillagning.",
       picual: "Picual är en lysande allroundolja. Använd den för att avsluta rostade grönsaker, ringla över hummus, dressa spannmål och baljväxter eller doppa med rustikt bröd. Dess robusta karaktär håller väl, men den njuts bäst rå eller tillsatt efter tillagning för att bevara polyfenolerna.",
+      peranzana: "Peranzana is gentle enough to use every day. Drizzle it over salads, fish, pasta and fresh bread, or cook with it. Raw or added after cooking, it keeps the most polyphenols.", // TRANSLATE once the English is approved
       generic: "Använd ATTIMO som finisholja för att få ut mest av smak och hälsofördelar. Ringla den över sallader, tillagade grönsaker, pasta, bröd eller grillat kött. Den njuts bäst rå eller tillsatt efter tillagning, eftersom hög värme kan bryta ner polyfenolerna som gör den speciell.",
     },
     q: {
@@ -616,6 +619,11 @@ export const sv: Dict = {
       title: "Picual | Sortren, polyfenolrik extra jungfruolja från tidig skörd",
       description: "Picual extra jungfruolja från Andalusien. Sortren, tidig skörd, kallpressad. 389 mg/kg polyfenoler (IOC Method 1), labbtestad. 500ml.",
       productName: "Attimo Picual Extra Virgin Olive Oil 500ml",
+    },
+    peranzana: {
+      title: "Peranzana | Single-Variety, High-Polyphenol, Early Harvest Olive Oil", // TRANSLATE once the English is approved
+      description: "Peranzana extra virgin olive oil from Puglia, 2026/27 harvest: 598 mg/kg polyphenols on IOC Method 2. Organically certified, single-variety, early harvest, cold-pressed. Gentle and fruity. 500ml.", // TRANSLATE once the English is approved
+      productName: "Attimo Peranzana Extra Virgin Olive Oil 500ml",
     },
   },
 

@@ -403,26 +403,27 @@ export const productContentMap: Record<string, ProductContent> = {
   },
 };
 
-// PROTOTYPE (season-2 look, Nov 2026): Peranzana, 26/27 harvest. Not in
-// Shopify yet; rendered only by the /prototype Peranzana pages. Placeholder copy,
-// lab values pending. Colours and price: src/lib/oilColours.ts.
-productContentMap["peranzana"] = {
+// Peranzana, 26/27 harvest (replaces Nocellara). Lab figures come from the
+// certificate peranzana-2627-hplc-2026-12 through the route's `lab` prop; the
+// "—" tiles below are never shown. Keyed by the Shopify handle like the other
+// oils; the "peranzana" key serves the /prototype pages.
+productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
   heroTitle: "PERANZANA D'ITALIA",
   heroSubtitle: "Organic Specialty Extra Virgin Olive Oil",
   benefits: [
-    "100% Peranzana olives harvested early and pressed within hours",
+    "100% Peranzana olives harvested early and cold-pressed within hours",
     "Third-party lab tested for quality and purity",
-    "From the same family producer in Puglia as our Coratina",
+    "Directly sourced from a small family grove in Puglia, Italy",
   ],
   benefitTooltip:
     "Polyphenols are natural compounds in olive oil that provide the health benefits you've heard about: anti-inflammatory properties, heart health support and antioxidant protection.",
-  labReportUrl: "/certificates",
-  sourceLine: "From the same family producer in Puglia as our Coratina",
+  labReportUrl: "/certificates/peranzana-2627-hplc-2026-12",
+  sourceLine: "Directly sourced from a small family grove in Puglia, Italy",
   labelDisclosure: "",
   labTiles: [
     { key: "polyphenols", label: "BIOACTIVE POLYPHENOLS", value: "—", unit: "mg/kg", avg: "avg. ~180mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
     { key: "oleocanthal", label: "OLEOCANTHAL", value: "—", unit: "mg/kg", avg: "avg. 10-30mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
-    { key: "oleacin", label: "OLEACIN", value: "—", unit: "mg/kg", avg: "avg. 10-30mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
+    { key: "oleacin", label: "OLEACEIN", value: "—", unit: "mg/kg", avg: "avg. 10-30mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
     { key: "acidity", label: "ACIDITY", value: "—", unit: "%", avg: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
   ],
   tabs: {
@@ -440,8 +441,8 @@ productContentMap["peranzana"] = {
       { label: "BITTER", rating: 2 },
     ],
     harvest:
-      "The olives are picked early in October, while still green, and pressed within hours. Green olives give less oil and more polyphenols.",
-    uses: "Gentle enough for every day: drizzle over salads, fish and vegetables, or cook with it.",
+      "The olives are picked early in October when they're young, green and packed with polyphenols that boost flavour and health benefits. Cold-extracted within hours of harvest to preserve the oil's distinctive character.",
+    uses: "Gentle enough to use every day: drizzle over salads, fish and vegetables, or cook with it.",
   },
   originStory: {
     headline:
@@ -454,11 +455,11 @@ productContentMap["peranzana"] = {
       { label: "STORE", value: "away from light and heat" },
     ],
     features: [
-      { title: "Gentle & Fruity", description: "Notes of white fruit, crisp lettuce and toasted almond, with a soft, peppery finish.", icon: "/icons/mortar.svg" },
+      { title: "Gentle & Fruity", description: "White fruit, crisp lettuce and toasted almond, with a soft peppery finish.", icon: "/icons/mortar.svg" },
       { title: "Early Harvest", description: "Harvested early when the olives are highest in polyphenols that boost flavour and health benefits.", icon: "/icons/basket-2.svg" },
-      { title: "100% Peranzana", description: "An olive variety native to the north of Puglia, around Foggia.", icon: "/icons/branch-2.svg" },
+      { title: "100% Peranzana", description: "An olive variety native to the north of Puglia, around Foggia and San Severo.", icon: "/icons/branch-2.svg" },
       { title: "Cold Pressed", description: "Pressed within hours of harvest at low temperatures to preserve every drop of flavour and nutrition.", icon: "/icons/olive.svg" },
-      { title: "Organic", description: "Grown organically, by the same family producer as our Coratina.", icon: "/icons/bread-2.svg" },
+      { title: "Certified Organic", description: "Grown and pressed under EU organic rules. The lab's pesticide screen found no residue above its detection limit.", icon: "/icons/bread-2.svg" },
     ],
   },
   labTrust: {
@@ -468,24 +469,25 @@ productContentMap["peranzana"] = {
     values: [
       { label: "Polyphenols", value: "—", unit: "mg/kg", standard: "avg. ~180 mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
       { label: "Oleocanthal", value: "—", unit: "mg/kg", standard: "avg. <10 mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
-      { label: "Oleacin", value: "—", unit: "mg/kg", standard: "avg. <40 mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
+      { label: "Oleacein", value: "—", unit: "mg/kg", standard: "avg. <40 mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
       { label: "Acidity", value: "—", unit: "%", standard: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
     ],
   },
-  polyphenolValue: 0,
+  polyphenolValue: 598,
   polyphenolLabel: "Peranzana",
-  buttonColor: "#CDDB2D",
+  buttonColor: "#EDC28F",
   tileBackground: "#5C2C3C",
   tileAccent: "#DACAC0",
   originRegion: {
     heading: "From grove to bottle",
-    body: "ATTIMO Peranzana comes from the same family producer in Puglia as our Coratina.\n\nPeranzana is native to the north of the region, around Foggia. It is the producer's second-best seller after Coratina.",
+    body: "ATTIMO Peranzana is directly sourced from a small family grove in Puglia, Italy.\n\nPeranzana is native to the north of the region, the plain around Foggia and San Severo.",
     markerLon: 15.55,
     markerLat: 41.6,
     markerLabel: "Puglia",
     markerStyle: "pill-only" as const,
   },
 };
+productContentMap["peranzana"] = productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"];
 
 
 // Map URL slugs to Shopify handles (when they differ)
@@ -493,6 +495,7 @@ export const handleToShopifyHandle: Record<string, string> = {
   nocellara: "nocellara",
   coratina: "attimo-extra-virgin-olive-oil-coratina-500ml",
   picual: "attimo-extra-virgin-olive-oil-picual-500ml",
+  peranzana: "attimo-extra-virgin-olive-oil-peranzana-500ml",
 };
 
 export function resolveShopifyHandle(urlHandle: string | undefined): string {
@@ -502,16 +505,16 @@ export function resolveShopifyHandle(urlHandle: string | undefined): string {
 
 // Inverse: given a Shopify handle, return the URL slug we use as the key into
 // locale.prices[]. Returns null when no product matches (defensive).
-const SHOPIFY_HANDLE_TO_URL_SLUG: Record<string, "coratina" | "nocellara" | "picual"> =
+const SHOPIFY_HANDLE_TO_URL_SLUG: Record<string, "coratina" | "nocellara" | "picual" | "peranzana"> =
   Object.fromEntries(
     Object.entries(handleToShopifyHandle).map(
-      ([url, shop]) => [shop, url as "coratina" | "nocellara" | "picual"]
+      ([url, shop]) => [shop, url as "coratina" | "nocellara" | "picual" | "peranzana"]
     )
   );
 
 export function urlSlugForShopifyHandle(
   shopifyHandle: string | undefined
-): "coratina" | "nocellara" | "picual" | null {
+): "coratina" | "nocellara" | "picual" | "peranzana" | null {
   if (!shopifyHandle) return null;
   return SHOPIFY_HANDLE_TO_URL_SLUG[shopifyHandle] ?? null;
 }

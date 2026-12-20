@@ -90,6 +90,7 @@ export const GET: APIRoute = async () => {
     link("Coratina", "/product/coratina"),
     link("Coratina 3L", "/product/coratina-3l"),
     link("Nocellara", "/product/nocellara"),
+    link("Peranzana", "/product/peranzana"),
     link("Picual", "/product/picual"),
     link("New harvest", "/new-harvest"),
     "",

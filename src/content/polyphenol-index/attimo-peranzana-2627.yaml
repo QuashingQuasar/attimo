@@ -20,8 +20,7 @@ report:
   status: viewable
   url: /certificates/peranzana-2627-hplc-2026-12
   label: Chemiservice report 2635847
-# No Peranzana product page yet: /new-harvest until launch.
-source_url: https://attimo-oil.com/new-harvest
+source_url: https://attimo-oil.com/product/peranzana
 image: null
 price: "€25 / 500ml"
 price_amount: 25

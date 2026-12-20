@@ -44,7 +44,7 @@ export interface ProductLook extends OilColours {
 export const PRODUCT_LOOKS: Record<string, ProductLook> = {
   // Dark green label, bright green print.
   coratina: { ...OIL_COLOURS.coratina, accent: "#B3E58C", cutout: coratinaCutout },
-  // Plum label, peach print. Prototype pages only (not in Shopify, no /product route).
+  // Plum label, peach print. 26/27 from launch: the route passes the same bottle and badge.
   peranzana: { ...OIL_COLOURS.peranzana, accent: "#EDC28F", cutout: peranzanaCutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" },
   // Bright green label, dark green print: the accent is the label itself.
   picual: { ...OIL_COLOURS.picual, accent: "#8CC45C", cutout: picualCutout },

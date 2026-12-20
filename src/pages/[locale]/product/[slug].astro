@@ -9,11 +9,10 @@ import { LOCALES, currentPrice, shopifyContextForLocale, type Locale } from "@/l
 import { getDict } from "@/lib/i18n/dictionaries";
 import { offerShippingDetails } from "@/lib/shippingZones";
 
-type Handle = "coratina" | "nocellara" | "picual";
-const PRODUCTS: Handle[] = ["coratina", "nocellara", "picual"];
+type Handle = "coratina" | "nocellara" | "peranzana" | "picual";
 
 export function getStaticPaths() {
-  const products: Handle[] = ["coratina", "nocellara", "picual"];
+  const products: Handle[] = ["coratina", "nocellara", "peranzana", "picual"];
   const paths: Array<{ params: { locale: string; slug: Handle }; props: { locale: Locale; handle: Handle } }> = [];
   for (const locale of LOCALES.filter((l) => l.slug !== "")) {
     for (const slug of products) {
@@ -77,6 +76,15 @@ const META: Record<Handle, Meta> = {
     sku: "ATTIMO-NOC-500",
     polyphenols: "400",
   },
+  peranzana: {
+    title: "Peranzana | Single-Variety, High-Polyphenol, Early Harvest Olive Oil",
+    description:
+      "Peranzana extra virgin olive oil from Puglia, 2026/27 harvest: 598 mg/kg polyphenols on IOC Method 2. Organically certified, single-variety, early harvest, cold-pressed. 500ml.",
+    image: `https://attimo-oil.com${peranzana2627Cutout}`,
+    productName: "Attimo Peranzana Extra Virgin Olive Oil 500ml",
+    sku: "PER-500",
+    polyphenols: "598",
+  },
   picual: {
     title: "Picual | Single-Variety, High-Polyphenol, Early Harvest Olive Oil",
     description:
@@ -136,18 +144,21 @@ const productJsonLd = {
 };
 // The product page design (Dec 2026): the lab sheet with this page's own
 // lab values; the certificate gives the lab and the month.
-// Coratina and Picual carry the 26/27 harvest; Nocellara stays on 25/26.
+// Coratina, Peranzana and Picual carry the 26/27 harvest; Nocellara stays on 25/26.
 import { buildPdpLab } from "@/lib/certificates/pdpLab";
 import { picual2627Lab } from "@/lib/certificates/picual2627Lab";
 import coratina2627Cutout from "@/assets/bottle-2627-coratina.webp?url";
 import picual2627Cutout from "@/assets/bottle-2627-picual.webp?url";
+import peranzana2627Cutout from "@/assets/bottle-2627-peranzana.webp?url";
 const LAB_BY_OIL = {
   coratina: () => buildPdpLab("coratina-2627-hplc-2026-11"),
   nocellara: () => buildPdpLab("nocellara-2526-hplc-2025-11"),
+  peranzana: () => buildPdpLab("peranzana-2627-hplc-2026-12"),
   picual: () => picual2627Lab(),
 } as const;
 const SEASON_BY_OIL: Partial<Record<Handle, { cutout: string; harvestBadge: string; harvestDate: string }>> = {
   coratina: { cutout: coratina2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" },
+  peranzana: { cutout: peranzana2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" },
   picual: { cutout: picual2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" },
 };
 const lab = await LAB_BY_OIL[handle as keyof typeof LAB_BY_OIL]();

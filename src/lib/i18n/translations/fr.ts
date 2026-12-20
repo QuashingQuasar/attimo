@@ -393,18 +393,21 @@ export const fr: Dict = {
       coratina: "L'ATTIMO Coratina provient directement d'un petit verger familial des Pouilles, en Italie — la plus grande région productrice d'huile d'olive du pays, réputée pour ses arbres centenaires et sa qualité exceptionnelle.", // REVIEW
       nocellara: "L'ATTIMO Nocellara provient directement d'un petit verger familial de la vallée du Belice, en Sicile — une région renommée pour ses sols riches en minéraux et ses conditions de culture méditerranéennes idéales.", // REVIEW
       picual: "L'ATTIMO Picual provient directement d'un petit verger familial de Jaén, en Espagne — la plus grande région productrice d'huile d'olive au monde, où le Picual est cultivé depuis des siècles.", // REVIEW
+      peranzana: "ATTIMO Peranzana is directly sourced from a small family grove in Puglia, Italy. Peranzana is native to the north of the region, around Foggia and San Severo.", // TRANSLATE once the English is approved
       generic: "ATTIMO s'approvisionne auprès de petits vergers familiaux de régions méditerranéennes réputées pour leur huile d'olive exceptionnelle. Chaque bouteille provient d'un seul verger et n'est jamais assemblée, vous pouvez donc retracer exactement où votre huile a été produite.", // REVIEW
     },
     flavour: {
       coratina: "La Coratina est l'une des variétés d'olive au goût le plus intense. Attendez-vous à des notes franches d'herbes fraîches, d'artichaut et de poivre noir, avec une puissance de polyphénols ultra-élevée et une finale sèche et persistante. C'est l'huile d'olive que les amateurs prennent à la cuillère.", // REVIEW
       nocellara: "La Nocellara produit une huile douce et fruitée aux notes de tomate fraîche, d'amande et de pomme verte. Souple et accessible, avec une finale légèrement poivrée — parfaite pour ceux qui préfèrent un profil plus doux.", // REVIEW
       picual: "Le Picual offre une huile robuste et herbacée aux notes d'herbes fraîchement coupées, de feuille de figuier et une finale poivrée nette. Polyvalent par excellence, riche en polyphénols et parfait pour un usage quotidien.", // REVIEW
+      peranzana: "Peranzana produces a light, fruity oil with notes of white fruit, crisp lettuce and toasted almond. The finish is soft and lightly peppery, so it suits people who prefer a milder olive oil.", // TRANSLATE once the English is approved
       generic: "Cette amertume et ce piquant poivré proviennent des polyphénols, les composés qui rendent l'huile d'olive saine. La plupart des gens sont habitués à des huiles fades et trop transformées. Une vraie extra vierge doit avoir du caractère : elle est intense, fraîche et complexe.", // REVIEW
     },
     use: {
       coratina: "La Coratina s'utilise de préférence comme huile de finition pour profiter pleinement de son goût puissant et de ses bienfaits. Versez-la sur une entrecôte, des légumes grillés, des soupes consistantes, une bruschetta, ou même une glace. Elle se savoure de préférence crue ou ajoutée après cuisson, car une forte chaleur peut détruire les polyphénols.", // REVIEW
       nocellara: "La Nocellara est une huile polyvalente du quotidien. Versez-la sur des salades, du poisson, des pâtes et du pain frais. Son caractère doux la rend idéale pour les plats légers où l'on veut de la saveur sans masquer les aliments. À savourer de préférence crue ou ajoutée après cuisson.", // REVIEW
       picual: "Le Picual est un formidable polyvalent. Utilisez-le pour finir des légumes rôtis, napper du houmous, assaisonner céréales et légumineuses, ou tremper du pain croustillant. Son caractère robuste tient bien, mais il se savoure de préférence cru ou ajouté après cuisson pour préserver les polyphénols.", // REVIEW
+      peranzana: "Peranzana is gentle enough to use every day. Drizzle it over salads, fish, pasta and fresh bread, or cook with it. Raw or added after cooking, it keeps the most polyphenols.", // TRANSLATE once the English is approved
       generic: "Utilisez ATTIMO comme huile de finition pour profiter au maximum de sa saveur et de ses bienfaits. Versez-la sur des salades, des légumes cuits, des pâtes, du pain ou des viandes grillées. Elle se savoure de préférence crue ou ajoutée après cuisson, car une forte chaleur peut détruire les polyphénols qui font sa singularité.", // REVIEW
     },
     q: {
@@ -619,6 +622,11 @@ export const fr: Dict = {
       title: "Picual | Huile d'olive monovariétale, riche en polyphénols, récolte précoce", // REVIEW
       description: "Huile d'olive vierge extra Picual d'Andalousie. Monovariétale, récolte précoce, pressée à froid. 389 mg/kg de polyphénols (IOC Method 1), testée en laboratoire. 500ml.", // REVIEW
       productName: "Huile d'olive vierge extra Attimo Picual 500ml",
+    },
+    peranzana: {
+      title: "Peranzana | Single-Variety, High-Polyphenol, Early Harvest Olive Oil", // TRANSLATE once the English is approved
+      description: "Peranzana extra virgin olive oil from Puglia, 2026/27 harvest: 598 mg/kg polyphenols on IOC Method 2. Organically certified, single-variety, early harvest, cold-pressed. Gentle and fruity. 500ml.", // TRANSLATE once the English is approved
+      productName: "Attimo Peranzana Extra Virgin Olive Oil 500ml",
     },
   },
 

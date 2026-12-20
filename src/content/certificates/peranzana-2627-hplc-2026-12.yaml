@@ -3,8 +3,7 @@
 # nothing estimated. Chemistry on page 1, health-claim note on page 21.
 id: peranzana-2627-hplc-2026-12
 oil: peranzana
-# No Peranzana product page yet: the buy link goes to /new-harvest until launch.
-product_url: /new-harvest
+product_url: /product/peranzana
 cultivar: Peranzana
 origin: Puglia, Italy
 organic: true

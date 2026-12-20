@@ -29,8 +29,8 @@ export type Locale = {
     coratina: number;
     nocellara: number;
     picual: number;
-    // Peranzana (26/27, replaces Nocellara). Optional until every page reads it.
-    peranzana?: number;
+    // Peranzana (26/27, replaces Nocellara).
+    peranzana: number;
     // End-of-season sale price for Nocellara (25/26 harvest sell-down). When
     // set, the homepage card and PDP show it with the regular price struck
     // through. FRONT-END ONLY until the Shopify price is changed to match.
@@ -39,6 +39,7 @@ export type Locale = {
     // mechanism as nocellaraSale; Shopify carries the same price + compare-at.
     coratinaSale?: number;
     picualSale?: number;
+    peranzanaSale?: number;
     // 3L bag-in-box (separate Shopify product referenced from the Coratina
     // PDP). Optional so nothing outside the Coratina page depends on it;
     // populated for every locale below. EUR markets share €95; DK/SE mirror
@@ -400,12 +401,12 @@ export function getHreflangs(unprefixedPath: string): HreflangEntry[] {
 
 // Sale price per oil where one is set (25/26 end-of-season sell-down, Oct
 // 2026; Shopify carries the same price), otherwise undefined.
-export function salePrice(locale: Locale, slug: "coratina" | "nocellara" | "picual"): number | undefined {
+export function salePrice(locale: Locale, slug: "coratina" | "nocellara" | "picual" | "peranzana"): number | undefined {
   return locale.prices[`${slug}Sale` as const];
 }
 
 // Current selling price per oil: the sale price where one is set, otherwise
 // the regular price. Use this anywhere a price is shown or sent to the cart.
-export function currentPrice(locale: Locale, slug: "coratina" | "nocellara" | "picual"): number {
+export function currentPrice(locale: Locale, slug: "coratina" | "nocellara" | "picual" | "peranzana"): number {
   return salePrice(locale, slug) ?? locale.prices[slug];
 }
