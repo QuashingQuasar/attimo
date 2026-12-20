@@ -2,7 +2,6 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { Link } from "@/lib/router-stub";
 import coratinaImage from "@/assets/bottle-coratina.webp?url";
 import picualImage from "@/assets/bottle-picual.webp?url";
-import nocellaraImage from "@/assets/bottle-nocellara.webp?url";
 import { DEFAULT_LOCALE, localizeHref, salePrice, shopifyContextForLocale, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
@@ -30,16 +29,6 @@ const oilDefs = [
     handle: "picual" as const,
     image: picualImage,
     tagline: "All-round goodness",
-  },
-  {
-    name: "Nocellara",
-    nameDetail: "d'Italia",
-    flavor: "Gentle & Fruity",
-    origin: "Sicily, Italy",
-    flag: "🇮🇹",
-    handle: "nocellara" as const,
-    image: nocellaraImage,
-    tagline: "Loved by everyone",
   },
 ];
 
@@ -150,6 +139,8 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_
         <div
           style={{ "--swipe-bleed": "1.15rem", "--swipe-gap": "1.5rem", "--swipe-card": "78%" } as React.CSSProperties}
           className={`swipe-row-md grid grid-cols-1 gap-16 lg:gap-10 mx-auto ${
+          otherOils.length === 1 ?
+          "lg:grid-cols-1 max-w-[460px]" :
           otherOils.length === 2 ?
           "lg:grid-cols-2 max-w-[950px]" :
           "lg:grid-cols-3"}`

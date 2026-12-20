@@ -5,7 +5,6 @@ import navbarLogo from "@/assets/navbar-logo-latest.svg?url";
 import emblemLogo from "@/assets/attimo-nav-logo.svg?url";
 import coratinaImage from "@/assets/bottle-coratina.webp?url";
 import picualImage from "@/assets/bottle-picual.webp?url";
-import nocellaraImage from "@/assets/bottle-nocellara.webp?url";
 import { CartDrawer } from "./CartDrawer";
 import { CurrencySelector } from "./CurrencySelector";
 import { DEFAULT_LOCALE, localizeHref, type Locale } from "@/lib/i18n/config";
@@ -19,7 +18,6 @@ import { DUO_CONFIG } from "@/lib/duoBundle";
 const shopProducts = [
   { name: "Coratina d'Italia", handle: "coratina" as const, image: coratinaImage },
   { name: "Picual de España", handle: "picual" as const, image: picualImage },
-  { name: "Nocellara d'Italia", handle: "nocellara" as const, image: nocellaraImage },
 ];
 
 // Bundles shown under the three singles in the Shop dropdown. Images are the

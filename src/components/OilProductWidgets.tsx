@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 import { Link } from "@/lib/router-stub";
 import coratinaImage from "@/assets/bottle-coratina.webp?url";
 import picualImage from "@/assets/bottle-picual.webp?url";
-import nocellaraImage from "@/assets/bottle-nocellara.webp?url";
 import { DEFAULT_LOCALE, localizeHref, salePrice, shopifyContextForLocale, type Locale } from "@/lib/i18n/config";
 import { OilCardCta, SOLD_OUT_IMAGE_STYLE, addBottleFromCard } from "@/components/OilCardCta";
 import { getDict } from "@/lib/i18n/dictionaries";
@@ -13,6 +12,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import type { ShopifyProduct } from "@/lib/shopify";
 
+// Nocellara 25/26 is sold out and does not return (Dec 2026): off the cards.
 const oilDefs = [
   {
     name: "Coratina",
@@ -33,16 +33,6 @@ const oilDefs = [
     handle: "picual" as const,
     image: picualImage,
     tagline: "All-round goodness",
-  },
-  {
-    name: "Nocellara",
-    nameDetail: "d'Italia",
-    flavor: "Gentle & Fruity",
-    origin: "Sicily, Italy",
-    flag: "🇮🇹",
-    handle: "nocellara" as const,
-    image: nocellaraImage,
-    tagline: "Effortlessly likeable",
   },
 ];
 
@@ -239,7 +229,7 @@ export const OilProductWidgets = ({
         </div>
 
         {/* The section pads 1rem outside a .79 zoom, so the bleed is 1rem / .79. */}
-        <div className={`grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-8 lg:gap-10${mobileCarousel ? " swipe-row-md" : ""}`} style={mobileCarousel ? ({ "--swipe-bleed": "1.27rem", "--swipe-gap": "1.5rem", "--swipe-card": "80%" } as React.CSSProperties) : undefined}>
+        <div className={`grid grid-cols-1 ${oils.length === 2 ? "md:grid-cols-2 max-w-[930px] mx-auto" : "md:grid-cols-3"} gap-16 md:gap-8 lg:gap-10${mobileCarousel ? " swipe-row-md" : ""}`} style={mobileCarousel ? ({ "--swipe-bleed": "1.27rem", "--swipe-gap": "1.5rem", "--swipe-card": "80%" } as React.CSSProperties) : undefined}>
           {oils.map((oil) =>
           <Link
             key={oil.handle}

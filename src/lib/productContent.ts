@@ -403,27 +403,28 @@ export const productContentMap: Record<string, ProductContent> = {
   },
 };
 
-// Peranzana, 26/27 harvest (replaces Nocellara). Lab figures come from the
-// certificate peranzana-2627-hplc-2026-12 through the route's `lab` prop; the
-// "—" tiles below are never shown. Keyed by the Shopify handle like the other
-// oils; the "peranzana" key serves the /prototype pages.
+// Peranzana, 26/27 harvest (replaces Nocellara). Copy as reviewed on the
+// v5/v6 prototype, with Gilles's 7 Dec tweak (307d6c0c). Lab figures come
+// from the certificate peranzana-2627-hplc-2026-12 through the route's `lab`
+// prop, which replaces the "—" tiles and values below. Keyed by the Shopify
+// handle like the other oils; the "peranzana" key serves the /prototype pages.
 productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
   heroTitle: "PERANZANA D'ITALIA",
   heroSubtitle: "Organic Specialty Extra Virgin Olive Oil",
   benefits: [
-    "100% Peranzana olives harvested early and cold-pressed within hours",
+    "100% Peranzana olives harvested early and pressed within hours",
     "Third-party lab tested for quality and purity",
-    "Directly sourced from a small family grove in Puglia, Italy",
+    "From the same family producer in Puglia as our Coratina",
   ],
   benefitTooltip:
     "Polyphenols are natural compounds in olive oil that provide the health benefits you've heard about: anti-inflammatory properties, heart health support and antioxidant protection.",
-  labReportUrl: "/certificates/peranzana-2627-hplc-2026-12",
-  sourceLine: "Directly sourced from a small family grove in Puglia, Italy",
+  labReportUrl: "/certificates",
+  sourceLine: "From the same family producer in Puglia as our Coratina",
   labelDisclosure: "",
   labTiles: [
     { key: "polyphenols", label: "BIOACTIVE POLYPHENOLS", value: "—", unit: "mg/kg", avg: "avg. ~180mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
     { key: "oleocanthal", label: "OLEOCANTHAL", value: "—", unit: "mg/kg", avg: "avg. 10-30mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
-    { key: "oleacin", label: "OLEACEIN", value: "—", unit: "mg/kg", avg: "avg. 10-30mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
+    { key: "oleacin", label: "OLEACIN", value: "—", unit: "mg/kg", avg: "avg. 10-30mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
     { key: "acidity", label: "ACIDITY", value: "—", unit: "%", avg: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
   ],
   tabs: {
@@ -441,8 +442,8 @@ productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       { label: "BITTER", rating: 2 },
     ],
     harvest:
-      "The olives are picked early in October when they're young, green and packed with polyphenols that boost flavour and health benefits. Cold-extracted within hours of harvest to preserve the oil's distinctive character.",
-    uses: "Gentle enough to use every day: drizzle over salads, fish and vegetables, or cook with it.",
+      "The olives are picked early in October, while still green, and pressed within hours. Green olives give less oil and more polyphenols.",
+    uses: "Gentle enough for every day: drizzle over salads, fish and vegetables, or cook with it.",
   },
   originStory: {
     headline:
@@ -455,11 +456,11 @@ productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       { label: "STORE", value: "away from light and heat" },
     ],
     features: [
-      { title: "Gentle & Fruity", description: "White fruit, crisp lettuce and toasted almond, with a soft peppery finish.", icon: "/icons/mortar.svg" },
+      { title: "Gentle & Fruity", description: "Notes of white fruit, crisp lettuce and toasted almond, with a soft, peppery finish.", icon: "/icons/mortar.svg" },
       { title: "Early Harvest", description: "Harvested early when the olives are highest in polyphenols that boost flavour and health benefits.", icon: "/icons/basket-2.svg" },
-      { title: "100% Peranzana", description: "An olive variety native to the north of Puglia, around Foggia and San Severo.", icon: "/icons/branch-2.svg" },
+      { title: "100% Peranzana", description: "An olive variety native to the north of Puglia, around Foggia.", icon: "/icons/branch-2.svg" },
       { title: "Cold Pressed", description: "Pressed within hours of harvest at low temperatures to preserve every drop of flavour and nutrition.", icon: "/icons/olive.svg" },
-      { title: "Certified Organic", description: "Grown and pressed under EU organic rules. The lab's pesticide screen found no residue above its detection limit.", icon: "/icons/bread-2.svg" },
+      { title: "Organic", description: "Grown organically, by the same family producer as our Coratina.", icon: "/icons/bread-2.svg" },
     ],
   },
   labTrust: {
@@ -469,18 +470,18 @@ productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
     values: [
       { label: "Polyphenols", value: "—", unit: "mg/kg", standard: "avg. ~180 mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
       { label: "Oleocanthal", value: "—", unit: "mg/kg", standard: "avg. <10 mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
-      { label: "Oleacein", value: "—", unit: "mg/kg", standard: "avg. <40 mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
+      { label: "Oleacin", value: "—", unit: "mg/kg", standard: "avg. <40 mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
       { label: "Acidity", value: "—", unit: "%", standard: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
     ],
   },
-  polyphenolValue: 598,
+  polyphenolValue: 0,
   polyphenolLabel: "Peranzana",
-  buttonColor: "#EDC28F",
+  buttonColor: "#CDDB2D",
   tileBackground: "#5C2C3C",
   tileAccent: "#DACAC0",
   originRegion: {
     heading: "From grove to bottle",
-    body: "ATTIMO Peranzana is directly sourced from a small family grove in Puglia, Italy.\n\nPeranzana is native to the north of the region, the plain around Foggia and San Severo.",
+    body: "ATTIMO Peranzana comes from the same family producer in Puglia as our Coratina.\n\nPeranzana is native to the north of the region, around Foggia. It is the producer's second-best seller after Coratina.",
     markerLon: 15.55,
     markerLat: 41.6,
     markerLabel: "Puglia",

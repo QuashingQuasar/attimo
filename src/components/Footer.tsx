@@ -74,7 +74,6 @@ export const Footer = ({ locale = DEFAULT_LOCALE }: FooterProps = {}) => {
     { label: "Coratina", href: localizeHref("/product/coratina", locale) },
     { label: "Peranzana", href: localizeHref("/product/peranzana", locale) },
     { label: "Picual", href: localizeHref("/product/picual", locale) },
-    { label: "Nocellara", href: localizeHref("/product/nocellara", locale) },
     ...hubLinks,
     { label: t.nav.merch, href: "/merch" },
   ];
