@@ -401,7 +401,7 @@ export const OilProductWidgets = ({
                       {polyphenols[oil.handle]} mg/kg
                     </span>
                     <span className="block" style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(0.8rem, 0.95vw, 0.95rem)", letterSpacing: "0.1em", opacity: 0.65 }}>
-                      POLYPHENOLS
+                      {({ de: "POLYPHENOLE", fr: "POLYPHÉNOLS", sv: "POLYFENOLER", da: "POLYFENOLER", nl: "POLYFENOLEN", pl: "POLIFENOLE", cs: "POLYFENOLY" } as Record<string, string>)[locale.lang] ?? "POLYPHENOLS"}
                     </span>
                   </p>
                 )}
