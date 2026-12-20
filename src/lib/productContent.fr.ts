@@ -318,3 +318,180 @@ export const productContentFrMap: Record<string, ProductContent> = {
     },
   },
 };
+
+// Peranzana 26/27: translated from the approved English (20 Dec 2026). // REVIEW
+productContentFrMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
+  "heroTitle": "PERANZANA D'ITALIA",
+  "heroSubtitle": "Huile d'olive vierge extra de spécialité bio",
+  "benefits": [
+    "100% olives Peranzana récoltées précocement et pressées en quelques heures",
+    "Testée en laboratoire indépendant pour sa qualité et sa pureté",
+    "Approvisionnée directement auprès d'un petit verger familial dans les Pouilles, en Italie"
+  ],
+  "benefitTooltip": "Les polyphénols sont des composés naturels de l'huile d'olive qui procurent les bienfaits dont vous avez entendu parler : propriétés anti-inflammatoires, soutien à la santé cardiaque et protection antioxydante.",
+  "labReportUrl": "/certificates",
+  "sourceLine": "Approvisionnée directement auprès d'un petit verger familial dans les Pouilles, en Italie",
+  "labelDisclosure": "",
+  "labTiles": [
+    {
+      "key": "polyphenols",
+      "label": "POLYPHÉNOLS BIOACTIFS",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "moy. ~180mg/kg",
+      "description": "Antioxydants naturels qui confèrent à l'huile d'olive ses bienfaits pour la santé."
+    },
+    {
+      "key": "oleocanthal",
+      "label": "OLÉOCANTHAL",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "moy. 10-30mg/kg",
+      "description": "Un puissant composé anti-inflammatoire propre à l'huile d'olive."
+    },
+    {
+      "key": "oleacin",
+      "label": "OLÉACINE",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "moy. 10-30mg/kg",
+      "description": "Un puissant antioxydant associé à la protection cardiovasculaire."
+    },
+    {
+      "key": "acidity",
+      "label": "ACIDITÉ",
+      "value": "—",
+      "unit": "%",
+      "avg": "moy. ~0.8%",
+      "description": "Une acidité plus faible signifie des olives plus fraîches et une qualité supérieure."
+    }
+  ],
+  "tabs": {
+    "details": {
+      "origin": "Puglia, Italy",
+      "olive": "Peranzana",
+      "flavor": "Doux et Fruité",
+      "store": "tenir à l'abri de la lumière et de la chaleur",
+      "volume": "500ml"
+    },
+    "flavorProfile": [
+      {
+        "label": "FRUITÉ",
+        "rating": 5
+      },
+      {
+        "label": "HERBACÉ",
+        "rating": 3
+      },
+      {
+        "label": "POIVRÉ",
+        "rating": 2
+      },
+      {
+        "label": "AMER",
+        "rating": 2
+      }
+    ],
+    "harvest": "Les olives sont cueillies tôt en octobre, encore vertes, et pressées en quelques heures. Les olives vertes donnent moins d'huile et plus de polyphénols.",
+    "uses": "Assez douce pour tous les jours : en filet sur les salades, le poisson et les légumes, ou en cuisson."
+  },
+  "originStory": {
+    "headline": "La Peranzana pousse autour de San Severo, dans le nord des Pouilles, où on l'appelle aussi Provenzale, en référence à ses origines en Provence. Elle donne une huile légère et fruitée, aux notes de fruits blancs et d'amande grillée.",
+    "quickRef": [
+      {
+        "label": "VARIÉTÉ",
+        "value": "100% Peranzana"
+      },
+      {
+        "label": "ORIGINE",
+        "value": "Puglia, Italy"
+      },
+      {
+        "label": "SAVEUR",
+        "value": "Gentle & Fruity"
+      },
+      {
+        "label": "USAGE",
+        "value": "tous les jours, crue ou cuite"
+      },
+      {
+        "label": "CONSERVATION",
+        "value": "away from light and heat"
+      }
+    ],
+    "features": [
+      {
+        "title": "Doux et Fruité",
+        "description": "Notes de fruits blancs, de laitue croquante et d'amande grillée, avec une finale douce et poivrée.",
+        "icon": "/icons/mortar.svg"
+      },
+      {
+        "title": "Récolte Précoce",
+        "description": "Récoltée précocement, lorsque les olives sont les plus riches en polyphénols qui rehaussent la saveur et les bienfaits pour la santé.",
+        "icon": "/icons/basket-2.svg"
+      },
+      {
+        "title": "100% Peranzana",
+        "description": "Une variété d'olive originaire du nord des Pouilles, autour de Foggia.",
+        "icon": "/icons/branch-2.svg"
+      },
+      {
+        "title": "Pressée à Froid",
+        "description": "Pressée dans les heures suivant la récolte à basse température afin de préserver chaque goutte de saveur et de nutrition.",
+        "icon": "/icons/olive.svg"
+      },
+      {
+        "title": "Bonne Sur Tout",
+        "description": "Nappez les pâtes fraîches, assaisonnez crudo et tartare de poisson, faites mariner les légumes, finissez le poulet rôti, essayez-la sur la glace.",
+        "icon": "/icons/bread-2.svg"
+      }
+    ]
+  },
+  "labTrust": {
+    "heading": "testée en laboratoire pour sa qualité et sa pureté",
+    "subheading": "Les allégations santé sans preuves ne sont que du marketing. Nous faisons tester chaque lot de manière indépendante en laboratoire sur des marqueurs de qualité clés que vous pouvez vérifier par vous-même.",
+    "values": [
+      {
+        "label": "Polyphénols",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "moy. ~180 mg/kg",
+        "description": "Antioxydants naturels qui confèrent à l'huile d'olive ses bienfaits pour la santé."
+      },
+      {
+        "label": "Oléocanthal",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "moy. <10 mg/kg",
+        "description": "Un puissant composé anti-inflammatoire propre à l'huile d'olive."
+      },
+      {
+        "label": "Oléacine",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "moy. <40 mg/kg",
+        "description": "Un puissant antioxydant associé à la protection cardiovasculaire."
+      },
+      {
+        "label": "Acidité",
+        "value": "—",
+        "unit": "%",
+        "standard": "moy. ~0.8%",
+        "description": "Une acidité plus faible signifie des olives plus fraîches et une qualité supérieure."
+      }
+    ]
+  },
+  "polyphenolValue": 0,
+  "polyphenolLabel": "Peranzana",
+  "buttonColor": "#CDDB2D",
+  "tileBackground": "#5C2C3C",
+  "tileAccent": "#DACAC0",
+  "originRegion": {
+    "heading": "Du verger à la bouteille",
+    "body": "ATTIMO Peranzana est approvisionnée directement auprès d'un petit verger familial dans les Pouilles, en Italie. La variété est originaire du nord de la région, dans la plaine du Tavoliere, autour de San Severo et de Foggia. Après la plaine du Pô, le Tavoliere est la plus grande plaine d'Italie.\n\nLa plaine s'étend entre le promontoire du Gargano à l'est et les monts de la Daunie à l'ouest. Ses étés sont longs, chauds et secs. La Peranzana y est cultivée à la fois comme olive à huile et comme olive de table. Cueillie tôt en octobre et pressée en quelques heures, elle donne une huile légère et fruitée, à la finale douce et poivrée.",
+    "markerLon": 15.55,
+    "markerLat": 41.6,
+    "markerLabel": "Puglia",
+    "markerStyle": "pill-only"
+  }
+};

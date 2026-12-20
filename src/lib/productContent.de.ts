@@ -318,3 +318,180 @@ export const productContentDeMap: Record<string, ProductContent> = {
     },
   },
 };
+
+// Peranzana 26/27: translated from the approved English (20 Dec 2026). // REVIEW
+productContentDeMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
+  "heroTitle": "PERANZANA D'ITALIA",
+  "heroSubtitle": "Bio natives Olivenöl extra – Spezialität",
+  "benefits": [
+    "100 % Peranzana-Oliven, früh geerntet und innerhalb von Stunden gepresst",
+    "Im unabhängigen Labor auf Qualität und Reinheit geprüft",
+    "Direkt von einem kleinen Familienhain in Apulien, Italien"
+  ],
+  "benefitTooltip": "Polyphenole sind natürliche Verbindungen im Olivenöl, die die Vorteile liefern, von denen Sie gehört haben: entzündungshemmende Eigenschaften, Unterstützung der Herzgesundheit und antioxidativer Schutz.",
+  "labReportUrl": "/certificates",
+  "sourceLine": "Direkt von einem kleinen Familienhain in Apulien, Italien",
+  "labelDisclosure": "",
+  "labTiles": [
+    {
+      "key": "polyphenols",
+      "label": "BIOAKTIVE POLYPHENOLE",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "Durchschn. ~180mg/kg",
+      "description": "Natürliche Antioxidantien, die dem Olivenöl seine gesundheitlichen Vorteile verleihen."
+    },
+    {
+      "key": "oleocanthal",
+      "label": "OLEOCANTHAL",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "Durchschn. 10-30mg/kg",
+      "description": "Eine starke entzündungshemmende Verbindung, die nur in Olivenöl vorkommt."
+    },
+    {
+      "key": "oleacin",
+      "label": "OLEACEIN",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "Durchschn. 10-30mg/kg",
+      "description": "Ein starkes Antioxidans, das mit dem Schutz des Herz-Kreislauf-Systems in Verbindung gebracht wird."
+    },
+    {
+      "key": "acidity",
+      "label": "SÄUREGRAD",
+      "value": "—",
+      "unit": "%",
+      "avg": "Durchschn. ~0.8%",
+      "description": "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität."
+    }
+  ],
+  "tabs": {
+    "details": {
+      "origin": "Puglia, Italy",
+      "olive": "Peranzana",
+      "flavor": "Mild & Fruchtig",
+      "store": "vor Licht und Hitze schützen",
+      "volume": "500ml"
+    },
+    "flavorProfile": [
+      {
+        "label": "FRUCHTIG",
+        "rating": 5
+      },
+      {
+        "label": "KRÄUTRIG",
+        "rating": 3
+      },
+      {
+        "label": "PFEFFRIG",
+        "rating": 2
+      },
+      {
+        "label": "BITTER",
+        "rating": 2
+      }
+    ],
+    "harvest": "Die Oliven werden früh im Oktober gepflückt, solange sie noch grün sind, und innerhalb von Stunden gepresst. Grüne Oliven geben weniger Öl und mehr Polyphenole.",
+    "uses": "Mild genug für jeden Tag: über Salate, Fisch und Gemüse träufeln oder damit kochen."
+  },
+  "originStory": {
+    "headline": "Peranzana wächst rund um San Severo im Norden Apuliens, wo sie auch Provenzale heißt, nach ihrer Herkunft aus der französischen Provence. Sie ergibt ein leichtes, fruchtiges Öl mit Noten von weißem Obst und gerösteten Mandeln.",
+    "quickRef": [
+      {
+        "label": "SORTE",
+        "value": "100% Peranzana"
+      },
+      {
+        "label": "HERKUNFT",
+        "value": "Puglia, Italy"
+      },
+      {
+        "label": "GESCHMACK",
+        "value": "Gentle & Fruity"
+      },
+      {
+        "label": "VERWENDUNG",
+        "value": "täglich, roh oder gekocht"
+      },
+      {
+        "label": "LAGERUNG",
+        "value": "away from light and heat"
+      }
+    ],
+    "features": [
+      {
+        "title": "Mild & Fruchtig",
+        "description": "Noten von weißem Obst, knackigem Salat und gerösteten Mandeln, mit einem sanften, pfeffrigen Abgang.",
+        "icon": "/icons/mortar.svg"
+      },
+      {
+        "title": "Frühe Ernte",
+        "description": "Früh geerntet, wenn die Oliven am reichsten an Polyphenolen sind, die Geschmack und gesundheitlichen Nutzen steigern.",
+        "icon": "/icons/basket-2.svg"
+      },
+      {
+        "title": "100% Peranzana",
+        "description": "Eine Olivensorte aus dem Norden Apuliens, rund um Foggia.",
+        "icon": "/icons/branch-2.svg"
+      },
+      {
+        "title": "Kalt Gepresst",
+        "description": "Innerhalb von Stunden nach der Ernte bei niedriger Temperatur gepresst, um jeden Tropfen Geschmack und Nährstoffe zu bewahren.",
+        "icon": "/icons/olive.svg"
+      },
+      {
+        "title": "Auf Allem Gut",
+        "description": "Frische Pasta seidig machen, Fisch-Crudo und Tatar anmachen, Gemüse marinieren, Brathähnchen vollenden, auf Eis probieren.",
+        "icon": "/icons/bread-2.svg"
+      }
+    ]
+  },
+  "labTrust": {
+    "heading": "im Labor auf Qualität und Reinheit geprüft",
+    "subheading": "Gesundheitsversprechen ohne Belege sind bloßes Marketing. Wir lassen jede Charge unabhängig im Labor auf zentrale Qualitätsmarker prüfen, die Sie selbst nachprüfen können.",
+    "values": [
+      {
+        "label": "Polyphenole",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "Durchschn. ~180 mg/kg",
+        "description": "Natürliche Antioxidantien, die dem Olivenöl seine gesundheitlichen Vorteile verleihen."
+      },
+      {
+        "label": "Oleocanthal",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "Durchschn. <10 mg/kg",
+        "description": "Eine starke entzündungshemmende Verbindung, die nur in Olivenöl vorkommt."
+      },
+      {
+        "label": "Oleacein",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "Durchschn. <40 mg/kg",
+        "description": "Ein starkes Antioxidans, das mit dem Schutz des Herz-Kreislauf-Systems in Verbindung gebracht wird."
+      },
+      {
+        "label": "Säuregrad",
+        "value": "—",
+        "unit": "%",
+        "standard": "Durchschn. ~0.8%",
+        "description": "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität."
+      }
+    ]
+  },
+  "polyphenolValue": 0,
+  "polyphenolLabel": "Peranzana",
+  "buttonColor": "#CDDB2D",
+  "tileBackground": "#5C2C3C",
+  "tileAccent": "#DACAC0",
+  "originRegion": {
+    "heading": "Vom Hain in die Flasche",
+    "body": "ATTIMO Peranzana stammt direkt von einem kleinen Familienhain in Apulien, Italien. Die Sorte ist im Norden der Region heimisch, in der Tavoliere-Ebene rund um San Severo und Foggia. Nach der Po-Ebene ist der Tavoliere die größte Ebene Italiens.\n\nDie Ebene liegt zwischen dem Gargano-Vorgebirge im Osten und den Daunischen Bergen im Westen. Die Sommer sind lang, heiß und trocken. Peranzana wird hier sowohl als Öl- als auch als Tafelolive angebaut. Früh im Oktober gepflückt und innerhalb von Stunden gepresst, ergibt sie ein leichtes, fruchtiges Öl mit einem sanften, pfeffrigen Abgang.",
+    "markerLon": 15.55,
+    "markerLat": 41.6,
+    "markerLabel": "Puglia",
+    "markerStyle": "pill-only"
+  }
+};

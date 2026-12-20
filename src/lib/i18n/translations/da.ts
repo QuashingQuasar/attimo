@@ -390,21 +390,21 @@ export const da: Dict = {
       coratina: "ATTIMO Coratina kommer direkte fra en lille familielund i Puglia, Italien – landets største olivenolieproducerende region, kendt for sine hundredårige træer og enestående kvalitet.",
       nocellara: "ATTIMO Nocellara kommer direkte fra en lille familielund i Belice-dalen på Sicilien – en region kendt for sin mineralrige jord og ideelle middelhavsforhold.",
       picual: "ATTIMO Picual kommer direkte fra en lille familielund i Jaén, Spanien – verdens største olivenolieproducerende region, hvor Picual er dyrket i århundreder.",
-      peranzana: "ATTIMO Peranzana is directly sourced from a small family grove in Puglia, Italy. Peranzana is native to the north of the region, around Foggia and San Severo.", // TRANSLATE once the English is approved
+      peranzana: "ATTIMO Peranzana kommer direkte fra en lille familielund i Puglia, Italien. Peranzana stammer fra den nordlige del af regionen, omkring Foggia og San Severo.", // REVIEW
       generic: "ATTIMO køber fra små, familieejede lunde i middelhavsregioner kendt for enestående olivenolie. Hver flaske kommer fra én enkelt lund og blandes aldrig, så du kan spore præcis, hvor din olie er produceret.",
     },
     flavour: {
       coratina: "Coratina er en af de mest intenst smagfulde olivensorter. Forvent kraftfulde toner af friske urter, artiskok og sort peber, med et ekstremt højt polyfenolspark og en tør, langvarig eftersmag. Det er olivenolien, kendere tager med ske.",
       nocellara: "Nocellara giver en mild, frugtig olie med toner af frisk tomat, mandel og grønt æble. Den er blød og lettilgængelig med en mild peberagtig eftersmag – perfekt til dem, der foretrækker en blødere smagsprofil.",
       picual: "Picual byder på en robust, græsagtig olie med toner af nyklippede urter, figenblad og en ren peberagtig eftersmag. En alsidig allroundolie, fyldt med polyfenoler og perfekt til hverdagsbrug.",
-      peranzana: "Peranzana produces a light, fruity oil with notes of white fruit, crisp lettuce and toasted almond. The finish is soft and lightly peppery, so it suits people who prefer a milder olive oil.", // TRANSLATE once the English is approved
+      peranzana: "Peranzana giver en let, frugtig olie med noter af hvid frugt, sprød salat og ristede mandler. Afslutningen er blød og let peberagtig, så den passer til dem, der foretrækker en mildere olivenolie.", // REVIEW
       generic: "Den bitterhed og peberagtige spark kommer fra polyfenoler – stofferne, der gør olivenolie sund. De fleste er vant til smagløse, overforarbejdede olier. Ægte ekstra jomfru bør have karakter: intens, frisk og kompleks.",
     },
     use: {
       coratina: "Coratina bruges bedst som finisholie for at få mest muligt ud af dens kraftfulde smag og sundhedsfordele. Dryp den over bøf, grillede grøntsager, solide supper, bruschetta eller endda is. Den nydes bedst rå eller tilsat efter tilberedning, da høj varme kan nedbryde polyfenolerne.",
       nocellara: "Nocellara er en alsidig hverdagsolie. Dryp den over salater, fisk, pasta og friskt brød. Dens milde karakter gør den fremragende til lettere retter, hvor du vil have smag uden at overdøve maden. Nydes bedst rå eller tilsat efter tilberedning.",
       picual: "Picual er en fremragende allroundolie. Brug den til at afslutte ovnbagte grøntsager, dryppe over hummus, dresse korn og bælgfrugter eller dyppe med sprødt brød. Dens robuste karakter holder godt, men den nydes bedst rå eller tilsat efter tilberedning for at bevare polyfenolerne.",
-      peranzana: "Peranzana is gentle enough to use every day. Drizzle it over salads, fish, pasta and fresh bread, or cook with it. Raw or added after cooking, it keeps the most polyphenols.", // TRANSLATE once the English is approved
+      peranzana: "Peranzana er mild nok til at bruge hver dag. Dryp den over salater, fisk, pasta og friskt brød, eller lav mad med den. Rå eller tilsat efter tilberedning bevarer den flest polyfenoler.", // REVIEW
       generic: "Brug ATTIMO som finisholie for at få mest muligt ud af smag og sundhedsfordele. Dryp den over salater, tilberedte grøntsager, pasta, brød eller grillet kød. Den nydes bedst rå eller tilsat efter tilberedning, da høj varme kan nedbryde polyfenolerne, der gør den speciel.",
     },
     q: {
@@ -620,8 +620,8 @@ export const da: Dict = {
       productName: "Attimo Picual Extra Virgin Olive Oil 500ml",
     },
     peranzana: {
-      title: "Peranzana | Single-Variety, High-Polyphenol, Early Harvest Olive Oil", // TRANSLATE once the English is approved
-      description: "Peranzana extra virgin olive oil from Puglia, 2026/27 harvest: 598 mg/kg polyphenols on IOC Method 2. Organically certified, single-variety, early harvest, cold-pressed. Gentle and fruity. 500ml.", // TRANSLATE once the English is approved
+      title: "Peranzana | Polyfenolrig, enkeltsorts ekstra jomfruolie fra tidlig høst", // REVIEW
+      description: "Peranzana ekstra jomfru olivenolie fra Puglia, høst 2026/27: 598 mg/kg polyfenoler (IOC Method 2). Økologisk certificeret, enkeltsort, tidlig høst, koldpresset. Mild og frugtig. 500ml.", // REVIEW
       productName: "Attimo Peranzana Extra Virgin Olive Oil 500ml",
     },
   },

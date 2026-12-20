@@ -318,3 +318,180 @@ export const productContentSvMap: Record<string, ProductContent> = {
     },
   },
 };
+
+// Peranzana 26/27: translated from the approved English (20 Dec 2026). // REVIEW
+productContentSvMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
+  "heroTitle": "PERANZANA D'ITALIA",
+  "heroSubtitle": "Ekologisk extra jungfruolivolja – specialitet",
+  "benefits": [
+    "100 % Peranzana-oliver, tidigt skördade och pressade inom några timmar",
+    "Testad av oberoende laboratorium för kvalitet och renhet",
+    "Direkt från en liten familjelund i Puglia, Italien"
+  ],
+  "benefitTooltip": "Polyfenoler är naturliga föreningar i olivolja som ger de hälsofördelar du har hört talas om: antiinflammatoriska egenskaper, stöd för hjärthälsan och antioxidativt skydd.",
+  "labReportUrl": "/certificates",
+  "sourceLine": "Direkt från en liten familjelund i Puglia, Italien",
+  "labelDisclosure": "",
+  "labTiles": [
+    {
+      "key": "polyphenols",
+      "label": "BIOAKTIVA POLYFENOLER",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "genomsn. ~180mg/kg",
+      "description": "Naturliga antioxidanter som ger olivoljan dess hälsofördelar."
+    },
+    {
+      "key": "oleocanthal",
+      "label": "OLEOCANTHAL",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "genomsn. 10-30mg/kg",
+      "description": "En kraftfull antiinflammatorisk förening som är unik för olivolja."
+    },
+    {
+      "key": "oleacin",
+      "label": "OLEACEIN",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "genomsn. 10-30mg/kg",
+      "description": "En kraftfull antioxidant kopplad till skydd av hjärt-kärlsystemet."
+    },
+    {
+      "key": "acidity",
+      "label": "SYRA",
+      "value": "—",
+      "unit": "%",
+      "avg": "genomsn. ~0.8%",
+      "description": "Lägre syra betyder färskare oliver och högre kvalitet."
+    }
+  ],
+  "tabs": {
+    "details": {
+      "origin": "Puglia, Italien",
+      "olive": "Peranzana",
+      "flavor": "Mjuk & Fruktig",
+      "store": "skydda mot ljus och värme",
+      "volume": "500ml"
+    },
+    "flavorProfile": [
+      {
+        "label": "FRUKTIG",
+        "rating": 5
+      },
+      {
+        "label": "ÖRTIG",
+        "rating": 3
+      },
+      {
+        "label": "PEPPRIG",
+        "rating": 2
+      },
+      {
+        "label": "BITTER",
+        "rating": 2
+      }
+    ],
+    "harvest": "Oliverna plockas tidigt i oktober, medan de fortfarande är gröna, och pressas inom några timmar. Gröna oliver ger mindre olja och mer polyfenoler.",
+    "uses": "Mild nog för varje dag: ringla över sallader, fisk och grönsaker, eller laga mat med den."
+  },
+  "originStory": {
+    "headline": "Peranzana växer runt San Severo i norra Puglia, där den också kallas Provenzale, efter sitt ursprung i franska Provence. Den ger en lätt, fruktig olja med toner av vita frukter och rostad mandel.",
+    "quickRef": [
+      {
+        "label": "SORT",
+        "value": "100% Peranzana"
+      },
+      {
+        "label": "URSPRUNG",
+        "value": "Puglia, Italy"
+      },
+      {
+        "label": "SMAK",
+        "value": "Gentle & Fruity"
+      },
+      {
+        "label": "ANVÄNDNING",
+        "value": "varje dag, rå eller tillagad"
+      },
+      {
+        "label": "FÖRVARING",
+        "value": "away from light and heat"
+      }
+    ],
+    "features": [
+      {
+        "title": "Mjuk & Fruktig",
+        "description": "Toner av vita frukter, krispig sallad och rostad mandel, med en mjuk, pepprig eftersmak.",
+        "icon": "/icons/mortar.svg"
+      },
+      {
+        "title": "Tidig skörd",
+        "description": "Skördad tidigt när oliverna har som högst halt av polyfenoler som förstärker smak och hälsofördelar.",
+        "icon": "/icons/basket-2.svg"
+      },
+      {
+        "title": "100% Peranzana",
+        "description": "En olivsort från norra Puglia, runt Foggia.",
+        "icon": "/icons/branch-2.svg"
+      },
+      {
+        "title": "Kallpressad",
+        "description": "Pressad inom några timmar efter skörd vid låga temperaturer för att bevara varje droppe smak och näring.",
+        "icon": "/icons/olive.svg"
+      },
+      {
+        "title": "Gott På Allt",
+        "description": "Ge färsk pasta lyster, klä fiskcrudo och tartar, marinera grönsaker, fullborda ugnsstekt kyckling, prova på glass.",
+        "icon": "/icons/bread-2.svg"
+      }
+    ]
+  },
+  "labTrust": {
+    "heading": "labbtestad för kvalitet och renhet",
+    "subheading": "Hälsopåståenden utan bevis är bara marknadsföring. Vi låter varje sats testas oberoende i labb på centrala kvalitetsmarkörer som du själv kan verifiera.",
+    "values": [
+      {
+        "label": "Polyfenoler",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "genomsn. ~180 mg/kg",
+        "description": "Naturliga antioxidanter som ger olivoljan dess hälsofördelar."
+      },
+      {
+        "label": "Oleocanthal",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "genomsn. <10 mg/kg",
+        "description": "En kraftfull antiinflammatorisk förening som är unik för olivolja."
+      },
+      {
+        "label": "Oleacein",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "genomsn. <40 mg/kg",
+        "description": "En kraftfull antioxidant kopplad till skydd av hjärt-kärlsystemet."
+      },
+      {
+        "label": "Syra",
+        "value": "—",
+        "unit": "%",
+        "standard": "genomsn. ~0.8%",
+        "description": "Lägre syra betyder färskare oliver och högre kvalitet."
+      }
+    ]
+  },
+  "polyphenolValue": 0,
+  "polyphenolLabel": "Peranzana",
+  "buttonColor": "#CDDB2D",
+  "tileBackground": "#5C2C3C",
+  "tileAccent": "#DACAC0",
+  "originRegion": {
+    "heading": "Från lund till flaska",
+    "body": "ATTIMO Peranzana kommer direkt från en liten familjelund i Puglia, Italien. Sorten är hemmahörande i regionens norra del, på Tavoliereslätten runt San Severo och Foggia. Efter Poslätten är Tavoliere Italiens största slätt.\n\nSlätten ligger mellan Garganohalvön i öster och bergen Monti Dauni i väster. Somrarna är långa, varma och torra. Peranzana odlas här både som oljeoliv och som bordsoliv. Plockad tidigt i oktober och pressad inom några timmar ger den en lätt, fruktig olja med en mjuk, pepprig eftersmak.",
+    "markerLon": 15.55,
+    "markerLat": 41.6,
+    "markerLabel": "Puglia",
+    "markerStyle": "pill-only"
+  }
+};

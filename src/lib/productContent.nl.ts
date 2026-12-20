@@ -320,3 +320,180 @@ export const productContentNlMap: Record<string, ProductContent> = {
     },
   },
 };
+
+// Peranzana 26/27: translated from the approved English (20 Dec 2026). // REVIEW
+productContentNlMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
+  "heroTitle": "PERANZANA D'ITALIA",
+  "heroSubtitle": "Biologische specialty extra vierge olijfolie",
+  "benefits": [
+    "100% Peranzana-olijven, vroeg geoogst en binnen enkele uren geperst",
+    "Door een onafhankelijk lab getest op kwaliteit en zuiverheid",
+    "Rechtstreeks van een kleine familie-olijfgaard in Puglia, Italië"
+  ],
+  "benefitTooltip": "Polyfenolen zijn natuurlijke verbindingen in olijfolie die zorgen voor de gezondheidsvoordelen waar je over hebt gehoord: ontstekingsremmende eigenschappen, ondersteuning van de hartgezondheid en antioxidantbescherming.",
+  "labReportUrl": "/certificates",
+  "sourceLine": "Rechtstreeks van een kleine familie-olijfgaard in Puglia, Italië",
+  "labelDisclosure": "",
+  "labTiles": [
+    {
+      "key": "polyphenols",
+      "label": "BIOACTIEVE POLYFENOLEN",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "gem. ~180mg/kg",
+      "description": "Natuurlijke antioxidanten die zorgen voor de gezondheidsvoordelen van olijfolie."
+    },
+    {
+      "key": "oleocanthal",
+      "label": "OLEOCANTHAL",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "gem. 10-30mg/kg",
+      "description": "Een krachtige ontstekingsremmende verbinding die uniek is voor olijfolie."
+    },
+    {
+      "key": "oleacin",
+      "label": "OLEACEÏNE",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "gem. 10-30mg/kg",
+      "description": "Een krachtige antioxidant die in verband wordt gebracht met bescherming van hart en bloedvaten."
+    },
+    {
+      "key": "acidity",
+      "label": "ZUURGRAAD",
+      "value": "—",
+      "unit": "%",
+      "avg": "gem. ~0.8%",
+      "description": "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit."
+    }
+  ],
+  "tabs": {
+    "details": {
+      "origin": "Puglia, Italië",
+      "olive": "Peranzana",
+      "flavor": "Zacht & Fruitig",
+      "store": "beschermd bewaren tegen licht en warmte",
+      "volume": "500ml"
+    },
+    "flavorProfile": [
+      {
+        "label": "FRUITIG",
+        "rating": 5
+      },
+      {
+        "label": "KRUIDIG",
+        "rating": 3
+      },
+      {
+        "label": "PEPERIG",
+        "rating": 2
+      },
+      {
+        "label": "BITTER",
+        "rating": 2
+      }
+    ],
+    "harvest": "De olijven worden vroeg in oktober geplukt, terwijl ze nog groen zijn, en binnen enkele uren geperst. Groene olijven geven minder olie en meer polyfenolen.",
+    "uses": "Zacht genoeg voor elke dag: sprenkel over salades, vis en groenten, of kook ermee."
+  },
+  "originStory": {
+    "headline": "Peranzana groeit rond San Severo, in het noorden van Puglia, waar ze ook Provenzale heet, naar haar oorsprong in de Franse Provence. Ze geeft een lichte, fruitige olie met tonen van witte vruchten en geroosterde amandel.",
+    "quickRef": [
+      {
+        "label": "VARIËTEIT",
+        "value": "100% Peranzana"
+      },
+      {
+        "label": "HERKOMST",
+        "value": "Puglia, Italy"
+      },
+      {
+        "label": "SMAAK",
+        "value": "Gentle & Fruity"
+      },
+      {
+        "label": "GEBRUIK",
+        "value": "elke dag, rauw of verhit"
+      },
+      {
+        "label": "BEWAREN",
+        "value": "away from light and heat"
+      }
+    ],
+    "features": [
+      {
+        "title": "Zacht & Fruitig",
+        "description": "Tonen van witte vruchten, knapperige sla en geroosterde amandel, met een zachte, peperige afdronk.",
+        "icon": "/icons/mortar.svg"
+      },
+      {
+        "title": "Vroege Oogst",
+        "description": "Vroeg geoogst wanneer de olijven het rijkst zijn aan polyfenolen die smaak en gezondheidsvoordelen versterken.",
+        "icon": "/icons/basket-2.svg"
+      },
+      {
+        "title": "100% Peranzana",
+        "description": "Een olijfvariëteit uit het noorden van Puglia, rond Foggia.",
+        "icon": "/icons/branch-2.svg"
+      },
+      {
+        "title": "Koudgeperst",
+        "description": "Binnen enkele uren na de oogst geperst op lage temperatuur om elke druppel smaak en voedingswaarde te bewaren.",
+        "icon": "/icons/olive.svg"
+      },
+      {
+        "title": "Lekker Op Alles",
+        "description": "Maak verse pasta zijdezacht, dresseer vis-crudo en tartaar, marineer groenten, werk geroosterde kip af, probeer eens op ijs.",
+        "icon": "/icons/bread-2.svg"
+      }
+    ]
+  },
+  "labTrust": {
+    "heading": "labgetest op kwaliteit en zuiverheid",
+    "subheading": "Gezondheidsclaims zonder bewijs zijn gewoon marketing. We laten elke batch onafhankelijk in het lab testen op belangrijke kwaliteitsmarkers die je zelf kunt controleren.",
+    "values": [
+      {
+        "label": "Polyfenolen",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "gem. ~180 mg/kg",
+        "description": "Natuurlijke antioxidanten die zorgen voor de gezondheidsvoordelen van olijfolie."
+      },
+      {
+        "label": "Oleocanthal",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "gem. <10 mg/kg",
+        "description": "Een krachtige ontstekingsremmende verbinding die uniek is voor olijfolie."
+      },
+      {
+        "label": "Oleaceïne",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "gem. <40 mg/kg",
+        "description": "Een krachtige antioxidant die in verband wordt gebracht met bescherming van hart en bloedvaten."
+      },
+      {
+        "label": "Zuurgraad",
+        "value": "—",
+        "unit": "%",
+        "standard": "gem. ~0.8%",
+        "description": "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit."
+      }
+    ]
+  },
+  "polyphenolValue": 0,
+  "polyphenolLabel": "Peranzana",
+  "buttonColor": "#CDDB2D",
+  "tileBackground": "#5C2C3C",
+  "tileAccent": "#DACAC0",
+  "originRegion": {
+    "heading": "Van olijfgaard tot fles",
+    "body": "ATTIMO Peranzana komt rechtstreeks van een kleine familie-olijfgaard in Puglia, Italië. De variëteit komt oorspronkelijk uit het noorden van de regio, van de Tavoliere-vlakte rond San Severo en Foggia. Na de Povlakte is de Tavoliere de grootste vlakte van Italië.\n\nDe vlakte ligt tussen het Gargano-voorgebergte in het oosten en de Monti Dauni in het westen. De zomers zijn lang, heet en droog. Peranzana wordt hier geteeld voor olie en als tafelolijf. Vroeg in oktober geplukt en binnen enkele uren geperst, geeft ze een lichte, fruitige olie met een zachte, peperige afdronk.",
+    "markerLon": 15.55,
+    "markerLat": 41.6,
+    "markerLabel": "Puglia",
+    "markerStyle": "pill-only"
+  }
+};

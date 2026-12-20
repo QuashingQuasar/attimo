@@ -318,3 +318,180 @@ export const productContentDaMap: Record<string, ProductContent> = {
     },
   },
 };
+
+// Peranzana 26/27: translated from the approved English (20 Dec 2026). // REVIEW
+productContentDaMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
+  "heroTitle": "PERANZANA D'ITALIA",
+  "heroSubtitle": "Økologisk ekstra jomfruolivenolie – specialitet",
+  "benefits": [
+    "100 % Peranzana-oliven, tidligt høstet og presset inden for få timer",
+    "Testet af uafhængigt laboratorium for kvalitet og renhed",
+    "Direkte fra en lille familielund i Puglia, Italien"
+  ],
+  "benefitTooltip": "Polyfenoler er naturlige forbindelser i olivenolie, som giver de fordele, du har hørt om: antiinflammatoriske egenskaber, støtte til hjertesundheden og antioxidant beskyttelse.",
+  "labReportUrl": "/certificates",
+  "sourceLine": "Direkte fra en lille familielund i Puglia, Italien",
+  "labelDisclosure": "",
+  "labTiles": [
+    {
+      "key": "polyphenols",
+      "label": "BIOAKTIVE POLYFENOLER",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "gns. ~180mg/kg",
+      "description": "Naturlige antioxidanter, der giver olivenolien dens sundhedsmæssige fordele."
+    },
+    {
+      "key": "oleocanthal",
+      "label": "OLEOCANTHAL",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "gns. 10-30mg/kg",
+      "description": "En stærk antiinflammatorisk forbindelse, der kun findes i olivenolie."
+    },
+    {
+      "key": "oleacin",
+      "label": "OLEACEIN",
+      "value": "—",
+      "unit": "mg/kg",
+      "avg": "gns. 10-30mg/kg",
+      "description": "En kraftfuld antioxidant, der forbindes med beskyttelse af hjerte-kar-systemet."
+    },
+    {
+      "key": "acidity",
+      "label": "SYRE",
+      "value": "—",
+      "unit": "%",
+      "avg": "gns. ~0.8%",
+      "description": "Lavere syre betyder friskere oliven og højere kvalitet."
+    }
+  ],
+  "tabs": {
+    "details": {
+      "origin": "Puglia, Italien",
+      "olive": "Peranzana",
+      "flavor": "Mild & Frugtig",
+      "store": "beskyt mod lys og varme",
+      "volume": "500ml"
+    },
+    "flavorProfile": [
+      {
+        "label": "FRUGTIG",
+        "rating": 5
+      },
+      {
+        "label": "URTEAGTIG",
+        "rating": 3
+      },
+      {
+        "label": "PEBERAGTIG",
+        "rating": 2
+      },
+      {
+        "label": "BITTER",
+        "rating": 2
+      }
+    ],
+    "harvest": "Olivenerne plukkes tidligt i oktober, mens de stadig er grønne, og presses inden for få timer. Grønne oliven giver mindre olie og flere polyfenoler.",
+    "uses": "Mild nok til hver dag: dryp over salater, fisk og grøntsager, eller lav mad med den."
+  },
+  "originStory": {
+    "headline": "Peranzana vokser omkring San Severo i det nordlige Puglia, hvor den også kaldes Provenzale, efter sin oprindelse i det franske Provence. Den giver en let, frugtig olie med noter af hvid frugt og ristede mandler.",
+    "quickRef": [
+      {
+        "label": "SORT",
+        "value": "100% Peranzana"
+      },
+      {
+        "label": "OPRINDELSE",
+        "value": "Puglia, Italy"
+      },
+      {
+        "label": "SMAG",
+        "value": "Gentle & Fruity"
+      },
+      {
+        "label": "ANVENDELSE",
+        "value": "hver dag, rå eller tilberedt"
+      },
+      {
+        "label": "OPBEVARING",
+        "value": "away from light and heat"
+      }
+    ],
+    "features": [
+      {
+        "title": "Mild & Frugtig",
+        "description": "Noter af hvid frugt, sprød salat og ristede mandler, med en blød, peberagtig afslutning.",
+        "icon": "/icons/mortar.svg"
+      },
+      {
+        "title": "Tidlig høst",
+        "description": "Tidligt høstet, når olivenerne er rigest på polyfenoler, der forstærker smag og sundhedsmæssige fordele.",
+        "icon": "/icons/basket-2.svg"
+      },
+      {
+        "title": "100% Peranzana",
+        "description": "En olivensort fra det nordlige Puglia, omkring Foggia.",
+        "icon": "/icons/branch-2.svg"
+      },
+      {
+        "title": "Koldpresset",
+        "description": "Presset inden for få timer efter høst ved lav temperatur for at bevare hver dråbe smag og næring.",
+        "icon": "/icons/olive.svg"
+      },
+      {
+        "title": "God På Alt",
+        "description": "Giv frisk pasta glans, dress fiskecrudo og tatar, mariner grøntsager, fuldend stegt kylling, prøv på is.",
+        "icon": "/icons/bread-2.svg"
+      }
+    ]
+  },
+  "labTrust": {
+    "heading": "laboratorietestet for kvalitet og renhed",
+    "subheading": "Sundhedspåstande uden dokumentation er bare markedsføring. Vi får hver batch uafhængigt laboratorietestet på centrale kvalitetsmarkører, som du selv kan efterprøve.",
+    "values": [
+      {
+        "label": "Polyfenoler",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "gns. ~180 mg/kg",
+        "description": "Naturlige antioxidanter, der giver olivenolien dens sundhedsmæssige fordele."
+      },
+      {
+        "label": "Oleocanthal",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "gns. <10 mg/kg",
+        "description": "En stærk antiinflammatorisk forbindelse, der kun findes i olivenolie."
+      },
+      {
+        "label": "Oleacein",
+        "value": "—",
+        "unit": "mg/kg",
+        "standard": "gns. <40 mg/kg",
+        "description": "En kraftfuld antioxidant, der forbindes med beskyttelse af hjerte-kar-systemet."
+      },
+      {
+        "label": "Syre",
+        "value": "—",
+        "unit": "%",
+        "standard": "gns. ~0.8%",
+        "description": "Lavere syre betyder friskere oliven og højere kvalitet."
+      }
+    ]
+  },
+  "polyphenolValue": 0,
+  "polyphenolLabel": "Peranzana",
+  "buttonColor": "#CDDB2D",
+  "tileBackground": "#5C2C3C",
+  "tileAccent": "#DACAC0",
+  "originRegion": {
+    "heading": "Fra lund til flaske",
+    "body": "ATTIMO Peranzana kommer direkte fra en lille familielund i Puglia, Italien. Sorten stammer fra den nordlige del af regionen, på Tavoliere-sletten omkring San Severo og Foggia. Efter Po-sletten er Tavoliere Italiens største slette.\n\nSletten ligger mellem Gargano-halvøen mod øst og bjergene Monti Dauni mod vest. Somrene er lange, varme og tørre. Peranzana dyrkes her både som olieoliven og som spiseoliven. Plukket tidligt i oktober og presset inden for få timer giver den en let, frugtig olie med en blød, peberagtig afslutning.",
+    "markerLon": 15.55,
+    "markerLat": 41.6,
+    "markerLabel": "Puglia",
+    "markerStyle": "pill-only"
+  }
+};
