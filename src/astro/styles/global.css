@@ -1,7 +1,7 @@
 /* UDC Working Man Sans Custom Fonts */
 @font-face {
   font-family: 'UDC Working Man Sans';
-  src: url('/fonts/UDC_Working_Man_Sans.woff2') format('woff2'), url('/fonts/UDC_Working_Man_Sans.otf') format('opentype');
+  src: url('/fonts/UDC_Working_Man_Sans.woff2?v=pl2') format('woff2'), url('/fonts/UDC_Working_Man_Sans.otf?v=pl2') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -77,7 +77,7 @@
 
 @font-face {
   font-family: 'UDC Working Man Sans Light';
-  src: url('/fonts/UDC_Working_Man_Sans_Light.woff2') format('woff2'), url('/fonts/UDC_Working_Man_Sans_Light.otf') format('opentype');
+  src: url('/fonts/UDC_Working_Man_Sans_Light.woff2?v=pl2') format('woff2'), url('/fonts/UDC_Working_Man_Sans_Light.otf?v=pl2') format('opentype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -85,7 +85,7 @@
 
 @font-face {
   font-family: 'UDC Working Man Sans Rough';
-  src: url('/fonts/UDC_Working_Man_Sans_Rough.woff2') format('woff2'), url('/fonts/UDC_Working_Man_Sans_Rough.otf') format('opentype');
+  src: url('/fonts/UDC_Working_Man_Sans_Rough.woff2?v=pl2') format('woff2'), url('/fonts/UDC_Working_Man_Sans_Rough.otf?v=pl2') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
