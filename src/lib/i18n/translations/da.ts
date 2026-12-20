@@ -108,7 +108,7 @@ export const da: Dict = {
       coratina: "Et skud af sunde polyfenoler",
       picual: "God til alt",
       nocellara: "Nem at kunne lide",
-      peranzana: "Mild nok til hver dag", // REVIEW
+      peranzana: "God på alt", // REVIEW
     },
   },
 

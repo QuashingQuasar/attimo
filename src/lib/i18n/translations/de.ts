@@ -115,7 +115,7 @@ export const de: Dict = {
       coratina: "Ein Schub gesunder Polyphenole", // REVIEW
       picual: "Vielseitig gut", // REVIEW
       nocellara: "Mühelos sympathisch", // REVIEW
-      peranzana: "Mild genug für jeden Tag", // REVIEW
+      peranzana: "Auf allem gut", // REVIEW
     },
   },
 

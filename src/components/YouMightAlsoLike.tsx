@@ -33,7 +33,7 @@ const oilDefs = [
     // the oil's field colour until one is supplied.
     image: peranzanaCutout,
     cutoutBg: OIL_COLOURS.peranzana.field,
-    tagline: "Gentle enough for every day",
+    tagline: "Good on everything",
   },
   {
     name: "Picual",

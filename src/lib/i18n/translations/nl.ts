@@ -108,7 +108,7 @@ export const nl: Dict = {
       coratina: "Een shot gezonde polyfenolen", // REVIEW
       picual: "Veelzijdig lekker", // REVIEW
       nocellara: "Moeiteloos geliefd", // REVIEW
-      peranzana: "Zacht genoeg voor elke dag", // REVIEW
+      peranzana: "Lekker op alles", // REVIEW
     },
   },
 

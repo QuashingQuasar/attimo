@@ -108,7 +108,7 @@ export const sv: Dict = {
       coratina: "En dos nyttiga polyfenoler",
       picual: "Bra på allt",
       nocellara: "Lätt att gilla",
-      peranzana: "Mild nog för varje dag", // REVIEW
+      peranzana: "Gott på allt", // REVIEW
     },
   },
 

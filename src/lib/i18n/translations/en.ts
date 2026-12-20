@@ -119,7 +119,7 @@ export const en = {
       coratina: "A hit of healthy polyphenols", // REVIEW
       picual: "All-round goodness", // REVIEW
       nocellara: "Effortlessly likeable", // REVIEW
-      peranzana: "Gentle enough for every day",
+      peranzana: "Good on everything",
     },
   },
 
