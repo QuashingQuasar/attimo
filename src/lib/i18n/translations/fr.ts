@@ -103,11 +103,13 @@ export const fr: Dict = {
       coratina: "Corsé et Intense", // REVIEW
       picual: "Vert et Herbacé", // REVIEW
       nocellara: "Doux et Fruité", // REVIEW
+      peranzana: "Doux et Fruité",
     },
     tagline: {
       coratina: "Une dose de polyphénols bienfaisants", // REVIEW
       picual: "Le bon goût polyvalent", // REVIEW
       nocellara: "Une douceur irrésistible", // REVIEW
+      peranzana: "Assez douce pour tous les jours", // REVIEW
     },
   },
 
@@ -355,6 +357,8 @@ export const fr: Dict = {
     newBatchHeading: "La nouvelle récolte arrive dans ~1 semaine", // REVIEW
     newBatchSubtitle: "Laissez votre e-mail et nous vous écrirons le jour où l'huile {name} 26/27 sera disponible.", // REVIEW
     betweenSeasonBadge: "Disponible dans ~1 semaine", // REVIEW
+    // Sold-out oil cards and format pills while the 26/27 harvest is on its way.
+    newHarvestSoon: "Épuisé", // TRANSLATE once the English is approved
     pastSeasonHeading: "La Nocellara 25/26 est épuisée", // REVIEW
     pastSeasonBody: "La Nocellara ne revient pas cette saison. La récolte 26/27 apporte la Coratina, le Picual et la Peranzana.", // REVIEW
     attrVariety: "Variété",

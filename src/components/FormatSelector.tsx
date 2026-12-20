@@ -93,7 +93,7 @@ export const FormatSelector = ({
           aria-pressed={format === "bottle"}
           className={`${cardBase} ${format === "bottle" ? selectedCls : idleCls}`}
         >
-          {!bottleInStock && badge(t.soldOut, "soldout")}
+          {!bottleInStock && badge(t.newHarvestSoon, "soldout")}
           <div className={thumbCls} style={{ backgroundColor: "#10221B", opacity: bottleInStock ? 1 : 0.4 }}>
             {bottleImage && (
               <img
@@ -143,7 +143,7 @@ export const FormatSelector = ({
           aria-pressed={format === "box"}
           className={`${cardBase} ${format === "box" ? selectedCls : idleCls}`}
         >
-          {boxInStock ? badge(t.formatBoxBadge, "value") : badge(t.soldOut, "soldout")}
+          {boxInStock ? badge(t.formatBoxBadge, "value") : badge(t.newHarvestSoon, "soldout")}
           <div className={thumbCls} style={{ backgroundColor: "#10221B", opacity: boxInStock ? 1 : 0.4 }}>
             {boxImage && !boxImageIsPlaceholder ? (
               <img

@@ -113,11 +113,13 @@ export const en = {
       coratina: "Bold & Punchy", // REVIEW
       picual: "Green & Grassy", // REVIEW
       nocellara: "Gentle & Fruity", // REVIEW
+      peranzana: "Gentle & Fruity",
     },
     tagline: {
       coratina: "A hit of healthy polyphenols", // REVIEW
       picual: "All-round goodness", // REVIEW
       nocellara: "Effortlessly likeable", // REVIEW
+      peranzana: "Gentle enough for every day",
     },
   },
 
@@ -384,6 +386,8 @@ export const en = {
       "Leave your email and we'll write the day the 26/27 {name} is available.", // REVIEW
     // Badge on a 26/27 page while the oil is not yet on sale (between seasons).
     betweenSeasonBadge: "Available in ~1 week", // REVIEW
+    // Sold-out oil cards and format pills while the 26/27 harvest is on its way.
+    newHarvestSoon: "New harvest in ~1 week",
     // Nocellara: sold out, not part of the 26/27 harvest. No email form.
     pastSeasonHeading: "Nocellara 25/26 has sold out", // REVIEW
     pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // REVIEW

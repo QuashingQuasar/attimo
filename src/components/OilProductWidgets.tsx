@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 import { Link } from "@/lib/router-stub";
 import coratinaImage from "@/assets/bottle-coratina.webp?url";
 import picualImage from "@/assets/bottle-picual.webp?url";
+import peranzanaCutout from "@/assets/bottle-2627-peranzana.webp?url";
+import { OIL_COLOURS } from "@/lib/oilColours";
 import { DEFAULT_LOCALE, localizeHref, salePrice, shopifyContextForLocale, type Locale } from "@/lib/i18n/config";
 import { OilCardCta, SOLD_OUT_IMAGE_STYLE, addBottleFromCard } from "@/components/OilCardCta";
 import { getDict } from "@/lib/i18n/dictionaries";
@@ -23,6 +25,19 @@ const oilDefs = [
     handle: "coratina" as const,
     image: coratinaImage,
     tagline: "A hit of healthy polyphenols",
+  },
+  {
+    name: "Peranzana",
+    nameDetail: "d'Italia",
+    flavor: "Gentle & Fruity",
+    origin: "Puglia, Italy",
+    flag: "🇮🇹",
+    handle: "peranzana" as const,
+    // No top-down photo of the 26/27 bottle yet: the label cut-out stands on
+    // the oil's field colour until one is supplied.
+    image: peranzanaCutout,
+    cutoutBg: OIL_COLOURS.peranzana.field,
+    tagline: "Gentle enough for every day",
   },
   {
     name: "Picual",
@@ -49,7 +64,7 @@ interface OilProductWidgetsProps {
    * URL handle). Used by the high-polyphenol hub to present the range ranked by
    * polyphenol content. Undefined on the homepage → no badge, unchanged layout.
    */
-  polyphenols?: Partial<Record<"coratina" | "picual" | "nocellara", string>>;
+  polyphenols?: Partial<Record<"coratina" | "picual" | "peranzana", string>>;
   /**
    * How the polyphenol figure renders. "badge" (default) is the chartreuse
    * pill the hub uses; "line" is a quiet fact line under the flavour
@@ -242,7 +257,7 @@ export const OilProductWidgets = ({
 
               <div
               className={`relative rounded-2xl overflow-hidden aspect-[4/5] md:aspect-[3/4] mb-7 ${mobileCarousel ? "w-full" : "max-w-[85%]"} md:max-w-full mx-auto`}
-              style={{ backgroundColor: "#1B4229" }}>
+              style={{ backgroundColor: "cutoutBg" in oil ? oil.cutoutBg : "#1B4229" }}>
 
                 <div
                 className="absolute inset-0 opacity-[0.04] z-[1]"
@@ -261,7 +276,7 @@ export const OilProductWidgets = ({
                     letterSpacing: "0.1em",
                     color: "var(--ink)"
                   }}>
-                    {oil.flag} {oil.origin.toUpperCase()}
+                    {oil.flag} {(getProductContent(oil.handle, locale).tabs.details.origin || oil.origin).toUpperCase()}
                   </span>
                   {oil.handle === "coratina" ? (
                     // Segmented toggle (bottle vs 3L box) sits where the other
@@ -338,7 +353,9 @@ export const OilProductWidgets = ({
                       // Both fill the tile with object-cover; the box gets a
                       // lighter zoom than the bottle so the whole box stays in
                       // frame while still reading large.
-                      className={`w-full h-full object-cover relative z-[2] transition-transform duration-700 ${
+                      className={"cutoutBg" in oil && !showBox
+                        ? "w-full h-full object-contain relative z-[2] pt-[16%] pb-[8%] transition-transform duration-700 group-hover:scale-[1.03]"
+                        : `w-full h-full object-cover relative z-[2] transition-transform duration-700 ${
                         showBox
                           ? "scale-[1.15] group-hover:scale-[1.18]"
                           : "scale-[1.25] group-hover:scale-[1.28]"

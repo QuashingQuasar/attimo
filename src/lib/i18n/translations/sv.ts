@@ -102,11 +102,13 @@ export const sv: Dict = {
       coratina: "Kraftig & Intensiv",
       picual: "Grön & Gräsig",
       nocellara: "Mjuk & Fruktig",
+      peranzana: "Mjuk & Fruktig",
     },
     tagline: {
       coratina: "En dos nyttiga polyfenoler",
       picual: "Bra på allt",
       nocellara: "Lätt att gilla",
+      peranzana: "Mild nog för varje dag", // REVIEW
     },
   },
 
@@ -352,6 +354,8 @@ export const sv: Dict = {
     newBatchHeading: "Ny skörd kommer om ~1 vecka", // REVIEW
     newBatchSubtitle: "Lämna din e-post så mejlar vi dig samma dag som {name} 26/27 finns tillgänglig.", // REVIEW
     betweenSeasonBadge: "Tillgänglig om ~1 vecka", // REVIEW
+    // Sold-out oil cards and format pills while the 26/27 harvest is on its way.
+    newHarvestSoon: "Slutsåld", // TRANSLATE once the English is approved
     pastSeasonHeading: "Nocellara 25/26 är slutsåld", // REVIEW
     pastSeasonBody: "Nocellara kommer inte tillbaka den här säsongen. Skörden 26/27 bjuder på Coratina, Picual och Peranzana.", // REVIEW
     attrVariety: "Sort",

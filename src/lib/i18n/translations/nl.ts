@@ -102,11 +102,13 @@ export const nl: Dict = {
       coratina: "Krachtig & Pittig", // REVIEW
       picual: "Groen & Grassig", // REVIEW
       nocellara: "Zacht & Fruitig", // REVIEW
+      peranzana: "Zacht & Fruitig",
     },
     tagline: {
       coratina: "Een shot gezonde polyfenolen", // REVIEW
       picual: "Veelzijdig lekker", // REVIEW
       nocellara: "Moeiteloos geliefd", // REVIEW
+      peranzana: "Zacht genoeg voor elke dag", // REVIEW
     },
   },
 
@@ -354,6 +356,8 @@ export const nl: Dict = {
     newBatchHeading: "Nieuwe oogst komt over ~1 week", // REVIEW
     newBatchSubtitle: "Laat je e-mailadres achter en we mailen je op de dag dat {name} 26/27 beschikbaar is.", // REVIEW
     betweenSeasonBadge: "Beschikbaar over ~1 week", // REVIEW
+    // Sold-out oil cards and format pills while the 26/27 harvest is on its way.
+    newHarvestSoon: "Uitverkocht", // TRANSLATE once the English is approved
     pastSeasonHeading: "Nocellara 25/26 is uitverkocht", // REVIEW
     pastSeasonBody: "Nocellara komt dit seizoen niet terug. De oogst 26/27 brengt Coratina, Picual en Peranzana.", // REVIEW
     attrVariety: "Variëteit",

@@ -2,12 +2,14 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { Link } from "@/lib/router-stub";
 import coratinaImage from "@/assets/bottle-coratina.webp?url";
 import picualImage from "@/assets/bottle-picual.webp?url";
+import peranzanaCutout from "@/assets/bottle-2627-peranzana.webp?url";
+import { OIL_COLOURS } from "@/lib/oilColours";
 import { DEFAULT_LOCALE, localizeHref, salePrice, shopifyContextForLocale, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { OilCardCta, SOLD_OUT_IMAGE_STYLE, addBottleFromCard } from "@/components/OilCardCta";
-import { resolveShopifyHandle } from "@/lib/productContent";
+import { resolveShopifyHandle, getProductContent } from "@/lib/productContent";
 
 const oilDefs = [
   {
@@ -19,6 +21,19 @@ const oilDefs = [
     handle: "coratina" as const,
     image: coratinaImage,
     tagline: "A hit of healthy polyphenols",
+  },
+  {
+    name: "Peranzana",
+    nameDetail: "d'Italia",
+    flavor: "Gentle & Fruity",
+    origin: "Puglia, Italy",
+    flag: "🇮🇹",
+    handle: "peranzana" as const,
+    // No top-down photo of the 26/27 bottle yet: the label cut-out stands on
+    // the oil's field colour until one is supplied.
+    image: peranzanaCutout,
+    cutoutBg: OIL_COLOURS.peranzana.field,
+    tagline: "Gentle enough for every day",
   },
   {
     name: "Picual",
@@ -157,7 +172,7 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_
             
               <div
               className="relative rounded-2xl overflow-hidden aspect-[4/5] mb-7 w-full md:max-w-[85%] mx-auto"
-              style={{ backgroundColor: "#1B4229" }}>
+              style={{ backgroundColor: "cutoutBg" in oil ? oil.cutoutBg : "#1B4229" }}>
               
                 <div
                 className="absolute inset-0 opacity-[0.04] z-[1]"
@@ -177,7 +192,7 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_
                     color: "var(--ink)"
                   }}>
                   
-                    {oil.flag} {oil.origin.toUpperCase()}
+                    {oil.flag} {(getProductContent(oil.handle, locale).tabs.details.origin || oil.origin).toUpperCase()}
                   </span>
                   <span
                   className="oil-card-label"
@@ -196,7 +211,9 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_
                 loading="lazy"
                 decoding="async"
                 alt={`${oil.name} olive oil bottle`}
-                className="w-full h-full object-cover relative z-[2] transition-transform duration-700 scale-[1.25] group-hover:scale-[1.28]"
+                className={"cutoutBg" in oil
+                  ? "w-full h-full object-contain relative z-[2] pt-[16%] pb-[8%] transition-transform duration-700 group-hover:scale-[1.03]"
+                  : "w-full h-full object-cover relative z-[2] transition-transform duration-700 scale-[1.25] group-hover:scale-[1.28]"}
                 style={soldOut ? SOLD_OUT_IMAGE_STYLE : undefined} />
               
               </div>

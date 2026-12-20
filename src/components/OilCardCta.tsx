@@ -8,8 +8,9 @@ import type { ShopifyProduct } from "@/lib/shopify";
 // shop grid, "More Varieties" on product pages) so the rules live in one place:
 //   in stock   chartreuse "ADD TO CART · price"; on sale the regular price
 //              shows struck through before the sale price
-//   sold out   dark green; either a plain "SOLD OUT" with no price, or
-//              "NOTIFY ME · price" (soldOutMode)
+//   sold out   dark green, "NEW HARVEST IN ~1 WEEK" with no price; the click
+//              either follows the card link or opens the notify form
+//              (soldOutMode)
 interface OilCardCtaProps {
   available: boolean;
   soldOutMode?: "notify" | "soldOut";
@@ -21,9 +22,10 @@ interface OilCardCtaProps {
   onClick?: (e: MouseEvent) => void;
 }
 
-export const OilCardCta = ({ available, soldOutMode = "notify", price, regularPrice, locale, onClick }: OilCardCtaProps) => {
+export const OilCardCta = ({ available, price, regularPrice, locale, onClick }: OilCardCtaProps) => {
   const t = getDict(locale);
-  const plainSoldOut = !available && soldOutMode === "soldOut";
+  // Every sold-out oil is a 26/27 oil on its way: one label, no price.
+  const plainSoldOut = !available;
   const onSale = regularPrice !== undefined && regularPrice > price;
   return (
     <button
@@ -42,7 +44,7 @@ export const OilCardCta = ({ available, soldOutMode = "notify", price, regularPr
         color: available ? "#1B4229" : "#FFFAEA",
       }}
     >
-      <span style={{ fontWeight: 700 }}>{(available ? t.product.addToCart : plainSoldOut ? t.product.soldOut : t.notify.notifyMe).toUpperCase()}</span>
+      <span style={{ fontWeight: 700 }}>{(available ? t.product.addToCart : t.product.newHarvestSoon).toUpperCase()}</span>
       {!plainSoldOut && (<>
         <span aria-hidden="true" style={{ opacity: 0.45 }}>·</span>
         {onSale && <s style={{ opacity: 0.55, textDecorationThickness: "2px" }}>{formatPrice(regularPrice!, locale)}</s>}
