@@ -289,7 +289,7 @@ export const nl: Dict = {
       attimoTitle: "ATTIMO olijfolie",
       attimoSub: "400–1.000+ mg/kg polyfenolen",
       attimoDesc:
-        "Onze olijfoliën bevatten tussen 400 en 1.000+ mg/kg polyfenolen, afhankelijk van de variëteit.", // REVIEW
+        "Onze olijfoliën bevatten 400 tot ruim 1.000 mg/kg polyfenolen, afhankelijk van de variëteit.", // REVIEW
     },
     cards: [
       {

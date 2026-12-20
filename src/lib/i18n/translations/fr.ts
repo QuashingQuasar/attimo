@@ -290,7 +290,7 @@ export const fr: Dict = {
       attimoTitle: "Huile d'olive ATTIMO",
       attimoSub: "400–1.000+ mg/kg de polyphénols",
       attimoDesc:
-        "Nos huiles d'olive se situent entre 400 et 1.000+ mg/kg de polyphénols selon la variété.", // REVIEW
+        "Nos huiles d'olive contiennent de 400 à plus de 1.000 mg/kg de polyphénols selon la variété.", // REVIEW
     },
     cards: [
       {

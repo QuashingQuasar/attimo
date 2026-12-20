@@ -289,7 +289,7 @@ export const da: Dict = {
       attimoTitle: "ATTIMO Olivenolie",
       attimoSub: "400–1.000+ mg/kg polyfenoler",
       attimoDesc:
-        "Vores olivenolier ligger mellem 400 og 1.000+ mg/kg polyfenoler afhængigt af sorten.",
+        "Vores olivenolier indeholder 400 til over 1.000 mg/kg polyfenoler afhængigt af sorten.",
     },
     cards: [
       {

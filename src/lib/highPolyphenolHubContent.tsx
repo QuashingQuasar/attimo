@@ -121,8 +121,8 @@ const en: HubContent = {
       </>
     ),
     items: [
-      { name: "Oleocanthal", icon: ICON.mortar, does: "A natural anti-inflammatory whose effect has been compared to ibuprofen — and the source of the peppery catch at the back of your throat.", proof: "471 mg/kg", sub: "in our Coratina · supermarket average ~45" },
-      { name: "Oleacein", icon: ICON.olive, does: "A powerful antioxidant studied for blood-pressure regulation and cardiovascular protection.", proof: "336 mg/kg", sub: "in our Coratina · supermarket average ~20" },
+      { name: "Oleocanthal", icon: ICON.mortar, does: "A natural anti-inflammatory whose effect has been compared to ibuprofen — and the source of the peppery catch at the back of your throat.", proof: "120 mg/kg", sub: "in our Coratina · supermarket average ~45" },
+      { name: "Oleacein", icon: ICON.olive, does: "A powerful antioxidant studied for blood-pressure regulation and cardiovascular protection.", proof: "187 mg/kg", sub: "in our Coratina · supermarket average ~20" },
       { name: "Hydroxytyrosol", icon: ICON.flask, does: "One of the most-studied olive antioxidants — and the exact compound the EU writes its olive-oil health claim around.", proof: "EU health-claim basis", sub: "≥250 mg/kg of hydroxytyrosol & derivatives" },
     ],
   },
@@ -233,8 +233,8 @@ const de: HubContent = {
       </>
     ),
     items: [
-      { name: "Oleocanthal", icon: ICON.mortar, does: "Ein natürlicher Entzündungshemmer, dessen Wirkung mit Ibuprofen verglichen wurde — und die Quelle des pfeffrigen Kratzens im Hals.", proof: "471 mg/kg", sub: "in unserem Coratina · Supermarkt-Schnitt ~45" },
-      { name: "Oleacein", icon: ICON.olive, does: "Ein starkes Antioxidans, untersucht für Blutdruckregulierung und Herz-Kreislauf-Schutz.", proof: "336 mg/kg", sub: "in unserem Coratina · Supermarkt-Schnitt ~20" },
+      { name: "Oleocanthal", icon: ICON.mortar, does: "Ein natürlicher Entzündungshemmer, dessen Wirkung mit Ibuprofen verglichen wurde — und die Quelle des pfeffrigen Kratzens im Hals.", proof: "120 mg/kg", sub: "in unserem Coratina · Supermarkt-Schnitt ~45" },
+      { name: "Oleacein", icon: ICON.olive, does: "Ein starkes Antioxidans, untersucht für Blutdruckregulierung und Herz-Kreislauf-Schutz.", proof: "187 mg/kg", sub: "in unserem Coratina · Supermarkt-Schnitt ~20" },
       { name: "Hydroxytyrosol", icon: ICON.flask, does: "Eines der am besten untersuchten Oliven-Antioxidantien — und genau die Verbindung, um die die EU ihren Health Claim formuliert.", proof: "Basis des EU-Health-Claims", sub: "≥250 mg/kg Hydroxytyrosol & Derivate" },
     ],
   },
@@ -347,8 +347,8 @@ const fr: HubContent = {
       </>
     ),
     items: [
-      { name: "Oléocanthal", icon: ICON.mortar, does: "Un anti-inflammatoire naturel dont l'effet a été comparé à l'ibuprofène — et la source du picotement poivré au fond de la gorge.", proof: "471 mg/kg", sub: "dans notre Coratina · moyenne supermarché ~45" },
-      { name: "Oléacéine", icon: ICON.olive, does: "Un puissant antioxydant étudié pour la régulation de la tension et la protection cardiovasculaire.", proof: "336 mg/kg", sub: "dans notre Coratina · moyenne supermarché ~20" },
+      { name: "Oléocanthal", icon: ICON.mortar, does: "Un anti-inflammatoire naturel dont l'effet a été comparé à l'ibuprofène — et la source du picotement poivré au fond de la gorge.", proof: "120 mg/kg", sub: "dans notre Coratina · moyenne supermarché ~45" },
+      { name: "Oléacéine", icon: ICON.olive, does: "Un puissant antioxydant étudié pour la régulation de la tension et la protection cardiovasculaire.", proof: "187 mg/kg", sub: "dans notre Coratina · moyenne supermarché ~20" },
       { name: "Hydroxytyrosol", icon: ICON.flask, does: "L'un des antioxydants de l'olive les plus étudiés — et le composé exact autour duquel l'UE rédige son allégation de santé.", proof: "base de l'allégation UE", sub: "≥250 mg/kg d'hydroxytyrosol & dérivés" },
     ],
   },
@@ -459,8 +459,8 @@ const sv: HubContent = {
       </>
     ),
     items: [
-      { name: "Oleocanthal", icon: ICON.mortar, does: "En naturlig antiinflammatorisk förening vars effekt jämförts med ibuprofen — och källan till det peppriga kittlandet längst bak i halsen.", proof: "471 mg/kg", sub: "i vår Coratina · snabbköpssnitt ~45" },
-      { name: "Oleacein", icon: ICON.olive, does: "En kraftfull antioxidant studerad för blodtrycksreglering och skydd av hjärt-kärlsystemet.", proof: "336 mg/kg", sub: "i vår Coratina · snabbköpssnitt ~20" },
+      { name: "Oleocanthal", icon: ICON.mortar, does: "En naturlig antiinflammatorisk förening vars effekt jämförts med ibuprofen — och källan till det peppriga kittlandet längst bak i halsen.", proof: "120 mg/kg", sub: "i vår Coratina · snabbköpssnitt ~45" },
+      { name: "Oleacein", icon: ICON.olive, does: "En kraftfull antioxidant studerad för blodtrycksreglering och skydd av hjärt-kärlsystemet.", proof: "187 mg/kg", sub: "i vår Coratina · snabbköpssnitt ~20" },
       { name: "Hydroxityrosol", icon: ICON.flask, does: "En av de mest studerade antioxidanterna i oliv — och exakt den förening EU formulerar sitt hälsopåstående kring.", proof: "grund för EU:s hälsopåstående", sub: "≥250 mg/kg hydroxityrosol & derivat" },
     ],
   },
@@ -571,8 +571,8 @@ const da: HubContent = {
       </>
     ),
     items: [
-      { name: "Oleocanthal", icon: ICON.mortar, does: "En naturlig antiinflammatorisk forbindelse, hvis effekt er sammenlignet med ibuprofen — og kilden til det peberagtige kildren bagest i halsen.", proof: "471 mg/kg", sub: "i vores Coratina · supermarkedsgennemsnit ~45" },
-      { name: "Oleacein", icon: ICON.olive, does: "En kraftfuld antioxidant undersøgt for blodtryksregulering og beskyttelse af hjerte-kar-systemet.", proof: "336 mg/kg", sub: "i vores Coratina · supermarkedsgennemsnit ~20" },
+      { name: "Oleocanthal", icon: ICON.mortar, does: "En naturlig antiinflammatorisk forbindelse, hvis effekt er sammenlignet med ibuprofen — og kilden til det peberagtige kildren bagest i halsen.", proof: "120 mg/kg", sub: "i vores Coratina · supermarkedsgennemsnit ~45" },
+      { name: "Oleacein", icon: ICON.olive, does: "En kraftfuld antioxidant undersøgt for blodtryksregulering og beskyttelse af hjerte-kar-systemet.", proof: "187 mg/kg", sub: "i vores Coratina · supermarkedsgennemsnit ~20" },
       { name: "Hydroxytyrosol", icon: ICON.flask, does: "En af de mest studerede antioxidanter i oliven — og præcis den forbindelse, EU formulerer sin sundhedsanprisning omkring.", proof: "grundlag for EU's anprisning", sub: "≥250 mg/kg hydroxytyrosol & derivater" },
     ],
   },
@@ -683,8 +683,8 @@ const nl: HubContent = {
       </>
     ),
     items: [
-      { name: "Oleocanthal", icon: ICON.mortar, does: "Een natuurlijke ontstekingsremmer waarvan het effect is vergeleken met ibuprofen — en de bron van de peperige prikkel achter in je keel.", proof: "471 mg/kg", sub: "in onze Coratina · supermarktgemiddelde ~45" },
-      { name: "Oleaceïne", icon: ICON.olive, does: "Een krachtige antioxidant, onderzocht voor bloeddrukregulatie en bescherming van hart en vaten.", proof: "336 mg/kg", sub: "in onze Coratina · supermarktgemiddelde ~20" },
+      { name: "Oleocanthal", icon: ICON.mortar, does: "Een natuurlijke ontstekingsremmer waarvan het effect is vergeleken met ibuprofen — en de bron van de peperige prikkel achter in je keel.", proof: "120 mg/kg", sub: "in onze Coratina · supermarktgemiddelde ~45" },
+      { name: "Oleaceïne", icon: ICON.olive, does: "Een krachtige antioxidant, onderzocht voor bloeddrukregulatie en bescherming van hart en vaten.", proof: "187 mg/kg", sub: "in onze Coratina · supermarktgemiddelde ~20" },
       { name: "Hydroxytyrosol", icon: ICON.flask, does: "Een van de best onderzochte antioxidanten uit de olijf — en precies de verbinding waar de EU haar gezondheidsclaim voor olijfolie omheen schrijft.", proof: "basis van de EU-claim", sub: "≥250 mg/kg hydroxytyrosol & derivaten" },
     ],
   },

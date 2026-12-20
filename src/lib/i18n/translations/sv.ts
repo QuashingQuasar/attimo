@@ -289,7 +289,7 @@ export const sv: Dict = {
       attimoTitle: "ATTIMO Olivolja",
       attimoSub: "400–1.000+ mg/kg polyfenoler",
       attimoDesc:
-        "Våra olivoljor ligger mellan 400 och 1.000+ mg/kg polyfenoler beroende på sort.",
+        "Våra olivoljor innehåller 400 till drygt 1.000 mg/kg polyfenoler beroende på sort.",
     },
     cards: [
       {

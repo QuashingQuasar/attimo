@@ -296,7 +296,7 @@ export const de: Dict = {
       attimoTitle: "ATTIMO Olivenöl",
       attimoSub: "400–1.000+ mg/kg Polyphenole",
       attimoDesc:
-        "Unsere Olivenöle liegen je nach Sorte zwischen 400 und 1.000+ mg/kg Polyphenolen.", // REVIEW
+        "Unsere Olivenöle enthalten je nach Sorte 400 bis über 1.000 mg/kg Polyphenole.", // REVIEW
     },
     cards: [
       {
