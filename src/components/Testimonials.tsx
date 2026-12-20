@@ -19,10 +19,12 @@ const testimonialMeta = [
 ];
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sep", "Oct", "Nov", "Dec"];
-// "2026-11-27" -> "27 Nov 2026", the same form as the store reviews above.
-const formatReviewDate = (iso: string) => {
+// "2026-11-27" -> "27 Nov 2026" in English (as before); other languages use
+// their own month names ("27 nov. 2026", "27. Nov. 2026").
+const formatReviewDate = (iso: string, lang: string) => {
   const [y, m, d] = iso.split("-");
-  return `${d} ${MONTHS[Number(m) - 1]} ${y}`;
+  if (lang === "en") return `${d} ${MONTHS[Number(m) - 1]} ${y}`;
+  return new Intl.DateTimeFormat(lang, { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 };
 
 interface TestimonialItem {
@@ -55,7 +57,7 @@ const TestimonialCard = ({ item, cardBg }: { item: TestimonialItem; cardBg?: str
 export const Testimonials = ({ headingColor = "rgb(205, 219, 45)", locale = DEFAULT_LOCALE, bg = "#1A431D", cardBg, reviews }: { headingColor?: string; locale?: Locale; bg?: string; cardBg?: string; reviews?: ProductReview[] }) => {
   const t = getDict(locale).testimonials;
   const testimonials: TestimonialItem[] = reviews && reviews.length > 0
-    ? reviews.map((r) => ({ name: r.author, date: formatReviewDate(r.date), title: r.title, text: r.body }))
+    ? reviews.map((r) => ({ name: r.author, date: formatReviewDate(r.date, locale.hreflang), title: r.title, text: r.body }))
     : testimonialMeta.map((m, i) => ({ ...m, title: t.reviews[i].title, text: t.reviews[i].text }));
   // Too few cards to fill the scrolling row: show them side by side instead.
   const scroll = testimonials.length >= 4;

@@ -162,7 +162,13 @@ const SEASON_BY_OIL: Partial<Record<Handle, { cutout: string; harvestBadge: stri
   picual: { cutout: picual2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" },
 };
 const lab = await LAB_BY_OIL[handle as keyof typeof LAB_BY_OIL]();
-const season = SEASON_BY_OIL[handle];
+// Badge and harvest date in the page's language ("Récolte 26/27", "octobre 2026").
+const seasonBase = SEASON_BY_OIL[handle];
+const season = seasonBase && {
+  ...seasonBase,
+  harvestBadge: seasonBase.harvestBadge.replace("Harvest", dict.product.attrHarvest),
+  harvestDate: new Intl.DateTimeFormat(locale.hreflang, { month: "long", year: "numeric" }).format(new Date("2026-10-15T12:00:00Z")),
+};
 
 ---
 

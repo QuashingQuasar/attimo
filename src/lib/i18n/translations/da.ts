@@ -142,7 +142,7 @@ export const da: Dict = {
     returning: "Tilbage",
     new: "Ny",
     origins: { coratina: "Apulien", peranzana: "Apulien", picual: "Andalusien" },
-    oils: { coratina: "Kraftig & pebret. 847 mg/kg polyfenoler ved sidste høst.", peranzana: "Den milde af de tre. Tager Nocellaras plads.", picual: "Grøn & græsset. Tidlig høst fra Jaén." },
+    oils: { coratina: "Kraftig & Intens", peranzana: "Mild & Frugtig", picual: "Grøn & Græsagtig" },
     steps: [
       { label: "Presning", when: "midt i oktober" },
       { label: "Laboratorieanalyse", when: "midt i november" },
@@ -349,11 +349,11 @@ export const da: Dict = {
     soldOut: "Udsolgt",
     comingSoon: "Kommer snart",
     backSoon: "Snart igen",
-    newBatchHeading: "Ny høst på vej",
-    newBatchSubtitle: "Vi sender dig en e-mail, så snart {name} fra den nye høst er tilgængelig.",
-    betweenSeasonBadge: "Udsolgt", // TRANSLATE once the English is approved
-    pastSeasonHeading: "Nocellara 25/26 has sold out", // TRANSLATE once the English is approved
-    pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // TRANSLATE once the English is approved
+    newBatchHeading: "Ny høst kommer om ~1 uge", // REVIEW
+    newBatchSubtitle: "Skriv din e-mail, så skriver vi til dig den dag, {name} 26/27 er tilgængelig.", // REVIEW
+    betweenSeasonBadge: "Tilgængelig om ~1 uge", // REVIEW
+    pastSeasonHeading: "Nocellara 25/26 er udsolgt", // REVIEW
+    pastSeasonBody: "Nocellara vender ikke tilbage i denne sæson. Høsten 26/27 byder på Coratina, Picual og Peranzana.", // REVIEW
     attrVariety: "Sort",
     attrOrigin: "Oprindelse",
     attrHarvest: "Høst",
@@ -367,6 +367,7 @@ export const da: Dict = {
     shipsTomorrow: "Bestil i dag, sendes i morgen",
     viewLabResults: "Se labresultater",
     howToReadLabValues: "Sådan læser du labværdier for olivenolie",
+    whyHighPolyphenols: "Hvorfor mange polyfenoler?", // REVIEW
     polyphenolMethods: "Sådan måles polyfenoler",
     waitingResults: "(Afventer resultater)",
     polyTooltipAria: "Hvad betyder bioaktive polyfenoler?",

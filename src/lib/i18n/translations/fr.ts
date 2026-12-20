@@ -143,7 +143,7 @@ export const fr: Dict = {
     returning: "De retour",
     new: "Nouveau",
     origins: { coratina: "Pouilles", peranzana: "Pouilles", picual: "Andalousie" },
-    oils: { coratina: "Puissante et poivrée. 847 mg/kg de polyphénols à la dernière récolte.", peranzana: "La plus douce des trois. Elle prend la place de la Nocellara.", picual: "Verte et herbacée. Récolte précoce de Jaén." },
+    oils: { coratina: "Corsé et Intense", peranzana: "Doux et Fruité", picual: "Vert et Herbacé" },
     steps: [
       { label: "Pressage", when: "mi-octobre" },
       { label: "Analyse en labo", when: "mi-novembre" },
@@ -352,11 +352,11 @@ export const fr: Dict = {
     soldOut: "Épuisé",
     comingSoon: "Bientôt disponible",
     backSoon: "Bientôt de retour",
-    newBatchHeading: "Nouvelle récolte en route",
-    newBatchSubtitle: "Nous vous enverrons un e-mail dès que la {name} de la nouvelle récolte sera disponible.",
-    betweenSeasonBadge: "Épuisé", // TRANSLATE once the English is approved
-    pastSeasonHeading: "Nocellara 25/26 has sold out", // TRANSLATE once the English is approved
-    pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // TRANSLATE once the English is approved
+    newBatchHeading: "La nouvelle récolte arrive dans ~1 semaine", // REVIEW
+    newBatchSubtitle: "Laissez votre e-mail et nous vous écrirons le jour où l'huile {name} 26/27 sera disponible.", // REVIEW
+    betweenSeasonBadge: "Disponible dans ~1 semaine", // REVIEW
+    pastSeasonHeading: "La Nocellara 25/26 est épuisée", // REVIEW
+    pastSeasonBody: "La Nocellara ne revient pas cette saison. La récolte 26/27 apporte la Coratina, le Picual et la Peranzana.", // REVIEW
     attrVariety: "Variété",
     attrOrigin: "Origine",
     attrHarvest: "Récolte",
@@ -370,6 +370,7 @@ export const fr: Dict = {
     shipsTomorrow: "Commandez aujourd'hui, expédié demain", // REVIEW
     viewLabResults: "Voir les résultats de laboratoire",
     howToReadLabValues: "Comment lire une analyse d'huile d'olive",
+    whyHighPolyphenols: "Pourquoi viser les polyphénols ?", // REVIEW
     polyphenolMethods: "Comment les polyphénols sont mesurés",
     waitingResults: "(En attente des résultats)",
     polyTooltipAria: "Que signifie Polyphénols bioactifs ?",

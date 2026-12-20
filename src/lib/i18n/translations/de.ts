@@ -149,7 +149,7 @@ export const de: Dict = {
     returning: "Zurück",
     new: "Neu",
     origins: { coratina: "Apulien", peranzana: "Apulien", picual: "Andalusien" },
-    oils: { coratina: "Kräftig & pfeffrig. 847 mg/kg Polyphenole in der letzten Ernte.", peranzana: "Das sanfte der drei. Nimmt den Platz von Nocellara ein.", picual: "Grün & grasig. Frühe Ernte aus Jaén." },
+    oils: { coratina: "Kräftig & Intensiv", peranzana: "Mild & Fruchtig", picual: "Grün & Grasig" },
     steps: [
       { label: "Pressen", when: "Mitte Oktober" },
       { label: "Laboranalyse", when: "Mitte November" },
@@ -358,11 +358,11 @@ export const de: Dict = {
     soldOut: "Ausverkauft",
     comingSoon: "Demnächst verfügbar",
     backSoon: "Bald zurück",
-    newBatchHeading: "Neue Ernte unterwegs",
-    newBatchSubtitle: "Wir schicken dir eine E-Mail, sobald {name} aus der neuen Ernte verfügbar ist.",
-    betweenSeasonBadge: "Ausverkauft", // TRANSLATE once the English is approved
-    pastSeasonHeading: "Nocellara 25/26 has sold out", // TRANSLATE once the English is approved
-    pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // TRANSLATE once the English is approved
+    newBatchHeading: "Neue Ernte kommt in ~1 Woche", // REVIEW
+    newBatchSubtitle: "Hinterlasse deine E-Mail und wir schreiben dir an dem Tag, an dem {name} 26/27 verfügbar ist.", // REVIEW
+    betweenSeasonBadge: "Verfügbar in ~1 Woche", // REVIEW
+    pastSeasonHeading: "Nocellara 25/26 ist ausverkauft", // REVIEW
+    pastSeasonBody: "Nocellara kommt diese Saison nicht zurück. Die Ernte 26/27 bringt Coratina, Picual und Peranzana.", // REVIEW
     attrVariety: "Sorte",
     attrOrigin: "Herkunft",
     attrHarvest: "Ernte",
@@ -378,6 +378,7 @@ export const de: Dict = {
     shipsTomorrow: "Heute bestellt, morgen verschickt", // REVIEW
     viewLabResults: "Laborergebnisse ansehen",
     howToReadLabValues: "So lesen Sie eine Olivenöl-Analyse",
+    whyHighPolyphenols: "Warum viele Polyphenole?", // REVIEW
     polyphenolMethods: "Wie Polyphenole gemessen werden",
     waitingResults: "(Warten auf Ergebnisse)",
     polyTooltipAria: "Was bedeutet Bioaktive Polyphenole?",

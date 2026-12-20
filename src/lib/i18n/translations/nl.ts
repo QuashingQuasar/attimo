@@ -142,7 +142,7 @@ export const nl: Dict = {
     returning: "Terug",
     new: "Nieuw",
     origins: { coratina: "Apulië", peranzana: "Apulië", picual: "Andalusië" },
-    oils: { coratina: "Krachtig & peperig. 847 mg/kg polyfenolen bij de vorige oogst.", peranzana: "De zachte van de drie. Neemt de plaats van Nocellara in.", picual: "Groen & grassig. Vroege oogst uit Jaén." },
+    oils: { coratina: "Krachtig & Pittig", peranzana: "Zacht & Fruitig", picual: "Groen & Grassig" },
     steps: [
       { label: "Persen", when: "half oktober" },
       { label: "Labanalyse", when: "half november" },
@@ -351,11 +351,11 @@ export const nl: Dict = {
     soldOut: "Uitverkocht",
     comingSoon: "Binnenkort beschikbaar",
     backSoon: "Binnenkort terug",
-    newBatchHeading: "Nieuwe oogst onderweg",
-    newBatchSubtitle: "We sturen je een e-mail zodra {name} van de nieuwe oogst beschikbaar is.",
-    betweenSeasonBadge: "Uitverkocht", // TRANSLATE once the English is approved
-    pastSeasonHeading: "Nocellara 25/26 has sold out", // TRANSLATE once the English is approved
-    pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // TRANSLATE once the English is approved
+    newBatchHeading: "Nieuwe oogst komt over ~1 week", // REVIEW
+    newBatchSubtitle: "Laat je e-mailadres achter en we mailen je op de dag dat {name} 26/27 beschikbaar is.", // REVIEW
+    betweenSeasonBadge: "Beschikbaar over ~1 week", // REVIEW
+    pastSeasonHeading: "Nocellara 25/26 is uitverkocht", // REVIEW
+    pastSeasonBody: "Nocellara komt dit seizoen niet terug. De oogst 26/27 brengt Coratina, Picual en Peranzana.", // REVIEW
     attrVariety: "Variëteit",
     attrOrigin: "Herkomst",
     attrHarvest: "Oogst",
@@ -372,6 +372,7 @@ export const nl: Dict = {
     shipsTomorrow: "Vandaag besteld, morgen verzonden", // REVIEW
     viewLabResults: "Bekijk labresultaten",
     howToReadLabValues: "Zo lees je de labwaarden van olijfolie",
+    whyHighPolyphenols: "Waarom veel polyfenolen?", // REVIEW
     polyphenolMethods: "Hoe polyfenolen gemeten worden",
     waitingResults: "(In afwachting van resultaten)",
     polyTooltipAria: "Wat betekent Bioactieve polyfenolen?",

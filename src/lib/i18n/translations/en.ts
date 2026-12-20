@@ -401,6 +401,7 @@ export const en = {
     shipsTomorrow: "Order today, ships tomorrow", // REVIEW
     viewLabResults: "View lab results",
     howToReadLabValues: "How to read olive oil lab values",
+    whyHighPolyphenols: "Why high polyphenols?",
     polyphenolMethods: "How polyphenols are measured",
     waitingResults: "(Waiting for results)",
     polyTooltipAria: "What does Bioactive Polyphenols mean?",

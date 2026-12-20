@@ -2,7 +2,7 @@
 // productContentMap in productContent.ts EXACTLY (same keys, same numeric
 // values, units, lab figures, icon paths, colours, coordinates). Only the
 // human-readable strings are translated. Proper names (Coratina, Picual,
-// Nocellara), origin tags ("Puglia, Italy" etc.) and all numbers are kept
+// Nocellara), and all numbers are kept
 // verbatim. All persuasion copy here is // REVIEW — drafted for a native pass.
 import type { ProductContent } from "./productContent";
 
@@ -29,7 +29,7 @@ export const productContentFrMap: Record<string, ProductContent> = {
     ],
     tabs: {
       details: {
-        origin: "Puglia, Italy",
+        origin: "Pouilles, Italie",
         olive: "Coratina",
         flavor: "Corsé et Intense", // REVIEW
         store: "tenir à l'abri de la lumière et de la chaleur", // REVIEW
@@ -52,7 +52,7 @@ export const productContentFrMap: Record<string, ProductContent> = {
         "La Coratina est une olive intransigeante, la reine des polyphénols. Elle donne une huile intense et amère, avec une vraie poigne, le genre que les aficionados prennent à la cuillère comme une dose quotidienne de longévité.", // REVIEW
       quickRef: [
         { label: "VARIÉTÉ", value: "100% Coratina" },
-        { label: "ORIGINE", value: "Puglia, Italy" },
+        { label: "ORIGINE", value: "Pouilles, Italie" },
         { label: "SAVEUR", value: "Corsé et Intense" }, // REVIEW
         { label: "USAGE", value: "en filet sur les aliments frais" }, // REVIEW
         { label: "CONSERVATION", value: "à l'abri de la lumière et de la chaleur" }, // REVIEW
@@ -135,7 +135,7 @@ export const productContentFrMap: Record<string, ProductContent> = {
     ],
     tabs: {
       details: {
-        origin: "Sicily, Italy",
+        origin: "Sicile, Italie",
         olive: "Nocellara",
         flavor: "Doux et Fruité", // REVIEW
         store: "tenir à l'abri de la lumière et de la chaleur", // REVIEW
@@ -158,7 +158,7 @@ export const productContentFrMap: Record<string, ProductContent> = {
         "La Nocellara di Belice est une généreuse olive sicilienne, l'un des cépages les plus prisés d'Italie. Elle donne une huile douce aux notes fruitées et à la texture veloutée, facile à apprécier et à utiliser au quotidien.", // REVIEW
       quickRef: [
         { label: "VARIÉTÉ", value: "100% Nocellara" },
-        { label: "ORIGINE", value: "Sicily, Italy" },
+        { label: "ORIGINE", value: "Sicile, Italie" },
         { label: "SAVEUR", value: "Doux et Fruité" }, // REVIEW
         { label: "USAGE", value: "verser en filet sur des aliments frais" }, // REVIEW
         { label: "CONSERVATION", value: "à l'abri de la lumière et de la chaleur" }, // REVIEW
@@ -231,7 +231,7 @@ export const productContentFrMap: Record<string, ProductContent> = {
     ],
     tabs: {
       details: {
-        origin: "Jaén, Spain",
+        origin: "Jaén, Espagne",
         olive: "Picual",
         flavor: "Vert et Herbacé", // REVIEW
         store: "tenir à l'abri de la lumière et de la chaleur", // REVIEW
@@ -254,7 +254,7 @@ export const productContentFrMap: Record<string, ProductContent> = {
         "La Picual est l'olive la plus expressive et la plus plantée d'Espagne. Elle donne une huile vibrante avec une fraîche pointe verte. Polyvalente en cuisine, avec assez de caractère pour rester intéressante.", // REVIEW
       quickRef: [
         { label: "VARIÉTÉ", value: "100% Picual" },
-        { label: "ORIGINE", value: "Jaén, Spain" },
+        { label: "ORIGINE", value: "Jaén, Espagne" },
         { label: "SAVEUR", value: "Vert et Herbacé" }, // REVIEW
         { label: "USAGE", value: "arroser les aliments frais" }, // REVIEW
         { label: "CONSERVATION", value: "à l'abri de la lumière et de la chaleur" }, // REVIEW
@@ -368,7 +368,7 @@ productContentFrMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
   ],
   "tabs": {
     "details": {
-      "origin": "Puglia, Italy",
+      "origin": "Pouilles, Italie",
       "olive": "Peranzana",
       "flavor": "Doux et Fruité",
       "store": "tenir à l'abri de la lumière et de la chaleur",
@@ -404,7 +404,7 @@ productContentFrMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       },
       {
         "label": "ORIGINE",
-        "value": "Puglia, Italy"
+        "value": "Pouilles, Italie"
       },
       {
         "label": "SAVEUR",

@@ -2,7 +2,7 @@
 // productContentMap in productContent.ts EXACTLY (same keys, same numeric
 // values, units, lab figures, icon paths, colours, coordinates). Only the
 // human-readable strings are translated. Proper names (Coratina, Picual,
-// Nocellara), origin tags ("Puglia, Italy" etc.) and all numbers are kept
+// Nocellara), and all numbers are kept
 // verbatim. All persuasion copy here is // REVIEW — drafted for a native pass.
 import type { ProductContent } from "./productContent";
 
@@ -29,7 +29,7 @@ export const productContentDeMap: Record<string, ProductContent> = {
     ],
     tabs: {
       details: {
-        origin: "Puglia, Italy",
+        origin: "Apulien, Italien",
         olive: "Coratina",
         flavor: "Kräftig & Intensiv", // REVIEW
         store: "vor Licht und Hitze schützen", // REVIEW
@@ -52,7 +52,7 @@ export const productContentDeMap: Record<string, ProductContent> = {
         "Coratina ist eine kompromisslose Olive, die Königin der Polyphenole. Sie presst ein intensives, bitteres Öl mit echtem Grip – die Sorte, die Liebhaber löffelweise als tägliche Longevity-Dosis zu sich nehmen.", // REVIEW
       quickRef: [
         { label: "SORTE", value: "100% Coratina" },
-        { label: "HERKUNFT", value: "Puglia, Italy" },
+        { label: "HERKUNFT", value: "Apulien, Italien" },
         { label: "GESCHMACK", value: "Kräftig & Intensiv" }, // REVIEW
         { label: "VERWENDUNG", value: "über frische Speisen träufeln" }, // REVIEW
         { label: "LAGERUNG", value: "vor Licht und Hitze schützen" }, // REVIEW
@@ -135,7 +135,7 @@ export const productContentDeMap: Record<string, ProductContent> = {
     ],
     tabs: {
       details: {
-        origin: "Sicily, Italy",
+        origin: "Sizilien, Italien",
         olive: "Nocellara",
         flavor: "Mild & Fruchtig", // REVIEW
         store: "vor Licht und Hitze schützen", // REVIEW
@@ -158,7 +158,7 @@ export const productContentDeMap: Record<string, ProductContent> = {
         "Die Nocellara di Belice ist eine großzügige sizilianische Olive, eine der angesehensten Sorten Italiens. Sie presst ein mildes Öl mit fruchtigen Noten und samtiger Textur, das man leicht mag und täglich verwendet.", // REVIEW
       quickRef: [
         { label: "SORTE", value: "100% Nocellara" },
-        { label: "HERKUNFT", value: "Sicily, Italy" },
+        { label: "HERKUNFT", value: "Sizilien, Italien" },
         { label: "GESCHMACK", value: "Mild & Fruchtig" }, // REVIEW
         { label: "VERWENDUNG", value: "über frische Speisen träufeln" }, // REVIEW
         { label: "LAGERUNG", value: "vor Licht und Hitze schützen" }, // REVIEW
@@ -231,7 +231,7 @@ export const productContentDeMap: Record<string, ProductContent> = {
     ],
     tabs: {
       details: {
-        origin: "Jaén, Spain",
+        origin: "Jaén, Spanien",
         olive: "Picual",
         flavor: "Grün & Grasig", // REVIEW
         store: "vor Licht und Hitze schützen", // REVIEW
@@ -254,7 +254,7 @@ export const productContentDeMap: Record<string, ProductContent> = {
         "Picual ist die ausdrucksstärkste und meistgepflanzte Olive Spaniens. Sie presst ein lebendiges Öl mit frischer grüner Note. Ein Allrounder in der Küche, mit genug Charakter, um interessant zu bleiben.", // REVIEW
       quickRef: [
         { label: "SORTE", value: "100% Picual" },
-        { label: "HERKUNFT", value: "Jaén, Spain" },
+        { label: "HERKUNFT", value: "Jaén, Spanien" },
         { label: "GESCHMACK", value: "Grün & Grasig" }, // REVIEW
         { label: "VERWENDUNG", value: "über frische Speisen träufeln" }, // REVIEW
         { label: "LAGERUNG", value: "vor Licht und Hitze schützen" }, // REVIEW
@@ -368,7 +368,7 @@ productContentDeMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
   ],
   "tabs": {
     "details": {
-      "origin": "Puglia, Italy",
+      "origin": "Apulien, Italien",
       "olive": "Peranzana",
       "flavor": "Mild & Fruchtig",
       "store": "vor Licht und Hitze schützen",
@@ -404,7 +404,7 @@ productContentDeMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       },
       {
         "label": "HERKUNFT",
-        "value": "Puglia, Italy"
+        "value": "Apulien, Italien"
       },
       {
         "label": "GESCHMACK",

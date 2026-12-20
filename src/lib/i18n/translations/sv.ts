@@ -142,7 +142,7 @@ export const sv: Dict = {
     returning: "Tillbaka",
     new: "Ny",
     origins: { coratina: "Apulien", peranzana: "Apulien", picual: "Andalusien" },
-    oils: { coratina: "Kraftig & pepprig. 847 mg/kg polyfenoler förra skörden.", peranzana: "Den milda av de tre. Tar Nocellaras plats.", picual: "Grön & gräsig. Tidig skörd från Jaén." },
+    oils: { coratina: "Kraftig & Intensiv", peranzana: "Mjuk & Fruktig", picual: "Grön & Gräsig" },
     steps: [
       { label: "Pressning", when: "mitten av oktober" },
       { label: "Labbanalys", when: "mitten av november" },
@@ -349,11 +349,11 @@ export const sv: Dict = {
     soldOut: "Slutsåld",
     comingSoon: "Kommer snart",
     backSoon: "Snart åter",
-    newBatchHeading: "Ny skörd på väg",
-    newBatchSubtitle: "Vi mejlar dig så snart {name} från den nya skörden finns tillgänglig.",
-    betweenSeasonBadge: "Slutsåld", // TRANSLATE once the English is approved
-    pastSeasonHeading: "Nocellara 25/26 has sold out", // TRANSLATE once the English is approved
-    pastSeasonBody: "Nocellara does not return this season. The 26/27 harvest brings Coratina, Picual and Peranzana.", // TRANSLATE once the English is approved
+    newBatchHeading: "Ny skörd kommer om ~1 vecka", // REVIEW
+    newBatchSubtitle: "Lämna din e-post så mejlar vi dig samma dag som {name} 26/27 finns tillgänglig.", // REVIEW
+    betweenSeasonBadge: "Tillgänglig om ~1 vecka", // REVIEW
+    pastSeasonHeading: "Nocellara 25/26 är slutsåld", // REVIEW
+    pastSeasonBody: "Nocellara kommer inte tillbaka den här säsongen. Skörden 26/27 bjuder på Coratina, Picual och Peranzana.", // REVIEW
     attrVariety: "Sort",
     attrOrigin: "Ursprung",
     attrHarvest: "Skörd",
@@ -367,6 +367,7 @@ export const sv: Dict = {
     shipsTomorrow: "Beställ idag, skickas imorgon",
     viewLabResults: "Se labbresultat",
     howToReadLabValues: "Så läser du labbvärden för olivolja",
+    whyHighPolyphenols: "Varför mycket polyfenoler?", // REVIEW
     polyphenolMethods: "Så mäts polyfenoler",
     waitingResults: "(Väntar på resultat)",
     polyTooltipAria: "Vad betyder bioaktiva polyfenoler?",

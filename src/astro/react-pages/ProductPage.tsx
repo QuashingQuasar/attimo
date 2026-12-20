@@ -1004,14 +1004,14 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   <Lightbulb size={18} />
                   {t.howToReadLabValues}
                 </a>
-                {/* Internal link into the high-polyphenol category hub (English-only
-                    for v1; the localized PDPs link to the same canonical hub). */}
+                {/* Internal link into the high-polyphenol category hub, in the
+                    page's language. */}
                 <a
-                href="/high-polyphenol-olive-oil"
+                href={({ en: "/high-polyphenol-olive-oil", de: "/de/polyphenolreiches-olivenoel", fr: "/fr/huile-olive-riche-polyphenols", sv: "/se/polyfenolrik-olivolja", da: "/dk/polyfenolrig-olivenolie", nl: "/nl/polyfenolrijke-olijfolie" } as Record<string, string>)[locale.lang] ?? "/high-polyphenol-olive-oil"}
                 className="inline-flex items-center gap-2 text-olive-dark hover:text-olive-medium transition-colors underline underline-offset-4 decoration-olive-dark/30"
                 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.85rem, 1vw, 1.05rem)' }}>
                   <Sparkles size={18} />
-                  Why high polyphenols?
+                  {t.whyHighPolyphenols}
                 </a>
                 {/* Explains what the polyphenol figure above actually measures.
                     Deliberately NOT on Picual: its number came from a different
