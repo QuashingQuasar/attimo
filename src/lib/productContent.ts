@@ -460,7 +460,7 @@ productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       { title: "Early Harvest", description: "Harvested early when the olives are highest in polyphenols that boost flavour and health benefits.", icon: "/icons/basket-2.svg" },
       { title: "100% Peranzana", description: "An olive variety native to the north of Puglia, around Foggia.", icon: "/icons/branch-2.svg" },
       { title: "Cold Pressed", description: "Pressed within hours of harvest at low temperatures to preserve every drop of flavour and nutrition.", icon: "/icons/olive.svg" },
-      { title: "Organic", description: "Grown organically, without synthetic pesticides or fertilisers. The lab's pesticide screen found no residue above 0.01 mg/kg.", icon: "/icons/bread-2.svg" },
+      { title: "Good On Everything", description: "Silk up fresh pasta, dress fish crudo & tartare, marinate vegetables, finish roast chicken, try on ice cream.", icon: "/icons/bread-2.svg" },
     ],
   },
   labTrust: {
