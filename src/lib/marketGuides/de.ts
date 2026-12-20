@@ -131,7 +131,7 @@ export const de: MarketGuideContent = {
   faq: {
     heading: "Häufige Fragen",
     items: [
-      { question: "Versendet ATTIMO nach Deutschland?", answer: "Ja. Der Versand kostet {standard} und ist ab {freeFrom} kostenlos. Bestellungen kommen innerhalb von {daysText} an." },
+      { question: "Versendet ATTIMO nach Deutschland?", answer: "Ja. Der Versand kostet {standard} und ist ab {freeFrom} kostenlos. Die Lieferung dauert {daysText}." },
       { question: "Welches Öl in Deutschland hat den höchsten Polyphenolwert?", answer: "Das hängt davon ab, wie gemessen wurde. Die Tabelle zeigt jeden veröffentlichten Wert mit seiner Methode, und die zwei Hauptstoffe in einer eigenen Spalte. ATTIMO Coratina 26/27 misst 1.094 mg/kg (HPLC, IOC-Methode 2), davon 307 mg/kg Oleocanthal plus Oleacein." },
       { question: "Wie vergleiche ich verschiedene Marken?", answer: "So, wie es dieser Leitfaden macht. Zuerst ein echtes Erntedatum auf der Flasche, damit du weißt, wie alt das Öl ist. Dann ein Polyphenolwert mit dem Laborbericht dahinter und der Methode, mit der gemessen wurde, denn verschiedene Methoden liefern verschiedene Werte für dasselbe Öl. Bei unterschiedlichen Methoden vergleichst du Oleocanthal + Oleacein, denn die weist jedes Labor einzeln aus. Dann, ob die Marke nach {market} liefert, in wie vielen Tagen und zu welchen Kosten, in ihren eigenen Worten." },
       { question: "Kann ich ATTIMO in einem Laden in Deutschland kaufen?", answer: "Derzeit über den Webshop. Läden in Deutschland werden hier genannt, sobald es sie gibt." },

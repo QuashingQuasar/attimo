@@ -13,7 +13,10 @@ export const GUIDE_FOOTER_LINKS: Record<string, { label: string; href: string }[
     { label: "Huile d'olive riche en polyphénols en France", href: "/fr/huile-olive-riche-polyphenols-acheter-france" },
     { label: "Huile d'olive riche en polyphénols en Belgique", href: "/fr/huile-olive-riche-polyphenols-acheter-belgique" },
   ],
-  de: [{ label: "Polyphenolreiches Olivenöl in Deutschland", href: "/de/polyphenolreiches-olivenoel-kaufen-deutschland" }],
+  de: [
+    { label: "Polyphenolreiches Olivenöl in Deutschland", href: "/de/polyphenolreiches-olivenoel-kaufen-deutschland" },
+    { label: "Polyphenolreiches Olivenöl in Österreich", href: "/de/polyphenolreiches-olivenoel-kaufen-oesterreich" },
+  ],
   sv: [{ label: "Polyfenolrik olivolja i Sverige", href: "/se/kop-polyfenolrik-olivolja-i-sverige" }],
   da: [{ label: "Polyfenolrig olivenolie i Danmark", href: "/dk/polyfenolrig-olivenolie-koeb-i-danmark" }],
   pl: [{ label: "Oliwa wysokopolifenolowa w Polsce", href: "/pl/oliwa-wysokopolifenolowa-gdzie-kupic" }],

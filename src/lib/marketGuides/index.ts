@@ -9,12 +9,13 @@ import { fr, FR_SHIPPING } from "./fr";
 import { europe, EUROPE_SHIPPING } from "./europe";
 import { pl, PL_SHIPPING } from "./pl";
 import { cs, CZ_SHIPPING } from "./cs";
+import { at, AT_SHIPPING } from "./at";
 import type { MarketGuideContent, ShipEvidence, CriterionKey } from "./types";
 import { GUIDE_FOOTER_LINKS } from "./footerLinks";
 
 export type { MarketGuideContent, ShipEvidence, CriterionKey };
 
-export type GuideId = "nl" | "beNl" | "beFr" | "fr" | "de" | "da" | "sv" | "pl" | "cs" | "en" | "europe";
+export type GuideId = "nl" | "beNl" | "beFr" | "fr" | "de" | "da" | "sv" | "pl" | "cs" | "at" | "en" | "europe";
 
 export const MARKET_GUIDES: Record<GuideId, { content: MarketGuideContent; shipping: Record<string, ShipEvidence> }> = {
   nl: { content: nl, shipping: NL_SHIPPING },
@@ -26,6 +27,7 @@ export const MARKET_GUIDES: Record<GuideId, { content: MarketGuideContent; shipp
   fr: { content: fr, shipping: FR_SHIPPING },
   pl: { content: pl, shipping: PL_SHIPPING },
   cs: { content: cs, shipping: CZ_SHIPPING },
+  at: { content: at, shipping: AT_SHIPPING },
   // English mother copy, rendered as a noindex prototype on the Netherlands data.
   en: { content: en, shipping: EN_NL_SHIPPING },
   // Europe, in English: every oil a buyer in Europe can order.
@@ -50,6 +52,7 @@ export const MARKET_GUIDE_LINKS: Record<string, GuideLink[]> = {
   ],
   de: [
     { href: de.slug, hub: "Kaufratgeber: polyphenolreiches Olivenöl in Deutschland, mit Preisen und Versandkosten →", indexLabel: "Polyphenolreiches Olivenöl kaufen in Deutschland", indexBody: "Welche dieser Öle du in Deutschland kaufen kannst, mit Preis, Versandkosten und Lieferzeit je Marke.", indexCta: "Zum Kaufratgeber →" },
+    { href: at.slug, hub: "Kaufratgeber: polyphenolreiches Olivenöl in Österreich, mit Preisen und Versandkosten →", indexLabel: "Polyphenolreiches Olivenöl kaufen in Österreich", indexBody: "Welche dieser Öle du nach Österreich bestellen kannst, mit Preis, Versandkosten und Lieferzeit je Marke.", indexCta: "Zum Kaufratgeber →" },
   ],
   sv: [
     { href: sv.slug, hub: "Köpguide: polyfenolrik olivolja i Sverige, med priser och frakt →", indexLabel: "Köp polyfenolrik olivolja i Sverige", indexBody: "Vilka av dessa oljor du kan köpa i Sverige, med pris, frakt och leveranstid per märke.", indexCta: "Till köpguiden →" },
