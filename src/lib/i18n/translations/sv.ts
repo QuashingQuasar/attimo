@@ -287,9 +287,9 @@ export const sv: Dict = {
       blueprintDesc:
         "Bryan Johnson lägger miljoner på att optimera sin hälsa för livslängd. Hans Blueprint-olivolja, med 400 mg/kg polyfenoler, är en av de mest kända polyfenolrika oljorna på marknaden.",
       attimoTitle: "ATTIMO Olivolja",
-      attimoSub: "400–900 mg/kg polyfenoler",
+      attimoSub: "400–1.000+ mg/kg polyfenoler",
       attimoDesc:
-        "Våra olivoljor ligger mellan 400 och 900 mg/kg polyfenoler beroende på sort.",
+        "Våra olivoljor ligger mellan 400 och 1.000+ mg/kg polyfenoler beroende på sort.",
     },
     cards: [
       {

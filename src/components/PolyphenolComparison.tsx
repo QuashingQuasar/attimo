@@ -98,7 +98,7 @@ export const PolyphenolComparison = ({ productValue = 904, productLabel = "ATTIM
                       </span>
                       {index === 3 &&
                       <span className="font-bold text-cream whitespace-nowrap text-sm md:text-base" style={{ fontSize: 'clamp(0.875rem, 1.2vw, 1.375rem)' }}>
-                          400-900 mg/kg
+                          {locale.lang === "en" ? "400-1,000+" : "400-1.000+"} mg/kg
                         </span>
                       }
                     </div>

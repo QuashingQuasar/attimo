@@ -50,7 +50,7 @@ export const da: MarketGuideContent = {
     introPre: "De rigeste på oleocanthal og oleacein først, som i ",
     introLink: "Polyfenolindekset",
     introPost: ". Det er de to bedst undersøgte polyfenoler. Laboratorier måler dem på samme måde, uanset metode. Olier, der kun offentliggør en total, står til sidst.",
-    labels: { value: "€ pr. 100 mg oleocanthal + oleacein", attimoName: "ATTIMO Coratina", attimoSub: "Belgisk mærke · også Nocellara og Picual", price: "Pris", priceNote: "producentens pris, {verified}", method: "Målt med", methodLink: "hvad betyder det?", compounds: "Oleocanthal + oleacein", total: "Polyfenoler i alt", buy: "Køb", cost: "Forsendelse", days: "Levering", source: "Kilde", notStated: "ikke oplyst", attimoAlso: "Også {nocellara} og {picual}" },
+    labels: { value: "€ pr. 100 mg oleocanthal + oleacein", attimoName: "ATTIMO Coratina", attimoSub: "Belgisk mærke · også Peranzana og Picual", price: "Pris", priceNote: "producentens pris, {verified}", method: "Målt med", methodLink: "hvad betyder det?", compounds: "Oleocanthal + oleacein", total: "Polyfenoler i alt", buy: "Køb", cost: "Forsendelse", days: "Levering", source: "Kilde", notStated: "ikke oplyst", attimoAlso: "Også {peranzana} og {picual}" },
   },
   criteria: {
     eyebrow: "Hvad du tjekker",
@@ -124,7 +124,7 @@ export const da: MarketGuideContent = {
     heading: "Ofte stillede spørgsmål",
     items: [
       { question: "Sender ATTIMO til Danmark?", answer: "Ja. Forsendelse koster {standard} og er gratis fra {freeFrom}. Bestillinger er fremme inden for {daysText}." },
-      { question: "Hvilken olie i Danmark har det højeste polyfenoltal?", answer: "Det afhænger af, hvordan der er målt. Tabellen viser hvert offentliggjort tal med sin metode, og de to hovedstoffer i deres egen kolonne. ATTIMO Coratina 25/26 måler 847 mg/kg (HPLC), heraf 807 mg/kg oleocanthal plus oleacein." },
+      { question: "Hvilken olie i Danmark har det højeste polyfenoltal?", answer: "Det afhænger af, hvordan der er målt. Tabellen viser hvert offentliggjort tal med sin metode, og de to hovedstoffer i deres egen kolonne. ATTIMO Coratina 26/27 måler 1.094 mg/kg (HPLC), heraf 307 mg/kg oleocanthal plus oleacein." },
       { question: "Hvordan sammenligner jeg forskellige mærker?", answer: "På samme måde som denne guide gør det. Først en rigtig høstdato på flasken, så du ved, hvor gammel olien er. Så et polyfenoltal med laboratorierapporten bag og den metode, det er målt med, fordi forskellige metoder giver forskellige tal for den samme olie. Når metoderne er forskellige, så sammenlign på oleocanthal + oleacein, som alle laboratorier opgiver hver for sig. Så om mærket sender til {market}, på hvor mange dage og til hvilken pris, med mærkets egne ord." },
       { question: "Kan jeg købe ATTIMO i en butik i Danmark?", answer: "Lige nu via webshoppen. Butikker i Danmark bliver nævnt her, så snart de findes." },
       { question: "Hvornår kommer den nye høst?", answer: "Olivenerne plukkes grønne i oktober og presses sidst i oktober. Skriv din e-mail på forsiden, så hører du det først." },

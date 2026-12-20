@@ -50,7 +50,7 @@ export const fr: MarketGuideContent = {
     introPre: "Les plus riches en oléocanthal et oléacéine en premier, comme dans l'",
     introLink: "Index des polyphénols",
     introPost: ". Ce sont les deux polyphénols les mieux étudiés. Les laboratoires les mesurent de la même façon, quelle que soit leur méthode. Les huiles qui ne publient qu'un total figurent en fin de liste.",
-    labels: { value: "€ pour 100 mg d'oléocanthal + oléacéine", attimoName: "ATTIMO Coratina", attimoSub: "Marque belge · aussi Nocellara et Picual", price: "Prix", priceNote: "prix du producteur, {verified}", method: "Mesuré par", methodLink: "qu'est-ce que cela veut dire ?", compounds: "Oléocanthal + oléacéine", total: "Polyphénols totaux", buy: "Acheter", cost: "Frais de port", days: "Livraison", source: "Source", notStated: "non indiqué", attimoAlso: "Aussi {nocellara} et {picual}" },
+    labels: { value: "€ pour 100 mg d'oléocanthal + oléacéine", attimoName: "ATTIMO Coratina", attimoSub: "Marque belge · aussi Peranzana et Picual", price: "Prix", priceNote: "prix du producteur, {verified}", method: "Mesuré par", methodLink: "qu'est-ce que cela veut dire ?", compounds: "Oléocanthal + oléacéine", total: "Polyphénols totaux", buy: "Acheter", cost: "Frais de port", days: "Livraison", source: "Source", notStated: "non indiqué", attimoAlso: "Aussi {peranzana} et {picual}" },
   },
   criteria: {
     eyebrow: "Ce qu'il faut vérifier",
@@ -124,7 +124,7 @@ export const fr: MarketGuideContent = {
     heading: "Questions fréquentes",
     items: [
       { question: "ATTIMO livre-t-il en France ?", answer: "Oui. La livraison coûte {standard} et est gratuite à partir de {freeFrom}. Les commandes arrivent sous {daysText}." },
-      { question: "Quelle huile a le taux de polyphénols le plus élevé en France ?", answer: "Cela dépend de la méthode de mesure. Le tableau montre chaque chiffre publié avec sa méthode, et les deux composés principaux dans leur propre colonne. ATTIMO Coratina 25/26 mesure 847 mg/kg (HPLC), dont 807 mg/kg d'oléocanthal plus oléacéine." },
+      { question: "Quelle huile a le taux de polyphénols le plus élevé en France ?", answer: "Cela dépend de la méthode de mesure. Le tableau montre chaque chiffre publié avec sa méthode, et les deux composés principaux dans leur propre colonne. ATTIMO Coratina 26/27 mesure 1.094 mg/kg (HPLC), dont 307 mg/kg d'oléocanthal plus oléacéine." },
       { question: "Comment comparer les différentes marques ?", answer: "Comme le fait ce guide. D'abord une vraie date de récolte sur la bouteille, pour que vous sachiez quel âge a l'huile. Ensuite un chiffre de polyphénols avec le rapport de laboratoire derrière, et la méthode de mesure utilisée, car des méthodes différentes donnent des chiffres différents pour la même huile. Quand les méthodes diffèrent, comparez sur l'oléocanthal + oléacéine, que chaque laboratoire indique séparément. Ensuite si la marque livre en {market}, en combien de jours et à quel coût, selon ses propres termes." },
       { question: "Puis-je acheter ATTIMO dans un magasin en France ?", answer: "Pour l'instant via la boutique en ligne. Les magasins français qui proposent ATTIMO seront indiqués ici dès qu'il y en aura." },
       { question: "Quand arrive la nouvelle récolte ?", answer: "Les olives sont cueillies vertes en octobre et pressées fin octobre. Laissez votre adresse e-mail sur la page d'accueil et vous serez prévenu en premier." },

@@ -59,9 +59,9 @@ const UC_DAVIS = "https://www.ucdavis.edu/news/most-imported-olive-oils-don%E2%8
 // ───────────────────────────── ENGLISH ─────────────────────────────
 const en: HubContent = {
   meta: {
-    title: "High-Polyphenol Olive Oil | Lab-Tested 400–900 mg/kg",
+    title: "High-Polyphenol Olive Oil | Lab-Tested 400–1,000+ mg/kg",
     description:
-      "Shop high-polyphenol olive oil, lab-tested at 400–900 mg/kg — three single-variety, polyphenol-rich extra virgin oils ranked by polyphenols. From €23.",
+      "Shop high-polyphenol olive oil, lab-tested at 400–1,000+ mg/kg — three single-variety, polyphenol-rich extra virgin oils ranked by polyphenols. From €23.",
   },
   hero: {
     eyebrow: "Category · Extra Virgin Olive Oil",
@@ -84,7 +84,7 @@ const en: HubContent = {
     cards: [
       { content: "Polyphenols are the antioxidants behind olive oil's health reputation.", content2: "They're also what makes a fresh oil taste bitter and peppery — flavour and benefit come from the same place." },
       { content: "Levels peak in early-harvest olives and start falling the moment the oil is bottled.", content2: "Heat, light, age and blending all pull the number down — which is why most bottles never reach a high-polyphenol level." },
-      { content: "Above 250 mg/kg, the EU lets a producer make a documented health claim.", content2: "ATTIMO's oils run 400–900 mg/kg, so every bottle clears that bar with room to spare." },
+      { content: "Above 250 mg/kg, the EU lets a producer make a documented health claim.", content2: "ATTIMO's oils run 400–1,000+ mg/kg, so every bottle clears that bar with room to spare." },
     ],
     citation: (
       <>
@@ -174,9 +174,9 @@ const en: HubContent = {
 // ───────────────────────────── DEUTSCH (REVIEW) ─────────────────────────────
 const de: HubContent = {
   meta: {
-    title: "Polyphenolreiches Olivenöl | Laborgeprüft 400–900 mg/kg",
+    title: "Polyphenolreiches Olivenöl | Laborgeprüft 400–1.000+ mg/kg",
     description:
-      "Polyphenolreiches Olivenöl kaufen, laborgeprüft mit 400–900 mg/kg — drei sortenreine, polyphenolreiche native Olivenöle nach Polyphenolgehalt gereiht. Ab 23 €.",
+      "Polyphenolreiches Olivenöl kaufen, laborgeprüft mit 400–1.000+ mg/kg — drei sortenreine, polyphenolreiche native Olivenöle nach Polyphenolgehalt gereiht. Ab 23 €.",
   },
   hero: {
     eyebrow: "Kategorie · Natives Olivenöl Extra",
@@ -199,7 +199,7 @@ const de: HubContent = {
     cards: [
       { content: "Polyphenole sind die Antioxidantien hinter dem gesunden Ruf des Olivenöls.", content2: "Sie machen ein frisches Öl auch bitter und pfeffrig — Geschmack und Nutzen kommen aus derselben Quelle." },
       { content: "Der Gehalt ist bei früher Ernte am höchsten und sinkt ab dem Moment der Abfüllung.", content2: "Hitze, Licht, Alter und Verschnitt drücken den Wert — deshalb erreichen die meisten Flaschen nie ein hohes Niveau." },
-      { content: "Ab 250 mg/kg erlaubt die EU einen dokumentierten Health Claim.", content2: "ATTIMOs Öle liegen bei 400–900 mg/kg — jede Flasche übertrifft die Grenze deutlich." },
+      { content: "Ab 250 mg/kg erlaubt die EU einen dokumentierten Health Claim.", content2: "ATTIMOs Öle liegen bei 400–1.000+ mg/kg — jede Flasche übertrifft die Grenze deutlich." },
     ],
     citation: (
       <>
@@ -272,9 +272,9 @@ const de: HubContent = {
   faq: {
     heading: "FAQ zu polyphenolreichem Olivenöl",
     items: [
-      { question: "Was ist polyphenolreiches Olivenöl?", answer: "Polyphenolreiches Olivenöl ist natives Olivenöl extra mit einer ungewöhnlich hohen Konzentration an Polyphenolen — den natürlichen Antioxidantien der Olive. Es gibt keine einheitliche gesetzliche Grenze, aber Öle über dem EU-Health-Claim-Wert von 250 mg/kg gelten allgemein als polyphenolreich. ATTIMOs Sorten liegen bei 400–900 mg/kg." },
-      { question: "Wie viele Polyphenole sollte Olivenöl haben?", answer: "Durchschnittliches Supermarkt-Olivenöl liegt bei etwa 150 mg/kg. Die EU erlaubt einen Health Claim ab 250 mg/kg. Als polyphenolreich gelten Öle ab etwa 400 mg/kg. ATTIMO-Öle sind je nach Sorte auf 400–900 mg/kg laborgeprüft." },
-      { question: "Welches Olivenöl hat die meisten Polyphenole?", answer: "In unserer Auswahl ist Coratina d'Italia mit 847 mg/kg am höchsten, gefolgt von Picual de España mit 675 mg/kg und Nocellara d'Italia mit 400 mg/kg. Coratina ist von Natur aus eine der polyphenolreichsten Olivensorten der Welt." },
+      { question: "Was ist polyphenolreiches Olivenöl?", answer: "Polyphenolreiches Olivenöl ist natives Olivenöl extra mit einer ungewöhnlich hohen Konzentration an Polyphenolen — den natürlichen Antioxidantien der Olive. Es gibt keine einheitliche gesetzliche Grenze, aber Öle über dem EU-Health-Claim-Wert von 250 mg/kg gelten allgemein als polyphenolreich. ATTIMOs Sorten liegen bei 400–1.000+ mg/kg." },
+      { question: "Wie viele Polyphenole sollte Olivenöl haben?", answer: "Durchschnittliches Supermarkt-Olivenöl liegt bei etwa 150 mg/kg. Die EU erlaubt einen Health Claim ab 250 mg/kg. Als polyphenolreich gelten Öle ab etwa 400 mg/kg. ATTIMO-Öle sind je nach Sorte auf 400–1.000+ mg/kg laborgeprüft." },
+      { question: "Welches Olivenöl hat die meisten Polyphenole?", answer: "In unserer Auswahl ist Coratina d'Italia mit 1.094 mg/kg am höchsten, gefolgt von Peranzana d'Italia mit 598 mg/kg und Picual de España mit 389 mg/kg. Coratina ist von Natur aus eine der polyphenolreichsten Olivensorten der Welt." },
       { question: "Beeinflussen Polyphenole den Geschmack?", answer: "Ja, direkt. Polyphenole verantworten Schärfe, Bitterkeit und die grüne Pikanz frischen Olivenöls — das pfeffrige Kratzen im Hals kommt großteils von Oleocanthal." },
       { question: "Wie bleiben hohe Polyphenole erhalten?", answer: "Frühe Ernte, sortenreine Pressung innerhalb weniger Stunden nach der Ernte und frische Abfüllung aus der letzten Ernte. Polyphenole zerfallen mit Hitze, Licht, Sauerstoff und Zeit — deshalb pressen wir kalt und versenden bald nach der Ernte." },
       { question: "Ist polyphenolreiches Olivenöl bio?", answer: "Unser Coratina ist bio-zertifiziert. Bei den anderen setzen wir auf schonenden Anbau, frühe Ernte und laborgeprüfte Qualität und halten jedes Öl am gleichen Standard." },
@@ -288,9 +288,9 @@ const de: HubContent = {
 // accents on all-caps (é→E) are normal, accepted French typography.
 const fr: HubContent = {
   meta: {
-    title: "Huile d'Olive Riche en Polyphénols | Testée en Labo 400–900 mg/kg",
+    title: "Huile d'Olive Riche en Polyphénols | Testée en Labo 400–1.000+ mg/kg",
     description:
-      "Achetez une huile d'olive riche en polyphénols, testée en laboratoire à 400–900 mg/kg — trois huiles vierges extra monovariétales, classées par teneur en polyphénols. Dès 23 €.",
+      "Achetez une huile d'olive riche en polyphénols, testée en laboratoire à 400–1.000+ mg/kg — trois huiles vierges extra monovariétales, classées par teneur en polyphénols. Dès 23 €.",
   },
   hero: {
     eyebrow: "Catégorie · Huile d'Olive Vierge Extra",
@@ -313,7 +313,7 @@ const fr: HubContent = {
     cards: [
       { content: "Les polyphénols sont les antioxydants à l'origine de la réputation santé de l'huile d'olive.", content2: "Ce sont aussi eux qui rendent une huile fraîche amère et piquante — goût et bienfaits viennent de la même source." },
       { content: "Leur taux culmine dans les olives de récolte précoce et chute dès la mise en bouteille.", content2: "Chaleur, lumière, âge et assemblage font tous baisser le chiffre — c'est pourquoi la plupart des bouteilles n'atteignent jamais un niveau élevé." },
-      { content: "Au-dessus de 250 mg/kg, l'UE autorise une allégation de santé documentée.", content2: "Les huiles ATTIMO titrent 400–900 mg/kg : chaque bouteille dépasse largement ce seuil." },
+      { content: "Au-dessus de 250 mg/kg, l'UE autorise une allégation de santé documentée.", content2: "Les huiles ATTIMO titrent 400–1.000+ mg/kg : chaque bouteille dépasse largement ce seuil." },
     ],
     citation: (
       <>
@@ -386,9 +386,9 @@ const fr: HubContent = {
   faq: {
     heading: "FAQ sur l'huile d'olive riche en polyphénols",
     items: [
-      { question: "Qu'est-ce qu'une huile d'olive riche en polyphénols ?", answer: "Une huile d'olive riche en polyphénols est une huile vierge extra à concentration inhabituellement élevée en polyphénols — les antioxydants naturels produits par l'olive. Il n'existe pas de seuil légal unique, mais les huiles au-dessus du niveau d'allégation de santé de l'UE (250 mg/kg) sont généralement considérées comme riches. La gamme ATTIMO titre 400–900 mg/kg." },
-      { question: "Combien de polyphénols une huile d'olive devrait-elle contenir ?", answer: "L'huile vierge extra de supermarché moyenne se situe autour de 150 mg/kg. L'UE autorise une allégation de santé à 250 mg/kg. Les huiles reconnues comme riches commencent vers 400 mg/kg. Les huiles ATTIMO sont testées en laboratoire à 400–900 mg/kg selon la variété." },
-      { question: "Quelle huile d'olive contient le plus de polyphénols ?", answer: "Dans notre gamme, la Coratina d'Italia est la plus élevée à 847 mg/kg, suivie de la Picual de España à 675 mg/kg et de la Nocellara d'Italia à 400 mg/kg. La Coratina est naturellement l'une des variétés d'olive les plus riches en polyphénols au monde." },
+      { question: "Qu'est-ce qu'une huile d'olive riche en polyphénols ?", answer: "Une huile d'olive riche en polyphénols est une huile vierge extra à concentration inhabituellement élevée en polyphénols — les antioxydants naturels produits par l'olive. Il n'existe pas de seuil légal unique, mais les huiles au-dessus du niveau d'allégation de santé de l'UE (250 mg/kg) sont généralement considérées comme riches. La gamme ATTIMO titre 400–1.000+ mg/kg." },
+      { question: "Combien de polyphénols une huile d'olive devrait-elle contenir ?", answer: "L'huile vierge extra de supermarché moyenne se situe autour de 150 mg/kg. L'UE autorise une allégation de santé à 250 mg/kg. Les huiles reconnues comme riches commencent vers 400 mg/kg. Les huiles ATTIMO sont testées en laboratoire à 400–1.000+ mg/kg selon la variété." },
+      { question: "Quelle huile d'olive contient le plus de polyphénols ?", answer: "Dans notre gamme, la Coratina d'Italia est la plus élevée à 1.094 mg/kg, suivie de la Peranzana d'Italia à 598 mg/kg et de la Picual de España à 389 mg/kg. La Coratina est naturellement l'une des variétés d'olive les plus riches en polyphénols au monde." },
       { question: "Les polyphénols influencent-ils le goût ?", answer: "Oui, directement. Les polyphénols sont responsables du piquant, de l'amertume et de l'ardence verte de l'huile d'olive fraîche — le picotement poivré au fond de la gorge vient en grande partie de l'oléocanthal." },
       { question: "Comment préserve-t-on des polyphénols élevés ?", answer: "Récolte précoce, pressage monovariétal dans les heures suivant la cueillette, et mise en bouteille fraîche de la dernière récolte. Les polyphénols se dégradent avec la chaleur, la lumière, l'oxygène et le temps ; nous pressons à froid et expédions peu après la récolte." },
       { question: "L'huile d'olive riche en polyphénols est-elle bio ?", answer: "Notre Coratina est certifiée bio. Pour les autres, nous privilégions une agriculture à faible intervention, la récolte précoce et une qualité vérifiée en laboratoire, en tenant chaque huile au même standard." },
@@ -400,9 +400,9 @@ const fr: HubContent = {
 // ───────────────────────────── SVENSKA (REVIEW) ─────────────────────────────
 const sv: HubContent = {
   meta: {
-    title: "Polyfenolrik Olivolja | Labbtestad 400–900 mg/kg",
+    title: "Polyfenolrik Olivolja | Labbtestad 400–1.000+ mg/kg",
     description:
-      "Köp polyfenolrik olivolja, labbtestad till 400–900 mg/kg — tre sortrena, polyfenolrika extra jungfruoljor rangordnade efter polyfenolhalt. Från 270 kr.",
+      "Köp polyfenolrik olivolja, labbtestad till 400–1.000+ mg/kg — tre sortrena, polyfenolrika extra jungfruoljor rangordnade efter polyfenolhalt. Från 270 kr.",
   },
   hero: {
     eyebrow: "Kategori · Extra Jungfruolivolja",
@@ -425,7 +425,7 @@ const sv: HubContent = {
     cards: [
       { content: "Polyfenoler är antioxidanterna bakom olivoljans hälsorykte.", content2: "De är också det som gör en färsk olja bitter och pepprig — smak och nytta kommer från samma källa." },
       { content: "Halten är högst i tidigt skördade oliver och börjar sjunka i samma stund oljan tappas.", content2: "Värme, ljus, ålder och blandning drar alla ner siffran — därför når de flesta flaskor aldrig en hög nivå." },
-      { content: "Över 250 mg/kg tillåter EU ett dokumenterat hälsopåstående.", content2: "ATTIMOs oljor ligger på 400–900 mg/kg — varje flaska klarar gränsen med god marginal." },
+      { content: "Över 250 mg/kg tillåter EU ett dokumenterat hälsopåstående.", content2: "ATTIMOs oljor ligger på 400–1.000+ mg/kg — varje flaska klarar gränsen med god marginal." },
     ],
     citation: (
       <>
@@ -498,9 +498,9 @@ const sv: HubContent = {
   faq: {
     heading: "FAQ om polyfenolrik olivolja",
     items: [
-      { question: "Vad är polyfenolrik olivolja?", answer: "Polyfenolrik olivolja är extra jungfruolja med en ovanligt hög koncentration av polyfenoler — olivens naturliga antioxidanter. Det finns ingen enhetlig laglig gräns, men oljor över EU:s hälsopåståendenivå (250 mg/kg) anses generellt polyfenolrika. ATTIMOs sortiment ligger på 400–900 mg/kg." },
-      { question: "Hur mycket polyfenoler bör olivolja innehålla?", answer: "En genomsnittlig snabbköpsolja ligger runt 150 mg/kg. EU tillåter ett hälsopåstående från 250 mg/kg. Oljor som räknas som polyfenolrika börjar runt 400 mg/kg. ATTIMO-oljor är labbtestade till 400–900 mg/kg beroende på sort." },
-      { question: "Vilken olivolja har mest polyfenoler?", answer: "I vårt sortiment är Coratina d'Italia högst med 847 mg/kg, följd av Picual de España med 675 mg/kg och Nocellara d'Italia med 400 mg/kg. Coratina är av naturen en av världens mest polyfenolrika olivsorter." },
+      { question: "Vad är polyfenolrik olivolja?", answer: "Polyfenolrik olivolja är extra jungfruolja med en ovanligt hög koncentration av polyfenoler — olivens naturliga antioxidanter. Det finns ingen enhetlig laglig gräns, men oljor över EU:s hälsopåståendenivå (250 mg/kg) anses generellt polyfenolrika. ATTIMOs sortiment ligger på 400–1.000+ mg/kg." },
+      { question: "Hur mycket polyfenoler bör olivolja innehålla?", answer: "En genomsnittlig snabbköpsolja ligger runt 150 mg/kg. EU tillåter ett hälsopåstående från 250 mg/kg. Oljor som räknas som polyfenolrika börjar runt 400 mg/kg. ATTIMO-oljor är labbtestade till 400–1.000+ mg/kg beroende på sort." },
+      { question: "Vilken olivolja har mest polyfenoler?", answer: "I vårt sortiment är Coratina d'Italia högst med 1.094 mg/kg, följd av Peranzana d'Italia med 598 mg/kg och Picual de España med 389 mg/kg. Coratina är av naturen en av världens mest polyfenolrika olivsorter." },
       { question: "Påverkar polyfenoler smaken?", answer: "Ja, direkt. Polyfenoler står för skärpan, beskan och den gröna pikanten i färsk olivolja — det peppriga sticket i halsen kommer till stor del från oleocanthal." },
       { question: "Hur bevaras höga polyfenoler?", answer: "Tidig skörd, sortren pressning inom några timmar efter plockning, och färsk tappning av den senaste skörden. Polyfenoler bryts ner av värme, ljus, syre och tid — därför kallpressar vi och skickar strax efter skörd." },
       { question: "Är polyfenolrik olivolja ekologisk?", answer: "Vår Coratina är ekologiskt certifierad. För de övriga satsar vi på skonsam odling, tidig skörd och labbtestad kvalitet, och håller varje olja till samma standard." },
@@ -512,9 +512,9 @@ const sv: HubContent = {
 // ───────────────────────────── DANSK (REVIEW) ─────────────────────────────
 const da: HubContent = {
   meta: {
-    title: "Polyfenolrig Olivenolie | Labtestet 400–900 mg/kg",
+    title: "Polyfenolrig Olivenolie | Labtestet 400–1.000+ mg/kg",
     description:
-      "Køb polyfenolrig olivenolie, labtestet til 400–900 mg/kg — tre enkeltsorts, polyfenolrige ekstra jomfruolier rangeret efter polyfenolindhold. Fra 185 kr.",
+      "Køb polyfenolrig olivenolie, labtestet til 400–1.000+ mg/kg — tre enkeltsorts, polyfenolrige ekstra jomfruolier rangeret efter polyfenolindhold. Fra 185 kr.",
   },
   hero: {
     eyebrow: "Kategori · Ekstra Jomfru Olivenolie",
@@ -537,7 +537,7 @@ const da: HubContent = {
     cards: [
       { content: "Polyfenoler er antioxidanterne bag olivenoliens sundhedsry.", content2: "De er også det, der gør en frisk olie bitter og peberagtig — smag og gavn kommer fra samme kilde." },
       { content: "Indholdet er højest i tidligt høstede oliven og begynder at falde i samme øjeblik, olien tappes.", content2: "Varme, lys, alder og blanding trækker alle tallet ned — derfor når de fleste flasker aldrig et højt niveau." },
-      { content: "Over 250 mg/kg tillader EU en dokumenteret sundhedsanprisning.", content2: "ATTIMOs olier ligger på 400–900 mg/kg — hver flaske klarer grænsen med god margin." },
+      { content: "Over 250 mg/kg tillader EU en dokumenteret sundhedsanprisning.", content2: "ATTIMOs olier ligger på 400–1.000+ mg/kg — hver flaske klarer grænsen med god margin." },
     ],
     citation: (
       <>
@@ -610,9 +610,9 @@ const da: HubContent = {
   faq: {
     heading: "FAQ om polyfenolrig olivenolie",
     items: [
-      { question: "Hvad er polyfenolrig olivenolie?", answer: "Polyfenolrig olivenolie er ekstra jomfruolie med en usædvanlig høj koncentration af polyfenoler — olivens naturlige antioxidanter. Der findes ingen enkelt lovlig grænse, men olier over EU's sundhedsanprisningsniveau (250 mg/kg) betragtes generelt som polyfenolrige. ATTIMOs sortiment ligger på 400–900 mg/kg." },
-      { question: "Hvor meget polyfenol bør olivenolie indeholde?", answer: "Den gennemsnitlige supermarkedsolie ligger omkring 150 mg/kg. EU tillader en sundhedsanprisning fra 250 mg/kg. Olier, der regnes som polyfenolrige, starter omkring 400 mg/kg. ATTIMO-olier er labtestet til 400–900 mg/kg afhængigt af sorten." },
-      { question: "Hvilken olivenolie har flest polyfenoler?", answer: "I vores sortiment er Coratina d'Italia højest med 847 mg/kg, efterfulgt af Picual de España med 675 mg/kg og Nocellara d'Italia med 400 mg/kg. Coratina er af natur en af verdens mest polyfenolrige olivensorter." },
+      { question: "Hvad er polyfenolrig olivenolie?", answer: "Polyfenolrig olivenolie er ekstra jomfruolie med en usædvanlig høj koncentration af polyfenoler — olivens naturlige antioxidanter. Der findes ingen enkelt lovlig grænse, men olier over EU's sundhedsanprisningsniveau (250 mg/kg) betragtes generelt som polyfenolrige. ATTIMOs sortiment ligger på 400–1.000+ mg/kg." },
+      { question: "Hvor meget polyfenol bør olivenolie indeholde?", answer: "Den gennemsnitlige supermarkedsolie ligger omkring 150 mg/kg. EU tillader en sundhedsanprisning fra 250 mg/kg. Olier, der regnes som polyfenolrige, starter omkring 400 mg/kg. ATTIMO-olier er labtestet til 400–1.000+ mg/kg afhængigt af sorten." },
+      { question: "Hvilken olivenolie har flest polyfenoler?", answer: "I vores sortiment er Coratina d'Italia højest med 1.094 mg/kg, efterfulgt af Peranzana d'Italia med 598 mg/kg og Picual de España med 389 mg/kg. Coratina er af natur en af verdens mest polyfenolrige olivensorter." },
       { question: "Påvirker polyfenoler smagen?", answer: "Ja, direkte. Polyfenoler står for skarpheden, bitterheden og den grønne pikanthed i frisk olivenolie — det peberagtige stik i halsen kommer i høj grad fra oleocanthal." },
       { question: "Hvordan bevares høje polyfenoler?", answer: "Tidlig høst, enkeltsorts presning inden for få timer efter plukning, og frisk tapning af den seneste høst. Polyfenoler nedbrydes af varme, lys, ilt og tid — derfor koldpresser vi og sender kort efter høst." },
       { question: "Er polyfenolrig olivenolie økologisk?", answer: "Vores Coratina er økologisk certificeret. For de øvrige satser vi på skånsom dyrkning, tidlig høst og labtestet kvalitet og holder hver olie til samme standard." },
@@ -624,9 +624,9 @@ const da: HubContent = {
 // ───────────────────────────── NEDERLANDS (REVIEW) ─────────────────────────────
 const nl: HubContent = {
   meta: {
-    title: "Polyfenolrijke Olijfolie | Labgetest 400–900 mg/kg",
+    title: "Polyfenolrijke Olijfolie | Labgetest 400–1.000+ mg/kg",
     description:
-      "Koop polyfenolrijke olijfolie, labgetest op 400–900 mg/kg — drie polyfenolrijke extra vierge olijfoliën van één variëteit, gerangschikt op polyfenolgehalte. Vanaf €23.",
+      "Koop polyfenolrijke olijfolie, labgetest op 400–1.000+ mg/kg — drie polyfenolrijke extra vierge olijfoliën van één variëteit, gerangschikt op polyfenolgehalte. Vanaf €23.",
   },
   hero: {
     eyebrow: "Categorie · Extra Vierge Olijfolie",
@@ -649,7 +649,7 @@ const nl: HubContent = {
     cards: [
       { content: "Polyfenolen zijn de antioxidanten achter de gezonde reputatie van olijfolie.", content2: "Ze maken een verse olie ook bitter en peperig — smaak en voordeel komen uit dezelfde bron." },
       { content: "Het gehalte piekt in vroeg geoogste olijven en begint te dalen zodra de olie gebotteld is.", content2: "Warmte, licht, ouderdom en blenden drukken het getal allemaal omlaag — daarom halen de meeste flessen nooit een hoog niveau." },
-      { content: "Boven 250 mg/kg staat de EU een gedocumenteerde gezondheidsclaim toe.", content2: "De oliën van ATTIMO zitten op 400–900 mg/kg — elke fles haalt die grens met ruime marge." },
+      { content: "Boven 250 mg/kg staat de EU een gedocumenteerde gezondheidsclaim toe.", content2: "De oliën van ATTIMO zitten op 400–1.000+ mg/kg — elke fles haalt die grens met ruime marge." },
     ],
     citation: (
       <>
@@ -722,9 +722,9 @@ const nl: HubContent = {
   faq: {
     heading: "FAQ over polyfenolrijke olijfolie",
     items: [
-      { question: "Wat is polyfenolrijke olijfolie?", answer: "Polyfenolrijke olijfolie is extra vierge olijfolie met een ongewoon hoge concentratie polyfenolen — de natuurlijke antioxidanten van de olijf. Er bestaat geen uniforme wettelijke grens, maar oliën boven het EU-niveau voor de gezondheidsclaim (250 mg/kg) gelden doorgaans als polyfenolrijk. Het assortiment van ATTIMO zit op 400–900 mg/kg." },
-      { question: "Hoeveel polyfenolen hoort olijfolie te bevatten?", answer: "De gemiddelde supermarktolie zit rond 150 mg/kg. De EU staat een gezondheidsclaim toe vanaf 250 mg/kg. Oliën die als polyfenolrijk gelden, beginnen rond 400 mg/kg. ATTIMO-oliën zijn labgetest op 400–900 mg/kg, afhankelijk van de variëteit." },
-      { question: "Welke olijfolie bevat de meeste polyfenolen?", answer: "In ons assortiment is Coratina d'Italia de hoogste met 847 mg/kg, gevolgd door Picual de España met 675 mg/kg en Nocellara d'Italia met 400 mg/kg. Coratina is van nature een van de meest polyfenolrijke olijfvariëteiten ter wereld." },
+      { question: "Wat is polyfenolrijke olijfolie?", answer: "Polyfenolrijke olijfolie is extra vierge olijfolie met een ongewoon hoge concentratie polyfenolen — de natuurlijke antioxidanten van de olijf. Er bestaat geen uniforme wettelijke grens, maar oliën boven het EU-niveau voor de gezondheidsclaim (250 mg/kg) gelden doorgaans als polyfenolrijk. Het assortiment van ATTIMO zit op 400–1.000+ mg/kg." },
+      { question: "Hoeveel polyfenolen hoort olijfolie te bevatten?", answer: "De gemiddelde supermarktolie zit rond 150 mg/kg. De EU staat een gezondheidsclaim toe vanaf 250 mg/kg. Oliën die als polyfenolrijk gelden, beginnen rond 400 mg/kg. ATTIMO-oliën zijn labgetest op 400–1.000+ mg/kg, afhankelijk van de variëteit." },
+      { question: "Welke olijfolie bevat de meeste polyfenolen?", answer: "In ons assortiment is Coratina d'Italia de hoogste met 1.094 mg/kg, gevolgd door Peranzana d'Italia met 598 mg/kg en Picual de España met 389 mg/kg. Coratina is van nature een van de meest polyfenolrijke olijfvariëteiten ter wereld." },
       { question: "Beïnvloeden polyfenolen de smaak?", answer: "Ja, direct. Polyfenolen zijn verantwoordelijk voor de scherpte, de bitterheid en de groene pit van verse olijfolie — de peperige prikkel achter in de keel komt grotendeels van oleocanthal." },
       { question: "Hoe blijven hoge polyfenolen behouden?", answer: "Vroege oogst, persing van één variëteit binnen enkele uren na het plukken, en vers bottelen van de laatste oogst. Polyfenolen breken af door warmte, licht, zuurstof en tijd — daarom persen we koud en verzenden we kort na de oogst." },
       { question: "Is polyfenolrijke olijfolie biologisch?", answer: "Onze Coratina is biologisch gecertificeerd. Voor de andere kiezen we voor teelt met weinig ingrijpen, vroege oogst en labgeteste kwaliteit, en houden we elke olie aan dezelfde standaard." },

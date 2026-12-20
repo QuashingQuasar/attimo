@@ -51,7 +51,7 @@ export const de: MarketGuideContent = {
     introPre: "Die reichsten an Oleocanthal und Oleacein zuerst, wie im ",
     introLink: "Polyphenol-Index",
     introPost: ". Das sind die zwei am besten erforschten Polyphenole. Labore messen sie auf dieselbe Weise, egal mit welcher Methode. Öle, die nur einen Gesamtwert veröffentlichen, stehen am Ende.",
-    labels: { value: "€ je 100 mg Oleocanthal + Oleacein", attimoName: "ATTIMO Coratina", attimoSub: "Belgische Marke · auch Nocellara und Picual", price: "Preis", priceNote: "Preis des Herstellers, {verified}", method: "Gemessen mit", methodLink: "was bedeutet das?", compounds: "Oleocanthal + Oleacein", total: "Polyphenole gesamt", buy: "Kaufen", cost: "Versand", days: "Lieferzeit", source: "Quelle", notStated: "nicht angegeben", attimoAlso: "Auch {nocellara} und {picual}" },
+    labels: { value: "€ je 100 mg Oleocanthal + Oleacein", attimoName: "ATTIMO Coratina", attimoSub: "Belgische Marke · auch Peranzana und Picual", price: "Preis", priceNote: "Preis des Herstellers, {verified}", method: "Gemessen mit", methodLink: "was bedeutet das?", compounds: "Oleocanthal + Oleacein", total: "Polyphenole gesamt", buy: "Kaufen", cost: "Versand", days: "Lieferzeit", source: "Quelle", notStated: "nicht angegeben", attimoAlso: "Auch {peranzana} und {picual}" },
   },
   criteria: {
     eyebrow: "Was du prüfst",
@@ -125,7 +125,7 @@ export const de: MarketGuideContent = {
     heading: "Häufige Fragen",
     items: [
       { question: "Versendet ATTIMO nach Deutschland?", answer: "Ja. Der Versand kostet {standard} und ist ab {freeFrom} kostenlos. Bestellungen kommen innerhalb von {daysText} an." },
-      { question: "Welches Öl in Deutschland hat den höchsten Polyphenolwert?", answer: "Das hängt davon ab, wie gemessen wurde. Die Tabelle zeigt jeden veröffentlichten Wert mit seiner Methode, und die zwei Hauptstoffe in einer eigenen Spalte. ATTIMO Coratina 25/26 misst 847 mg/kg (HPLC), davon 807 mg/kg Oleocanthal plus Oleacein." },
+      { question: "Welches Öl in Deutschland hat den höchsten Polyphenolwert?", answer: "Das hängt davon ab, wie gemessen wurde. Die Tabelle zeigt jeden veröffentlichten Wert mit seiner Methode, und die zwei Hauptstoffe in einer eigenen Spalte. ATTIMO Coratina 26/27 misst 1.094 mg/kg (HPLC), davon 307 mg/kg Oleocanthal plus Oleacein." },
       { question: "Wie vergleiche ich verschiedene Marken?", answer: "So, wie es dieser Leitfaden macht. Zuerst ein echtes Erntedatum auf der Flasche, damit du weißt, wie alt das Öl ist. Dann ein Polyphenolwert mit dem Laborbericht dahinter und der Methode, mit der gemessen wurde, denn verschiedene Methoden liefern verschiedene Werte für dasselbe Öl. Bei unterschiedlichen Methoden vergleichst du Oleocanthal + Oleacein, denn die weist jedes Labor einzeln aus. Dann, ob die Marke nach {market} liefert, in wie vielen Tagen und zu welchen Kosten, in ihren eigenen Worten." },
       { question: "Kann ich ATTIMO in einem Laden in Deutschland kaufen?", answer: "Derzeit über den Webshop. Läden in Deutschland werden hier genannt, sobald es sie gibt." },
       { question: "Wann kommt die neue Ernte?", answer: "Die Oliven werden im Oktober grün gepflückt und Ende Oktober gepresst. Hinterlass deine E-Mail-Adresse auf der Startseite und du erfährst es zuerst." },

@@ -288,9 +288,9 @@ export const fr: Dict = {
       blueprintDesc:
         "Bryan Johnson dépense des millions à optimiser sa santé pour la longévité. Son huile d'olive Blueprint, à 400 mg/kg de polyphénols, est l'une des huiles riches en polyphénols les plus reconnues du marché.", // REVIEW
       attimoTitle: "Huile d'olive ATTIMO",
-      attimoSub: "400–900 mg/kg de polyphénols",
+      attimoSub: "400–1.000+ mg/kg de polyphénols",
       attimoDesc:
-        "Nos huiles d'olive se situent entre 400 et 900 mg/kg de polyphénols selon la variété.", // REVIEW
+        "Nos huiles d'olive se situent entre 400 et 1.000+ mg/kg de polyphénols selon la variété.", // REVIEW
     },
     cards: [
       {
