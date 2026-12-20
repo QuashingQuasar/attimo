@@ -364,7 +364,7 @@ export const de: Dict = {
     newBatchSubtitle: "Hinterlasse deine E-Mail und wir schreiben dir an dem Tag, an dem {name} 26/27 verfügbar ist.", // REVIEW
     betweenSeasonBadge: "Verfügbar in ~1 Woche", // REVIEW
     // Sold-out oil cards and format pills while the 26/27 harvest is on its way.
-    newHarvestSoon: "Ausverkauft", // TRANSLATE once the English is approved
+    newHarvestSoon: "Neue Ernte in ~1 Woche", // REVIEW
     pastSeasonHeading: "Nocellara 25/26 ist ausverkauft", // REVIEW
     pastSeasonBody: "Nocellara kommt diese Saison nicht zurück. Die Ernte 26/27 bringt Coratina, Picual und Peranzana.", // REVIEW
     attrVariety: "Sorte",

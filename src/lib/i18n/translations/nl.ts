@@ -357,7 +357,7 @@ export const nl: Dict = {
     newBatchSubtitle: "Laat je e-mailadres achter en we mailen je op de dag dat {name} 26/27 beschikbaar is.", // REVIEW
     betweenSeasonBadge: "Beschikbaar over ~1 week", // REVIEW
     // Sold-out oil cards and format pills while the 26/27 harvest is on its way.
-    newHarvestSoon: "Uitverkocht", // TRANSLATE once the English is approved
+    newHarvestSoon: "Nieuwe oogst over ~1 week", // REVIEW
     pastSeasonHeading: "Nocellara 25/26 is uitverkocht", // REVIEW
     pastSeasonBody: "Nocellara komt dit seizoen niet terug. De oogst 26/27 brengt Coratina, Picual en Peranzana.", // REVIEW
     attrVariety: "Variëteit",

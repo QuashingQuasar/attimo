@@ -355,7 +355,7 @@ export const sv: Dict = {
     newBatchSubtitle: "Lämna din e-post så mejlar vi dig samma dag som {name} 26/27 finns tillgänglig.", // REVIEW
     betweenSeasonBadge: "Tillgänglig om ~1 vecka", // REVIEW
     // Sold-out oil cards and format pills while the 26/27 harvest is on its way.
-    newHarvestSoon: "Slutsåld", // TRANSLATE once the English is approved
+    newHarvestSoon: "Ny skörd om ~1 vecka", // REVIEW
     pastSeasonHeading: "Nocellara 25/26 är slutsåld", // REVIEW
     pastSeasonBody: "Nocellara kommer inte tillbaka den här säsongen. Skörden 26/27 bjuder på Coratina, Picual och Peranzana.", // REVIEW
     attrVariety: "Sort",

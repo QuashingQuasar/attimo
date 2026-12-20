@@ -358,7 +358,7 @@ export const fr: Dict = {
     newBatchSubtitle: "Laissez votre e-mail et nous vous écrirons le jour où l'huile {name} 26/27 sera disponible.", // REVIEW
     betweenSeasonBadge: "Disponible dans ~1 semaine", // REVIEW
     // Sold-out oil cards and format pills while the 26/27 harvest is on its way.
-    newHarvestSoon: "Épuisé", // TRANSLATE once the English is approved
+    newHarvestSoon: "Nouvelle récolte dans ~1 semaine", // REVIEW
     pastSeasonHeading: "La Nocellara 25/26 est épuisée", // REVIEW
     pastSeasonBody: "La Nocellara ne revient pas cette saison. La récolte 26/27 apporte la Coratina, le Picual et la Peranzana.", // REVIEW
     attrVariety: "Variété",
