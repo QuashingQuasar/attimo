@@ -11,11 +11,10 @@ import type { BundleConfig } from "@/lib/bundleTypes";
 // published to the Storefront channel, checkout for this line starts working
 // with no further code change (cartCreate resolves the variant GID).
 //
-// BEFORE PUBLISHING: set fixed price-list overrides on the trio product for the
-// Denmark (470 DKK) and Sweden (720 SEK) markets so the checkout price matches
-// the hardcoded per-locale prices in i18n/config.ts. Without them, Shopify FX
-// converts €60 and the cart/checkout prices drift apart (same gotcha as the
-// SE/DK singles).
+// Fixed price-list overrides on the trio product for Denmark (505 DKK) and
+// Sweden (725 SEK) keep the checkout price equal to the per-locale prices in
+// i18n/config.ts. Without them, Shopify FX converts €63 and the cart/checkout
+// prices drift apart (same gotcha as the SE/DK singles).
 // Native Shopify bundle (components: Coratina + Picual + Peranzana). Inventory
 // is derived from the scarcest component, and buying it decrements each single.
 export const TRIO_PRODUCT_ID = "gid://shopify/Product/15859719274879";
