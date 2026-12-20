@@ -1,3 +1,4 @@
+import { tr } from "@/lib/dataI18n";
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Beaker } from "lucide-react";
@@ -281,7 +282,7 @@ function LabReceipts({ c, locale, labNumbers }: { c: HubContent["labReceipts"]; 
 // The Polyphenol Index: every brand that publishes, ranked by documented
 // compounds, with ATTIMO's position. Rows arrive serialised from the
 // collection; the page carries no number of its own.
-function IndexSection({ c, data, guides = [] }: { c: HubContent["index"]; data?: HubIndexData; guides?: { href: string; hub: string }[] }) {
+function IndexSection({ c, data, guides = [], lang = "en" }: { c: HubContent["index"]; data?: HubIndexData; guides?: { href: string; hub: string }[]; lang?: string }) {
   if (!data || !data.rows.length) return null;
   const fill = (s: string) =>
     s.replace("{rank}", String(data.attimoRank ?? "—")).replace("{ranked}", String(data.rankedCount)).replace("{total}", String(data.totalCount)).replace("{verified}", data.verified);
@@ -315,7 +316,7 @@ function IndexSection({ c, data, guides = [] }: { c: HubContent["index"]; data?:
                     <td className="p-3 md:p-4">
                       <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.02rem" }}>{r.brand}</span>
                       <span style={{ color: "color-mix(in srgb, var(--ink) 70%, transparent)" }}> · {r.oil}</span>
-                      <span className="block" style={{ fontSize: "0.82rem", color: "color-mix(in srgb, var(--ink) 60%, transparent)" }}>{r.origin}</span>
+                      <span className="block" style={{ fontSize: "0.82rem", color: "color-mix(in srgb, var(--ink) 60%, transparent)" }}>{tr(r.origin, lang)}</span>
                     </td>
                     <td className="p-3 md:p-4" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1.15rem", whiteSpace: "nowrap" }}>{r.compounds}<span style={{ fontFamily: SG, fontWeight: 400, fontSize: "0.78rem", color: "color-mix(in srgb, var(--ink) 60%, transparent)" }}> mg/kg</span></td>
                     <td className="p-3 md:p-4 hidden sm:table-cell" style={{ whiteSpace: "nowrap", color: "color-mix(in srgb, var(--ink) 75%, transparent)" }}>{r.total} · {r.method}</td>
@@ -423,7 +424,7 @@ function HighPolyphenolInner({ initialPosts, locale, indexData, labNumbers }: { 
       </div>
 
       {/* 6b — THE POLYPHENOL INDEX: every brand that publishes, and where we sit */}
-      <IndexSection c={content.index} data={indexData} guides={marketGuidesFor(locale.lang)} />
+      <IndexSection c={content.index} data={indexData} guides={marketGuidesFor(locale.lang)} lang={locale.lang} />
 
       {/* 7 — HIGH-POLYPHENOL BY DESIGN (the causes) */}
       <div id="how">
