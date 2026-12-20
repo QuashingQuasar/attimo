@@ -59,16 +59,13 @@ const {
   announceLinks: announceLinksProp,
 } = Astro.props;
 
-// Top bar, sitewide (between seasons): "New harvest waitlist" and "Last season
-// sale" link to those homepage sections in the page's own language, ahead of
-// the free-shipping line. A page can still pass its own announceLinks.
+// Top bar, sitewide (between seasons): "New harvest waitlist" links to the
+// new-harvest page in the page's own language, ahead of the free-shipping line. A page can still pass its own announceLinks.
 const firstSeg = Astro.url.pathname.split("/")[1] ?? "";
 const barLocale = LOCALES.find((l) => l.slug && l.slug === firstSeg) ?? DEFAULT_LOCALE;
 const barDict = getDict(barLocale);
-const barHome = barLocale.slug ? `/${barLocale.slug}/` : "/";
 const announceLinks = announceLinksProp ?? [
   { label: barDict.announce.waitlist, href: nhHrefFor(barLocale.lang) },
-  { label: barDict.announce.lastSeasonSale, href: `${barHome}#oil-collection` },
 ];
 
 const GOOGLE_FONTS_CSS =

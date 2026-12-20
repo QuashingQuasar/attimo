@@ -21,9 +21,7 @@ export const da: Dict = {
   },
 
   announce: {
-    nocellaraSale: "VENTELISTE NY HØST  ·  UDSALG FRA SIDSTE SÆSON",
     waitlist: "VENTELISTE NY HØST",
-    lastSeasonSale: "UDSALG FRA SIDSTE SÆSON",
     freeShipping2: "FRI FRAGT VED 2+ FLASKER",
     freeShipping3: "FRI FRAGT VED 3+ FLASKER",
   },
@@ -119,7 +117,6 @@ export const da: Dict = {
       sub: "ATTIMO er olivenolie i særklasse: altid frisk, høstet tidligt og presset inden for få timer for maksimal smag og sundhedsmæssige fordele. Vær den første til at få høsten 26/27.",
       placeholder: "E-mail",
       button: "Få den frisk fra pressen",
-      secondary: "Udsalg fra sidste sæson",
       success: "Du er på listen. Første mail, når bestillingerne åbner.",
     },
     cta: "Køb 25/26-høsten",
@@ -187,10 +184,6 @@ export const da: Dict = {
   },
 
   oilCollection: {
-    lastHarvestEyebrow: "Høst 25/26",
-    lastHarvestHeading: "Udsalg fra sidste sæson",
-    lastHarvestSubtitle: "Noget at hælde op, mens du venter på den nye høst. Olie fra tidlig høst er rig på polyfenoler, som beskytter den mod oxidation, så den holder sin friskhed og smag længe efter aftapning.",
-    endOfSeason: "Sæsonudsalg",
     heading: "Ekstra jomfru olivenolie i særklasse",
     subtitle:
       "Enkeltsorts oliven høstet tidligt og koldpresset inden for få timer for maksimal smag og sundhedsfordele.",

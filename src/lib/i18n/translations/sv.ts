@@ -21,9 +21,7 @@ export const sv: Dict = {
   },
 
   announce: {
-    nocellaraSale: "VÄNTELISTA NY SKÖRD  ·  REA PÅ FÖRRA SÄSONGEN",
     waitlist: "VÄNTELISTA NY SKÖRD",
-    lastSeasonSale: "REA PÅ FÖRRA SÄSONGEN",
     freeShipping2: "FRI FRAKT VID 2+ FLASKOR",
     freeShipping3: "FRI FRAKT VID 3+ FLASKOR",
   },
@@ -119,7 +117,6 @@ export const sv: Dict = {
       sub: "ATTIMO är specialolivolja: alltid färsk, tidigt skördad och pressad inom några timmar för maximal smak och hälsofördelar. Bli först med att få skörden 26/27.",
       placeholder: "E-post",
       button: "Få den färsk från pressen",
-      secondary: "Rea på förra säsongen",
       success: "Du står på listan. Första mejlet när beställningarna öppnar.",
     },
     cta: "Handla 25/26-skörden",
@@ -187,10 +184,6 @@ export const sv: Dict = {
   },
 
   oilCollection: {
-    lastHarvestEyebrow: "Skörd 25/26",
-    lastHarvestHeading: "Rea på förra säsongen",
-    lastHarvestSubtitle: "Något att hälla upp medan du väntar på den nya skörden. Olja från tidig skörd är rik på polyfenoler, som skyddar den mot oxidation, så den behåller sin friskhet och smak länge efter buteljering.",
-    endOfSeason: "Säsongsslutsrea",
     heading: "Extra jungfruolja i specialklass",
     subtitle:
       "Sortrena oliver skördade tidigt och kallpressade inom några timmar för maximal smak och hälsofördelar.",

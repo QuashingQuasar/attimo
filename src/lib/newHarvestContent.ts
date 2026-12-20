@@ -26,10 +26,9 @@ export type NewHarvestContent = {
     };
   };
   freshness: {
-    eyebrow: string; h2: string; body1: string; body2: string; saleLink: string;
+    eyebrow: string; h2: string; body1: string; body2: string;
     chart: { title: string; fresh: string; pressed: string; oneYear: string; caption: string };
   };
-  wait: { eyebrow: string };
   // `link.text` must appear verbatim in `answer`; that span becomes the link.
   faq: { heading: string; items: { question: string; answer: string; link?: { text: string; href: string } }[] };
   closing: { h2: string; lead: string };
@@ -79,8 +78,7 @@ const en: NewHarvestContent = {
     eyebrow: "Freshness",
     h2: "Why we wait for the new harvest",
     body1: "Polyphenols start to fall the day an oil is pressed. Light, heat and air speed it up, and nothing stops it.",
-    body2: "So we only sell the latest harvest. What is left of 25/26 is on sale now, and the 26/27 oil ships from early January.",
-    saleLink: "Last Season Sale",
+    body2: "So we only sell the latest harvest. The 26/27 oil ships from early January.",
     chart: {
       title: "Polyphenols fade after pressing",
       fresh: "Just pressed",
@@ -89,7 +87,6 @@ const en: NewHarvestContent = {
       caption: "Illustrative. How fast polyphenols fall depends on the oil and on how it is stored.",
     },
   },
-  wait: { eyebrow: "While you wait" },
   faq: {
     heading: "New harvest FAQ",
     items: [
@@ -107,8 +104,7 @@ const en: NewHarvestContent = {
       },
       {
         question: "Will there be a new Nocellara for the next harvest?",
-        answer: "No. Peranzana takes Nocellara's place as the gentle, fruity oil of the 26/27 harvest. The last Nocellara bottles from 25/26 are on sale while stock lasts.",
-        link: { text: "The last Nocellara bottles from 25/26", href: "/product/nocellara" },
+        answer: "No. Peranzana takes Nocellara's place as the gentle, fruity oil of the 26/27 harvest.",
       },
       {
         question: "Will the polyphenol levels be published?",
@@ -175,8 +171,7 @@ const de: NewHarvestContent = {
     eyebrow: "Frische",
     h2: "Warum wir auf die neue Ernte warten",
     body1: "Polyphenole beginnen an dem Tag zu sinken, an dem ein Öl gepresst wird. Licht, Wärme und Luft beschleunigen das, und nichts hält es auf.",
-    body2: "Deshalb verkaufen wir nur die neueste Ernte. Was von 25/26 übrig ist, gibt es jetzt im Sale, und das Öl der Ernte 26/27 wird ab Anfang Januar verschickt.",
-    saleLink: "Sale der letzten Saison",
+    body2: "Deshalb verkaufen wir nur die neueste Ernte. Das Öl der Ernte 26/27 wird ab Anfang Januar verschickt.",
     chart: {
       title: "Polyphenole sinken nach dem Pressen",
       fresh: "Frisch gepresst",
@@ -185,7 +180,6 @@ const de: NewHarvestContent = {
       caption: "Illustrativ. Wie schnell Polyphenole sinken, hängt vom Öl und von der Lagerung ab.",
     },
   },
-  wait: { eyebrow: "Während du wartest" },
   faq: {
     heading: "FAQ zur neuen Ernte",
     items: [
@@ -203,8 +197,7 @@ const de: NewHarvestContent = {
       },
       {
         question: "Gibt es in der nächsten Ernte eine neue Nocellara?",
-        answer: "Nein. Peranzana übernimmt in der Ernte 26/27 den Platz von Nocellara als mildes, fruchtiges Öl. Die letzten Nocellara-Flaschen aus 25/26 gibt es im Sale, solange der Vorrat reicht.",
-        link: { text: "Die letzten Nocellara-Flaschen aus 25/26", href: "/product/nocellara" },
+        answer: "Nein. Peranzana übernimmt in der Ernte 26/27 den Platz von Nocellara als mildes, fruchtiges Öl.",
       },
       {
         question: "Werden die Polyphenolwerte veröffentlicht?",
@@ -266,8 +259,7 @@ const fr: NewHarvestContent = {
     eyebrow: "Fraîcheur",
     h2: "Pourquoi nous attendons la nouvelle récolte",
     body1: "Les polyphénols commencent à baisser le jour où une huile est pressée. La lumière, la chaleur et l'air accélèrent cette baisse, et rien ne l'arrête.",
-    body2: "C'est pourquoi nous ne vendons que la dernière récolte. Ce qui reste de 25/26 est en soldes, et l'huile 26/27 est expédiée à partir de début janvier.",
-    saleLink: "Soldes de fin de saison",
+    body2: "C'est pourquoi nous ne vendons que la dernière récolte. L'huile 26/27 est expédiée à partir de début janvier.",
     chart: {
       title: "Les polyphénols baissent après le pressage",
       fresh: "Tout juste pressée",
@@ -276,7 +268,6 @@ const fr: NewHarvestContent = {
       caption: "Illustration. La vitesse de la baisse dépend de l'huile et de sa conservation.",
     },
   },
-  wait: { eyebrow: "En attendant" },
   faq: {
     heading: "FAQ nouvelle récolte",
     items: [
@@ -294,8 +285,7 @@ const fr: NewHarvestContent = {
       },
       {
         question: "Y aura-t-il une nouvelle Nocellara pour la prochaine récolte ?",
-        answer: "Non. La Peranzana prend la place de la Nocellara comme huile douce et fruitée de la récolte 26/27. Les dernières bouteilles de Nocellara 25/26 sont en soldes jusqu'à épuisement du stock.",
-        link: { text: "Les dernières bouteilles de Nocellara 25/26", href: "/product/nocellara" },
+        answer: "Non. La Peranzana prend la place de la Nocellara comme huile douce et fruitée de la récolte 26/27.",
       },
       {
         question: "Les teneurs en polyphénols seront-elles publiées ?",
@@ -357,8 +347,7 @@ const nl: NewHarvestContent = {
     eyebrow: "Versheid",
     h2: "Waarom we op de nieuwe oogst wachten",
     body1: "Polyfenolen beginnen te dalen op de dag dat een olie geperst wordt. Licht, warmte en lucht versnellen dat, en niets houdt het tegen.",
-    body2: "Daarom verkopen we alleen de nieuwste oogst. Wat er over is van 25/26 is nu in de uitverkoop, en de olie van 26/27 wordt verzonden vanaf begin januari.",
-    saleLink: "Uitverkoop vorig seizoen",
+    body2: "Daarom verkopen we alleen de nieuwste oogst. De olie van 26/27 wordt verzonden vanaf begin januari.",
     chart: {
       title: "Polyfenolen dalen na het persen",
       fresh: "Net geperst",
@@ -367,7 +356,6 @@ const nl: NewHarvestContent = {
       caption: "Illustratief. Hoe snel polyfenolen dalen, hangt af van de olie en van hoe ze bewaard wordt.",
     },
   },
-  wait: { eyebrow: "Terwijl je wacht" },
   faq: {
     heading: "FAQ nieuwe oogst",
     items: [
@@ -385,8 +373,7 @@ const nl: NewHarvestContent = {
       },
       {
         question: "Komt er een nieuwe Nocellara bij de volgende oogst?",
-        answer: "Nee. Peranzana neemt de plaats van Nocellara in als zachte, fruitige olie van de oogst 26/27. De laatste flessen Nocellara van 25/26 zijn in de uitverkoop zolang de voorraad strekt.",
-        link: { text: "De laatste flessen Nocellara van 25/26", href: "/product/nocellara" },
+        answer: "Nee. Peranzana neemt de plaats van Nocellara in als zachte, fruitige olie van de oogst 26/27.",
       },
       {
         question: "Worden de polyfenolwaarden gepubliceerd?",
@@ -448,8 +435,7 @@ const da: NewHarvestContent = {
     eyebrow: "Friskhed",
     h2: "Hvorfor vi venter på den nye høst",
     body1: "Polyfenoler begynder at falde den dag, en olie presses. Lys, varme og luft får det til at gå hurtigere, og intet stopper det.",
-    body2: "Derfor sælger vi kun den nyeste høst. Det, der er tilbage af 25/26, er på udsalg nu, og olien fra 26/27 sendes fra starten af januar.",
-    saleLink: "Udsalg fra sidste sæson",
+    body2: "Derfor sælger vi kun den nyeste høst. Olien fra 26/27 sendes fra starten af januar.",
     chart: {
       title: "Polyfenoler falder efter presning",
       fresh: "Nypresset",
@@ -458,7 +444,6 @@ const da: NewHarvestContent = {
       caption: "Illustrativ. Hvor hurtigt polyfenoler falder, afhænger af olien og af, hvordan den opbevares.",
     },
   },
-  wait: { eyebrow: "Mens du venter" },
   faq: {
     heading: "FAQ om den nye høst",
     items: [
@@ -476,8 +461,7 @@ const da: NewHarvestContent = {
       },
       {
         question: "Kommer der en ny Nocellara i den næste høst?",
-        answer: "Nej. Peranzana overtager Nocellaras plads som den milde, frugtige olie i høsten 26/27. De sidste flasker Nocellara fra 25/26 er på udsalg, så længe lager haves.",
-        link: { text: "De sidste flasker Nocellara fra 25/26", href: "/product/nocellara" },
+        answer: "Nej. Peranzana overtager Nocellaras plads som den milde, frugtige olie i høsten 26/27.",
       },
       {
         question: "Bliver polyfenolindholdet offentliggjort?",
@@ -539,8 +523,7 @@ const sv: NewHarvestContent = {
     eyebrow: "Färskhet",
     h2: "Varför vi väntar på den nya skörden",
     body1: "Polyfenoler börjar minska samma dag som en olja pressas. Ljus, värme och luft gör att det går snabbare, och ingenting stoppar det.",
-    body2: "Därför säljer vi bara den senaste skörden. Det som finns kvar av 25/26 är på rea nu, och oljan från 26/27 skickas från början av januari.",
-    saleLink: "Rea på förra säsongen",
+    body2: "Därför säljer vi bara den senaste skörden. Oljan från 26/27 skickas från början av januari.",
     chart: {
       title: "Polyfenoler minskar efter pressning",
       fresh: "Nypressad",
@@ -549,7 +532,6 @@ const sv: NewHarvestContent = {
       caption: "Illustrativ. Hur snabbt polyfenolerna minskar beror på oljan och på hur den förvaras.",
     },
   },
-  wait: { eyebrow: "Medan du väntar" },
   faq: {
     heading: "Vanliga frågor om den nya skörden",
     items: [
@@ -567,8 +549,7 @@ const sv: NewHarvestContent = {
       },
       {
         question: "Kommer det en ny Nocellara i nästa skörd?",
-        answer: "Nej. Peranzana tar Nocellaras plats som den milda, fruktiga oljan i skörden 26/27. De sista flaskorna Nocellara från 25/26 är på rea så länge lagret räcker.",
-        link: { text: "De sista flaskorna Nocellara från 25/26", href: "/product/nocellara" },
+        answer: "Nej. Peranzana tar Nocellaras plats som den milda, fruktiga oljan i skörden 26/27.",
       },
       {
         question: "Kommer polyfenolhalterna att publiceras?",

@@ -1,12 +1,11 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Header } from "@/components/Header";
-import { OilProductWidgets } from "@/components/OilProductWidgets";
 import { AutoplayVideo } from "@/components/AutoplayVideo";
 import { HarvestSignup } from "@/components/HarvestSignup";
 import { Timeline, Panels } from "@/components/NextHarvest";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
-import { DEFAULT_LOCALE, localizeHref, formatPrice, type Locale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, localizeHref, type Locale } from "@/lib/i18n/config";
 import type { HomeLabOil } from "@/lib/certificates/homeNumbers";
 import { getDict } from "@/lib/i18n/dictionaries";
 import { HARVEST_STATUS } from "@/lib/harvestStatus";
@@ -56,14 +55,6 @@ function NewHarvestInner({ locale, labNumbers }: { locale: Locale; labNumbers?: 
   const updated = new Intl.DateTimeFormat(locale.lang === "en" ? "en-GB" : locale.hreflang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(HARVEST_STATUS.updated + "T12:00:00Z"));
   const methodsHref = METHODS_SLUGS[locale.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
   const certHref = certIndexHrefFor(locale.lang);
-  const saleHref = "#last-season-sale";
-  // "While you wait": the homepage's Last Season Sale block, same props.
-  const saleSubtitle = t.oilCollection.lastHarvestSubtitle
-    .replace("{sale}", formatPrice(locale.prices.nocellaraSale ?? locale.prices.nocellara, locale))
-    .replace("{price}", formatPrice(locale.prices.nocellara, locale));
-  const polyBadges = labNumbers?.length
-    ? Object.fromEntries(labNumbers.filter((o) => o.total !== null).map((o) => [o.key, String(o.total)]))
-    : undefined;
   // FAQ answers with an inline link keep a plain-text copy for the JSON-LD.
   const faqItems = c.faq.items.map((f) => {
     if (!f.link || !f.answer.includes(f.link.text)) return { question: f.question, answer: f.answer };
@@ -223,10 +214,7 @@ function NewHarvestInner({ locale, labNumbers }: { locale: Locale; labNumbers?: 
             <p className="mb-4" style={{ ...eyebrow, color: CHARTREUSE }}>{c.freshness.eyebrow}</p>
             <h2 className="mb-6" style={{ ...h2, color: CREAM }}>{c.freshness.h2}</h2>
             <p className="mb-5" style={{ ...lead, color: cr(0.82) }}>{c.freshness.body1}</p>
-            <p className="mb-7" style={{ ...lead, color: CREAM }}>{c.freshness.body2}</p>
-            <a href={saleHref} className="hover:opacity-80 transition-opacity" style={{ fontFamily: UDC, fontWeight: 700, fontSize: "1rem", letterSpacing: ".08em", textTransform: "uppercase", color: CHARTREUSE }}>
-              {c.freshness.saleLink}<Arrow />
-            </a>
+            <p style={{ ...lead, color: CREAM }}>{c.freshness.body2}</p>
           </div>
           <div className="rounded-2xl p-6 md:p-7" style={{ backgroundColor: cr(0.04), border: `1px solid ${cr(0.12)}` }}>
             <p className="mb-4" style={{ fontFamily: UDC, fontWeight: 700, fontSize: ".85rem", letterSpacing: ".14em", textTransform: "uppercase", color: cr(0.7) }}>{c.freshness.chart.title}</p>
@@ -249,19 +237,6 @@ function NewHarvestInner({ locale, labNumbers }: { locale: Locale; labNumbers?: 
           </div>
         </div>
       </section>
-
-      {/* ═══ WHILE YOU WAIT: the homepage's Last Season Sale ═══ */}
-      <OilProductWidgets
-        locale={locale}
-        sectionId="last-season-sale"
-        polyphenols={polyBadges}
-        eyebrow={c.wait.eyebrow}
-        heading={t.oilCollection.lastHarvestHeading}
-        headingFontFamily="UDC Working Man Sans, sans-serif"
-        subtitle={saleSubtitle}
-        wideSubtitle
-        soldOutButton="soldOut"
-      />
 
       {/* ═══ FAQ: JSON-LD is emitted by the Astro page, so off here ═══ */}
       <div id="faq" className="scroll-mt-24">

@@ -49,43 +49,6 @@ export const Hero = ({
             <HarvestSignup locale={locale} line={null} maxWidth={740} />
           </div>
 
-          <div className="flex justify-center mb-6 animate-fade-in" style={{ animationDelay: '0.4s' }}>
-            <a
-            href="#oil-collection"
-            onClick={(e) => {
-              e.preventDefault();
-              const el = document.getElementById('oil-collection');
-              if (el) {
-                const container = el.closest('.overflow-y-scroll') as HTMLElement;
-                if (container) {
-                  const target = el.querySelector('h2') ?? el;
-                  const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
-                  const containerRect = container.getBoundingClientRect();
-                  const targetRect = target.getBoundingClientRect();
-                  const offset = container.scrollTop + targetRect.top - containerRect.top - headerHeight - 48;
-                  container.scrollTo({ top: Math.max(offset, 0), behavior: 'smooth' });
-                } else {
-                  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-              }
-            }}
-            className="transition-opacity hover:opacity-80"
-            style={{
-              fontFamily: 'Space Grotesk, sans-serif',
-              fontSize: 'clamp(1rem, 1.2vw, 1.15rem)',
-              color: '#FFFAEA',
-              textDecoration: 'underline',
-              textUnderlineOffset: '5px',
-              textDecorationColor: 'rgba(255,250,234,0.55)',
-              textShadow: '0 1px 12px rgba(0,0,0,0.55)',
-            }}>
-              {t.hero.harvest.secondary}
-              {/* Monoline diagonal arrow, same as the announce-bar links. */}
-              <svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", width: ".75em", height: ".75em", marginLeft: ".35em", verticalAlign: "baseline" }}>
-                <path d="M3 9 L9 3 M4.2 3 H9 V7.8" />
-              </svg>
-            </a>
-          </div>
 
           
 

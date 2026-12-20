@@ -21,9 +21,7 @@ export const en = {
 
   // Geo-targeted shipping announcement bar (BaseLayout). Shown by tier.
   announce: {
-    nocellaraSale: "NEW HARVEST WAITLIST  ·  LAST SEASON SALE",
     waitlist: "NEW HARVEST WAITLIST",
-    lastSeasonSale: "LAST SEASON SALE",
     freeShipping2: "FREE SHIPPING ON 2+ BOTTLES",
     freeShipping3: "FREE SHIPPING ON 3+ BOTTLES",
   },
@@ -131,7 +129,6 @@ export const en = {
       sub: "ATTIMO is specialty olive oil: always fresh, harvested early and pressed within hours for maximum flavour and health benefits. Be the first to get the 26/27 harvest.",
       placeholder: "Email",
       button: "Get it fresh from the press",
-      secondary: "Last Season Sale",
       success: "You're on the list. First email when orders open.",
     },
     cta: "Shop 25/26 Harvest", // REVIEW
@@ -204,10 +201,6 @@ export const en = {
   },
 
   oilCollection: {
-    lastHarvestEyebrow: "Harvest 25/26",
-    lastHarvestHeading: "Last Season Sale",
-    lastHarvestSubtitle: "Something to pour while you wait for the new harvest. Early-harvest oil is rich in polyphenols, which protect it from oxidation, so it keeps its freshness and flavour long after bottling.",
-    endOfSeason: "End-of-season sale",
     heading: "Specialty Extra Virgin Olive Oil", // REVIEW
     subtitle:
       "Single-variety olives harvested early and cold-pressed within hours for maximum flavour and health benefits.", // REVIEW

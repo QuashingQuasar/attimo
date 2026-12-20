@@ -25,9 +25,7 @@ export const de: Dict = {
   },
 
   announce: {
-    nocellaraSale: "WARTELISTE NEUE ERNTE  ·  SALE DER LETZTEN SAISON",
     waitlist: "WARTELISTE NEUE ERNTE",
-    lastSeasonSale: "SALE DER LETZTEN SAISON",
     freeShipping2: "GRATIS VERSAND AB 2 FLASCHEN",
     freeShipping3: "GRATIS VERSAND AB 3 FLASCHEN",
   },
@@ -126,7 +124,6 @@ export const de: Dict = {
       sub: "ATTIMO ist Spezialitäten-Olivenöl: immer frisch, früh geerntet und innerhalb weniger Stunden gepresst, für maximalen Geschmack und gesundheitliche Vorteile. Sichere dir die Ernte 26/27 zuerst.",
       placeholder: "E-Mail",
       button: "Frisch aus der Presse holen",
-      secondary: "Sale der letzten Saison",
       success: "Du stehst auf der Liste. Erste Mail, sobald die Bestellungen öffnen.",
     },
     cta: "Ernte 25/26 entdecken", // REVIEW
@@ -194,10 +191,6 @@ export const de: Dict = {
   },
 
   oilCollection: {
-    lastHarvestEyebrow: "Ernte 25/26",
-    lastHarvestHeading: "Sale der letzten Saison",
-    lastHarvestSubtitle: "Etwas zum Genießen, während du auf die neue Ernte wartest. Öl aus früher Ernte ist reich an Polyphenolen, die es vor Oxidation schützen, so bleibt es lange nach der Abfüllung frisch und aromatisch.",
-    endOfSeason: "Saisonschlussverkauf",
     heading: "Natives Olivenöl extra – Spezialität", // REVIEW
     subtitle:
       "Oliven einer einzigen Sorte, früh geerntet und innerhalb von Stunden kalt gepresst – für maximalen Geschmack und gesundheitlichen Nutzen.", // REVIEW

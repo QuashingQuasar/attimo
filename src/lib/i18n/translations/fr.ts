@@ -20,9 +20,7 @@ export const fr: Dict = {
   },
 
   announce: {
-    nocellaraSale: "LISTE D'ATTENTE NOUVELLE RÉCOLTE  ·  SOLDES DE FIN DE SAISON",
     waitlist: "LISTE D'ATTENTE NOUVELLE RÉCOLTE",
-    lastSeasonSale: "SOLDES DE FIN DE SAISON",
     freeShipping2: "LIVRAISON GRATUITE DÈS 2 BOUTEILLES",
     freeShipping3: "LIVRAISON GRATUITE DÈS 3 BOUTEILLES",
   },
@@ -120,7 +118,6 @@ export const fr: Dict = {
       sub: "ATTIMO, c'est de l'huile d'olive de spécialité : toujours fraîche, récoltée tôt et pressée en quelques heures pour un maximum de saveur et de bienfaits pour la santé. Soyez parmi les premiers à recevoir la récolte 26/27.",
       placeholder: "E-mail",
       button: "Recevez-la fraîche du pressoir",
-      secondary: "Soldes de fin de saison",
       success: "Vous êtes sur la liste. Premier e-mail à l'ouverture des commandes.",
     },
     cta: "Découvrir la récolte 25/26", // REVIEW
@@ -188,10 +185,6 @@ export const fr: Dict = {
   },
 
   oilCollection: {
-    lastHarvestEyebrow: "Récolte 25/26",
-    lastHarvestHeading: "Soldes de fin de saison",
-    lastHarvestSubtitle: "De quoi patienter en attendant la nouvelle récolte. L'huile de récolte précoce est riche en polyphénols, qui la protègent de l'oxydation : elle garde sa fraîcheur et sa saveur longtemps après la mise en bouteille.",
-    endOfSeason: "Fin de saison",
     heading: "Huile d'olive vierge extra de spécialité", // REVIEW
     subtitle:
       "Olives d'une seule variété, récoltées tôt et pressées à froid en quelques heures pour un maximum de saveur et de bienfaits.", // REVIEW

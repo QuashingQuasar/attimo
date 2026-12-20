@@ -31,9 +31,9 @@ export type Locale = {
     picual: number;
     // Peranzana (26/27, replaces Nocellara).
     peranzana: number;
-    // End-of-season sale price for Nocellara (25/26 harvest sell-down). When
-    // set, the homepage card and PDP show it with the regular price struck
-    // through. FRONT-END ONLY until the Shopify price is changed to match.
+    // Sale price per oil, optional. When set, cards and the PDP show it with
+    // the regular price struck through; Shopify must carry the same price.
+    // None set since the 25/26 sell-down ended (Dec 2026).
     nocellaraSale?: number;
     // Coratina + Picual 25/26 sell-down (last few bottles, 2026-10-29): same
     // mechanism as nocellaraSale; Shopify carries the same price + compare-at.
@@ -84,7 +84,6 @@ export const DEFAULT_LOCALE: Locale = {
   prices: {
     coratina: 26,
     nocellara: 23,
-    nocellaraSale: 20,
     picual: 23,
     peranzana: 25,
     coratina3L: 95,
@@ -121,7 +120,6 @@ export const LOCALES: Locale[] = [
     prices: {
       coratina: 26,
       nocellara: 23,
-      nocellaraSale: 20,
       picual: 23,
       peranzana: 25,
       coratina3L: 95,
@@ -156,7 +154,6 @@ export const LOCALES: Locale[] = [
     prices: {
       coratina: 26,
       nocellara: 23,
-      nocellaraSale: 20,
       picual: 23,
       peranzana: 25,
       coratina3L: 95,
@@ -189,7 +186,6 @@ export const LOCALES: Locale[] = [
     prices: {
       coratina: 26,
       nocellara: 23,
-      nocellaraSale: 20,
       picual: 23,
       peranzana: 25,
       coratina3L: 95,
@@ -220,7 +216,6 @@ export const LOCALES: Locale[] = [
     prices: {
       coratina: 210,
       nocellara: 180,
-      nocellaraSale: 155,
       picual: 185,
       peranzana: 200,
       // Fixed Shopify Markets override on the Denmark price list (770 DKK).
@@ -257,7 +252,6 @@ export const LOCALES: Locale[] = [
     prices: {
       coratina: 295,
       nocellara: 280,
-      nocellaraSale: 245,
       picual: 270,
       peranzana: 285,
       // Fixed Shopify Markets override on the Sweden price list (1080 SEK).

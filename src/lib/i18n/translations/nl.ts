@@ -20,9 +20,7 @@ export const nl: Dict = {
   },
 
   announce: {
-    nocellaraSale: "WACHTLIJST NIEUWE OOGST  ·  UITVERKOOP VORIG SEIZOEN",
     waitlist: "WACHTLIJST NIEUWE OOGST",
-    lastSeasonSale: "UITVERKOOP VORIG SEIZOEN",
     freeShipping2: "GRATIS VERZENDING VANAF 2 FLESSEN",
     freeShipping3: "GRATIS VERZENDING VANAF 3 FLESSEN",
   },
@@ -119,7 +117,6 @@ export const nl: Dict = {
       sub: "ATTIMO is specialiteitsolijfolie: altijd vers, vroeg geoogst en binnen enkele uren geperst voor maximale smaak en gezondheidsvoordelen. Wees als eerste bij de oogst 26/27.",
       placeholder: "E-mail",
       button: "Haal ze vers van de pers",
-      secondary: "Uitverkoop vorig seizoen",
       success: "Je staat op de lijst. Eerste mail zodra de bestellingen openen.",
     },
     cta: "Shop de 25/26-oogst", // REVIEW
@@ -187,10 +184,6 @@ export const nl: Dict = {
   },
 
   oilCollection: {
-    lastHarvestEyebrow: "Oogst 25/26",
-    lastHarvestHeading: "Uitverkoop vorig seizoen",
-    lastHarvestSubtitle: "Iets om te schenken terwijl je op de nieuwe oogst wacht. Olie van een vroege oogst is rijk aan polyfenolen, die haar beschermen tegen oxidatie, zodat ze lang na het bottelen fris en smaakvol blijft.",
-    endOfSeason: "Eindeseizoensactie",
     heading: "Specialty extra vierge olijfolie", // REVIEW
     subtitle:
       "Olijven van één variëteit, vroeg geoogst en binnen enkele uren koudgeperst voor maximale smaak en gezondheidsvoordelen.", // REVIEW
