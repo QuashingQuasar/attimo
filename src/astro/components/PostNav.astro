@@ -10,7 +10,7 @@ import { MIN_READ_MINUTES, MIN_SECTIONS, POST_NAV_LABELS } from "@/lib/postNav";
 interface Props {
   body: any[];
   slug: string;
-  lang: "en" | "de" | "fr" | "nl" | "da" | "sv";
+  lang: "en" | "de" | "fr" | "nl" | "da" | "sv" | "pl";
 }
 
 const { body, slug, lang } = Astro.props;
@@ -20,6 +20,7 @@ const UI = {
   de: { aria: "Abschnitte in diesem Artikel", contents: "Inhalt" },
   fr: { aria: "Sections de cet article", contents: "Sommaire" },
   nl: { aria: "Onderdelen van dit artikel", contents: "Inhoud" },
+  pl: { aria: "Części tego artykułu", contents: "Spis treści" },
   da: { aria: "Afsnit i denne artikel", contents: "Indhold" },
   sv: { aria: "Avsnitt i den här artikeln", contents: "Innehåll" },
 }[lang];
@@ -30,7 +31,7 @@ const labels = map ? new Map(Object.entries(map).map(([h, l]) => [norm(h), l])) 
 
 // No labels yet (a new post): use the headings themselves, minus the
 // summary and source-list headings in every locale.
-const SKIP = /^(TL;DR|Kurz gefasst|Kurz gesagt|En bref|L'essentiel|In het kort|Kort fortalt|Kort sagt|I korthet|Sammanfattning|Sources|Quellen|Bronnen|Kilder|Källor|Références)$/i;
+const SKIP = /^(TL;DR|Kurz gefasst|Kurz gesagt|En bref|L'essentiel|In het kort|Kort fortalt|Kort sagt|I korthet|Sammanfattning|W skrócie|Sources|Quellen|Bronnen|Kilder|Källor|Références|Źródła)$/i;
 const labelFor = (text: string): string | undefined =>
   labels ? labels.get(norm(text)) : SKIP.test(norm(text)) ? undefined : text;
 

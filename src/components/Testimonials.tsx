@@ -5,6 +5,7 @@ import patternBg from "@/assets/testimonial-pattern.svg?url";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 import type { ProductReview } from "@/lib/junip";
+import { localizeReview, translatedFromEnglish } from "@/lib/reviewTranslations";
 
 // Names, cities and dates are real and stay verbatim across locales; the
 // review title + body are translated (matched by index to the dictionary).
@@ -33,13 +34,16 @@ interface TestimonialItem {
   date: string;
   title: string | null;
   text: string;
+  /** "Translated from …", when the text is a translation. */
+  note?: string;
 }
 
 const TestimonialCard = ({ item, cardBg }: { item: TestimonialItem; cardBg?: string }) => (
   <Card className="flex-shrink-0 bg-white border-olive-light/20 shadow-sm w-[85vw] sm:w-[340px] lg:w-[442px]" style={cardBg ? { backgroundColor: cardBg } : undefined}>
     <CardContent className="p-7">
       {item.title && <h3 className="font-semibold text-olive-dark mb-3" style={{ fontFamily: "'UDC Working Man Sans', sans-serif", fontSize: "clamp(1.006rem, 1.15vw, 1.294rem)" }}>{item.title}</h3>}
-      <p className="text-sm md:text-base text-olive-dark/80 leading-relaxed mb-4" style={{ fontFamily: "Space Grotesk, sans-serif" }}>{item.text}</p>
+      <p className={`text-sm md:text-base text-olive-dark/80 leading-relaxed ${item.note ? "mb-2" : "mb-4"}`} style={{ fontFamily: "Space Grotesk, sans-serif" }}>{item.text}</p>
+      {item.note && <p className="text-xs italic text-olive-medium mb-4" style={{ fontFamily: "Space Grotesk, sans-serif" }}>{item.note}</p>}
       <div className="flex justify-between items-start text-olive-medium" style={{ fontSize: "clamp(0.863rem, 0.978vw, 1.15rem)" }}>
         <div className="flex flex-col">
           <span>{item.name}</span>
@@ -57,8 +61,11 @@ const TestimonialCard = ({ item, cardBg }: { item: TestimonialItem; cardBg?: str
 export const Testimonials = ({ headingColor = "rgb(205, 219, 45)", locale = DEFAULT_LOCALE, bg = "#1A431D", cardBg, reviews }: { headingColor?: string; locale?: Locale; bg?: string; cardBg?: string; reviews?: ProductReview[] }) => {
   const t = getDict(locale).testimonials;
   const testimonials: TestimonialItem[] = reviews && reviews.length > 0
-    ? reviews.map((r) => ({ name: r.author, date: formatReviewDate(r.date, locale.hreflang), title: r.title, text: r.body }))
-    : testimonialMeta.map((m, i) => ({ ...m, title: t.reviews[i].title, text: t.reviews[i].text }));
+    ? reviews.map((r) => {
+        const l = localizeReview(r, locale.lang);
+        return { name: r.author, date: formatReviewDate(r.date, locale.hreflang), title: l.title, text: l.body, note: l.note };
+      })
+    : testimonialMeta.map((m, i) => ({ ...m, title: t.reviews[i].title, text: t.reviews[i].text, note: translatedFromEnglish(locale.lang) }));
   // Too few cards to fill the scrolling row: show them side by side instead.
   const scroll = testimonials.length >= 4;
   const duplicatedTestimonials = [...testimonials, ...testimonials];

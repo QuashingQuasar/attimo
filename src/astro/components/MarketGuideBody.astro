@@ -19,23 +19,33 @@ import { certHrefFor } from "@/lib/certificatesContent";
 import { verifiedFor, isAttimo, attimoCertId, type IndexEntry } from "@/lib/polyphenolIndex";
 import type { MarketGuideContent, ShipEvidence, CriterionKey } from "@/lib/marketGuides";
 import OilCard from "@astro/components/OilCard.astro";
+import { tr } from "@/lib/dataI18n";
 
-const { content: c, entries, shipping, locale, heroImage, labNumbers = [] } = Astro.props as {
+const { content: c, entries: rawEntries, shipping, locale, heroImage, labNumbers = [] } = Astro.props as {
   content: MarketGuideContent; entries: IndexEntry[]; shipping: Record<string, ShipEvidence>; locale: Locale; heroImage: string; labNumbers?: HomeLabOil[];
 };
 const t = getDict(locale);
+// Data strings (variety, origin, country, harvest) in the page language; "not stated" as the guide's own label.
+const stated = (v: string | null) => !!v && v !== c.glance.labels.notStated;
+const ns = (v: string | null) => (v === "not stated" ? c.glance.labels.notStated : tr(v, c.lang));
+const entries = rawEntries.map((e) => ({ ...e, variety: ns(e.variety), origin: tr(e.origin, c.lang), country: tr(e.country, c.lang), harvest: ns(e.harvest) })) as IndexEntry[];
 const { tier, standard, freeFrom, days, freeFromWord, fill } = guideShipping(c, locale);
 const onCream = (a = 0.6) => `color-mix(in srgb, var(--ink) ${Math.round(a * 1000) / 10}%, transparent)`;
 const onGreen = (a = 0.6) => `rgba(255,250,234,${a})`;
 const indexHref = INDEX_SLUGS[c.lang as keyof typeof INDEX_SLUGS] ?? INDEX_SLUGS.en;
 const methodsHref = METHODS_SLUGS[c.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
 const notes = INDEX_CONTENT[c.lang]?.entryNotes ?? {};
+// Compound names under the compounds figure, in the page language (same as the Index).
+const COMPOUND: Record<string, [string, string]> = {
+  en: ["oleocanthal", "oleacein"], de: ["Oleocanthal", "Oleacein"], fr: ["oléocanthal", "oléacéine"],
+  sv: ["oleocanthal", "oleacein"], da: ["oleocanthal", "oleacein"], nl: ["oleocanthal", "oleaceïne"], pl: ["oleokantal", "oleaceina"],
+};
 const idx = (INDEX_CONTENT[c.lang] ?? INDEX_CONTENT.en).index;
 // Label of the per-card disclosure (plus/minus, notes, sources).
-const DETAILS: Record<string, string> = { en: "Details and sources", nl: "Details en bronnen", fr: "Détails et sources", de: "Details und Quellen", da: "Detaljer og kilder", sv: "Detaljer och källor" };
+const DETAILS: Record<string, string> = { en: "Details and sources", nl: "Details en bronnen", fr: "Détails et sources", de: "Details und Quellen", da: "Detaljer og kilder", sv: "Detaljer och källor", pl: "Szczegóły i źródła" };
 const isMine = isAttimo;
-// Thousands separator: a comma in English, a point elsewhere.
-const SEP = c.lang === "en" ? "," : ".";
+// Thousands separator: a comma in English, a non-breaking space in Polish, a point elsewhere.
+const SEP = c.lang === "en" ? "," : c.lang === "pl" ? "\u00a0" : ".";
 const num = (x: number | null, n = x === null ? null : Math.round(x)) => (n === null ? "" : n >= 1000 ? `${String(n).slice(0, -3)}${SEP}${String(n).slice(-3)}` : String(n));
 
 // ATTIMO's own evidence: the shipping tier for this market.
@@ -90,7 +100,7 @@ const prosOf = (e: IndexEntry) => {
   const ev = evidenceFor(e)!; const out: string[] = [];
   if (e.report?.status === "viewable") out.push(c.oils.pros.report);
   if (e.compounds !== null) out.push(c.oils.pros.hplc); else if (e.method !== "not stated") out.push(c.oils.pros.method);
-  if (e.variety && e.harvest) out.push(c.oils.pros.origin);
+  if (stated(e.variety) && stated(e.harvest)) out.push(c.oils.pros.origin);
   if (ev.basis === "lists country") out.push(c.oils.pros.shipsNl.replace("{days}", ev.days === "not stated" ? "" : ev.days).replace(/,\s*$/, ""));
   else if (ev.basis === "EU-wide statement") out.push(c.oils.pros.shipsEu);
   return out;
@@ -99,7 +109,7 @@ const consOf = (e: IndexEntry) => {
   const ev = evidenceFor(e)!; const out: string[] = [];
   if (e.report?.status !== "viewable") out.push(c.oils.cons.noReport);
   if (e.method === "not stated") out.push(c.oils.cons.noMethod); else if (e.compounds === null) out.push(c.oils.cons.totalOnly); else if (!CHROMATOGRAPHY.has(e.method)) out.push(c.oils.cons.nmr);
-  if (!(e.variety && e.harvest)) out.push(c.oils.cons.noOrigin);
+  if (!(stated(e.variety) && stated(e.harvest))) out.push(c.oils.cons.noOrigin);
   if (ev.days === "not stated") out.push(c.oils.cons.noDays);
   if (ev.basis === "worldwide statement" || (!regional && ev.basis === "EU-wide statement")) out.push(c.oils.cons.nlNotNamed);
   if (isPaid(ev)) out.push((ev.free_from ? c.oils.cons.shippingFree : c.oils.cons.shipping).replace("{cost}", ev.cost!).replace("{free}", ev.free_from ?? ""));
@@ -121,12 +131,12 @@ import { FX } from "@/lib/polyphenolIndex";
 const tips = tipsFor(c.lang);
 const tipLabel = tips?.label ?? "{x}";
 const tl = (x: string) => tipLabel.replace("{x}", x.toLowerCase());
-const PER500: Record<string, string> = { en: "per 500 ml", nl: "per 500 ml", fr: "les 500 ml", de: "pro 500 ml", da: "pr. 500 ml", sv: "per 500 ml" };
-const FOR: Record<string, string> = { en: "for", nl: "voor", fr: "pour", de: "für", da: "for", sv: "för" };
+const PER500: Record<string, string> = { en: "per 500 ml", nl: "per 500 ml", fr: "les 500 ml", de: "pro 500 ml", da: "pr. 500 ml", sv: "per 500 ml", pl: "za 500 ml" };
+const FOR: Record<string, string> = { en: "for", nl: "voor", fr: "pour", de: "für", da: "for", sv: "för", pl: "za" };
 const SYM: Record<string, string> = { EUR: "€", USD: "$", GBP: "£" };
 const dec = (v: number) => (c.lang === "en" ? v.toFixed(2) : v.toFixed(2).replace(".", ","));
-/** Units of local currency per euro (ECB, 16 Dec 2026), for our own DK/SE price. */
-const LOCAL_FX: Record<string, number> = { DKK: 7.4758, SEK: 11.3685 };
+/** Units of local currency per euro (ECB, 16 Dec 2026; PLN 18 Dec 2026), for our own DK/SE/PL price. */
+const LOCAL_FX: Record<string, number> = { DKK: 7.4758, SEK: 11.3685, PLN: 4.4383 };
 const money = (v: number, sym = "€") => (Number.isInteger(v) ? `${sym}${v}` : `${sym}${dec(v)}`);
 /** Price per 500 ml in euros; the original price as the reference when it differs. */
 const priceInfo = (e: IndexEntry) => {
@@ -244,7 +254,7 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
                 number={String(i + 1).padStart(2, "0")}
                 brand={mine ? "ATTIMO" : e.brand}
                 oil={mine ? "Coratina" : e.oil}
-                sub={mine ? c.glance.labels.attimoSub : [e.variety, e.origin].filter(Boolean).join(" · ")}
+                sub={mine ? c.glance.labels.attimoSub : [tr(e.variety, c.lang), tr(e.origin, c.lang)].filter(Boolean).join(" · ")}
                 image={e.image}
                 imageAlt={`${e.brand} ${e.oil}`}
                 tipLabel={tipLabel}
@@ -253,7 +263,7 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
                 ]}
                 stats={[
                   { label: c.glance.labels.total, value: e.total !== null ? num(e.total) : "–", lines: ["mg/kg", ...(e.total_secondary ? [`${num(e.total_secondary.value)} mg/kg ${e.total_secondary.method}`] : [])], tip: tips?.total },
-                  { label: c.glance.labels.compounds, value: e.compounds !== null ? num(e.compounds) : "–", lines: e.compounds !== null ? ["mg/kg", `${num(e.oleocanthal!)} oleocanthal`, `${num(e.oleacein!)} oleacein`] : ["", c.glance.labels.notStated], tip: tips?.compounds },
+                  { label: c.glance.labels.compounds, value: e.compounds !== null ? num(e.compounds) : "–", lines: e.compounds !== null ? ["mg/kg", `${num(e.oleocanthal!)} ${COMPOUND[c.lang]?.[0] ?? "oleocanthal"}`, `${num(e.oleacein!)} ${COMPOUND[c.lang]?.[1] ?? "oleacein"}`] : ["", c.glance.labels.notStated], tip: tips?.compounds },
                 ]}
                 rows={[
                   { label: c.glance.labels.price, parts: [{ text: p.main }], sub: p.original || null, extra: valueOf(e) ? { text: c.glance.labels.value.replace("€", valueOf(e)), tip: tips?.value } : null },

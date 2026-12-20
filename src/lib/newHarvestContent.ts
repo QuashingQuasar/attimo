@@ -567,7 +567,96 @@ const sv: NewHarvestContent = {
   },
 };
 
-export const NH_CONTENT: Record<string, NewHarvestContent> = { en, de, fr, nl, da, sv };
+// Polish, translated from the English above (2026-12-20). Informal "ty".
+const pl: NewHarvestContent = {
+  lang: "pl",
+  meta: {
+    title: "Oliwa z nowego zbioru 26/27: status i data wysyłki | ATTIMO",
+    description:
+      "Na jakim etapie jest oliwa z wczesnego zbioru 26/27 od ATTIMO: tłoczenie od połowy października, analiza laboratoryjna w połowie listopada, wysyłka od początku stycznia. Coratina, Peranzana i Picual.",
+  },
+  nav: { status: "Status", oils: "Oliwy", freshness: "Świeżość", faq: "FAQ" },
+  hero: {
+    eyebrow: "Zbiór 26/27",
+    h1: "Oliwa z nowego zbioru: tłoczona w październiku, wysyłka od początku stycznia",
+    lead: "Trzy oliwy bogate w polifenole, zebrane wcześnie i tłoczone w ciągu kilku godzin. Śledź każdy etap, od tłoczni do twoich drzwi, i odbierz je przed innymi.",
+    now: "Teraz",
+    updated: "Aktualizacja: {date}",
+  },
+  status: {
+    eyebrow: "Status",
+    h2: "Na jakim etapie jest dziś zbiór 26/27",
+    states: { done: "Gotowe", now: "Teraz", next: "Dalej" },
+    details: [
+      "Oliwki zrywamy jeszcze zielone i tłoczymy w ciągu kilku godzin. Zielone oliwki dają mniej oliwy i więcej polifenoli.",
+      "Próbka każdej oliwy trafia przed butelkowaniem do niezależnego laboratorium. Coratinę z zeszłego sezonu zbadano metodą HPLC w laboratorium z akredytacją ISO 17025, uznanym przez Międzynarodową Radę ds. Oliwy z Oliwek.",
+      "Każdą oliwę butelkujemy, gdy tylko dostaniemy jej wynik z laboratorium.",
+      "Każdy z listy dostaje e-mail w dniu, w którym ruszają zamówienia.",
+      "Zamówienia wysyłamy w kolejności, w jakiej wpływają.",
+    ],
+  },
+  oils: {
+    eyebrow: "Oliwy",
+    h2: "Trzy oliwy w tym zbiorze, jedna z nich nowa",
+    lead: "Coratina i Picual wracają. Peranzana jest nowa i zajmuje miejsce łagodnej, owocowej oliwy, które w zeszłym sezonie należało do Nocellary.",
+    table: {
+      caption: "Polifenole w zeszłym i w tym sezonie",
+      cols: { oil: "Oliwa", origin: "Pochodzenie", taste: "Smak", last: "Polifenole 25/26", method: "Metoda 25/26", now: "Polifenole 26/27" },
+      newOil: "Nowa w tym zbiorze",
+      note: "Sum zmierzonych różnymi metodami nie da się porównać jeden do jednego. Coratinę 25/26 zmierzono według IOC Method 1, a Coratinę 26/27 według IOC Method 2, obecnej metody Międzynarodowej Rady ds. Oliwy z Oliwek.",
+      certificates: "Certyfikaty z laboratorium",
+      methods: "Jak mierzy się polifenole",
+    },
+  },
+  freshness: {
+    eyebrow: "Świeżość",
+    h2: "Dlaczego czekamy na nowy zbiór",
+    body1: "Polifenoli zaczyna ubywać w dniu, w którym oliwa zostaje wytłoczona. Światło, ciepło i powietrze przyspieszają ten proces. Zatrzymać go nie można.",
+    body2: "Dlatego sprzedajemy tylko najnowszy zbiór. Oliwę 26/27 wysyłamy od początku stycznia.",
+    chart: {
+      title: "Polifenoli ubywa po tłoczeniu",
+      fresh: "Świeżo tłoczona",
+      pressed: "Tłoczenie",
+      oneYear: "rok na półce",
+      caption: "Poglądowo. Tempo spadku polifenoli zależy od oliwy i od tego, jak jest przechowywana.",
+    },
+  },
+  faq: {
+    heading: "FAQ o nowym zbiorze",
+    items: [
+      {
+        question: "Kiedy wysyłacie zbiór 26/27?",
+        answer: "Od początku stycznia 2027. Tłoczenie ruszyło w połowie października, analiza laboratoryjna przypada na połowę listopada, a zamówienia otwieramy pod koniec grudnia. To szacunki, a tę stronę aktualizujemy na każdym etapie.",
+      },
+      {
+        question: "Jakie oliwy są w zbiorze 26/27?",
+        answer: "Trzy oliwy jednoodmianowe: Coratina z Apulii (wyrazista i mocna), Peranzana z Apulii (łagodna i owocowa, nowa w tym zbiorze) i Picual z Andaluzji (zielona i trawiasta).",
+      },
+      {
+        question: "Kiedy mogę zamówić nowy zbiór?",
+        answer: "Zamówienia ruszają pod koniec grudnia. Zostaw swój e-mail na tej stronie, a w dniu startu dostaniesz od nas wiadomość.",
+      },
+      {
+        question: "Czy w następnym zbiorze będzie nowa Nocellara?",
+        answer: "Nie. W zbiorze 26/27 miejsce Nocellary jako łagodnej, owocowej oliwy zajmuje Peranzana.",
+      },
+      {
+        question: "Czy opublikujecie zawartość polifenoli?",
+        answer: "Tak. Każdą oliwę przed butelkowaniem badamy w laboratorium, a wyniki publikujemy na tej stronie i na stronach certyfikatów, z nazwą laboratorium i metody. Coratina z zeszłego sezonu miała 847 mg/kg polifenoli ogółem, zmierzonych metodą HPLC.",
+      },
+      {
+        question: "Po co czekać na nowy zbiór, zamiast kupić teraz?",
+        answer: "Polifenoli ubywa od dnia, w którym oliwa zostaje wytłoczona. Oliwa z wczesnego zbioru jest najlepsza w miesiącach po tłoczeniu, dlatego ATTIMO sprzedaje tylko najnowszy zbiór.",
+      },
+    ],
+  },
+  closing: {
+    h2: "Odbierz zbiór 26/27 przed innymi",
+    lead: "Napiszemy do ciebie w dniu, w którym ruszą zamówienia.",
+  },
+};
+
+export const NH_CONTENT: Record<string, NewHarvestContent> = { en, de, fr, nl, da, sv, pl };
 
 // Per-locale paths. Slugs are ASCII (ø → oe, ö → o), as on the other hubs.
 export const NH_SLUGS = {
@@ -577,11 +666,12 @@ export const NH_SLUGS = {
   sv: "/se/ny-skord-olivolja",
   da: "/dk/ny-hoest-olivenolie",
   nl: "/nl/nieuwe-oogst-olijfolie",
+  pl: "/pl/nowy-zbior-oliwy",
 } as const;
 export const nhHrefFor = (lang: string) => NH_SLUGS[lang as keyof typeof NH_SLUGS] ?? NH_SLUGS.en;
 
 const NH_ORIGIN = "https://attimo-oil.com";
 export const NH_HREFLANGS = [
-  ...(["en", "de", "fr", "sv", "da", "nl"] as const).map((l) => ({ hreflang: l, href: NH_ORIGIN + NH_SLUGS[l] })),
+  ...(["en", "de", "fr", "sv", "da", "nl", "pl"] as const).map((l) => ({ hreflang: l, href: NH_ORIGIN + NH_SLUGS[l] })),
   { hreflang: "x-default", href: NH_ORIGIN + NH_SLUGS.en },
 ];

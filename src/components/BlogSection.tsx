@@ -65,6 +65,7 @@ export const BlogSection = ({ initialPosts, locale = DEFAULT_LOCALE, heading, he
       : locale.lang === "de" ? "de-DE"
       : locale.lang === "sv" ? "sv-SE"
       : locale.lang === "da" ? "da-DK"
+      : locale.lang === "pl" ? "pl-PL"
       : "en-US";
     return d.toLocaleDateString(dateLocale, { month: "short", year: "numeric" });
   };

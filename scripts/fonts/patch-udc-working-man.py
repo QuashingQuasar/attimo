@@ -14,6 +14,10 @@ font's own shapes, so the marks carry that weight's hand-drawn texture:
   Ø ø        O/o + `slash`
   Æ æ Œ œ    left half of A/O joined to E
   ß          S S (the all-caps spelling)
+  Polish     ć ń ś ź (acute), ż (one dot of the dieresis), ą ę (ogonek) and
+             ł (stroke). The ogonek and the stroke are drawn as rounded
+             strokes at each weight's stem thickness (shapes approved by
+             Gilles on 20 Dec 2026); the others reuse the marks above.
 
 New glyphs are appended to the glyph order, the cmap is repointed to them, and
 the base letter's kerning is copied so spacing is unchanged.
@@ -60,6 +64,22 @@ for mark, table in {
     for base, uc, lc in table:
         DIACRITICS[base + mark] = (uc, base, mark)
         DIACRITICS[base.lower() + mark] = (lc, base.lower(), mark)
+
+# Polish (20 Dec 2026, /pl locale)
+for base, uc, lc in [("C", 0x106, 0x107), ("N", 0x143, 0x144), ("S", 0x15A, 0x15B), ("Z", 0x179, 0x17A)]:
+    DIACRITICS[base + "acute"] = (uc, base, "acute")
+    DIACRITICS[base.lower() + "acute"] = (lc, base.lower(), "acute")
+DIACRITICS["Zdotaccent"] = (0x17B, "Z", "dotaccent")
+DIACRITICS["zdotaccent"] = (0x17C, "z", "dotaccent")
+for base, uc, lc in [("A", 0x104, 0x105), ("E", 0x118, 0x119)]:
+    DIACRITICS[base + "ogonek"] = (uc, base, "ogonek")
+    DIACRITICS[base.lower() + "ogonek"] = (lc, base.lower(), "ogonek")
+DIACRITICS["Lslash"] = (0x141, "L", "lstroke")
+DIACRITICS["lslash"] = (0x142, "l", "lstroke")
+
+# Where the ogonek hangs, as a fraction of the letter's width in from its
+# right edge (A: under the right leg; E: under the end of the bottom bar).
+OGONEK_INSET = {"A": 0.153, "a": 0.153, "E": 0.206, "e": 0.206}
 
 # ligatures: name -> (codepoint, left glyph, right glyph)
 LIGATURES = {
@@ -158,8 +178,55 @@ def to_path_from(path, t):
     return out
 
 
+def _bez(p0, p1, p2, p3, t):
+    u = 1 - t
+    return (u**3*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t**3*p3[0],
+            u**3*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t**3*p3[1])
+
+
+def _stroke(points, widths, cap_start=False):
+    """Closed outline around a polyline with per-point widths, round end cap
+    (and round start cap if asked)."""
+    left, right, n = [], [], len(points)
+    for i, (x, y) in enumerate(points):
+        a = points[max(i - 1, 0)]; b = points[min(i + 1, n - 1)]
+        dx, dy = b[0] - a[0], b[1] - a[1]; L = math.hypot(dx, dy) or 1
+        nx, ny = -dy / L, dx / L; w = widths[i] / 2
+        left.append((x + nx * w, y + ny * w)); right.append((x - nx * w, y - ny * w))
+
+    def cap(p, q, w, steps=10):
+        ang = math.atan2(p[1] - q[1], p[0] - q[0])
+        return [(p[0] + w * math.cos(ang + math.pi / 2 - math.pi * k / steps),
+                 p[1] + w * math.sin(ang + math.pi / 2 - math.pi * k / steps)) for k in range(1, steps)]
+    poly = left + cap(points[-1], points[-2], widths[-1] / 2) + right[::-1]
+    if cap_start:
+        poly += cap(points[0], points[1], widths[0] / 2)
+    out = pathops.Path(); pen = out.getPen()
+    pen.moveTo(poly[0])
+    for pt in poly[1:]:
+        pen.lineTo(pt)
+    pen.closePath()
+    return out
+
+
 def build_mark(gs, mark, base, m):
     """Return a pathops.Path for the mark (or the whole glyph for slash)."""
+    if mark == "ogonek":
+        bx0, by0, bx1, by1 = bounds_of(gs, base)
+        k, d = m["polish_k"], m["cap"] * 0.2514
+        x = bx1 - OGONEK_INSET[base] * (bx1 - bx0)
+        p0, p1, p2, p3 = (x, 40 * k), (x - 18 * k, -d * 0.40), (x - 120 * k, -d * 1.02), (x + 48 * k, -d * 0.96)
+        pts = [_bez(p0, p1, p2, p3, i / 40) for i in range(41)]
+        ws = [(88 + (52 - 88) * (i / 40) ** 1.2) * k for i in range(41)]
+        return _stroke(pts, ws)
+    if mark == "lstroke":
+        bx0, by0, bx1, by1 = bounds_of(gs, base)
+        k = m["polish_k"]
+        cx, cy = bx0 + m["stem_w"] * 0.457, m["cap"] * 0.4957
+        a, h = math.radians(28), m["cap"] * 0.359 / 2
+        q0 = (cx - h * math.cos(a), cy - h * math.sin(a)); q1 = (cx + h * math.cos(a), cy + h * math.sin(a))
+        pts = [(q0[0] + (q1[0] - q0[0]) * i / 10, q0[1] + (q1[1] - q0[1]) * i / 10) for i in range(11)]
+        return _stroke(pts, [74 * k] * 11, cap_start=True)
     x0, y0, x1, y1 = bounds_of(gs, base)
     cx = (x0 + x1) / 2
     top = y1 + m["gap"]
@@ -172,6 +239,9 @@ def build_mark(gs, mark, base, m):
         sep = max(dw * 1.75, (x1 - x0) * 0.36)
         return union([to_path(gs, "period", place(gs, "period", Transform().scale(s), cx + d * sep / 2, top))
                       for d in (-1, 1)])
+    if mark == "dotaccent":
+        s = m["dot"]
+        return to_path(gs, "period", place(gs, "period", Transform().scale(s), cx, top))
     if mark in ("acute", "grave"):
         ang = 32 if mark == "acute" else -32
         t = stroke_t(m, (x1 - x0) * 0.40, ang)
@@ -236,6 +306,9 @@ def build(font_in, font_out):
     m["thick"] = (hb[3] - hb[1]) * 0.78
     eb = bounds_of(gs, "E")
     m["ref_w"] = (eb[2] - eb[0]) * 0.85
+    # Polish ogonek/stroke: drawn on the Regular (stem 129, cap 696) and
+    # scaled to each weight's stem.
+    m["cap"], m["stem_w"], m["polish_k"] = cap, stem_w, stem_w / 129
 
     new = {}  # name -> (path, advance, codepoint, left_base, right_base)
 

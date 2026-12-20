@@ -1,4 +1,5 @@
 ---
+import { tr } from "@/lib/dataI18n";
 // Body of /certificates and its localised variants: one tab per harvest,
 // newest first, each tab a row of cards. The cards ARE the Polyphenol Index
 // card front (FACE_CSS and its markup from IndexDeck, the gallery tile size
@@ -96,7 +97,7 @@ const nav = harvests.map(({ anchor, label }) => ({ anchor, label }));
                         <div class="dk-body">
                           <div>
                             <h3 class="dk-name" id={`${c.id}-n`}><a class="dk-namebtn" href={certHrefFor(t.lang, c.id)}><b>{OIL_NAMES[c.oil]}</b> <span>{c.harvest}</span></a></h3>
-                            <p class="dk-from">{c.origin}</p>
+                            <p class="dk-from">{tr(c.origin, t.lang)}</p>
                           </div>
                           <dl class="dk-figs">
                             <div class="dk-total"><dt class="dk-lab">{M.total}</dt><dd>{total !== null ? <b><data value={String(total.v)}>{total.est ? "~" : ""}{nf(total.v)}</data><small>mg/kg</small></b> : <b class="na">–</b>}</dd></div>

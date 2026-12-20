@@ -2,15 +2,29 @@
 // title, description and JSON-LD built from the collection and the locale's
 // content.
 import { getIndexEntries, INDEX_EDITION, INDEX_JSON_PATH } from "./polyphenolIndex";
+import { tr } from "./dataI18n";
 import { INDEX_CONTENT, INDEX_SLUGS, type IndexContent } from "./polyphenolIndexContent";
 import { SITE } from "./certificates";
 import { SCORE_WEIGHTS } from "./polyphenolScore";
 
 export const INDEX_COVER = "https://cdn.sanity.io/images/25tuybj3/production/3c74c939657a3112cfc7f7c35cc6d7bde550603f-1448x1086.jpg";
 
+// An unstated harvest year, in the page language.
+const NOT_STATED: Record<string, string> = { en: "not stated", de: "nicht angegeben", fr: "non indiquée", sv: "ej angiven", da: "ikke oplyst", nl: "niet vermeld", pl: "nie podano" };
+
 export async function buildIndexPage(lang: keyof typeof INDEX_SLUGS) {
   const content: IndexContent = INDEX_CONTENT[lang];
-  const { ranked, unranked, all } = await getIndexEntries();
+  const raw = await getIndexEntries();
+  // Data-file text (variety, origin, price lines, notes…) in the page language.
+  const loc = <E extends (typeof raw.all)[number]>(e: E): E => ({
+    ...e,
+    variety: tr(e.variety, lang), origin: tr(e.origin, lang), country: tr(e.country, lang),
+    harvest: e.harvest === "not stated" ? (NOT_STATED[lang] ?? e.harvest) : e.harvest,
+    harvest_note: tr(e.harvest_note, lang), price: tr(e.price, lang), availability: tr(e.availability, lang),
+    also: tr(e.also, lang), note: tr(e.note, lang),
+    total_secondary: e.total_secondary ? { ...e.total_secondary, note: tr(e.total_secondary.note, lang) } : e.total_secondary,
+  });
+  const ranked = raw.ranked.map(loc), unranked = raw.unranked.map(loc), all = raw.all.map(loc);
   const canonical = `${SITE}${INDEX_SLUGS[lang]}`;
   const description = content.meta.description.split("{n}").join(String(all.length));
   const jsonLd = [

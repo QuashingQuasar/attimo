@@ -26,6 +26,7 @@ const loaders: Record<Lang, () => Promise<Dict>> = {
   sv: () => import("./translations/sv").then((m) => m.sv),
   da: () => import("./translations/da").then((m) => m.da),
   nl: () => import("./translations/nl").then((m) => m.nl),
+  pl: () => import("./translations/pl").then((m) => m.pl),
 };
 
 const isLang = (v: string | null | undefined): v is Lang =>

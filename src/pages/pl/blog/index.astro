@@ -1,0 +1,51 @@
+---
+import BaseLayout from "@astro/layouts/BaseLayout.astro";
+import { Header } from "@/components/Header";
+import Footer from "@astro/components/Footer.astro";
+import BlogIndexGrid from "@astro/components/BlogIndexGrid.astro";
+import { getPostsByLang } from "@/lib/sanity";
+import { SLUG_TO_LOCALE } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n/dictionaries";
+
+const locale = SLUG_TO_LOCALE["pl"];
+const t = getDict(locale);
+const posts = await getPostsByLang("pl");
+
+---
+
+<BaseLayout
+  title="The Olive Press — ATTIMO Blog"
+  description="Historie, nauka i pochodzenie oliwy z oliwek extra virgin bogatej w polifenole."
+  canonical="https://attimo-oil.com/pl/blog"
+  hreflangPath="/blog"
+  htmlLang="pl"
+  announceTier2={t.announce.freeShipping2}
+  announceTier3={t.announce.freeShipping3}
+>
+  <div class="min-h-screen flex flex-col" style="background-color: var(--post-page);">
+    <Header client:load forceScrolled locale={locale} />
+
+    <main class="flex-1 px-6 md:px-12 lg:px-20">
+      <div class="max-w-6xl mx-auto">
+        <h1
+          class="tracking-tight leading-[0.95]"
+          style="font-family: 'Beverly Drive', cursive; font-size: clamp(3rem, 6vw, 7rem); color: var(--ink); padding-top: 200px; padding-bottom: 8px;"
+        >
+          The Olive Press
+        </h1>
+
+        {
+          posts.length === 0 ? (
+            <p class="text-center py-20 text-lg" style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--ink) 40%, transparent);">
+              Nie ma jeszcze artykułów. Zajrzyj wkrótce.
+            </p>
+          ) : (
+            <BlogIndexGrid posts={posts} base="/pl/blog" dateLocale="pl-PL" />
+          )
+        }
+      </div>
+    </main>
+
+    <Footer locale={locale} />
+  </div>
+</BaseLayout>

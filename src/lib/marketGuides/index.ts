@@ -7,12 +7,13 @@ import { en, EN_NL_SHIPPING } from "./en";
 import { sv, SV_SHIPPING } from "./sv";
 import { fr, FR_SHIPPING } from "./fr";
 import { europe, EUROPE_SHIPPING } from "./europe";
+import { pl, PL_SHIPPING } from "./pl";
 import type { MarketGuideContent, ShipEvidence, CriterionKey } from "./types";
 import { GUIDE_FOOTER_LINKS } from "./footerLinks";
 
 export type { MarketGuideContent, ShipEvidence, CriterionKey };
 
-export type GuideId = "nl" | "beNl" | "beFr" | "fr" | "de" | "da" | "sv" | "en" | "europe";
+export type GuideId = "nl" | "beNl" | "beFr" | "fr" | "de" | "da" | "sv" | "pl" | "en" | "europe";
 
 export const MARKET_GUIDES: Record<GuideId, { content: MarketGuideContent; shipping: Record<string, ShipEvidence> }> = {
   nl: { content: nl, shipping: NL_SHIPPING },
@@ -22,6 +23,7 @@ export const MARKET_GUIDES: Record<GuideId, { content: MarketGuideContent; shipp
   da: { content: da, shipping: DA_SHIPPING },
   sv: { content: sv, shipping: SV_SHIPPING },
   fr: { content: fr, shipping: FR_SHIPPING },
+  pl: { content: pl, shipping: PL_SHIPPING },
   // English mother copy, rendered as a noindex prototype on the Netherlands data.
   en: { content: en, shipping: EN_NL_SHIPPING },
   // Europe, in English: every oil a buyer in Europe can order.
@@ -52,6 +54,9 @@ export const MARKET_GUIDE_LINKS: Record<string, GuideLink[]> = {
   ],
   da: [
     { href: da.slug, hub: "Købsguide: polyfenolrig olivenolie i Danmark, med priser og fragt →", indexLabel: "Køb polyfenolrig olivenolie i Danmark", indexBody: "Hvilke af disse olier du kan købe i Danmark, med pris, fragt og leveringstid pr. mærke.", indexCta: "Til købsguiden →" },
+  ],
+  pl: [
+    { href: pl.slug, hub: "Przewodnik zakupowy: oliwa wysokopolifenolowa w Polsce, z cenami i kosztami wysyłki →", indexLabel: "Gdzie kupić oliwę wysokopolifenolową w Polsce", indexBody: "Które z tych oliw zamówisz do Polski, z ceną, kosztem wysyłki i czasem dostawy dla każdej marki.", indexCta: "Do przewodnika →" },
   ],
 };
 export const marketGuidesFor = (lang: string): GuideLink[] => MARKET_GUIDE_LINKS[lang] ?? [];

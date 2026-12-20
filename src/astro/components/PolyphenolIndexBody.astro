@@ -37,6 +37,11 @@ const ext = (e: IndexEntry) => (isMine(e) ? {} : { rel: "nofollow noopener", tar
 const reportHref = (e: IndexEntry) => (isMine(e) && e.attimo_certificate ? certHrefFor(c.lang, e.attimo_certificate) : e.reportHref);
 const METHOD_LABEL: Record<string, string> = { COI: "HPLC (COI)" };
 const methodLabel = (e: IndexEntry) => (e.method === "not stated" ? c.methodNotStated : METHOD_LABEL[e.method] ?? e.method);
+// Compound names under the compounds figure, in the page language.
+const COMPOUND: Record<string, [string, string]> = {
+  en: ["oleocanthal", "oleacein"], de: ["Oleocanthal", "Oleacein"], fr: ["oléocanthal", "oléacéine"],
+  sv: ["oleocanthal", "oleacein"], da: ["oleocanthal", "oleacein"], nl: ["oleocanthal", "oleaceïne"], pl: ["oleokantal", "oleaceina"],
+};
 const note = (e: IndexEntry) => c.entryNotes[e.id] ?? e.note;
 // Hover explanations on the cards, where this language has them.
 const tips = tipsFor(c.lang);
@@ -44,7 +49,7 @@ const fill = (s: string, vars: Record<string, string | number>) =>
   Object.entries(vars).reduce((acc, [k, v]) => acc.split(`{${k}}`).join(String(v)), s);
 
 // Thousands separator by market: a comma is a DECIMAL separator in de/nl/da/sv/fr.
-const GROUP: Record<string, string> = { en: ",", de: ".", nl: ".", da: ".", sv: " ", fr: " " };
+const GROUP: Record<string, string> = { en: ",", de: ".", nl: ".", da: ".", sv: " ", fr: " " , pl: " " };
 const sep = GROUP[c.lang] ?? ",";
 const eur = (v: number) => `€${v.toFixed(2).replace(".", c.lang === "en" ? "." : ",")}`;
 const num = (x: number, n = Math.round(x)) => (n >= 1000 ? `${String(n).slice(0, -3)}${sep}${String(n).slice(-3)}` : String(n));
@@ -198,7 +203,7 @@ const pairMax = 1473;
               pills={[{ label: methodLabel(e), tip: tips?.method[e.method] }, ...(isMine(e) ? [{ label: c.index.ourOil, accent: true }] : [])]}
               stats={[
                 { label: fill(c.index.total, { method: methodLabel(e) }), value: e.total === null ? "—" : num(e.total), lines: ["mg/kg", ...(e.total_secondary ? [fill(c.index.byMethod, { v: num(e.total_secondary.value), m: e.total_secondary.method })] : [])], tip: tips?.total },
-                { label: c.index.compounds, value: num(e.compounds!), lines: ["mg/kg", `${num(e.oleocanthal!)} oleocanthal`, `${num(e.oleacein!)} oleacein`], tip: tips?.compounds },
+                { label: c.index.compounds, value: num(e.compounds!), lines: ["mg/kg", `${num(e.oleocanthal!)} ${COMPOUND[locale.lang]?.[0] ?? "oleocanthal"}`, `${num(e.oleacein!)} ${COMPOUND[locale.lang]?.[1] ?? "oleacein"}`], tip: tips?.compounds },
               ]}
               rows={[
                 { label: c.index.harvest, parts: [{ text: e.harvest, strong: true }, e.report.status === "viewable" ? { text: c.index.labReport, href: reportHref(e), external: !isMine(e) } : { text: c.index.nonePublished }], sub: e.harvest_note },

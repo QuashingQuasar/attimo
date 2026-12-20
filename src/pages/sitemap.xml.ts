@@ -26,6 +26,7 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
   { loc: "/se/polyfenol-analysmetoder", changefreq: "monthly", priority: "0.8" },
   { loc: "/dk/polyfenol-analysemetoder", changefreq: "monthly", priority: "0.8" },
   { loc: "/nl/polyfenol-analysemethoden", changefreq: "monthly", priority: "0.8" },
+  { loc: "/pl/metody-analizy-polifenoli", changefreq: "monthly", priority: "0.8" },
   // /<locale>/contact, /privacy, /terms are emitted by the locale-variant
   // expansion of the unprefixed entries below (with their hreflang cluster);
   // listing them here as well duplicated every <loc>. Lab certificate pages
@@ -36,6 +37,7 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
   { loc: "/se/olivolja-polyfenolindex", changefreq: "monthly", priority: "0.8" },
   { loc: "/dk/olivenolie-polyfenolindeks", changefreq: "monthly", priority: "0.8" },
   { loc: "/nl/olijfolie-polyfenolindex", changefreq: "monthly", priority: "0.8" },
+  { loc: "/pl/indeks-polifenoli-oliwy", changefreq: "monthly", priority: "0.8" },
   // Market buying guides, one per country in its own language.
   { loc: "/buy-high-polyphenol-olive-oil-europe", changefreq: "monthly", priority: "0.7" },
   { loc: "/nl/polyfenolrijke-olijfolie-kopen-nederland", changefreq: "monthly", priority: "0.7" },
@@ -45,6 +47,7 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
   { loc: "/de/polyphenolreiches-olivenoel-kaufen-deutschland", changefreq: "monthly", priority: "0.7" },
   { loc: "/dk/polyfenolrig-olivenolie-koeb-i-danmark", changefreq: "monthly", priority: "0.7" },
   { loc: "/se/kop-polyfenolrik-olivolja-i-sverige", changefreq: "monthly", priority: "0.7" },
+  { loc: "/pl/oliwa-wysokopolifenolowa-gdzie-kupic", changefreq: "monthly", priority: "0.7" },
   // Localised polyphenol hubs (translated slugs, not prefix variants — so they
   // sit here as standalone entries; the EN↔DE hreflang cluster is emitted in
   // each page's <head> via HUB_HREFLANGS).
@@ -53,6 +56,7 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
   { loc: "/se/polyfenolrik-olivolja", changefreq: "weekly", priority: "0.9" },
   { loc: "/dk/polyfenolrig-olivenolie", changefreq: "weekly", priority: "0.9" },
   { loc: "/nl/polyfenolrijke-olijfolie", changefreq: "weekly", priority: "0.9" },
+  { loc: "/pl/oliwa-bogata-w-polifenole", changefreq: "weekly", priority: "0.9" },
   { loc: "/early-harvest-olive-oil", changefreq: "weekly", priority: "0.9" },
   { loc: "/new-harvest", changefreq: "weekly", priority: "0.9" },
   { loc: "/de/neue-ernte-olivenoel", changefreq: "weekly", priority: "0.9" },
@@ -60,11 +64,13 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
   { loc: "/se/ny-skord-olivolja", changefreq: "weekly", priority: "0.9" },
   { loc: "/dk/ny-hoest-olivenolie", changefreq: "weekly", priority: "0.9" },
   { loc: "/nl/nieuwe-oogst-olijfolie", changefreq: "weekly", priority: "0.9" },
+  { loc: "/pl/nowy-zbior-oliwy", changefreq: "weekly", priority: "0.9" },
   { loc: "/de/fruehe-ernte-olivenoel", changefreq: "weekly", priority: "0.9" },
   { loc: "/fr/huile-olive-recolte-precoce", changefreq: "weekly", priority: "0.9" },
   { loc: "/se/tidig-skord-olivolja", changefreq: "weekly", priority: "0.9" },
   { loc: "/dk/tidlig-hoest-olivenolie", changefreq: "weekly", priority: "0.9" },
   { loc: "/nl/vroege-oogst-olijfolie", changefreq: "weekly", priority: "0.9" },
+  { loc: "/pl/oliwa-z-wczesnego-zbioru", changefreq: "weekly", priority: "0.9" },
   { loc: "/merch", changefreq: "weekly", priority: "0.7" },
   { loc: "/blog", changefreq: "weekly", priority: "0.8" },
   { loc: "/quiz", changefreq: "weekly", priority: "0.6" },

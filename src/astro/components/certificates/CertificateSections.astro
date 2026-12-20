@@ -1,4 +1,5 @@
 ---
+import { tr } from "@/lib/dataI18n";
 // The sections of one certificate: hero, compounds, method, quality,
 // original. Used by /certificates/{id} and by the per-oil harvest tabs.
 import CertificateCaveats from "@astro/components/certificates/CertificateCaveats.astro";
@@ -287,13 +288,13 @@ const seriesPoints = c.series
           <dd>{c.certificate.iso_17025 === null ? t.detail.tested.isoNotStated : c.certificate.iso_17025 ? t.detail.tested.isoYes : t.detail.tested.isoNo}</dd>
           {c.certificate.accreditation_body && (<><dt style={`font-family:${UDC}; font-weight:700;`}>{t.detail.tested.accreditation}</dt><dd>{c.certificate.accreditation_body}{c.certificate.accreditation_number ? ` · ${c.certificate.accreditation_number}` : ""}</dd></>)}
           <dt style={`font-family:${UDC}; font-weight:700;`}>{t.detail.tested.report}</dt>
-          <dd>{c.certificate.report_number}{c.certificate.report_type ? ` · ${c.certificate.report_type}` : ""}</dd>
+          <dd>{c.certificate.report_number}{c.certificate.report_type ? ` · ${tr(c.certificate.report_type, t.lang)}` : ""}</dd>
           {c.certificate.signed_by && (<><dt style={`font-family:${UDC}; font-weight:700;`}>{t.detail.tested.signed}</dt><dd>{c.certificate.signed_by}</dd></>)}
           {RENDER_PRODUCER && c.commissioned_by && (<><dt style={`font-family:${UDC}; font-weight:700;`}>{t.detail.tested.commissioned}</dt><dd>{c.commissioned_by}</dd></>)}
         </dl>
         {c.certificate.recognitions.length > 0 && (
           <ul class="mt-4 pl-4 list-disc" style={`${small} font-size:.9rem; color:color-mix(in srgb, var(--ink) 70%, transparent);`}>
-            {c.certificate.recognitions.map((r) => <li>{r}</li>)}
+            {c.certificate.recognitions.map((r) => <li>{tr(r, t.lang)}</li>)}
           </ul>
         )}
       </div>

@@ -115,7 +115,7 @@ function Hero({ hero, flavours, locale }: { hero: EHContent["hero"]; flavours: E
           </div>
         </div>
       </div>
-      <ValuePropMarquee variant="static" />
+      <ValuePropMarquee variant="static" locale={locale} />
     </section>
   );
 }

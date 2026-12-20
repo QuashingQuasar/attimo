@@ -6,7 +6,7 @@ export type Locale = {
   // served (see src/lib/i18n/translations) and the <html lang> attribute.
   // The default (EUR) market stays "en"; France "fr", Germany "de", Sweden
   // "sv", Denmark "da".
-  lang: "en" | "fr" | "de" | "sv" | "da" | "nl";
+  lang: "en" | "fr" | "de" | "sv" | "da" | "nl" | "pl";
   // BCP-47 value emitted in the hreflang alternate link. Single source of
   // truth so getHreflangs stays a pure lookup. English-currency variants use
   // "en" / "en-DK" / "en-SE"; the French-language market uses "fr".
@@ -14,7 +14,7 @@ export type Locale = {
   // Shopify Storefront @inContext language code (LanguageCode enum). Most
   // markets present English; France presents French. Country comes from
   // `country` above.
-  shopifyLanguage: "EN" | "FR" | "DE" | "SV" | "DA";
+  shopifyLanguage: "EN" | "FR" | "DE" | "SV" | "DA" | "PL";
   // Label shown in the footer locale switcher next to the flag. Defaults to
   // the currency code (EUR/DKK/SEK). France shares EUR with the default market,
   // so it overrides this to a country code ("FRA") to stay distinguishable.
@@ -65,7 +65,7 @@ export type Locale = {
   // ISO-style code for the flat SVG flag shown in the locale selector
   // (country-flag-icons). The default market shows the EU flag, not Belgium's,
   // so this is tracked separately from `country`.
-  flagCode: "EU" | "DK" | "SE" | "FR" | "DE" | "NL";
+  flagCode: "EU" | "DK" | "SE" | "FR" | "DE" | "NL" | "PL";
 };
 
 export const DEFAULT_LOCALE: Locale = {
@@ -263,6 +263,45 @@ export const LOCALES: Locale[] = [
     },
     flag: "🇸🇪",
     flagCode: "SE",
+  },
+  {
+    // Poland: a LANGUAGE market (Polish) with its own currency (PLN), like
+    // Sweden and Denmark. Non-EUR, so Polish visitors geo-redirect here. The
+    // Shopify "Poland" market (created 2026-12-20) carries fixed PLN prices for
+    // the four oils (115 / 109 / 99 / 419 zł, ECB 4.4383 on 18 Dec, rounded
+    // down); every other product converts at FX with Shopify rounding. Polish
+    // is published in Shopify and assigned to shop.attimo-oil.com.
+    slug: "pl",
+    country: "PL",
+    countryName: "Polska",
+    lang: "pl",
+    hreflang: "pl",
+    shopifyLanguage: "PL",
+    currency: {
+      code: "PLN",
+      symbol: "zł",
+      symbolPosition: "after",
+      decimals: 0,
+    },
+    prices: {
+      coratina: 115,
+      // Sold out; FX-converted Shopify price, not a fixed override.
+      nocellara: 91,
+      picual: 99,
+      peranzana: 109,
+      coratina3L: 419,
+      // 26/27 bundles: fixed Poland price-list overrides set 2026-12-20 (same
+      // share off as EUR €63 / €45, rounded to 5 zł).
+      trio: 275,
+      duo: 200,
+    },
+    // Poland zone €10 (Gilles, 20 Dec: below the €15 Mid-EU rate because the
+    // carrier costs €4.04), ≈44 zł at FX; free from 2 bottles.
+    shipping: {
+      standard: 44,
+    },
+    flag: "🇵🇱",
+    flagCode: "PL",
   },
 ];
 

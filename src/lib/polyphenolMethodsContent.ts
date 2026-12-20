@@ -1630,6 +1630,260 @@ const nl: MethodsContent = {
   },
 };
 
+// Polish, translated from the English above (2026-12-20). Informal "ty".
+// Thousands use a non-breaking space (1 215), decimals a comma.
+const pl: MethodsContent = {
+  lang: "pl",
+  meta: {
+    title: "Jak porównywać zawartość polifenoli w oliwie | HPLC, NMR i Folin | ATTIMO",
+    description:
+      "Sum polifenoli z HPLC, NMR i Folin-Ciocalteu nie da się ze sobą porównać. Sumę oleokantalu i oleaceiny da się. Jak liczy każdy test, jak czytać każdy certyfikat i pełne wyniki naszych oliw.",
+    headline:
+      "Jak porównywać zawartość polifenoli w oliwie między HPLC, NMR i Folin-Ciocalteu",
+    imageCaption:
+      "Jedna oliwa Coratina, dwie metody: {{coratina.total}} mg/kg według HPLC i 1 215 mg/kg według NMR.",
+  },
+  heroAlt: "Gaj oliwny o świcie w ciepłej porannej mgle",
+  hero: {
+    eyebrow: "Jak działają metody analizy polifenoli",
+    h1: "Ta sama oliwa może mieć {{coratina.total}} albo 1 215 polifenoli, zależnie od metody pomiaru",
+    lead: "Różne metody dają różne sumy polifenoli dla dokładnie tej samej próbki oliwy.",
+    hplcSub: "Metoda, którą publikujemy",
+    nmrSub: "Metoda, którą publikuje większość konkurentów",
+    totalLabel: "Polifenole ogółem",
+  },
+  strip: { testedBy: "Zbadane przez", accreditation: "Akredytacja", method: "Metoda" },
+  tests: {
+    eyebrow: "Jak mierzy się polifenole",
+    h2: "HPLC vs NMR vs Folin-Ciocalteu",
+    lead: "Oliwa zawiera dziesiątki różnych polifenoli. Każdy z tych trzech testów liczy inny ich zestaw, w innych jednostkach.",
+    cards: [
+      {
+        name: "HPLC",
+        verdict: "Mierzy każdy bioaktywny polifenol osobno",
+        reading: "Daje najniższy wynik",
+        how: "Przepuszcza oliwę przez gęsto wypełnioną rurkę, z której polifenole wychodzą jeden po drugim. Każdy mierzy się na wyjściu.",
+        reports: "Każdy związek osobno plus sumę",
+        blind: "Suma jest podawana w ekwiwalentach tyrozolu, które według IOC mogą zaniżać wynik",
+        ioc: "Oficjalna metoda IOC: Doc. No 29",
+      },
+      {
+        name: "NMR",
+        verdict: "Mierzy polifenole łącznie, jako jedną sumę",
+        reading: "Daje wyższy wynik",
+        how: "Umieszcza próbkę w silnym magnesie i odczytuje sygnał, który z niej wraca, a potem wylicza, jakie struktury muszą być obecne, żeby go wytworzyć.",
+        reports: "Wybrane związki plus sumę liczoną z innego zestawu",
+        blind: "Sumy NMR są liczone inaczej niż sumy HPLC, więc na tej samej oliwie wychodzą wyżej",
+        ioc: "Powszechnie stosowana, bez metody IOC",
+      },
+      {
+        name: "Folin-Ciocalteu",
+        verdict: "Szacuje jedną sumę na podstawie reakcji barwnej",
+        reading: "Daje najwyższy wynik",
+        how: "Dodaje odczynnik, który polifenole barwią na niebiesko. Im ciemniejszy błękit, tym wyższa liczba, przy czym oliwy nie rozdziela się na składniki.",
+        reports: "Jedna liczba, bez nazw związków",
+        blind: "Wszystko w oliwie, co redukuje odczynnik, liczy się jako polifenole",
+        ioc: "Powszechnie stosowana, bez metody IOC",
+      },
+    ],
+    rows: {
+      how: "Jak działa",
+      reports: "Co podaje",
+      blind: "Słaby punkt",
+      ioc: "Status oficjalny",
+    },
+    iocLabel: "Czym jest IOC?",
+    iocBody:
+      "Międzynarodowa Rada ds. Oliwy z Oliwek (International Olive Council, IOC) to organizacja działająca pod auspicjami ONZ, która ustala zasady dla oliwy: klasy jakości, normy oceny sensorycznej i metody laboratoryjne. Opublikowała oficjalną procedurę pomiaru polifenoli. Z tych trzech testów zgodny z nią jest tylko HPLC.",
+  },
+  caseStudy: {
+    eyebrow: "Studium przypadku: Coratina ze zbioru 25/26",
+    h2: "Dwie Coratiny: oliwa uboższa w fenole wypada wyżej dzięki metodzie NMR",
+    lead: "HPLC mierzy każdy bioaktywny polifenol osobno. NMR odczytuje je łącznie. Już ta różnica daje słabszej oliwie wyższą liczbę na etykiecie, choć zawiera ona mniej dwóch fenoli, za którymi stoją najmocniejsze dowody: oleokantalu i oleaceiny.",
+    mineName: "ATTIMO Coratina 25/26",
+    rivalName: "Coratina konkurencji",
+    mineMethod: "IOC Doc. No 29",
+    rivalMethod: "Bez metody IOC",
+    totalLabel: "Polifenole ogółem, według publikacji",
+    notComparable: "Nieporównywalne między metodami",
+    oleocanthal: "Oleokantal",
+    oleacein: "Oleaceina",
+    comparable: "Wynik, który da się porównać",
+  },
+  compounds: {
+    eyebrow: "Liczba do porównań",
+    h2Lead: "Oleokantal i oleaceina",
+    h2Rest: "główne liczby do porównań między testami",
+    lead: "Polifenole to szeroka rodzina, a za większością ich rodzajów nie stoją mocne dowody. Za oleokantalem i oleaceiną stoją. Oba to pojedyncze cząsteczki. Metody, które ważą samą cząsteczkę (IOC Method 2, NMR, spektrometria mas), podają je z rozbieżnością do około 15%, więc ich sumę można porównywać między tymi metodami. Starsze raporty HPLC wyrażają je w tyrozolu i dają niższe wyniki.",
+    oleocanthalBody:
+      "Pieprzne drapanie w głębi gardła po świeżej oliwie. Blokuje enzymy COX-1 i COX-2 w ten sam sposób co ibuprofen, z siłą około jednej dziesiątej w przeliczeniu na masę.",
+    oleaceinBody:
+      "Jeden z najsilniejszych przeciwutleniaczy znalezionych w jakiejkolwiek żywności, z własnymi badaniami nad układem sercowo-naczyniowym. Większość oliw zawiera jej bardzo mało, dlatego dobrze pokazuje różnice między nimi.",
+    inLabel: "W ATTIMO Coratina 25/26",
+    sumLabel: "Oleokantal + oleaceina · ATTIMO Coratina 25/26",
+    glassesCaption:
+      "Oleokantal to jedyny związek z tej listy, który wyczujesz bez laboratorium: to drapanie w gardle, które po łyku świeżej oliwy wywołuje kaszel.",
+    glassesAlt:
+      "Sześć kobaltowych kieliszków do degustacji oliwy z pokrywkami, napełnionych zieloną oliwą, na ciemnozielonym stole",
+    doseH3:
+      "52 kalorie z ATTIMO Coratina 25/26 dają tyle polifenoli co 295 kalorii z oliwy z supermarketu",
+    doseLead: "Oliwa wyższej jakości daje ci więcej polifenoli przy mniejszej liczbie kalorii.",
+    doseAxis: "Kalorie z oliwy potrzebne na 5 mg polifenoli",
+    doseRows: {
+      supermarket: "Oliwa z supermarketu",
+      eu: "Oliwa referencyjna UE",
+      blueprint: "Blueprint",
+      attimo: "ATTIMO Coratina 25/26",
+    },
+    disclaimerPre: "Mechanizm działania oleokantalu",
+    disclaimerLink: "opisano po raz pierwszy w „Nature” w 2005 roku",
+    disclaimerPost:
+      ". To wyniki badań nad wyizolowanymi związkami; oliwa jest żywnością i nic tutaj nie jest deklaracją leczenia ani zapobiegania chorobom.",
+  },
+  whyHplc: {
+    eyebrow: "Nasz wybór",
+    h2: "HPLC to jedyny test, który pokazuje, z czego składa się suma",
+    lead: "Tylko kilka z dziesiątek polifenoli w oliwie ma udowodniony mechanizm działania w organizmie. Suma liczy je wszystkie tak samo, więc dużą liczbę mogą zawyżać związki bez udowodnionego wpływu na zdrowie. HPLC wymienia je jeden po drugim.",
+    cards: [
+      [
+        "Rozbija sumę na składniki",
+        "Doc. No 29 podaje wynik dla każdego znalezionego związku. Widzisz, z czego składa się liczba, więc nie musisz wierzyć na słowo, że tworzą ją właściwe związki.",
+      ],
+      [
+        "Każdy może to powtórzyć",
+        "To opublikowany protokół Międzynarodowej Rady ds. Oliwy z Oliwek. Wyślij ATTIMO Coratina 25/26 do innego akredytowanego laboratorium, poproś o tę samą metodę, a liczba powinna wyjść taka sama.",
+      ],
+      [
+        "Podaje swój margines błędu",
+        "Nasz certyfikat podaje {{coratina.total}} ±{{coratina.total_u}} mg/kg i wskazuje zakres, w którym metoda jest zwalidowana. Liczba bez marginesu to liczba, której nikt nie sprawdził.",
+      ],
+    ],
+    millCaption:
+      "Próbkę, z której powstał raport {{coratina.report}}, pobrano w tłoczni w listopadzie, w ciągu kilku dni od tłoczenia.",
+    millAlt: "Świeża zielona oliwa wypływająca ze stalowej wylewki do kadzi w tłoczni",
+  },
+  checklist: {
+    eyebrow: "Twoja lista kontrolna",
+    h2: "Jak ocenić deklaracje o polifenolach w oliwie",
+    lead: "Większość butelek odpada już na pierwszym pytaniu. Producent, który odpowie na wszystkie sześć, daje ci coś, co możesz sprawdzić.",
+    items: [
+      ["Jaki test?", "HPLC, NMR czy Folin. Bez tej informacji liczba nie ma jednostek, które da się odczytać."],
+      ["Jakie laboratorium?", "Wyniku bez nazwy laboratorium nie da się zweryfikować."],
+      ["Akredytacja?", "ISO/IEC 17025 obejmuje kompetencje w zakresie badań. ISO 9001 ich nie obejmuje."],
+      ["Który zbiór?", "Polifenoli jest najwięcej przy wczesnym zbiorze, potem ich ubywa."],
+      ["Kiedy pobrano próbkę?", "Czas między tłoczeniem a badaniem jest częścią wyniku."],
+      [
+        "Wymienione związki?",
+        "Oleokantal i oleaceina, każdy w osobnym wierszu z własnym wynikiem.",
+      ],
+    ],
+    certCaption: "Nasz własny certyfikat z adnotacjami do sześciu pytań.",
+    certLink: "Otwórz pełny raport →",
+    certAlt:
+      "Certyfikat analizy ATTIMO Coratina ze zbioru 25/26 z adnotacjami pokazującymi metodę badania, laboratorium, akredytację, datę pobrania próbki i wyniki dla poszczególnych związków",
+  },
+  certificates: {
+    eyebrow: "Pokazujemy dowody",
+    h2: "Każda liczba, którą publikujemy, z raportem, z którego pochodzi",
+    lead: "Obie oliwy przebadało Chemiservice w Monopoli, laboratorium z akredytacją ISO/IEC 17025 uznane przez Międzynarodową Radę ds. Oliwy z Oliwek w zakresie zaawansowanych analiz. Każdy raport otwiera się w całości.",
+    cols: {
+      oil: "Oliwa",
+      total: "Suma",
+      oleocanthal: "Oleokantal",
+      oleacein: "Oleaceina",
+      report: "Raport",
+    },
+    footnote:
+      "Wszystkie wartości w mg/kg, zbiór 2025/26, HPLC według IOC Doc. 29, oleokantal i oleaceina z osobnego oznaczenia. Próbkę Coratiny pobrano 18 listopada 2025, Nocellary 17 listopada 2025. Doc. 29 podaje zakres pomiarowy 30–800 mg/kg, więc nasze {{coratina.total}} leży tuż powyżej niego i na tej granicy należy je traktować jako wartość przybliżoną. Średnia z supermarketu: około 150 mg/kg polifenoli ogółem, 45 mg/kg oleokantalu i 20 mg/kg oleaceiny (Da Ros i in., Molecules, 2019: 25 mieszanek extra virgin kupionych we włoskich supermarketach, zmierzonych metodą HPLC).",
+    indexPre: "Wszystkie marki, które publikują swoje wyniki, uszeregowane według tych samych dwóch związków:",
+    indexLink: "Indeks Polifenoli",
+  },
+  faq: {
+    heading: "Pytania o badanie polifenoli",
+    items: [
+      {
+        question: "Dlaczego dwa laboratoria podają różne wyniki polifenoli dla tej samej oliwy?",
+        answer:
+          "Bo testy liczą różne związki i podają je w różnych jednostkach. Metoda HPLC IOC (COI/T.20/Doc. No 29) oznacza ilościowo wszystko względem tyrozolu i podaje sumę w ekwiwalentach tyrozolu. Sumy NMR publikowane w tej kategorii to zwykle wynik dla hydroksytyrozolu i jego pochodnych przeliczony na kilogram, czyli węższy zestaw związków na innej bazie masowej. Folin-Ciocalteu daje jedną liczbę zdolności redukującej, w ekwiwalentach kwasu galusowego lub kawowego. Badanie 50 oliw wykazało, że zsumowanie osobno zmierzonych związków dawało sumy od 1,9 do 3,0 razy wyższe niż metody jednoliczbowe zastosowane do tych samych oliw.",
+      },
+      {
+        question: "Czy NMR daje wyższe wyniki niż HPLC?",
+        answer:
+          "Nie z powodu samego urządzenia. Gdy obie techniki oznaczają ten sam związek względem prawdziwych wzorców, ich wyniki są do siebie zbliżone: badanie z 2021 roku, w którym mierzono oleokantal metodą NMR i HPLC w tych samych oliwach, podało 768 wobec 789, 724 wobec 739 oraz 283 wobec 259 mg/kg. Różnice między publikowanymi sumami wynikają z tego, co jest liczone i w jakich jednostkach. Żadne urządzenie nie zawyża tu wyników. Każde twierdzenie, że NMR z natury zawyża wyniki albo że HPLC z natury jest dokładne, traktuj jako marketing.",
+      },
+      {
+        question: "Dlaczego wasza suma to {{coratina.total}}, skoro metoda IOC jest zwalidowana do 800 mg/kg?",
+        answer:
+          "COI/T.20/Doc. No 29 podaje zakres pomiarowy od 30 do 800 mg/kg, więc nasze {{coratina.total}} leży tuż powyżej górnej granicy tego zwalidowanego zakresu i na tej granicy należy je traktować jako wartość przybliżoną. Certyfikat podaje też niepewność rozszerzoną ±{{coratina.total_u}} mg/kg. Wolimy sami to wskazać, niż czekać, aż ktoś to znajdzie. To jeden z powodów, dla których oleokantal i oleaceinę podajemy osobno, z osobnego oznaczenia, zamiast opierać się na sumie.",
+      },
+      {
+        question: "Czym jest test Folin-Ciocalteu i czy jest dokładny dla oliwy?",
+        answer:
+          "To reakcja barwna: fenole redukują odczynnik, a powstały kolor odczytuje się na spektrofotometrze, co daje jedną liczbę. Test reaguje na ogólną zdolność redukującą, więc oprócz fenoli liczą się też białka, tiole, kwas askorbinowy i niektóre jony metali. Dlatego EFSA uznaje go za nieodpowiedni dla żywności w ogóle. W przypadku oliwy ten sam panel doszedł w 2025 roku do innego wniosku i uznał go za odpowiedni, bo matryca oliwy nie zawiera znaczących ilości tych zakłócających związków. Jego główne ograniczenie to zakres: jedna liczba, bez nazw związków.",
+      },
+      {
+        question: "Czy można porównywać wyniki polifenoli z różnych laboratoriów lub różnych testów?",
+        answer:
+          "Sum nie, również naszej z cudzą. Pojedyncze związki porównuje się znacznie łatwiej: oleokantal zmierzony w masie bezwzględnej przez jedno laboratorium można rozsądnie zestawić z oleokantalem zmierzonym w masie bezwzględnej przez inne, bo cząsteczka ma jedną masę cząsteczkową bez względu na to, jaki przyrząd ją liczy. Porównuj takie same oznaczenia albo nazwane związki, a każde porównanie sum między metodami traktuj jako bezwartościowe, nawet gdy wypada na naszą korzyść.",
+      },
+      {
+        question: "Czym są oleokantal i oleaceina?",
+        answer:
+          "To dwa związki fenolowe charakterystyczne dla oliwy. Oleokantal wywołuje pieprzne drapanie w głębi gardła i hamuje enzymy COX-1 i COX-2. To ten sam mechanizm co w ibuprofenie, przy mniej więcej jednej dziesiątej siły w przeliczeniu na masę. Odkryto go właśnie dlatego, że badacz zauważył, że świeża oliwa drażni gardło tak samo jak ibuprofen w płynie. Oleaceina to jego bliski krewny, zbudowany na hydroksytyrozolu zamiast na tyrozolu, i należy do najsilniejszych przeciwutleniaczy zidentyfikowanych w żywności. Oba to konkretne cząsteczki z masą cząsteczkową i wzorcami referencyjnymi. Właśnie dlatego ich wyniki da się porównywać między laboratoriami, czego o sumie powiedzieć nie można.",
+      },
+      {
+        question: "Jak szybko rozkładają się polifenole w oliwie?",
+        answer:
+          "Nieprzerwanie od tłoczenia, a szybciej pod wpływem ciepła, światła, tlenu i czasu. Otwarta butelka traci je szybciej niż zamknięta. Dlatego wynik polifenoli bez roku zbioru i daty pobrania próbki jest niepełny: opisuje oliwę w chwili badania, a od tej chwili do butelki w twojej kuchni może minąć dużo czasu.",
+      },
+      {
+        question: "Co powinien zawierać certyfikat z laboratorium dla oliwy?",
+        answer:
+          "Metodę badania z numerem dokumentu, nazwę laboratorium, jego akredytację (ISO/IEC 17025 obejmuje kompetencje w zakresie badań, a uznanie IOC dotyczy konkretnie oliwy; ISO 9001 to norma zarządzania i nic nie mówi o samym oznaczeniu), datę pobrania próbki oraz wyniki z jednostkami. Dobry certyfikat podaje też niepewność pomiaru i granice oznaczalności, a oleokantal i oleaceinę wykazuje osobno, oprócz sumy.",
+      },
+      {
+        question: "A co z LC-MS/MS?",
+        answer:
+          "Chromatografia cieczowa z tandemową spektrometrią mas identyfikuje związki z najwyższą swoistością spośród wszystkich tych technik i jest punktem odniesienia, według którego ocenia się pozostałe. Pojawia się głównie w badaniach naukowych. Na certyfikatach komercyjnych jest rzadka ze względu na koszt.",
+      },
+    ],
+  },
+  details: {
+    methodsSummary: "Pełne porównanie trzech metod",
+    sourcesSummary: "Źródła i pełne odnośniki",
+    rows: {
+      does: "Co robi",
+      reports: "Co podaje",
+      status: "Status IOC",
+      limitation: "Znane ograniczenie",
+    },
+    table: {
+      does: [
+        "Oddziela frakcję fenolową i oznacza związki jeden po drugim",
+        "Odczytuje widmo rezonansu magnetycznego i przypisuje sygnały do struktur",
+        "Reakcja barwna odczytywana na spektrofotometrze",
+      ],
+      reports: [
+        "Rozbicie na poszczególne związki plus suma w ekwiwalentach tyrozolu",
+        "Suma plus wybrane nazwane związki, w masie bezwzględnej",
+        "Jedna suma, w ekwiwalentach kwasu galusowego lub kawowego",
+      ],
+      status: ["Uznana: Doc. No 29", "Nieuznana", "Nieuznana"],
+      limitation: [
+        "Sumy w ekwiwalentach tyrozolu wychodzą nisko; IOC sama to przyznaje",
+        "Liczy węższy zestaw związków na innej bazie masowej",
+        "Reaguje na ogólną zdolność redukującą, poza samymi fenolami",
+      ],
+    },
+  },
+  cta: {
+    h2: "Kup oliwę, której wyniki możesz sprawdzić",
+    body: "Każda butelka ATTIMO ma podany zbiór, datę pobrania próbki i certyfikat, który otworzysz przed zamówieniem, z oleokantalem i oleaceiną w osobnych wierszach.",
+    button: "Zobacz oliwy i ich certyfikaty",
+    imageAlt: "Butelka ATTIMO Coratina na drewnianej skrzynce w nasłonecznionym gaju oliwnym, obok świeżo zerwanych oliwek",
+  },
+};
+
 export const METHODS_SLUGS = {
   en: "/polyphenol-methods",
   de: "/de/polyphenol-analysemethoden",
@@ -1637,6 +1891,7 @@ export const METHODS_SLUGS = {
   sv: "/se/polyfenol-analysmetoder",
   da: "/dk/polyfenol-analysemetoder",
   nl: "/nl/polyfenol-analysemethoden",
+  pl: "/pl/metody-analizy-polifenoli",
 } as const;
 
 const ORIGIN = "https://attimo-oil.com";
@@ -1648,10 +1903,11 @@ export const METHODS_HREFLANGS = [
   { hreflang: "sv", href: ORIGIN + METHODS_SLUGS.sv },
   { hreflang: "da", href: ORIGIN + METHODS_SLUGS.da },
   { hreflang: "nl", href: ORIGIN + METHODS_SLUGS.nl },
+  { hreflang: "pl", href: ORIGIN + METHODS_SLUGS.pl },
   { hreflang: "x-default", href: ORIGIN + METHODS_SLUGS.en },
 ];
 
 export const METHODS_CONTENT: Record<
-  "en" | "de" | "fr" | "sv" | "da" | "nl",
+  "en" | "de" | "fr" | "sv" | "da" | "nl" | "pl",
   MethodsContent
-> = { en, de, fr, sv, da, nl };
+> = { en, de, fr, sv, da, nl, pl };

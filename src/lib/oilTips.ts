@@ -152,6 +152,28 @@ export const OIL_TIPS: Record<string, OilTips> = {
       "not stated": "Producenten anger inte hur värdet mättes."
     }
   },
+  pl: {
+    label: "Co oznacza {x}?",
+    total:
+      "Wszystkie polifenole policzone przez laboratorium, w miligramach na kilogram oliwy. Każda metoda badania liczy inny zestaw związków, więc sumę można porównywać tylko z sumami uzyskanymi tą samą metodą.",
+    compounds:
+      "Oleokantal i oleaceina razem: dwa najlepiej zbadane polifenole w oliwie. Oleokantal odpowiada za pieprzne drapanie w gardle. Metody, które mierzą samą cząsteczkę (metoda IOC 2, NMR, spektrometria mas), dają dla obu związków wyniki różniące się najwyżej o około 15%. Starsze raporty HPLC mogą pokazywać niższe wartości.",
+    value:
+      "Cena butelki podzielona przez liczbę miligramów oleokantalu i oleaceiny w niej. Im niższa liczba, tym więcej tych dwóch związków dostajesz za swoje pieniądze.",
+    score:
+      "Na 10 punktów, z czterech kryteriów oceniających to, co publikuje producent: {breakdown}.",
+    scoreLine: "{name} {got} z {max}",
+    scoreHead: "Na 10 punktów, z czterech kryteriów oceniających to, co publikuje producent: raport z laboratorium 3 punkty, dostawa 3, metoda badania 2, data zbioru i odmiana 2. Najedź na wynik oliwy, żeby zobaczyć jej punkty.",
+    checks: { report: "Raport z laboratorium", delivery: "Dostawa", method: "Metoda badania", origin: "Data zbioru i odmiana" },
+    method: {
+      HPLC: "HPLC rozdziela oliwę i mierzy każdy związek osobno. Dla tej samej oliwy daje niższe sumy niż NMR.",
+      COI: "Metoda Międzynarodowej Rady ds. Oliwy z Oliwek, odmiana HPLC stosowana przez akredytowane laboratoria żywności. Z założenia daje niskie sumy.",
+      NMR: "NMR liczy naraz długą listę związków fenolowych, także tych ciężkich. Dla tej samej oliwy daje wyższe sumy niż HPLC.",
+      "LC-MS/MS": "Spektrometria mas: identyfikuje i mierzy każdy związek osobno, podobnie jak HPLC.",
+      "Folin-Ciocalteu": "Test barwny, który szacuje wszystkie związki fenolowe łącznie. Nie wskazuje żadnego pojedynczego związku, więc nie podaje wartości oleokantalu ani oleaceiny.",
+      "not stated": "Producent nie podaje, jak zmierzono tę wartość.",
+    },
+  },
 };
 
 export const tipsFor = (lang: string): OilTips | null => OIL_TIPS[lang] ?? null;

@@ -39,10 +39,10 @@ export const INDEX_JSON_PATH = "/polyphenol-index.json";
 export const INDEX_VERIFIED = "September 2026";
 /** The verification month in the page's language. */
 export const verifiedFor = (lang: string) =>
-  ({ en: "September 2026", de: "September 2026", fr: "septembre 2026", sv: "september 2026", da: "september 2026", nl: "september 2026" } as Record<string, string>)[lang] ?? INDEX_VERIFIED;
+  ({ en: "September 2026", de: "September 2026", fr: "septembre 2026", sv: "september 2026", da: "september 2026", nl: "september 2026", pl: "wrzesień 2026" } as Record<string, string>)[lang] ?? INDEX_VERIFIED;
 /** Month of the latest change to the index, in the page's language. */
 export const updatedFor = (lang: string) =>
-  ({ en: "December 2026", de: "Dezember 2026", fr: "décembre 2026", sv: "december 2026", da: "december 2026", nl: "december 2026" } as Record<string, string>)[lang] ?? "December 2026";
+  ({ en: "December 2026", de: "Dezember 2026", fr: "décembre 2026", sv: "december 2026", da: "december 2026", nl: "december 2026", pl: "grudzień 2026" } as Record<string, string>)[lang] ?? "December 2026";
 export const INDEX_EDITION = "2025/26 harvest";
 export const INDEX_NEXT = "2026/27";
 /** Date of the latest change to the Index data (the Dataset's dateModified). */

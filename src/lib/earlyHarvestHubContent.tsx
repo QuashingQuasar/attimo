@@ -798,7 +798,133 @@ const nl: EHContent = {
   blogHeading: "Lees meer over vroege oogst olijfolie",
 };
 
-export const EH_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl", EHContent> = { en, de, fr, sv, da, nl };
+// ───────────────────────────── POLSKI ─────────────────────────────
+// Translated from the English block.
+const pl: EHContent = {
+  meta: {
+    title: "Oliwa z wczesnego zbioru | Zielona, świeża, bogata w polifenole",
+    description:
+      "Kup oliwę z wczesnego zbioru: oliwki zbierane zielone i młode, tłoczone na zimno w ciągu kilku godzin. Jednoodmianowa, z tegorocznego zbioru, bogata w polifenole. Od 99 zł.",
+  },
+  hero: {
+    eyebrow: "Kategoria · Oliwa z oliwek extra virgin",
+    h1: "Oliwa z wczesnego zbioru",
+    subPre: "Oliwki zbierane ",
+    subAccent: "zielone i młode",
+    subPost: ", tłoczone w ciągu kilku godzin. Najświeższa i najbardziej intensywna oliwa, jaką można kupić. Jednoodmianowa, z tegorocznego zbioru.",
+    cta: "Kup tegoroczny zbiór →",
+  },
+  bottleFlavours: { coratina: "Mocna i wyrazista", picual: "Zielona i trawiasta", peranzana: "Łagodna i owocowa" },
+  range: {
+    heading: "Tegoroczny zbiór",
+    subtitle:
+      "Trzy jednoodmianowe oliwy, wszystkie tłoczone z zielonych oliwek z wczesnego zbioru w tym sezonie. Wybierz według smaku albo rozwiąż quiz, żeby znaleźć swoją.",
+    quizPrompt: "Nie wiesz, którą wybrać?",
+  },
+  ripeness: {
+    eyebrow: "Termin zbioru",
+    heading: "Co oznacza „wczesny zbiór”",
+    intro:
+      "Oliwka zmienia się w miarę dojrzewania: z zielonej w fioletową, potem w czarną. Zmienia się też oliwa, którą się z niej tłoczy. Zebrana wcześnie, gdy jest zielona, daje mniej oliwy, za to dużo więcej smaku, aromatu i polifenoli. Zebrana później daje więcej oliwy, ale łagodniejszej i bardziej płaskiej w smaku. Wczesny zbiór to decyzja, by zbierać oliwki, gdy są jeszcze zielone i u szczytu formy.",
+    scaleLeft: "← więcej smaku · więcej polifenoli · mniej oliwy",
+    scaleRight: "więcej oliwy · łagodniejsza · mniej polifenoli →",
+    stages: [
+      { label: "Zielone", when: "początek października" },
+      { label: "Dojrzewające", when: "koniec października" },
+      { label: "Czarne", when: "listopad i później" },
+    ],
+    markerLabel: "Tu zbiera ATTIMO",
+    markerSub: "wcześnie, jeszcze zielone",
+  },
+  problem: {
+    heading: "Dlaczego oliwa z wczesnego zbioru jest rzadka i droższa",
+    intro:
+      "Wczesny zbiór to ekonomiczne wyrzeczenie, na które większość producentów się nie decyduje. Poniżej rachunek i powód, dla którego branża zbiera później.",
+    stat1: { value: "~½", text: "tyle oliwy dają zielone oliwki z wczesnego zbioru w porównaniu z w pełni dojrzałymi. Na jedną butelkę potrzeba więc mniej więcej dwa razy więcej owoców." },
+    stat2: { value: "Październik", text: "krótkie, wczesne okno, gdy owoce są jeszcze zielone i w szczytowej formie. Branża czeka na wyższą wydajność. My nie czekamy." },
+    args: [
+      { title: "Zielone oliwki dają mniej oliwy", text: "Dojrzałe czarne oliwki są pełne oleju, zielone mają go mniej. Wczesny zbiór poświęca wydajność na rzecz jakości: z kilograma owoców wychodzi mniej więcej połowa oliwy. Dlatego butelka kosztuje więcej." },
+      { title: "Krótkie okno, dużo staranności", text: "Zielone okno trwa kilka tygodni. Twarde, wczesne owoce trzeba szybko zebrać i wytłoczyć, żeby uniknąć obić i utleniania. Więcej pracy, mniej oliwy, wyższy koszt: odwrotnie niż przy produkcji oliwy masowej." },
+      { title: "Na dużą skalę wygrywa ilość", text: "Masowi producenci zbierają późno i maszynowo, gdy oliwki są pełne oleju. Potem mieszają oliwy, żeby uzyskać tani, neutralny i powtarzalny smak. Wczesny zbiór to świadoma rezygnacja z tej drogi." },
+    ],
+    footnote:
+      "O rachunku: zielone, wcześnie zebrane oliwki zawierają mniej więcej połowę oleju, który mają w pełni dojrzałe. Na jedną butelkę potrzeba więc około dwa razy więcej owoców. Ta różnica w wydajności to podstawa ceny oliwy z wczesnego zbioru.",
+  },
+  taste: {
+    eyebrow: "Smak",
+    heading: "Jak smakuje oliwa z wczesnego zbioru",
+    introPre:
+      "Zielona, trawiasta i aromatyczna, z goryczką na języku i pieprznym drapaniem w gardle, czasem tak mocnym, że wywołuje kaszel. Ten pieprzny akcent to smak świeżej, dopiero co wytłoczonej oliwy z zielonych owoców. Świeżą, niefiltrowaną oliwę z pierwszych tygodni Włosi nazywają ",
+    introEm: "olio nuovo",
+    introPost: ". Nasze trzy oliwy różnią się intensywnością, ale wszystkie mają tę zieloną świeżość.",
+    gentle: "ŁAGODNA",
+    bold: "WYRAZISTA",
+    notes: { coratina: "Mocna i wyrazista", picual: "Zielona i trawiasta", peranzana: "Łagodna i owocowa" },
+  },
+  harvest: {
+    heading: "Jak zbieramy",
+    intro:
+      "Zbierane zielone w październiku, z jednej odmiany, tłoczone na zimno w ciągu kilku godzin. Potem świeżo butelkowane i wysyłane, póki to wciąż oliwa z tego roku.",
+  },
+  evidence: {
+    eyebrow: "Dowody",
+    heading: "Co pokazują badania",
+    intro: "Efekty wczesnego zbioru da się zmierzyć. Trzy ustalenia, każde z recenzowanych badań nad oliwkami.",
+    items: [
+      { claim: "Polifenoli jest najwięcej w zielonych oliwkach, a ich ilość spada w miarę dojrzewania", body: "Zawartość fenoli jest najwyższa w młodych, zielonych owocach i stale spada podczas dojrzewania, gdy rozkłada się oleuropeina, związek macierzysty. Badania odmian hiszpańskich, irańskich i włoskich zgodnie pokazują, że oliwy z wcześnie zebranych owoców mają wyraźnie więcej polifenoli ogółem niż oliwy z tych samych drzew zebranych kilka tygodni później.", source: "Dojrzałość owoców a polifenole · Food Sci. & Nutrition (2023)", href: NATURE_HREF },
+      { claim: "Mniej oliwy, więcej tego, co ważne: kompromis, który wyznacza cenę", body: "Dojrzalsze oliwki mają więcej oleju, ale mniej związków bioaktywnych. Te dwie wartości zmieniają się w przeciwnych kierunkach. Wczesny zbiór świadomie wybiera stronę niskiej wydajności i wysokiej zawartości polifenoli, czyli mniej więcej połowę oliwy z kilograma owoców. Dlatego butelka kosztuje więcej.", source: "Akumulacja oleju a zachowanie związków bioaktywnych · Foods, MDPI (2026)", href: FOODS_HREF },
+      { claim: "To produkt nietrwały: liczy się świeżość", body: "Nawet świetna oliwa z wczesnego zbioru z czasem traci swoje właściwości. Na świetle oliwa z oliwek extra virgin może w ciągu około trzech miesięcy spaść poniżej poziomu polifenoli wymaganego do oświadczenia zdrowotnego UE. Przechowywana w ciemności też traci w ciągu roku dużą część fenoli, najszybciej w pierwszych miesiącach po tłoczeniu.", source: "Utrata fenoli podczas przechowywania · Food Chemistry (2021)", href: STORAGE_HREF },
+    ],
+    footnote:
+      "Ustalenia pochodzą z recenzowanych badań podlinkowanych przy każdym punkcie. Wyniki laboratoryjne ATTIMO dla każdej partii znajdziesz poniżej. Ma to charakter informacyjny i nie stanowi porady medycznej.",
+  },
+  freshness: {
+    eyebrow: "Warunek",
+    heading: "Działa tylko, gdy jest świeża",
+    body1:
+      "Wszystko, co daje wczesny zbiór (zielona intensywność, aromat, polifenole), zaczyna zanikać w dniu butelkowania. Świetna oliwa z wczesnego zbioru, która spędziła rok w transporcie i na półce, staje się zwykłą oliwą. W tej kategorii świeżość decyduje o wszystkim.",
+    body2Pre: "Dlatego trzymamy się jednej zasady: ",
+    body2Accent: "sprzedajemy wyłącznie najnowszy zbiór.",
+    body2Post: " Gdy tegoroczny się skończy, czekamy na następny. Zeszłorocznej oliwy nie wysyłamy jako świeżej.",
+    chart: {
+      title: "Polifenole zanikają po tłoczeniu",
+      fresh: "Świeża, prosto z tłoczni",
+      euLine: "Poziom oświadczenia zdrowotnego UE",
+      ordinary: "…zwykła oliwa",
+      pressed: "Tłoczenie",
+      oneYear: "~1 rok na półce",
+      caption: "Ilustracja poglądowa. Spadek przyspiesza pod wpływem światła i ciepła. Wysyłamy z lewej strony tej krzywej.",
+    },
+  },
+  healthTieIn: {
+    heading: "Wczesny zbiór daje też najzdrowszą oliwę",
+    body:
+      "Polifenoli, przeciwutleniaczy odpowiadających za prozdrowotną reputację oliwy, jest najwięcej w zielonych oliwkach z wczesnego zbioru. Termin zbioru i korzyść zdrowotna to ta sama decyzja.",
+    cta: "Zobacz nasze oliwy bogate w polifenole →",
+  },
+  proof: {
+    heading: "Świeżość, którą możesz sprawdzić",
+    intro:
+      "Staranny wczesny zbiór widać w liczbach: niska kwasowość (dzięki nieuszkodzonym, szybko tłoczonym owocom) i niska liczba nadtlenkowa (dzięki minimalnemu utlenieniu). Każdą partię bada niezależne laboratorium. Oto pełne raporty.",
+    reportSuffix: "raport z laboratorium",
+  },
+  faq: {
+    heading: "Oliwa z wczesnego zbioru: najczęstsze pytania",
+    items: [
+      { question: "Czym jest oliwa z wczesnego zbioru?", answer: "Oliwę z wczesnego zbioru tłoczy się z oliwek zebranych, gdy są jeszcze zielone i niedojrzałe, zwykle w październiku. Nie czeka się, aż zrobią się fioletowe lub czarne. Zielone oliwki dają mniej oliwy, ale znacznie intensywniejszą, świeższą i bogatszą w polifenole. Ta decyzja stoi za określeniami „wczesny zbiór”, „zielony zbiór” i „olio nuovo”." },
+      { question: "Kiedy zbiera się oliwki na oliwę z wczesnego zbioru?", answer: "Na półkuli północnej wczesny zbiór odbywa się w październiku, na samym początku sezonu, gdy owoce są jeszcze zielone i twarde. Oliwa z późnego zbioru pochodzi z oliwek, które zostają na drzewie do listopada i grudnia, aż dojrzeją i ściemnieją. Daje to więcej oliwy, ale łagodniejszej i z mniejszą zawartością polifenoli." },
+      { question: "Czy oliwa z wczesnego zbioru smakuje inaczej?", answer: "Wyraźnie. Oliwa z wczesnego zbioru jest zielona, trawiasta i aromatyczna, z goryczką na języku i pieprznym drapaniem w gardle. Ta pieprzność świadczy o świeżości i polifenolach. Oliwy z późnego zbioru są łagodniejsze i bardziej maślane: gładsze, ale bardziej płaskie w smaku." },
+      { question: "Dlaczego oliwa z wczesnego zbioru jest droższa?", answer: "Zielone oliwki dają mniej więcej połowę oliwy, którą dają dojrzałe, więc na jedną butelkę potrzeba około dwa razy więcej owoców, zbieranych w krótkim oknie, często ręcznie. Płacisz za niższą wydajność i wyższą jakość. Oliwę przemysłową zbiera się późno właśnie po to, żeby zwiększyć ilość i obniżyć koszt." },
+      { question: "Czy oliwa z wczesnego zbioru jest zdrowsza?", answer: "Na ogół tak. Polifenoli jest najwięcej w zielonych oliwkach z wczesnego zbioru, a to polifenole odpowiadają za prozdrowotną reputację oliwy. W ten sposób termin zbioru łączy się bezpośrednio z korzyścią zdrowotną. Badania opisujemy szczegółowo na naszej stronie o oliwie bogatej w polifenole." },
+      { question: "Jak świeża powinna być oliwa z wczesnego zbioru?", answer: "Możliwie najświeższa. Oliwa z wczesnego zbioru jest najlepsza tuż po tłoczeniu i z każdym miesiącem traci swoje właściwości. Szukaj więc oliwy z bieżącego zbioru. Właśnie dlatego ATTIMO sprzedaje wyłącznie najnowszy zbiór." },
+      { question: "Czy wczesny zbiór to to samo co olio nuovo?", answer: "Te pojęcia się pokrywają. Olio nuovo („nowa oliwa”) to świeżo wytłoczona, często niefiltrowana oliwa, po którą sięga się w pierwszych tygodniach po wczesnym zbiorze. Jest intensywnie zielona i pieprzna. Oliwa z wczesnego zbioru to szersza kategoria, a olio nuovo to jej najświeższa, najmłodsza postać." },
+    ],
+  },
+  nav: { shop: "Sklep", meaning: "Co to znaczy", taste: "Smak", harvest: "Zbiór", evidence: "Badania", freshness: "Świeżość" },
+  blogHeading: "Czytaj więcej o oliwie z wczesnego zbioru",
+};
+
+export const EH_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl" | "pl", EHContent> = { en, de, fr, sv, da, nl, pl };
 
 const EH_ORIGIN = "https://attimo-oil.com";
 export const EH_SLUGS = {
@@ -808,6 +934,7 @@ export const EH_SLUGS = {
   sv: "/se/tidig-skord-olivolja",
   da: "/dk/tidlig-hoest-olivenolie",
   nl: "/nl/vroege-oogst-olijfolie",
+  pl: "/pl/oliwa-z-wczesnego-zbioru",
 } as const;
 
 // hreflang cluster shared by every localised early-harvest page. All five ship
@@ -819,5 +946,6 @@ export const EH_HREFLANGS = [
   { hreflang: "sv", href: EH_ORIGIN + EH_SLUGS.sv },
   { hreflang: "da", href: EH_ORIGIN + EH_SLUGS.da },
   { hreflang: "nl", href: EH_ORIGIN + EH_SLUGS.nl },
+  { hreflang: "pl", href: EH_ORIGIN + EH_SLUGS.pl },
   { hreflang: "x-default", href: EH_ORIGIN + EH_SLUGS.en },
 ];

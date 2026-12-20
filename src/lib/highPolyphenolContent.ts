@@ -43,7 +43,7 @@ export const HIGH_POLYPHENOL_FAQS: QnA[] = [
   {
     question: "Is high-polyphenol olive oil organic?",
     answer:
-      "Our Coratina is certified organic. For the others, certification is not our primary lens — we prioritise low-intervention farming, early harvest and lab-verified quality, and hold every oil to the same standard whether or not it carries an organic label.",
+      "Our Coratina and Peranzana are certified organic. For the others, certification is not our primary lens — we prioritise low-intervention farming, early harvest and lab-verified quality, and hold every oil to the same standard whether or not it carries an organic label.",
   },
 ];
 

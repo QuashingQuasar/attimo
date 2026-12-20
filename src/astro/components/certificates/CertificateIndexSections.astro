@@ -1,4 +1,5 @@
 ---
+import { tr } from "@/lib/dataI18n";
 // One lab analysis of an ATTIMO oil, in the Polyphenol Index's visual
 // language (dark ground, lime figures, Space Grotesk tiles, its tables, steps
 // and lists). The page is about the analysis: its results lead, stated on IOC
@@ -78,7 +79,7 @@ const labLines: [string, string][] = [
   ...(c.secondary_method ? [[S.cert.secondary, c.secondary_method.name] as [string, string]] : []),
   [t.detail.tested.laboratory, [c.certificate.lab_name, c.certificate.lab_city, country(c.certificate.lab_country)].filter(Boolean).join(", ")],
   [t.detail.tested.iso, c.certificate.iso_17025 === null ? t.detail.tested.isoNotStated : c.certificate.iso_17025 ? t.detail.tested.isoYes : t.detail.tested.isoNo],
-  [t.detail.tested.report, `${c.certificate.report_number}${c.certificate.report_type ? `, ${c.certificate.report_type}` : ""}`],
+  [t.detail.tested.report, `${c.certificate.report_number}${c.certificate.report_type ? `, ${tr(c.certificate.report_type, t.lang)}` : ""}`],
   ...(c.certificate.sample_reference ? [[S.cert.sample, c.certificate.sample_reference] as [string, string]] : []),
   ...(c.certificate.signed_by ? [[t.detail.tested.signed, c.certificate.signed_by] as [string, string]] : []),
 ];
@@ -296,7 +297,7 @@ const comp = p.total ? [
       <div>
         <p class="ci-body">{t.methodNotes[c.method.name]}.</p>
         {c.certificate.recognitions.length > 0 && (
-          <ul class="ci-dots mt-6 list-none p-0">{c.certificate.recognitions.map((r) => <li>{r}</li>)}</ul>
+          <ul class="ci-dots mt-6 list-none p-0">{c.certificate.recognitions.map((r) => <li>{tr(r, t.lang)}</li>)}</ul>
         )}
         <a href={methodsHref} class="ci-ulink mt-6 inline-block">{t.detail.tested.methodsLink}</a>
       </div>

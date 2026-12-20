@@ -28,8 +28,8 @@ export const HANDLING_DAYS: [number, number] = [0, 1];
 
 export const TIERS: Tier[] = [
   { key: "core", countries: ["Belgium"], costEur: 7, freeFromN: 2, days: [2, 3], highlight: true },
-  { key: "tier1", countries: ["Germany", "Luxembourg", "Netherlands"], costEur: 10, freeFromN: 2, days: [3, 5] },
-  { key: "tier2", countries: ["Austria", "Bulgaria", "Croatia", "Czechia", "Denmark", "Estonia", "Finland", "France", "Hungary", "Poland", "Slovakia", "Slovenia", "Spain", "Sweden"], costEur: 15, freeFromN: 2, days: [4, 6] },
+  { key: "tier1", countries: ["Germany", "Luxembourg", "Netherlands", "Poland"], costEur: 10, freeFromN: 2, days: [3, 5] },
+  { key: "tier2", countries: ["Austria", "Bulgaria", "Croatia", "Czechia", "Denmark", "Estonia", "Finland", "France", "Hungary", "Slovakia", "Slovenia", "Spain", "Sweden"], costEur: 15, freeFromN: 2, days: [4, 6] },
   { key: "tier3", countries: ["Greece", "Italy", "Latvia", "Lithuania", "UnitedKingdom"], costEur: 20, freeFromN: 3, days: [5, 8] },
   { key: "tier4", countries: ["Cyprus", "Ireland", "Portugal", "Romania"], costEur: 25, freeFromN: 3, days: [6, 8] },
   { key: "tier5", countries: ["Liechtenstein", "Malta", "Norway", "Switzerland"], costEur: 40, freeFromN: 0, days: [5, 8] },
@@ -37,7 +37,9 @@ export const TIERS: Tier[] = [
 
 /** Per-country delivery days where they differ from the tier (Gilles's own
  * shipping record: parcels to the Netherlands arrive in 1 to 2 days). */
-export const DAYS_BY_COUNTRY: Record<string, [number, number]> = { Netherlands: [1, 2] };
+// Poland sits in tier1 for price (€10, Gilles 20 Dec 2026) but keeps the
+// Mid-EU transit time.
+export const DAYS_BY_COUNTRY: Record<string, [number, number]> = { Netherlands: [1, 2], Poland: [4, 6] };
 
 export const ISO: Record<string, string> = {
   Belgium: "BE", Germany: "DE", Luxembourg: "LU", Netherlands: "NL", Austria: "AT", Bulgaria: "BG", Croatia: "HR", Czechia: "CZ",

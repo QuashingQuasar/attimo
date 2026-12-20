@@ -230,5 +230,22 @@ export const TRIO_CONFIG: BundleConfig = {
       toastName: "Terzetto tillagd i varukorgen",
       imageAlt: "De tre ensorts ATTIMO-olivoljorna: Coratina, Picual och Peranzana",
     },
+    pl: {
+      title: "26/27 Wczesny zbiór Terzetto",
+      cardTitleLines: ["26/27 Wczesny zbiór", "Terzetto"],
+      subtitle: "Trzy gaje, jeden zbiór",
+      description:
+        "Pełna gama z naszego zbioru 26/27. Trzy jednoodmianowe oliwy pełne smaku i charakteru: intensywna, trawiasta i łagodna.",
+      originHeadline:
+        "Trzy jednoodmianowe oliwy z jednego wczesnego zbioru, tłoczone na zimno, badane w laboratorium i nigdy niemieszane. Ten sam standard w każdej butelce.",
+      singleVarietyText:
+        "Trzy odmiany, trzy butelki, żadnych mieszanek. Każda oliwa to w 100% jedna odmiana, tłoczona osobno.",
+      whatsInside:
+        "Trzy butelki po 500 ml, po jednej z każdej odmiany: Coratina d'Italia, Picual de España i Peranzana d'Italia. Razem półtora litra oliwy, każda kropla z tego samego wczesnego zbioru.",
+      bestUses:
+        "Coratina na wykończenie i na poranną łyżkę, Picual do codziennego gotowania, Peranzana na stół. Te trzy wystarczą ci od patelni po talerz.",
+      toastName: "Terzetto dodane do koszyka",
+      imageAlt: "Trzy jednoodmianowe oliwy z oliwek ATTIMO: Coratina, Picual i Peranzana",
+    },
   },
 };

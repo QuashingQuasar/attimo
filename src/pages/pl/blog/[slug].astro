@@ -1,0 +1,208 @@
+---
+import BaseLayout from "@astro/layouts/BaseLayout.astro";
+import { Header } from "@/components/Header";
+import Footer from "@astro/components/Footer.astro";
+import PostHero from "@astro/components/PostHero.astro";
+import PostShare from "@astro/components/PostShare.astro";
+import PostNav from "@astro/components/PostNav.astro";
+import NewsletterForm from "@astro/components/NewsletterForm.astro";
+import PortableText from "@astro/components/PortableText.astro";
+import { faqJsonLd } from "@/lib/faq";
+import { AUTHOR_LD, AUTHOR_NAME, breadcrumbJsonLd } from "@/lib/blogSchema";
+import { getPostsByLang, getPostBySlug, getMorePosts, getBlogHreflangs, urlFor } from "@/lib/sanity";
+import { SLUG_TO_LOCALE } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n/dictionaries";
+
+const LANG = "pl";
+const locale = SLUG_TO_LOCALE["pl"];
+const t = getDict(locale);
+
+export async function getStaticPaths() {
+  const posts = await getPostsByLang("pl");
+  return posts.map((post) => ({
+    params: { slug: post.slug.current },
+    props: { slug: post.slug.current },
+  }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const post = await getPostBySlug(slug, LANG);
+if (!post) {
+  return Astro.redirect("/pl/blog");
+}
+
+const morePosts = await getMorePosts(slug, LANG);
+const hreflangs = await getBlogHreflangs(post.translationKey);
+
+const canonicalUrl = `https://attimo-oil.com/pl/blog/${slug}`;
+const baseSocialTitle = post.seoTitle || post.title;
+const pageTitle = `${baseSocialTitle} | ATTIMO Specialiteits-Olijfolie`;
+const pageDescription = post.seoDescription || post.excerpt || "";
+const ogImage = post.coverImage
+  ? urlFor(post.coverImage).width(1200).auto("format").url()
+  : "https://attimo-oil.com/images/attimo_og.png";
+
+// Shown and emitted only when set later than publication.
+const updatedAt =
+  post.contentUpdatedAt && post.contentUpdatedAt > post.publishedAt ? post.contentUpdatedAt : undefined;
+
+const jsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org/",
+  "@type": "Article",
+  headline: post.seoTitle || post.title,
+  description: pageDescription,
+  datePublished: post.publishedAt,
+  dateModified: updatedAt || post.publishedAt,
+  inLanguage: "pl",
+  author: AUTHOR_LD,
+  publisher: {
+    "@type": "Organization",
+    name: "ATTIMO Specialty Olive Oil",
+    url: "https://attimo-oil.com",
+    logo: "https://attimo-oil.com/logo.png",
+  },
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+};
+if (post.coverImage) {
+  jsonLd.image = ogImage;
+}
+
+// FAQ sections are eligible for rich results; emitted alongside the Article.
+const faqLd = faqJsonLd(post.body);
+const crumbsLd = breadcrumbJsonLd("/pl", post.title, canonicalUrl);
+const pageJsonLd = faqLd ? [jsonLd, faqLd, crumbsLd] : [jsonLd, crumbsLd];
+
+const formatDate = (dateStr: string) =>
+  new Date(dateStr).toLocaleDateString("pl-PL", { month: "long", year: "numeric" });
+const formatDateShort = (dateStr: string) =>
+  new Date(dateStr).toLocaleDateString("pl-PL", { month: "short", year: "numeric" });
+---
+
+<BaseLayout
+  title={pageTitle}
+  ogTitle={baseSocialTitle}
+  description={pageDescription}
+  canonical={canonicalUrl}
+  ogImage={ogImage}
+  ogType="article"
+  noIndex={!!post.noIndex}
+  jsonLd={pageJsonLd}
+  hreflangs={hreflangs}
+  htmlLang="pl"
+  announceTier2={t.announce.freeShipping2}
+  announceTier3={t.announce.freeShipping3}
+>
+  <div class="min-h-screen flex flex-col theme-scope" style="background-color: var(--post-page);">
+    <Header client:load forceScrolled themeToggle locale={locale} />
+
+    <main class="flex-1 pb-20">
+      <article itemscope itemtype="https://schema.org/Article" class="post-content">
+        <PostNav body={post.body} slug={slug} lang="pl" />
+        <PostHero
+          backHref="/pl/blog"
+          backLabel="Terug naar alle artikelen"
+          dateLabel={updatedAt && formatDate(updatedAt) !== formatDate(post.publishedAt)
+              ? `Laatst bijgewerkt: ${formatDate(updatedAt)}`
+              : formatDate(post.publishedAt)}
+          title={post.title}
+          author={AUTHOR_NAME}
+          category={post.category}
+          graphic={post.coverFit === "graphic"}
+          aspect={post.coverAspect}
+          lang="pl"
+          image={post.coverImage ? urlFor(post.coverImage).width(1200).auto("format").url() : undefined}
+        />
+
+        <div class="px-6 md:px-12 lg:px-20">
+          <div class="mx-auto" style="max-width: 860px;">
+            <PostShare body={post.body} lang="pl" title={post.title} url={canonicalUrl} />
+
+            <div
+              itemprop="articleBody"
+              class="prose prose-lg mx-auto entry-content post-body"
+              style="font-family: 'Space Grotesk', sans-serif; color: var(--post-ink); font-size: 18px; line-height: 1.65; max-width: 860px;"
+            >
+              {post.body && <PortableText value={post.body} />}
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <section class="py-14 md:py-20 lg:py-24 px-6 md:px-12 lg:px-20" style="background-color: var(--lime);">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-6">
+          <h2
+            class="tracking-tight leading-[0.95]"
+            style="font-family: 'Beverly Drive', cursive; font-size: clamp(2.7rem, 5.4vw, 6.3rem); color: var(--on-lime);"
+          >
+            Czytaj dalej
+          </h2>
+          <a
+            href="/pl/blog"
+            class="text-sm tracking-wide flex items-center gap-1.5 transition-opacity duration-200 hover:opacity-70 whitespace-nowrap"
+            style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--on-lime) 80%, transparent);"
+          >
+            Więcej artykułów <span class="text-base">→</span>
+          </a>
+        </div>
+
+        {morePosts.length > 0 && (
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            {morePosts.map((article) => (
+              <a href={`/pl/blog/${article.slug.current}`} class="group cursor-pointer block">
+                <div class="relative aspect-[4/3] rounded-xl overflow-hidden mb-5" style="background-color: #1B4229;">
+                  {article.coverImage ? (
+                    <img
+                      src={urlFor(article.coverImage).width(800).height(600).auto("format").url()}
+                      alt={article.title}
+                      width="800" height="600" loading="lazy"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div class="w-full h-full flex items-center justify-center" style="background-color: color-mix(in srgb, var(--on-lime) 13%, transparent);">
+                      <span style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 14px; color: color-mix(in srgb, var(--on-lime) 40%, transparent);">Geen afbeelding</span>
+                    </div>
+                  )}
+                </div>
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3 text-xs tracking-wide" style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--on-lime) 60%, transparent);">
+                    <span>{formatDateShort(article.publishedAt)}</span>
+                  </div>
+                  <h3 class="text-lg md:text-xl leading-snug transition-colors duration-300" style="font-family: 'UDC Working Man Sans', sans-serif; color: var(--on-lime);">
+                    {article.title}
+                  </h3>
+                  {article.excerpt && (
+                    <p class="text-sm leading-relaxed line-clamp-2" style="font-family: 'Space Grotesk', sans-serif; color: color-mix(in srgb, var(--on-lime) 80%, transparent);">
+                      {article.excerpt}
+                    </p>
+                  )}
+                  <span class="inline-flex items-center gap-1 text-sm group-hover:gap-2 transition-all duration-300" style="font-family: 'UDC Working Man Sans', sans-serif; color: var(--on-lime);">
+                    Czytaj więcej
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+
+        <div class="mt-16 pt-12 pb-0 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6" style="border-top: 1px solid color-mix(in srgb, var(--on-lime) 19%, transparent);">
+          <p
+            class="text-xl md:text-2xl leading-snug max-w-2xl font-semibold"
+            style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--on-lime) 80%, transparent);"
+          >
+            Ontvang ATTIMO-verhalen, kennis en updates in je inbox
+          </p>
+          <NewsletterForm />
+        </div>
+      </div>
+    </section>
+
+    <Footer locale={locale} />
+  </div>
+</BaseLayout>

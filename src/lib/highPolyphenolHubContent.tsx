@@ -277,7 +277,7 @@ const de: HubContent = {
       { question: "Welches Olivenöl hat die meisten Polyphenole?", answer: "In unserer Auswahl ist Coratina d'Italia mit 1.094 mg/kg am höchsten, gefolgt von Peranzana d'Italia mit 598 mg/kg und Picual de España mit 389 mg/kg. Coratina ist von Natur aus eine der polyphenolreichsten Olivensorten der Welt." },
       { question: "Beeinflussen Polyphenole den Geschmack?", answer: "Ja, direkt. Polyphenole verantworten Schärfe, Bitterkeit und die grüne Pikanz frischen Olivenöls — das pfeffrige Kratzen im Hals kommt großteils von Oleocanthal." },
       { question: "Wie bleiben hohe Polyphenole erhalten?", answer: "Frühe Ernte, sortenreine Pressung innerhalb weniger Stunden nach der Ernte und frische Abfüllung aus der letzten Ernte. Polyphenole zerfallen mit Hitze, Licht, Sauerstoff und Zeit — deshalb pressen wir kalt und versenden bald nach der Ernte." },
-      { question: "Ist polyphenolreiches Olivenöl bio?", answer: "Unser Coratina ist bio-zertifiziert. Bei den anderen setzen wir auf schonenden Anbau, frühe Ernte und laborgeprüfte Qualität und halten jedes Öl am gleichen Standard." },
+      { question: "Ist polyphenolreiches Olivenöl bio?", answer: "Unser Coratina und unser Peranzana sind bio-zertifiziert. Bei den anderen setzen wir auf schonenden Anbau, frühe Ernte und laborgeprüfte Qualität und halten jedes Öl am gleichen Standard." },
     ],
   },
   blogHeading: "Weiterlesen zu Polyphenolen",
@@ -391,7 +391,7 @@ const fr: HubContent = {
       { question: "Quelle huile d'olive contient le plus de polyphénols ?", answer: "Dans notre gamme, la Coratina d'Italia est la plus élevée à 1.094 mg/kg, suivie de la Peranzana d'Italia à 598 mg/kg et de la Picual de España à 389 mg/kg. La Coratina est naturellement l'une des variétés d'olive les plus riches en polyphénols au monde." },
       { question: "Les polyphénols influencent-ils le goût ?", answer: "Oui, directement. Les polyphénols sont responsables du piquant, de l'amertume et de l'ardence verte de l'huile d'olive fraîche — le picotement poivré au fond de la gorge vient en grande partie de l'oléocanthal." },
       { question: "Comment préserve-t-on des polyphénols élevés ?", answer: "Récolte précoce, pressage monovariétal dans les heures suivant la cueillette, et mise en bouteille fraîche de la dernière récolte. Les polyphénols se dégradent avec la chaleur, la lumière, l'oxygène et le temps ; nous pressons à froid et expédions peu après la récolte." },
-      { question: "L'huile d'olive riche en polyphénols est-elle bio ?", answer: "Notre Coratina est certifiée bio. Pour les autres, nous privilégions une agriculture à faible intervention, la récolte précoce et une qualité vérifiée en laboratoire, en tenant chaque huile au même standard." },
+      { question: "L'huile d'olive riche en polyphénols est-elle bio ?", answer: "Notre Coratina et notre Peranzana sont certifiées bio. Pour les autres, nous privilégions une agriculture à faible intervention, la récolte précoce et une qualité vérifiée en laboratoire, en tenant chaque huile au même standard." },
     ],
   },
   blogHeading: "En savoir plus sur les polyphénols",
@@ -503,7 +503,7 @@ const sv: HubContent = {
       { question: "Vilken olivolja har mest polyfenoler?", answer: "I vårt sortiment är Coratina d'Italia högst med 1.094 mg/kg, följd av Peranzana d'Italia med 598 mg/kg och Picual de España med 389 mg/kg. Coratina är av naturen en av världens mest polyfenolrika olivsorter." },
       { question: "Påverkar polyfenoler smaken?", answer: "Ja, direkt. Polyfenoler står för skärpan, beskan och den gröna pikanten i färsk olivolja — det peppriga sticket i halsen kommer till stor del från oleocanthal." },
       { question: "Hur bevaras höga polyfenoler?", answer: "Tidig skörd, sortren pressning inom några timmar efter plockning, och färsk tappning av den senaste skörden. Polyfenoler bryts ner av värme, ljus, syre och tid — därför kallpressar vi och skickar strax efter skörd." },
-      { question: "Är polyfenolrik olivolja ekologisk?", answer: "Vår Coratina är ekologiskt certifierad. För de övriga satsar vi på skonsam odling, tidig skörd och labbtestad kvalitet, och håller varje olja till samma standard." },
+      { question: "Är polyfenolrik olivolja ekologisk?", answer: "Vår Coratina och vår Peranzana är ekologiskt certifierade. För de övriga satsar vi på skonsam odling, tidig skörd och labbtestad kvalitet, och håller varje olja till samma standard." },
     ],
   },
   blogHeading: "Läs mer om polyfenoler",
@@ -615,7 +615,7 @@ const da: HubContent = {
       { question: "Hvilken olivenolie har flest polyfenoler?", answer: "I vores sortiment er Coratina d'Italia højest med 1.094 mg/kg, efterfulgt af Peranzana d'Italia med 598 mg/kg og Picual de España med 389 mg/kg. Coratina er af natur en af verdens mest polyfenolrige olivensorter." },
       { question: "Påvirker polyfenoler smagen?", answer: "Ja, direkte. Polyfenoler står for skarpheden, bitterheden og den grønne pikanthed i frisk olivenolie — det peberagtige stik i halsen kommer i høj grad fra oleocanthal." },
       { question: "Hvordan bevares høje polyfenoler?", answer: "Tidlig høst, enkeltsorts presning inden for få timer efter plukning, og frisk tapning af den seneste høst. Polyfenoler nedbrydes af varme, lys, ilt og tid — derfor koldpresser vi og sender kort efter høst." },
-      { question: "Er polyfenolrig olivenolie økologisk?", answer: "Vores Coratina er økologisk certificeret. For de øvrige satser vi på skånsom dyrkning, tidlig høst og labtestet kvalitet og holder hver olie til samme standard." },
+      { question: "Er polyfenolrig olivenolie økologisk?", answer: "Vores Coratina og Peranzana er økologisk certificerede. For de øvrige satser vi på skånsom dyrkning, tidlig høst og labtestet kvalitet og holder hver olie til samme standard." },
     ],
   },
   blogHeading: "Læs mere om polyfenoler",
@@ -727,13 +727,137 @@ const nl: HubContent = {
       { question: "Welke olijfolie bevat de meeste polyfenolen?", answer: "In ons assortiment is Coratina d'Italia de hoogste met 1.094 mg/kg, gevolgd door Peranzana d'Italia met 598 mg/kg en Picual de España met 389 mg/kg. Coratina is van nature een van de meest polyfenolrijke olijfvariëteiten ter wereld." },
       { question: "Beïnvloeden polyfenolen de smaak?", answer: "Ja, direct. Polyfenolen zijn verantwoordelijk voor de scherpte, de bitterheid en de groene pit van verse olijfolie — de peperige prikkel achter in de keel komt grotendeels van oleocanthal." },
       { question: "Hoe blijven hoge polyfenolen behouden?", answer: "Vroege oogst, persing van één variëteit binnen enkele uren na het plukken, en vers bottelen van de laatste oogst. Polyfenolen breken af door warmte, licht, zuurstof en tijd — daarom persen we koud en verzenden we kort na de oogst." },
-      { question: "Is polyfenolrijke olijfolie biologisch?", answer: "Onze Coratina is biologisch gecertificeerd. Voor de andere kiezen we voor teelt met weinig ingrijpen, vroege oogst en labgeteste kwaliteit, en houden we elke olie aan dezelfde standaard." },
+      { question: "Is polyfenolrijke olijfolie biologisch?", answer: "Onze Coratina en Peranzana zijn biologisch gecertificeerd. Voor de andere kiezen we voor teelt met weinig ingrijpen, vroege oogst en labgeteste kwaliteit, en houden we elke olie aan dezelfde standaard." },
     ],
   },
   blogHeading: "Lees verder over polyfenolen",
 };
 
-export const HUB_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl", HubContent> = { en, de, fr, sv, da, nl };
+// ───────────────────────────── POLSKI ─────────────────────────────
+// Translated from the English block. Internal blog links stay on the English
+// posts (no Polish blog posts yet).
+const pl: HubContent = {
+  meta: {
+    title: "Oliwa bogata w polifenole | Badana w laboratorium, 400–1 000+ mg/kg",
+    description:
+      "Kup oliwę bogatą w polifenole, badaną w laboratorium: 400–1 000+ mg/kg. Trzy jednoodmianowe oliwy z oliwek extra virgin uszeregowane według zawartości polifenoli. Od 99 zł.",
+  },
+  hero: {
+    eyebrow: "Kategoria · Oliwa z oliwek extra virgin",
+    h1: "Oliwa bogata w polifenole",
+    subPre: "Jednoodmianowa oliwa extra virgin z wczesnego zbioru, uszeregowana według tego, co liczy się najbardziej: profil ",
+    subAccent: "bogaty w polifenole",
+    subPost: ", który czujesz w smaku i który sprawdzisz w jawnych raportach z laboratorium.",
+    cta: "Zobacz oliwy →",
+  },
+  range: {
+    heading: "Kup świeży zbiór",
+    subtitle:
+      "Wszystkie trzy są bogate w polifenole. Różnią się smakiem i intensywnością. Wybierz według smaku albo rozwiąż quiz, żeby znaleźć swoją.",
+    quizPrompt: "Nie wiesz, którą wybrać?",
+  },
+  scale: {
+    heading: "Ile polifenoli powinna mieć oliwa?",
+    intro:
+      "Prawo nie określa minimum, ale są punkty odniesienia. Poniżej widzisz, gdzie wypada typowa butelka z supermarketu, gdzie UE wyznacza próg oświadczenia zdrowotnego, gdzie jest znana oliwa Blueprint i gdzie mieszczą się oliwy ATTIMO.",
+    cards: [
+      { content: "Polifenole to przeciwutleniacze, którym oliwa zawdzięcza swoją prozdrowotną reputację.", content2: "To one sprawiają też, że świeża oliwa jest gorzka i pieprzna. Smak i korzyść zdrowotna mają to samo źródło." },
+      { content: "Ich poziom jest najwyższy w oliwkach z wczesnego zbioru i zaczyna spadać, gdy tylko oliwa trafi do butelki.", content2: "Ciepło, światło, czas i mieszanie oliw obniżają ich zawartość. Dlatego większość butelek nigdy nie osiąga wysokiej zawartości polifenoli." },
+      { content: "Powyżej 250 mg/kg UE pozwala producentowi podać udokumentowane oświadczenie zdrowotne.", content2: "Oliwy ATTIMO mają 400–1 000+ mg/kg, więc każda butelka przekracza ten próg z dużym zapasem." },
+    ],
+    citation: (
+      <>
+        Próg oświadczenia zdrowotnego UE, 250 mg/kg, wynika z wymogu 5 mg hydroksytyrozolu i jego pochodnych na 20 g oliwy, zapisanego w{" "}
+        <a href={EUR_LEX} target="_blank" rel="noopener noreferrer" style={refLink}>rozporządzeniu Komisji (UE) nr&nbsp;432/2012</a>. Próg 400 mg/kg to{" "}
+        <a href="/blog/bryan-johnson-olive-oil" style={refLink}>punkt odniesienia Blueprint, spopularyzowany przez Bryana Johnsona</a>. Więcej w naszym{" "}
+        <a href="/blog/polyphenols-olive-oil" style={refLink}>artykule o polifenolach</a>.
+      </>
+    ),
+  },
+  problem: {
+    heading: "Dlaczego tak trudno znaleźć oliwę extra virgin z wysoką zawartością polifenoli",
+    intro: "Napis „extra virgin” nic nie mówi o polifenolach i często nawet nie jest zgodny z prawdą. Oliwa z supermarketu ma ich mało z trzech powodów.",
+    args: [
+      { title: "Mieszana z myślą o trwałości, kosztem polifenoli", text: "Oliwę przemysłową tworzy się z mieszanek oliw z różnych krajów i zbiorów, żeby uzyskać tani, neutralny i powtarzalny smak. Mieszanie i skala rozcieńczają polifenole ze świeżo tłoczonej oliwy. To one dają gorycz, pieprzność i wartość zdrowotną." },
+      { title: "Zbierana późno, tłoczona powoli", text: "Polifenoli jest najwięcej w młodych, zielonych oliwkach. Duzi producenci zbierają późno, bo wtedy wydajność jest wyższa, i tłoczą po wielu godzinach lub dniach. Do tego czasu duża część polifenoli już znika." },
+      { title: "Stara, zanim ją otworzysz", text: "Polifenole zanikają z czasem, pod wpływem światła i ciepła. Butelka, która spędziła rok w transporcie i na półce, ma ich dużo mniej niż w dniu tłoczenia, nawet jeśli kiedyś była bogata w polifenole." },
+    ],
+    footnote: (
+      <p>
+        O liczbach: odsetek ok. 80% oliw niespełniających norm pochodzi z często cytowanych niezależnych testów oliw „extra virgin” z supermarketów. Najbardziej rzetelne publiczne badanie, przeprowadzone przez{" "}
+        <a href={UC_DAVIS} target="_blank" rel="noopener noreferrer" style={{ ...refLink, color: ACCENT }}>UC&nbsp;Davis Olive Center (2010–11)</a>, wykazało, że 69% badanych oliw importowanych nie spełniało międzynarodowych norm extra virgin. „Mało polifenoli” oznacza wynik poniżej progu oświadczenia zdrowotnego UE, czyli 250 mg/kg (
+        <a href={EUR_LEX} target="_blank" rel="noopener noreferrer" style={{ ...refLink, color: ACCENT }}>rozp.&nbsp;(UE)&nbsp;432/2012</a>).
+      </p>
+    ),
+  },
+  compounds: {
+    eyebrow: "Co jest w środku",
+    heading: "Trzy związki, które mają znaczenie",
+    leadIn: (
+      <>
+        „Polifenole” to nazwa zbiorcza. Za większość działania odpowiadają trzy związki, a przeciętna oliwa z supermarketu ma ich śladowe ilości. Pierwszy raz widzisz raport z laboratorium?{" "}
+        <a href="/blog/how-to-read-olive-oil-lab-analysis" style={{ ...refLink, color: "#ECA948" }}>Zobacz, jak go czytać</a>.
+      </>
+    ),
+    items: [
+      { name: "Oleokantal", icon: ICON.mortar, does: "Naturalny związek przeciwzapalny, którego działanie porównuje się do ibuprofenu. To on daje pieprzne drapanie w gardle.", proof: "120 mg/kg", sub: "w naszej Coratinie · średnia w supermarkecie ~45" },
+      { name: "Oleaceina", icon: ICON.olive, does: "Silny przeciwutleniacz badany pod kątem regulacji ciśnienia krwi i ochrony układu krążenia.", proof: "187 mg/kg", sub: "w naszej Coratinie · średnia w supermarkecie ~20" },
+      { name: "Hydroksytyrozol", icon: ICON.flask, does: "Jeden z najlepiej zbadanych przeciwutleniaczy z oliwek. To na nim UE opiera oświadczenie zdrowotne dla oliwy.", proof: "podstawa oświadczenia UE", sub: "≥250 mg/kg hydroksytyrozolu i pochodnych" },
+    ],
+  },
+  science: {
+    eyebrow: "Co mówi nauka",
+    heading: "Dlaczego warto szukać wysokiej zawartości polifenoli",
+    intro: "Oliwa bogata w polifenole jest warta wyższej ceny z powodów, które wykraczają poza smak. Trzy ustalenia, każde z badania źródłowego.",
+    evidence: [
+      { claim: "Chroni cholesterol przed utlenianiem", body: "Polifenole z oliwy pomagają chronić lipidy krwi (LDL) przed uszkodzeniem oksydacyjnym. To jedyna korzyść zdrowotna oliwy formalnie zatwierdzona przez UE. Przysługuje tylko oliwom z co najmniej 5 mg hydroksytyrozolu na 20 g (≈250 mg/kg).", source: "Rozp. (UE) 432/2012 (EFSA)", href: EUR_LEX },
+      { claim: "Działa przeciwzapalnie, jak mikrodawka ibuprofenu", body: "Oleokantal, związek odpowiedzialny za pieprzne drapanie w gardle, hamuje te same enzymy COX-1 i COX-2 co ibuprofen. Około 50 g oliwy bogatej w oleokantal dostarcza mniej więcej jedną dziesiątą dawki ibuprofenu.", source: "Beauchamp i in., Nature (2005)", href: "https://www.nature.com/articles/437045a" },
+      { claim: "Jest podstawą najlepiej udokumentowanej diety dla serca", body: "W badaniu PREDIMED dieta śródziemnomorska bogata w oliwę z oliwek extra virgin (~50 ml dziennie) wiązała się z około 30% mniejszą liczbą poważnych incydentów sercowo-naczyniowych u dorosłych z grupy wysokiego ryzyka niż dieta niskotłuszczowa.", source: "Estruch i in., NEJM (2018)", href: "https://www.nejm.org/doi/full/10.1056/NEJMoa1800389" },
+    ],
+    guideLink: (
+      <>
+        Chcesz pełnego obrazu?{" "}
+        <a href="/blog/high-polyphenol-olive-oil-guide" className="underline underline-offset-4 hover:opacity-70 transition-opacity" style={{ color: "var(--ink)", fontWeight: 600 }}>Przeczytaj nasz kompletny przewodnik po oliwie bogatej w polifenole</a>{" "}
+        <span aria-hidden="true">→</span>
+      </>
+    ),
+    disclaimer: "ATTIMO to produkt spożywczy. Zawartość polifenoli mierzy laboratorium dla każdej partii. Kontekst zdrowotny powyżej pochodzi z opublikowanych badań podlinkowanych przy każdym punkcie. Te informacje nie są poradą medyczną, a efekty zależą od osoby.",
+  },
+  labReceipts: {
+    heading: "Nie musisz wierzyć nam na słowo",
+    intro: "Każda partia trafia do niezależnego laboratorium. Oto pełne raporty, z których pochodzą liczby na tej stronie. Pobierz je i sprawdź.",
+  },
+  index: {
+    eyebrow: "Indeks Polifenoli oliwy z oliwek",
+    heading: "Wszystkie marki, które publikują swoje wyniki, w jednym rankingu",
+    intro: "Szukaliśmy na całym świecie producentów oliwy, którzy publikują zawartość polifenoli dla swojej obecnej oliwy, i znaleźliśmy ich {total}. W rankingu według dwóch udokumentowanych związków, oleokantalu i oleaceiny, nasza Coratina zajmuje miejsce {rank}.",
+    position: "ATTIMO Coratina, miejsce {rank} z {ranked}",
+    colBrand: "Marka · oliwa",
+    colCompounds: "Oleokantal + oleaceina",
+    colTotal: "Suma · metoda",
+    cta: "Zobacz pełny indeks",
+    note: "mg/kg, według danych opublikowanych przez producentów. Zweryfikowano: {verified}.",
+  },
+  kleia: {
+    heading: "Dlaczego nasze polifenole pozostają wysokie",
+    intro: "Wysokie wyniki to efekt kilku świadomych decyzji: wczesnego zbioru, jednej odmiany, świeżego tłoczenia i butelkowania. Produkcja przemysłowa pomija te kroki, żeby działać na dużą skalę.",
+  },
+  nav: { shop: "Sklep", compounds: "Skład", science: "Dlaczego to ważne", lab: "Raporty", index: "Indeks", how: "Jak to robimy" },
+  faq: {
+    heading: "Oliwa bogata w polifenole: najczęstsze pytania",
+    items: [
+      { question: "Czym jest oliwa bogata w polifenole?", answer: "Oliwa bogata w polifenole to oliwa z oliwek extra virgin z wyjątkowo wysokim stężeniem polifenoli, naturalnych przeciwutleniaczy wytwarzanych przez oliwkę. Nie ma jednej prawnej granicy, ale za bogate w polifenole uznaje się zwykle oliwy powyżej poziomu oświadczenia zdrowotnego UE, czyli 250 mg/kg. Oliwy ATTIMO mają 400–1 000+ mg/kg. Przeciętna oliwa extra virgin z supermarketu ma około 150 mg/kg." },
+      { question: "Ile polifenoli powinna mieć oliwa z oliwek?", answer: "Przeciętna oliwa extra virgin z supermarketu ma około 150 mg/kg. UE dopuszcza oświadczenie zdrowotne od 250 mg/kg hydroksytyrozolu i jego pochodnych (5 mg na 20 g oliwy). Oliwy z wysoką zawartością polifenoli zaczynają się od około 400 mg/kg. Oliwy ATTIMO mają w badaniach laboratoryjnych 400–1 000+ mg/kg, zależnie od odmiany." },
+      { question: "Która oliwa ma najwięcej polifenoli?", answer: "W naszej ofercie najwyższy wynik ma Coratina d'Italia: 1 094 mg/kg. Dalej są Peranzana d'Italia z 598 mg/kg i Picual de España z 389 mg/kg. Coratina to z natury jedna z najbogatszych w polifenole odmian oliwek na świecie, dlatego przedstawiamy ją jako szczyt naszej oferty." },
+      { question: "Czy polifenole wpływają na smak?", answer: "Tak, bezpośrednio. Polifenole odpowiadają za pieprzność, gorycz i zieloną ostrość świeżej oliwy. Pieprzne drapanie w gardle pochodzi głównie od oleokantalu. Oliwa bogata w polifenole, taka jak Coratina, smakuje wyraziście i gorzko. Peranzana jest łagodniejsza, choć też ma wysoką zawartość polifenoli." },
+      { question: "Jak zachować wysoką zawartość polifenoli?", answer: "Trzy rzeczy: wczesny zbiór (oliwki zbierane młode i zielone, gdy polifenoli jest najwięcej), tłoczenie jednej odmiany w ciągu kilku godzin od zbioru i butelkowanie świeżej oliwy z najnowszego zbioru. Polifenole rozkładają się pod wpływem ciepła, światła, tlenu i czasu, dlatego tłoczymy na zimno i wysyłamy wkrótce po zbiorze. Przechowuj butelkę z dala od światła i ciepła. Zużyj ją w ciągu kilku miesięcy od otwarcia." },
+      { question: "Czy oliwa bogata w polifenole jest ekologiczna?", answer: "Nasza Coratina i Peranzana mają certyfikat ekologiczny. Przy pozostałych oliwach certyfikat nie jest dla nas głównym kryterium. Stawiamy na uprawę z minimalną ingerencją, wczesny zbiór i jakość potwierdzoną w laboratorium. Wszystkie oliwy oceniamy według tego samego standardu, z oznaczeniem ekologicznym czy bez." },
+    ],
+  },
+  blogHeading: "Czytaj dalej o polifenolach",
+};
+
+export const HUB_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl" | "pl", HubContent> = { en, de, fr, sv, da, nl, pl };
 
 // Canonical paths for each localised hub. Slugs are TRANSLATED (not just
 // prefixed) so each ranks its native keyword. Shared by the routes + the
@@ -746,6 +870,7 @@ export const HUB_SLUGS = {
   sv: "/se/polyfenolrik-olivolja",
   da: "/dk/polyfenolrig-olivenolie",
   nl: "/nl/polyfenolrijke-olijfolie",
+  pl: "/pl/oliwa-bogata-w-polifenole",
 } as const;
 
 // hreflang cluster shared by every localised hub page. Only list a locale once
@@ -757,5 +882,6 @@ export const HUB_HREFLANGS = [
   { hreflang: "sv", href: HUB_ORIGIN + HUB_SLUGS.sv },
   { hreflang: "da", href: HUB_ORIGIN + HUB_SLUGS.da },
   { hreflang: "nl", href: HUB_ORIGIN + HUB_SLUGS.nl },
+  { hreflang: "pl", href: HUB_ORIGIN + HUB_SLUGS.pl },
   { hreflang: "x-default", href: HUB_ORIGIN + HUB_SLUGS.en },
 ];

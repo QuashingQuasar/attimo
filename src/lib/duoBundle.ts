@@ -183,5 +183,22 @@ export const DUO_CONFIG: BundleConfig = {
       toastName: "Duetto tillagd i varukorgen",
       imageAlt: "Ensorts ATTIMO-olivoljor Coratina och Peranzana",
     },
+    pl: {
+      title: "26/27 Wczesny zbiór Duetto",
+      cardTitleLines: ["26/27 Wczesny zbiór", "Duetto"],
+      subtitle: "Dwa gaje, jeden zbiór",
+      description:
+        "Włoska para z naszego zbioru 26/27. Dwie jednoodmianowe oliwy o przeciwnych charakterach: intensywna i łagodna.",
+      originHeadline:
+        "Dwie jednoodmianowe oliwy z jednego wczesnego zbioru, tłoczone na zimno, badane w laboratorium i nigdy niemieszane. Ten sam standard w każdej butelce.",
+      singleVarietyText:
+        "Dwie odmiany, dwie butelki, żadnych mieszanek. Każda oliwa to w 100% jedna odmiana, tłoczona osobno.",
+      whatsInside:
+        "Dwie butelki po 500 ml: Coratina d'Italia i Peranzana d'Italia. Razem litr oliwy, obie z tego samego wczesnego zbioru.",
+      bestUses:
+        "Coratina na wykończenie i na poranną łyżkę, Peranzana na codzienny stół. Dwie oliwy z dwóch krańców skali smaku.",
+      toastName: "Duetto dodane do koszyka",
+      imageAlt: "Jednoodmianowe oliwy z oliwek ATTIMO Coratina i Peranzana",
+    },
   },
 };

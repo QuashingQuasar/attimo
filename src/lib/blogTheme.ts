@@ -10,4 +10,5 @@ export const BLOG_CATEGORIES: Record<string, Record<string, string>> = {
   nl: { all: "Alles", health: "Gezondheid", quality: "Kwaliteit", kitchen: "Keuken", stories: "Verhalen" },
   da: { all: "Alle", health: "Sundhed", quality: "Kvalitet", kitchen: "Køkken", stories: "Historier" },
   sv: { all: "Alla", health: "Hälsa", quality: "Kvalitet", kitchen: "Kök", stories: "Berättelser" },
+  pl: { all: "Wszystkie", health: "Zdrowie", quality: "Jakość", kitchen: "Kuchnia", stories: "Historie" },
 };

@@ -64,6 +64,11 @@ export const Footer = ({ locale = DEFAULT_LOCALE }: FooterProps = {}) => {
             { label: "Polyfenolrijke Olijfolie", href: "/nl/polyfenolrijke-olijfolie" },
             { label: "Vroege Oogst Olijfolie", href: "/nl/vroege-oogst-olijfolie" },
           ]
+        : locale.lang === "pl"
+        ? [
+            { label: "Oliwa Bogata w Polifenole", href: "/pl/oliwa-bogata-w-polifenole" },
+            { label: "Oliwa z Wczesnego Zbioru", href: "/pl/oliwa-z-wczesnego-zbioru" },
+          ]
         : locale.lang === "en"
           ? [
               { label: "High-Polyphenol Olive Oil", href: "/high-polyphenol-olive-oil" },

@@ -7,9 +7,10 @@ import { fr } from "./fr";
 import { sv } from "./sv";
 import { da } from "./da";
 import { nl } from "./nl";
+import { pl } from "./pl";
 export { en, type CertContent } from "./en";
 
-export const CERT_CONTENT: Record<string, CertContent> = { en, de, fr, sv, da, nl };
+export const CERT_CONTENT: Record<string, CertContent> = { en, de, fr, sv, da, nl, pl };
 
 export const CERT_SLUGS = {
   en: "/certificates",
@@ -18,6 +19,7 @@ export const CERT_SLUGS = {
   sv: "/se/certifikat",
   da: "/dk/certifikater",
   nl: "/nl/certificaten",
+  pl: "/pl/certyfikaty",
 } as const;
 export type CertLang = keyof typeof CERT_SLUGS;
 
@@ -25,7 +27,7 @@ export const certIndexHrefFor = (lang: string) => CERT_SLUGS[lang as CertLang] ?
 export const certHrefFor = (lang: string, id: string) => `${certIndexHrefFor(lang)}/${id}`;
 
 const ORIGIN = "https://attimo-oil.com";
-const LANGS: CertLang[] = ["en", "de", "fr", "sv", "da", "nl"];
+const LANGS: CertLang[] = ["en", "de", "fr", "sv", "da", "nl", "pl"];
 export const certIndexHreflangs = () => [
   ...LANGS.map((l) => ({ hreflang: l, href: ORIGIN + CERT_SLUGS[l] })),
   { hreflang: "x-default", href: ORIGIN + CERT_SLUGS.en },
