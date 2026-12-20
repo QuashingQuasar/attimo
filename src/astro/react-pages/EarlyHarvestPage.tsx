@@ -18,7 +18,6 @@ import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { EH_CONTENT, type EHContent } from "@/lib/earlyHarvestHubContent";
 import { HUB_SLUGS } from "@/lib/highPolyphenolHubContent";
 import { certHrefFor } from "@/lib/certificatesContent";
-import { nhHrefFor } from "@/lib/newHarvestContent";
 import coratinaBottle from "@/assets/bottle-2627-coratina.webp?url";
 import picualBottle from "@/assets/bottle-2627-picual.webp?url";
 import peranzanaBottle from "@/assets/bottle-2627-peranzana.webp?url";
@@ -46,8 +45,7 @@ const SG = "Space Grotesk, sans-serif";
 
 // ── 1. HERO — the three transparent bottles as a lineup (angle is the harvest,
 // not a number). Flavour labels come from localised content. The 26/27
-// lineup; Peranzana has no product page yet, so it links to the new-harvest
-// page (as its certificate's product_url does).
+// lineup; each bottle links to its product page.
 const HERO_BOTTLES = [
   { handle: "coratina" as const, name: "Coratina", city: "Puglia", Flag: IT, image: coratinaBottle, scale: 1.0 },
   { handle: "peranzana" as const, name: "Peranzana", city: "Puglia", Flag: IT, image: peranzanaBottle, scale: 0.97 },
@@ -92,7 +90,7 @@ function Hero({ hero, flavours, locale }: { hero: EHContent["hero"]; flavours: E
             {HERO_BOTTLES.map((b) => (
               <a
                 key={b.handle}
-                href={b.handle === "peranzana" ? nhHrefFor(locale.lang) : `/product/${b.handle}`}
+                href={`/product/${b.handle}`}
                 className="group flex flex-col items-center justify-end text-center"
                 aria-label={`${b.name} — ${flavours[b.handle]}`}
               >

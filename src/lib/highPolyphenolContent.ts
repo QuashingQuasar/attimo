@@ -4,6 +4,8 @@
 // JSON-LD whose text matches what the React island renders, without the route
 // having to import the client component tree.
 
+import peranzanaCutout from "@/assets/bottle-2627-peranzana.webp?url";
+
 export interface QnA {
   question: string;
   answer: string;
@@ -47,10 +49,8 @@ export const HIGH_POLYPHENOL_FAQS: QnA[] = [
 
 // The oils on sale with a product page, ranked by polyphenol content
 // (descending), 26/27 harvest. Prices are the default-locale (EUR) figures;
-// image URLs match the product-page meta. Peranzana 26/27 (598 mg/kg, €25) has
-// no product page or Shopify listing yet, so it is not marked up as a Product
-// with an Offer; add it here once /product/peranzana exists. Nocellara is sold
-// out and does not return.
+// image URLs match the product-page meta. Nocellara is sold out and does not
+// return.
 export interface HubProduct {
   name: string;
   url: string;
@@ -66,6 +66,13 @@ export const HIGH_POLYPHENOL_PRODUCTS: HubProduct[] = [
     image: "https://cdn.shopify.com/s/files/1/0949/7867/0975/files/Coratina-2_1_1.png?v=1773399330",
     priceEUR: 26,
     polyphenols: 1094,
+  },
+  {
+    name: "ATTIMO Peranzana d'Italia Extra Virgin Olive Oil 500ml",
+    url: "https://attimo-oil.com/product/peranzana",
+    image: `https://attimo-oil.com${peranzanaCutout}`,
+    priceEUR: 25,
+    polyphenols: 598,
   },
   {
     name: "ATTIMO Picual de España Extra Virgin Olive Oil 500ml",

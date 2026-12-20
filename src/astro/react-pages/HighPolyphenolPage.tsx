@@ -21,7 +21,6 @@ import type { HubIndexData } from "@/lib/polyphenolIndexHub";
 import type { HomeLabOil } from "@/lib/certificates/homeNumbers";
 import { marketGuidesFor } from "@/lib/marketGuides";
 import { certHrefFor } from "@/lib/certificatesContent";
-import { nhHrefFor } from "@/lib/newHarvestContent";
 import coratinaBottle from "@/assets/bottle-2627-coratina.webp?url";
 import picualBottle from "@/assets/bottle-2627-picual.webp?url";
 import peranzanaBottle from "@/assets/bottle-2627-peranzana.webp?url";
@@ -51,9 +50,7 @@ const SG = "Space Grotesk, sans-serif";
 // heights step down with polyphenol content (26/27: 1,094 → 598 → 389) to read
 // as a ranking. Totals come from the certificates collection (labNumbers) when
 // the page has them; the figures below are the 26/27 certificates' own totals,
-// kept as a fallback. Coratina and Picual link to their PDP; Peranzana has no
-// product page yet, so it links to the new-harvest page (as its certificate's
-// product_url does). Video + dark overlay behind.
+// kept as a fallback. Each bottle links to its PDP. Video + dark overlay behind.
 const HERO_BOTTLES = [
   { handle: "coratina", name: "Coratina", city: "Puglia", Flag: IT, polyphenols: 1094, image: coratinaBottle, scale: 1.0 },
   { handle: "peranzana", name: "Peranzana", city: "Puglia", Flag: IT, polyphenols: 598, image: peranzanaBottle, scale: 0.9 },
@@ -68,7 +65,7 @@ function Hero({ hero, locale, labNumbers }: { hero: HubContent["hero"]; locale: 
   const bottles = HERO_BOTTLES.map((b) => ({
     ...b,
     polyphenols: formatMgKg(totals[b.handle] ?? b.polyphenols, locale.lang),
-    href: b.handle === "peranzana" ? nhHrefFor(locale.lang) : `/product/${b.handle}`,
+    href: `/product/${b.handle}`,
   }));
   return (
     <section className="relative flex flex-col overflow-hidden" style={{ backgroundColor: GREEN }}>
