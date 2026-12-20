@@ -128,7 +128,7 @@ export const OilProductWidgets = ({
     let cancelled = false;
     const ctx = shopifyContextForLocale(locale);
     Promise.all([
-      fetchProducts(10, undefined, ctx),
+      fetchProducts(50, undefined, ctx),
       // The 3L box is NOT in the first 10 products (merch crowds the bulk list),
       // so its availability would stay unknown and the card would treat the box
       // as in stock even when it's sold out. Fetch it by EXACT handle — the

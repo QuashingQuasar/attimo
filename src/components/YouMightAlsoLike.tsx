@@ -105,12 +105,14 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_
   const addItem = useCartStore((state) => state.addItem);
   useEffect(() => {
     let cancelled = false;
-    fetchProducts(10, undefined, shopifyContextForLocale(locale))
+    // 50, like the product page: with merch in the catalogue, 10 can miss an oil
+    // (an oil missing from the result would read as in stock).
+    fetchProducts(50, undefined, shopifyContextForLocale(locale))
       .then((fetched) => {
         if (cancelled) return;
         const { stock, byHandle } = indexProducts(fetched);
-        setAvailability(stock);
-        setProductsByHandle(byHandle);
+        setAvailability((prev) => ({ ...prev, ...stock }));
+        setProductsByHandle((prev) => ({ ...prev, ...byHandle }));
       })
       .catch(() => {});
     return () => {
