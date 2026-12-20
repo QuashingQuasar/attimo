@@ -63,6 +63,19 @@ var klaroConfig = {
       acceptSelected: 'Accepter valgte',
       purposes: { analytics: 'Analyse', marketing: 'Markedsføring' },
     },
+    // Klaro 0.7's built-in Czech lacks the notice buttons, so every key is set here.
+    cs: {
+      consentNotice: {
+        description: 'Používáme pár cookies, aby všechno běželo hladce a abychom věděli, co tě baví. Kdykoli si můžeš vybrat, co povolíš.',
+        learnMore: 'Vyberu si',
+      },
+      ok: 'To je v pořádku',
+      decline: 'Odmítám',
+      acceptAll: 'To je v pořádku',
+      declineAll: 'Odmítám',
+      acceptSelected: 'Přijmout vybrané',
+      purposes: { analytics: 'Analytika', marketing: 'Marketing' },
+    },
   },
   services: [
     {

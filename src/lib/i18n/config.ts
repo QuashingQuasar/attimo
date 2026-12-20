@@ -385,7 +385,13 @@ export function formatPrice(
   // Whole amounts never show ".00" (e.g. €57, not €57.00); cents only when
   // the amount actually has them.
   if (decimals > 0 && Number(amount.toFixed(decimals)) % 1 === 0) decimals = 0;
-  const formatted = amount.toFixed(decimals);
+  let formatted = amount.toFixed(decimals);
+  // Polish and Czech: decimal comma and a non-breaking space between
+  // thousands (2 290 Kč, 19,06 Kč), as both languages write prices.
+  if (locale.lang === "pl" || locale.lang === "cs") {
+    const [int, frac] = formatted.split(".");
+    formatted = int.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + (frac ? "," + frac : "");
+  }
   return symbolPosition === "before"
     ? `${symbol}${formatted}`
     : `${formatted} ${symbol}`;
