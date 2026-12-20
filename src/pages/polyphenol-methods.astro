@@ -11,7 +11,7 @@ import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 
 const locale = DEFAULT_LOCALE;
-const certs = await getCertificateMap();
+const certs = await getCertificateMap("25/26");
 const content = fillMethodsContent(METHODS_CONTENT.en, certs);
 const t = getDict(locale);
 const canonical = `https://attimo-oil.com${METHODS_SLUGS.en}`;

@@ -16,7 +16,7 @@ import { guideShipping } from "@/lib/marketGuides/fill";
 const locale = SLUG_TO_LOCALE["fr"];
 const t = getDict(locale);
 const { content, shipping } = MARKET_GUIDES.beFr;
-const { all } = await getIndexEntries();
+const { all } = await getIndexEntries({ latest: true });
 const labNumbers = await getHomeLabNumbers();
 const canonical = `${SITE}${content.slug}`;
 const { fill } = guideShipping(content, locale);

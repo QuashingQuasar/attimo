@@ -16,7 +16,7 @@ import type { HomeLabOil } from "@/lib/certificates/homeNumbers";
 import { INDEX_SLUGS, INDEX_CONTENT } from "@/lib/polyphenolIndexContent";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
 import { certHrefFor } from "@/lib/certificatesContent";
-import { verifiedFor, type IndexEntry } from "@/lib/polyphenolIndex";
+import { verifiedFor, isAttimo, attimoCertId, type IndexEntry } from "@/lib/polyphenolIndex";
 import type { MarketGuideContent, ShipEvidence, CriterionKey } from "@/lib/marketGuides";
 import OilCard from "@astro/components/OilCard.astro";
 
@@ -33,7 +33,7 @@ const notes = INDEX_CONTENT[c.lang]?.entryNotes ?? {};
 const idx = (INDEX_CONTENT[c.lang] ?? INDEX_CONTENT.en).index;
 // Label of the per-card disclosure (plus/minus, notes, sources).
 const DETAILS: Record<string, string> = { en: "Details and sources", nl: "Details en bronnen", fr: "Détails et sources", de: "Details und Quellen", da: "Detaljer og kilder", sv: "Detaljer och källor" };
-const isMine = (e: IndexEntry) => e.attimo_certificate !== null;
+const isMine = isAttimo;
 // Thousands separator: a comma in English, a point elsewhere.
 const SEP = c.lang === "en" ? "," : ".";
 const num = (x: number | null, n = x === null ? null : Math.round(x)) => (n === null ? "" : n >= 1000 ? `${String(n).slice(0, -3)}${SEP}${String(n).slice(-3)}` : String(n));
@@ -46,7 +46,9 @@ const mineEvidence: ShipEvidence = { ships: "yes", basis: regional ? "EU-wide st
 const evidenceFor = (e: IndexEntry): ShipEvidence | undefined => (isMine(e) ? mineEvidence : shipping[e.id]);
 
 // Only oils a buyer here can get.
+// ATTIMO stands in with its lead oil; the other two are named under it.
 const buyable = entries.filter((e) => {
+  if (isMine(e) && e.oil !== "Coratina") return false;
   const ev = evidenceFor(e);
   return !!ev && (ev.ships === "yes" || (ev.route && ["retailer", "distributor", "request"].includes(ev.route)));
 });
@@ -106,7 +108,7 @@ const consOf = (e: IndexEntry) => {
 };
 const sourceOf = (e: IndexEntry) => {
   const ev = evidenceFor(e);
-  if (isMine(e) && e.attimo_certificate) return { href: certHrefFor(c.lang, e.attimo_certificate), label: "ATTIMO", quote: "" };
+  if (isMine(e) && attimoCertId(e)) return { href: certHrefFor(c.lang, attimoCertId(e)!), label: "ATTIMO", quote: "" };
   const href = ev?.source_url || e.source_url;
   return { href, label: new URL(href).hostname.replace(/^www\./, ""), quote: ev?.quote ?? "" };
 };
@@ -257,7 +259,7 @@ const bar = (v: number, dark: boolean) => `display:block; height:6px; border-rad
                   { label: c.glance.labels.price, parts: [{ text: p.main }], sub: p.original || null, extra: valueOf(e) ? { text: c.glance.labels.value.replace("€", valueOf(e)), tip: tips?.value } : null },
                   { label: c.glance.labels.cost, parts: [{ text: shipLine(ev) }, ...(ev.days !== "not stated" ? [{ text: ev.days }] : [])] },
                   { label: c.glance.labels.buy, parts: [{ text: buyLabel(ev) }, ...(src.href ? [{ text: src.label, href: src.href, external: !mine }] : [])] },
-                  { label: idx.harvest, parts: [{ text: e.harvest, strong: true }, e.report.status === "viewable" ? { text: idx.labReport, href: isMine(e) && e.attimo_certificate ? certHrefFor(c.lang, e.attimo_certificate) : e.reportHref, external: !mine } : { text: idx.nonePublished }] },
+                  { label: idx.harvest, parts: [{ text: e.harvest, strong: true }, e.report.status === "viewable" ? { text: idx.labReport, href: isMine(e) && attimoCertId(e) ? certHrefFor(c.lang, attimoCertId(e)!) : e.reportHref, external: !mine } : { text: idx.nonePublished }] },
                 ]}
               >
                 <div class="oil-acc mt-1" style={`font-family:${SG}; border-top:1px solid ${onCream(0.13)};`}>

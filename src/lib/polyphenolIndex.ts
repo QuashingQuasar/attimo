@@ -53,11 +53,14 @@ export const INDEX_UPDATE_NOTE = "Updated regularly as new results and harvests 
 export const num = (x: number, n = Math.round(x)) =>
   n >= 1000 ? `${String(n).slice(0, -3)},${String(n).slice(-3)}` : String(n);
 
-export async function getIndexEntries(): Promise<{ ranked: IndexEntry[]; unranked: IndexEntry[]; all: IndexEntry[] }> {
-  // This is the published-figures view (buying guides, the hub). Entries that
-  // replace an earlier harvest belong to the standard view in
-  // polyphenolStandard.ts and are skipped here.
-  const raw = (await getCollection("polyphenolIndex")).filter(({ data }) => data.supersedes === null);
+export async function getIndexEntries(opts: { latest?: boolean } = {}): Promise<{ ranked: IndexEntry[]; unranked: IndexEntry[]; all: IndexEntry[] }> {
+  // This is the published-figures view (buying guides, the hub). By default an
+  // entry that replaces an earlier harvest is skipped (the standard view in
+  // polyphenolStandard.ts carries it). With latest, each oil shows its newest
+  // harvest instead: an entry another one replaces is skipped.
+  const collection = await getCollection("polyphenolIndex");
+  const replaced = new Set(collection.map(({ data }) => data.supersedes).filter(Boolean));
+  const raw = collection.filter(({ data }) => (opts.latest ? !replaced.has(data.id) : data.supersedes === null));
   const certs = await getCertificates();
 
   const entries: Omit<IndexEntry, "rank">[] = raw.map(({ data }) => {
@@ -91,6 +94,11 @@ export async function getIndexEntries(): Promise<{ ranked: IndexEntry[]; unranke
     .map((e) => ({ ...e, rank: null }));
   return { ranked, unranked, all: [...ranked, ...unranked] };
 }
+
+/** ATTIMO's own oils, whether the entry is read from a certificate record or holds its figures. */
+export const isAttimo = (e: IndexEntry) => e.brand === "ATTIMO";
+/** The certificate record behind an ATTIMO entry: named on the entry, or the record its report links to. */
+export const attimoCertId = (e: IndexEntry) => e.attimo_certificate ?? (isAttimo(e) ? (e.report.url.match(/^\/certificates\/([^/]+)$/)?.[1] ?? null) : null);
 
 export function toExport(e: IndexEntry) {
   return {
