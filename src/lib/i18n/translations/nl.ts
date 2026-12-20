@@ -287,9 +287,9 @@ export const nl: Dict = {
       blueprintDesc:
         "Bryan Johnson geeft miljoenen uit aan het optimaliseren van zijn gezondheid voor een lang leven. Zijn Blueprint-olijfolie, met 400 mg/kg polyfenolen, is een van de bekendste polyfenolrijke oliën op de markt.", // REVIEW
       attimoTitle: "ATTIMO olijfolie",
-      attimoSub: "400–900 mg/kg polyfenolen",
+      attimoSub: "400–1.000+ mg/kg polyfenolen",
       attimoDesc:
-        "Onze olijfoliën bevatten tussen 400 en 900 mg/kg polyfenolen, afhankelijk van de variëteit.", // REVIEW
+        "Onze olijfoliën bevatten 400 tot ruim 1.000 mg/kg polyfenolen, afhankelijk van de variëteit.", // REVIEW
     },
     cards: [
       {

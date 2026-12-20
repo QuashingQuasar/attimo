@@ -17,9 +17,11 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { EH_CONTENT, type EHContent } from "@/lib/earlyHarvestHubContent";
 import { HUB_SLUGS } from "@/lib/highPolyphenolHubContent";
-import coratinaBottle from "@/assets/bottle-coratina-transparent.webp?url";
-import picualBottle from "@/assets/bottle-picual-transparent.webp?url";
-import nocellaraBottle from "@/assets/bottle-nocellara-transparent.webp?url";
+import { certHrefFor } from "@/lib/certificatesContent";
+import { nhHrefFor } from "@/lib/newHarvestContent";
+import coratinaBottle from "@/assets/bottle-2627-coratina.webp?url";
+import picualBottle from "@/assets/bottle-2627-picual.webp?url";
+import peranzanaBottle from "@/assets/bottle-2627-peranzana.webp?url";
 import { IT, ES } from "country-flag-icons/react/3x2";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 60_000, refetchOnWindowFocus: false } } });
@@ -43,14 +45,16 @@ const UDC = "UDC Working Man Sans, sans-serif";
 const SG = "Space Grotesk, sans-serif";
 
 // ── 1. HERO — the three transparent bottles as a lineup (angle is the harvest,
-// not a number). Flavour labels come from localised content.
+// not a number). Flavour labels come from localised content. The 26/27
+// lineup; Peranzana has no product page yet, so it links to the new-harvest
+// page (as its certificate's product_url does).
 const HERO_BOTTLES = [
   { handle: "coratina" as const, name: "Coratina", city: "Puglia", Flag: IT, image: coratinaBottle, scale: 1.0 },
+  { handle: "peranzana" as const, name: "Peranzana", city: "Puglia", Flag: IT, image: peranzanaBottle, scale: 0.97 },
   { handle: "picual" as const, name: "Picual", city: "Jaén", Flag: ES, image: picualBottle, scale: 0.97 },
-  { handle: "nocellara" as const, name: "Nocellara", city: "Sicily", Flag: IT, image: nocellaraBottle, scale: 0.97 },
 ];
 
-function Hero({ hero, flavours }: { hero: EHContent["hero"]; flavours: EHContent["bottleFlavours"] }) {
+function Hero({ hero, flavours, locale }: { hero: EHContent["hero"]; flavours: EHContent["bottleFlavours"]; locale: Locale }) {
   return (
     <section className="relative flex flex-col overflow-hidden" style={{ backgroundColor: GREEN }}>
       <AutoplayVideo
@@ -88,7 +92,7 @@ function Hero({ hero, flavours }: { hero: EHContent["hero"]; flavours: EHContent
             {HERO_BOTTLES.map((b) => (
               <a
                 key={b.handle}
-                href={`/product/${b.handle}`}
+                href={b.handle === "peranzana" ? nhHrefFor(locale.lang) : `/product/${b.handle}`}
                 className="group flex flex-col items-center justify-end text-center"
                 aria-label={`${b.name} — ${flavours[b.handle]}`}
               >
@@ -175,7 +179,7 @@ function RipenessSpectrum({ c }: { c: EHContent["ripeness"] }) {
 // ── 5. WHAT EARLY HARVEST TASTES LIKE — gentle→bold intensity track. pos values
 // are the centres of the three equal-width label columns (1/6, 1/2, 5/6).
 const TASTE_OILS = [
-  { handle: "nocellara" as const, name: "Nocellara", pos: 16.667 },
+  { handle: "peranzana" as const, name: "Peranzana", pos: 16.667 },
   { handle: "picual" as const, name: "Picual", pos: 50 },
   { handle: "coratina" as const, name: "Coratina", pos: 83.333 },
 ];
@@ -338,14 +342,15 @@ function HealthTieIn({ c, hubHref }: { c: EHContent["healthTieIn"]; hubHref: str
   );
 }
 
-// ── 8. PROOF — the freshness reports.
+// ── 8. PROOF — the freshness reports: the 26/27 certificate pages (each
+// carries the full lab report).
 const LAB_REPORTS = [
-  { variety: "Coratina", href: "/lab/Coratina2025.pdf" },
-  { variety: "Picual", href: "/lab/Picual2025.pdf" },
-  { variety: "Nocellara", href: "/lab/Nocellara2025.pdf" },
+  { variety: "Coratina", id: "coratina-2627-hplc-2026-11" },
+  { variety: "Peranzana", id: "peranzana-2627-hplc-2026-12" },
+  { variety: "Picual", id: "picual-2627-hplc-2026-12" },
 ];
 
-function FreshnessProof({ c }: { c: EHContent["proof"] }) {
+function FreshnessProof({ c, locale }: { c: EHContent["proof"]; locale: Locale }) {
   return (
     <section className="pt-14 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24" style={{ backgroundColor: "var(--page)" }}>
       <div className="container mx-auto px-6">
@@ -360,7 +365,7 @@ function FreshnessProof({ c }: { c: EHContent["proof"] }) {
             {LAB_REPORTS.map((r) => (
               <a
                 key={r.variety}
-                href={r.href}
+                href={certHrefFor(locale.lang, r.id)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg font-semibold transition-transform duration-300 hover:scale-105"
@@ -396,7 +401,7 @@ function EarlyHarvestInner({ initialPosts, locale }: { initialPosts?: InitialPos
         ]}
       />
 
-      <Hero hero={content.hero} flavours={content.bottleFlavours} />
+      <Hero hero={content.hero} flavours={content.bottleFlavours} locale={locale} />
 
       <OilProductWidgets
         locale={locale}
@@ -431,7 +436,7 @@ function EarlyHarvestInner({ initialPosts, locale }: { initialPosts?: InitialPos
 
       <FreshnessSection c={content.freshness} />
 
-      <FreshnessProof c={content.proof} />
+      <FreshnessProof c={content.proof} locale={locale} />
 
       <HealthTieIn c={content.healthTieIn} hubHref={hubHref} />
 

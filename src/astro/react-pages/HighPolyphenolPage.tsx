@@ -20,9 +20,11 @@ import { HUB_CONTENT, type HubContent } from "@/lib/highPolyphenolHubContent";
 import type { HubIndexData } from "@/lib/polyphenolIndexHub";
 import type { HomeLabOil } from "@/lib/certificates/homeNumbers";
 import { marketGuidesFor } from "@/lib/marketGuides";
-import coratinaBottle from "@/assets/bottle-coratina-transparent.webp?url";
-import picualBottle from "@/assets/bottle-picual-transparent.webp?url";
-import nocellaraBottle from "@/assets/bottle-nocellara-transparent.webp?url";
+import { certHrefFor } from "@/lib/certificatesContent";
+import { nhHrefFor } from "@/lib/newHarvestContent";
+import coratinaBottle from "@/assets/bottle-2627-coratina.webp?url";
+import picualBottle from "@/assets/bottle-2627-picual.webp?url";
+import peranzanaBottle from "@/assets/bottle-2627-peranzana.webp?url";
 import { IT, ES } from "country-flag-icons/react/3x2";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 60_000, refetchOnWindowFocus: false } } });
@@ -46,15 +48,28 @@ const SG = "Space Grotesk, sans-serif";
 
 // ── 1. HERO — headline + the three transparent bottles as a ranked lineup, so
 // the product is in view immediately (no separate hero/product split). Bottle
-// heights step down with polyphenol content (847 → 675 → 400) to read as a
-// ranking; each links straight to its PDP. Video + dark overlay behind.
+// heights step down with polyphenol content (26/27: 1,094 → 598 → 389) to read
+// as a ranking. Totals come from the certificates collection (labNumbers) when
+// the page has them; the figures below are the 26/27 certificates' own totals,
+// kept as a fallback. Coratina and Picual link to their PDP; Peranzana has no
+// product page yet, so it links to the new-harvest page (as its certificate's
+// product_url does). Video + dark overlay behind.
 const HERO_BOTTLES = [
-  { handle: "coratina", name: "Coratina", city: "Puglia", Flag: IT, polyphenols: 847, image: coratinaBottle, scale: 1.0 },
-  { handle: "picual", name: "Picual", city: "Jaén", Flag: ES, polyphenols: 675, image: picualBottle, scale: 0.9 },
-  { handle: "nocellara", name: "Nocellara", city: "Sicily", Flag: IT, polyphenols: 400, image: nocellaraBottle, scale: 0.82 },
-];
+  { handle: "coratina", name: "Coratina", city: "Puglia", Flag: IT, polyphenols: 1094, image: coratinaBottle, scale: 1.0 },
+  { handle: "peranzana", name: "Peranzana", city: "Puglia", Flag: IT, polyphenols: 598, image: peranzanaBottle, scale: 0.9 },
+  { handle: "picual", name: "Picual", city: "Jaén", Flag: ES, polyphenols: 389, image: picualBottle, scale: 0.82 },
+] as const;
 
-function Hero({ hero }: { hero: HubContent["hero"] }) {
+// Thousands separator: comma in English, point in the other locales.
+const formatMgKg = (n: number, lang: string) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : ".");
+
+function Hero({ hero, locale, labNumbers }: { hero: HubContent["hero"]; locale: Locale; labNumbers?: HomeLabOil[] }) {
+  const totals = Object.fromEntries((labNumbers ?? []).filter((o) => o.total !== null).map((o) => [o.key, o.total as number]));
+  const bottles = HERO_BOTTLES.map((b) => ({
+    ...b,
+    polyphenols: formatMgKg(totals[b.handle] ?? b.polyphenols, locale.lang),
+    href: b.handle === "peranzana" ? nhHrefFor(locale.lang) : `/product/${b.handle}`,
+  }));
   return (
     <section className="relative flex flex-col overflow-hidden" style={{ backgroundColor: GREEN }}>
       <AutoplayVideo
@@ -94,10 +109,10 @@ function Hero({ hero }: { hero: HubContent["hero"] }) {
         {/* Ranked bottle lineup */}
         <div className="mt-14 md:mt-20">
           <div className="w-full max-w-3xl mx-auto grid grid-cols-3 gap-2 sm:gap-6 md:gap-10 items-end">
-            {HERO_BOTTLES.map((b) => (
+            {bottles.map((b) => (
               <a
                 key={b.handle}
-                href={`/product/${b.handle}`}
+                href={b.href}
                 className="group flex flex-col items-center justify-end text-center"
                 aria-label={`${b.name} — ${b.polyphenols} mg/kg`}
               >
@@ -224,14 +239,19 @@ function ScienceSection({ c }: { c: HubContent["science"] }) {
   );
 }
 
-// ── 6b. LAB RECEIPTS — literal proof: the three full third-party reports.
+// ── 6b. LAB RECEIPTS — literal proof: the three 26/27 certificate pages (each
+// carries the full third-party report). Ids follow the certificates collection
+// via labNumbers; the list below is the 26/27 fallback.
 const LAB_REPORTS = [
-  { variety: "Coratina", href: "/lab/Coratina2025.pdf" },
-  { variety: "Picual", href: "/lab/Picual2025.pdf" },
-  { variety: "Nocellara", href: "/lab/Nocellara2025.pdf" },
+  { variety: "Coratina", id: "coratina-2627-hplc-2026-11" },
+  { variety: "Peranzana", id: "peranzana-2627-hplc-2026-12" },
+  { variety: "Picual", id: "picual-2627-hplc-2026-12" },
 ];
 
-function LabReceipts({ c }: { c: HubContent["labReceipts"] }) {
+function LabReceipts({ c, locale, labNumbers }: { c: HubContent["labReceipts"]; locale: Locale; labNumbers?: HomeLabOil[] }) {
+  const reports = labNumbers?.length
+    ? labNumbers.map((o) => ({ variety: o.name, href: certHrefFor(locale.lang, o.certificateHref.split("/").pop() ?? "") }))
+    : LAB_REPORTS.map((r) => ({ variety: r.variety, href: certHrefFor(locale.lang, r.id) }));
   return (
     <section className="py-14 md:py-20" style={{ backgroundColor: ACCENT }}>
       <div className="container mx-auto px-6">
@@ -243,7 +263,7 @@ function LabReceipts({ c }: { c: HubContent["labReceipts"] }) {
             {c.intro}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            {LAB_REPORTS.map((r) => (
+            {reports.map((r) => (
               <a
                 key={r.variety}
                 href={r.href}
@@ -361,7 +381,7 @@ function HighPolyphenolInner({ initialPosts, locale, indexData, labNumbers }: { 
       />
 
       {/* 1 — HERO */}
-      <Hero hero={content.hero} />
+      <Hero hero={content.hero} locale={locale} labNumbers={labNumbers} />
 
       {/* 2 — THE RANGE, RANKED BY POLYPHENOLS */}
       <OilProductWidgets
@@ -402,7 +422,7 @@ function HighPolyphenolInner({ initialPosts, locale, indexData, labNumbers }: { 
       {/* 6 — LAB-TESTED PROOF: comparison table + the actual reports */}
       <div id="lab">
         <OilComparison locale={locale} />
-        <LabReceipts c={content.labReceipts} />
+        <LabReceipts c={content.labReceipts} locale={locale} labNumbers={labNumbers} />
       </div>
 
       {/* 6b — THE POLYPHENOL INDEX: every brand that publishes, and where we sit */}

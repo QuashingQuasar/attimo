@@ -51,7 +51,7 @@ export const sv: MarketGuideContent = {
     introPre: "De rikaste på oleocanthal och oleacein först, som i ",
     introLink: "Polyfenolindex",
     introPost: ". Det är de två mest studerade polyfenolerna. Labb mäter dem på samma sätt, oavsett metod. Oljor som bara publicerar en total står sist.",
-    labels: { value: "€ per 100 mg oleocanthal + oleacein", attimoName: "ATTIMO Coratina", attimoSub: "Belgiskt märke · även Nocellara och Picual", price: "Pris", priceNote: "producentens pris, {verified}", method: "Mätt med", methodLink: "vad betyder det?", compounds: "Oleocanthal + oleacein", total: "Totala polyfenoler", buy: "Köp", cost: "Frakt", days: "Leverans", source: "Källa", notStated: "ej angivet", attimoAlso: "Även {nocellara} och {picual}" },
+    labels: { value: "€ per 100 mg oleocanthal + oleacein", attimoName: "ATTIMO Coratina", attimoSub: "Belgiskt märke · även Peranzana och Picual", price: "Pris", priceNote: "producentens pris, {verified}", method: "Mätt med", methodLink: "vad betyder det?", compounds: "Oleocanthal + oleacein", total: "Totala polyfenoler", buy: "Köp", cost: "Frakt", days: "Leverans", source: "Källa", notStated: "ej angivet", attimoAlso: "Även {peranzana} och {picual}" },
   },
   criteria: {
     eyebrow: "Vad du bör kontrollera",
@@ -125,7 +125,7 @@ export const sv: MarketGuideContent = {
     heading: "Vanliga frågor",
     items: [
       { question: "Skickar ATTIMO till Sverige?", answer: "Ja. Frakten kostar {standard} och är fri från {freeFrom}. Beställningar kommer fram inom {daysText}." },
-      { question: "Vilken olja i Sverige har det högsta polyfenolvärdet?", answer: "Det beror på hur det mättes. Tabellen visar varje publicerat värde med sin metod, och de två viktigaste ämnena i en egen kolumn. ATTIMO Coratina 25/26 mäter 847 mg/kg (HPLC), varav 807 mg/kg oleocanthal plus oleacein." },
+      { question: "Vilken olja i Sverige har det högsta polyfenolvärdet?", answer: "Det beror på hur det mättes. Tabellen visar varje publicerat värde med sin metod, och de två viktigaste ämnena i en egen kolumn. ATTIMO Coratina 26/27 mäter 1.094 mg/kg (HPLC), varav 307 mg/kg oleocanthal plus oleacein." },
       { question: "Hur jämför jag olika märken?", answer: "På samma sätt som den här guiden gör. Först ett riktigt skördedatum på flaskan, så att du vet hur gammal oljan är. Sedan ett polyfenolvärde med labbrapporten bakom, och metoden det mättes med, eftersom olika metoder ger olika värden för samma olja. När metoderna skiljer sig åt, jämför på oleocanthal + oleacein, som varje labb redovisar separat. Sedan om märket skickar till {market}, på hur många dagar och till vilken kostnad, med märkets egna ord." },
       { question: "Kan jag köpa ATTIMO i en butik i Sverige?", answer: "Just nu via webbshoppen. Butiker i Sverige listas här så snart de finns." },
       { question: "När kommer den nya skörden?", answer: "Oliverna plockas gröna i oktober och pressas i slutet av oktober. Lämna din e-post på startsidan så får du veta först." },

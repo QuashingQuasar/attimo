@@ -11,7 +11,7 @@ import { EARLY_HARVEST_FAQS } from "./earlyHarvestContent";
 export interface EHContent {
   meta: { title: string; description: string };
   hero: { eyebrow: string; h1: string; subPre: string; subAccent: string; subPost: string; cta: string };
-  bottleFlavours: { coratina: string; picual: string; nocellara: string };
+  bottleFlavours: { coratina: string; picual: string; peranzana: string };
   range: { heading: string; subtitle: string; quizPrompt: string };
   ripeness: {
     eyebrow: string; heading: string; intro: string;
@@ -30,7 +30,7 @@ export interface EHContent {
     eyebrow: string; heading: string;
     introPre: string; introEm: string; introPost: string;
     gentle: string; bold: string;
-    notes: { coratina: string; picual: string; nocellara: string };
+    notes: { coratina: string; picual: string; peranzana: string };
   };
   harvest: { heading: string; intro: string };
   evidence: {
@@ -71,7 +71,7 @@ const en: EHContent = {
     subPost: ", pressed within hours — the freshest, most intense, most alive olive oil there is. Single-variety, this year's harvest.",
     cta: "Shop this year's harvest →",
   },
-  bottleFlavours: { coratina: "Bold & punchy", picual: "Green & grassy", nocellara: "Gentle & fruity" },
+  bottleFlavours: { coratina: "Bold & punchy", picual: "Green & grassy", peranzana: "Gentle & fruity" },
   range: {
     heading: "This year's harvest",
     subtitle:
@@ -116,7 +116,7 @@ const en: EHContent = {
     introPost: ". Our three vary in intensity, but all share that living, green freshness.",
     gentle: "GENTLE",
     bold: "BOLD",
-    notes: { coratina: "Bold & punchy", picual: "Green & grassy", nocellara: "Gentle & fruity" },
+    notes: { coratina: "Bold & punchy", picual: "Green & grassy", peranzana: "Gentle & fruity" },
   },
   harvest: {
     heading: "How we harvest",
@@ -188,7 +188,7 @@ const de: EHContent = {
     subPost: ", binnen Stunden gepresst — das frischste, intensivste, lebendigste Olivenöl, das es gibt. Sortenrein, aus diesjähriger Ernte.",
     cta: "Die neue Ernte kaufen →",
   },
-  bottleFlavours: { coratina: "Kräftig & Intensiv", picual: "Grün & Grasig", nocellara: "Mild & Fruchtig" },
+  bottleFlavours: { coratina: "Kräftig & Intensiv", picual: "Grün & Grasig", peranzana: "Mild & Fruchtig" },
   range: {
     heading: "Die neue Ernte",
     subtitle:
@@ -233,7 +233,7 @@ const de: EHContent = {
     introPost: " nennen. Unsere drei variieren in der Intensität, teilen aber alle diese lebendige, grüne Frische.",
     gentle: "MILD",
     bold: "KRÄFTIG",
-    notes: { coratina: "Kräftig & Intensiv", picual: "Grün & Grasig", nocellara: "Mild & Fruchtig" },
+    notes: { coratina: "Kräftig & Intensiv", picual: "Grün & Grasig", peranzana: "Mild & Fruchtig" },
   },
   harvest: {
     heading: "Wie wir ernten",
@@ -313,7 +313,7 @@ const fr: EHContent = {
     subPost: ", pressées en quelques heures — l'huile d'olive la plus fraîche, la plus intense et la plus vivante qui soit. Monovariétale, récolte de l'année.",
     cta: "Découvrir la récolte de l'année →",
   },
-  bottleFlavours: { coratina: "Corsé et Intense", picual: "Vert et Herbacé", nocellara: "Doux et Fruité" },
+  bottleFlavours: { coratina: "Corsé et Intense", picual: "Vert et Herbacé", peranzana: "Doux et Fruité" },
   range: {
     heading: "La récolte de l'année",
     subtitle:
@@ -358,7 +358,7 @@ const fr: EHContent = {
     introPost: ". Nos trois huiles varient en intensité, mais partagent toutes cette fraîcheur verte et vivante.",
     gentle: "DOUCE",
     bold: "CORSÉE",
-    notes: { coratina: "Corsé et Intense", picual: "Vert et Herbacé", nocellara: "Doux et Fruité" },
+    notes: { coratina: "Corsé et Intense", picual: "Vert et Herbacé", peranzana: "Doux et Fruité" },
   },
   harvest: {
     heading: "Comment nous récoltons",
@@ -438,7 +438,7 @@ const sv: EHContent = {
     subPost: ", pressade inom timmar — den färskaste, mest intensiva, mest levande olivolja som finns. Sortren, årets skörd.",
     cta: "Handla årets skörd →",
   },
-  bottleFlavours: { coratina: "Kraftig & Intensiv", picual: "Grön & Gräsig", nocellara: "Mjuk & Fruktig" },
+  bottleFlavours: { coratina: "Kraftig & Intensiv", picual: "Grön & Gräsig", peranzana: "Mjuk & Fruktig" },
   range: {
     heading: "Årets skörd",
     subtitle:
@@ -483,7 +483,7 @@ const sv: EHContent = {
     introPost: ". Våra tre varierar i intensitet, men delar alla den levande, gröna friskheten.",
     gentle: "MJUK",
     bold: "KRAFTIG",
-    notes: { coratina: "Kraftig & Intensiv", picual: "Grön & Gräsig", nocellara: "Mjuk & Fruktig" },
+    notes: { coratina: "Kraftig & Intensiv", picual: "Grön & Gräsig", peranzana: "Mjuk & Fruktig" },
   },
   harvest: {
     heading: "Så skördar vi",
@@ -563,7 +563,7 @@ const da: EHContent = {
     subPost: ", presset inden for få timer — den friskeste, mest intense og mest levende olivenolie, der findes. Enkeltsorts, dette års høst.",
     cta: "Køb dette års høst →",
   },
-  bottleFlavours: { coratina: "Kraftig & Intens", picual: "Grøn & Græsagtig", nocellara: "Mild & Frugtig" },
+  bottleFlavours: { coratina: "Kraftig & Intens", picual: "Grøn & Græsagtig", peranzana: "Mild & Frugtig" },
   range: {
     heading: "Dette års høst",
     subtitle:
@@ -608,7 +608,7 @@ const da: EHContent = {
     introPost: ". Vores tre varierer i intensitet, men deler alle den levende, grønne friskhed.",
     gentle: "MILD",
     bold: "KRAFTIG",
-    notes: { coratina: "Kraftig & Intens", picual: "Grøn & Græsagtig", nocellara: "Mild & Frugtig" },
+    notes: { coratina: "Kraftig & Intens", picual: "Grøn & Græsagtig", peranzana: "Mild & Frugtig" },
   },
   harvest: {
     heading: "Sådan høster vi",
@@ -688,7 +688,7 @@ const nl: EHContent = {
     subPost: ", binnen enkele uren geperst — de verste, meest intense en meest levende olijfolie die er is. Eén variëteit, de oogst van dit jaar.",
     cta: "Koop de oogst van dit jaar →",
   },
-  bottleFlavours: { coratina: "Krachtig & Uitgesproken", picual: "Groen & Grasachtig", nocellara: "Zacht & Fruitig" },
+  bottleFlavours: { coratina: "Krachtig & Uitgesproken", picual: "Groen & Grasachtig", peranzana: "Zacht & Fruitig" },
   range: {
     heading: "De oogst van dit jaar",
     subtitle:
@@ -733,7 +733,7 @@ const nl: EHContent = {
     introPost: " noemen. Onze drie verschillen in intensiteit, maar delen allemaal die levende, groene frisheid.",
     gentle: "ZACHT",
     bold: "KRACHTIG",
-    notes: { coratina: "Krachtig & Uitgesproken", picual: "Groen & Grasachtig", nocellara: "Zacht & Fruitig" },
+    notes: { coratina: "Krachtig & Uitgesproken", picual: "Groen & Grasachtig", peranzana: "Zacht & Fruitig" },
   },
   harvest: {
     heading: "Hoe wij oogsten",
