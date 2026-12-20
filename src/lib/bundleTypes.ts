@@ -14,7 +14,7 @@ export interface BundleOil {
   accent: string;
 }
 
-export type Lang = "en" | "da" | "de" | "fr" | "nl" | "sv" | "pl";
+export type Lang = "en" | "da" | "de" | "fr" | "nl" | "sv" | "pl" | "cs";
 
 // The bundle-specific framing copy (the only genuinely-new translation — the
 // rest of the page reuses getProductContent + the `bundle` dict namespace).

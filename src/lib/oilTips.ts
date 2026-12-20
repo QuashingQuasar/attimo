@@ -174,6 +174,28 @@ export const OIL_TIPS: Record<string, OilTips> = {
       "not stated": "Producent nie podaje, jak zmierzono tę wartość.",
     },
   },
+  cs: {
+    label: "Co je {x}?",
+    total:
+      "Všechny polyfenoly, které laboratoř napočítala, v miligramech na kilogram oleje. Každá metoda měření počítá jinou sadu látek, takže součet můžeš porovnávat jen se součty změřenými stejnou metodou.",
+    compounds:
+      "Oleokantal a oleacein dohromady: dva nejlépe prozkoumané polyfenoly v olivovém oleji. Oleokantal způsobuje pepřové škrábání v krku. Metody, které měří samotnou molekulu (metoda IOC 2, NMR, hmotnostní spektrometrie), naměří u obou látek hodnoty, které se liší nejvýš asi o 15 %. Starší rozbory HPLC mohou ukazovat nižší hodnoty.",
+    value:
+      "Cena lahve vydělená počtem miligramů oleokantalu a oleaceinu v ní. Čím nižší číslo, tím víc těchto dvou látek za své peníze dostaneš.",
+    score:
+      "Z 10 bodů, podle čtyř kontrol toho, co výrobce zveřejňuje: {breakdown}.",
+    scoreLine: "{name} {got} z {max}",
+    scoreHead: "Z 10 bodů, podle čtyř kontrol toho, co výrobce zveřejňuje: laboratorní rozbor 3 body, doručení 3, metoda měření 2, datum sklizně a odrůda 2. Najeď myší na skóre oleje a uvidíš jeho body.",
+    checks: { report: "Laboratorní rozbor", delivery: "Doručení", method: "Metoda měření", origin: "Datum sklizně a odrůda" },
+    method: {
+      HPLC: "HPLC rozdělí olej na složky a měří každou látku zvlášť. U stejného oleje dává nižší součty než NMR.",
+      COI: "Metoda Mezinárodní olivářské rady, forma HPLC, kterou používají akreditované potravinářské laboratoře. Už svým nastavením dává nízké součty.",
+      NMR: "NMR spočítá najednou dlouhý seznam fenolických látek, včetně těch těžkých. U stejného oleje dává vyšší součty než HPLC.",
+      "LC-MS/MS": "Hmotnostní spektrometrie: identifikuje a měří každou látku zvlášť, podobně jako HPLC.",
+      "Folin-Ciocalteu": "Barevný test, který odhaduje všechny fenolické látky dohromady. Neurčuje žádnou jednotlivou látku, takže neudává hodnotu oleokantalu ani oleaceinu.",
+      "not stated": "Výrobce neuvádí, jak hodnotu změřil.",
+    },
+  },
 };
 
 export const tipsFor = (lang: string): OilTips | null => OIL_TIPS[lang] ?? null;

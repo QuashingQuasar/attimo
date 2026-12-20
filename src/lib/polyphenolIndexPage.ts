@@ -10,7 +10,7 @@ import { SCORE_WEIGHTS } from "./polyphenolScore";
 export const INDEX_COVER = "https://cdn.sanity.io/images/25tuybj3/production/3c74c939657a3112cfc7f7c35cc6d7bde550603f-1448x1086.jpg";
 
 // An unstated harvest year, in the page language.
-const NOT_STATED: Record<string, string> = { en: "not stated", de: "nicht angegeben", fr: "non indiquée", sv: "ej angiven", da: "ikke oplyst", nl: "niet vermeld", pl: "nie podano" };
+const NOT_STATED: Record<string, string> = { en: "not stated", de: "nicht angegeben", fr: "non indiquée", sv: "ej angiven", da: "ikke oplyst", nl: "niet vermeld", pl: "nie podano", cs: "neuvedeno" };
 
 export async function buildIndexPage(lang: keyof typeof INDEX_SLUGS) {
   const content: IndexContent = INDEX_CONTENT[lang];

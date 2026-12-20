@@ -10,7 +10,7 @@ import { MIN_READ_MINUTES, MIN_SECTIONS, POST_NAV_LABELS } from "@/lib/postNav";
 interface Props {
   body: any[];
   slug: string;
-  lang: "en" | "de" | "fr" | "nl" | "da" | "sv" | "pl";
+  lang: "en" | "de" | "fr" | "nl" | "da" | "sv" | "pl" | "cs";
 }
 
 const { body, slug, lang } = Astro.props;
@@ -21,6 +21,7 @@ const UI = {
   fr: { aria: "Sections de cet article", contents: "Sommaire" },
   nl: { aria: "Onderdelen van dit artikel", contents: "Inhoud" },
   pl: { aria: "Części tego artykułu", contents: "Spis treści" },
+  cs: { aria: "Části tohoto článku", contents: "Obsah" },
   da: { aria: "Afsnit i denne artikel", contents: "Indhold" },
   sv: { aria: "Avsnitt i den här artikeln", contents: "Innehåll" },
 }[lang];

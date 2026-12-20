@@ -58,7 +58,7 @@ const HERO_BOTTLES = [
 ] as const;
 
 // Thousands separator: comma in English, point in the other locales.
-const formatMgKg = (n: number, lang: string) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : lang === "pl" ? "\u00a0" : ".");
+const formatMgKg = (n: number, lang: string) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : (lang === "pl" || lang === "cs") ? "\u00a0" : ".");
 
 function Hero({ hero, locale, labNumbers }: { hero: HubContent["hero"]; locale: Locale; labNumbers?: HomeLabOil[] }) {
   const totals = Object.fromEntries((labNumbers ?? []).filter((o) => o.total !== null).map((o) => [o.key, o.total as number]));

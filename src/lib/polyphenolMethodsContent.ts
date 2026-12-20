@@ -1884,6 +1884,258 @@ const pl: MethodsContent = {
   },
 };
 
+const cs: MethodsContent = {
+  lang: "cs",
+  meta: {
+    title: "Jak porovnat obsah polyfenolů v olivovém oleji | HPLC, NMR a Folin | ATTIMO",
+    description:
+      "Součty polyfenolů z HPLC, NMR a Folin-Ciocalteu se mezi sebou porovnat nedají. Oleokantal plus oleacein ano. Jak jednotlivé testy počítají, jak číst jakýkoli certifikát a kompletní hodnoty našich olejů.",
+    headline:
+      "Jak porovnat obsah polyfenolů v olivovém oleji napříč HPLC, NMR a Folin-Ciocalteu",
+    imageCaption:
+      "Jeden olivový olej Coratina, dvě metody: {{coratina.total}} mg/kg metodou HPLC a 1 215 mg/kg metodou NMR.",
+  },
+  heroAlt: "Olivový háj za svítání v teplé ranní mlze",
+  hero: {
+    eyebrow: "Jak fungují metody měření polyfenolů",
+    h1: "Tentýž olivový olej může mít {{coratina.total}} nebo 1 215 polyfenolů, podle toho, jak se měří",
+    lead: "Různé metody dávají pro úplně stejný vzorek oleje různé součty polyfenolů.",
+    hplcSub: "Metoda, kterou zveřejňujeme",
+    nmrSub: "Metoda, kterou zveřejňuje většina konkurence",
+    totalLabel: "Celkové polyfenoly",
+  },
+  strip: { testedBy: "Laboratoř", accreditation: "Akreditace", method: "Metoda" },
+  tests: {
+    eyebrow: "Jak se polyfenoly měří",
+    h2: "HPLC vs. NMR vs. Folin-Ciocalteu",
+    lead: "Olivový olej obsahuje desítky různých polyfenolů. Každý z těchto tří testů z nich počítá jiný výběr, v jiných jednotkách.",
+    cards: [
+      {
+        name: "HPLC",
+        verdict: "Měří každý bioaktivní polyfenol zvlášť",
+        reading: "Měří nejníž",
+        how: "Protlačí olej trubicí naplněnou tak hustě, že z ní polyfenoly vycházejí jeden po druhém. Každý se změří na výstupu.",
+        reports: "Každou látku zvlášť plus součet",
+        blind: "Součet uvádí v ekvivalentech tyrosolu, které podle IOC mohou vycházet nízko",
+        ioc: "Oficiální metoda IOC: Doc. No 29",
+      },
+      {
+        name: "NMR",
+        verdict: "Měří polyfenoly souhrnně, jako jeden součet",
+        reading: "Měří výš",
+        how: "Vloží vzorek do silného magnetu, přečte vzor, který se vrátí, a z něj odvodí, jaké struktury v něm musí být.",
+        reports: "Vybrané látky plus součet sestavený z jiné sady",
+        blind: "Její součty se nesestavují jako součty HPLC, takže u stejného oleje vycházejí výš",
+        ioc: "Běžně používaná, bez metody IOC",
+      },
+      {
+        name: "Folin-Ciocalteu",
+        verdict: "Odhaduje jeden součet z barevné reakce",
+        reading: "Měří nejvýš",
+        how: "Přidá činidlo, které polyfenoly zbarví do modra. Čím tmavší modrá, tím vyšší číslo. Olej se přitom na nic nerozděluje.",
+        reports: "Jedno číslo, žádné pojmenované látky",
+        blind: "Cokoli v oleji, co redukuje činidlo, se započítá jako polyfenoly",
+        ioc: "Běžně používaná, bez metody IOC",
+      },
+    ],
+    rows: {
+      how: "Jak funguje",
+      reports: "Co uvádí",
+      blind: "Slabé místo",
+      ioc: "Oficiální status",
+    },
+    iocLabel: "Co je IOC?",
+    iocBody:
+      "Mezinárodní olivová rada (International Olive Council, IOC) je orgán pod záštitou OSN, který stanovuje pravidla pro olivový olej: třídy kvality, standardy senzorického hodnocení a laboratorní metody. Zveřejnila oficiální postup pro měření polyfenolů. Ze tří testů se jím řídí jen HPLC.",
+  },
+  caseStudy: {
+    eyebrow: "Případová studie: Coratina, sklizeň 25/26",
+    h2: "Dvě Coratiny: olej s méně fenoly vychází výš kvůli metodě NMR",
+    lead: "HPLC měří každý bioaktivní polyfenol zvlášť. NMR je čte souhrnně. Už jen tento rozdíl dá slabšímu oleji vyšší číslo na etiketě, přestože obsahuje méně dvou fenolů, za kterými stojí nejsilnější důkazy: oleokantalu a oleaceinu.",
+    mineName: "ATTIMO Coratina 25/26",
+    rivalName: "Coratina konkurence",
+    mineMethod: "IOC Doc. No 29",
+    rivalMethod: "Bez metody IOC",
+    totalLabel: "Celkové polyfenoly, podle zveřejněných údajů",
+    notComparable: "Mezi metodami nesrovnatelné",
+    oleocanthal: "Oleokantal",
+    oleacein: "Oleacein",
+    comparable: "Srovnatelná hodnota",
+  },
+  compounds: {
+    eyebrow: "Číslo k porovnání",
+    h2Lead: "Oleokantal a oleacein",
+    h2Rest: "hlavní čísla k porovnání napříč testy",
+    lead: "Polyfenoly jsou široká rodina a za většinou jejich druhů nestojí silné důkazy. Za oleokantalem a oleaceinem ano. Obojí jsou jednotlivé molekuly. Metody, které váží samotnou molekulu (IOC Method 2, NMR, hmotnostní spektrometrie), je měří s rozdílem zhruba do 15 %, takže jejich součet se dá mezi těmito metodami porovnat. Starší rozbory HPLC je vyjadřují jako tyrosol a vycházejí níž.",
+    oleocanthalBody:
+      "Pepřové škrábnutí vzadu v krku u čerstvého oleje. Blokuje enzymy COX-1 a COX-2 stejným způsobem jako ibuprofen, zhruba s desetinovou silou na stejnou hmotnost.",
+    oleaceinBody:
+      "Jeden z nejsilnějších antioxidantů nalezených v jakékoli potravině, s vlastními doklady o přínosu pro srdce a cévy. Většina olejů ho obsahuje jen málo, proto oleje jasně rozlišuje.",
+    inLabel: "V ATTIMO Coratina 25/26",
+    sumLabel: "Oleokantal + oleacein · ATTIMO Coratina 25/26",
+    glassesCaption:
+      "Oleokantal je jediná látka tady, kterou najdeš i bez laboratoře: je to škrábnutí vzadu v krku, po kterém u čerstvého oleje zakašleš.",
+    glassesAlt:
+      "Šest kobaltově modrých degustačních sklenek na olivový olej s víčky, naplněných zeleným olejem, na tmavě zeleném stole",
+    doseH3:
+      "52 kalorií ATTIMO Coratina 25/26 obsahuje stejně polyfenolů jako 295 kalorií oleje ze supermarketu",
+    doseLead: "Kvalitnější olej ti dá víc polyfenolů za méně kalorií.",
+    doseAxis: "Kalorie olivového oleje potřebné na 5 mg polyfenolů",
+    doseRows: {
+      supermarket: "Olej ze supermarketu",
+      eu: "Referenční olej EU",
+      blueprint: "Blueprint",
+      attimo: "ATTIMO Coratina 25/26",
+    },
+    disclaimerPre: "Mechanismus oleokantalu byl",
+    disclaimerLink: "poprvé popsán v časopise Nature v roce 2005",
+    disclaimerPost:
+      ". Jde o výsledky výzkumu izolovaných látek; olivový olej je potravina a nic zde není tvrzením o léčbě nebo prevenci nemocí.",
+  },
+  whyHplc: {
+    eyebrow: "Naše volba",
+    h2: "HPLC je jediný test, který ukáže, z čeho se součet skládá",
+    lead: "Jen několik z desítek polyfenolů v olivovém oleji má v těle prokázaný mechanismus. Součet je počítá všechny stejně, takže velké číslo může být nafouknuté látkami, které pro tebe nic nedělají. HPLC je vypíše jednu po druhé.",
+    cards: [
+      [
+        "Rozepíše součet",
+        "Doc. No 29 uvede hodnotu u každé látky, kterou najde. Vidíš, z čeho se číslo skládá, a nemusíš věřit, že se skládá ze správných věcí.",
+      ],
+      [
+        "Kdokoli ho může zopakovat",
+        "Je to zveřejněný protokol Mezinárodní olivové rady. Pošli ATTIMO Coratina 25/26 do jiné akreditované laboratoře, požádej o stejnou metodu a číslo by mělo vyjít znovu.",
+      ],
+      [
+        "Uvádí svou chybu měření",
+        "Náš certifikát uvádí {{coratina.total}} ±{{coratina.total_u}} mg/kg a jmenuje rozsah, pro který je metoda validovaná. Číslo bez odchylky je číslo, které nikdo nezkontroloval.",
+      ],
+    ],
+    millCaption:
+      "Vzorek pro rozbor {{coratina.report}} byl odebrán v lisovně v listopadu, pár dní po lisování.",
+    millAlt: "Čerstvý zelený olivový olej teče z ocelového výtoku do kádě v lisovně",
+  },
+  checklist: {
+    eyebrow: "Tvůj kontrolní seznam",
+    h2: "Jak posoudit tvrzení o polyfenolech v olivovém oleji",
+    lead: "Většina lahví neprojde už první otázkou. Producent, který odpoví na všech šest, ti dal něco, co si můžeš ověřit.",
+    items: [
+      ["Který test?", "HPLC, NMR nebo Folin. Bez toho nemá číslo jednotky, kterým rozumíš."],
+      ["Která laboratoř?", "U výsledku bez laboratoře se nemáš koho zeptat."],
+      ["Akreditace?", "ISO/IEC 17025 pokrývá odbornou způsobilost ke zkoušení. ISO 9001 ne."],
+      ["Která sklizeň?", "Polyfenolů je nejvíc při rané sklizni a pak ubývají."],
+      ["Kdy byl vzorek odebrán?", "Doba mezi lisováním a testem je součástí čísla."],
+      [
+        "Jsou uvedené jednotlivé látky?",
+        "Oleokantal a oleacein, každý na vlastním řádku, mimo součet.",
+      ],
+    ],
+    certCaption: "Náš vlastní certifikát s poznámkami podle šesti otázek.",
+    certLink: "Otevřít celý rozbor →",
+    certAlt:
+      "Certifikát analýzy ATTIMO Coratina, sklizeň 25/26, s poznámkami, které ukazují zkušební metodu, laboratoř, akreditaci, datum odběru vzorku a výsledky pro jednotlivé látky",
+  },
+  certificates: {
+    eyebrow: "Dokládáme to",
+    h2: "Každé číslo, které zveřejňujeme, s rozborem, ze kterého pochází",
+    lead: "Oba oleje analyzovala laboratoř Chemiservice v Monopoli, akreditovaná podle ISO/IEC 17025 a uznaná Mezinárodní olivovou radou pro pokročilé testování. Každý rozbor si můžeš otevřít celý.",
+    cols: {
+      oil: "Olej",
+      total: "Součet",
+      oleocanthal: "Oleokantal",
+      oleacein: "Oleacein",
+      report: "Rozbor",
+    },
+    footnote:
+      "Všechny hodnoty v mg/kg, sklizeň 2025/26, HPLC podle IOC Doc. 29, oleokantal a oleacein ze samostatného stanovení. Coratina odebrána 18. listopadu 2025, Nocellara 17. listopadu 2025. Doc. 29 uvádí rozsah měření 30–800 mg/kg, takže naše hodnota {{coratina.total}} leží těsně nad ním a na této hranici je třeba ji číst jako přibližnou. Průměr ze supermarketů: zhruba 150 mg/kg celkových polyfenolů, 45 mg/kg oleokantalu a 20 mg/kg oleaceinu (Da Ros a kol., Molecules, 2019: 25 extra panenských směsí koupených v italských supermarketech, měřeno HPLC).",
+    indexPre: "Všechny značky, které zveřejňují svá čísla, seřazené podle stejných dvou látek:",
+    indexLink: "Index polyfenolů olivového oleje",
+  },
+  faq: {
+    heading: "Otázky k testování polyfenolů",
+    items: [
+      {
+        question: "Proč dvě laboratoře uvádějí pro stejný olivový olej různý obsah polyfenolů?",
+        answer:
+          "Protože testy počítají různé látky a uvádějí je v různých jednotkách. Metoda HPLC od IOC (COI/T.20/Doc. No 29) kvantifikuje vše vůči tyrosolu a součet uvádí v ekvivalentech tyrosolu. Součty NMR, jak se v tomto oboru zveřejňují, jsou obvykle hodnota hydroxytyrosolu a jeho derivátů přepočtená na kilogram, tedy užší sada látek na jiném hmotnostním základě. Folin-Ciocalteu vrací jedno číslo redukční kapacity v ekvivalentech kyseliny gallové nebo kávové. Studie na 50 olejích zjistila, že sečtení jednotlivě měřených látek dalo součty 1,9 až 3,0krát vyšší než metody s jedním číslem na stejných olejích.",
+      },
+      {
+        question: "Měří NMR výš než HPLC?",
+        answer:
+          "Jako přístroj ne. Když obě techniky kvantifikují stejnou látku vůči skutečným standardům, shodují se těsně: studie z roku 2021, která na stejných olejích měřila oleokantal metodou NMR i HPLC, uvedla 768 proti 789, 724 proti 739 a 283 proti 259 mg/kg. Rozdíly mezi zveřejněnými součty vycházejí z toho, co se počítá a v jakých jednotkách. Žádný přístroj výsledky nenafukuje. Jakékoli tvrzení, že NMR je ze své podstaty štědrá nebo že HPLC je ze své podstaty přesná, ber jako marketing.",
+      },
+      {
+        question: "Proč je váš součet {{coratina.total}}, když je metoda IOC validovaná do 800 mg/kg?",
+        answer:
+          "COI/T.20/Doc. No 29 uvádí rozsah měření 30 až 800 mg/kg, takže naše hodnota {{coratina.total}} leží těsně nad horní hranicí validovaného rozsahu a je třeba ji číst jako přibližnou hodnotu na hranici. Certifikát uvádí také rozšířenou nejistotu ±{{coratina.total_u}} mg/kg. Raději na to upozorníme sami, než aby to našel někdo jiný. Je to jeden z důvodů, proč oleokantal a oleacein uvádíme zvlášť, ze samostatného stanovení, a nespoléháme na součet.",
+      },
+      {
+        question: "Co je test Folin-Ciocalteu a je u olivového oleje přesný?",
+        answer:
+          "Je to reakce se změnou barvy: fenoly redukují činidlo a výsledná barva se odečte na spektrofotometru, což dá jedno číslo. Reaguje na redukční kapacitu, ne specificky na fenoly, takže se započítají i bílkoviny, thioly, kyselina askorbová a některé kovové ionty. Proto ho EFSA považuje pro potraviny obecně za nevhodný. U olivového oleje dospěl tentýž panel v roce 2025 k jinému závěru a uznal ho za vhodný, protože matrice olivového oleje tyto rušivé látky ve významném množství neobsahuje. Jeho skutečné omezení je rozsah: jedno číslo, žádné pojmenované látky.",
+      },
+      {
+        question: "Dají se porovnat čísla polyfenolů z různých laboratoří nebo různých testů?",
+        answer:
+          "Součty ne, a to včetně těch našich proti komukoli jinému. Jednotlivé látky se přenášejí mnohem lépe: oleokantal změřený v absolutní hmotnosti jednou laboratoří lze rozumně postavit vedle oleokantalu změřeného v absolutní hmotnosti jinou, protože molekula má jednu molekulovou hmotnost, ať ji počítá jakýkoli přístroj. Porovnávej stejná stanovení nebo pojmenované látky. Jakékoli srovnání součtů napříč metodami ber jako bezvýznamné, i když vychází v náš prospěch.",
+      },
+      {
+        question: "Co jsou oleokantal a oleacein?",
+        answer:
+          "Dvě fenolické látky typické pro olivový olej. Oleokantal způsobuje pepřové škrábání vzadu v krku a tlumí enzymy COX-1 a COX-2 stejným mechanismem jako ibuprofen, zhruba s desetinovou účinností na stejnou hmotnost. Objevili ho právě proto, že si jeden výzkumník všiml, že čerstvý olivový olej dráždí krk stejně jako tekutý ibuprofen. Oleacein je jeho blízký příbuzný, postavený na hydroxytyrosolu místo tyrosolu, a patří k nejsilnějším antioxidantům zjištěným v potravinách. Obojí jsou konkrétní molekuly s molekulovou hmotností a referenčními standardy. Proto se dají porovnávat mezi laboratořemi, což u součtu nejde.",
+      },
+      {
+        question: "Jak rychle se polyfenoly v olivovém oleji rozkládají?",
+        answer:
+          "Nepřetržitě od lisování dál, a rychleji s teplem, světlem, kyslíkem a časem. Otevřená lahev je ztrácí rychleji než uzavřená. Proto je číslo polyfenolů bez roku sklizně a data odběru vzorku neúplné: popisuje olej v okamžiku testu, a ten může být hodně daleko za lahví v tvé kuchyni.",
+      },
+      {
+        question: "Co by měl obsahovat laboratorní certifikát olivového oleje?",
+        answer:
+          "Zkušební metodu s odkazem na dokument, název laboratoře, její akreditaci (ISO/IEC 17025 pokrývá odbornou způsobilost ke zkoušení a uznání IOC se týká přímo olivového oleje; ISO 9001 je norma řízení a o stanovení neříká nic), datum odběru vzorku a výsledky s jednotkami. Dobrý certifikát uvádí i nejistotu měření a meze stanovitelnosti. Oleokantal a oleacein v něm najdeš zvlášť, nejen jako součet.",
+      },
+      {
+        question: "A co LC-MS/MS?",
+        answer:
+          "Kapalinová chromatografie s tandemovou hmotnostní spektrometrií identifikuje látky nejspecifičtěji ze všech těchto technik a je měřítkem, podle kterého se posuzují ostatní. Objevuje se hlavně ve výzkumu. Na komerčních certifikátech ji kvůli ceně uvidíš zřídka.",
+      },
+    ],
+  },
+  details: {
+    methodsSummary: "Úplné srovnání tří metod",
+    sourcesSummary: "Zdroje a úplné reference",
+    rows: {
+      does: "Co dělá",
+      reports: "Co uvádí",
+      status: "Status IOC",
+      limitation: "Známé omezení",
+    },
+    table: {
+      does: [
+        "Oddělí fenolickou frakci a kvantifikuje látky jednu po druhé",
+        "Čte spektrum magnetické rezonance a přiřazuje signály strukturám",
+        "Reakce se změnou barvy odečtená na spektrofotometru",
+      ],
+      reports: [
+        "Rozpis podle jednotlivých látek plus součet v ekvivalentech tyrosolu",
+        "Součet plus vybrané pojmenované látky, v absolutní hmotnosti",
+        "Jeden součet, v ekvivalentech kyseliny gallové nebo kávové",
+      ],
+      status: ["Uznaná: Doc. No 29", "Neuznaná", "Neuznaná"],
+      limitation: [
+        "Součty v ekvivalentech tyrosolu vycházejí nízko; IOC to uvádí sama",
+        "Počítá užší sadu látek na jiném hmotnostním základě",
+        "Reaguje na redukční kapacitu, ne specificky na fenoly",
+      ],
+    },
+  },
+  cta: {
+    h2: "Kup si olivový olej, jehož čísla si můžeš ověřit",
+    body: "Každá lahev ATTIMO uvádí sklizeň, datum odběru vzorku a certifikát, který si otevřeš ještě před objednávkou, s oleokantalem a oleaceinem na vlastních řádcích.",
+    button: "Prohlédnout oleje a jejich certifikáty",
+    imageAlt: "Lahev ATTIMO Coratina na dřevěné bedýnce ve slunném olivovém háji, vedle čerstvě natrhaných oliv",
+  },
+};
+
 export const METHODS_SLUGS = {
   en: "/polyphenol-methods",
   de: "/de/polyphenol-analysemethoden",
@@ -1892,6 +2144,7 @@ export const METHODS_SLUGS = {
   da: "/dk/polyfenol-analysemetoder",
   nl: "/nl/polyfenol-analysemethoden",
   pl: "/pl/metody-analizy-polifenoli",
+  cs: "/cz/metody-mereni-polyfenolu",
 } as const;
 
 const ORIGIN = "https://attimo-oil.com";
@@ -1904,10 +2157,11 @@ export const METHODS_HREFLANGS = [
   { hreflang: "da", href: ORIGIN + METHODS_SLUGS.da },
   { hreflang: "nl", href: ORIGIN + METHODS_SLUGS.nl },
   { hreflang: "pl", href: ORIGIN + METHODS_SLUGS.pl },
+  { hreflang: "cs", href: ORIGIN + METHODS_SLUGS.cs },
   { hreflang: "x-default", href: ORIGIN + METHODS_SLUGS.en },
 ];
 
 export const METHODS_CONTENT: Record<
-  "en" | "de" | "fr" | "sv" | "da" | "nl" | "pl",
+  "en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs",
   MethodsContent
-> = { en, de, fr, sv, da, nl, pl };
+> = { en, de, fr, sv, da, nl, pl, cs };

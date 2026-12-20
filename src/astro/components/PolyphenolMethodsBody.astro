@@ -61,7 +61,7 @@ const c = content;
 // Thousands separator by market. A comma is a DECIMAL separator in de/nl/da/sv/fr,
 // so printing "1,215 mg/kg" there reads as 1.215 — a thousandfold misread on a
 // page whose whole argument is that a figure means the same thing everywhere.
-const GROUP: Record<string, string> = { en: ",", de: ".", nl: ".", da: ".", sv: "\u202F", fr: "\u202F", pl: "\u202F" };
+const GROUP: Record<string, string> = { en: ",", de: ".", nl: ".", da: ".", sv: "\u202F", fr: "\u202F", pl: "\u202F", cs: "\u00a0" };
 const sep = GROUP[c.lang] ?? ",";
 const num = (n: number) =>
   n >= 1000 ? `${String(n).slice(0, -3)}${sep}${String(n).slice(-3)}` : String(n);

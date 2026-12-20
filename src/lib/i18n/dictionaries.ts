@@ -13,6 +13,7 @@ import { sv } from "./translations/sv";
 import { da } from "./translations/da";
 import { nl } from "./translations/nl";
 import { pl } from "./translations/pl";
+import { cs } from "./translations/cs";
 
 export type Dict = typeof en;
 
@@ -23,5 +24,6 @@ export function getDict(locale: Pick<Locale, "lang">): Dict {
   if (locale.lang === "da") return da;
   if (locale.lang === "nl") return nl;
   if (locale.lang === "pl") return pl;
+  if (locale.lang === "cs") return cs;
   return en;
 }

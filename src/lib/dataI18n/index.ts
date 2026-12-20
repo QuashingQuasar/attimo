@@ -9,8 +9,9 @@ import sv from "./sv.json";
 import da from "./da.json";
 import nl from "./nl.json";
 import pl from "./pl.json";
+import cs from "./cs.json";
 
-const MAPS: Record<string, Record<string, string>> = { de, fr, sv, da, nl, pl };
+const MAPS: Record<string, Record<string, string>> = { de, fr, sv, da, nl, pl, cs };
 
 /** The data string in `lang`, or the English as written. */
 export function tr<T extends string | null | undefined>(s: T, lang: string): T {

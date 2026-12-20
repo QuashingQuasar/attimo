@@ -6,7 +6,7 @@ export type Locale = {
   // served (see src/lib/i18n/translations) and the <html lang> attribute.
   // The default (EUR) market stays "en"; France "fr", Germany "de", Sweden
   // "sv", Denmark "da".
-  lang: "en" | "fr" | "de" | "sv" | "da" | "nl" | "pl";
+  lang: "en" | "fr" | "de" | "sv" | "da" | "nl" | "pl" | "cs";
   // BCP-47 value emitted in the hreflang alternate link. Single source of
   // truth so getHreflangs stays a pure lookup. English-currency variants use
   // "en" / "en-DK" / "en-SE"; the French-language market uses "fr".
@@ -14,7 +14,7 @@ export type Locale = {
   // Shopify Storefront @inContext language code (LanguageCode enum). Most
   // markets present English; France presents French. Country comes from
   // `country` above.
-  shopifyLanguage: "EN" | "FR" | "DE" | "SV" | "DA" | "PL";
+  shopifyLanguage: "EN" | "FR" | "DE" | "SV" | "DA" | "PL" | "CS";
   // Label shown in the footer locale switcher next to the flag. Defaults to
   // the currency code (EUR/DKK/SEK). France shares EUR with the default market,
   // so it overrides this to a country code ("FRA") to stay distinguishable.
@@ -65,7 +65,7 @@ export type Locale = {
   // ISO-style code for the flat SVG flag shown in the locale selector
   // (country-flag-icons). The default market shows the EU flag, not Belgium's,
   // so this is tracked separately from `country`.
-  flagCode: "EU" | "DK" | "SE" | "FR" | "DE" | "NL" | "PL";
+  flagCode: "EU" | "DK" | "SE" | "FR" | "DE" | "NL" | "PL" | "CZ";
 };
 
 export const DEFAULT_LOCALE: Locale = {
@@ -302,6 +302,43 @@ export const LOCALES: Locale[] = [
     },
     flag: "🇵🇱",
     flagCode: "PL",
+  },
+  {
+    // Czechia: a LANGUAGE market (Czech, URL prefix /cz) with its own currency
+    // (CZK), like Poland. Non-EUR, so Czech visitors geo-redirect here. The
+    // Shopify "Czechia" market (created 2026-12-20) carries fixed CZK prices
+    // (ECB 24.500 on 18 Dec, rounded down; approved by Gilles 20 Dec): 629 /
+    // 599 / 559 Kč, 3L 2 290 Kč, Terzetto 1 529 Kč, Duetto 1 089 Kč. Czech is
+    // published in Shopify and assigned to shop.attimo-oil.com.
+    slug: "cz",
+    country: "CZ",
+    countryName: "Česko",
+    lang: "cs",
+    hreflang: "cs",
+    shopifyLanguage: "CS",
+    currency: {
+      code: "CZK",
+      symbol: "Kč",
+      symbolPosition: "after",
+      decimals: 0,
+    },
+    prices: {
+      coratina: 629,
+      // Sold out; FX-converted Shopify price, not a fixed override.
+      nocellara: 563,
+      picual: 559,
+      peranzana: 599,
+      coratina3L: 2290,
+      trio: 1529,
+      duo: 1089,
+    },
+    // Czechia stays in the €15 Mid-EU zone (Gilles, 20 Dec), ≈369 Kč at FX;
+    // free from 2 bottles.
+    shipping: {
+      standard: 369,
+    },
+    flag: "🇨🇿",
+    flagCode: "CZ",
   },
 ];
 

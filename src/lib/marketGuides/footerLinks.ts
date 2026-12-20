@@ -17,6 +17,7 @@ export const GUIDE_FOOTER_LINKS: Record<string, { label: string; href: string }[
   sv: [{ label: "Polyfenolrik olivolja i Sverige", href: "/se/kop-polyfenolrik-olivolja-i-sverige" }],
   da: [{ label: "Polyfenolrig olivenolie i Danmark", href: "/dk/polyfenolrig-olivenolie-koeb-i-danmark" }],
   pl: [{ label: "Oliwa wysokopolifenolowa w Polsce", href: "/pl/oliwa-wysokopolifenolowa-gdzie-kupic" }],
+  cs: [{ label: "Nejlepší olivový olej v Česku", href: "/cz/nejlepsi-olivovy-olej" }],
 };
 
 export const guideFooterLinksFor = (lang: string) => GUIDE_FOOTER_LINKS[lang] ?? [];

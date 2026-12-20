@@ -18,6 +18,9 @@ font's own shapes, so the marks carry that weight's hand-drawn texture:
              ł (stroke). The ogonek and the stroke are drawn as rounded
              strokes at each weight's stem thickness (shapes approved by
              Gilles on 20 Dec 2026); the others reuse the marks above.
+  Czech      č ď ě ň ř š ť ž (caron: the circumflex legs flipped into a V;
+             the font's lowercase are small capitals, so ď ť take the same
+             V caron as Ď Ť) and ů (the ring above).
 
 New glyphs are appended to the glyph order, the cmap is repointed to them, and
 the base letter's kerning is copied so spacing is unchanged.
@@ -76,6 +79,17 @@ for base, uc, lc in [("A", 0x104, 0x105), ("E", 0x118, 0x119)]:
     DIACRITICS[base.lower() + "ogonek"] = (lc, base.lower(), "ogonek")
 DIACRITICS["Lslash"] = (0x141, "L", "lstroke")
 DIACRITICS["lslash"] = (0x142, "l", "lstroke")
+
+# Czech (20 Dec 2026, /cz locale)
+for base, uc, lc in [("C", 0x10C, 0x10D), ("E", 0x11A, 0x11B), ("N", 0x147, 0x148),
+                     ("R", 0x158, 0x159), ("S", 0x160, 0x161), ("Z", 0x17D, 0x17E)]:
+    DIACRITICS[base + "caron"] = (uc, base, "caron")
+    DIACRITICS[base.lower() + "caron"] = (lc, base.lower(), "caron")
+for base, uc, lc in [("D", 0x10E, 0x10F), ("T", 0x164, 0x165)]:
+    DIACRITICS[base + "caron"] = (uc, base, "caron")
+    DIACRITICS[base.lower() + "caron"] = (lc, base.lower(), "caron")
+DIACRITICS["Uring"] = (0x16E, "U", "ring")
+DIACRITICS["uring"] = (0x16F, "u", "ring")
 
 # Where the ogonek hangs, as a fraction of the letter's width in from its
 # right edge (A: under the right leg; E: under the end of the bottom bar).
@@ -251,6 +265,15 @@ def build_mark(gs, mark, base, m):
         L = (x1 - x0) * 0.30
         legs = []
         for ang, side in ((38, -1), (-38, 1)):
+            t = stroke_t(m, L, ang)
+            bx0, by0, bx1, by1 = bounds_of(gs, "hyphen", t)
+            w = bx1 - bx0
+            legs.append(to_path(gs, "hyphen", place(gs, "hyphen", t, cx + side * (w / 2 - m["thick"] * 0.45), top)))
+        return union(legs)
+    if mark == "caron":
+        L = (x1 - x0) * 0.30
+        legs = []
+        for ang, side in ((-38, -1), (38, 1)):
             t = stroke_t(m, L, ang)
             bx0, by0, bx1, by1 = bounds_of(gs, "hyphen", t)
             w = bx1 - bx0

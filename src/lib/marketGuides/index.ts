@@ -8,12 +8,13 @@ import { sv, SV_SHIPPING } from "./sv";
 import { fr, FR_SHIPPING } from "./fr";
 import { europe, EUROPE_SHIPPING } from "./europe";
 import { pl, PL_SHIPPING } from "./pl";
+import { cs, CZ_SHIPPING } from "./cs";
 import type { MarketGuideContent, ShipEvidence, CriterionKey } from "./types";
 import { GUIDE_FOOTER_LINKS } from "./footerLinks";
 
 export type { MarketGuideContent, ShipEvidence, CriterionKey };
 
-export type GuideId = "nl" | "beNl" | "beFr" | "fr" | "de" | "da" | "sv" | "pl" | "en" | "europe";
+export type GuideId = "nl" | "beNl" | "beFr" | "fr" | "de" | "da" | "sv" | "pl" | "cs" | "en" | "europe";
 
 export const MARKET_GUIDES: Record<GuideId, { content: MarketGuideContent; shipping: Record<string, ShipEvidence> }> = {
   nl: { content: nl, shipping: NL_SHIPPING },
@@ -24,6 +25,7 @@ export const MARKET_GUIDES: Record<GuideId, { content: MarketGuideContent; shipp
   sv: { content: sv, shipping: SV_SHIPPING },
   fr: { content: fr, shipping: FR_SHIPPING },
   pl: { content: pl, shipping: PL_SHIPPING },
+  cs: { content: cs, shipping: CZ_SHIPPING },
   // English mother copy, rendered as a noindex prototype on the Netherlands data.
   en: { content: en, shipping: EN_NL_SHIPPING },
   // Europe, in English: every oil a buyer in Europe can order.
@@ -57,6 +59,9 @@ export const MARKET_GUIDE_LINKS: Record<string, GuideLink[]> = {
   ],
   pl: [
     { href: pl.slug, hub: "Przewodnik zakupowy: oliwa wysokopolifenolowa w Polsce, z cenami i kosztami wysyłki →", indexLabel: "Gdzie kupić oliwę wysokopolifenolową w Polsce", indexBody: "Które z tych oliw zamówisz do Polski, z ceną, kosztem wysyłki i czasem dostawy dla każdej marki.", indexCta: "Do przewodnika →" },
+  ],
+  cs: [
+    { href: cs.slug, hub: "Průvodce nákupem: olivový olej s vysokým obsahem polyfenolů v Česku, s cenami a dopravou →", indexLabel: "Olivový olej s vysokým obsahem polyfenolů v Česku", indexBody: "Které z těchto olejů si objednáš do Česka, s cenou, cenou dopravy a dobou doručení u každé značky.", indexCta: "K průvodci →" },
   ],
 };
 export const marketGuidesFor = (lang: string): GuideLink[] => MARKET_GUIDE_LINKS[lang] ?? [];

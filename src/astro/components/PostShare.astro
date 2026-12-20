@@ -2,7 +2,7 @@
 // Share row under the post hero: label and icons on the left, reading time on the right.
 interface Props {
   body: any[];
-  lang: "en" | "de" | "fr" | "nl" | "da" | "sv" | "pl";
+  lang: "en" | "de" | "fr" | "nl" | "da" | "sv" | "pl" | "cs";
   title: string;
   url: string;
 }
@@ -15,6 +15,7 @@ const LABELS = {
   fr: { share: "Partager", read: "min de lecture", copy: "Copier le lien", copied: "Lien copié", print: "Imprimer" },
   nl: { share: "Delen", read: "min leestijd", copy: "Link kopiëren", copied: "Link gekopieerd", print: "Afdrukken" },
   pl: { share: "Udostępnij", read: "min czytania", copy: "Kopiuj link", copied: "Link skopiowany", print: "Drukuj" },
+  cs: { share: "Sdílet", read: "min čtení", copy: "Kopírovat odkaz", copied: "Odkaz zkopírován", print: "Tisk" },
   da: { share: "Del", read: "min. læsning", copy: "Kopiér link", copied: "Link kopieret", print: "Udskriv" },
   sv: { share: "Dela", read: "min läsning", copy: "Kopiera länk", copied: "Länk kopierad", print: "Skriv ut" },
 };

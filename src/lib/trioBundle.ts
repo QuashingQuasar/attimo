@@ -247,5 +247,22 @@ export const TRIO_CONFIG: BundleConfig = {
       toastName: "Terzetto dodane do koszyka",
       imageAlt: "Trzy jednoodmianowe oliwy z oliwek ATTIMO: Coratina, Picual i Peranzana",
     },
+    cs: {
+      title: "26/27 Raná sklizeň Terzetto",
+      cardTitleLines: ["26/27 Raná sklizeň", "Terzetto"],
+      subtitle: "Tři háje, jedna sklizeň",
+      description:
+        "Celý výběr z naší sklizně 26/27. Tři jednoodrůdové oleje plné chuti a charakteru: výrazný, travnatý a jemný.",
+      originHeadline:
+        "Tři jednoodrůdové oleje z jedné rané sklizně, lisované za studena, laboratorně testované a nikdy nemíchané. Stejný standard v každé lahvi.",
+      singleVarietyText:
+        "Tři odrůdy, tři lahve, žádné směsi. Každý olej je stoprocentně jednoodrůdový a lisuje se zvlášť.",
+      whatsInside:
+        "Tři lahve po 500 ml, od každé odrůdy jedna: Coratina d'Italia, Picual de España a Peranzana d'Italia. Celkem jeden a půl litru oleje, každá kapka z téže rané sklizně.",
+      bestUses:
+        "Coratina na dochucení a na ranní lžičku, Picual na každodenní vaření, Peranzana na stůl. S těmito třemi máš pokryto všechno od pánve po talíř.",
+      toastName: "Terzetto je v košíku",
+      imageAlt: "Tři jednoodrůdové olivové oleje ATTIMO: Coratina, Picual a Peranzana",
+    },
   },
 };

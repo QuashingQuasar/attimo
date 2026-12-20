@@ -2,8 +2,8 @@ import type { Locale } from "@/lib/i18n/config";
 import { tierForCountry, daysFor, rateFor, freeFromLabel, fillShipping } from "@/lib/shippingZones";
 import type { MarketGuideContent } from "./types";
 
-const TO: Record<string, string> = { nl: "tot", de: "bis", fr: "à", da: "til", sv: "till", pl: "do", en: "to" };
-const FREE_FROM: Record<string, string> = { nl: "gratis vanaf", de: "kostenlos ab", fr: "gratuit à partir de", da: "gratis fra", sv: "gratis från", pl: "gratis od", en: "free from" };
+const TO: Record<string, string> = { nl: "tot", de: "bis", fr: "à", da: "til", sv: "till", pl: "do", cs: "do", en: "to" };
+const FREE_FROM: Record<string, string> = { nl: "gratis vanaf", de: "kostenlos ab", fr: "gratuit à partir de", da: "gratis fra", sv: "gratis från", pl: "gratis od", cs: "zdarma od", en: "free from" };
 
 /** ATTIMO's own shipping facts for a guide's market, and a token filler for its strings. */
 export function guideShipping(c: MarketGuideContent, locale: Locale) {

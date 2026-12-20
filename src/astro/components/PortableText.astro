@@ -111,10 +111,10 @@ const components: PortableTextOptions["components"] = {
 };
 
 // The TL;DR heading and the bullet list after it sit in one tinted panel. Matches the heading text used in each locale.
-const TLDR = /(<h2[^>]*>(?:TL;DR|Kurz gefasst|Kurz gesagt|En bref|L&#039;essentiel|L'essentiel|In het kort|Kort fortalt|Kort sagt|I korthet|Sammanfattning|W skrócie)<\/h2>\s*<ul[\s\S]*?<\/ul>)/;
+const TLDR = /(<h2[^>]*>(?:TL;DR|Kurz gefasst|Kurz gesagt|En bref|L&#039;essentiel|L'essentiel|In het kort|Kort fortalt|Kort sagt|I korthet|Sammanfattning|W skrócie|Ve zkratce)<\/h2>\s*<ul[\s\S]*?<\/ul>)/;
 const withTldr = toHTML(value || [], { components }).replace(TLDR, '<div class="pt-tldr">$1</div>');
 // The FAQ (its heading up to the next h2, or the end) sits in its own card. Same localised headings as lib/faq.ts.
-const FAQ_H2 = /<h2[^>]*>(?:FAQ|Frequently asked|Häufig|Questions fréquentes|Vanliga frågor|Ofte stillede|Veelgestelde|Preguntas|Najczęstsze pytania|Najczęściej zadawane)[^<]*<\/h2>/i;
+const FAQ_H2 = /<h2[^>]*>(?:FAQ|Frequently asked|Häufig|Questions fréquentes|Vanliga frågor|Ofte stillede|Veelgestelde|Preguntas|Najczęstsze pytania|Najczęściej zadawane|Časté otázky|Často kladené)[^<]*<\/h2>/i;
 function wrapFaq(h: string): string {
   const m = h.match(FAQ_H2);
   if (!m || m.index === undefined) return h;

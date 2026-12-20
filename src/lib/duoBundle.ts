@@ -200,5 +200,22 @@ export const DUO_CONFIG: BundleConfig = {
       toastName: "Duetto dodane do koszyka",
       imageAlt: "Jednoodmianowe oliwy z oliwek ATTIMO Coratina i Peranzana",
     },
+    cs: {
+      title: "26/27 Raná sklizeň Duetto",
+      cardTitleLines: ["26/27 Raná sklizeň", "Duetto"],
+      subtitle: "Dva háje, jedna sklizeň",
+      description:
+        "Italská dvojice z naší sklizně 26/27. Dva jednoodrůdové oleje s opačným charakterem: výrazný a jemný.",
+      originHeadline:
+        "Dva jednoodrůdové oleje z jedné rané sklizně, lisované za studena, laboratorně testované a nikdy nemíchané. Stejný standard v každé lahvi.",
+      singleVarietyText:
+        "Dvě odrůdy, dvě lahve, žádné směsi. Každý olej je stoprocentně jednoodrůdový a lisuje se zvlášť.",
+      whatsInside:
+        "Dvě lahve po 500 ml: Coratina d'Italia a Peranzana d'Italia. Celkem litr oleje, oba z téže rané sklizně.",
+      bestUses:
+        "Coratina na dochucení a na ranní lžičku, Peranzana na každodenní stůl. Dva oleje z obou konců chuťové škály.",
+      toastName: "Duetto je v košíku",
+      imageAlt: "Jednoodrůdové olivové oleje ATTIMO Coratina a Peranzana",
+    },
   },
 };

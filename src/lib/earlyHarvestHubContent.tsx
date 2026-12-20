@@ -924,7 +924,133 @@ const pl: EHContent = {
   blogHeading: "Czytaj więcej o oliwie z wczesnego zbioru",
 };
 
-export const EH_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl" | "pl", EHContent> = { en, de, fr, sv, da, nl, pl };
+// ───────────────────────────── ČEŠTINA ─────────────────────────────
+// Translated from the English block.
+const cs: EHContent = {
+  meta: {
+    title: "Olivový olej z rané sklizně | Zelený, čerstvý, s vysokým obsahem polyfenolů",
+    description:
+      "Kup si olivový olej z rané sklizně: olivy sbírané zelené a mladé, lisované za studena do několika hodin. Jednoodrůdový, z letošní sklizně, s vysokým obsahem polyfenolů. Od 559 Kč.",
+  },
+  hero: {
+    eyebrow: "Kategorie · Extra panenský olivový olej",
+    h1: "Olivový olej z rané sklizně",
+    subPre: "Olivy sbírané ",
+    subAccent: "zelené a mladé",
+    subPost: ", lisované do několika hodin. Nejčerstvější a nejintenzivnější olivový olej, jaký se dá koupit. Jednoodrůdový, z letošní sklizně.",
+    cta: "Kup si letošní sklizeň →",
+  },
+  bottleFlavours: { coratina: "Silný a výrazný", picual: "Zelený a travnatý", peranzana: "Jemný a ovocný" },
+  range: {
+    heading: "Letošní sklizeň",
+    subtitle:
+      "Tři jednoodrůdové oleje, všechny lisované z oliv, které se letos sklidily brzy a ještě zelené. Vyber si podle chuti, nebo si udělej kvíz a najdi ten svůj.",
+    quizPrompt: "Nevíš, který vybrat?",
+  },
+  ripeness: {
+    eyebrow: "Načasování",
+    heading: "Co znamená „raná sklizeň“",
+    intro:
+      "Oliva se během zrání mění: ze zelené na fialovou, pak na černou. Mění se s ní i olej, který z ní vznikne. Sklizená brzy, dokud je zelená, dá méně oleje, ale mnohem víc chuti, vůně a polyfenolů. Sklizená později dá víc oleje, ale jemnějšího a s mdlejší chutí. Raná sklizeň je rozhodnutí sbírat olivy na vrcholu, dokud jsou ještě zelené.",
+    scaleLeft: "← víc chuti · víc polyfenolů · méně oleje",
+    scaleRight: "víc oleje · jemnější · méně polyfenolů →",
+    stages: [
+      { label: "Zelené", when: "začátek října" },
+      { label: "Dozrávající", when: "konec října" },
+      { label: "Černé", when: "listopad a později" },
+    ],
+    markerLabel: "Tady sklízí ATTIMO",
+    markerSub: "brzy, ještě zelené",
+  },
+  problem: {
+    heading: "Proč je olivový olej z rané sklizně vzácný a dražší",
+    intro:
+      "Raná sklizeň je ekonomická oběť, kterou většina producentů nepřinese. Tady je výpočet a důvod, proč odvětví sklízí později.",
+    stat1: { value: "~½", text: "tolik oleje dají zelené olivy z rané sklizně oproti zcela zralým. Na jednu lahev je tak potřeba zhruba dvakrát víc plodů." },
+    stat2: { value: "Říjen", text: "krátké rané okno, kdy jsou plody ještě zelené a na vrcholu. Odvětví čeká na vyšší výnos. My nečekáme." },
+    args: [
+      { title: "Zelené olivy dají méně oleje", text: "Zralé černé olivy jsou plné oleje, zelené ho mají méně. Raná sklizeň vyměňuje výnos za kvalitu: z kilogramu plodů vyjde zhruba polovina oleje. Proto lahev stojí víc." },
+      { title: "Krátké okno, hodně péče", text: "Zelené okno trvá několik týdnů. Pevné rané plody se musí rychle sklidit a vylisovat, aby se neotlačily a neoxidovaly. Víc péče, méně oleje, vyšší náklady: opak toho, jak vzniká komoditní olej." },
+      { title: "Ve velkém vyhrává objem", text: "Velcí producenti sklízejí pozdě a strojově, když jsou olivy plné oleje. Potom oleje míchají, aby získali levnou, neutrální a stále stejnou chuť. Raná sklizeň je vědomé rozhodnutí jít jinou cestou." },
+    ],
+    footnote:
+      "K výpočtu: zelené, brzy sklizené olivy obsahují zhruba polovinu oleje oproti zcela zralým. Na jednu lahev je tak potřeba asi dvakrát víc plodů. Tento rozdíl ve výnosu je základem ceny olivového oleje z rané sklizně.",
+  },
+  taste: {
+    eyebrow: "Chuť",
+    heading: "Jak chutná olivový olej z rané sklizně",
+    introPre:
+      "Zelený, travnatý a aromatický, s hořkostí na jazyku a pepřovým škrábáním v krku, někdy tak silným, že tě rozkašle. Ten štiplavý závěr je chuť čerstvého, právě vylisovaného oleje ze zelených plodů. Čerstvému nefiltrovanému oleji z prvních týdnů říkají Italové ",
+    introEm: "olio nuovo",
+    introPost: ". Naše tři oleje se liší intenzitou, ale všechny mají tuhle zelenou svěžest.",
+    gentle: "JEMNÝ",
+    bold: "VÝRAZNÝ",
+    notes: { coratina: "Silný a výrazný", picual: "Zelený a travnatý", peranzana: "Jemný a ovocný" },
+  },
+  harvest: {
+    heading: "Jak sklízíme",
+    intro:
+      "Sklizené zelené v říjnu, z jedné odrůdy, lisované za studena do několika hodin. Pak čerstvě stočené do lahví a odeslané, dokud je to pořád letošní olej.",
+  },
+  evidence: {
+    eyebrow: "Důkazy",
+    heading: "Co ukazuje výzkum",
+    intro: "Účinky rané sklizně se dají změřit. Tři zjištění, každé z recenzovaného výzkumu oliv.",
+    items: [
+      { claim: "Polyfenolů je nejvíc v zelených olivách a s dozráváním jich ubývá", body: "Obsah fenolů je nejvyšší v mladých zelených plodech a během zrání plynule klesá, jak se rozkládá oleuropein, výchozí sloučenina. Studie španělských, íránských i italských odrůd shodně ukazují, že oleje z brzy sklizených plodů mají výrazně víc celkových polyfenolů než oleje ze stejných stromů sklizených o několik týdnů později.", source: "Zralost plodů a polyfenoly · Food Sci. & Nutrition (2023)", href: NATURE_HREF },
+      { claim: "Méně oleje, víc toho podstatného: kompromis, který určuje cenu", body: "Zralejší olivy obsahují víc oleje, ale méně bioaktivních látek. Obě hodnoty se mění opačným směrem. Raná sklizeň vědomě volí stranu nízkého výnosu a vysokého obsahu polyfenolů, tedy zhruba polovinu oleje z kilogramu plodů. Proto lahev stojí víc.", source: "Ukládání oleje a zachování bioaktivních látek · Foods, MDPI (2026)", href: FOODS_HREF },
+      { claim: "Je to rychle se kazící produkt: rozhoduje čerstvost", body: "Ani skvělý olej z rané sklizně nevydrží věčně. Na světle může extra panenský olivový olej zhruba do tří měsíců klesnout pod úroveň polyfenolů potřebnou pro zdravotní tvrzení EU. I ve tmě ztratí za rok velkou část fenolů, nejrychleji v prvních měsících po lisování.", source: "Ztráta fenolů při skladování · Food Chemistry (2021)", href: STORAGE_HREF },
+    ],
+    footnote:
+      "Zjištění vycházejí z recenzovaných studií, na které odkazuje každý bod. Laboratorní výsledky ATTIMO pro každou šarži najdeš níže. Slouží jako kontext, nejde o lékařskou radu.",
+  },
+  freshness: {
+    eyebrow: "Háček",
+    heading: "Funguje jen čerstvý",
+    body1:
+      "Všechno, co raná sklizeň dává (zelená intenzita, vůně, polyfenoly), začne slábnout v den stočení do lahví. Skvělý olej z rané sklizně, který strávil rok na cestě a v regálu, se potichu změní v obyčejný. Tady čerstvost rozhoduje o všem.",
+    body2Pre: "Proto se držíme jednoho pravidla: ",
+    body2Accent: "prodáváme jen nejnovější sklizeň.",
+    body2Post: " Když letošní dojde, čekáme na další. Loňský olej ti jako čerstvý neposíláme.",
+    chart: {
+      title: "Polyfenoly po lisování ubývají",
+      fresh: "Čerstvý, právě vylisovaný",
+      euLine: "Úroveň pro zdravotní tvrzení EU",
+      ordinary: "…obyčejný olej",
+      pressed: "Lisování",
+      oneYear: "~1 rok v regálu",
+      caption: "Ilustrativní. Pokles se zrychluje vlivem světla a tepla. Odesíláme z levé strany této křivky.",
+    },
+  },
+  healthTieIn: {
+    heading: "Raná sklizeň dává i nejzdravější olej",
+    body:
+      "Polyfenolů, antioxidantů, kterým olivový olej vděčí za pověst zdravé potraviny, je nejvíc v zelených olivách z rané sklizně. Termín sklizně a přínos pro zdraví jsou jedno a totéž rozhodnutí.",
+    cta: "Podívej se na naše oleje s vysokým obsahem polyfenolů →",
+  },
+  proof: {
+    heading: "Čerstvost, kterou si můžeš ověřit",
+    intro:
+      "Pečlivá raná sklizeň je vidět v číslech: nízká kyselost (díky neporušeným, rychle lisovaným plodům) a nízké peroxidové číslo (díky minimální oxidaci). Každou šarži testuje nezávislá laboratoř. Tady jsou kompletní rozbory.",
+    reportSuffix: "laboratorní rozbor",
+  },
+  faq: {
+    heading: "Olivový olej z rané sklizně: časté dotazy",
+    items: [
+      { question: "Co je olivový olej z rané sklizně?", answer: "Olivový olej z rané sklizně se lisuje z oliv sklizených ještě zelených a nezralých, obvykle v říjnu. Nenechávají se dozrát do fialové nebo černé. Zelené olivy dají méně oleje, ale mnohem intenzivnějšího, čerstvějšího a bohatšího na polyfenoly. Právě tohle rozhodnutí stojí za pojmy „raná sklizeň“, „zelená sklizeň“ a „olio nuovo“." },
+      { question: "Kdy se sklízejí olivy na olej z rané sklizně?", answer: "Na severní polokouli probíhá raná sklizeň v říjnu, na samém začátku sezóny, kdy jsou plody ještě zelené a pevné. Olej z pozdní sklizně pochází z oliv, které zůstanou na stromě do listopadu a prosince, než dozrají a ztmavnou. Dají víc oleje, ale jemnějšího a s nižším obsahem polyfenolů." },
+      { question: "Chutná olej z rané sklizně jinak?", answer: "Výrazně. Olej z rané sklizně je zelený, travnatý a aromatický, s hořkostí na jazyku a pepřovým škrábáním v krku. Tahle pepřovost ukazuje na čerstvost a polyfenoly. Oleje z pozdní sklizně jsou jemnější a máslovější: hladší, ale s mdlejší chutí." },
+      { question: "Proč je olivový olej z rané sklizně dražší?", answer: "Zelené olivy dají zhruba polovinu oleje oproti zralým. Na jednu lahev je tak potřeba asi dvakrát víc plodů, sklizených v krátkém okně, často ručně. Platíš za nižší výnos a vyšší kvalitu. Průmyslový olej se sklízí pozdě právě proto, aby byl objem co největší a náklady co nejnižší." },
+      { question: "Je olivový olej z rané sklizně zdravější?", answer: "Obecně ano. Polyfenolů je nejvíc v zelených olivách z rané sklizně a právě polyfenoly stojí za pověstí olivového oleje jako zdravé potraviny. Tím se termín sklizně přímo propojuje s přínosem pro zdraví. Výzkumu se podrobně věnujeme na naší stránce o olivovém oleji s vysokým obsahem polyfenolů." },
+      { question: "Jak čerstvý by měl olej z rané sklizně být?", answer: "Co nejčerstvější. Olej z rané sklizně je nejlepší hned po vylisování a v dalších měsících slábne. Hledej proto olej z aktuální sklizně. Z tohoto důvodu prodává ATTIMO jen nejnovější sklizeň." },
+      { question: "Je raná sklizeň totéž co olio nuovo?", answer: "Oba pojmy se překrývají. Olio nuovo („nový olej“) je právě vylisovaný, často nefiltrovaný olej, který se vychutnává v prvních týdnech po rané sklizni. Je výrazně zelený a pepřový. Olej z rané sklizně je širší kategorie a olio nuovo je jeho nejčerstvější, nejmladší podoba." },
+    ],
+  },
+  nav: { shop: "Obchod", meaning: "Význam", taste: "Chuť", harvest: "Sklizeň", evidence: "Výzkum", freshness: "Čerstvost" },
+  blogHeading: "Další články o olivovém oleji z rané sklizně",
+};
+
+export const EH_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs", EHContent> = { en, de, fr, sv, da, nl, pl, cs };
 
 const EH_ORIGIN = "https://attimo-oil.com";
 export const EH_SLUGS = {
@@ -935,6 +1061,7 @@ export const EH_SLUGS = {
   da: "/dk/tidlig-hoest-olivenolie",
   nl: "/nl/vroege-oogst-olijfolie",
   pl: "/pl/oliwa-z-wczesnego-zbioru",
+  cs: "/cz/olivovy-olej-z-rane-sklizne",
 } as const;
 
 // hreflang cluster shared by every localised early-harvest page. All five ship
@@ -947,5 +1074,6 @@ export const EH_HREFLANGS = [
   { hreflang: "da", href: EH_ORIGIN + EH_SLUGS.da },
   { hreflang: "nl", href: EH_ORIGIN + EH_SLUGS.nl },
   { hreflang: "pl", href: EH_ORIGIN + EH_SLUGS.pl },
+  { hreflang: "cs", href: EH_ORIGIN + EH_SLUGS.cs },
   { hreflang: "x-default", href: EH_ORIGIN + EH_SLUGS.en },
 ];

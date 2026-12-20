@@ -857,7 +857,131 @@ const pl: HubContent = {
   blogHeading: "Czytaj dalej o polifenolach",
 };
 
-export const HUB_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl" | "pl", HubContent> = { en, de, fr, sv, da, nl, pl };
+// ───────────────────────────── ČEŠTINA ─────────────────────────────
+// Translated from the English block. Internal blog links stay on the English
+// posts, as on the Polish block; the guide link goes to the Czech buying guide.
+const cs: HubContent = {
+  meta: {
+    title: "Olivový olej s vysokým obsahem polyfenolů | Laboratorně ověřený, 400–1 000+ mg/kg",
+    description:
+      "Kup si olivový olej s vysokým obsahem polyfenolů, laboratorně ověřený: 400–1 000+ mg/kg. Tři jednoodrůdové extra panenské olivové oleje seřazené podle obsahu polyfenolů. Od 559 Kč.",
+  },
+  hero: {
+    eyebrow: "Kategorie · Extra panenský olivový olej",
+    h1: "Olivový olej s vysokým obsahem polyfenolů",
+    subPre: "Jednoodrůdový extra panenský olej z rané sklizně, seřazený podle toho nejdůležitějšího: profil ",
+    subAccent: "bohatý na polyfenoly",
+    subPost: ", který ucítíš v chuti a ověříš si v otevřených laboratorních rozborech.",
+    cta: "Prohlédni si oleje →",
+  },
+  range: {
+    heading: "Kup si čerstvou sklizeň",
+    subtitle:
+      "Všechny tři mají vysoký obsah polyfenolů. Liší se chutí a intenzitou. Vyber si podle chuti, nebo si udělej kvíz a najdi ten svůj.",
+    quizPrompt: "Nevíš, který vybrat?",
+  },
+  scale: {
+    heading: "Kolik polyfenolů by měl mít olivový olej?",
+    intro:
+      "Zákon žádné minimum nestanoví, ale existují orientační body. Níže vidíš, kde se pohybuje běžná lahev ze supermarketu, kde EU stanovuje hranici pro zdravotní tvrzení, kde je známý olej Blueprint a kam spadají oleje ATTIMO.",
+    cards: [
+      { content: "Polyfenoly jsou antioxidanty, kterým olivový olej vděčí za pověst zdravé potraviny.", content2: "Díky nim je čerstvý olej hořký a pepřový. Chuť i přínos pro zdraví mají stejný zdroj." },
+      { content: "Nejvíc jich je v olivách z rané sklizně a ubývat začnou hned, jak olej skončí v lahvi.", content2: "Teplo, světlo, čas a míchání olejů jejich obsah snižují. Proto většina lahví vysokého obsahu polyfenolů nikdy nedosáhne." },
+      { content: "Nad 250 mg/kg EU dovoluje výrobci uvést doložené zdravotní tvrzení.", content2: "Oleje ATTIMO mají 400–1 000+ mg/kg, takže každá lahev tuto hranici s rezervou překračuje." },
+    ],
+    citation: (
+      <>
+        Hranice pro zdravotní tvrzení EU, 250 mg/kg, vychází z požadavku 5 mg hydroxytyrosolu a jeho derivátů na 20 g oleje podle{" "}
+        <a href={EUR_LEX} target="_blank" rel="noopener noreferrer" style={refLink}>nařízení Komise (EU) č.&nbsp;432/2012</a>. Hranice 400 mg/kg je{" "}
+        <a href="/cz/blog/bryan-johnson-olivovy-olej" style={refLink}>měřítko Blueprint, které proslavil Bryan Johnson</a>. Víc najdeš v našem{" "}
+        <a href="/cz/blog/polyfenoly-v-olivovem-oleji" style={refLink}>článku o polyfenolech</a>.
+      </>
+    ),
+  },
+  problem: {
+    heading: "Proč je tak těžké najít extra panenský olivový olej s vysokým obsahem polyfenolů",
+    intro: "Označení „extra panenský“ o polyfenolech nic neříká a často ani neodpovídá skutečnosti. Olej ze supermarketu jich má málo ze tří důvodů.",
+    args: [
+      { title: "Míchaný kvůli trvanlivosti, na úkor polyfenolů", text: "Průmyslový olej se míchá z olejů z různých zemí a sklizní, aby měl levnou, neutrální a stále stejnou chuť. Míchání a velké objemy ředí polyfenoly z čerstvě vylisovaného oleje. Právě ty mu dávají hořkost, pepřovost a zdravotní hodnotu." },
+      { title: "Sklizený pozdě, lisovaný pomalu", text: "Polyfenolů je nejvíc v mladých zelených olivách. Velcí producenti sklízejí pozdě kvůli vyššímu výnosu a lisují až po mnoha hodinách nebo dnech. Do té doby velká část polyfenolů zmizí." },
+      { title: "Starý dřív, než ho otevřeš", text: "Polyfenoly slábnou časem, světlem a teplem. Lahev, která strávila rok na cestě a v regálu, jich má mnohem méně než v den lisování, i když kdysi měla vysoký obsah polyfenolů." },
+    ],
+    footnote: (
+      <p>
+        K číslům: podíl zhruba 80 % olejů, které nesplňují normy, pochází z často citovaných nezávislých testů olejů „extra panenský“ ze supermarketů. Nejdůkladnější veřejná studie, kterou provedlo{" "}
+        <a href={UC_DAVIS} target="_blank" rel="noopener noreferrer" style={{ ...refLink, color: ACCENT }}>UC&nbsp;Davis Olive Center (2010–11)</a>, zjistila, že 69 % testovaných dovážených olejů nesplňovalo mezinárodní normy pro extra panenský olej. „Málo polyfenolů“ znamená méně, než je hranice pro zdravotní tvrzení EU, tedy 250 mg/kg (
+        <a href={EUR_LEX} target="_blank" rel="noopener noreferrer" style={{ ...refLink, color: ACCENT }}>nař.&nbsp;(EU)&nbsp;432/2012</a>).
+      </p>
+    ),
+  },
+  compounds: {
+    eyebrow: "Co je uvnitř",
+    heading: "Tři látky, na kterých záleží",
+    leadIn: (
+      <>
+        „Polyfenoly“ je souhrnný název. Většinu práce odvádějí tři látky a průměrný olej ze supermarketu jich má jen stopové množství. Laboratorní rozbor vidíš poprvé?{" "}
+        <a href="/cz/blog/jak-cist-laboratorni-rozbor-olivoveho-oleje" style={{ ...refLink, color: "#ECA948" }}>Podívej se, jak ho číst</a>.
+      </>
+    ),
+    items: [
+      { name: "Oleokantal", icon: ICON.mortar, does: "Přírodní protizánětlivá látka, jejíž účinek se srovnává s ibuprofenem. Právě ona způsobuje pepřové škrábání v krku.", proof: "120 mg/kg", sub: "v naší Coratině · průměr v supermarketu ~45" },
+      { name: "Oleacein", icon: ICON.olive, does: "Silný antioxidant, zkoumaný kvůli regulaci krevního tlaku a ochraně srdce a cév.", proof: "187 mg/kg", sub: "v naší Coratině · průměr v supermarketu ~20" },
+      { name: "Hydroxytyrosol", icon: ICON.flask, does: "Jeden z nejlépe prozkoumaných antioxidantů z oliv. Právě na něm EU staví zdravotní tvrzení pro olivový olej.", proof: "základ zdravotního tvrzení EU", sub: "≥250 mg/kg hydroxytyrosolu a derivátů" },
+    ],
+  },
+  science: {
+    eyebrow: "Co říká věda",
+    heading: "Proč se vyplatí hledat vysoký obsah polyfenolů",
+    intro: "Olivový olej bohatý na polyfenoly stojí za vyšší cenu z důvodů, které jdou nad rámec chuti. Tři zjištění, každé z primárního zdroje.",
+    evidence: [
+      { claim: "Chrání cholesterol před oxidací", body: "Polyfenoly z olivového oleje pomáhají chránit krevní lipidy (LDL) před oxidačním poškozením. Je to jediný přínos olivového oleje pro zdraví, který EU formálně schválila. Platí jen pro oleje s nejméně 5 mg hydroxytyrosolu na 20 g (≈250 mg/kg).", source: "Nař. (EU) 432/2012 (EFSA)", href: EUR_LEX },
+      { claim: "Působí protizánětlivě, jako mikrodávka ibuprofenu", body: "Oleokantal, látka, která způsobuje pepřové pálení v krku, tlumí stejné enzymy COX-1 a COX-2 jako ibuprofen. Zhruba 50 g oleje s vysokým obsahem oleokantalu dodá asi desetinu dávky ibuprofenu.", source: "Beauchamp a kol., Nature (2005)", href: "https://www.nature.com/articles/437045a" },
+      { claim: "Je základem nejlépe doložené stravy pro zdravé srdce", body: "Ve studii PREDIMED byla středomořská strava bohatá na extra panenský olivový olej (~50 ml denně) spojena s asi o 30 % nižším počtem závažných kardiovaskulárních příhod u dospělých s vysokým rizikem než nízkotučná strava.", source: "Estruch a kol., NEJM (2018)", href: "https://www.nejm.org/doi/full/10.1056/NEJMoa1800389" },
+    ],
+    guideLink: (
+      <>
+        Chceš vědět víc?{" "}
+        <a href="/cz/blog/olivovy-olej-s-vysokym-obsahem-polyfenolu-pruvodce" className="underline underline-offset-4 hover:opacity-70 transition-opacity" style={{ color: "var(--ink)", fontWeight: 600 }}>Přečti si našeho průvodce olivovým olejem s vysokým obsahem polyfenolů</a>{" "}
+        <span aria-hidden="true">→</span>
+      </>
+    ),
+    disclaimer: "ATTIMO je potravina. Obsah polyfenolů měří laboratoř u každé šarže. Zdravotní souvislosti výše vycházejí z publikovaného výzkumu, na který odkazuje každý bod. Nejde o lékařskou radu a účinky se u každého liší.",
+  },
+  labReceipts: {
+    heading: "Nemusíš nám věřit na slovo",
+    intro: "Každá šarže jde do nezávislé laboratoře. Tady jsou kompletní rozbory, ze kterých pocházejí čísla na této stránce. Stáhni si je a ověř.",
+  },
+  index: {
+    eyebrow: "Index polyfenolů olivového oleje",
+    heading: "Všechny značky, které zveřejňují svá čísla, v jednom žebříčku",
+    intro: "Hledali jsme po celém světě producenty olivového oleje, kteří zveřejňují obsah polyfenolů u svého aktuálního oleje, a našli jsme jich {total}. V žebříčku podle dvou doložených látek, oleokantalu a oleaceinu, je naše Coratina na {rank}. místě.",
+    position: "ATTIMO Coratina, {rank}. místo z {ranked}",
+    colBrand: "Značka · olej",
+    colCompounds: "Oleokantal + oleacein",
+    colTotal: "Celkem · metoda",
+    cta: "Podívej se na celý index",
+    note: "mg/kg, podle údajů zveřejněných výrobci. Ověřeno: {verified}.",
+  },
+  kleia: {
+    heading: "Proč naše polyfenoly zůstávají vysoko",
+    intro: "Vysoká čísla jsou výsledkem několika vědomých rozhodnutí: rané sklizně, jedné odrůdy, čerstvého lisování a stáčení. Průmyslová výroba tyto kroky vynechává, aby mohla vyrábět ve velkém.",
+  },
+  nav: { shop: "Obchod", compounds: "Složení", science: "Proč na tom záleží", lab: "Rozbory", index: "Index", how: "Jak to děláme" },
+  faq: {
+    heading: "Olivový olej s vysokým obsahem polyfenolů: časté dotazy",
+    items: [
+      { question: "Co je olivový olej s vysokým obsahem polyfenolů?", answer: "Olivový olej s vysokým obsahem polyfenolů je extra panenský olivový olej s neobvykle vysokou koncentrací polyfenolů, přírodních antioxidantů, které oliva vytváří. Jedna zákonná hranice neexistuje, ale za oleje s vysokým obsahem polyfenolů se obecně považují oleje nad úrovní zdravotního tvrzení EU, tedy 250 mg/kg. Oleje ATTIMO mají 400–1 000+ mg/kg. Průměrný extra panenský olej ze supermarketu má asi 150 mg/kg." },
+      { question: "Kolik polyfenolů by měl mít olivový olej?", answer: "Průměrný extra panenský olej ze supermarketu má kolem 150 mg/kg. EU povoluje zdravotní tvrzení od 250 mg/kg hydroxytyrosolu a jeho derivátů (5 mg na 20 g oleje). Uznávané oleje s vysokým obsahem polyfenolů začínají kolem 400 mg/kg. Oleje ATTIMO mají podle laboratorních testů 400–1 000+ mg/kg, podle odrůdy." },
+      { question: "Který olivový olej má nejvíc polyfenolů?", answer: "V naší nabídce má nejvyšší hodnotu Coratina d'Italia: 1 094 mg/kg. Následují Peranzana d'Italia s 598 mg/kg a Picual de España s 389 mg/kg. Coratina patří přirozeně k odrůdám oliv s nejvyšším obsahem polyfenolů na světě, proto ji představujeme jako vrchol naší nabídky." },
+      { question: "Ovlivňují polyfenoly chuť?", answer: "Ano, přímo. Polyfenoly dávají čerstvému olivovému oleji pepřovost, hořkost a zelenou štiplavost. Pepřové škrábání v krku pochází hlavně od oleokantalu. Olej s vysokým obsahem polyfenolů, jako je Coratina, chutná výrazně a hořce. Peranzana je jemnější, ale i ona má vysoký obsah polyfenolů." },
+      { question: "Jak se vysoký obsah polyfenolů zachová?", answer: "Třemi věcmi: raná sklizeň (olivy sbírané mladé a zelené, kdy mají nejvíc polyfenolů), lisování jedné odrůdy do několika hodin od sklizně a stáčení čerstvého oleje z nejnovější sklizně. Polyfenoly se rozkládají teplem, světlem, kyslíkem a časem, proto lisujeme za studena a odesíláme brzy po sklizni. Lahev skladuj mimo světlo a teplo. Spotřebuj ji do několika měsíců od otevření." },
+      { question: "Je olivový olej s vysokým obsahem polyfenolů bio?", answer: "Naše Coratina a Peranzana mají certifikaci bio. U ostatních olejů pro nás certifikace není hlavním měřítkem. Dáváme přednost pěstování s minimálními zásahy, rané sklizni a kvalitě ověřené laboratoří. Všechny oleje posuzujeme podle stejného standardu, ať mají označení bio, nebo ne." },
+    ],
+  },
+  blogHeading: "Další články o polyfenolech",
+};
+
+export const HUB_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs", HubContent> = { en, de, fr, sv, da, nl, pl, cs };
 
 // Canonical paths for each localised hub. Slugs are TRANSLATED (not just
 // prefixed) so each ranks its native keyword. Shared by the routes + the
@@ -871,6 +995,7 @@ export const HUB_SLUGS = {
   da: "/dk/polyfenolrig-olivenolie",
   nl: "/nl/polyfenolrijke-olijfolie",
   pl: "/pl/oliwa-bogata-w-polifenole",
+  cs: "/cz/olivovy-olej-s-vysokym-obsahem-polyfenolu",
 } as const;
 
 // hreflang cluster shared by every localised hub page. Only list a locale once
@@ -883,5 +1008,6 @@ export const HUB_HREFLANGS = [
   { hreflang: "da", href: HUB_ORIGIN + HUB_SLUGS.da },
   { hreflang: "nl", href: HUB_ORIGIN + HUB_SLUGS.nl },
   { hreflang: "pl", href: HUB_ORIGIN + HUB_SLUGS.pl },
+  { hreflang: "cs", href: HUB_ORIGIN + HUB_SLUGS.cs },
   { hreflang: "x-default", href: HUB_ORIGIN + HUB_SLUGS.en },
 ];

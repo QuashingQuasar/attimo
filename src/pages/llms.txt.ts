@@ -83,7 +83,7 @@ export const GET: APIRoute = async () => {
     "",
     "> Single-variety, high-polyphenol, early-harvest extra virgin olive oil from small family groves.",
     "",
-    "The site is also published in German (/de), French (/fr), Dutch (/nl), Danish (/dk), Swedish (/se) and Polish (/pl).",
+    "The site is also published in German (/de), French (/fr), Dutch (/nl), Danish (/dk), Swedish (/se), Polish (/pl) and Czech (/cz).",
     "",
     "## Oils",
     "",

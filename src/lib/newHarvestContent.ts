@@ -656,7 +656,95 @@ const pl: NewHarvestContent = {
   },
 };
 
-export const NH_CONTENT: Record<string, NewHarvestContent> = { en, de, fr, nl, da, sv, pl };
+const cs: NewHarvestContent = {
+  lang: "cs",
+  meta: {
+    title: "Olivový olej z nové sklizně 26/27: stav a datum odeslání | ATTIMO",
+    description:
+      "Kde je dnes olivový olej ATTIMO z rané sklizně 26/27: lisování od poloviny října, laboratorní rozbor v polovině listopadu, odesílání od začátku ledna. Coratina, Peranzana a Picual.",
+  },
+  nav: { status: "Stav", oils: "Oleje", freshness: "Čerstvost", faq: "FAQ" },
+  hero: {
+    eyebrow: "Sklizeň 26/27",
+    h1: "Olivový olej z nové sklizně: lisovaný v říjnu, odesíláme od začátku ledna",
+    lead: "Tři olivové oleje s vysokým obsahem polyfenolů, sklizené brzy a vylisované během několika hodin. Sleduj každý krok od lisu až k tvým dveřím a měj je mezi prvními.",
+    now: "Teď",
+    updated: "Aktualizace: {date}",
+  },
+  status: {
+    eyebrow: "Stav",
+    h2: "Kde je sklizeň 26/27 dnes",
+    states: { done: "Hotovo", now: "Teď", next: "Další krok" },
+    details: [
+      "Olivy sklízíme ještě zelené a lisujeme je během několika hodin. Zelené olivy dají méně oleje a víc polyfenolů.",
+      "Vzorek každého oleje jde před plněním do lahví do nezávislé laboratoře. Loňskou Coratinu testovala metodou HPLC laboratoř s akreditací ISO 17025, uznaná Mezinárodní olivovou radou.",
+      "Každý olej plníme do lahví, jakmile máme jeho laboratorní výsledek.",
+      "Každý na seznamu dostane e-mail v den, kdy se otevřou objednávky.",
+      "Objednávky odesíláme v pořadí, v jakém přišly.",
+    ],
+  },
+  oils: {
+    eyebrow: "Oleje",
+    h2: "Tři oleje v této sklizni, jeden z nich nový",
+    lead: "Coratina a Picual se vracejí. Peranzana je nová a zaujímá místo jemného, ovocného oleje, které minulou sezónu patřilo Nocellaře.",
+    table: {
+      caption: "Polyfenoly minulou a tuto sezónu",
+      cols: { oil: "Olej", origin: "Původ", taste: "Chuť", last: "Polyfenoly 25/26", method: "Metoda 25/26", now: "Polyfenoly 26/27" },
+      newOil: "Nový v této sklizni",
+      note: "Součty změřené různými metodami se nedají srovnávat jedna ku jedné. Coratina 25/26 byla změřena metodou IOC Method 1, Coratina 26/27 metodou IOC Method 2, současnou metodou Mezinárodní olivové rady.",
+      certificates: "Laboratorní certifikáty",
+      methods: "Jak se polyfenoly měří",
+    },
+  },
+  freshness: {
+    eyebrow: "Čerstvost",
+    h2: "Proč čekáme na novou sklizeň",
+    body1: "Polyfenolů začne ubývat v den, kdy se olej vylisuje. Světlo, teplo a vzduch to urychlují. Zastavit se to nedá.",
+    body2: "Proto prodáváme jen nejnovější sklizeň. Olej 26/27 odesíláme od začátku ledna.",
+    chart: {
+      title: "Polyfenolů po vylisování ubývá",
+      fresh: "Čerstvě vylisovaný",
+      pressed: "Lisování",
+      oneYear: "rok v regálu",
+      caption: "Ilustrační graf. Jak rychle polyfenolů ubývá, záleží na oleji a na tom, jak se skladuje.",
+    },
+  },
+  faq: {
+    heading: "Časté otázky k nové sklizni",
+    items: [
+      {
+        question: "Kdy odesíláte sklizeň 26/27?",
+        answer: "Od začátku ledna 2027. Lisování začalo v polovině října, laboratorní rozbor následuje v polovině listopadu a objednávky otevíráme koncem prosince. Jde o odhady a tuto stránku aktualizujeme, jak olej postupuje.",
+      },
+      {
+        question: "Jaké oleje jsou ve sklizni 26/27?",
+        answer: "Tři jednoodrůdové oleje: Coratina z Apulie (výrazná a ostrá), Peranzana z Apulie (jemná a ovocná, nová v této sklizni) a Picual z Andalusie (zelený a travnatý).",
+      },
+      {
+        question: "Kdy si můžu novou sklizeň objednat?",
+        answer: "Objednávky otevíráme koncem prosince. Nech nám na této stránce svůj e-mail a v den otevření ti napíšeme.",
+      },
+      {
+        question: "Bude v příští sklizni nová Nocellara?",
+        answer: "Ne. Místo Nocellary jako jemného, ovocného oleje zaujímá ve sklizni 26/27 Peranzana.",
+      },
+      {
+        question: "Zveřejníte obsah polyfenolů?",
+        answer: "Ano. Každý olej před plněním do lahví testujeme v laboratoři a výsledky zveřejňujeme na této stránce a na stránkách certifikátů, s názvem laboratoře a metody. Loňská Coratina měla 847 mg/kg celkových polyfenolů, měřeno metodou HPLC.",
+      },
+      {
+        question: "Proč čekat na novou sklizeň a nekoupit olej hned?",
+        answer: "Polyfenolů ubývá ode dne, kdy se olej vylisuje. Olej z rané sklizně je na vrcholu v měsících po lisování, a proto ATTIMO prodává jen nejnovější sklizeň.",
+      },
+    ],
+  },
+  closing: {
+    h2: "Měj sklizeň 26/27 mezi prvními",
+    lead: "Napíšeme ti v den, kdy se otevřou objednávky.",
+  },
+};
+
+export const NH_CONTENT: Record<string, NewHarvestContent> = { en, de, fr, nl, da, sv, pl, cs };
 
 // Per-locale paths. Slugs are ASCII (ø → oe, ö → o), as on the other hubs.
 export const NH_SLUGS = {
@@ -667,11 +755,12 @@ export const NH_SLUGS = {
   da: "/dk/ny-hoest-olivenolie",
   nl: "/nl/nieuwe-oogst-olijfolie",
   pl: "/pl/nowy-zbior-oliwy",
+  cs: "/cz/nova-sklizen-olivoveho-oleje",
 } as const;
 export const nhHrefFor = (lang: string) => NH_SLUGS[lang as keyof typeof NH_SLUGS] ?? NH_SLUGS.en;
 
 const NH_ORIGIN = "https://attimo-oil.com";
 export const NH_HREFLANGS = [
-  ...(["en", "de", "fr", "sv", "da", "nl", "pl"] as const).map((l) => ({ hreflang: l, href: NH_ORIGIN + NH_SLUGS[l] })),
+  ...(["en", "de", "fr", "sv", "da", "nl", "pl", "cs"] as const).map((l) => ({ hreflang: l, href: NH_ORIGIN + NH_SLUGS[l] })),
   { hreflang: "x-default", href: NH_ORIGIN + NH_SLUGS.en },
 ];
