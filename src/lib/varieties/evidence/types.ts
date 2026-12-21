@@ -57,6 +57,8 @@ export interface PolyphenolFigure {
   doiVerified?: boolean;
   /** Where in the study: "Table 2", "Fig. 1, read from chart", "abstract". */
   locator?: string;
+  /** The figure was read off a chart, not printed as a number. It stays in the table but never enters a range. */
+  chartRead?: boolean;
 
   status: Status;
   /** Why a figure was left out, under the range rule (~/brain/raw/attimo/2026-12-21-variety-atlas-research/polyphenol-range-rule.md): "late fruit (RI 3.5)", "HPLC sum", "not extra virgin (FA 1.06%)", "method not named as Folin", "duplicate of …". */

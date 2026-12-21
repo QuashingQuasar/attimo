@@ -1,30 +1,23 @@
-"""Does every published polyphenol range equal the lowest and highest kept
-study figure for its variety? Run: python3 scripts/check-variety-evidence.py
-Reads the ranges from src/lib/varieties/lab.ts (EXTRA_RANGES) and the figures
-from src/lib/varieties/evidence/polyphenols.*.json."""
-import glob, json, re, sys, os
+"""Does every published polyphenol range in src/lib/varieties/lab.ts equal the
+range scripts/variety-ranges.py computes from the evidence table?
+Run: python3 scripts/check-variety-evidence.py"""
+import importlib.util, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = os.path.join(ROOT, "src/lib/varieties")
-lab = open(os.path.join(V, "lab.ts")).read()
+spec = importlib.util.spec_from_file_location("ranges", os.path.join(ROOT, "scripts/variety-ranges.py"))
+R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
+lab = open(os.path.join(R.V, "lab.ts")).read()
 block = lab[lab.index("const EXTRA_RANGES"):lab.index("};", lab.index("const EXTRA_RANGES"))]
-ranges = {m.group(1): (int(m.group(2)), int(m.group(3))) for m in re.finditer(r'^\s*"?([a-z-]+)"?: \{ low: (\d+), high: (\d+)', block, re.M)}
-slugs = re.findall(r'"([a-z-]+)"', open(os.path.join(V, "data.ts")).read().split("export type VarietySlug =")[1].split(";")[0])
-rows = []
-for f in sorted(glob.glob(os.path.join(V, "evidence/polyphenols.*.json"))):
-    rows += json.load(open(f))
+pub = {m.group(1): m.group(2) for m in re.finditer(r'^\s*"?([a-z-]+)"?: (\{[^}]*\})', block, re.M)}
+rows = R.rows(); ids = [r["id"] for r in rows]
 bad = 0
-ids = [r["id"] for r in rows]
 for d in sorted({i for i in ids if ids.count(i) > 1}):
     print("duplicate id", d); bad += 1
-for s in slugs:
-    kept = [r for r in rows if r["variety"] == s and r["status"] == "kept"]
-    lows = [r.get("value", r.get("low")) for r in kept if r.get("value", r.get("low")) is not None]
-    highs = [r.get("value", r.get("high")) for r in kept if r.get("value", r.get("high")) is not None]
-    t = (int(min(lows) + 0.5), int(max(highs) + 0.5)) if lows else None
-    p = ranges.get(s)
-    ok = t == p
+want = R.compute()
+for v in R.ORDER:
+    w = want.get(v)
+    exp = None if w is None else "{ " + f'low: {w["low"]}, high: {w["high"]}, kind: "{w["kind"]}", min: {w["min"]}, max: {w["max"]}, n: {w["n"]}, studies: {w["studies"]}' + " }"
+    ok = pub.get(v) == exp
     bad += not ok
-    n = sum(r["variety"] == s for r in rows)
-    print(f"{'ok  ' if ok else 'DIFF'} {s:20} published {'–'.join(map(str, p)) if p else 'none':10} table {'–'.join(map(str, t)) if t else 'none':10} ({len(kept)} kept / {n})")
+    print(f"{'ok  ' if ok else 'DIFF'} {v:20} {pub.get(v) or 'none'}" + ("" if ok else f"  expected {exp}"))
 print(f"{len(rows)} figures, {bad} mismatches")
 sys.exit(1 if bad else 0)

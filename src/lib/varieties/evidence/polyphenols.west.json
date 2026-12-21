@@ -615,7 +615,8 @@
     "dropReason": "method not named as Folin (cites Reg. EU 61/2011, which sets no phenol method)",
     "kind": "article",
     "note": "Mini mill, mean of 2009 and 2010. The RI ≈4.0 in the note refers to Maurino; Arbequina's ripeness is not given.",
-    "from": "new-varieties-r9-italy.md"
+    "from": "new-varieties-r9-italy.md",
+    "chartRead": true
   },
   {
     "id": "arbequina-montano2016-1",
@@ -767,7 +768,8 @@
     "dropReason": "LC-MS sum, not Folin; late fruit (RI 3.0–3.5); approximate restatement of the same dataset",
     "kind": "article",
     "note": "\"Bajoub 2016 gives Arbequina ≈ 700 mg/kg\" in the method-comparability table; approximate.",
-    "from": "polyphenol-ranges-r3.md"
+    "from": "polyphenol-ranges-r3.md",
+    "chartRead": true
   },
   {
     "id": "arbequina-ferro2025-1",
@@ -1275,7 +1277,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Approximate (≈60): lowest yearly value, one oil per year over five years, triplicate analyses. Whole site runs low: Coratina only 160–437 there.",
-    "from": "polyphenol-ranges-r3.md"
+    "from": "polyphenol-ranges-r3.md",
+    "chartRead": true
   },
   {
     "id": "picholine-liu2021-2",
@@ -1294,7 +1297,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Approximate (≈380): highest yearly value.",
-    "from": "polyphenol-ranges-r3.md"
+    "from": "polyphenol-ranges-r3.md",
+    "chartRead": true
   },
   {
     "id": "picholine-liu2021-3",
@@ -1472,7 +1476,8 @@
     "dropReason": "LC-MS sum of secoiridoids, not Folin; late fruit (RI 3.0–3.5)",
     "kind": "article",
     "note": "Approximate (≈510 to ≈700) season means of 10 + 10 oils; secoiridoid sum only.",
-    "from": "polyphenol-ranges-r3.md"
+    "from": "polyphenol-ranges-r3.md",
+    "chartRead": true
   },
   {
     "id": "picholine-bajoub2017-2",
@@ -1652,7 +1657,8 @@
     "dropReason": "LC-MS sum of secoiridoids, not Folin; late fruit (RI 3.0–3.5)",
     "kind": "article",
     "note": "Approximate (≈355 to ≈500) season means of 14 + 10 oils; secoiridoid sum only. variety-sources note says Fig. 2 was not read; this is the round-3 eye-read.",
-    "from": "polyphenol-ranges-r3.md"
+    "from": "polyphenol-ranges-r3.md",
+    "chartRead": true
   },
   {
     "id": "picholine-marocaine-bajoub2017-2",
@@ -1858,7 +1864,8 @@
     "statistic": "single",
     "n": 1,
     "variety": "picholine-marocaine",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "picholine-marocaine-issaoui2025-3",
@@ -1883,7 +1890,8 @@
     "statistic": "single",
     "n": 1,
     "variety": "picholine-marocaine",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "picholine-marocaine-issaoui2025-4",
@@ -1909,7 +1917,8 @@
     "statistic": "single",
     "n": 1,
     "variety": "picholine-marocaine",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "picholine-marocaine-issaoui2025-5",
@@ -2985,7 +2994,8 @@
     "locator": "Fig. 5(c), read from chart (control)",
     "status": "kept",
     "variety": "picual",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "picual-escudero2016-2",
@@ -3007,7 +3017,8 @@
     "locator": "Fig. 5(c), read from chart (control)",
     "status": "kept",
     "variety": "picual",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "picual-martinez2026-3",
@@ -3031,7 +3042,8 @@
     "kind": "article",
     "note": "Veraison-stage mean (MI 2.57 ± 0.19), between the green and ripe means already listed for this study. Printed only in the chart; the bar reads about 440. Abencor oils from three zones × three commercial plots; acidity within extra virgin limits.",
     "variety": "picual",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "picual-rogel2018-1",
@@ -3053,7 +3065,8 @@
     "kind": "thesis",
     "note": "Master's thesis. Picual oil from fruit picked in December 2017, made in a lab mill and tested before forced oxidation. Modified Vázquez-Roncero method with Folin reagent, as caffeic acid. No number printed; the week-0 point reads about 1,160 mg/kg. No ripening index given.",
     "variety": "picual",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "picual-borras2022-1",
@@ -3076,7 +3089,8 @@
     "url": "https://crea.ujaen.es/items/cb40d09b-3afa-4159-9824-992c8d15ef94",
     "doiVerified": false,
     "variety": "picual",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "picual-borras2022-2",
@@ -3099,7 +3113,8 @@
     "url": "https://crea.ujaen.es/items/cb40d09b-3afa-4159-9824-992c8d15ef94",
     "doiVerified": false,
     "variety": "picual",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "picual-borras2022-3",
@@ -3123,7 +3138,8 @@
     "url": "https://crea.ujaen.es/items/cb40d09b-3afa-4159-9824-992c8d15ef94",
     "doiVerified": false,
     "variety": "picual",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "picual-lara2017-1",
@@ -3319,7 +3335,8 @@
     "kind": "article",
     "note": "Three untreated control oils (one per trial; fruit at maturity index 0.94 to 1.17), made with a hammer mill, malaxer and two-phase decanter at the IFAPA pilot plant. Folin–Ciocalteu, as caffeic acid; all oils extra virgin by panel. No numbers printed; control bars read about 418, 455 and 470 mg/kg, and the pulsed-electric-field treatments span about 380 to 550.",
     "variety": "picual",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "picual-uceda2009-1",
@@ -3339,7 +3356,8 @@
     "kind": "book",
     "note": "Classification of 25 germplasm-bank cultivars by total polyphenols in ppm caffeic acid. Picual falls in the high band (above 450 to 600), with Genovesa, Empeltre, Cornicabra, Manzanilla de Sevilla, Caninese and Lechín de Sevilla; its bar sits a little above 500. A printed band, not a measured value for one oil.",
     "variety": "picual",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "picual-alvarruiz2015-1",
@@ -4270,7 +4288,8 @@
     "kind": "article",
     "note": "Commercial Hojiblanca extra virgin oil from Jaén bought from local stores and oil mills. Total polyphenols by the Vázquez-Roncero method with Folin–Ciocalteu reagent after methanol/water extraction, as caffeic acid. No number is printed; the untreated control bar reads about 175 mg/kg on the chart.",
     "variety": "hojiblanca",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "hojiblanca-rogel2018-1",
@@ -4292,7 +4311,8 @@
     "kind": "thesis",
     "note": "Master's thesis. Fruit picked in December 2017 at the IFAPA farm, oil made in an Abencor lab mill. Total polyphenols by the modified Vázquez-Roncero method with Folin reagent, as caffeic acid. No number is printed; the week-0 point reads about 1060 mg/kg on the chart. No ripening index given.",
     "variety": "hojiblanca",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "hojiblanca-uceda2009-1",
@@ -4312,7 +4332,8 @@
     "kind": "book",
     "note": "Classification of 25 germplasm-bank cultivars by total polyphenols in ppm caffeic acid (caffeic units imply the Folin method; the reagent is not named in the chapter). 'Hojiblanco' falls in the 150–300 band, with Picudo, Jaropo, Arbequina, Sevillenca and Nevadillo. The chapter text calls Hojiblanca oil low in total polyphenols. Band printed, not a measured value for one oil.",
     "variety": "hojiblanca",
-    "from": "evidence-r12-spain-a"
+    "from": "evidence-r12-spain-a",
+    "chartRead": true
   },
   {
     "id": "hojiblanca-orobailen2024-1",
@@ -4701,7 +4722,8 @@
     "locator": "Fig. 7, p. 38, read from chart",
     "kind": "thesis",
     "note": "Upper whisker of the Cornicabra box (about ±20 mg/kg); the thesis prints no per-cultivar numbers. Same eight oils as the book chapter. Folin–Ciocalteu, 765 nm, gallic acid (§6.2.3.2). The fruit's maturity index for this oil is not given.",
-    "from": "evidence-r12-spain-b"
+    "from": "evidence-r12-spain-b",
+    "chartRead": true
   },
   {
     "variety": "cornicabra",
@@ -4724,7 +4746,8 @@
     "locator": "Fig. 7, p. 38, read from chart",
     "kind": "thesis",
     "note": "Lower whisker of the Cornicabra box (about ±20 mg/kg). The fruit's maturity index for this oil is not given.",
-    "from": "evidence-r12-spain-b"
+    "from": "evidence-r12-spain-b",
+    "chartRead": true
   },
   {
     "variety": "cornicabra",
@@ -4942,7 +4965,8 @@
     "n": 9,
     "note": "Read from the box plot (median line, about ±3 mg/kg); the paper prints no number. Nine oils over four seasons, Abencor oil. Folin–Ciocalteu, caffeic acid. All oils met extra virgin quality parameters. The abstract names Cornicabra among the cultivars with the highest phenol content.",
     "from": "evidence-r12-spain-b",
-    "doiVerified": true
+    "doiVerified": true,
+    "chartRead": true
   },
   {
     "unit": "mg CAE/kg",
@@ -4968,7 +4992,8 @@
     "n": 9,
     "note": "Lower whisker of the box plot, read from the chart (about ±3 mg/kg).",
     "from": "evidence-r12-spain-b",
-    "doiVerified": true
+    "doiVerified": true,
+    "chartRead": true
   },
   {
     "unit": "mg CAE/kg",
@@ -4994,7 +5019,8 @@
     "n": 9,
     "note": "Upper whisker of the box plot, read from the chart (about ±3 mg/kg).",
     "from": "evidence-r12-spain-b",
-    "doiVerified": true
+    "doiVerified": true,
+    "chartRead": true
   },
   {
     "variety": "cornicabra",
@@ -5400,7 +5426,8 @@
     "n": 12,
     "note": "Read from the box plot (median line, about ±3 mg/kg); the paper prints no number. Twelve oils, three hand-picked 3 kg samples a season over four seasons, Abencor oil. Folin–Ciocalteu, caffeic acid. All oils met extra virgin quality parameters.",
     "from": "evidence-r12-spain-b",
-    "doiVerified": true
+    "doiVerified": true,
+    "chartRead": true
   },
   {
     "unit": "mg CAE/kg",
@@ -5426,7 +5453,8 @@
     "n": 12,
     "note": "Lower whisker of the box plot, read from the chart (about ±3 mg/kg); no outlier points are drawn, so this is the lowest of the twelve oils.",
     "from": "evidence-r12-spain-b",
-    "doiVerified": true
+    "doiVerified": true,
+    "chartRead": true
   },
   {
     "unit": "mg CAE/kg",
@@ -5452,7 +5480,8 @@
     "n": 12,
     "note": "Upper whisker of the box plot, read from the chart (about ±3 mg/kg); the highest of the twelve oils.",
     "from": "evidence-r12-spain-b",
-    "doiVerified": true
+    "doiVerified": true,
+    "chartRead": true
   },
   {
     "id": "arbequina-abenoza2016-1",
@@ -7865,7 +7894,8 @@
     "status": "kept",
     "kind": "article",
     "note": "The paper prints no Arbequina number; read from the box plot in Fig. 1 (median about 132, whiskers about 96–177 mg CAE/kg), so treat as approximate. Abencor oils over four seasons, all extra virgin with sensory panel.",
-    "from": "evidence-r12-spain-b"
+    "from": "evidence-r12-spain-b",
+    "chartRead": true
   },
   {
     "id": "arbequina-romero2008-1",

@@ -251,7 +251,8 @@
     "dropReason": "method not named as Folin",
     "kind": "article",
     "note": "Highest in the study. Read from the abstract via AGRIS / Europe PMC; full text 403, method not found. n not stated.",
-    "from": "polyphenol-ranges-r3.md"
+    "from": "polyphenol-ranges-r3.md",
+    "chartRead": true
   },
   {
     "id": "chetoui-dabbou2009-2",
@@ -269,7 +270,8 @@
     "dropReason": "method not named as Folin",
     "kind": "article",
     "note": "Read from the abstract; method not found. n not stated.",
-    "from": "polyphenol-ranges-r3.md"
+    "from": "polyphenol-ranges-r3.md",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2010-1",
@@ -879,7 +881,8 @@
     "kind": "article",
     "note": "Approximate, read by eye. Folin after C18 SPE. Text: \">500 mg GAE/kg in all ripening stages\"; abstract: hydrophilic phenols >600 mg/kg in both cultivars' oils at early ripening. One season (c. 2012–14, not stated). Ripeness of each point not recorded, so the top of the series may include fruit above RI 3. The note files this range under Galega; it does not say whether the chart pools Galega and Cobrançosa.",
     "from": "polyphenol-ranges-r3.md",
-    "dropReason": "read from a chart that includes fruit up to RI 4.2; superseded by the printed means in Peres et al. 2016 (JAOCS)"
+    "dropReason": "read from a chart that includes fruit up to RI 4.2; superseded by the printed means in Peres et al. 2016 (JAOCS)",
+    "chartRead": true
   },
   {
     "id": "galega-peres2024-1",
@@ -1103,7 +1106,8 @@
     "dropReason": "HPLC (acid hydrolysis, hydroxytyrosol + tyrosol × 2.2/2.5), not Folin",
     "kind": "article",
     "note": "7 groves × 5 trees. 905 is the stated maximum; recomputing Covilhã from Table 3 (325 HT, 113 Ty) gives ≈1000, an internal inconsistency in the paper.",
-    "from": "polyphenol-ranges-r3.md"
+    "from": "polyphenol-ranges-r3.md",
+    "chartRead": true
   },
   {
     "id": "galega-ribeiro2019-1",
@@ -1265,7 +1269,8 @@
     "kind": "article",
     "note": "Reused from polyphenol-ranges-r3.md without reopening (read: no). r3 files ≈550–960 under Galega; the notes do not say whether the chart's Cobrançosa line spans the same values. Text: \">500 mg GAE/kg in all ripening stages\".",
     "from": "new-varieties-r9-portugal-tunisia-crete.md",
-    "dropReason": "read from a chart that includes fruit up to RI 4.2; superseded by the printed means in Peres et al. 2016 (JAOCS)"
+    "dropReason": "read from a chart that includes fruit up to RI 4.2; superseded by the printed means in Peres et al. 2016 (JAOCS)",
+    "chartRead": true
   },
   {
     "id": "cobrancosa-ferro2023-1",
@@ -2281,7 +2286,8 @@
     "value": 1020,
     "locator": "Fig. 10, read from chart",
     "note": "Untreated control trees. About 1,020 read from the chart (±20); the text prints no number for the control. Abencor oil from 2–3 kg hand-picked fruit. Folin–Ciocalteu after methanol/water (80:20) extraction (Pizarro et al. 2013), 765 nm, gallic acid. All oils extra virgin by acidity, peroxide, K232 and K268 (Table 2).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "variety": "cobrancosa",
@@ -2303,7 +2309,8 @@
     "value": 980,
     "locator": "Fig. 10, read from chart",
     "note": "Trees sprayed with the seaweed biostimulant e-Dalgin (T1) in May and June 2022. About 980 read from the chart (±20). Abencor oil from 2–3 kg hand-picked fruit. Folin–Ciocalteu after methanol/water (80:20) extraction (Pizarro et al. 2013), 765 nm, gallic acid. All oils extra virgin by acidity, peroxide, K232 and K268 (Table 2).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "variety": "cobrancosa",
@@ -2347,7 +2354,8 @@
     "value": 935,
     "locator": "Fig. 10, read from chart",
     "note": "Trees sprayed with Algaman Be (T3). About 935 read from the chart (±20). Abencor oil from 2–3 kg hand-picked fruit. Folin–Ciocalteu after methanol/water (80:20) extraction (Pizarro et al. 2013), 765 nm, gallic acid. All oils extra virgin by acidity, peroxide, K232 and K268 (Table 2).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "variety": "cobrancosa",
@@ -3468,7 +3476,8 @@
     "value": 120,
     "region": "Mirandela",
     "note": "Mirandela. Seven groves, five trees each, 3 kg of fruit per sample, oil extracted in the lab. All oils within extra virgin limits. The poster names no method; caffeic-acid units and this group's published protocol point to Folin–Ciocalteu. Value read from a bar chart (±5). Harvest year and ripeness not stated. Probably the same 2019 oils as Rodrigues et al. 2023 (Food Chemistry), which reports HPLC totals of 285–905 mg/kg; the two measures disagree sharply.",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "variety": "galega",
@@ -3487,7 +3496,8 @@
     "value": 133,
     "region": "Alijó",
     "note": "Alijó. Seven groves, five trees each, 3 kg of fruit per sample, oil extracted in the lab. All oils within extra virgin limits. The poster names no method; caffeic-acid units and this group's published protocol point to Folin–Ciocalteu. Value read from a bar chart (±5). Harvest year and ripeness not stated. Probably the same 2019 oils as Rodrigues et al. 2023 (Food Chemistry), which reports HPLC totals of 285–905 mg/kg; the two measures disagree sharply.",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "variety": "galega",
@@ -3506,7 +3516,8 @@
     "value": 142,
     "region": "Covilhã",
     "note": "Covilhã. Seven groves, five trees each, 3 kg of fruit per sample, oil extracted in the lab. All oils within extra virgin limits. The poster names no method; caffeic-acid units and this group's published protocol point to Folin–Ciocalteu. Value read from a bar chart (±5). Harvest year and ripeness not stated. Probably the same 2019 oils as Rodrigues et al. 2023 (Food Chemistry), which reports HPLC totals of 285–905 mg/kg; the two measures disagree sharply.",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "variety": "galega",
@@ -3525,7 +3536,8 @@
     "value": 145,
     "region": "Penamacor",
     "note": "Penamacor. Seven groves, five trees each, 3 kg of fruit per sample, oil extracted in the lab. All oils within extra virgin limits. The poster names no method; caffeic-acid units and this group's published protocol point to Folin–Ciocalteu. Value read from a bar chart (±5). Harvest year and ripeness not stated. Probably the same 2019 oils as Rodrigues et al. 2023 (Food Chemistry), which reports HPLC totals of 285–905 mg/kg; the two measures disagree sharply.",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "variety": "galega",
@@ -3544,7 +3556,8 @@
     "value": 126,
     "region": "Castelo Branco",
     "note": "Castelo Branco. Seven groves, five trees each, 3 kg of fruit per sample, oil extracted in the lab. All oils within extra virgin limits. The poster names no method; caffeic-acid units and this group's published protocol point to Folin–Ciocalteu. Value read from a bar chart (±5). Harvest year and ripeness not stated. Probably the same 2019 oils as Rodrigues et al. 2023 (Food Chemistry), which reports HPLC totals of 285–905 mg/kg; the two measures disagree sharply.",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "variety": "galega",
@@ -3563,7 +3576,8 @@
     "value": 97,
     "region": "Vila Velha de Ródão",
     "note": "Vila Velha de Ródão. Seven groves, five trees each, 3 kg of fruit per sample, oil extracted in the lab. All oils within extra virgin limits. The poster names no method; caffeic-acid units and this group's published protocol point to Folin–Ciocalteu. Value read from a bar chart (±5). Harvest year and ripeness not stated. Probably the same 2019 oils as Rodrigues et al. 2023 (Food Chemistry), which reports HPLC totals of 285–905 mg/kg; the two measures disagree sharply.",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "variety": "galega",
@@ -3582,7 +3596,8 @@
     "value": 122,
     "region": "Elvas",
     "note": "Elvas. Seven groves, five trees each, 3 kg of fruit per sample, oil extracted in the lab. All oils within extra virgin limits. The poster names no method; caffeic-acid units and this group's published protocol point to Folin–Ciocalteu. Value read from a bar chart (±5). Harvest year and ripeness not stated. Probably the same 2019 oils as Rodrigues et al. 2023 (Food Chemistry), which reports HPLC totals of 285–905 mg/kg; the two measures disagree sharply.",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chemlali-ayadi2009-1",
@@ -3605,7 +3620,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Control (unflavoured) Chemlali extra virgin oil from the Olive Tree Institute's experimental mill, before any heating. The paper prints no number for the control; about 187 is read from the chart (±5). The text gives 200–225 mg/kg for the flavoured oils at the start. Folin–Ciocalteu after Montedoro 1992 extraction, 765 nm, gallic acid. Free acidity 0.42 %, peroxide value below 10. Ripeness and harvest date not stated.",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chemlali-benmansour2015-1",
@@ -4816,7 +4832,8 @@
     "status": "kept",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 1.02. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.24 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-2",
@@ -4841,7 +4858,8 @@
     "status": "kept",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 2.03. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.24 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-3",
@@ -4867,7 +4885,8 @@
     "dropReason": "late fruit (RI 3.07)",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 3.07. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.26 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-4",
@@ -4893,7 +4912,8 @@
     "dropReason": "late fruit (RI 4.17)",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 4.17. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.3 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-5",
@@ -4919,7 +4939,8 @@
     "dropReason": "late fruit (RI 5.09)",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 5.09. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.34 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-6",
@@ -4943,7 +4964,8 @@
     "status": "kept",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 1.4. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.28 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-7",
@@ -4967,7 +4989,8 @@
     "status": "kept",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 2.1. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.31 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-8",
@@ -4992,7 +5015,8 @@
     "dropReason": "late fruit (RI 3.01)",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 3.01. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.35 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-9",
@@ -5017,7 +5041,8 @@
     "dropReason": "late fruit (RI 4.22)",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 4.22. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.44 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-10",
@@ -5041,7 +5066,8 @@
     "status": "kept",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 1.08. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.25 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-11",
@@ -5065,7 +5091,8 @@
     "status": "kept",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 2.01. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.28 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-12",
@@ -5090,7 +5117,8 @@
     "dropReason": "late fruit (RI 3.13)",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 3.13. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.3 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chetoui-benyoussef2012b-13",
@@ -5115,7 +5143,8 @@
     "dropReason": "late fruit (RI 4.33)",
     "kind": "article",
     "note": "No number is printed; value read from the chart at maturity index 4.33. Abencor oil from healthy hand-picked fruit. Folin–Ciocalteu after Ranalli 1999, 725 nm, caffeic acid. Free acidity 0.38 %; all quality indices within extra virgin limits (Table 1).",
-    "from": "evidence-r12-south"
+    "from": "evidence-r12-south",
+    "chartRead": true
   },
   {
     "id": "chemlali-kallel2020-1",

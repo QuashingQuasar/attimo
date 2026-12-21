@@ -94,8 +94,8 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       key: "poly", group: "oil", label: "Polyphenols", question: "How many polyphenols does the oil carry?", icon: "flask",
       value: range ? `${numFor(c.lang)(range.low)}–${numFor(c.lang)(range.high)}` : null, unit: "mg/kg",
       vis: { kind: "band", from: range ? polyPct(range.low) : 0, to: range ? polyPct(range.high) : 0, ticks: ["0", numFor(c.lang)(POLY_MAX / 2), numFor(c.lang)(POLY_MAX)] },
-      sub: range ? "Published lab results, by the Folin–Ciocalteu colour test" : sl.extra?.v,
-      src: uniq([...(range?.src ?? []), ...(sl.extra?.src ?? [])]),
+      sub: range ? (range.kind === "typical" ? "Typical range: 8 in 10 published lab results, by the Folin–Ciocalteu colour test" : "Lowest to highest published lab result, by the Folin–Ciocalteu colour test") : sl.extra?.v,
+      src: uniq(sl.extra?.src ?? []),
       scale: range ? { at: (polyPct(range.low) + polyPct(range.high)) / 2, span: [polyPct(range.low), polyPct(range.high)] } : undefined,
       rank: rankLine(c.lang, v.slug, polyMid, true, "{place} highest of {count} varieties measured with the same lab method", "{place} lowest of {count} varieties measured with the same lab method"),
       wide: false,
@@ -261,7 +261,7 @@ export function summaryFor(v: Variety, c: VarietyContent): string[] {
   const out: string[] = [];
   const taste = ({ 1: "mild", 2: "medium", 3: "strong" } as const)[v.intensity];
   out.push(`${name} oil has ${taste} bitterness and pepper.`);
-  if (range) out.push(tf(c.lang, "It carries {low} to {high} mg/kg of polyphenols.", { low: numFor(c.lang)(range.low), high: numFor(c.lang)(range.high) }));
+  if (range) out.push(tf(c.lang, range.kind === "typical" ? "8 in 10 published oils carry {low} to {high} mg/kg of polyphenols." : "It carries {low} to {high} mg/kg of polyphenols.", { low: numFor(c.lang)(range.low), high: numFor(c.lang)(range.high) }));
   if (months) {
     const when = months[0] === months[1] ? `in ${MONTH_LONG[months[0]]}` : `from ${MONTH_LONG[months[0]]} to ${MONTH_LONG[months[1]]}`;
     out.push(grams ? `The olives are picked ${when} and weigh ${grams.replace(/^Under/, "under").replace(/ g$/, " grams")} each.` : `The olives are picked ${when}.`);

@@ -70,7 +70,12 @@ const back = (k: string, label: string) => { (backs[k] ??= []).includes(label) |
 (sl.nameOrigin?.src ?? []).forEach((k) => back(k, T("Name origin")));
 (NAME_TRAP[v.slug]?.src ?? []).forEach((k) => back(k, T("Not to be confused with")));
 tiles.forEach((x) => x.src.forEach((k) => back(k, x.label)));
-const rangeNote = labRange(v.slug)?.note;
+const lr = labRange(v.slug);
+const rangeNote = lr
+  ? lr.kind === "typical"
+    ? tf(c.lang, "The middle 80% of {k} published figures from {m} studies (the typical range), by the Folin–Ciocalteu colour test on extra virgin oils. Single oils ran from {min} to {max} mg/kg.", { k: numFor(c.lang)(lr.n), m: numFor(c.lang)(lr.studies), min: numFor(c.lang)(lr.min), max: numFor(c.lang)(lr.max) })
+    : tf(c.lang, "Lowest to highest of {k} published figures from {m} studies, by the Folin–Ciocalteu colour test on extra virgin oils.", { k: numFor(c.lang)(lr.n), m: numFor(c.lang)(lr.studies) })
+  : null;
 const byGroup = (g: string) => tiles.filter((x) => x.group === g);
 const tile = (k: string) => tiles.find((x) => x.key === k)!;
 const strips = mode === "e" ? scalesAll(c) : {};
@@ -350,7 +355,7 @@ const fill = (list: Tile[], cols: number) => {
         <div class="p2-block p2-sources">
           <h2>{T("Sources")}</h2>
           <ol>
-            {rangeNote && <li class="p2-src-note">{T("Polyphenols")}{colon} {T(rangeNote)}</li>}
+            {rangeNote && <li class="p2-src-note">{T("Polyphenols")}{colon} {rangeNote}</li>}
             {srcOrder.map((k, n) => <li id={`src-${n + 1}`}>{backs[k] && <b>{backs[k].join(", ")}{colon} </b>}<a href={SOURCES[k].url} rel="noopener" target="_blank">{SOURCES[k].cite}</a>, {SOURCES[k].title}. {SOURCES[k].venue}.</li>)}
             <li>{T("Photo")}{colon} {photo.author}, {T(photo.licence)}{photo.place ? `, ${T(photo.place)}` : ""}. <a href={photo.page} rel="noopener" target="_blank">{photoHost(photo.page)}</a>.</li>
           </ol>

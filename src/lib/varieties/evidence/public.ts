@@ -14,11 +14,13 @@ export const DATASET = {
 } as const;
 
 /** Why a figure is left out of a range, in the order of the checks. */
-export type LeftOut = "method" | "notevoo" | "late" | "older" | "other";
+export type LeftOut = "method" | "chart" | "notevoo" | "late" | "process" | "older" | "other";
 export const LEFT_OUT_LABEL: Record<LeftOut, string> = {
   method: "Not a Folin–Ciocalteu test",
+  chart: "Read from a chart",
   notevoo: "Not extra virgin",
   late: "Late fruit",
+  process: "Made outside mill practice",
   older: "Older database edition",
   other: "Pooled, unclear or unverified",
 };
@@ -92,6 +94,7 @@ function leftOutOf(reason = ""): LeftOut {
   if (/late fruit|ripe|black|dark-coloured|overripe/i.test(reason)) return "late";
   if (/not extra virgin|lampante|refined|virgin, not extra/i.test(reason)) return "notevoo";
   if (/earlier database|earlier snapshot|older edition/i.test(reason)) return "older";
+  if (/mill practice|processing trial/i.test(reason)) return "process";
   return "other";
 }
 
@@ -142,9 +145,9 @@ export const PUBLIC_FIGURES: PublicFigure[] = POLYPHENOL_FIGURES.map((f) => {
     ripeness: f.ripeness ?? null,
     oilSource: f.oilSource ?? null,
     extraVirgin: f.extraVirgin ?? null,
-    inRange: kept,
-    leftOut: kept ? null : leftOutOf(f.dropReason),
-    leftOutReason: kept ? null : cleanNote(f.dropReason),
+    inRange: kept && !f.chartRead,
+    leftOut: kept ? (f.chartRead ? "chart" : null) : leftOutOf(f.dropReason),
+    leftOutReason: kept ? (f.chartRead ? "The study prints no number for this oil." : null) : cleanNote(f.dropReason),
     study: shortCite(f),
     citation: fullCite(f),
     doi,
@@ -182,13 +185,13 @@ export interface VarietyEvidence {
   studies: number;
   studiesInRange: number;
   countries: string[];
-  range: { low: number; high: number } | null;
+  range: { low: number; high: number; kind: "typical" | "span"; min: number; max: number } | null;
 }
 
 export function evidenceFor(slug: VarietySlug): VarietyEvidence {
   const figures = PUBLIC_FIGURES.filter((f) => f.variety === slug);
   const keys = new Set(POLYPHENOL_FIGURES.filter((f) => f.variety === slug).map(studyKey));
-  const keysIn = new Set(POLYPHENOL_FIGURES.filter((f) => f.variety === slug && f.status === "kept").map(studyKey));
+  const keysIn = new Set(POLYPHENOL_FIGURES.filter((f) => f.variety === slug && f.status === "kept" && !f.chartRead).map(studyKey));
   const r = labRange(slug);
   return {
     slug,
@@ -199,7 +202,7 @@ export function evidenceFor(slug: VarietySlug): VarietyEvidence {
     studies: keys.size,
     studiesInRange: keysIn.size,
     countries: [...new Set(figures.filter((f) => f.inRange).map((f) => f.country))].sort(),
-    range: r ? { low: r.low, high: r.high } : null,
+    range: r ? { low: r.low, high: r.high, kind: r.kind, min: r.min, max: r.max } : null,
   };
 }
 
@@ -246,11 +249,14 @@ export function figuresJson(site: string, version: string) {
 
 /** The range rule, as the files state it. */
 export const RULE_TEXT = [
-  "A range uses Folin–Ciocalteu totals only. HPLC, NMR and LC-MS sums read differently on the same oil and are left out.",
+  "The figure is a Folin–Ciocalteu total printed as a number. HPLC, NMR and LC-MS sums read differently on the same oil, and a figure read off a chart is approximate.",
   "The oil is extra virgin.",
-  "The fruit was picked before full ripeness: a ripeness index of 3 or below on the 0 to 7 scale, and not described as ripe or black. Figures with no ripeness stated are kept.",
-  "The range runs from the lowest to the highest figure that passes.",
+  "The fruit was picked before full ripeness: a ripeness index of 3 or below on the 0 to 7 scale, and not described as ripe or black. Figures with no ripeness stated count.",
+  "The oil was made in a mill at ordinary settings. Processing trials at extreme settings are left out.",
 ];
+
+/** How the counted figures become the range a card shows. */
+export const RANGE_TEXT = "With 8 or more counted figures from 3 or more studies, a variety shows its typical range: the middle 80% of its figures, rounded to the nearest 10. 1 in 10 figures reads below it and 1 in 10 above. With fewer figures, the range runs from the lowest to the highest.";
 
 const FIELD_NOTES: Record<keyof PublicFigure, string> = {
   id: "Stable identifier of the figure",
@@ -271,8 +277,8 @@ const FIELD_NOTES: Record<keyof PublicFigure, string> = {
   ripeness: "Ripeness in words, when there is no index",
   oilSource: "lab mill, commercial mill, producer oil or market oil",
   extraVirgin: "yes, no or not stated",
-  inRange: "true when the figure is part of the published range",
-  leftOut: "method, notevoo, late, older or other, when the figure is left out",
+  inRange: "true when the figure counts toward the range",
+  leftOut: "method, chart, notevoo, late, process, older or other, when the figure is left out",
   leftOutReason: "Why the figure is left out, in words",
   study: "Short citation",
   citation: "Full citation",

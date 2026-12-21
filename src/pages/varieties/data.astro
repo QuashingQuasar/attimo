@@ -8,7 +8,7 @@ import Footer from "@astro/components/Footer.astro";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 import { VARIETIES, hubHrefFor, varietyHrefFor } from "@/lib/varieties/data";
-import { PUBLIC_FIGURES, STUDIES, TOTALS, DATASET, RULE_TEXT, LEFT_OUT_LABEL, METHOD_LABEL, evidenceFor, type PublicFigure, type LeftOut } from "@/lib/varieties/evidence/public";
+import { PUBLIC_FIGURES, STUDIES, TOTALS, DATASET, RULE_TEXT, RANGE_TEXT, LEFT_OUT_LABEL, METHOD_LABEL, evidenceFor, type PublicFigure, type LeftOut } from "@/lib/varieties/evidence/public";
 import { CHANGES, DATA_VERSION } from "@/lib/varieties/evidence/changes";
 import { POLY_MAX } from "@/lib/varieties/lab";
 import { SITE } from "@/lib/certificates";
@@ -73,16 +73,16 @@ const jsonLd = [
         <div>
           <p class="od-kicker"><a href={hubHrefFor("en")}>Olive atlas</a><span>Polyphenol data</span></p>
           <h1>{num(TOTALS.figures)} published polyphenol figures for {TOTALS.varieties} olive varieties</h1>
-          <p class="od-lead">These are the figures behind every polyphenol range in the olive atlas, from {num(TOTALS.studies)} studies in {TOTALS.countries} countries. Each one names its study, test method, ripeness, region and harvest. {num(TOTALS.inRange)} figures make up the ranges; the other {num(leftOutTotal)} are left out, each with its reason.</p>
+          <p class="od-lead">These are the figures behind every polyphenol range in the olive atlas, from {num(TOTALS.studies)} studies in {TOTALS.countries} countries. Each one names its study, test method, ripeness, region and harvest. {num(TOTALS.inRange)} figures count toward the ranges; the other {num(leftOutTotal)} are left out, each with its reason.</p>
           <dl class="od-stats">
             <div><dt>Figures</dt><dd>{num(TOTALS.figures)}</dd></div>
-            <div><dt>In a range</dt><dd>{num(TOTALS.inRange)}</dd></div>
+            <div><dt>Counted</dt><dd>{num(TOTALS.inRange)}</dd></div>
             <div><dt>Studies</dt><dd>{num(TOTALS.studies)}</dd></div>
             <div><dt>Countries</dt><dd>{TOTALS.countries}</dd></div>
           </dl>
           <p class="od-lic">Version {fmtDate(DATA_VERSION)}. © ATTIMO. To cite a figure or a range, link this page.</p>
         </div>
-        <figure class="od-funnel" aria-label={`From ${num(TOTALS.figures)} published figures to ${num(TOTALS.inRange)} in the ranges`}>
+        <figure class="od-funnel" aria-label={`From ${num(TOTALS.figures)} published figures to ${num(TOTALS.inRange)} counted`}>
           <ol>
             {funnel.map((f, k) => (
               <li class={k === 0 ? "is-all" : ""}>
@@ -91,7 +91,7 @@ const jsonLd = [
                 <span class="od-fn">{k === 0 ? num(f.n) : `−${num(f.cut)}`}</span>
               </li>
             ))}
-            <li class="is-in"><span class="od-fl">In the ranges</span><span class="od-fb"><b style={`width:${(TOTALS.inRange / TOTALS.figures) * 100}%;`}></b></span><span class="od-fn">{num(TOTALS.inRange)}</span></li>
+            <li class="is-in"><span class="od-fl">Counted</span><span class="od-fb"><b style={`width:${(TOTALS.inRange / TOTALS.figures) * 100}%;`}></b></span><span class="od-fn">{num(TOTALS.inRange)}</span></li>
           </ol>
         </figure>
         </div>
@@ -118,14 +118,15 @@ const jsonLd = [
       <section class="od-sec">
         <div class="od-wrap">
           <h2>Each variety's range, with the figures behind it</h2>
-          <p class="od-p">Ranges run from the lowest to the highest figure that passes the checks. A variety with no passing figure shows no range.</p>
+          <p class="od-p">{RANGE_TEXT} A variety with no counted figure shows no range.</p>
           <table class="od-vars">
-            <thead><tr><th>Variety</th><th>Range, mg/kg</th><th class="od-barh" aria-hidden="true"><span>0</span><span>{num(POLY_MAX)}</span></th><th>In range</th><th>Left out</th><th>Studies</th><th>Grown in</th></tr></thead>
+            <thead><tr><th>Variety</th><th>Range, mg/kg</th><th>Single oils</th><th class="od-barh" aria-hidden="true"><span>0</span><span>{num(POLY_MAX)}</span></th><th>Counted</th><th>Left out</th><th>Studies</th><th>Grown in</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr>
                   <td><a href={`${varietyHrefFor("en", r.slug)}#data`}>{r.name}</a></td>
-                  <td>{r.range ? `${num(r.range.low)}–${num(r.range.high)}` : <span class="od-na">No range yet</span>}</td>
+                  <td>{r.range ? <>{num(r.range.low)}–{num(r.range.high)}<small class="od-kind">{r.range.kind === "typical" ? "Typical" : "Lowest to highest"}</small></> : <span class="od-na">No range yet</span>}</td>
+                  <td>{r.range ? `${num(r.range.min)}–${num(r.range.max)}` : "–"}</td>
                   <td class="od-bar" aria-hidden="true"><span>{r.range && <b style={`left:${pct(r.range.low)}%;width:${Math.max(1.2, pct(r.range.high) - pct(r.range.low))}%;`}></b>}{r.figures.map((f) => <i class={f.inRange ? "in" : ""} style={`left:${pct(f.value ?? f.low ?? 0)}%;`}></i>)}</span></td>
                   <td>{num(r.inRange)}</td>
                   <td>{num(r.leftOut)}</td>
@@ -147,7 +148,7 @@ const jsonLd = [
             </label>
             <div class="od-pills" role="radiogroup" aria-label="Status">
               <button type="button" data-s="" aria-pressed="true">All</button>
-              <button type="button" data-s="in" aria-pressed="false">In a range</button>
+              <button type="button" data-s="in" aria-pressed="false">Counted</button>
               <button type="button" data-s="out" aria-pressed="false">Left out</button>
             </div>
             <label class="od-q"><span>Search</span><input type="search" data-f="q" placeholder="Study, region, year" /></label>
@@ -164,7 +165,7 @@ const jsonLd = [
                   <td data-k="Ripeness">{ripe(f)}</td>
                   <td data-k="Where and when">{where(f)}</td>
                   <td data-k="Study">{f.url ? <a href={f.url} rel="noopener" target="_blank" title={f.citation}>{f.study}</a> : <span title={f.citation}>{f.study}</span>}{f.locator && <small>{f.locator}</small>}</td>
-                  <td data-k="Status">{f.inRange ? <span class="od-in">In a range</span> : <span class="od-out">{LEFT_OUT_LABEL[f.leftOut!]}{f.leftOutReason && <small>{f.leftOutReason}</small>}</span>}</td>
+                  <td data-k="Status">{f.inRange ? <span class="od-in">Counted</span> : <span class="od-out">{LEFT_OUT_LABEL[f.leftOut!]}{f.leftOutReason && <small>{f.leftOutReason}</small>}</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -263,6 +264,7 @@ const jsonLd = [
   .od-small { margin-top: 16px; font-size: .9rem; line-height: 1.55; color: rgb(var(--l-ink-rgb) / .6); }
   .od-vars, .od-all { width: 100%; border-collapse: collapse; }
   .od-vars td:first-child a { font-weight: 600; }
+  .od-kind { display: block; font-size: .75rem; color: rgb(var(--l-ink-rgb) / .55); }
   .od-na { color: rgb(var(--l-ink-rgb) / .5); }
   .od-barh { width: 26%; }
   .od-barh span { font-family: 'Space Grotesk', sans-serif; font-weight: 400; font-size: .78rem; letter-spacing: 0; color: rgb(var(--l-ink-rgb) / .5); }
@@ -295,7 +297,7 @@ const jsonLd = [
     .od-wrap { padding: 0 20px; }
     .od-head { padding-top: 120px; }
     .od-two, .od-hero { grid-template-columns: 1fr; gap: 48px; }
-    .od-vars th:nth-child(3), .od-vars td:nth-child(3), .od-vars th:nth-child(7), .od-vars td:nth-child(7) { display: none; }
+    .od-vars th:nth-child(3), .od-vars td:nth-child(3), .od-vars th:nth-child(4), .od-vars td:nth-child(4), .od-vars th:nth-child(8), .od-vars td:nth-child(8) { display: none; }
     .od-all thead { display: none; }
     .od-all tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; padding: 14px 0; border-bottom: 1px dashed rgb(var(--l-ink-rgb) / .3); }
     .od-all tr[hidden] { display: none; }

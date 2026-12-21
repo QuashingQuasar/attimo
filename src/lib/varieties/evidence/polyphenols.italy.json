@@ -3298,7 +3298,8 @@
     "dropReason": "LC-MS/MS sum of 9 phenols, not Folin",
     "kind": "article",
     "note": "Three-season mean, two trees per cultivar, Abencor. Read from the Zenodo preprint; not compared with the version of record. Runs 2–5× Folin totals.",
-    "from": "polyphenol-comparable-r9.md"
+    "from": "polyphenol-comparable-r9.md",
+    "chartRead": true
   },
   {
     "id": "frantoio-miho2021-1",
@@ -3320,7 +3321,8 @@
     "dropReason": "LC-MS/MS sum of 9 phenols, not Folin",
     "kind": "article",
     "note": "Three-season mean, two trees per cultivar, Abencor. Read from the Zenodo preprint; not compared with the version of record. Runs 2–5× Folin totals.",
-    "from": "polyphenol-comparable-r9.md"
+    "from": "polyphenol-comparable-r9.md",
+    "chartRead": true
   },
   {
     "id": "frantoio-bajoub2017-1",
@@ -3427,7 +3429,8 @@
     "dropReason": "method not named (cites Reg. EU 61/2011, which sets no phenol method)",
     "kind": "article",
     "note": "Mean of 2009–2010. Ripeness index for Leccino not given in the notes (Maurino, the ripest of the three, was RI ≈ 4.0).",
-    "from": "new-varieties-r9-italy.md"
+    "from": "new-varieties-r9-italy.md",
+    "chartRead": true
   },
   {
     "id": "carolea-piscopo2018-1",
@@ -4963,7 +4966,8 @@
     "status": "dropped",
     "dropReason": "unit is molar ppm via gallic acid's molecular weight, not mg/kg; values only in a chart",
     "kind": "article",
-    "from": "evidence-r12-italy-south"
+    "from": "evidence-r12-italy-south",
+    "chartRead": true
   },
   {
     "id": "nocellara-rotondo2024-2",
@@ -4986,7 +4990,8 @@
     "status": "dropped",
     "dropReason": "unit is molar ppm via gallic acid's molecular weight, not mg/kg; values only in a chart",
     "kind": "article",
-    "from": "evidence-r12-italy-south"
+    "from": "evidence-r12-italy-south",
+    "chartRead": true
   },
   {
     "id": "carolea-mafrica2021-1",

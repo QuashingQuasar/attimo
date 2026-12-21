@@ -34,7 +34,8 @@
     "kind": "article",
     "note": "Irrigated vs rain-fed, 2 harvests. Listed under Folin in the note, read from the review's table; the original paper and its method were not checked. The DOI is the review's.",
     "from": "polyphenol-ranges-r3.md",
-    "dropReason": "method not confirmed: taken from a review that does not name it"
+    "dropReason": "method not confirmed: taken from a review that does not name it",
+    "chartRead": true
   },
   {
     "id": "koroneiki-anastasopoulos2011-1",
@@ -54,7 +55,8 @@
     "kind": "article",
     "note": "Organic vs conventional. Listed under Folin in the note, read from the review's table; the original paper and its method were not checked. The DOI is the review's.",
     "from": "polyphenol-ranges-r3.md",
-    "dropReason": "method not confirmed: taken from a review that does not name it"
+    "dropReason": "method not confirmed: taken from a review that does not name it",
+    "chartRead": true
   },
   {
     "id": "koroneiki-mansouri2013-1",
@@ -544,7 +546,8 @@
     "dropReason": "LC-MS/MS sum, not Folin",
     "kind": "article",
     "note": "Three-season mean, sum of 9 phenols by LC-MS/MS; World Olive Germplasm Bank, one grove, Abencor mill. Read from the Zenodo preprint (V12), Table 1. Rank 9 of 44; oleocanthal 358, oleacein 541.",
-    "from": "polyphenol-comparable-r9.md"
+    "from": "polyphenol-comparable-r9.md",
+    "chartRead": true
   },
   {
     "id": "koroneiki-bajoub2017-1",
@@ -879,7 +882,8 @@
     "dropReason": "LC-MS/MS sum, not Folin",
     "kind": "article",
     "note": "Three-season mean, sum of 9 phenols by LC-MS/MS; World Olive Germplasm Bank, one grove, Abencor mill. Read from the Zenodo preprint (V12), Table 1. Rank 5 of 44; oleocanthal 1186 (highest of 44), oleacein 875.",
-    "from": "polyphenol-comparable-r9.md"
+    "from": "polyphenol-comparable-r9.md",
+    "chartRead": true
   },
   {
     "id": "kalamon-vitsiou2024-1",
@@ -936,7 +940,8 @@
     "dropReason": "LC-MS/MS sum, not Folin",
     "kind": "article",
     "note": "Three-season mean, sum of 9 phenols by LC-MS/MS; World Olive Germplasm Bank, one grove, Abencor mill. Read from the Zenodo preprint (V12), Table 1. Rank 27 of 44; oleocanthal 190, oleacein 149. Listed as Mastoidis; SSR check in new-varieties-r9-portugal-tunisia-crete.md makes Mastoidis = Tsounati likely, not proven. No Folin figure on Tsounati oil was found (polyphenol-bridges-r9.md §8), so Tsounati has no published range.",
-    "from": "polyphenol-comparable-r9.md"
+    "from": "polyphenol-comparable-r9.md",
+    "chartRead": true
   },
   {
     "id": "tsounati-diamantakos2021-1",
@@ -1757,7 +1762,8 @@
     "oilSource": "lab mill",
     "kind": "article",
     "locator": "Fig. 1, read from chart",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-vekiari2010-2",
@@ -1780,7 +1786,8 @@
     "oilSource": "lab mill",
     "kind": "article",
     "locator": "Fig. 1, read from chart",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-vekiari2010-3",
@@ -1803,7 +1810,8 @@
     "oilSource": "lab mill",
     "kind": "article",
     "locator": "Fig. 1, read from chart",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-katsoyannos2015-1",
@@ -4670,7 +4678,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Lowest of nine Memecik oils malaxed at 30, 45 or 60 °C for 30, 60 or 90 min; this one at 30 °C for 30 min. The paper prints no numbers, so the value is read from the chart (about ±5). Method Gutfinger (1981), a Folin–Ciocalteu assay, gallic acid. Free acidity 0.64–0.69 %, K232 1.56–1.88, K270 0.07–0.13 (Figs 1, 3, 4). Ripeness and harvest year not stated; the authors found no significant effect of malaxation on total phenols.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "variety": "memecik",
@@ -4692,7 +4701,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Highest of nine Memecik oils malaxed at 30, 45 or 60 °C for 30, 60 or 90 min; this one at 60 °C for 60 min. The paper prints no numbers, so the value is read from the chart (about ±5). Method Gutfinger (1981), a Folin–Ciocalteu assay, gallic acid. Free acidity 0.64–0.69 %, K232 1.56–1.88, K270 0.07–0.13 (Figs 1, 3, 4). Ripeness and harvest year not stated; the authors found no significant effect of malaxation on total phenols.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "variety": "memecik",
@@ -5823,7 +5833,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Approximate: no Koroneiki number is printed, so the value is read from the bar chart. Folin–Ciocalteu at 735 nm, tyrosol equivalents. One oil extraction per cultivar and site; five-year-old potted trees, fruit picked at semi-black skin (MI 2.52 ± 1.2).",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nissim2020-2",
@@ -5848,7 +5859,8 @@
     "dropReason": "late fruit (MI 3.63)",
     "kind": "article",
     "note": "Approximate chart reading. Folin–Ciocalteu, tyrosol equivalents.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nissim2020-3",
@@ -5873,7 +5885,8 @@
     "dropReason": "method not named as Folin (2017 oils were analysed by SPE and HPLC per IOC Doc 29)",
     "kind": "article",
     "note": "Approximate chart reading. In 2017 the paper switched from Folin to HPLC biophenols; the figure does not say which measure it plots.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nissim2020-4",
@@ -5898,7 +5911,8 @@
     "dropReason": "method not named as Folin (2017 oils were analysed by SPE and HPLC per IOC Doc 29)",
     "kind": "article",
     "note": "Approximate chart reading. In 2017 the paper switched from Folin to HPLC biophenols; the figure does not say which measure it plots.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-arafat2022-1",
@@ -5922,7 +5936,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Folin–Ciocalteu at 725 nm after methanol/water extraction, gallic acid. Hand-picked; no ripening index. Acidity 0.33/0.40 %, peroxide 1.05/3.10, K232 0.83/1.09. Read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-arafat2022-2",
@@ -5946,7 +5961,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Folin–Ciocalteu at 725 nm after methanol/water extraction, gallic acid. Hand-picked; no ripening index. Acidity 0.33/0.40 %, peroxide 1.05/3.10, K232 0.83/1.09. Read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-ahmed2019-1",
@@ -5971,7 +5987,8 @@
     "dropReason": "method not named as Folin",
     "kind": "article",
     "note": "The method is cited only to Christie 1982 (Lipid Analysis), which is not a Folin method. Acidity 0.22 %, K232 2.02/2.11. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-ahmed2019-2",
@@ -5996,7 +6013,8 @@
     "dropReason": "method not named as Folin",
     "kind": "article",
     "note": "The method is cited only to Christie 1982 (Lipid Analysis), which is not a Folin method. Acidity 0.22 %, K232 2.02/2.11. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-shaheen2015-1",
@@ -6021,7 +6039,8 @@
     "dropReason": "method not named as Folin",
     "kind": "article",
     "note": "The paper cites Baccouri et al. 2008 only for isolating the phenols and never names the colour reagent. Oil production and quality parameters are not described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-shaheen2015-2",
@@ -6046,7 +6065,8 @@
     "dropReason": "method not named as Folin",
     "kind": "article",
     "note": "The paper cites Baccouri et al. 2008 only for isolating the phenols and never names the colour reagent. Oil production and quality parameters are not described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-shaheen2015-3",
@@ -6071,7 +6091,8 @@
     "dropReason": "method not named as Folin",
     "kind": "article",
     "note": "The paper cites Baccouri et al. 2008 only for isolating the phenols and never names the colour reagent. Oil production and quality parameters are not described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-shaheen2015-4",
@@ -6096,7 +6117,8 @@
     "dropReason": "method not named as Folin; late fruit (MI 3.25)",
     "kind": "article",
     "note": "The paper cites Baccouri et al. 2008 only for isolating the phenols and never names the colour reagent. Oil production and quality parameters are not described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-shaheen2015-5",
@@ -6121,7 +6143,8 @@
     "dropReason": "method not named as Folin",
     "kind": "article",
     "note": "The paper cites Baccouri et al. 2008 only for isolating the phenols and never names the colour reagent. Oil production and quality parameters are not described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-shaheen2015-6",
@@ -6146,7 +6169,8 @@
     "dropReason": "method not named as Folin",
     "kind": "article",
     "note": "The paper cites Baccouri et al. 2008 only for isolating the phenols and never names the colour reagent. Oil production and quality parameters are not described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-shaheen2015-7",
@@ -6171,7 +6195,8 @@
     "dropReason": "method not named as Folin",
     "kind": "article",
     "note": "The paper cites Baccouri et al. 2008 only for isolating the phenols and never names the colour reagent. Oil production and quality parameters are not described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-shaheen2015-8",
@@ -6196,7 +6221,8 @@
     "dropReason": "method not named as Folin; late fruit (MI 3.3)",
     "kind": "article",
     "note": "The paper cites Baccouri et al. 2008 only for isolating the phenols and never names the colour reagent. Oil production and quality parameters are not described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-eid2012-1",
@@ -6218,7 +6244,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Folin–Ciocalteu at 750 nm (Gamez-Meza 1999). Acidity 0.43 %, peroxide 2.73, K232 1.89, K270 0.16. No ripeness given. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-hassanein2022-1",
@@ -6242,7 +6269,8 @@
     "dropReason": "unit unclear (table and footnote disagree)",
     "kind": "article",
     "note": "6.879 ± 0.14. Folin–Ciocalteu by citation of the authors' earlier method. The table unit (mg/10 g) and the footnote unit (µg GAE/g) differ tenfold, so the figure cannot be placed. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-khalil2025-1",
@@ -6266,7 +6294,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Gutfinger 1981 method (Folin–Ciocalteu). The methods say caffeic acid, the table header gallic acid. Acidity 0.45 %, peroxide 3.05, K232 1.38, K270 0.047. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-atta2024-1",
@@ -6374,7 +6403,8 @@
     "dropReason": "method not named; oil solvent-extracted",
     "kind": "article",
     "note": "The paper says total phenolic content 'was calculated by weighing'; only a Soxhlet hexane extraction is described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-ismail2024-2",
@@ -6398,7 +6428,8 @@
     "dropReason": "method not named; oil solvent-extracted",
     "kind": "article",
     "note": "The paper says total phenolic content 'was calculated by weighing'; only a Soxhlet hexane extraction is described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-ismail2024-3",
@@ -6422,7 +6453,8 @@
     "dropReason": "method not named; oil solvent-extracted",
     "kind": "article",
     "note": "The paper says total phenolic content 'was calculated by weighing'; only a Soxhlet hexane extraction is described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-ismail2024-4",
@@ -6446,7 +6478,8 @@
     "dropReason": "method not named; oil solvent-extracted",
     "kind": "article",
     "note": "The paper says total phenolic content 'was calculated by weighing'; only a Soxhlet hexane extraction is described. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-1",
@@ -6496,7 +6529,8 @@
     "dropReason": "mean pools late fruit and non-extra-virgin oil (16 Nov: MI 3.5–4.0, acidity 0.82–1.87 %)",
     "kind": "article",
     "note": "Seasonal mean of four harvest dates. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-3",
@@ -6522,7 +6556,8 @@
     "dropReason": "mean pools late fruit and non-extra-virgin oil (16 Nov: MI 3.5–4.0, acidity 0.82–1.87 %)",
     "kind": "article",
     "note": "Seasonal mean of four harvest dates. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-4",
@@ -6548,7 +6583,8 @@
     "dropReason": "mean pools late fruit and non-extra-virgin oil (16 Nov: MI 3.5–4.0, acidity 0.82–1.87 %)",
     "kind": "article",
     "note": "Seasonal mean of four harvest dates. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-5",
@@ -6572,7 +6608,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Approximate value read from the bar chart (about ±10 mg/kg); the per-date numbers are not printed. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-6",
@@ -6596,7 +6633,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Approximate value read from the bar chart (about ±10 mg/kg); the per-date numbers are not printed. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-7",
@@ -6621,7 +6659,8 @@
     "dropReason": "late fruit (MI 3.7); not extra virgin (acidity above 0.8 %)",
     "kind": "article",
     "note": "Approximate value read from the bar chart (about ±10 mg/kg); the per-date numbers are not printed. Acidity on 16 November exceeded 0.8 %. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-8",
@@ -6645,7 +6684,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Approximate value read from the bar chart (about ±10 mg/kg); the per-date numbers are not printed. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-9",
@@ -6669,7 +6709,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Approximate value read from the bar chart (about ±10 mg/kg); the per-date numbers are not printed. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-10",
@@ -6693,7 +6734,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Approximate value read from the bar chart (about ±10 mg/kg); the per-date numbers are not printed. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-11",
@@ -6718,7 +6760,8 @@
     "dropReason": "late fruit (MI 3.53); not extra virgin (acidity above 0.8 %)",
     "kind": "article",
     "note": "Approximate value read from the bar chart (about ±10 mg/kg); the per-date numbers are not printed. Acidity on 16 November exceeded 0.8 %. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-12",
@@ -6742,7 +6785,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Approximate value read from the bar chart (about ±10 mg/kg); the per-date numbers are not printed. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-13",
@@ -6766,7 +6810,8 @@
     "status": "kept",
     "kind": "article",
     "note": "Approximate value read from the bar chart (about ±10 mg/kg); the per-date numbers are not printed. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-14",
@@ -6791,7 +6836,8 @@
     "dropReason": "late fruit (MI 3.03)",
     "kind": "article",
     "note": "Approximate value read from the bar chart (about ±10 mg/kg); the per-date numbers are not printed. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-nagaty2024-15",
@@ -6816,7 +6862,8 @@
     "dropReason": "late fruit (MI 4.0); not extra virgin (acidity above 0.8 %)",
     "kind": "article",
     "note": "Approximate value read from the bar chart (about ±10 mg/kg); the per-date numbers are not printed. Acidity on 16 November exceeded 0.8 %. Full text read from an archived copy of the journal PDF.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "koroneiki-dacroce2012-1",
@@ -7082,7 +7129,8 @@
     "dropReason": "abstract only; method not named; approximate figure",
     "kind": "article",
     "note": "Abstract: the highest phenolic content, 'approximately 1 g kg−1', came from rain-fed Koroneiki; the maturity index for that oil is not given in the abstract.",
-    "from": "evidence-r12-east"
+    "from": "evidence-r12-east",
+    "chartRead": true
   },
   {
     "id": "bjelica-sindrak2007-3",
@@ -7555,7 +7603,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-soldo2024-4",
@@ -7579,7 +7628,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-soldo2024-5",
@@ -7603,7 +7653,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-soldo2024-6",
@@ -7627,7 +7678,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-soldo2024-7",
@@ -7652,7 +7704,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-soldo2024-8",
@@ -7676,7 +7729,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-soldo2024-9",
@@ -7700,7 +7754,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-soldo2024-10",
@@ -7724,7 +7779,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-soldo2024-11",
@@ -7748,7 +7804,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-soldo2024-12",
@@ -7773,7 +7830,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-soldo2024-13",
@@ -7798,7 +7856,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-soldo2024-14",
@@ -7823,7 +7882,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051971",
     "doiVerified": true,
     "kind": "article",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-jukicspika2021-5",
@@ -7846,7 +7906,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8144995",
     "kind": "article",
     "status": "dropped",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-jukicspika2021-6",
@@ -7869,7 +7930,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8144995",
     "kind": "article",
     "status": "dropped",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-jukicspika2021-7",
@@ -7892,7 +7954,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8144995",
     "kind": "article",
     "status": "dropped",
-    "from": "evidence-r12-west-adriatic"
+    "from": "evidence-r12-west-adriatic",
+    "chartRead": true
   },
   {
     "id": "oblica-toric2020a-1",
