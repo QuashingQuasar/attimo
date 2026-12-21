@@ -80,6 +80,17 @@ const IOC = (path: string, name: string): SourceRef => ({
 // Sourcing notes, with every figure and where it was read:
 // side-session-notes/variety-sources-A.md and -B.md (21 Dec 2026).
 export const SOURCES: Record<string, SourceRef> = {
+  // Round-4 lab sources (slot research, Dec 2026)
+  "ioc-italy2012": { cite: "International Olive Council, 2012", title: "Policies: Italy", venue: "International Olive Council country profile, citing UNAPROL", url: "https://www.internationaloliveoil.org/wp-content/uploads/2019/11/ENGLISH_POLICY_ITALY-2012_OK.pdf" },
+  "ioc-france2012": { cite: "International Olive Council, 2012", title: "Politique: France", venue: "International Olive Council country profile", url: "https://www.internationaloliveoil.org/wp-content/uploads/2019/11/FRANCAIS_politique_France_2012.pdf" },
+  "olivaterm-es": { cite: "OlivaTerm, Spanish entries", title: "OlivaTerm: glosario del olivar y el aceite", venue: "University of Jaén, 2024", url: "https://olivaterm.ujaen.es/es/" },
+  skiada2019: { cite: "Skiada et al., 2019", title: "Preliminary study and observation of Kalamata PDO extra virgin olive oil, in the Messinia region", venue: "Foods 8, 610", url: "https://doi.org/10.3390/foods8120610" },
+  macciola2022: { cite: "Macciola and De Leonardis, 2022", title: "Exceptional long-term durability of Coratina monovarietal extra virgin olive oil", venue: "OCL 29, 24", url: "https://doi.org/10.1051/ocl/2022014" },
+  umbria2025: { cite: "Regione Umbria, 2025", title: "Bilancio fitosanitario olivo 2024–2025", venue: "Regione Umbria, plant health service", url: "https://www.regione.umbria.it/documents/18/26263902/Bilancio+olivo+2024_2025.pdf/1274a17c-9c15-4dc7-afee-1eef232eb733" },
+  "toscana-region": { cite: "Regione Toscana", title: "Olio di oliva", venue: "Regione Toscana, agricultural production pages", url: "https://www.regione.toscana.it/produzioni-vegetali/olio-di-oliva" },
+  oleadb: { cite: "OLEA databank", title: "Cultivar records", venue: "OLEA databank of olive germplasm", url: "https://www.oleadb.it/" },
+  "aua-roussos": { cite: "Roussos, Agricultural University of Athens", title: "Olive cultivars (lecture notes, in Greek)", venue: "Agricultural University of Athens", url: "https://www.aua.gr/roussos/Roussos/pdf/Printing%20Lessons/Olive/9-CVs.pdf" },
+  "arbeca-coop": { cite: "Cooperativa d'Arbeca", title: "Oliva Arbequina", venue: "Cooperativa d'Arbeca, Arbeca (Lleida)", url: "https://www.arbequina.coop/nuestro-aceite/oliva-arbequina/" },
   "olimono-coratina": OLIMONO("CORATINA", "Coratina"),
   "olimono-peranzana": OLIMONO("PERANZANA", "Peranzana"),
   "olimono-frantoio": OLIMONO("FRANTOIO", "Frantoio"),
