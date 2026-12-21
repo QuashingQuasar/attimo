@@ -18,11 +18,13 @@ import { PHOTOS, PINS, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/var
 import { labRange, RIPEN_MONTHS, SEASON, MONTH_SHORT, monthSpan, POLY_MAX, polyPct, fruitClass, fruitGrams } from "@/lib/varieties/lab";
 import type { VarietyContent } from "@/lib/varieties/types";
 import { numFor } from "@/lib/varieties/inline";
+import { tx } from "@/lib/varieties/i18n";
 
 interface Props { content: VarietyContent; locale: Locale; map: "b" | "c"; card: "a" | "b"; live?: boolean }
 const { content: c, locale, map, card, live = false } = Astro.props;
 const A = c.atlas;
 const num = numFor(c.lang);
+const T = (s: string) => tx(c.lang, s);
 const list = ATLAS_ORDER.map((s) => VARIETIES.find((v) => v.slug === s)!);
 // Live pages (/varieties) link to the real profiles; the lab links to its own copies.
 const profileHref = (slug: string) => (live ? varietyHrefFor(c.lang, slug as (typeof VARIETIES)[number]["slug"]) : `/lab/atlas/profile-d/${slug}`);
@@ -64,7 +66,7 @@ const rows = list.map((v) => {
     polyMid: range ? (range.low + range.high) / 2 : -1,
     harvestKey: months ? months[0] * 100 + months[1] : 9999,
     fruitKey: fc ?? -1,
-    monthText: monthSpan(v.slug) ?? "",
+    monthText: T(monthSpan(v.slug) ?? ""),
   };
 });
 const tokStyle = (slug: (typeof list)[number]["slug"]) => {
@@ -72,10 +74,10 @@ const tokStyle = (slug: (typeof list)[number]["slug"]) => {
   return t ? `object-position:${t.at}; transform:scale(${t.zoom}); transform-origin:${t.at};` : `object-position:${PHOTOS[slug].focal};`;
 };
 const LENSES = [
-  { k: "country", label: "Country", note: "" },
-  { k: "poly", label: "Polyphenols", note: "Token size follows the middle of each published range, in mg/kg" },
-  { k: "intensity", label: "Intensity", note: "Light, medium or intense on the IOC tasting grades" },
-  { k: "harvest", label: "Harvest", note: "Pick a month to see which varieties are harvested then" },
+  { k: "country", label: T("Country"), note: "" },
+  { k: "poly", label: T("Polyphenols"), note: T("Token size follows the middle of each published range, in mg/kg") },
+  { k: "intensity", label: T("Intensity"), note: T("Light, medium or intense on the IOC tasting grades") },
+  { k: "harvest", label: T("Harvest"), note: T("Pick a month to see which varieties are harvested then") },
 ];
 ---
 
@@ -88,8 +90,8 @@ const LENSES = [
         <div class="lm-mapcol">
           <div class="lm-hud">
             <div class="lm-title">
-              <h1>Olive atlas</h1>
-              <p class="lm-desc">Hover over a variety to learn more</p>
+              <h1>{T("Olive atlas")}</h1>
+              <p class="lm-desc">{T("Hover over a variety to learn more")}</p>
               <div class="lm-legend">
                 {countries.map((k) => <span style={`--cc:${COUNTRY_COLOUR[k]};`}><i></i>{c.countries[k]}</span>)}
               </div>
@@ -97,17 +99,17 @@ const LENSES = [
             <div class="lm-views" role="tablist">
               <button type="button" class="lm-view" data-view="map" aria-selected="true">{A.views.map}</button>
               <button type="button" class="lm-view" data-view="collection" aria-selected="false">{A.views.collection}</button>
-              <button type="button" class="lm-view" data-view="list" aria-selected="false">List</button>
+              <button type="button" class="lm-view" data-view="list" aria-selected="false">{T("List")}</button>
             </div>
           </div>
 
           {map === "c" && (
             <div class="lm-lenses">
-              <div class="lm-lens-btns" role="group" aria-label="Map lens">
+              <div class="lm-lens-btns" role="group" aria-label={T("Map lens")}>
                 {LENSES.map((l, i) => <button type="button" class="lm-lens" data-lens={l.k} aria-pressed={i === 0 ? "true" : "false"}>{l.label}</button>)}
               </div>
-              <div class="lm-months" role="group" aria-label="Harvest month">
-                {SEASON.map((m) => <button type="button" class="lm-month" data-month={m} aria-pressed="false">{MONTH_SHORT[m]}</button>)}
+              <div class="lm-months" role="group" aria-label={T("Harvest month")}>
+                {SEASON.map((m) => <button type="button" class="lm-month" data-month={m} aria-pressed="false">{T(MONTH_SHORT[m])}</button>)}
               </div>
               {LENSES.filter((l) => l.note).map((l) => <p class="lm-lens-note" data-for={l.k}>{l.note}</p>)}
             </div>
@@ -167,9 +169,9 @@ const LENSES = [
         {map === "b" && (
           <aside class="lm-panel" aria-live="polite">
             <div class="lm-pager">
-              <button type="button" class="lm-pg" data-step="-1" aria-label="Previous variety">←</button>
+              <button type="button" class="lm-pg" data-step="-1" aria-label={T("Previous variety")}>←</button>
               <span class="lm-pg-label"><b data-pg-no>01</b> of {ATLAS_ORDER.length}</span>
-              <button type="button" class="lm-pg" data-step="1" aria-label="Next variety">→</button>
+              <button type="button" class="lm-pg" data-step="1" aria-label={T("Next variety")}>→</button>
             </div>
             <div class="lm-panel-cards">
               {list.map((v, i) => (
@@ -178,12 +180,12 @@ const LENSES = [
                 </div>
               ))}
             </div>
-            <a class="lm-open" data-open href={profileHref(list[0].slug)}>Open the full profile <span aria-hidden="true">→</span></a>
+            <a class="lm-open" data-open href={profileHref(list[0].slug)}>{T("Open the full profile")} <span aria-hidden="true">→</span></a>
           </aside>
         )}
 
         {map === "c" && (
-          <nav class="lm-dock" aria-label="All varieties">
+          <nav class="lm-dock" aria-label={T("All varieties")}>
             {pins.map((p) => (
               <a class="lm-dock-item" href={profileHref(p.v.slug)} data-slug={p.v.slug} data-months={p.months} style={`--cc:${COUNTRY_COLOUR[p.v.country]};`}>
                 <span class="lm-dock-tok"><img src={PHOTOS[p.v.slug].src} alt="" loading="lazy" style={tokStyle(p.v.slug)} /></span>
@@ -205,13 +207,13 @@ const LENSES = [
         <table class="lm-table">
           <thead>
             <tr>
-              <th scope="col"><button type="button" data-sort="name">Variety</button></th>
-              <th scope="col"><button type="button" data-sort="country">Country</button></th>
-              <th scope="col"><button type="button" data-sort="poly">Polyphenols</button></th>
-              <th scope="col"><button type="button" data-sort="intensity">Intensity</button></th>
-              <th scope="col"><button type="button" data-sort="harvest">Harvest</button></th>
-              <th scope="col"><button type="button" data-sort="fruit">Olive weight</button></th>
-              <th scope="col">Tastes of</th>
+              <th scope="col"><button type="button" data-sort="name">{T("Variety")}</button></th>
+              <th scope="col"><button type="button" data-sort="country">{T("Country")}</button></th>
+              <th scope="col"><button type="button" data-sort="poly">{T("Polyphenols")}</button></th>
+              <th scope="col"><button type="button" data-sort="intensity">{T("Intensity")}</button></th>
+              <th scope="col"><button type="button" data-sort="harvest">{T("Harvest")}</button></th>
+              <th scope="col"><button type="button" data-sort="fruit">{T("Olive weight")}</button></th>
+              <th scope="col">{T("Tastes of")}</th>
             </tr>
           </thead>
           <tbody>
@@ -219,7 +221,7 @@ const LENSES = [
               <tr data-name={r.v.name} data-country={c.countries[r.v.country]} data-poly={r.polyMid} data-intensity={r.v.intensity} data-harvest={r.harvestKey} data-fruit={r.fruitKey} style={`--cc:${COUNTRY_COLOUR[r.v.country]};`}>
                 <th scope="row"><a href={profileHref(r.v.slug)}><span class="lm-row-tok"><img src={PHOTOS[r.v.slug].src} alt="" loading="lazy" style={tokStyle(r.v.slug)} /></span>{r.v.slug === "nocellara" ? "Nocellara del Belice" : r.v.name}</a></th>
                 <td><span class="lm-row-cc"><i></i>{c.countries[r.v.country]}</span><small>{c.varieties[r.v.slug].region}</small></td>
-                <td>{r.range ? <><b>{num(r.range.low)}–{num(r.range.high)}</b> mg/kg<span class="lm-row-band"><b style={`left:${polyPct(r.range.low)}%;width:${Math.max(1.5, polyPct(r.range.high) - polyPct(r.range.low))}%;`}></b></span></> : <span class="lm-row-none">–</span>}</td>
+                <td>{r.range ? <><b>{num(r.range.low)}–{num(r.range.high)}</b> {T("mg/kg")}<span class="lm-row-band"><b style={`left:${polyPct(r.range.low)}%;width:${Math.max(1.5, polyPct(r.range.high) - polyPct(r.range.low))}%;`}></b></span></> : <span class="lm-row-none">–</span>}</td>
                 <td><b>{c.intensity[r.v.intensity]}</b><span class="lm-row-steps">{[1, 2, 3].map((i) => <i class={i <= r.v.intensity ? "on" : ""}></i>)}</span></td>
                 <td>{r.months ? <><b>{r.monthText}</b><span class="lm-row-season">{SEASON.map((m) => <i class={m >= r.months![0] && m <= r.months![1] ? "on" : ""}></i>)}</span></> : <span class="lm-row-none">–</span>}</td>
                 <td>{r.grams ? <b>{r.grams}</b> : <span class="lm-row-none">–</span>}</td>

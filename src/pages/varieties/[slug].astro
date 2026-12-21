@@ -1,35 +1,10 @@
 ---
-import BaseLayout from "@astro/layouts/BaseLayout.astro";
-import LabProfile2 from "@astro/components/lab/LabProfile2.astro";
-import { DEFAULT_LOCALE } from "@/lib/i18n/config";
-import { getDict } from "@/lib/i18n/dictionaries";
-import { VARIETIES, varietyHrefFor, varietyHreflangs, type Variety } from "@/lib/varieties/data";
-import { getVarietyIndexOils } from "@/lib/varieties/indexOils";
-import { VARIETY_CONTENT } from "@/lib/varieties/content";
-import { varietyJsonLd } from "@/lib/varieties/jsonLd";
-import { SITE } from "@/lib/certificates";
+import VarietyProfileRoute from "@astro/components/varieties/VarietyProfileRoute.astro";
+import { VARIETIES, type Variety } from "@/lib/varieties/data";
 
 export function getStaticPaths() {
   return VARIETIES.map((v) => ({ params: { slug: v.slug }, props: { variety: v } }));
 }
 const { variety } = Astro.props as { variety: Variety };
-const locale = DEFAULT_LOCALE;
-const t = getDict(locale);
-const c = VARIETY_CONTENT.en;
-const oils = await getVarietyIndexOils(variety);
-const canonical = `${SITE}${varietyHrefFor("en", variety.slug)}`;
 ---
-
-<BaseLayout
-  title={c.varieties[variety.slug].title}
-  description={c.varieties[variety.slug].description}
-  canonical={canonical}
-  bodyStyle="background-color:var(--l-bg);"
-  jsonLd={varietyJsonLd(c, variety, oils, canonical)}
-  hreflangs={varietyHreflangs(variety.slug)}
-  htmlLang="en"
-  announceTier2={t.announce.freeShipping2}
-  announceTier3={t.announce.freeShipping3}
->
-  <LabProfile2 content={c} variety={variety} oils={oils} locale={locale} mode="d" live />
-</BaseLayout>
+<VarietyProfileRoute lang="en" variety={variety} />

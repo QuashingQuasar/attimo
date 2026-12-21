@@ -1,0 +1,43 @@
+---
+// The atlas hub in one language: /varieties and its localised twins.
+import BaseLayout from "@astro/layouts/BaseLayout.astro";
+import LabAtlas from "@astro/components/lab/LabAtlas.astro";
+import { DEFAULT_LOCALE, SLUG_TO_LOCALE } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n/dictionaries";
+import { VARIETIES, hubHrefFor, varietyHrefFor, hubHreflangs, type VarietyLang } from "@/lib/varieties/data";
+import { VARIETY_CONTENT } from "@/lib/varieties/content";
+import { SITE } from "@/lib/certificates";
+
+interface Props { lang: VarietyLang }
+const { lang } = Astro.props;
+const LOCALE_SLUG: Record<VarietyLang, string> = { en: "", de: "de", fr: "fr", sv: "se", da: "dk", nl: "nl", pl: "pl", cs: "cz" };
+const locale = lang === "en" ? DEFAULT_LOCALE : SLUG_TO_LOCALE[LOCALE_SLUG[lang]];
+const t = getDict(locale);
+const c = VARIETY_CONTENT[lang]!;
+const canonical = `${SITE}${hubHrefFor(lang)}`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: c.hub.h1,
+    url: canonical,
+    inLanguage: lang,
+    numberOfItems: VARIETIES.length,
+    itemListElement: VARIETIES.map((v, i) => ({ "@type": "ListItem", position: i + 1, name: v.name, url: `${SITE}${varietyHrefFor(lang, v.slug)}` })),
+  },
+];
+---
+
+<BaseLayout
+  title={c.hub.title}
+  description={c.hub.description}
+  canonical={canonical}
+  bodyStyle="background-color:var(--l-bg);"
+  jsonLd={jsonLd}
+  hreflangs={hubHreflangs()}
+  htmlLang={lang}
+  announceTier2={t.announce.freeShipping2}
+  announceTier3={t.announce.freeShipping3}
+>
+  <LabAtlas content={c} locale={locale} map="c" card="b" live />
+</BaseLayout>

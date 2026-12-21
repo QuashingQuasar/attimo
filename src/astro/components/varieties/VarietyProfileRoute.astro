@@ -1,0 +1,35 @@
+---
+// One variety's profile in one language: /varieties/<slug> and its localised twins.
+import BaseLayout from "@astro/layouts/BaseLayout.astro";
+import LabProfile2 from "@astro/components/lab/LabProfile2.astro";
+import { DEFAULT_LOCALE, SLUG_TO_LOCALE } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n/dictionaries";
+import { varietyHrefFor, varietyHreflangs, type Variety, type VarietyLang } from "@/lib/varieties/data";
+import { getVarietyIndexOils } from "@/lib/varieties/indexOils";
+import { VARIETY_CONTENT } from "@/lib/varieties/content";
+import { varietyJsonLd } from "@/lib/varieties/jsonLd";
+import { SITE } from "@/lib/certificates";
+
+interface Props { lang: VarietyLang; variety: Variety }
+const { lang, variety } = Astro.props;
+const LOCALE_SLUG: Record<VarietyLang, string> = { en: "", de: "de", fr: "fr", sv: "se", da: "dk", nl: "nl", pl: "pl", cs: "cz" };
+const locale = lang === "en" ? DEFAULT_LOCALE : SLUG_TO_LOCALE[LOCALE_SLUG[lang]];
+const t = getDict(locale);
+const c = VARIETY_CONTENT[lang]!;
+const oils = await getVarietyIndexOils(variety);
+const canonical = `${SITE}${varietyHrefFor(lang, variety.slug)}`;
+---
+
+<BaseLayout
+  title={c.varieties[variety.slug].title}
+  description={c.varieties[variety.slug].description}
+  canonical={canonical}
+  bodyStyle="background-color:var(--l-bg);"
+  jsonLd={varietyJsonLd(c, variety, oils, canonical)}
+  hreflangs={varietyHreflangs(variety.slug)}
+  htmlLang={lang}
+  announceTier2={t.announce.freeShipping2}
+  announceTier3={t.announce.freeShipping3}
+>
+  <LabProfile2 content={c} variety={variety} oils={oils} locale={locale} mode="d" live />
+</BaseLayout>

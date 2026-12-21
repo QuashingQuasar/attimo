@@ -26,6 +26,7 @@ import { tilesFor, scalesAll, summaryFor, GROUPS, type Tile } from "@/lib/variet
 import type { VarietyContent } from "@/lib/varieties/types";
 import type { VarietyIndexOil } from "@/lib/varieties/indexOils";
 import { inline, numFor } from "@/lib/varieties/inline";
+import { tx, tf } from "@/lib/varieties/i18n";
 
 type Mode = "d" | "e" | "f" | "g";
 interface Props { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale; mode: Mode; live?: boolean }
@@ -34,9 +35,10 @@ const { content: c, variety: v, oils, locale, mode, live = false } = Astro.props
 const atlasIco = (key: string) => `/icons/atlas/${key}.svg`;
 const t = c.varieties[v.slug];
 const num = numFor(c.lang);
+const T = (s: string) => tx(c.lang, s);
 const cc = COUNTRY_COLOUR[v.country];
 const photo = PHOTOS[v.slug];
-const photoHost = (u: string) => u.includes("wikimedia") ? "Wikimedia Commons" : u.includes("ars-grin") ? "USDA GRIN" : u.includes("inaturalist") ? "iNaturalist" : u.includes("flickr") ? "Flickr" : "Source";
+const photoHost = (u: string) => u.includes("wikimedia") ? "Wikimedia Commons" : u.includes("ars-grin") ? "USDA GRIN" : u.includes("inaturalist") ? "iNaturalist" : u.includes("flickr") ? "Flickr" : T("Source");
 const self = (slug: string) => (live ? varietyHrefFor(c.lang, slug as VarietySlug) : `/lab/atlas/profile-${mode}/${slug}`);
 const name = v.slug === "nocellara" ? "Nocellara del Belice" : v.name;
 const sl = SLOTS[v.slug];
@@ -60,9 +62,9 @@ for (const u of sections.flatMap((s) => s.blocks.flatMap((b) => ("p" in b ? [b.p
 // What each source backs, named in the source list at the bottom.
 const backs: Record<string, string[]> = {};
 const back = (k: string, label: string) => { (backs[k] ??= []).includes(label) || backs[k].push(label); };
-(sl.alsoCalled?.src ?? []).forEach((k) => back(k, "Also called"));
-(sl.nameOrigin?.src ?? []).forEach((k) => back(k, "Name origin"));
-(NAME_TRAP[v.slug]?.src ?? []).forEach((k) => back(k, "Not to be confused with"));
+(sl.alsoCalled?.src ?? []).forEach((k) => back(k, T("Also called")));
+(sl.nameOrigin?.src ?? []).forEach((k) => back(k, T("Name origin")));
+(NAME_TRAP[v.slug]?.src ?? []).forEach((k) => back(k, T("Not to be confused with")));
 tiles.forEach((x) => x.src.forEach((k) => back(k, x.label)));
 const rangeNote = labRange(v.slug)?.note;
 const byGroup = (g: string) => tiles.filter((x) => x.group === g);
@@ -95,7 +97,7 @@ const rel = VARIETIES.filter((x) => x.slug !== v.slug && x.intensity === v.inten
 const single = oils.filter((o) => !o.blend);
 const bottles = [...(single.length ? single : oils)].sort((a, b) => (b.total?.value ?? -1) - (a.total?.value ?? -1)).slice(0, 6);
 const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "~"}${num(o.total.value)}` : "–");
-const tileProps = (x: Tile) => ({ tile: x, ns: tileN[x.key] ?? [], hrefFor: self });
+const tileProps = (x: Tile) => ({ tile: x, ns: tileN[x.key] ?? [], hrefFor: self, lang: c.lang });
 // A row that is not full lets its last tile take the rest, so no empty cell shows.
 const fill = (list: Tile[], cols: number) => {
   // A tile whose row the next tile cannot fit into takes the rest of that row.
@@ -119,7 +121,7 @@ const fill = (list: Tile[], cols: number) => {
     {/* Rail: all fifteen, one click away, in every layout */}
     <div class="p2-railrow">
     <a class="p2-back" href={live ? hubHrefFor(c.lang) : "/lab/atlas"} aria-label={c.atlas.card.backToMap}><i aria-hidden="true"></i><span>{c.atlas.card.mapLabel}</span></a>
-    <nav class="p2-rail" aria-label="All varieties">
+    <nav class="p2-rail" aria-label={T("All varieties")}>
       {ordered.map((x) => (
         <a href={self(x.slug)} class={x.slug === v.slug ? "is-on" : ""} style={`--cc:${COUNTRY_COLOUR[x.country]};`} title={x.name}>
           <img src={PHOTOS[x.slug].src} alt="" loading="lazy" style={`object-position:${PHOTOS[x.slug].focal};`} /><span>{x.slug === "nocellara" ? "Nocellara" : x.name}</span>
@@ -149,9 +151,9 @@ const fill = (list: Tile[], cols: number) => {
                 </svg>
               </figure>
               <dl class="p2-names">
-                {sl.alsoCalled && <div><dt><span class="ico" style={`--ico:url(${atlasIco("alsocalled")});`}></span>Also called</dt><dd>{sl.alsoCalled.v}</dd></div>}
-                {sl.nameOrigin && <div><dt><span class="ico" style={`--ico:url(${atlasIco("nameorigin")});`}></span>Name origin</dt><dd>{sl.nameOrigin.v}</dd></div>}
-                {NAME_TRAP[v.slug] && <div><dt><span class="ico" style={`--ico:url(${atlasIco("nametrap")});`}></span>Not to be confused with</dt><dd>{NAME_TRAP[v.slug]!.v}</dd></div>}
+                {sl.alsoCalled && <div><dt><span class="ico" style={`--ico:url(${atlasIco("alsocalled")});`}></span>{T("Also called")}</dt><dd>{T(sl.alsoCalled.v)}</dd></div>}
+                {sl.nameOrigin && <div><dt><span class="ico" style={`--ico:url(${atlasIco("nameorigin")});`}></span>{T("Name origin")}</dt><dd>{T(sl.nameOrigin.v)}</dd></div>}
+                {NAME_TRAP[v.slug] && <div><dt><span class="ico" style={`--ico:url(${atlasIco("nametrap")});`}></span>{T("Not to be confused with")}</dt><dd>{T(NAME_TRAP[v.slug]!.v)}</dd></div>}
               </dl>
             </div>
           </div>
@@ -165,7 +167,7 @@ const fill = (list: Tile[], cols: number) => {
         <div class="p2-wrap">
           {GROUPS.map((g) => (
             <>
-              <h2 class="p2-row-k">{g.label}</h2>
+              <h2 class="p2-row-k">{T(g.label)}</h2>
               <div class="p2-grid">{byGroup(g.key).map((x) => <LabTile {...tileProps(x)} />)}</div>
             </>
           ))}
@@ -275,7 +277,7 @@ const fill = (list: Tile[], cols: number) => {
     {mode !== "f" && (
       <section class="p2-story hero-full">
         <div class="p2-wrap">
-          <h2 class="p2-row-k">Story</h2>
+          <h2 class="p2-row-k">{T("Story")}</h2>
           <div class="p2-prose">
             {sections.map((sec) => (
               <article>
@@ -297,31 +299,32 @@ const fill = (list: Tile[], cols: number) => {
         </nav>
         {bottles.length > 0 && (
           <div class="p2-block p2-tasting">
-            <h2>Oils with {v.name}</h2>
+            <h2>{tf(c.lang, "Oils with {name}", { name: v.name })}</h2>
+            <p class="p2-oilnote">{T("Each oil's figures come from the Polyphenol Index, on IOC Method 2: a lab method that measures each polyphenol separately.")}{labRange(v.slug) && ` ${T("Its totals cannot be set beside the Folin–Ciocalteu range above.")}`}</p>
             <ul class="p2-oilcards">
               {bottles.map((o) => (
                 <li>
                   <article class="ix-card" style={`--rc:#CDDB2D; --field:${o.field};`} aria-labelledby={`oil-${o.id}`}>
                     <div class="dk-face dk-front">
                       <div class="dk-photo">
-                        <p class="dk-rank">{o.score !== null ? <><b title={`Polyphenol Index score ${o.score}/100`}>{num(o.score)}</b><span class="dk-sr">Polyphenol Index score, of 100</span></> : <span class="ns">No score</span>}</p>
-                        {o.cutout ? <img src={o.cutout} alt={`${o.brand} ${o.oil} bottle`} loading="lazy" draggable="false" /> : <span class="none" role="img" aria-label={`${o.brand} ${o.oil}, no photo`}></span>}
+                        <p class="dk-rank">{o.score !== null ? <><b title={tf(c.lang, "Polyphenol Index score {n}/100", { n: o.score })}>{num(o.score)}</b><span class="dk-sr">{T("Polyphenol Index score, of 100")}</span></> : <span class="ns">{T("No score")}</span>}</p>
+                        {o.cutout ? <img src={o.cutout} alt={tf(c.lang, "{name} bottle", { name: `${o.brand} ${o.oil}` })} loading="lazy" draggable="false" /> : <span class="none" role="img" aria-label={tf(c.lang, "{name}, no photo", { name: `${o.brand} ${o.oil}` })}></span>}
                       </div>
                       <div class="dk-body">
                         <div>
                           <h3 class="dk-name" id={`oil-${o.id}`}><a class="dk-namebtn" href={o.indexPath}><b>{o.brand}</b> <span>{o.oil}</span></a></h3>
-                          <p class="dk-from">{[o.harvest, o.origin === "not stated" ? o.country : o.origin].filter(Boolean).join(" · ")}</p>
+                          <p class="dk-from">{[o.harvest, T(o.origin === "not stated" ? o.country : o.origin)].filter(Boolean).join(" · ")}</p>
                         </div>
                         <dl class="dk-figs">
-                          <div class="dk-total"><dt class="dk-lab">On IOC Method 2</dt><dd>{o.total ? <b>{fmtTotal(o)}<small>mg/kg</small></b> : <b class="na">Not published</b>}</dd></div>
+                          <div class="dk-total"><dt class="dk-lab">{T("On IOC Method 2")}</dt><dd>{o.total ? <b>{fmtTotal(o)}<small>mg/kg</small></b> : <b class="na">{T("Not published")}</b>}</dd></div>
                           {o.total && (o.total.measured
-                            ? <div class="dk-print"><dt class="dk-lab">Measured by IOC Method 2, as printed</dt></div>
-                            : <div class="dk-print"><dt class="dk-lab">As printed by {o.printedMethod}</dt><dd><b>{o.printedTotal !== null ? num(o.printedTotal) : "–"}<small>mg/kg</small></b></dd></div>)}
-                          <div class="dk-pair"><dt class="dk-lab">Oleocanthal</dt><dd>{o.oleocanthal ? <b>{o.oleocanthal.measured ? "" : "~"}{num(o.oleocanthal.value)}<small>mg/kg</small></b> : <b class="na">Not published</b>}</dd></div>
-                          <div class="dk-pair"><dt class="dk-lab">Oleacein</dt><dd>{o.oleacein ? <b>{o.oleacein.measured ? "" : "~"}{num(o.oleacein.value)}<small>mg/kg</small></b> : <b class="na">Not published</b>}</dd></div>
+                            ? <div class="dk-print"><dt class="dk-lab">{T("Measured by IOC Method 2, as printed")}</dt></div>
+                            : <div class="dk-print"><dt class="dk-lab">{tf(c.lang, "As printed by {method}", { method: o.printedMethod })}</dt><dd><b>{o.printedTotal !== null ? num(o.printedTotal) : "–"}<small>mg/kg</small></b></dd></div>)}
+                          <div class="dk-pair"><dt class="dk-lab">{T("Oleocanthal")}</dt><dd>{o.oleocanthal ? <b>{o.oleocanthal.measured ? "" : "~"}{num(o.oleocanthal.value)}<small>mg/kg</small></b> : <b class="na">{T("Not published")}</b>}</dd></div>
+                          <div class="dk-pair"><dt class="dk-lab">{T("Oleacein")}</dt><dd>{o.oleacein ? <b>{o.oleacein.measured ? "" : "~"}{num(o.oleacein.value)}<small>mg/kg</small></b> : <b class="na">{T("Not published")}</b>}</dd></div>
                         </dl>
                       </div>
-                      <div class="dk-foot p2-oilfoot"><span class="dk-btn">See in Polyphenol Index</span></div>
+                      <div class="dk-foot p2-oilfoot"><span class="dk-btn">{T("See in Polyphenol Index")}</span></div>
                     </div>
                   </article>
                 </li>
@@ -331,16 +334,16 @@ const fill = (list: Tile[], cols: number) => {
         )}
         {rel.length > 0 && (
           <div class="p2-block">
-            <h2>Varieties of similar intensity</h2>
+            <h2>{T("Varieties of similar intensity")}</h2>
             <div class="p2-rel">{rel.map((x) => <LabCardA v={x} c={c} href={self(x.slug)} />)}</div>
           </div>
         )}
         <div class="p2-block p2-sources">
-          <h2>Sources</h2>
+          <h2>{T("Sources")}</h2>
           <ol>
-            {rangeNote && <li class="p2-src-note">Polyphenols: {rangeNote}</li>}
+            {rangeNote && <li class="p2-src-note">{T("Polyphenols")}: {T(rangeNote)}</li>}
             {srcOrder.map((k, n) => <li id={`src-${n + 1}`}>{backs[k] && <b>{backs[k].join(", ")}: </b>}<a href={SOURCES[k].url} rel="noopener" target="_blank">{SOURCES[k].cite}</a>, {SOURCES[k].title}. {SOURCES[k].venue}.</li>)}
-            <li>Photo: {photo.author}, {photo.licence}{photo.place ? `, ${photo.place}` : ""}. <a href={photo.page} rel="noopener" target="_blank">{photoHost(photo.page)}</a>.</li>
+            <li>{T("Photo")}: {photo.author}, {T(photo.licence)}{photo.place ? `, ${T(photo.place)}` : ""}. <a href={photo.page} rel="noopener" target="_blank">{photoHost(photo.page)}</a>.</li>
           </ol>
         </div>
       </div>
@@ -498,6 +501,7 @@ const fill = (list: Tile[], cols: number) => {
   @media (hover: hover) { .p2-oilcards .ix-card:hover { transform: translateY(-4px); } .p2-oilcards .ix-card:hover .dk-btn { background: var(--ix-hover, #FFFAEA); } }
   @media (prefers-reduced-motion: reduce) { .p2-oilcards .ix-card { transition: none; } .p2-oilcards .ix-card:hover { transform: none; } }
   .p2-oilfoot { padding: 12px 8px 8px; }
+  .p2-oilnote { max-width: 64ch; margin: -8px 0 26px; font-size: .95rem; line-height: 1.55; color: rgb(var(--l-ink-rgb) / .7); }
   .p2-oilcards .dk-total dd > b.na { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--ix-mute, #9BAA95); }
   :global(:root[data-theme="light"]) .p2-tasting {
     --ix-ground: #FFFAEA; --ix-fg: #0E1C15; --ix-mute: #5C6E45; --ix-panel: #FFFFFF; --ix-acc: #3B6D11;

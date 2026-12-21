@@ -8,6 +8,8 @@ import { labRange, RIPEN_MONTHS, MONTH_SHORT, fruitClass, fruitGrams, polyPct } 
 import { SLOTS, TABLE_LEVEL, type Item } from "./slots";
 import { AREA, AREA_WORD, BLEND, POLL_GROUP, POLL_SRC, GROVE, AWARDS } from "./r7";
 import type { VarietyContent } from "./types";
+import { tx, tf, ordinal } from "./i18n";
+import { numFor } from "./inline";
 
 export type Vis =
   | { kind: "band"; from: number; to: number; ticks: string[] }   // from/to in % of the scale
@@ -90,12 +92,12 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
   const all: Tile[] = [
     {
       key: "poly", group: "oil", label: "Polyphenols", question: "How many polyphenols does the oil carry?", icon: "flask",
-      value: range ? `${num(range.low)}–${num(range.high)}` : null, unit: "mg/kg",
-      vis: { kind: "band", from: range ? polyPct(range.low) : 0, to: range ? polyPct(range.high) : 0, ticks: ["0", "700", "1,400"] },
-      sub: sl.extra?.v,
+      value: range ? `${numFor(c.lang)(range.low)}–${numFor(c.lang)(range.high)}` : null, unit: "mg/kg",
+      vis: { kind: "band", from: range ? polyPct(range.low) : 0, to: range ? polyPct(range.high) : 0, ticks: ["0", numFor(c.lang)(700), numFor(c.lang)(1400)] },
+      sub: range ? "Published lab results, by the Folin–Ciocalteu colour test" : sl.extra?.v,
       src: uniq([...(range?.src ?? []), ...(sl.extra?.src ?? [])]),
       scale: range ? { at: (polyPct(range.low) + polyPct(range.high)) / 2, span: [polyPct(range.low), polyPct(range.high)] } : undefined,
-      rank: rankLine(v.slug, polyMid, true, "highest", "lowest", `${VARIETIES.filter((x) => polyMid(x.slug) !== null).length} varieties measured with the same lab method`),
+      rank: rankLine(c.lang, v.slug, polyMid, true, "{place} highest of {count} varieties measured with the same lab method", "{place} lowest of {count} varieties measured with the same lab method"),
       wide: false,
     },
     {
@@ -149,7 +151,7 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       sub: sl.yield?.pct ? `The oil is ${sl.yield.pct[0] === sl.yield.pct[1] ? `about ${sl.yield.pct[0]}%` : `${sl.yield.pct[0]}–${sl.yield.pct[1]}%`} of the olives' weight` : undefined,
       src: sl.yield?.src ?? [],
       scale: kgL ? { at: (((kgL[0] + kgL[1]) / 2) / 8) * 100 } : undefined,
-      rank: rankLine(v.slug, kgMid, false, "most oil per kilo", "least oil per kilo", `${VARIETIES.filter((x) => kgMid(x.slug) !== null).length} varieties with a published yield`),
+      rank: rankLine(c.lang, v.slug, kgMid, false, "{place} most oil per kilo of {count} varieties with a published yield", "{place} least oil per kilo of {count} varieties with a published yield"),
     },
     {
       key: "table", group: "fruit", label: "Table olive", question: "Is it also eaten as a table olive?", icon: "mortar",
@@ -204,7 +206,21 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
     },
   ];
   // Unpublished datapoints are left out, never shown as gaps.
-  return all.filter((x) => x.value !== null);
+  return all.filter((x) => x.value !== null).map((x) => trTile(c.lang, x));
+}
+
+const NUMERIC = /^[\d\s.,–~%-]*$/;
+/** Every word on a tile in the page's language; numbers, ticks and the templated rank stay as made. */
+function trTile(lang: string, x: Tile): Tile {
+  const T = (s: string) => (NUMERIC.test(s) ? s : tx(lang, s));
+  const vis: Vis =
+    x.vis.kind === "steps" ? { ...x.vis, labels: x.vis.labels.map(T) }
+    : x.vis.kind === "list" ? { ...x.vis, items: x.vis.items.map(T) }
+    : x.vis.kind === "two" ? { ...x.vis, a: { k: T(x.vis.a.k), items: x.vis.a.items?.map(T) ?? null }, b: { k: T(x.vis.b.k), items: x.vis.b.items?.map(T) ?? null } }
+    : x.vis.kind === "links" ? { ...x.vis, items: x.vis.items.map((it) => ({ ...it, t: T(it.t) })) }
+    : x.vis.kind === "season" ? x.vis
+    : x.vis;
+  return { ...x, label: T(x.label), question: T(x.question), value: x.value ? T(x.value) : x.value, sub: x.sub ? T(x.sub) : x.sub, vis };
 }
 
 /** Kilograms of olives per litre of oil, rounded to the half kilo: [at the low yield, at the high yield]. */
@@ -223,14 +239,16 @@ const NOT_FOLIN = new Set<VarietySlug>([]);
 const polyMid = (slug: VarietySlug) => { const r = labRange(slug); return r && !NOT_FOLIN.has(slug) ? (r.low + r.high) / 2 : null; };
 const kgMid = (slug: VarietySlug) => { const k = kgPerLitre(SLOTS[slug].yield?.pct); return k ? (k[0] + k[1]) / 2 : null; };
 /** "4th highest of 15 varieties": the variety's place on a scale every variety shares. */
-function rankLine(slug: VarietySlug, val: (s: VarietySlug) => number | null, desc: boolean, top: string, bottom: string, unit: string) {
+function rankLine(lang: string, slug: VarietySlug, val: (s: VarietySlug) => number | null, desc: boolean, top: string, bottom: string) {
   const all = VARIETIES.map((x) => ({ s: x.slug, v: val(x.slug) })).filter((x): x is { s: VarietySlug; v: number } => x.v !== null);
   const me = all.find((x) => x.s === slug);
   if (!me || all.length < 5) return undefined;
   const place = 1 + all.filter((x) => (desc ? x.v > me.v : x.v < me.v)).length;
   const fromEnd = all.length + 1 - place;
-  const [n, word] = place <= fromEnd ? [place, top] : [fromEnd, bottom];
-  return `${n === 1 ? "The" : `The ${ORD(n)}`} ${word} of ${unit}`;
+  const [n, tpl] = place <= fromEnd ? [place, top] : [fromEnd, bottom];
+  // "{place}" is "The" for first place and "The 3rd" otherwise; each is its own phrase so languages can inflect.
+  const lead = n === 1 ? tx(lang, "The") : tf(lang, "The {ord}", { ord: ordinal(lang, n) });
+  return tf(lang, tpl, { place: lead, count: all.length }).replace(/^\s+/, "");
 }
 
 /** A plain summary of the datapoints, for the top of the profile. */
@@ -243,7 +261,7 @@ export function summaryFor(v: Variety, c: VarietyContent): string[] {
   const out: string[] = [];
   const taste = ({ 1: "mild", 2: "medium", 3: "strong" } as const)[v.intensity];
   out.push(`${name} oil has ${taste} bitterness and pepper.`);
-  if (range) out.push(`It carries ${num(range.low)} to ${num(range.high)} mg/kg of polyphenols.`);
+  if (range) out.push(tf(c.lang, "It carries {low} to {high} mg/kg of polyphenols.", { low: numFor(c.lang)(range.low), high: numFor(c.lang)(range.high) }));
   if (months) {
     const when = months[0] === months[1] ? `in ${MONTH_LONG[months[0]]}` : `from ${MONTH_LONG[months[0]]} to ${MONTH_LONG[months[1]]}`;
     out.push(grams ? `The olives are picked ${when} and weigh ${grams.replace(/^Under/, "under").replace(/ g$/, " grams")} each.` : `The olives are picked ${when}.`);
@@ -252,7 +270,8 @@ export function summaryFor(v: Variety, c: VarietyContent): string[] {
   if (kg) out.push(`A litre of oil takes ${kg[0] === kg[1] ? `about ${kg[0]}` : `${kg[1]} to ${kg[0]}`} kg of olives.`);
   if (sl.table?.level === 2) out.push(`${name} is also cured as a table olive.`);
   if (sl.table?.level === 3) out.push("Most of the crop is cured as table olives.");
-  return out;
+  const polyLine = range ? 1 : -1;
+  return out.map((x, k) => (k === polyLine ? x : tx(c.lang, x)));
 }
 
 /** Every variety's position on each comparable tile, for comparison strips. */

@@ -9,11 +9,15 @@ import { PHOTOS, COUNTRY_COLOUR } from "@/lib/varieties/specimen";
 import { labRange, RIPEN_MONTHS, SEASON, MONTH_SHORT, fruitClass, fruitGrams, polyPct } from "@/lib/varieties/lab";
 import { OIL_USE } from "@/lib/varieties/profileModel";
 import { numFor } from "@/lib/varieties/inline";
+import { tx } from "@/lib/varieties/i18n";
 
 interface Props { v: Variety; c: VarietyContent; href?: string; eager?: boolean; class?: string; stack?: boolean }
 const { v, c, href, eager = false, class: cls = "", stack = false } = Astro.props;
 const t = c.varieties[v.slug];
 const num = numFor(c.lang);
+const T = (s: string) => tx(c.lang, s);
+// German nouns keep their capital in a run of tasting notes.
+const low = (n: string) => (c.lang === "de" ? n : n.toLowerCase());
 const photo = PHOTOS[v.slug];
 const range = labRange(v.slug);
 const months = RIPEN_MONTHS[v.slug];
@@ -32,35 +36,35 @@ const Tag = href ? "a" : "div";
     <div class="cb-lab">
       <p class="cb-meta"><span><i></i>{c.countries[v.country]}</span><span>{t.region}</span></p>
       <p class="cb-name">{v.slug === "nocellara" ? "Nocellara" : v.name}</p>
-      {t.notes.length > 0 && <p class="cb-notes">{t.notes.map((n, i) => (i ? n.toLowerCase() : n)).join(", ")}</p>}
+      {t.notes.length > 0 && <p class="cb-notes">{t.notes.map((n, i) => (i ? low(n) : n)).join(", ")}</p>}
       <dl class="cb-grid">
         {range && (
           <div>
-            <dt class="cb-k">Polyphenols</dt>
+            <dt class="cb-k">{T("Polyphenols")}</dt>
             <dd class="cb-v">{num(range.low)}–{num(range.high)}<small> mg/kg</small></dd>
             <dd class="cb-band"><b style={`left:${polyPct(range.low)}%;width:${Math.max(2, polyPct(range.high) - polyPct(range.low))}%;`}></b></dd>
           </div>
         )}
         <div>
-          <dt class="cb-k">Intensity</dt>
+          <dt class="cb-k">{T("Intensity")}</dt>
           <dd class="cb-v">{c.intensity[v.intensity]}</dd>
           <dd class="cb-steps">{[1, 2, 3].map((i) => <span class={i <= v.intensity ? "on" : ""}></span>)}</dd>
         </div>
         {months && (
           <div>
-            <dt class="cb-k">Harvest</dt>
-            <dd class="cb-season">{SEASON.map((m) => <span class={m >= months[0] && m <= months[1] ? "on" : ""}>{MONTH_SHORT[m]}</span>)}</dd>
+            <dt class="cb-k">{T("Harvest")}</dt>
+            <dd class="cb-season">{SEASON.map((m) => <span class={m >= months[0] && m <= months[1] ? "on" : ""}>{T(MONTH_SHORT[m])}</span>)}</dd>
           </div>
         )}
         {grams && (
           <div>
-            <dt class="cb-k">Olive weight</dt>
-            <dd class="cb-v">{grams}<small> each</small></dd>
+            <dt class="cb-k">{T("Olive weight")}</dt>
+            <dd class="cb-v">{T(grams)}<small> {T("each")}</small></dd>
             <dd class="cb-band">{fc && <b style={`left:${((fc - 1) / 3) * 100}%;width:${100 / 3}%;`}></b>}</dd>
           </div>
         )}
       </dl>
-      <p class="cb-uses">Oil best for {v.uses.filter((u) => u !== "table").map((u) => OIL_USE[u].toLowerCase()).join(" and ")}</p>
+      <p class="cb-uses">{T(`Oil best for ${v.uses.filter((u) => u !== "table").map((u) => OIL_USE[u].toLowerCase()).join(" and ")}`)}</p>
     </div>
   </div>
   <span class="cb-shine" aria-hidden="true"></span>

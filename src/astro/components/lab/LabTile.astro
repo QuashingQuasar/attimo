@@ -4,6 +4,7 @@
 // fifteen varieties, a caption, and one line naming its sources.
 import type { Tile } from "@/lib/varieties/profileModel";
 import { MONTH_SHORT } from "@/lib/varieties/lab";
+import { tx } from "@/lib/varieties/i18n";
 
 interface Props {
   tile: Tile;
@@ -14,10 +15,11 @@ interface Props {
   heading?: "label" | "question";
   class?: string;
   span?: number;
+  lang?: string;
 }
-const { tile: t, ns, strip, self, hrefFor, heading = "label", class: cls = "", span } = Astro.props;
+const { tile: t, ns, strip, self, hrefFor, heading = "label", class: cls = "", span, lang = "en" } = Astro.props;
 const icoUrl = `/icons/atlas/${t.key}.svg`;
-const season = t.vis.kind === "season" ? t.vis.months.map((m) => ({ m: MONTH_SHORT[m], on: !!(t.vis.kind === "season" && t.vis.on && m >= t.vis.on[0] && m <= t.vis.on[1]) })) : [];
+const season = t.vis.kind === "season" ? t.vis.months.map((m) => ({ m: tx(lang, MONTH_SHORT[m]), on: !!(t.vis.kind === "season" && t.vis.on && m >= t.vis.on[0] && m <= t.vis.on[1]) })) : [];
 const steps = t.vis.kind === "steps" ? t.vis.labels.map((l, i) => ({ l, on: t.vis.kind === "steps" && t.vis.on.includes(i) })) : [];
 const showValue = t.value !== null && t.vis.kind !== "text" && t.vis.kind !== "links" && t.vis.kind !== "list" && t.vis.kind !== "two" && t.value !== "";
 ---
