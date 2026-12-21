@@ -540,7 +540,7 @@ export const varieties: VarietyContent["varieties"] = {
         h2: "Galega ergibt ein weiches, süßes Öl",
         blocks: [
           { p: "Galega-Öl ist weich und fruchtig, mit sanfter Bitterkeit und leisem Pfeffer. Es gehört zur portugiesischen Küche: gegrillter Fisch, Stockfisch, Kartoffeln, Gemüse." },
-          { p: "Öle aus gesunden Galega-Früchten in der Beira Baixa enthielten über drei Ernten 275 bis 681 mg/kg Polyphenole ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). In Ölen aus Castelo Branco waren ihre Phenole bei früh geernteten Oliven am höchsten und sanken mit der Reife der Frucht ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
+          { p: "Galega-Öle der Güteklasse nativ extra aus der Beira Baixa, vor der vollen Reife geerntet, enthielten 352 bis 681 mg/kg Polyphenole ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). In Ölen aus Castelo Branco waren ihre Phenole bei früh geernteten Oliven am höchsten und sanken mit der Reife der Frucht ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
         ],
       },
       {

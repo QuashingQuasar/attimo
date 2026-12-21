@@ -57,6 +57,7 @@ export const fr: Dict = {
     learn: "Découvrir",
     polyphenolMethods: "Comment les polyphénols sont mesurés", // REVIEW
     polyphenolIndex: "Index des polyphénols",
+    oliveAtlas: "Atlas des olives",
     company: "Entreprise", // REVIEW
   },
 

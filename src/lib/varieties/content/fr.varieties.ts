@@ -540,7 +540,7 @@ export const varieties: VarietyContent["varieties"] = {
         h2: "La Galega donne une huile douce et sucrée",
         blocks: [
           { p: "L'huile de Galega est ronde et fruitée, avec une amertume douce et un piquant discret. Elle appartient à la cuisine portugaise : poisson grillé, morue salée, pommes de terre, légumes." },
-          { p: "Des huiles de fruits sains de Galega en Beira Baixa contenaient 275 à 681 mg/kg de polyphénols sur trois récoltes ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). Dans des huiles de Castelo Branco, ses phénols étaient au plus haut pour des olives cueillies tôt et diminuaient à mesure que le fruit mûrissait ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
+          { p: "Des huiles vierges extra de Galega de Beira Baixa, d'olives cueillies avant pleine maturité, contenaient 352 à 681 mg/kg de polyphénols ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). Dans des huiles de Castelo Branco, ses phénols étaient au plus haut pour des olives cueillies tôt et diminuaient à mesure que le fruit mûrissait ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
         ],
       },
       {

@@ -540,7 +540,7 @@ export const varieties: VarietyContent["varieties"] = {
         h2: "Galega gives a soft, sweet oil",
         blocks: [
           { p: "Galega oil is smooth and fruity, with a gentle bitterness and a quiet pepper. It belongs to Portuguese food: grilled fish, salt cod, potatoes, vegetables." },
-          { p: "Oils from healthy Galega fruit in Beira Baixa held 275 to 681 mg/kg of polyphenols over three harvests ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). In oils from Castelo Branco, its phenols were highest from olives picked early and fell as the fruit ripened ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
+          { p: "Extra virgin Galega oils from Beira Baixa, picked before full ripeness, held 352 to 681 mg/kg of polyphenols ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). In oils from Castelo Branco, its phenols were highest from olives picked early and fell as the fruit ripened ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
         ],
       },
       {

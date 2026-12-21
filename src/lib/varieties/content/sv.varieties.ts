@@ -540,7 +540,7 @@ export const varieties: VarietyContent["varieties"] = {
         h2: "Galega ger en mjuk, söt olja",
         blocks: [
           { p: "Galega-olja är len och fruktig, med en mild beska och en diskret peppar. Den hör hemma i det portugisiska köket: grillad fisk, saltad torsk, potatis, grönsaker." },
-          { p: "Oljor från frisk Galega-frukt i Beira Baixa innehöll 275 till 681 mg/kg polyfenoler under tre skördar ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). I oljor från Castelo Branco var fenolhalten högst från tidigt plockade oliver och sjönk när frukten mognade ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
+          { p: "Extra jungfruliga Galega-oljor från Beira Baixa, plockade före full mognad, innehöll 352 till 681 mg/kg polyfenoler ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). I oljor från Castelo Branco var fenolhalten högst från tidigt plockade oliver och sjönk när frukten mognade ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
         ],
       },
       {

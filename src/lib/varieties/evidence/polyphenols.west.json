@@ -527,10 +527,13 @@
     "country": "Portugal",
     "citation": "Ribeiro A.S. 2019, MSc thesis, Universidade Nova de Lisboa (not peer-reviewed)",
     "url": "https://run.unl.pt",
-    "status": "kept",
+    "status": "dropped",
     "kind": "thesis",
-    "note": "Recorded only as \"Arbequina 27 in the same work\"; the work's Galega figure is from Moura, Alentejo, 2017/18. polyphenol-ranges-r3.md calls the work an outlier and says to ignore it; the range rule has no outlier clause, so it is kept here.",
-    "from": "polyphenol-ranges-r3.md"
+    "note": "27 ± 3 mg GAE/kg, Abencor oil, extra virgin by chemistry. Thesis title page dated September 2018. Read in the full text 21 Dec 2026 (disputed-figures-r11.md).",
+    "from": "polyphenol-ranges-r3.md",
+    "dropReason": "invalid assay: Folin run on oil diluted in water without phenol extraction; the same thesis reports at least 250 mg/kg oleocanthal plus oleacein for every oil",
+    "ripenessIndex": 1.02,
+    "region": "Beja, Alentejo"
   },
   {
     "id": "arbequina-benhassine2022-1",
@@ -1118,11 +1121,12 @@
     "oilSource": "lab mill",
     "sourceKey": "salvador2001",
     "locator": "abstract (AGRIS record)",
-    "status": "dropped",
-    "dropReason": "method not named as Folin (abstract only; caffeic-acid units suggest Folin)",
+    "status": "kept",
     "kind": "article",
-    "note": "Abencor lab oils, five crop seasons. n = 181 is the whole study (commercial and lab oils). lab.ts uses this span as Folin; see report.",
-    "from": "new-varieties-r9-spain-morocco.md"
+    "note": "Full text paywalled; abstract read via AGRIS. Method inferred from caffeic-acid units, the standard of the Folin (Gutfinger) test used for oil phenols; ripeness not stated, so kept under the rule (disputed-figures-r11.md).",
+    "from": "new-varieties-r9-spain-morocco.md",
+    "doi": "10.1016/S0308-8146(01)00148-0",
+    "doiVerified": true
   },
   {
     "id": "cornicabra-salvador2001-2",
@@ -1144,7 +1148,9 @@
     "dropReason": "method not named as Folin (abstract only); commercial oils",
     "kind": "article",
     "note": "Commercial oils, five crop seasons.",
-    "from": "new-varieties-r9-spain-morocco.md"
+    "from": "new-varieties-r9-spain-morocco.md",
+    "doi": "10.1016/S0308-8146(01)00148-0",
+    "doiVerified": true
   },
   {
     "id": "cornicabra-miho2021-1",

@@ -540,7 +540,7 @@ export const varieties: VarietyContent["varieties"] = {
         h2: "Galega dává měkký, nasládlý olej",
         blocks: [
           { p: "Olej z odrůdy Galega je hladký a ovocný, s mírnou hořkostí a tichou štiplavostí. Patří k portugalské kuchyni: grilované ryby, solená treska, brambory, zelenina." },
-          { p: "Oleje ze zdravých plodů odrůdy Galega v Beira Baixa měly během tří sklizní 275 až 681 mg/kg polyfenolů ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). V olejích z Castelo Branco byly její fenoly nejvyšší u oliv sklizených brzy a s dozráváním plodů klesaly ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
+          { p: "Extra panenské oleje z odrůdy Galega z Beira Baixa, z oliv sklizených před plnou zralostí, měly 352 až 681 mg/kg polyfenolů ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). V olejích z Castelo Branco byly její fenoly nejvyšší u oliv sklizených brzy a s dozráváním plodů klesaly ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
         ],
       },
       {

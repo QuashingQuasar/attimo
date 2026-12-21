@@ -2541,10 +2541,11 @@
     "url": "https://hrcak.srce.hr/file/42154",
     "locator": "Table 1 (maturity); values per prior-round notes",
     "status": "dropped",
-    "dropReason": "late fruit (MI 3.53–4.56)",
+    "dropReason": "late fruit (maturity index 4.13 north, 3.53 south)",
     "kind": "article",
     "note": "Folin (Gutfinger), caffeic acid. No DOI. Values carried from prior-round notes; years named only as rainy and dry.",
-    "from": "italian-folin-r10.md"
+    "from": "italian-folin-r10.md",
+    "sourceKey": "sindrak2007"
   },
   {
     "id": "leccino-sindrak2007-2",
@@ -2562,10 +2563,11 @@
     "url": "https://hrcak.srce.hr/file/42154",
     "locator": "Table 1 (maturity); values per prior-round notes",
     "status": "dropped",
-    "dropReason": "late fruit (MI 3.53–4.56)",
+    "dropReason": "late fruit (maturity index 3.97 north, 4.56 south)",
     "kind": "article",
     "note": "Folin (Gutfinger), caffeic acid. No DOI. Values carried from prior-round notes; years named only as rainy and dry.",
-    "from": "italian-folin-r10.md"
+    "from": "italian-folin-r10.md",
+    "sourceKey": "sindrak2007"
   },
   {
     "id": "nocellara-massenti2024-1",
@@ -3170,10 +3172,12 @@
     "extraVirgin": "not stated",
     "sourceKey": "poljuha2008",
     "url": "https://hrcak.srce.hr/file/48111",
-    "status": "kept",
+    "status": "dropped",
     "kind": "article",
-    "note": "3 trees, one year. Leccino ripeness not stated in the notes (the Istarska Bjelica in the same study was picked Nov–Dec 2005 at 'light green to yellow'). Kept by the letter of the rule (Folin, lab-made, ripeness not stated); far below every other Leccino figure. Table not named in the notes (Bjelica values cited from Table 3).",
-    "from": "polyphenol-bridges-r9.md"
+    "note": "Folin, caffeic acid; lab-pressed oil from 3 healthy trees; extra virgin status not tested. Read in the full text 21 Dec 2026 (disputed-figures-r11.md).",
+    "from": "polyphenol-bridges-r9.md",
+    "dropReason": "fruit described as ripe: '70 % just turned dark-coloured', harvest November to December 2005",
+    "locator": "Table 3 (35.2 ± 10.3)"
   },
   {
     "id": "leccino-koprivnjak2012b-1",

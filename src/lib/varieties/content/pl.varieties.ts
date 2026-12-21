@@ -540,7 +540,7 @@ export const varieties: VarietyContent["varieties"] = {
         h2: "Galega daje miękką, słodką oliwę",
         blocks: [
           { p: "Oliwa Galega jest gładka i owocowa, z delikatną goryczą i cichą pieprznością. Należy do portugalskiej kuchni: do grillowanej ryby, solonego dorsza, ziemniaków, warzyw." },
-          { p: "Oliwy ze zdrowych owoców Galega z regionu Beira Baixa miały od 275 do 681 mg/kg polifenoli w trzech zbiorach ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). W oliwach z Castelo Branco zawartość fenoli była najwyższa w oliwie z wcześnie zebranych oliwek i spadała w miarę dojrzewania owoców ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
+          { p: "Oliwy extra virgin z odmiany Galega z regionu Beira Baixa, z oliwek zebranych przed pełną dojrzałością, miały od 352 do 681 mg/kg polifenoli ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). W oliwach z Castelo Branco zawartość fenoli była najwyższa w oliwie z wcześnie zebranych oliwek i spadała w miarę dojrzewania owoców ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
         ],
       },
       {

@@ -541,7 +541,7 @@ export const varieties: VarietyContent["varieties"] = {
         h2: "Galega geeft een zachte, zoete olie",
         blocks: [
           { p: "Galega-olie is zacht en fruitig, met een milde bitterheid en een ingetogen peper. Ze hoort bij de Portugese keuken: gegrilde vis, bakkeljauw, aardappelen, groenten." },
-          { p: "Oliën van gezonde Galega-vruchten uit Beira Baixa bevatten over drie oogsten 275 tot 681 mg/kg polyfenolen ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). In oliën uit Castelo Branco waren de fenolen het hoogst bij vroeg geplukte olijven en daalden ze naarmate de vrucht rijpte ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
+          { p: "Extra vierge Galega-oliën uit Beira Baixa, geplukt vóór volle rijpheid, bevatten 352 tot 681 mg/kg polyfenolen ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). In oliën uit Castelo Branco waren de fenolen het hoogst bij vroeg geplukte olijven en daalden ze naarmate de vrucht rijpte ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
         ],
       },
       {

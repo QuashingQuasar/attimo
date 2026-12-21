@@ -14,6 +14,7 @@ import { OilComparison } from "@/components/OilComparison";
 import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
 import { ProductInfoTabs } from "@/components/ProductInfoTabs";
+import { VARIETIES, varietyHrefFor, type VarietyLang } from "@/lib/varieties/data";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { fetchProducts, fetchSellingPlans, fetchVariantQuantityAvailable, ShopifyProduct, SellingPlan } from "@/lib/shopify";
@@ -545,12 +546,15 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
 
   const totalPrice = selectedQuantity * activePrice;
 
+  const atlasSlug = VARIETIES.find((v) => handle === v.slug || handle === `${v.slug}-3l`)?.slug;
+
   // Attribute grid inspired by Arsenio — Composition, Color, Food pairings, Nose
   const attributes = [
   {
     icon: <Droplets size={20} className="text-olive-dark" />,
     label: t.attrVariety,
-    value: `100% ${content.tabs.details.olive}`
+    // The variety name links to its page in the olive atlas.
+    value: atlasSlug ? <>100% <a href={varietyHrefFor(locale.lang as VarietyLang, atlasSlug)} className="underline decoration-1 underline-offset-4 hover:opacity-70">{content.tabs.details.olive}</a></> : `100% ${content.tabs.details.olive}`
   },
   {
     icon: <MapPin size={20} className="text-olive-dark" />,
