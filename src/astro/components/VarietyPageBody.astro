@@ -223,7 +223,7 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
               <h2>{sec.h2}</h2>
               {sec.blocks.map((b) => ("p" in b
                 ? <p set:html={inline(b.p)} />
-                : <ul>{b.ul.map((it) => <li>{it.k && <strong>{it.k}</strong>}<span set:html={inline(it.t)} /></li>)}</ul>))}
+                : <ul>{b.ul.map((it) => <li>{it.k && <><strong>{it.k}</strong> — </>}<span set:html={inline(it.t)} /></li>)}</ul>))}
             </article>
           ))}
         </div>
@@ -371,7 +371,6 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
   .sp-note p, .sp-note li { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; line-height: 1.62; color: rgba(255,250,234,.8); }
   .sp-note p + p { margin-top: 12px; }
   .sp-note ul { margin-top: 4px; display: grid; gap: 12px; }
-  .sp-note li { display: grid; gap: 2px; }
   .sp-note li strong { color: var(--on); font-weight: 600; }
   .sp-note :global(a) { color: var(--on); text-decoration: underline; text-underline-offset: 3px; }
 
