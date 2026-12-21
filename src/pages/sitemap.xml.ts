@@ -86,6 +86,8 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
     { loc: hubHrefFor(l), changefreq: "monthly", priority: "0.8" },
     ...VARIETIES.map((v) => ({ loc: varietyHrefFor(l, v.slug), changefreq: "monthly", priority: "0.7" })),
   ]),
+  // The open evidence table behind the atlas's polyphenol ranges (English).
+  { loc: "/varieties/data", changefreq: "monthly", priority: "0.7" },
   { loc: "/merch", changefreq: "weekly", priority: "0.7" },
   { loc: "/blog", changefreq: "weekly", priority: "0.8" },
   { loc: "/quiz", changefreq: "weekly", priority: "0.6" },

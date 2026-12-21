@@ -16,8 +16,10 @@ interface Props {
   class?: string;
   span?: number;
   lang?: string;
+  /** A quiet link under the caption, e.g. to the figures behind a range. */
+  more?: { href: string; label: string };
 }
-const { tile: t, ns, strip, self, hrefFor, heading = "label", class: cls = "", span, lang = "en" } = Astro.props;
+const { tile: t, ns, strip, self, hrefFor, heading = "label", class: cls = "", span, lang = "en", more } = Astro.props;
 const icoUrl = `/icons/atlas/${t.key}.svg`;
 const season = t.vis.kind === "season" ? t.vis.months.map((m) => ({ m: tx(lang, MONTH_SHORT[m]), on: !!(t.vis.kind === "season" && t.vis.on && m >= t.vis.on[0] && m <= t.vis.on[1]) })) : [];
 const steps = t.vis.kind === "steps" ? t.vis.labels.map((l, i) => ({ l, on: t.vis.kind === "steps" && t.vis.on.includes(i) })) : [];
@@ -62,6 +64,7 @@ const showValue = t.value !== null && t.vis.kind !== "text" && t.vis.kind !== "l
 
   {t.rank && <p class="tl-rank">{t.rank}</p>}
   {t.sub && <p class="tl-sub">{t.sub}</p>}
+  {more && <p class="tl-more"><a href={more.href}>{more.label}</a></p>}
 </article>
 
 <style>
@@ -74,6 +77,9 @@ const showValue = t.value !== null && t.vis.kind !== "text" && t.vis.kind !== "l
   .tl-v small { font-size: 1rem; font-weight: 400; color: rgb(var(--l-ink-rgb) / .6); }
   .tl-list { display: grid; gap: 6px; font-size: 1.4rem; font-weight: 600; line-height: 1.3; }
   .tl-rank { font-size: 1rem; font-weight: 600; color: var(--l-acc); }
+  .tl-more { margin-top: -6px; font-size: 1rem; }
+  .tl-more a { color: rgb(var(--l-ink-rgb) / .85); text-decoration: underline; text-decoration-color: var(--l-acc); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .tl-more a:hover { color: var(--l-ink); }
   .tl-sub { padding-top: 4px; font-size: 1rem; line-height: 1.55; color: rgb(var(--l-ink-rgb) / .58); }
 
   /* Visuals: every bar is the same height and fills in when the tile enters view. */

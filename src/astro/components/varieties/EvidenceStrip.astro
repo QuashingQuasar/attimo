@@ -1,0 +1,167 @@
+---
+// "Polyphenol data" on a variety page: every published figure on one scale,
+// the range as the band behind them, and the full table one click away.
+// Filled dots are in the range; hollow dots are left out, with the reason.
+import { evidenceFor, lo, hi, LEFT_OUT_LABEL, METHOD_LABEL, DATASET, TOTALS, type PublicFigure } from "@/lib/varieties/evidence/public";
+import { POLY_MAX } from "@/lib/varieties/lab";
+import { numFor } from "@/lib/varieties/inline";
+import { tx, tf } from "@/lib/varieties/i18n";
+import type { VarietySlug } from "@/lib/varieties/data";
+
+interface Props { slug: VarietySlug; lang: string }
+const { slug, lang } = Astro.props;
+const ev = evidenceFor(slug);
+const num = numFor(lang as never);
+const T = (s: string) => tx(lang, s);
+const pct = (x: number) => Math.min(100, Math.max(0, (x / POLY_MAX) * 100));
+
+// Lanes: a dot goes into the first lane where it does not touch the last dot.
+const GAP = 2.2; // percent of the scale
+function lanes(list: PublicFigure[]) {
+  const ends: number[] = [];
+  return [...list].sort((a, b) => lo(a) - lo(b)).map((f) => {
+    const a = pct(lo(f)), b = pct(hi(f));
+    let lane = ends.findIndex((e) => a - e >= GAP);
+    if (lane === -1) { lane = ends.length; ends.push(b); } else ends[lane] = b;
+    return { f, a, b, lane, off: hi(f) > POLY_MAX };
+  });
+}
+const kept = lanes(ev.figures.filter((f) => f.inRange));
+const out = lanes(ev.figures.filter((f) => !f.inRange));
+const keptLanes = Math.max(1, ...kept.map((x) => x.lane + 1));
+const outLanes = Math.max(1, ...out.map((x) => x.lane + 1));
+
+const fig = (f: PublicFigure) => (f.value !== null ? num(f.value) : `${num(f.low ?? 0)}–${num(f.high ?? 0)}`);
+const statWord: Record<string, string> = { single: "One oil", mean: "Mean", median: "Median", min: "Lowest", max: "Highest", range: "Span" };
+const ripe = (f: PublicFigure) => (f.ripenessIndex !== null ? tf(lang, "Ripeness {n} of 7", { n: num(f.ripenessIndex) }) : f.ripeness ? f.ripeness[0].toUpperCase() + f.ripeness.slice(1) : T("Not stated"));
+const where = (f: PublicFigure) => [f.region ?? f.country, f.harvest].filter(Boolean).join(", ");
+const tip = (f: PublicFigure) => [
+  `${fig(f)} ${f.unit}`,
+  `${T(statWord[f.statistic] ?? f.statistic)}${f.n ? `, n = ${f.n}` : ""}`,
+  `${T(METHOD_LABEL[f.method])} · ${ripe(f)}`,
+  where(f),
+  f.study,
+  f.inRange ? T("In the range") : `${T("Left out")}: ${T(LEFT_OUT_LABEL[f.leftOut!])}`,
+].filter(Boolean);
+const ticks = [0, POLY_MAX / 2, POLY_MAX];
+---
+
+{ev.figures.length > 0 && (
+<div class="ev" id="data">
+  <h2>{T("Polyphenol data")}</h2>
+  <p class="ev-lead">
+    {ev.range
+      ? tf(lang, "The range of {low} to {high} mg/kg uses {k} of {n} published figures, from {m} studies.", { low: num(ev.range.low), high: num(ev.range.high), k: num(ev.inRange), n: num(ev.figures.length), m: num(ev.studiesInRange) })
+      : tf(lang, "None of the {n} published figures passes the range rule yet, so no range is shown.", { n: num(ev.figures.length) })}
+    {" "}{T("Each dot is one figure; point at it for the study.")}
+  </p>
+
+  <div class="ev-chart" role="img" aria-label={tf(lang, "{n} figures on a scale of 0 to {max} mg/kg", { n: num(ev.figures.length), max: num(POLY_MAX) })}>
+    {[{ k: "in", label: T("In the range"), rows: kept, n: keptLanes }, { k: "out", label: T("Left out"), rows: out, n: outLanes }].filter((t) => t.rows.length).map((t) => (
+      <div class={`ev-track ev-t-${t.k}`} style={`--lanes:${t.n};`}>
+        <p class="ev-tk">{t.label} <b>{num(t.rows.length)}</b></p>
+        <div class="ev-plot">
+          {t.k === "in" && ev.range && <span class="ev-band" style={`left:${pct(ev.range.low)}%;width:${Math.max(0.8, pct(ev.range.high) - pct(ev.range.low))}%;`}></span>}
+          {t.rows.map((x) => (
+            <span class={`ev-dot${x.b - x.a > 0.6 ? " ev-span" : ""}${x.off ? " ev-off" : ""}${x.a < 14 ? " ev-l" : x.a > 86 ? " ev-r" : ""}`} tabindex="0" style={`--a:${x.a}%;--w:${Math.max(0, x.b - x.a)}%;--lane:${x.lane};`} aria-label={tip(x.f).join(". ")}>
+              {x.off && <em>{fig(x.f)}</em>}
+              <span class="ev-tip" aria-hidden="true">{tip(x.f).map((l, k) => (k === 0 ? <b>{l}</b> : <span>{l}</span>))}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+    <p class="ev-axis" aria-hidden="true">{ticks.map((x) => <i style={`left:${pct(x)}%;`}>{num(x)}</i>)}<i class="ev-unit">mg/kg</i></p>
+  </div>
+
+  <button type="button" class="ev-toggle" aria-expanded="false" aria-controls={`ev-table-${slug}`}>
+    <span class="ev-open">{tf(lang, "Show all {n} figures", { n: num(ev.figures.length) })}</span><span class="ev-close">{T("Hide the figures")}</span>
+  </button>
+  <div class="ev-tablewrap" id={`ev-table-${slug}`} hidden>
+    <table class="ev-table">
+      <thead><tr><th>{T("Figure")}</th><th>{T("Method")}</th><th>{T("Ripeness")}</th><th>{T("Where and when")}</th><th>{T("Study")}</th><th>{T("Status")}</th></tr></thead>
+      <tbody>
+        {ev.figures.map((f) => (
+          <tr class={f.inRange ? "is-in" : "is-out"}>
+            <td data-k={T("Figure")}><b>{fig(f)}</b> <small>{f.unit}</small><small class="ev-stat">{T(statWord[f.statistic] ?? f.statistic)}{f.n ? `, n = ${f.n}` : ""}</small></td>
+            <td data-k={T("Method")}>{T(METHOD_LABEL[f.method])}</td>
+            <td data-k={T("Ripeness")}>{ripe(f)}</td>
+            <td data-k={T("Where and when")}>{where(f) || f.country}</td>
+            <td data-k={T("Study")}>{f.url ? <a href={f.url} rel="noopener" target="_blank" title={f.citation}>{f.study}</a> : <span title={f.citation}>{f.study}</span>}{f.locator && <small>{f.locator}</small>}</td>
+            <td data-k={T("Status")}>{f.inRange ? <span class="ev-in">{T("In the range")}</span> : <span class="ev-outl">{T(LEFT_OUT_LABEL[f.leftOut!])}{f.leftOutReason && <small>{f.leftOutReason}</small>}</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="ev-more"><a href={DATASET.path}>{tf(lang, "All {n} figures for {v} varieties, the rule, and the files to download", { n: num(TOTALS.figures), v: num(TOTALS.varieties) })}</a></p>
+</div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".ev-toggle").forEach((b) => {
+    b.addEventListener("click", () => {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      document.getElementById(b.getAttribute("aria-controls")!)!.hidden = !open;
+    });
+  });
+</script>
+
+<style>
+  .ev { margin-top: 72px; font-family: 'Space Grotesk', sans-serif; }
+  .ev i, .ev em { font-family: 'Space Grotesk', sans-serif; }
+  .ev h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1; text-transform: uppercase; margin-bottom: 22px; }
+  .ev-lead { max-width: 64ch; margin: -8px 0 34px; font-size: 1.05rem; line-height: 1.55; color: rgb(var(--l-ink-rgb) / .78); }
+  .ev-chart { position: relative; max-width: 1100px; padding-bottom: 34px; }
+  .ev-track { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 18px; }
+  .ev-track + .ev-track { margin-top: 18px; }
+  .ev-tk { font-size: .95rem; color: rgb(var(--l-ink-rgb) / .7); }
+  .ev-tk b { margin-left: 6px; font-weight: 600; color: var(--l-ink); }
+  .ev-plot { position: relative; height: calc(var(--lanes) * 22px + 18px); border-bottom: 1px solid rgb(var(--l-ink-rgb) / .18); }
+  .ev-band { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: rgb(var(--l-ink-rgb) / .07); box-shadow: inset 0 0 0 1px rgb(var(--l-ink-rgb) / .12); }
+  .ev-dot { position: absolute; left: var(--a); bottom: calc(var(--lane) * 22px + 9px); width: 14px; height: 14px; margin-left: -7px; border-radius: 999px; background: var(--l-acc); cursor: default; outline: none; }
+  .ev-t-out .ev-dot { background: var(--l-bg); box-shadow: inset 0 0 0 2px rgb(var(--l-ink-rgb) / .45); }
+  .ev-span { width: calc(var(--w) + 14px); }
+  .ev-off::after { content: ""; position: absolute; right: -9px; top: 3px; border: 4px solid transparent; border-left: 6px solid rgb(var(--l-ink-rgb) / .45); }
+  .ev-off em { position: absolute; right: 16px; top: -1px; font-style: normal; font-size: .78rem; white-space: nowrap; color: rgb(var(--l-ink-rgb) / .55); }
+  .ev-dot:hover, .ev-dot:focus-visible { z-index: 3; box-shadow: 0 0 0 3px var(--l-bg), 0 0 0 5px var(--l-ink); }
+  .ev-tip { position: absolute; left: 50%; bottom: calc(100% + 12px); z-index: 4; display: none; width: max-content; max-width: 260px; padding: 10px 12px; border-radius: 8px; background: var(--l-ink); color: var(--l-bg); font-size: .82rem; line-height: 1.4; transform: translateX(-50%); pointer-events: none; }
+  .ev-l .ev-tip { left: -4px; transform: none; }
+  .ev-r .ev-tip { left: auto; right: -4px; transform: none; }
+  .ev-tip b { display: block; font-size: .95rem; font-weight: 600; }
+  .ev-tip span { display: block; }
+  .ev-dot:hover .ev-tip, .ev-dot:focus-visible .ev-tip { display: block; }
+  .ev-axis { position: relative; height: 18px; margin: 8px 0 0 168px; font-size: .8rem; color: rgb(var(--l-ink-rgb) / .5); }
+  .ev-axis i { position: absolute; font-style: normal; transform: translateX(-50%); }
+  .ev-axis i:first-child { transform: none; }
+  .ev-axis i:nth-last-child(2) { transform: translateX(-100%); }
+  .ev-axis .ev-unit { position: absolute; left: auto; right: 0; top: 18px; transform: none; }
+  .ev-toggle { margin-top: 14px; padding: 12px 18px; border: 1px solid rgb(var(--l-ink-rgb) / .35); border-radius: 8px; background: none; color: var(--l-ink); font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .04em; cursor: pointer; }
+  .ev-toggle:hover { border-color: var(--l-ink); }
+  .ev-toggle .ev-close, .ev-toggle[aria-expanded="true"] .ev-open { display: none; }
+  .ev-toggle[aria-expanded="true"] .ev-close { display: inline; }
+  .ev-tablewrap { margin-top: 22px; }
+  .ev-table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.45; }
+  .ev-table th { padding: 10px 12px 10px 0; border-bottom: 2px dashed rgb(var(--l-ink-rgb) / .5); text-align: left; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: .9rem; letter-spacing: .03em; }
+  .ev-table td { padding: 12px 12px 12px 0; border-bottom: 1px dashed rgb(var(--l-ink-rgb) / .22); vertical-align: top; color: rgb(var(--l-ink-rgb) / .82); }
+  .ev-table td b { font-weight: 600; color: var(--l-ink); }
+  .ev-table small { display: block; font-size: .78rem; color: rgb(var(--l-ink-rgb) / .55); }
+  .ev-table td > b + small { display: inline; }
+  .ev-table a { color: var(--l-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .ev-table .is-out td:first-child b { color: rgb(var(--l-ink-rgb) / .6); }
+  .ev-in { font-weight: 600; color: var(--l-ink); }
+  .ev-in::before, .ev-outl::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 999px; background: var(--l-acc); }
+  .ev-outl::before { background: none; box-shadow: inset 0 0 0 2px rgb(var(--l-ink-rgb) / .45); }
+  .ev-more { margin-top: 26px; font-size: 1rem; }
+  .ev-more a { color: var(--l-ink); text-decoration: underline; text-decoration-color: var(--l-acc); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  @media (max-width: 760px) {
+    .ev-track { grid-template-columns: 1fr; gap: 8px; }
+    .ev-axis { margin-left: 0; }
+    .ev-tip { max-width: 200px; }
+    .ev-table thead { display: none; }
+    .ev-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding: 14px 0; border-bottom: 1px dashed rgb(var(--l-ink-rgb) / .3); }
+    .ev-table td { padding: 0; border: 0; }
+    .ev-table td::before { content: attr(data-k); display: block; font-size: .72rem; color: rgb(var(--l-ink-rgb) / .5); }
+  }
+</style>
