@@ -24,6 +24,8 @@ export interface PolyphenolFigure {
   high?: number;
   /** Unit as printed, e.g. "mg GAE/kg" (gallic acid), "mg CAE/kg" (caffeic acid), "mg/kg". */
   unit: string;
+  /** The figure as the study printed it, when it was not per kg and was converted, e.g. "0.96 mg GAE/g". */
+  printed?: string;
   method: Method;
   statistic: Statistic;
   /** Number of oils or samples behind the figure, when stated. */
