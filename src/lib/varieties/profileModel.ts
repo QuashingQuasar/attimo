@@ -171,7 +171,7 @@ export function summaryFor(v: Variety, c: VarietyContent): string[] {
   }
   const kg = kgPerLitre(sl.yield?.pct);
   if (kg) out.push(`A litre of oil takes ${kg[0] === kg[1] ? `about ${kg[0]}` : `${kg[1]} to ${kg[0]}`} kg of olives.`);
-  if (sl.table?.level === 2) out.push("They are also cured as table olives.");
+  if (sl.table?.level === 2) out.push(`${name} is also cured as a table olive.`);
   if (sl.table?.level === 3) out.push("Most of the crop is cured as table olives.");
   return out;
 }
