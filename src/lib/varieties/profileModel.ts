@@ -27,6 +27,7 @@ export interface Tile {
   icon: string;
   value: string | null;  // null: not published
   unit?: string;         // set smaller after the value
+  rank?: string;         // place among the varieties on a shared scale
   vis: Vis;
   sub?: string;
   src: string[];         // SOURCES keys
@@ -80,6 +81,7 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       sub: sl.extra?.v,
       src: uniq([...(range?.note ? [] : v.polyphenols ? [v.polyphenols.source] : []), ...(sl.extra?.src ?? [])]),
       scale: range ? { at: (polyPct(range.low) + polyPct(range.high)) / 2, span: [polyPct(range.low), polyPct(range.high)] } : undefined,
+      rank: rankLine(v.slug, polyMid, true, "highest", "lowest", `${VARIETIES.filter((x) => polyMid(x.slug) !== null).length} varieties measured with the same lab method`),
       wide: false,
     },
     {
@@ -120,6 +122,7 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       sub: sl.yield?.pct ? `The oil is ${sl.yield.pct[0] === sl.yield.pct[1] ? `about ${sl.yield.pct[0]}%` : `${sl.yield.pct[0]}–${sl.yield.pct[1]}%`} of the olives' weight` : undefined,
       src: sl.yield?.src ?? [],
       scale: kgL ? { at: (((kgL[0] + kgL[1]) / 2) / 8) * 100 } : undefined,
+      rank: rankLine(v.slug, kgMid, false, "most oil per kilo", "least oil per kilo", `${VARIETIES.filter((x) => kgMid(x.slug) !== null).length} varieties with a published yield`),
     },
     {
       key: "table", group: "fruit", label: "Table olive", question: "Is it also eaten as a table olive?", icon: "mortar",
@@ -169,6 +172,23 @@ export function kgPerLitre(pct?: [number, number]): [number, number] | null {
 }
 
 const MONTH_LONG: Record<number, string> = { 9: "September", 10: "October", 11: "November", 12: "December", 13: "January", 14: "February" };
+
+const ORD = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th"}`;
+// Ranks only compare figures from the same lab method: Folin–Ciocalteu. Kalamon and Manaki
+// ranges are NMR, Chétoui's method is unstated (lab.ts notes), so they get no rank.
+const NOT_FOLIN = new Set<VarietySlug>(["kalamon", "manaki", "chetoui"]);
+const polyMid = (slug: VarietySlug) => { const r = labRange(slug); return r && !NOT_FOLIN.has(slug) ? (r.low + r.high) / 2 : null; };
+const kgMid = (slug: VarietySlug) => { const k = kgPerLitre(SLOTS[slug].yield?.pct); return k ? (k[0] + k[1]) / 2 : null; };
+/** "4th highest of 15 varieties": the variety's place on a scale every variety shares. */
+function rankLine(slug: VarietySlug, val: (s: VarietySlug) => number | null, desc: boolean, top: string, bottom: string, unit: string) {
+  const all = VARIETIES.map((x) => ({ s: x.slug, v: val(x.slug) })).filter((x): x is { s: VarietySlug; v: number } => x.v !== null);
+  const me = all.find((x) => x.s === slug);
+  if (!me || all.length < 5) return undefined;
+  const place = 1 + all.filter((x) => (desc ? x.v > me.v : x.v < me.v)).length;
+  const fromEnd = all.length + 1 - place;
+  const [n, word] = place <= fromEnd ? [place, top] : [fromEnd, bottom];
+  return `${n === 1 ? "The" : `The ${ORD(n)}`} ${word} of ${unit}`;
+}
 
 /** A plain summary of the datapoints, for the top of the profile. */
 export function summaryFor(v: Variety, c: VarietyContent): string[] {

@@ -56,6 +56,7 @@ const showValue = t.value !== null && t.vis.kind !== "text" && t.vis.kind !== "l
     </div>
   )}
 
+  {t.rank && <p class="tl-rank">{t.rank}</p>}
   {t.sub && <p class="tl-sub">{t.sub}</p>}
 </article>
 
@@ -69,6 +70,7 @@ const showValue = t.value !== null && t.vis.kind !== "text" && t.vis.kind !== "l
   .tl-v { font-size: 1.3rem; font-weight: 600; line-height: 1.25; }
   .tl-v small { font-size: .82rem; font-weight: 400; color: rgb(var(--l-ink-rgb) / .6); }
   .tl-list { display: grid; gap: 4px; font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+  .tl-rank { font-size: .84rem; font-weight: 600; color: var(--l-acc); }
   .tl-sub { padding-top: 4px; font-size: .84rem; line-height: 1.5; color: rgb(var(--l-ink-rgb) / .58); }
 
   /* Visuals: every bar is the same height and fills in when the tile enters view. */
