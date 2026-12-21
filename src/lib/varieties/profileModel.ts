@@ -15,6 +15,7 @@ export type Vis =
   | { kind: "season"; months: number[]; on: [number, number] | null }
   | { kind: "list"; items: string[] }
   | { kind: "two"; a: { k: string; items: string[] | null }; b: { k: string; items: string[] | null } }
+  | { kind: "text" }
   | { kind: "none" };
 
 export type GroupKey = "oil" | "fruit" | "tree";
@@ -44,9 +45,16 @@ export const GROUPS: { key: GroupKey; label: string; question: string }[] = [
 /** What the oil is best for, in words that name the oil's use (the table-olive use has its own tile). */
 export const OIL_USE: Record<string, string> = { finishing: "Finishing dishes", allround: "Everyday use", cooking: "Cooking" };
 
+/** Canopy volume class at the World Olive Germplasm Bank of Córdoba (IOC catalogue, de la Rosa and Torres 2025): 1 low to 5 high.
+ *  Córdoba lists Peranzana as "Bosana/Peranzana"; Moraiolo, Manaki and Galega are not in the measured set. */
+export const CANOPY: Partial<Record<VarietySlug, 1 | 2 | 3 | 4 | 5>> = {
+  coratina: 2, peranzana: 3, frantoio: 5, leccino: 5, nocellara: 2, picholine: 4, koroneiki: 3,
+  kalamon: 3, picual: 3, arbequina: 3, hojiblanca: 3, chetoui: 2,
+};
+const CANOPY_WORD = { 1: "Small", 2: "Small to medium", 3: "Medium", 4: "Medium to large", 5: "Large" } as const;
+
 export const SEASON_MONTHS = [9, 10, 11, 12, 13, 14];
 const monthSpan = (m: [number, number] | null) => (m ? (m[0] === m[1] ? MONTH_SHORT[m[0]] : `${MONTH_SHORT[m[0]]} to ${MONTH_SHORT[m[1]]}`) : null);
-const SIZE_WORD = (v: number) => (v <= 1 ? "Small" : v < 2 ? "Small to medium" : v === 2 ? "Medium" : v < 3 ? "Medium to large" : "Large");
 const num = (n: number) => n.toLocaleString("en-GB");
 
 export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
@@ -60,6 +68,7 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
   const srcOf = (xs: Item[] | null) => (xs ?? []).flatMap((x) => x.src ?? []);
   const uniq = (xs: string[]) => [...new Set(xs)];
   // A litre of olive oil weighs about 0.916 kg, so a yield of p% takes 0.916 / p kg of olives.
+  const canopy = CANOPY[v.slug];
   const oilUses = v.uses.filter((u) => u !== "table").map((u) => OIL_USE[u]);
   const kgL = kgPerLitre(sl.yield?.pct);
 
@@ -122,10 +131,23 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
     },
     {
       key: "tree", group: "tree", label: "Tree size", question: "How big does the tree grow?", icon: "branch-2",
-      value: sl.tree?.vigour ? SIZE_WORD(sl.tree.vigour) : null,
-      vis: { kind: "steps", labels: ["Small", "Medium", "Large"], on: sl.tree?.vigour ? [0, 1, 2].filter((i) => Math.abs(sl.tree!.vigour! - (i + 1)) < 1) : [] },
-      sub: sl.tree?.v, src: sl.tree?.src ?? [],
-      scale: sl.tree?.vigour ? { at: ((sl.tree.vigour - 1) / 2) * 100 } : undefined,
+      value: canopy ? CANOPY_WORD[canopy] : null,
+      vis: { kind: "steps", labels: ["Small", "", "Medium", "", "Large"], on: canopy ? [canopy - 1] : [] },
+      sub: "Canopy size 4 years after planting, unpruned, in the world olive collection at Córdoba",
+      src: canopy ? ["ioc-vigour-cordoba"] : [],
+      scale: canopy ? { at: ((canopy - 1) / 4) * 100 } : undefined,
+    },
+    {
+      key: "crops", group: "tree", label: "Crops", question: "How does the tree crop?", icon: "basket-2",
+      value: sl.tree?.v ?? null, vis: { kind: "text" },
+      src: sl.tree?.src ?? [],
+    },
+    {
+      key: "where", group: "tree", label: "Where it grows", question: "Where is it grown?", icon: "amphora-2",
+      value: sl.area?.v ?? sl.grownIn?.v ?? null, vis: { kind: "none" },
+      sub: sl.area && sl.grownIn ? sl.grownIn.v : undefined,
+      src: uniq([...(sl.area?.src ?? []), ...(sl.grownIn?.src ?? [])]),
+      wide: true,
     },
     {
       key: "pests", group: "tree", label: "Pests and climate", question: "What does it stand up to, and what harms it?", icon: "column-2",
@@ -133,12 +155,6 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       vis: { kind: "two", a: { k: "Tolerates", items: items(sl.tolerates) }, b: { k: "Vulnerable to", items: items(sl.vulnerable) } },
       wideIf: !!(sl.tolerates && sl.vulnerable),
       src: uniq([...srcOf(sl.tolerates), ...srcOf(sl.vulnerable)]),
-    },
-    {
-      key: "where", group: "tree", label: "Where it grows", question: "Where is it grown?", icon: "amphora-2",
-      value: sl.area?.v ?? sl.grownIn?.v ?? null, vis: { kind: "none" },
-      sub: sl.area && sl.grownIn ? sl.grownIn.v : undefined,
-      src: uniq([...(sl.area?.src ?? []), ...(sl.grownIn?.src ?? [])]),
     },
   ];
   // Unpublished datapoints are left out, never shown as gaps.

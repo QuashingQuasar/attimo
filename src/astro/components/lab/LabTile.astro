@@ -18,13 +18,14 @@ interface Props {
 const { tile: t, ns, strip, self, hrefFor, heading = "label", class: cls = "", span } = Astro.props;
 const season = t.vis.kind === "season" ? t.vis.months.map((m) => ({ m: MONTH_SHORT[m], on: !!(t.vis.kind === "season" && t.vis.on && m >= t.vis.on[0] && m <= t.vis.on[1]) })) : [];
 const steps = t.vis.kind === "steps" ? t.vis.labels.map((l, i) => ({ l, on: t.vis.kind === "steps" && t.vis.on.includes(i) })) : [];
-const showValue = t.value !== null && t.vis.kind !== "list" && t.vis.kind !== "two" && t.value !== "";
+const showValue = t.value !== null && t.vis.kind !== "text" && t.vis.kind !== "list" && t.vis.kind !== "two" && t.value !== "";
 ---
 
 <article class={`tl tl--${t.vis.kind} ${t.wide ? "tl--wide" : ""} ${cls}`} data-key={t.key} style={span ? `grid-column: span ${span};` : undefined}>
   <p class="tl-k"><span class="ico" style={`--ico:url(/icons/${t.icon}.svg);`}></span>{heading === "question" ? t.question : t.label}</p>
   {showValue && <p class="tl-v">{t.value}{t.unit && <small> {t.unit}</small>}</p>}
 
+  {t.vis.kind === "text" && <p class="tl-text">{t.value}</p>}
   {t.vis.kind === "list" && <ul class="tl-list">{t.vis.items.map((x) => <li>{x}</li>)}</ul>}
   {t.vis.kind === "band" && (
     <div class="tl-band"><span><b style={`--from:${t.vis.from}%;--to:${Math.max(t.vis.to, t.vis.from + 1.5)}%;`}></b></span><p>{t.vis.ticks.map((x) => <i>{x}</i>)}</p></div>
@@ -33,7 +34,7 @@ const showValue = t.value !== null && t.vis.kind !== "list" && t.vis.kind !== "t
     <div class="tl-band tl-fill"><span><b style={`--from:0%;--to:${t.vis.from}%;`}></b>{t.vis.to > t.vis.from && <b class="tl-spread" style={`--from:${t.vis.from}%;--to:${t.vis.to}%;`}></b>}</span><p>{t.vis.ticks.map((x) => <i>{x}</i>)}</p></div>
   )}
   {t.vis.kind === "steps" && (
-    <div class="tl-steps">{steps.map((x) => <span class={x.on ? "on" : ""}><b></b><i>{x.l}</i></span>)}</div>
+    <div class="tl-steps" style={`--n:${steps.length};`}>{steps.map((x) => <span class={x.on ? "on" : ""}><b></b><i>{x.l}</i></span>)}</div>
   )}
   {t.vis.kind === "season" && (
     <div class="tl-season">{season.map((x) => <span class={x.on ? "on" : ""}><b></b><i>{x.m}</i></span>)}</div>
@@ -77,7 +78,8 @@ const showValue = t.value !== null && t.vis.kind !== "list" && t.vis.kind !== "t
   .tl-fill b.tl-spread { border-radius: 0 999px 999px 0; background: color-mix(in srgb, var(--l-acc) 45%, transparent); }
   .tl-band p { display: flex; justify-content: space-between; margin-top: 8px; font-size: .74rem; color: rgb(var(--l-ink-rgb) / .45); }
   .tl-steps, .tl-season { display: grid; gap: 4px; }
-  .tl-steps { grid-template-columns: repeat(3, 1fr); }
+  .tl-steps { grid-template-columns: repeat(var(--n, 3), 1fr); }
+  .tl-text { font-size: 1.02rem; line-height: 1.5; }
   .tl-season { grid-template-columns: repeat(6, 1fr); }
   .tl-steps span, .tl-season span { display: grid; gap: 8px; text-align: center; }
   .tl-steps b, .tl-season b { height: 6px; border-radius: 999px; background: rgb(var(--l-ink-rgb) / .1); transition: background-color .5s ease; }

@@ -69,7 +69,7 @@ const cmpData = mode === "e" ? Object.fromEntries(VARIETIES.map((x) => [x.slug, 
 
 // Journey stations (layout G).
 const STATIONS_ALL = [
-  { key: "grove", label: "The grove", icon: "branch-2", line: `Where ${v.name} grows and how the tree behaves`, tiles: ["where", "tree", "pests"] },
+  { key: "grove", label: "The grove", icon: "branch-2", line: `Where ${v.name} grows and how the tree behaves`, tiles: ["where", "tree", "crops", "pests"] },
   { key: "harvest", label: "The harvest", icon: "sun-2", line: "When the fruit is picked, and what it is like", tiles: ["harvest", "fruit", "table"] },
   { key: "mill", label: "The mill", icon: "caraf-2", line: "How much oil the fruit gives, and how many polyphenols it carries", tiles: ["yield", "poly"] },
   { key: "table", label: "The table", icon: "bread-2", line: "How the oil tastes, and what to use it for", tiles: ["intensity", "tastes", "uses"] },
@@ -92,12 +92,16 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
 const tileProps = (x: Tile) => ({ tile: x, ns: tileN[x.key] ?? [] });
 // A row that is not full lets its last tile take the rest, so no empty cell shows.
 const fill = (list: Tile[], cols: number) => {
+  // A tile whose row the next tile cannot fit into takes the rest of that row.
   let used = 0;
   return list.map((x, k) => {
-    const w = x.wide ? 2 : 1;
-    used = (used % cols) + w > cols ? w : (used % cols) + w;
-    const last = k === list.length - 1;
-    return last && used < cols ? w + (cols - used) : x.wide ? 2 : undefined;
+    const w = Math.min(cols, x.wide ? 2 : 1);
+    if (used + w > cols) used = 0;
+    used += w;
+    const next = list[k + 1];
+    const nw = next ? Math.min(cols, next.wide ? 2 : 1) : cols + 1;
+    if (used + nw > cols && used < cols) { const span = w + cols - used; used = cols; return span; }
+    return w > 1 ? w : undefined;
   });
 };
 ---
