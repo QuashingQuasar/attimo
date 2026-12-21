@@ -762,8 +762,10 @@
   "{n} figures on a scale of 0 to {max} mg/kg",
   "{n} of {total} varieties",
   "{place} highest of {count} varieties measured with the same lab method",
+  "{place} highest typical range of {count} varieties",
   "{place} least oil per kilo of {count} varieties with a published yield",
   "{place} lowest of {count} varieties measured with the same lab method",
+  "{place} lowest typical range of {count} varieties",
   "{place} most oil per kilo of {count} varieties with a published yield",
   "Črnica"
 ]

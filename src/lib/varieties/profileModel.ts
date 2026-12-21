@@ -97,7 +97,7 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       sub: range ? (range.kind === "typical" ? "Typical range: 8 in 10 published lab results, by the Folin–Ciocalteu colour test" : "Lowest to highest published lab result, by the Folin–Ciocalteu colour test") : sl.extra?.v,
       src: uniq(sl.extra?.src ?? []),
       scale: range ? { at: (polyPct(range.low) + polyPct(range.high)) / 2, span: [polyPct(range.low), polyPct(range.high)] } : undefined,
-      rank: rankLine(c.lang, v.slug, polyMid, true, "{place} highest of {count} varieties measured with the same lab method", "{place} lowest of {count} varieties measured with the same lab method"),
+      rank: rankLine(c.lang, v.slug, polyTop, true, "{place} highest typical range of {count} varieties", "{place} lowest typical range of {count} varieties"),
       wide: false,
     },
     {
@@ -236,7 +236,9 @@ const ORD = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2
 // Ranks only compare figures from the same lab method: Folin–Ciocalteu. Every range in
 // lab.ts is Folin, so every variety with a range gets a rank.
 const NOT_FOLIN = new Set<VarietySlug>([]);
-const polyMid = (slug: VarietySlug) => { const r = labRange(slug); return r && !NOT_FOLIN.has(slug) ? (r.low + r.high) / 2 : null; };
+// Rank on the top of the typical range, so single outlying oils do not move a variety;
+// varieties with only a lowest-to-highest range have no typical top and take no rank.
+const polyTop = (slug: VarietySlug) => { const r = labRange(slug); return r && r.kind === "typical" && !NOT_FOLIN.has(slug) ? r.high : null; };
 const kgMid = (slug: VarietySlug) => { const k = kgPerLitre(SLOTS[slug].yield?.pct); return k ? (k[0] + k[1]) / 2 : null; };
 /** "4th highest of 15 varieties": the variety's place on a scale every variety shares. */
 function rankLine(lang: string, slug: VarietySlug, val: (s: VarietySlug) => number | null, desc: boolean, top: string, bottom: string) {

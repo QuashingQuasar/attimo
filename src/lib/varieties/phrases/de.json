@@ -765,5 +765,7 @@
   "{n} of {total} varieties": "{n} von {total} Sorten",
   "Clear filters": "Filter zurücksetzen",
   "Sort": "Sortieren",
-  "No variety matches these filters.": "Keine Sorte passt zu diesen Filtern."
+  "No variety matches these filters.": "Keine Sorte passt zu diesen Filtern.",
+  "{place} highest typical range of {count} varieties": "{place} höchste typische Bereich unter {count} Sorten",
+  "{place} lowest typical range of {count} varieties": "{place} niedrigste typische Bereich unter {count} Sorten"
 }

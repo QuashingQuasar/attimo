@@ -765,5 +765,7 @@
   "{n} of {total} varieties": "{n} variétés sur {total}",
   "Clear filters": "Effacer les filtres",
   "Sort": "Trier",
-  "No variety matches these filters.": "Aucune variété ne correspond à ces filtres."
+  "No variety matches these filters.": "Aucune variété ne correspond à ces filtres.",
+  "{place} highest typical range of {count} varieties": "{place} plafond typique le plus élevé parmi {count} variétés",
+  "{place} lowest typical range of {count} varieties": "{place} plafond typique le plus bas parmi {count} variétés"
 }

@@ -765,5 +765,7 @@
   "{n} of {total} varieties": "{n} van {total} variëteiten",
   "Clear filters": "Filters wissen",
   "Sort": "Sorteren",
-  "No variety matches these filters.": "Geen variëteit past bij deze filters."
+  "No variety matches these filters.": "Geen variëteit past bij deze filters.",
+  "{place} highest typical range of {count} varieties": "{place} hoogste van {count} variëteiten op typisch bereik",
+  "{place} lowest typical range of {count} varieties": "{place} laagste van {count} variëteiten op typisch bereik"
 }

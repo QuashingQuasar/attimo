@@ -766,5 +766,7 @@
   "{n} of {total} varieties": "{n} z {total} odrůd",
   "Clear filters": "Zrušit filtry",
   "Sort": "Řadit",
-  "No variety matches these filters.": "Těmto filtrům neodpovídá žádná odrůda."
+  "No variety matches these filters.": "Těmto filtrům neodpovídá žádná odrůda.",
+  "{place} highest typical range of {count} varieties": "{place} nejvyšší typický rozsah z {count} odrůd",
+  "{place} lowest typical range of {count} varieties": "{place} nejnižší typický rozsah z {count} odrůd"
 }

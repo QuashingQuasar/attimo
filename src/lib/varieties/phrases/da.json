@@ -765,5 +765,7 @@
   "{n} of {total} varieties": "{n} af {total} sorter",
   "Clear filters": "Ryd filtre",
   "Sort": "Sortér",
-  "No variety matches these filters.": "Ingen sort passer til filtrene."
+  "No variety matches these filters.": "Ingen sort passer til filtrene.",
+  "{place} highest typical range of {count} varieties": "{place} højeste af {count} sorter, målt på typisk interval",
+  "{place} lowest typical range of {count} varieties": "{place} laveste af {count} sorter, målt på typisk interval"
 }

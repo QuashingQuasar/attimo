@@ -765,5 +765,7 @@
   "{n} of {total} varieties": "{n} av {total} sorter",
   "Clear filters": "Rensa filter",
   "Sort": "Sortera",
-  "No variety matches these filters.": "Ingen sort matchar filtren."
+  "No variety matches these filters.": "Ingen sort matchar filtren.",
+  "{place} highest typical range of {count} varieties": "{place} högsta av {count} sorter, räknat på typiskt intervall",
+  "{place} lowest typical range of {count} varieties": "{place} lägsta av {count} sorter, räknat på typiskt intervall"
 }

@@ -765,5 +765,7 @@
   "{n} of {total} varieties": "{n} z {total} odmian",
   "Clear filters": "Wyczyść filtry",
   "Sort": "Sortuj",
-  "No variety matches these filters.": "Żadna odmiana nie pasuje do tych filtrów."
+  "No variety matches these filters.": "Żadna odmiana nie pasuje do tych filtrów.",
+  "{place} highest typical range of {count} varieties": "{place} miejsce pod względem typowego zakresu wśród {count} odmian",
+  "{place} lowest typical range of {count} varieties": "{place} miejsce od końca pod względem typowego zakresu wśród {count} odmian"
 }
