@@ -1,7 +1,7 @@
 // Shared page-level data for /polyphenol-index and its localised variants:
 // title, description and JSON-LD built from the collection and the locale's
 // content.
-import { getIndexEntries, INDEX_EDITION, INDEX_JSON_PATH } from "./polyphenolIndex";
+import { getIndexEntries, INDEX_JSON_PATH } from "./polyphenolIndex";
 import { tr } from "./dataI18n";
 import { INDEX_CONTENT, INDEX_SLUGS, type IndexContent } from "./polyphenolIndexContent";
 import { SITE } from "./certificates";
@@ -14,7 +14,8 @@ const NOT_STATED: Record<string, string> = { en: "not stated", de: "nicht angege
 
 export async function buildIndexPage(lang: keyof typeof INDEX_SLUGS) {
   const content: IndexContent = INDEX_CONTENT[lang];
-  const raw = await getIndexEntries();
+  // Each oil at its newest published harvest, like the buying guides and the hub.
+  const raw = await getIndexEntries({ latest: true });
   // Data-file text (variety, origin, price lines, notes…) in the page language.
   const loc = <E extends (typeof raw.all)[number]>(e: E): E => ({
     ...e,
@@ -31,7 +32,7 @@ export async function buildIndexPage(lang: keyof typeof INDEX_SLUGS) {
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: `${content.hero.eyebrow}, ${INDEX_EDITION}`,
+      name: `${content.hero.eyebrow}, ${content.hero.edition}`,
       description: content.hero.lead,
       url: canonical,
       inLanguage: content.lang,

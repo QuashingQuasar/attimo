@@ -9,7 +9,7 @@ export const sv: IndexContent = {
   nav: { ranking: "Rankning", method: "Metod", full: "Fullständigt index", totals: "Varför totaler skiljer", who: "Vem publicerar", submit: "Skicka in olja" },
   hero: {
     eyebrow: "Olivoljans polyfenolindex",
-    edition: "skörd 2025/26",
+    edition: "senaste skörden per olja",
     h1: "Alla olivoljemärken som publicerar sina polyfenolvärden, rankade",
     lead: "De producenter vi hittade som publicerar ett polyfenolvärde för sin aktuella olja, rankade efter de två dokumenterade föreningarna. Varje siffra länkar till producentens egen sida eller laboratorierapport.",
     ctaRanking: "Se rankningen",
@@ -22,7 +22,7 @@ export const sv: IndexContent = {
     producers: "Listade producenter", producersValue: "{n}, från {c} länder",
     rankedBy: "Rankade efter", rankedByValue: "oleocanthal + oleacein, mg/kg",
     everyFigure: "Varje siffra", everyFigureValue: "kopierad från producentens egen sida eller certifikat",
-    edition: "Utgåva", editionValue: "{edition} · {next} följer de nya pressningarna",
+    edition: "Utgåva", editionValue: "{edition}",
   },
   method: {
     eyebrow: "Så fungerar rankningen",
@@ -104,7 +104,7 @@ export const sv: IndexContent = {
   faq: {
     heading: "Frågor om indexet",
     items: [
-      { question: "Vilken olivolja har högst polyfenolhalt?", answer: "Inget enskilt svar är möjligt över laboratoriemetoderna, vilket är skälet till att det här indexet i stället rankar efter dokumenterade föreningar. Laconiko ZOI leder med 1 196 mg/kg oleocanthal + oleacein, följd av The Governor Limited (875) och ATTIMO Coratina (807). Det största publicerade totalvärdet är Pamakos 2 000. Högre totalvärden finns i tävlingsregister, upp till 3 400 mg/kg, men deras producenter publicerar ingenting själva." },
+      { question: "Vilken olivolja har högst polyfenolhalt?", answer: "Inget enskilt svar är möjligt över laboratoriemetoderna, vilket är skälet till att det här indexet i stället rankar efter dokumenterade föreningar. Laconiko ZOI leder med 1 440 mg/kg oleocanthal + oleacein, följd av The Governor Limited (730) och Olive Oil Club Picholine (682). Det största publicerade totalvärdet är Pamakos 2 000. Högre totalvärden finns i tävlingsregister, upp till 3 400 mg/kg, men deras producenter publicerar ingenting själva." },
       { question: "Vad räknas som hög polyfenolhalt?", answer: "EU:s godkända hälsopåstående kräver 5 mg hydroxityrosol och derivat per 20 g olja, ungefär 250 mg/kg totala polyfenoler. En genomsnittlig mataffärsolja ligger på ungefär 150 mg/kg. Allt i det här indexet klarar påståendets tröskel; topposterna innehåller omkring tio gånger så mycket som en mataffärsflaska." },
       { question: "Varför ger två laboratorier samma olja olika siffror?", answer: "De räknar olika saker i olika enheter. NMR summerar den fulla vikten av en lång lista fenoliska föreningar; COI-metoden uttrycker sitt totalvärde i tyrosolekvivalenter, vilket ger låga värden av konstruktion; Folin-Ciocalteu uppskattar total fenolisk aktivitet kemiskt. Två varumärken i det här indexet publicerar samma olja under två metoder, 20 % respektive 48 % isär. Enskilda föreningar är undantaget: mätt på samma oljor stämmer oleocanthal med NMR och med kalibrerad HPLC överens inom ungefär 10 %." },
       { question: "Vad är oleocanthal och oleacein?", answer: "De två mest studerade enskilda polyfenolerna i olivolja. Oleocanthal ger det pepprika hugget längst bak i halsen och har i studier uppvisat antiinflammatorisk aktivitet; oleacein är en antioxidant som studerats för sin möjliga roll i skyddet av hjärta och kärl. En genomsnittlig mataffärsolja innehåller ungefär 45 mg/kg oleocanthal och 20 mg/kg oleacein (Da Ros et al., 2019: 25 blandningar av extra jungfruolja köpta i italienska mataffärer)." },

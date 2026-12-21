@@ -9,7 +9,7 @@ export const fr: IndexContent = {
   nav: { ranking: "Classement", method: "Méthode", full: "Index complet", totals: "Écarts de totaux", who: "Qui publie", submit: "Proposer une huile" },
   hero: {
     eyebrow: "L'index des polyphénols de l'huile d'olive",
-    edition: "récolte 2025/26",
+    edition: "dernière récolte de chaque huile",
     h1: "Toutes les marques d'huile d'olive qui publient leurs taux de polyphénols, classées",
     lead: "Les producteurs que nous avons trouvés qui publient un taux de polyphénols pour leur huile actuelle, classés selon les deux composés documentés. Chaque chiffre renvoie à la page ou au rapport d'analyse du producteur lui-même.",
     ctaRanking: "Voir le classement",
@@ -22,7 +22,7 @@ export const fr: IndexContent = {
     producers: "Producteurs recensés", producersValue: "{n}, de {c} pays",
     rankedBy: "Classés par", rankedByValue: "oléocanthal + oléacéine, mg/kg",
     everyFigure: "Chaque chiffre", everyFigureValue: "copié de la page ou du certificat du producteur lui-même",
-    edition: "Édition", editionValue: "{edition} · {next} suivra les nouveaux pressages",
+    edition: "Édition", editionValue: "{edition}",
   },
   method: {
     eyebrow: "Comment fonctionne le classement",
@@ -104,7 +104,7 @@ export const fr: IndexContent = {
   faq: {
     heading: "Questions sur l'index",
     items: [
-      { question: "Quelle huile d'olive a la teneur en polyphénols la plus élevée ?", answer: "Aucune réponse unique n'est possible d'une méthode d'analyse à l'autre, c'est pourquoi cet index classe plutôt par composés documentés. Laconiko ZOI mène avec 1 196 mg/kg d'oléocanthal + oléacéine, suivie de The Governor Limited (875) et d'ATTIMO Coratina (807). Le total publié le plus élevé est celui de Pamako, 2 000. Des totaux plus élevés existent dans les registres de concours, jusqu'à 3 400 mg/kg, mais leurs producteurs ne publient rien eux-mêmes." },
+      { question: "Quelle huile d'olive a la teneur en polyphénols la plus élevée ?", answer: "Aucune réponse unique n'est possible d'une méthode d'analyse à l'autre, c'est pourquoi cet index classe plutôt par composés documentés. Laconiko ZOI mène avec 1 440 mg/kg d'oléocanthal + oléacéine, suivie de The Governor Limited (730) et d'Olive Oil Club Picholine (682). Le total publié le plus élevé est celui de Pamako, 2 000. Des totaux plus élevés existent dans les registres de concours, jusqu'à 3 400 mg/kg, mais leurs producteurs ne publient rien eux-mêmes." },
       { question: "Qu'est-ce qu'une teneur élevée en polyphénols ?", answer: "L'allégation de santé approuvée par l'UE exige 5 mg d'hydroxytyrosol et dérivés pour 20 g d'huile, soit environ 250 mg/kg de polyphénols totaux. L'huile de supermarché moyenne se situe à environ 150 mg/kg. Tout ce qui figure dans cet index dépasse le seuil de l'allégation ; les premières entrées en contiennent environ dix fois plus qu'une bouteille de supermarché." },
       { question: "Pourquoi deux laboratoires donnent-ils des chiffres différents pour la même huile ?", answer: "Ils comptent des choses différentes dans des unités différentes. La NMR additionne le poids complet d'une longue liste de composés phénoliques ; la méthode COI exprime son total en équivalents tyrosol, ce qui donne des valeurs basses par construction ; Folin-Ciocalteu estime chimiquement l'activité phénolique totale. Deux marques de cet index publient la même huile sous deux méthodes, à 20 % et 48 % d'écart. Les composés individuels font exception : mesuré sur les mêmes huiles, l'oléocanthal par NMR et par HPLC calibrée concorde à environ 10 % près." },
       { question: "Que sont l'oléocanthal et l'oléacéine ?", answer: "Les deux polyphénols individuels les plus étudiés de l'huile d'olive. L'oléocanthal produit le picotement poivré au fond de la gorge et fait l'objet d'études qui lui attribuent une activité anti-inflammatoire ; l'oléacéine est un antioxydant que la recherche étudie pour un éventuel rôle dans la protection cardiovasculaire. L'huile de supermarché moyenne contient environ 45 mg/kg d'oléocanthal et 20 mg/kg d'oléacéine (Da Ros et al., 2019 : 25 assemblages extra vierges achetés dans des supermarchés italiens)." },
