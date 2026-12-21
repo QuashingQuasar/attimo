@@ -74,7 +74,7 @@ const lr = labRange(v.slug);
 const rangeNote = lr
   ? lr.kind === "typical"
     ? tf(c.lang, "The middle 80% of {k} published figures from {m} studies (the typical range), by the Folin–Ciocalteu colour test on extra virgin oils. Single oils ran from {min} to {max} mg/kg.", { k: numFor(c.lang)(lr.n), m: numFor(c.lang)(lr.studies), min: numFor(c.lang)(lr.min), max: numFor(c.lang)(lr.max) })
-    : tf(c.lang, "Lowest to highest of {k} published figures from {m} studies, by the Folin–Ciocalteu colour test on extra virgin oils.", { k: numFor(c.lang)(lr.n), m: numFor(c.lang)(lr.studies) })
+    : tf(c.lang, lr.studies === 1 ? "Lowest to highest of {k} published figures from 1 study, by the Folin–Ciocalteu colour test on extra virgin oils." : "Lowest to highest of {k} published figures from {m} studies, by the Folin–Ciocalteu colour test on extra virgin oils.", { k: numFor(c.lang)(lr.n), m: numFor(c.lang)(lr.studies) })
   : null;
 const byGroup = (g: string) => tiles.filter((x) => x.group === g);
 const tile = (k: string) => tiles.find((x) => x.key === k)!;
@@ -107,9 +107,9 @@ const single = oils.filter((o) => !o.blend);
 const bottles = [...(single.length ? single : oils)].sort((a, b) => (b.total?.value ?? -1) - (a.total?.value ?? -1)).slice(0, 6);
 const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "~"}${num(o.total.value)}` : "–");
 // The figures behind the polyphenol range (English first; other languages follow once the English is approved).
-const showData = live && c.lang === "en";
+const showData = live;
 const evd = showData ? evidenceFor(v.slug) : null;
-const polyMore = evd && evd.figures.length ? { href: "#data", label: evd.inRange ? tf(c.lang, "From {k} figures in {m} studies", { k: num(evd.inRange), m: num(evd.studiesInRange) }) : tf(c.lang, "See the {n} published figures", { n: num(evd.figures.length) }) } : undefined;
+const polyMore = evd && evd.figures.length ? { href: "#data", label: evd.inRange ? tf(c.lang, evd.studiesInRange === 1 ? "From {k} figures in 1 study" : "From {k} figures in {m} studies", { k: num(evd.inRange), m: num(evd.studiesInRange) }) : tf(c.lang, "See the {n} published figures", { n: num(evd.figures.length) }) } : undefined;
 const tileProps = (x: Tile) => ({ tile: x, ns: tileN[x.key] ?? [], hrefFor: self, lang: c.lang, more: x.key === "poly" ? polyMore : undefined });
 // A row that is not full lets its last tile take the rest, so no empty cell shows.
 const fill = (list: Tile[], cols: number) => {

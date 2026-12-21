@@ -53,7 +53,7 @@ const ticks = [0, POLY_MAX / 2, POLY_MAX];
     {ev.range
       ? (ev.range.kind === "typical"
         ? tf(lang, "{k} of the {n} published figures count, from {m} studies. 8 in 10 of them fall between {low} and {high} mg/kg: the typical range. Single oils ran from {min} to {max} mg/kg.", { low: num(ev.range.low), high: num(ev.range.high), min: num(ev.range.min), max: num(ev.range.max), k: num(ev.inRange), n: num(ev.figures.length), m: num(ev.studiesInRange) })
-        : tf(lang, "{k} of the {n} published figures count, from {m} studies. That is too few for a typical range, so the range runs from the lowest to the highest: {low} to {high} mg/kg.", { low: num(ev.range.low), high: num(ev.range.high), k: num(ev.inRange), n: num(ev.figures.length), m: num(ev.studiesInRange) }))
+        : tf(lang, ev.studiesInRange === 1 ? "{k} of the {n} published figures count, all from 1 study. That is too few for a typical range, so the range runs from the lowest to the highest: {low} to {high} mg/kg." : "{k} of the {n} published figures count, from {m} studies. That is too few for a typical range, so the range runs from the lowest to the highest: {low} to {high} mg/kg.", { low: num(ev.range.low), high: num(ev.range.high), k: num(ev.inRange), n: num(ev.figures.length), m: num(ev.studiesInRange) }))
       : tf(lang, "None of the {n} published figures passes the range rule yet, so no range is shown.", { n: num(ev.figures.length) })}
     {" "}{T("Each dot is one figure; point at it for the study.")}
   </p>
@@ -89,8 +89,8 @@ const ticks = [0, POLY_MAX / 2, POLY_MAX];
             <td data-k={T("Method")}>{T(METHOD_LABEL[f.method])}</td>
             <td data-k={T("Ripeness")}>{ripe(f)}</td>
             <td data-k={T("Where and when")}>{where(f) || f.country}</td>
-            <td data-k={T("Study")}>{f.url ? <a href={f.url} rel="noopener" target="_blank" title={f.citation}>{f.study}</a> : <span title={f.citation}>{f.study}</span>}{f.locator && <small>{f.locator}</small>}</td>
-            <td data-k={T("Status")}>{f.inRange ? <span class="ev-in">{T("Counted")}</span> : <span class="ev-outl">{T(LEFT_OUT_LABEL[f.leftOut!])}{f.leftOutReason && <small>{f.leftOutReason}</small>}</span>}</td>
+            <td data-k={T("Study")}>{f.url ? <a href={f.url} rel="noopener" target="_blank" title={f.citation}>{f.study}</a> : <span title={f.citation}>{f.study}</span>}{lang === "en" && f.locator && <small>{f.locator}</small>}</td>
+            <td data-k={T("Status")}>{f.inRange ? <span class="ev-in">{T("Counted")}</span> : <span class="ev-outl">{T(LEFT_OUT_LABEL[f.leftOut!])}{lang === "en" && f.leftOutReason && <small>{f.leftOutReason}</small>}</span>}</td>
           </tr>
         ))}
       </tbody>
