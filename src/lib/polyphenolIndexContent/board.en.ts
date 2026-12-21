@@ -163,8 +163,8 @@ export const board = {
   table: {
     summary: "All figures as a table",
     cols: ["Harvest", "#", "Brand · oil", "Oleocanthal + oleacein", "Total", "As printed", "Lab", "Report"],
-    note: "~ marks a figure estimated on IOC Method 2 from the lab's own method. Machine-readable copy at",
-    licence: "CC BY 4.0.",
+    note: "~ marks a figure estimated on IOC Method 2 from the lab's own method.",
+    licence: "© ATTIMO.",
     viewable: "viewable", none: "none", pending: "being added",
   },
   faq: {

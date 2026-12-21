@@ -35,7 +35,6 @@ export function valueOf(d: { price_amount?: number | null; price_currency?: "EUR
 }
 
 export const INDEX_PATH = "/polyphenol-index";
-export const INDEX_JSON_PATH = "/polyphenol-index.json";
 export const INDEX_VERIFIED = "September 2026";
 /** The verification month in the page's language. */
 export const verifiedFor = (lang: string) =>

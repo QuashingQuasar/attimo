@@ -33,6 +33,8 @@ export default defineConfig({
   // traffic from ChatGPT and old links. Send them to the matching page here.
   // The specific oil/bundle entries win over the merch catch-all.
   redirects: {
+    // The Index JSON was withdrawn on 21 Dec 2026: the page holds the full table.
+    "/polyphenol-index.json": "/polyphenol-index",
     "/products/attimo-extra-virgin-olive-oil-coratina-500ml": "/product/coratina",
     "/products/attimo-extra-virgin-olive-oil-coratina-3l": "/product/coratina-3l",
     "/products/nocellara": "/product/nocellara",

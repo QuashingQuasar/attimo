@@ -1,7 +1,6 @@
 // Page-level data for /polyphenol-index and its seven language versions:
 // titles, sentences, the board's oils and JSON-LD, built from the collection
 // and the language's BoardLocale.
-import { INDEX_JSON_PATH } from "./polyphenolIndex";
 import { tr } from "./dataI18n";
 import { INDEX_CONTENT, INDEX_SLUGS } from "./polyphenolIndexContent";
 import { SITE } from "./certificates";
@@ -127,9 +126,8 @@ export async function buildBoardPage(lang: BoardLang = "en") {
         { "@type": "PropertyValue", name: B.variables.score, minValue: 50, maxValue: 100 },
         { "@type": "PropertyValue", name: B.variables.freshness },
       ],
-      license: "https://creativecommons.org/licenses/by/4.0/",
       creator: { "@type": "Organization", name: "ATTIMO", url: SITE },
-      distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE}${INDEX_JSON_PATH}` }],
+      copyrightHolder: { "@type": "Organization", name: "ATTIMO", url: SITE },
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
   ];

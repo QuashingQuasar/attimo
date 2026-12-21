@@ -15,7 +15,7 @@ import IndexMocks from "@/components/IndexMocks";
 import { buildBoardPage, INDEX_COVER } from "@/lib/polyphenolIndexPage";
 import { INDEX_SLUGS } from "@/lib/polyphenolIndexContent";
 import { CONVERSION, type MethodId } from "@/lib/polyphenolStandard";
-import { updatedFor, verifiedFor, INDEX_JSON_PATH } from "@/lib/polyphenolIndex";
+import { updatedFor, verifiedFor } from "@/lib/polyphenolIndex";
 import { boardOrder } from "@/components/IndexDeck";
 import { PROOF_POINTS, SCORE_WEIGHTS, SCORE_VERSION, SCORE_DATE } from "@/lib/polyphenolScore";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
@@ -203,7 +203,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
                   )))}
                 </tbody>
               </table>
-              <p class="mt-4" style={`font-family:${SG}; font-size:.88rem; color:${MUTE};`}>{P.board.tableNote} <a href={INDEX_JSON_PATH} class="underline" style={`color:${FG};`}>{INDEX_JSON_PATH}</a>, {P.board.licence}</p>
+              <p class="mt-4" style={`font-family:${SG}; font-size:.88rem; color:${MUTE};`}>{P.board.tableNote} {P.board.licence}</p>
             </div>
           </details>
 
@@ -306,7 +306,7 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
           <ul class="mt-12 grid gap-3 list-none p-0" style="max-width:80ch;">
             {P.score.rules.map((r) => <li style={`font-family:${SG}; font-size:1rem; line-height:1.55; color:${ink(0.82)}; padding-left:18px; position:relative;`}><span aria-hidden="true" style={`position:absolute; left:0; top:.6em; width:8px; height:8px; border-radius:50%; background:${LEAF};`}></span>{r}</li>)}
           </ul>
-          <p class="mt-8" style={`font-family:${SG}; font-size:.9rem; color:${ink(0.62)};`}>{fill(P.score.version, { v: SCORE_VERSION, date: scoreDate })} <a href={INDEX_JSON_PATH} class="underline" style={`color:var(--ink-0e);`}>{INDEX_JSON_PATH}</a>.</p>
+          <p class="mt-8" style={`font-family:${SG}; font-size:.9rem; color:${ink(0.62)};`}>{fill(P.score.version, { v: SCORE_VERSION, date: scoreDate })}</p>
         </div>
       </section>
 
