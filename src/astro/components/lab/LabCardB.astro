@@ -7,6 +7,7 @@ import type { Variety } from "@/lib/varieties/data";
 import type { VarietyContent } from "@/lib/varieties/types";
 import { PHOTOS, COUNTRY_COLOUR } from "@/lib/varieties/specimen";
 import { labRange, RIPEN_MONTHS, SEASON, MONTH_SHORT, fruitClass, fruitGrams, polyPct } from "@/lib/varieties/lab";
+import { OIL_USE } from "@/lib/varieties/profileModel";
 import { numFor } from "@/lib/varieties/inline";
 
 interface Props { v: Variety; c: VarietyContent; href?: string; eager?: boolean; class?: string; stack?: boolean }
@@ -59,7 +60,7 @@ const Tag = href ? "a" : "div";
           </div>
         )}
       </dl>
-      <p class="cb-uses">Best for {v.uses.map((u) => c.uses[u].toLowerCase()).join(" and ")}</p>
+      <p class="cb-uses">Oil best for {v.uses.filter((u) => u !== "table").map((u) => OIL_USE[u].toLowerCase()).join(" and ")}</p>
     </div>
   </div>
   <span class="cb-shine" aria-hidden="true"></span>

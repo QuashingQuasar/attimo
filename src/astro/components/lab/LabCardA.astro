@@ -7,6 +7,7 @@ import type { Variety } from "@/lib/varieties/data";
 import type { VarietyContent } from "@/lib/varieties/types";
 import { PHOTOS, COUNTRY_COLOUR, specimenNo } from "@/lib/varieties/specimen";
 import { labRange, RIPEN_MONTHS, SEASON, MONTH_SHORT, fruitClass, fruitGrams, polyPct } from "@/lib/varieties/lab";
+import { OIL_USE } from "@/lib/varieties/profileModel";
 import { numFor } from "@/lib/varieties/inline";
 
 interface Props { v: Variety; c: VarietyContent; href?: string; eager?: boolean; class?: string }
@@ -59,7 +60,7 @@ const Tag = href ? "a" : "div";
 
     <div class="ca-foot">
       <p class="ca-flav">{notes}</p>
-      <p class="ca-uses">{v.uses.map((u) => <span>{c.uses[u]}</span>)}</p>
+      <p class="ca-uses">{v.uses.filter((u) => u !== "table").map((u) => <span>{OIL_USE[u]}</span>)}</p>
     </div>
   </div>
   <span class="ca-shine" aria-hidden="true"></span>

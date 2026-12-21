@@ -41,6 +41,9 @@ export const GROUPS: { key: GroupKey; label: string; question: string }[] = [
   { key: "tree", label: "The tree", question: "How does the tree grow, and where?" },
 ];
 
+/** What the oil is best for, in words that name the oil's use (the table-olive use has its own tile). */
+export const OIL_USE: Record<string, string> = { finishing: "Finishing dishes", allround: "Everyday use", cooking: "Cooking" };
+
 export const SEASON_MONTHS = [9, 10, 11, 12, 13, 14];
 const monthSpan = (m: [number, number] | null) => (m ? (m[0] === m[1] ? MONTH_SHORT[m[0]] : `${MONTH_SHORT[m[0]]} to ${MONTH_SHORT[m[1]]}`) : null);
 const SIZE_WORD = (v: number) => (v <= 1 ? "Small" : v < 2 ? "Small to medium" : v === 2 ? "Medium" : v < 3 ? "Medium to large" : "Large");
@@ -56,7 +59,9 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
   const items = (xs: Item[] | null) => (xs ? xs.map((x) => x.t) : null);
   const srcOf = (xs: Item[] | null) => (xs ?? []).flatMap((x) => x.src ?? []);
   const uniq = (xs: string[]) => [...new Set(xs)];
-  const yieldPlain = sl.yield && /^(About )?[\d–]+% of the fruit.s weight$/.test(sl.yield.v);
+  // A litre of olive oil weighs about 0.916 kg, so a yield of p% takes 0.916 / p kg of olives.
+  const oilUses = v.uses.filter((u) => u !== "table").map((u) => OIL_USE[u]);
+  const kgL = kgPerLitre(sl.yield?.pct);
 
   const all: Tile[] = [
     {
@@ -81,8 +86,8 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       value: t.notes.join(", "), vis: { kind: "list", items: t.notes }, src: [],
     },
     {
-      key: "uses", group: "oil", label: "Best for", question: "What is it best for?", icon: "bread-2",
-      value: v.uses.map((u) => c.uses[u]).join(", "), vis: { kind: "list", items: v.uses.map((u) => c.uses[u]) }, src: [],
+      key: "uses", group: "oil", label: "Oil best for", question: "What is the oil best for?", icon: "bread-2",
+      value: oilUses.length ? oilUses.join(", ") : null, vis: { kind: "list", items: oilUses }, src: [],
     },
     {
       key: "harvest", group: "fruit", label: "Harvest", question: "When is it harvested?", icon: "sun-2",
@@ -100,13 +105,12 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       scale: fc ? { at: ((fc - 0.5) / 3) * 100, span: [((fc - 1) / 3) * 100, (fc / 3) * 100] } : undefined,
     },
     {
-      key: "yield", group: "fruit", label: "Oil yield", question: "How much oil does the fruit give?", icon: "caraf-2",
-      value: sl.yield ? (sl.yield.pct ? `${sl.yield.pct[0] === sl.yield.pct[1] ? `About ${sl.yield.pct[0]}` : `${sl.yield.pct[0]}–${sl.yield.pct[1]}`}%` : sl.yield.v.split(/[;,]/)[0]) : null,
-      unit: sl.yield?.pct ? "of the olive's weight" : undefined,
-      vis: { kind: "fill", from: sl.yield?.pct ? (sl.yield.pct[0] / 30) * 100 : 0, to: sl.yield?.pct ? (sl.yield.pct[1] / 30) * 100 : 0, ticks: ["0", "10", "20", "30%"] },
-      sub: sl.yield && !yieldPlain && sl.yield.v.split(/[;,]/)[0] !== sl.yield.v ? `${sl.yield.v.charAt(0).toUpperCase()}${sl.yield.v.slice(1)}`.replace(/the fruit's weight/, "the olive's weight") : undefined,
+      key: "yield", group: "fruit", label: "Olives per litre of oil", question: "How many olives make a litre of oil?", icon: "caraf-2",
+      value: kgL ? (kgL[0] === kgL[1] ? `About ${kgL[0]} kg` : `${kgL[1]}–${kgL[0]} kg`) : null,
+      vis: { kind: "fill", from: kgL ? (Math.min(...kgL) / 8) * 100 : 0, to: kgL ? (Math.max(...kgL) / 8) * 100 : 0, ticks: ["0", "2", "4", "6", "8 kg"] },
+      sub: sl.yield?.pct ? `The oil is ${sl.yield.pct[0] === sl.yield.pct[1] ? `about ${sl.yield.pct[0]}%` : `${sl.yield.pct[0]}–${sl.yield.pct[1]}%`} of the olives' weight` : undefined,
       src: sl.yield?.src ?? [],
-      scale: sl.yield?.pct ? { at: (((sl.yield.pct[0] + sl.yield.pct[1]) / 2) / 30) * 100, span: [(sl.yield.pct[0] / 30) * 100, (sl.yield.pct[1] / 30) * 100] } : undefined,
+      scale: kgL ? { at: (((kgL[0] + kgL[1]) / 2) / 8) * 100 } : undefined,
     },
     {
       key: "table", group: "fruit", label: "Table olive", question: "Is it also eaten as a table olive?", icon: "mortar",
@@ -141,6 +145,13 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
   return all.filter((x) => x.value !== null).map((x) => (x.wideIf ? { ...x, wide: true } : x));
 }
 
+/** Kilograms of olives per litre of oil, rounded to the half kilo: [at the low yield, at the high yield]. */
+export function kgPerLitre(pct?: [number, number]): [number, number] | null {
+  if (!pct) return null;
+  const r = (p: number) => Math.round((91.6 / p) * 2) / 2;
+  return [r(pct[0]), r(pct[1])];
+}
+
 const MONTH_LONG: Record<number, string> = { 9: "September", 10: "October", 11: "November", 12: "December", 13: "January", 14: "February" };
 
 /** A plain summary of the datapoints, for the top of the profile. */
@@ -158,7 +169,8 @@ export function summaryFor(v: Variety, c: VarietyContent): string[] {
     const when = months[0] === months[1] ? `in ${MONTH_LONG[months[0]]}` : `from ${MONTH_LONG[months[0]]} to ${MONTH_LONG[months[1]]}`;
     out.push(grams ? `The olives are picked ${when} and weigh ${grams.replace(/^Under/, "under").replace(/ g$/, " grams")} each.` : `The olives are picked ${when}.`);
   }
-  if (sl.yield?.pct) out.push(`They give ${sl.yield.pct[0] === sl.yield.pct[1] ? `about ${sl.yield.pct[0]}%` : `${sl.yield.pct[0]} to ${sl.yield.pct[1]}%`} of their weight in oil.`);
+  const kg = kgPerLitre(sl.yield?.pct);
+  if (kg) out.push(`A litre of oil takes ${kg[0] === kg[1] ? `about ${kg[0]}` : `${kg[1]} to ${kg[0]}`} kg of olives.`);
   if (sl.table?.level === 2) out.push("They are also cured as table olives.");
   if (sl.table?.level === 3) out.push("Most of the crop is cured as table olives.");
   return out;
