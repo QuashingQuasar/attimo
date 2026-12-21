@@ -1,5 +1,6 @@
-// The evidence table as published: /varieties/data, the files under /data/
-// and the "Polyphenol data" block on each variety page all read from here.
+// The evidence table as published: /varieties/data and the "Polyphenol data"
+// block on each variety page read from here. The files are not served; the
+// builders below make them for anyone who asks by email.
 // Internal fields (`from`) never leave this file; notes are cleaned of any
 // reference to working files.
 import { POLYPHENOL_FIGURES } from "./index";
@@ -10,13 +11,6 @@ import { labRange } from "../lab";
 export const DATASET = {
   name: "Olive variety polyphenol data",
   path: "/varieties/data",
-  files: {
-    figuresCsv: "/data/olive-variety-polyphenols.csv",
-    figuresJson: "/data/olive-variety-polyphenols.json",
-    studiesCsv: "/data/olive-variety-polyphenol-studies.csv",
-  },
-  license: "https://creativecommons.org/licenses/by/4.0/",
-  licenseName: "CC BY 4.0",
 } as const;
 
 /** Why a figure is left out of a range, in the order of the checks. */
@@ -218,7 +212,7 @@ export const TOTALS = {
   leftOut: Object.fromEntries((Object.keys(LEFT_OUT_LABEL) as LeftOut[]).map((k) => [k, PUBLIC_FIGURES.filter((f) => f.leftOut === k).length])) as Record<LeftOut, number>,
 };
 
-// ---- Files -------------------------------------------------------------
+// ---- Files, sent on request -------------------------------------------------------------
 
 const FIELDS: (keyof PublicFigure)[] = ["id", "variety", "varietyName", "value", "low", "high", "unit", "method", "statistic", "n", "country", "region", "harvest", "pickDate", "ripenessIndex", "ripeness", "oilSource", "extraVirgin", "inRange", "leftOut", "leftOutReason", "study", "citation", "doi", "url", "locator", "note"];
 const snake = (k: string) => k.replace(/[A-Z]/g, (m) => `_${m.toLowerCase()}`);
@@ -243,8 +237,7 @@ export function figuresJson(site: string, version: string) {
     name: DATASET.name,
     version,
     url: `${site}${DATASET.path}`,
-    license: DATASET.license,
-    creator: "ATTIMO",
+    copyright: "ATTIMO",
     rule: RULE_TEXT,
     fields: Object.fromEntries(FIELDS.map((k) => [snake(k), FIELD_NOTES[k]])),
     figures: PUBLIC_FIGURES.map((f) => Object.fromEntries(FIELDS.map((k) => [snake(k), f[k]]))),

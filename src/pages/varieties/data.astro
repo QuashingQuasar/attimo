@@ -34,10 +34,10 @@ const funnel = (() => {
   return steps;
 })();
 const leftOutTotal = TOTALS.figures - TOTALS.inRange;
-const citeLine = `ATTIMO (${DATA_VERSION.slice(0, 4)}). ${DATASET.name}, version ${DATA_VERSION}. ${SITE.replace(/^https?:\/\//, "")}${DATASET.path}. Licensed under ${DATASET.licenseName}.`;
+const citeLine = `ATTIMO (${DATA_VERSION.slice(0, 4)}). ${DATASET.name}, version ${DATA_VERSION}. ${SITE.replace(/^https?:\/\//, "")}${DATASET.path}`;
 
 const title = "Olive Variety Polyphenol Data | ATTIMO";
-const description = `${num(TOTALS.figures)} published polyphenol figures for ${TOTALS.varieties} olive varieties, each with its study, test method, ripeness and harvest. Free to download as CSV and JSON.`;
+const description = `${num(TOTALS.figures)} published polyphenol figures for ${TOTALS.varieties} olive varieties, each with its study, test method, ripeness and harvest, and the rule that turns them into ranges.`;
 const jsonLd = [
   {
     "@context": "https://schema.org",
@@ -48,7 +48,7 @@ const jsonLd = [
     sameAs: `${SITE}/varieties`,
     version: DATA_VERSION,
     dateModified: DATA_VERSION,
-    license: DATASET.license,
+    copyrightHolder: { "@type": "Organization", name: "ATTIMO", url: SITE },
     isAccessibleForFree: true,
     inLanguage: "en",
     keywords: ["olive oil", "polyphenols", "olive varieties", "cultivars", "Folin–Ciocalteu", "extra virgin olive oil", "total phenols"],
@@ -58,11 +58,6 @@ const jsonLd = [
     variableMeasured: [
       { "@type": "PropertyValue", name: "Total phenols", unitText: "mg/kg", description: "Total phenolic content of the oil, as printed by the study (gallic or caffeic acid equivalents for Folin–Ciocalteu)" },
       { "@type": "PropertyValue", name: "Ripeness index", minValue: 0, maxValue: 7, description: "Jaén ripeness index of the fruit at harvest, when the study gives it" },
-    ],
-    distribution: [
-      { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE}${DATASET.files.figuresCsv}` },
-      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE}${DATASET.files.figuresJson}` },
-      { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE}${DATASET.files.studiesCsv}`, name: "Studies" },
     ],
     citation: STUDIES.filter((s) => s.doi).slice(0, 100).map((s) => `https://doi.org/${s.doi}`),
   },
@@ -76,7 +71,7 @@ const jsonLd = [
       <section class="od-head">
         <div class="od-wrap od-hero">
         <div>
-          <p class="od-kicker"><a href={hubHrefFor("en")}>Olive atlas</a><span>Open data</span></p>
+          <p class="od-kicker"><a href={hubHrefFor("en")}>Olive atlas</a><span>Polyphenol data</span></p>
           <h1>{num(TOTALS.figures)} published polyphenol figures for {TOTALS.varieties} olive varieties</h1>
           <p class="od-lead">These are the figures behind every polyphenol range in the olive atlas, from {num(TOTALS.studies)} studies in {TOTALS.countries} countries. Each one names its study, test method, ripeness, region and harvest. {num(TOTALS.inRange)} figures make up the ranges; the other {num(leftOutTotal)} are left out, each with its reason.</p>
           <dl class="od-stats">
@@ -85,12 +80,7 @@ const jsonLd = [
             <div><dt>Studies</dt><dd>{num(TOTALS.studies)}</dd></div>
             <div><dt>Countries</dt><dd>{TOTALS.countries}</dd></div>
           </dl>
-          <div class="od-files">
-            <a class="od-btn" href={DATASET.files.figuresCsv} download>Figures, CSV</a>
-            <a class="od-btn od-btn-2" href={DATASET.files.figuresJson} download>Figures, JSON</a>
-            <a class="od-btn od-btn-2" href={DATASET.files.studiesCsv} download>Studies, CSV</a>
-          </div>
-          <p class="od-lic">Version {fmtDate(DATA_VERSION)}. Free to reuse under <a href={DATASET.license} rel="noopener license" target="_blank">{DATASET.licenseName}</a>: credit ATTIMO and link this page.</p>
+          <p class="od-lic">Version {fmtDate(DATA_VERSION)}. © ATTIMO. To cite a figure or a range, link this page.</p>
         </div>
         <figure class="od-funnel" aria-label={`From ${num(TOTALS.figures)} published figures to ${num(TOTALS.inRange)} in the ranges`}>
           <ol>
@@ -189,10 +179,11 @@ const jsonLd = [
             <ul class="od-changes">{CHANGES.map((c) => <li><time datetime={c.date}>{fmtDate(c.date)}</time><span>{c.text}</span></li>)}</ul>
           </div>
           <div>
-            <h2>Reuse the data with credit</h2>
-            <p class="od-p">The figures, the files and the range rule are free to copy, share and build on under {DATASET.licenseName}, including for commercial use. Credit ATTIMO and link this page:</p>
+            <h2>Cite the data with a link to this page</h2>
+            <p class="od-p">The table and the range rule are © ATTIMO. To quote a figure or a range, name ATTIMO and link this page:</p>
             <p class="od-cite"><code>{citeLine}</code></p>
-            <p class="od-p">Each study keeps its own copyright; the table holds the figures and where to read them. To report a missing study or a wrong figure, write to <a href="mailto:hello@attimo-oil.com">hello@attimo-oil.com</a>.</p>
+            <p class="od-p">Each study keeps its own copyright; the table holds the figures and where to read them.</p>
+            <p class="od-p">For the full table as a file, for research or reporting, or to point out a missing study or a wrong figure, write to <a href="mailto:hello@attimo-oil.com">hello@attimo-oil.com</a>.</p>
           </div>
         </div>
       </section>
@@ -254,13 +245,8 @@ const jsonLd = [
   .od-stats { display: flex; flex-wrap: wrap; gap: 14px 56px; margin-top: 40px; }
   .od-stats dt { font-size: .9rem; color: rgb(var(--l-ink-rgb) / .6); }
   .od-stats dd { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: 1; color: var(--l-acc); }
-  .od-files { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
-  .od-btn { padding: 14px 22px; border-radius: 8px; background: #CDDB2D; color: #1B4229; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .05em; text-decoration: none; }
-  .od-btn-2 { background: none; color: var(--l-ink); box-shadow: inset 0 0 0 1px rgb(var(--l-ink-rgb) / .4); }
-  .od-btn:hover { filter: brightness(1.05); }
-  .od-btn-2:hover { box-shadow: inset 0 0 0 1px var(--l-ink); }
-  .od-lic { margin-top: 18px; font-size: .95rem; color: rgb(var(--l-ink-rgb) / .65); }
-  .od a:not(.od-btn) { color: var(--l-ink); text-decoration: underline; text-decoration-color: var(--l-acc); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .od-lic { margin-top: 32px; font-size: .95rem; color: rgb(var(--l-ink-rgb) / .65); }
+  .od a { color: var(--l-ink); text-decoration: underline; text-decoration-color: var(--l-acc); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .od-sec { padding: 72px 0; border-top: 1px solid rgb(var(--l-ink-rgb) / .12); }
   .od h2 { max-width: 24ch; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1; text-transform: uppercase; margin-bottom: 22px; }
   .od-p { max-width: 62ch; margin-bottom: 18px; font-size: 1.05rem; line-height: 1.6; color: rgb(var(--l-ink-rgb) / .8); }
