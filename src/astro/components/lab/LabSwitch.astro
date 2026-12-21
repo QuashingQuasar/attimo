@@ -1,7 +1,7 @@
 ---
 // LAB: the floating switch between the shortlisted directions (round 3).
 // Hub pages pass { map, card }; profile pages pass { profile, slug }.
-interface Props { current: { map?: "b" | "c"; card?: "a" | "b"; profile?: "a" | "b" | "c"; slug?: string } }
+interface Props { current: { map?: "b" | "c"; card?: "a" | "b"; profile?: "a" | "b" | "c" | "d"; slug?: string } }
 const { current: cur } = Astro.props;
 const map = cur.map ?? "b";
 const card = cur.card ?? "a";
@@ -22,9 +22,7 @@ const onHub = !cur.profile;
   <a class={on(card === "b")} href={onHub ? hub(map, "b") : hub("b", "b")}>B</a>
   <span class="ls-sep"></span>
   <span class="ls-k">Profile</span>
-  <a class={on(cur.profile === "a")} href={prof("a")}>A</a>
-  <a class={on(cur.profile === "b")} href={prof("b")}>B</a>
-  <a class={on(cur.profile === "c")} href={prof("c")}>C</a>
+  <a class={on(cur.profile === "d")} href={prof("d")}>D</a>
 </nav>
 
 <style>

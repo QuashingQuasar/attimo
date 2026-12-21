@@ -23,7 +23,7 @@ const { content: c, locale, map, card } = Astro.props;
 const A = c.atlas;
 const num = numFor(c.lang);
 const list = ATLAS_ORDER.map((s) => VARIETIES.find((v) => v.slug === s)!);
-const profileHref = (slug: string) => `/lab/atlas/profile-a/${slug}`;
+const profileHref = (slug: string) => `/lab/atlas/profile-d/${slug}`;
 
 const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
 const GROW = new Map(Object.entries(ISO).map(([k, iso]) => [iso, k as CountryKey]));
@@ -352,7 +352,7 @@ const LENSES = [
       const no = document.querySelector<HTMLElement>("[data-pg-no]");
       if (no) no.textContent = String(order.indexOf(slug) + 1).padStart(2, "0");
       const open = document.querySelector<HTMLAnchorElement>("[data-open]");
-      if (open) open.href = `/lab/atlas/profile-a/${slug}`;
+      if (open) open.href = `/lab/atlas/profile-d/${slug}`;
     }
   };
 

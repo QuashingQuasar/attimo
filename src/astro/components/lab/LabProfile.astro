@@ -4,6 +4,8 @@
 //                            the story with its facts in the margin
 //   "b" pinned specimen      the card pinned on the left; four numbered chapters
 //   "c" dossier              one fact per screen, set large, then the story
+//   "d" spec sheet (round 4) a fixed schema: the same twelve tiles in the same
+//                            order on every variety, then the story as one read
 import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
 import LabCardA from "@astro/components/lab/LabCardA.astro";
@@ -17,8 +19,9 @@ import type { VarietyContent } from "@/lib/varieties/types";
 import type { VarietyIndexOil } from "@/lib/varieties/indexOils";
 import { inline, numFor } from "@/lib/varieties/inline";
 import { rangeText } from "@/lib/varieties/range";
+import { SLOTS, TABLE_LEVEL, VIGOUR_WORD, type Item } from "@/lib/varieties/slots";
 
-interface Props { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale; mode: "a" | "b" | "c" }
+interface Props { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale; mode: "a" | "b" | "c" | "d" }
 const { content: c, variety: v, oils, locale, mode } = Astro.props;
 const t = c.varieties[v.slug];
 const num = numFor(c.lang);
@@ -40,13 +43,24 @@ const cite = (key?: string | null) => {
 };
 const r = v.polyphenols;
 const range = labRange(v.slug);
+const SL0 = SLOTS[v.slug];
+if (mode === "d") for (const k of [...(SL0.alsoCalled?.src ?? []), ...(SL0.nameOrigin?.src ?? [])]) cite(k);
 const rangeN = r && !range?.note ? cite(r.source) : null;
 // A lab range from the round-3 research carries its own source line.
 const rt = range?.note ? { line: range.note } : r ? rangeText(r, c, num) : null;
 const months = RIPEN_MONTHS[v.slug];
 const fc = fruitClass(v.slug);
 const grams = fruitGrams(v.slug);
-const facts = t.facts.map((f) => ({ ...f, n: cite(f.source) }));
+// Profile D numbers its sources in tile order; the older directions in fact order.
+const sl = SLOTS[v.slug];
+const ns = (src?: string[]) => (src ?? []).map((k) => cite(k)).filter((x): x is number => !!x);
+const slotN = mode === "d" ? {
+  name: ns([...(sl.alsoCalled?.src ?? []), ...(sl.nameOrigin?.src ?? [])]),
+  extra: ns(sl.extra?.src), ripening: ns(sl.ripening?.src), yield: ns(sl.yield?.src), table: ns(sl.table?.src),
+  tree: ns(sl.tree?.src), pests: [...new Set([...(sl.tolerates ?? []), ...(sl.vulnerable ?? [])].flatMap((x: Item) => ns(x.src)))],
+  area: ns([...(sl.area?.src ?? []), ...(sl.grownIn?.src ?? [])]),
+} : null;
+const facts = mode === "d" ? [] : t.facts.map((f) => ({ ...f, n: cite(f.source) }));
 const sections = t.sections.filter((s) => !/^ATTIMO\b/.test(s.h2));
 for (const u of sections.flatMap((s) => s.blocks.flatMap((b) => ("p" in b ? [b.p] : b.ul.map((x) => x.t)))).flatMap((x) => [...x.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]))) {
   const k = Object.keys(SOURCES).find((s) => SOURCES[s].url === u);
@@ -296,6 +310,132 @@ const intensityWord = c.intensity[v.intensity];
       </div>
     )}
 
+    {/* ───────────── D: SPEC SHEET ───────────── */}
+    {mode === "d" && slotN && (
+      <>
+        <section class="pd-head hero-full">
+          <div class="pd-wrap pd-head-in">
+            <figure class="pd-photo">
+              <img src={photo.src} alt={v.name} style={`object-position:${photo.focal};`} />
+              {photo.kind === "region" && <figcaption>{c.atlas.card.regionPhoto}</figcaption>}
+            </figure>
+            <div class="pd-id">
+              <p class="pa-kicker"><span>No. {specimenNo(v.slug)} of 15</span><span class="pa-cc"><i></i>{c.countries[v.country]}</span><span>{t.region}</span></p>
+              <h1>{name}</h1>
+              <p class="pd-lead">{t.lead}</p>
+              <div class="pd-idrow">
+                <figure class="pd-loc">
+                  <svg viewBox={`${vx} ${vy} ${vb.w} ${vb.h}`} aria-hidden="true">
+                    {MAP_COUNTRIES.map((m) => <path d={m.d} class={m.iso === ISO[v.country] ? "loc-land loc-home" : "loc-land"} />)}
+                    <circle cx={hx} cy={hy} r={12} class="loc-halo" /><circle cx={hx} cy={hy} r={4.5} class="loc-dot" />
+                  </svg>
+                </figure>
+                <dl class="pd-names">
+                  <div><dt><span class="ico" style="--ico:url(/icons/book-2.svg);"></span>Also called</dt><dd class={sl.alsoCalled ? "" : "pd-none"}>{sl.alsoCalled?.v ?? "Not published"}</dd></div>
+                  <div><dt><span class="ico" style="--ico:url(/icons/lyre-2.svg);"></span>The name</dt><dd class={sl.nameOrigin ? "" : "pd-none"}>{sl.nameOrigin?.v ?? "Not published"}{slotN.name.length > 0 && slotN.name.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pd-sheet hero-full">
+          <div class="pd-wrap">
+            {/* Row 1: the oil */}
+            <h2 class="pd-row-k">The oil</h2>
+            <div class="pd-row">
+              <article class="pd-tile">
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/flask.svg);"></span>Polyphenols{rangeN && <a href={`#src-${rangeN}`} class="sup">[{rangeN}]</a>}{slotN.extra.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class={range ? "pd-v" : "pd-v pd-none"}>{range ? <>{num(range.low)}–{num(range.high)}{" "}<small>mg/kg</small></> : "Not published"}</p>
+                <div class="pa-band pd-vis"><span>{range && <b style={`left:${polyPct(range.low)}%;width:${polyPct(range.high) - polyPct(range.low)}%;`}></b>}</span><p><i>0</i><i>500</i><i>1,000</i></p></div>
+                {rt && <p class="pd-sub">{rt.line}{sl.extra && <> {sl.extra.v}</>}</p>}
+              </article>
+              <article class="pd-tile">
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/olive.svg);"></span>Intensity</p>
+                <div class="pa-olives pd-olives" role="img" aria-label={intensityWord}>{[1, 2, 3].map((n) => <span class={n <= v.intensity ? "on" : ""}></span>)}</div>
+                <p class="pa-ends pd-ends"><i>Light</i><i>Intense</i></p>
+                <p class="pd-sub">Bitterness and pepper of early-harvest oil, on the three tasting grades of the International Olive Council</p>
+              </article>
+              <article class="pd-tile">
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/lady-2.svg);"></span>Tastes of</p>
+                <ul class="pd-list pd-v">{t.notes.map((n) => <li>{n}</li>)}</ul>
+              </article>
+              <article class="pd-tile">
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/bread-2.svg);"></span>Best for</p>
+                <ul class="pd-list pd-v">{uses.map((u) => <li>{u}</li>)}</ul>
+              </article>
+            </div>
+
+            {/* Row 2: the fruit */}
+            <h2 class="pd-row-k">The fruit</h2>
+            <div class="pd-row">
+              <article class="pd-tile">
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/sun-2.svg);"></span>Harvest{slotN.ripening.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class={months ? "pd-v" : "pd-v pd-none"}>{months ? (months[0] === months[1] ? MONTH_SHORT[months[0]] : `${MONTH_SHORT[months[0]]} to ${MONTH_SHORT[months[1]]}`) : "Not published"}</p>
+                <div class="pa-season pd-vis">{SEASON.map((m) => <span class={months && m >= months[0] && m <= months[1] ? "on" : ""}>{MONTH_SHORT[m]}</span>)}</div>
+                {sl.ripening && <p class="pd-sub">Ripening: {sl.ripening.v.charAt(0).toLowerCase() + sl.ripening.v.slice(1)}</p>}
+              </article>
+              <article class="pd-tile">
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/basket-2.svg);"></span>Fruit weight</p>
+                <p class={grams ? "pd-v" : "pd-v pd-none"}>{grams ?? "Not published"}</p>
+                <div class="pa-band pd-vis"><span>{fc && <b style={`left:${((fc - 1) / 3) * 100}%;width:${100 / 3}%;`}></b>}</span><p><i>0</i><i>2</i><i>4</i><i>6 g</i></p></div>
+              </article>
+              <article class="pd-tile">
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/caraf-2.svg);"></span>Oil yield{slotN.yield.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class={sl.yield ? "pd-v" : "pd-v pd-none"}>{sl.yield ? (sl.yield.pct ? (sl.yield.pct[0] === sl.yield.pct[1] ? `About ${sl.yield.pct[0]}%` : `${sl.yield.pct[0]}–${sl.yield.pct[1]}%`) : sl.yield.v.split(/[;,]/)[0]) : "Not published"}</p>
+                <div class="pa-band pd-vis"><span>{sl.yield?.pct && <b style={`left:${(sl.yield.pct[0] / 30) * 100}%;width:${Math.max(1.6, ((sl.yield.pct[1] - sl.yield.pct[0]) / 30) * 100)}%;`}></b>}</span><p><i>0</i><i>10</i><i>20</i><i>30%</i></p></div>
+                <p class="pd-sub">{sl.yield ? (sl.yield.pct ? "Oil as a share of the fruit's weight" : sl.yield.v) : "Oil as a share of the fruit's weight"}</p>
+              </article>
+              <article class="pd-tile">
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/mortar.svg);"></span>Table olive{slotN.table.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class={sl.table ? "pd-v" : "pd-v pd-none"}>{sl.table ? TABLE_LEVEL[sl.table.level] : "Not published"}</p>
+                <div class="pd-steps pd-vis">{[1, 2, 3].map((n) => <span class={sl.table && n === sl.table.level ? "on" : ""}>{TABLE_LEVEL[n as 1 | 2 | 3]}</span>)}</div>
+                {sl.table && <p class="pd-sub">{sl.table.v}</p>}
+              </article>
+            </div>
+
+            {/* Row 3: the tree */}
+            <h2 class="pd-row-k">The tree</h2>
+            <div class="pd-row">
+              <article class="pd-tile">
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/branch-2.svg);"></span>Vigour and crops{slotN.tree.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class={sl.tree?.vigour ? "pd-v" : "pd-v pd-none"}>{sl.tree?.vigour ? VIGOUR_WORD(sl.tree.vigour) : "Not published"}</p>
+                <div class="pd-steps pd-vis">{["Weak", "Medium", "Strong"].map((w, k) => <span class={sl.tree?.vigour && Math.abs(sl.tree.vigour - (k + 1)) < 1 ? "on" : ""}>{w}</span>)}</div>
+                {sl.tree && <p class="pd-sub">{sl.tree.v}</p>}
+              </article>
+              <article class="pd-tile pd-wide">
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/column-2.svg);"></span>Pests and climate{slotN.pests.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <div class="pd-two">
+                  <div><p class="pd-sk">Tolerates</p>{sl.tolerates ? <ul class="pd-list pd-list-sm">{sl.tolerates.map((x) => <li>{x.t}</li>)}</ul> : <p class="pd-v pd-none">Not published</p>}</div>
+                  <div><p class="pd-sk">Vulnerable to</p>{sl.vulnerable ? <ul class="pd-list pd-list-sm">{sl.vulnerable.map((x) => <li>{x.t}</li>)}</ul> : <p class="pd-v pd-none">Not published</p>}</div>
+                </div>
+              </article>
+              <article class="pd-tile">
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/amphora-2.svg);"></span>Where it grows{slotN.area.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class={sl.area || sl.grownIn ? "pd-v pd-v-sm" : "pd-v pd-none"}>{sl.area?.v ?? sl.grownIn?.v ?? "Not published"}</p>
+                {sl.area && sl.grownIn && <p class="pd-sub">{sl.grownIn.v}</p>}
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="pd-story hero-full">
+          <div class="pd-wrap">
+            <div class="pa-prose pd-prose">
+              {sections.map((sec) => (
+                <article>
+                  <h2>{sec.h2}</h2>
+                  {sec.blocks.map((b) => ("p" in b
+                    ? <p set:html={inline(b.p)} />
+                    : <ul>{b.ul.map((it) => <li>{it.k && <><strong>{it.k}</strong> — </>}<span set:html={inline(it.t)} /></li>)}</ul>))}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      </>
+    )}
+
     {/* ───────────── shared tail ───────────── */}
     <section class="lp-tail hero-full">
       <div class="lp-wrap">
@@ -478,6 +618,70 @@ const intensityWord = c.intensity[v.intensity];
   .pc-story { padding: 96px 48px; }
   .pc-prose { max-width: 760px; margin: 0 auto; }
   .pc-prose article { margin-top: 56px; }
+
+  /* D: spec sheet */
+  .pd-wrap { max-width: 1320px; margin: 0 auto; }
+  .pd-head { padding: 116px 40px 40px; }
+  .pd-head-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: stretch; }
+  .pd-photo { position: relative; margin: 0; border-radius: 24px; overflow: hidden; min-height: 460px; }
+  .pd-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pd-photo figcaption { position: absolute; left: 14px; bottom: 14px; padding: 5px 12px; border-radius: 999px; background: rgba(14,28,21,.82); font-size: .8rem; }
+  .pd-id { display: flex; flex-direction: column; justify-content: center; }
+  .pd-id h1 { margin-top: 12px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3.4rem, 7vw, 6.8rem); line-height: .86; text-transform: uppercase; letter-spacing: -.02em; }
+  .pd-lead { margin-top: 20px; font-size: 1.1rem; line-height: 1.6; color: rgba(255,250,234,.85); max-width: 60ch; }
+  .pd-idrow { margin-top: 28px; display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: start; }
+  .pd-loc { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,250,234,.12); }
+  .pd-loc svg { display: block; width: 100%; height: auto; background: #0B1711; }
+  .pd-names { display: grid; gap: 14px; margin: 0; }
+  .pd-names dt { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: rgba(255,250,234,.6); }
+  .pd-names dt .ico { width: 28px; height: 28px; }
+  .pd-names dd { margin: 4px 0 0 38px; font-size: 1.02rem; line-height: 1.45; }
+
+  .pd-sheet { padding: 24px 40px 56px; }
+  .pd-row-k { margin: 40px 0 16px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1; text-transform: uppercase; }
+  .pd-row-k:first-child { margin-top: 0; }
+  .pd-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .pd-tile { display: flex; flex-direction: column; gap: 12px; padding: 24px 24px 26px; border-radius: 20px; background: #15291E; border: 1px solid rgba(255,250,234,.06); }
+  .pd-wide { grid-column: span 2; }
+  .pd-k { display: flex; align-items: center; gap: 12px; font-size: .95rem; color: rgba(255,250,234,.7); }
+  .pd-k .ico { width: 44px; height: 44px; }
+  .pd-v { font-size: 1.45rem; font-weight: 600; line-height: 1.25; color: #FFFAEA; }
+  .pd-v small { font-size: .9rem; font-weight: 400; color: rgba(255,250,234,.55); }
+  .pd-v-sm { font-size: 1.1rem; line-height: 1.4; }
+  .pd-none { color: rgba(255,250,234,.35); font-weight: 500; font-size: 1.1rem; }
+  .pd-names dd.pd-none { font-size: 1.02rem; }
+  .pd-vis { margin-top: 2px; }
+  .pd-sub { margin-top: auto; padding-top: 4px; font-size: .86rem; line-height: 1.5; color: rgba(255,250,234,.55); }
+  .pd-list { display: grid; gap: 4px; }
+  .pd-list li { position: relative; }
+  .pd-list-sm { gap: 6px; }
+  .pd-list-sm li { padding-left: 16px; font-size: 1rem; line-height: 1.4; }
+  .pd-list-sm li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 999px; background: #CDDB2D; }
+  .pd-olives span { width: 34px; height: 54px; }
+  .pd-ends { max-width: 126px; margin-top: 0; font-family: 'Space Grotesk', sans-serif; }
+  .pd-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .pd-steps span { border-top: 10px solid rgba(255,250,234,.1); padding-top: 8px; font-size: .78rem; line-height: 1.25; text-align: center; color: rgba(255,250,234,.45); }
+  .pd-steps span.on { border-color: #CDDB2D; color: #FFFAEA; font-weight: 600; }
+  .pd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pd-sk { font-size: .82rem; color: rgba(255,250,234,.5); margin-bottom: 8px; }
+
+  .pd-story { padding: 40px 40px 72px; }
+  .pd-prose { max-width: 760px; }
+  .pd-prose article + article { margin-top: 48px; }
+  .pd-prose ul { margin-top: 10px; }
+
+  @media (max-width: 1100px) {
+    .pd-head-in { grid-template-columns: 1fr; gap: 28px; }
+    .pd-photo { min-height: 320px; }
+    .pd-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .pd-head, .pd-sheet, .pd-story { padding-left: 20px; padding-right: 20px; }
+    .pd-row { grid-template-columns: 1fr; }
+    .pd-wide { grid-column: auto; }
+    .pd-idrow { grid-template-columns: 1fr; }
+    .pd-loc { max-width: 260px; }
+  }
 
   /* Tail */
   .lp-tail { padding: 32px 40px 120px; }
