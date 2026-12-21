@@ -6,6 +6,7 @@
 import { VARIETIES, type Variety, type VarietySlug } from "./data";
 import { labRange, RIPEN_MONTHS, MONTH_SHORT, fruitClass, fruitGrams, polyPct } from "./lab";
 import { SLOTS, TABLE_LEVEL, type Item } from "./slots";
+import { AREA, AREA_WORD, BLEND } from "./r7";
 import type { VarietyContent } from "./types";
 
 export type Vis =
@@ -16,6 +17,7 @@ export type Vis =
   | { kind: "list"; items: string[] }
   | { kind: "two"; a: { k: string; items: string[] | null }; b: { k: string; items: string[] | null } }
   | { kind: "text" }
+  | { kind: "links"; items: { t: string; slug?: VarietySlug }[] }
   | { kind: "none" };
 
 export type GroupKey = "oil" | "fruit" | "tree";
@@ -70,6 +72,9 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
   const uniq = (xs: string[]) => [...new Set(xs)];
   // A litre of olive oil weighs about 0.916 kg, so a yield of p% takes 0.916 / p kg of olives.
   const canopy = CANOPY[v.slug];
+  const area = AREA[v.slug];
+  const blend = BLEND[v.slug];
+  const atlasSlug = (n: string) => VARIETIES.find((x) => x.name === n || (x.slug === "nocellara" && n.startsWith("Nocellara")))?.slug;
   const oilUses = v.uses.filter((u) => u !== "table").map((u) => OIL_USE[u]);
   const kgL = kgPerLitre(sl.yield?.pct);
 
@@ -99,6 +104,12 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
     {
       key: "uses", group: "oil", label: "Oil best for", question: "What is the oil best for?", icon: "bread-2",
       value: oilUses.length ? oilUses.join(", ") : null, vis: { kind: "list", items: oilUses }, src: [],
+    },
+    {
+      key: "blend", group: "oil", label: "Blended with", question: "What is it blended with?", icon: "amphora-2",
+      value: blend ? blend.partners.join(", ") : null,
+      vis: { kind: "links", items: (blend?.partners ?? []).map((t) => ({ t, slug: atlasSlug(t) })) },
+      sub: blend?.rule, src: blend?.src ?? [],
     },
     {
       key: "harvest", group: "fruit", label: "Harvest", question: "When is it harvested?", icon: "sun-2",
@@ -144,6 +155,13 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       key: "crops", group: "tree", label: "Crops", question: "How does the tree crop?", icon: "basket-2",
       value: sl.tree?.v ?? null, vis: { kind: "text" },
       src: sl.tree?.src ?? [],
+    },
+    {
+      key: "area", group: "tree", label: "Rarity", question: "How rare is it?", icon: "column-2",
+      value: area ? AREA_WORD[area.cls] : null,
+      vis: { kind: "steps", labels: ["Rare", "Regional", "Widely planted", "Most planted"], on: area ? [4 - area.cls] : [] },
+      sub: area?.fig, src: area?.src ?? [],
+      scale: area ? { at: ((4 - area.cls) / 3) * 100 } : undefined,
     },
     {
       key: "where", group: "tree", label: "Where it grows", question: "Where is it grown?", icon: "amphora-2",

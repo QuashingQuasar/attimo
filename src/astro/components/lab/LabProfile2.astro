@@ -69,10 +69,10 @@ const cmpData = mode === "e" ? Object.fromEntries(VARIETIES.map((x) => [x.slug, 
 
 // Journey stations (layout G).
 const STATIONS_ALL = [
-  { key: "grove", label: "The grove", icon: "branch-2", line: `Where ${v.name} grows and how the tree behaves`, tiles: ["where", "tree", "crops", "pests"] },
+  { key: "grove", label: "The grove", icon: "branch-2", line: `Where ${v.name} grows and how the tree behaves`, tiles: ["where", "area", "tree", "crops", "pests"] },
   { key: "harvest", label: "The harvest", icon: "sun-2", line: "When the fruit is picked, and what it is like", tiles: ["harvest", "fruit", "table"] },
   { key: "mill", label: "The mill", icon: "caraf-2", line: "How much oil the fruit gives, and how many polyphenols it carries", tiles: ["yield", "poly"] },
-  { key: "table", label: "The table", icon: "bread-2", line: "How the oil tastes, and what to use it for", tiles: ["intensity", "tastes", "uses"] },
+  { key: "table", label: "The table", icon: "bread-2", line: "How the oil tastes, and what to use it for", tiles: ["intensity", "tastes", "uses", "blend"] },
 ];
 const STATIONS = STATIONS_ALL.map((st) => ({ ...st, tiles: st.tiles.filter((k) => tiles.some((x) => x.key === k)) })).filter((st) => st.tiles.length);
 
@@ -89,7 +89,7 @@ const rel = VARIETIES.filter((x) => x.slug !== v.slug && x.intensity === v.inten
 const single = oils.filter((o) => !o.blend);
 const bottles = [...(single.length ? single : oils)].sort((a, b) => (b.total?.value ?? -1) - (a.total?.value ?? -1)).slice(0, 6);
 const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "~"}${num(o.total.value)}` : "–");
-const tileProps = (x: Tile) => ({ tile: x, ns: tileN[x.key] ?? [] });
+const tileProps = (x: Tile) => ({ tile: x, ns: tileN[x.key] ?? [], hrefFor: self });
 // A row that is not full lets its last tile take the rest, so no empty cell shows.
 const fill = (list: Tile[], cols: number) => {
   // A tile whose row the next tile cannot fit into takes the rest of that row.
