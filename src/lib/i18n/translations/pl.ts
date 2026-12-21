@@ -69,7 +69,7 @@ export const pl: Dict = {
     learn: "Wiedza",
     polyphenolMethods: "Jak mierzy się polifenole",
     polyphenolIndex: "Indeks Polifenoli",
-    oliveAtlas: "Atlas oliwek",
+    oliveVarieties: "Odmiany oliwek",
     company: "Firma",
   },
 

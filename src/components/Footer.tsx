@@ -96,7 +96,7 @@ export const Footer = ({ locale = DEFAULT_LOCALE }: FooterProps = {}) => {
     { label: t.footer.blog, href: localizeHref("/blog", locale) },
     { label: t.footer.polyphenolMethods, href: methodsHref },
     { label: t.footer.polyphenolIndex, href: indexHrefFor(locale.lang) },
-    { label: t.footer.oliveAtlas, href: hubHrefFor(locale.lang as VarietyLang) },
+    { label: t.footer.oliveVarieties, href: hubHrefFor(locale.lang as VarietyLang) },
     // The buying guides of the countries this language serves.
     ...guideFooterLinksFor(locale.lang),
     { label: t.nav.quiz, href: localizeHref("/quiz", locale) },

@@ -58,7 +58,7 @@ export const sv: Dict = {
     learn: "Lär dig mer",
     polyphenolMethods: "Så mäts polyfenoler",
     polyphenolIndex: "Polyfenolindex",
-    oliveAtlas: "Olivatlas",
+    oliveVarieties: "Olivsorter",
     company: "Företag",
   },
 

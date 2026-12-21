@@ -60,7 +60,7 @@ export const en = {
     learn: "Learn",
     polyphenolMethods: "How polyphenols are measured",
     polyphenolIndex: "Polyphenol Index",
-    oliveAtlas: "Olive atlas",
+    oliveVarieties: "Olive varieties",
     company: "Company",
   },
 
