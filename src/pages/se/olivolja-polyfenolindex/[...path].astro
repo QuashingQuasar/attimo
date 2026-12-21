@@ -1,0 +1,15 @@
+---
+// The Polyphenol Index in this language: the English board
+// (src/pages/polyphenol-index/[...path].astro) translated, with the same
+// harvest and oil sub-pages. Strings from board.sv.ts.
+import PolyphenolIndexBoard from "@astro/components/PolyphenolIndexBoard.astro";
+import { buildBoardPage } from "@/lib/polyphenolIndexPage";
+
+export async function getStaticPaths() {
+  const page = await buildBoardPage("sv");
+  return page.states.map((st) => ({ params: { path: st.path || undefined }, props: { path: st.path } }));
+}
+const { path } = Astro.props as { path: string };
+---
+
+<PolyphenolIndexBoard lang="sv" path={path} />

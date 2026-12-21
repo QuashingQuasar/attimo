@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import type { BoardOil } from "./IndexGallery";
 import { bottleField } from "@/lib/indexBottleFields";
 import { scoreOrder, SCORE_WEIGHTS } from "@/lib/polyphenolScore";
+import { uiEn, type BoardUi } from "@/lib/polyphenolIndexContent/ui.en";
+import { fmtInt, fmtDecStr, fill } from "@/lib/indexFormat";
 
 /** Board order within a harvest: Index score, then total on IOC Method 2; oils without a score last. */
 export const boardOrder = (a: BoardOil, b: BoardOil) => scoreOrder({ score: a.score, total: a.total?.v ?? null }, { score: b.score, total: b.total?.v ?? null });
@@ -286,23 +288,28 @@ export const oilHref = (q: BoardOil, base: string) => `${base}/${hSlug(q.harvest
 /** The front of an oil's card: photo with rank and harvest, name and origin, then the three figures as one
  *  definition list (label, value with unit, method), so the pairs read as pairs to any parser.
  *  `nameButton` turns the name into a button stretched over the card (Gallery tiles). */
-export function CardFront({ q, harvest, cut, nameButton, children }: {
+export function CardFront({ q, harvest, cut, nameButton, children, ui = uiEn, lang = "en" }: {
   q: BoardOil; harvest: string; cut: Record<string, string>;
   nameButton?: { onClick: () => void; expanded: boolean; controls: string }; children?: React.ReactNode;
+  /** The page language's board strings, and the language for numbers. */
+  ui?: BoardUi; lang?: string;
 }) {
+  const C = ui.card;
+  const nl = (v: number) => fmtInt(v, lang);
   const src = cut[q.id] ?? cut[q.slug];
-  const oc = comp(q, q.oleocanthal), oa = comp(q, q.oleacein);
+  const comp2 = (v: number | null) => (v === null ? null : `${til(q.compounds?.est)}${nl(v)}`);
+  const oc = comp2(q.oleocanthal), oa = comp2(q.oleacein);
   // Where the oil comes from (variety and growing region), never the seller's country: OlvLimits is a Dutch brand bottling Puglian Coratina.
-  const from = q.sub.replace(" · ", " from ");
-  const fig = (shown: string | null, v: number | null) => (shown ? <b><data value={String(v)}>{shown}</data><small>mg/kg</small></b> : <b className="na">Not published</b>);
+  const from = q.sub.replace(" · ", ui.fromJoin);
+  const fig = (shown: string | null, v: number | null) => (shown ? <b><data value={String(v)}>{shown}</data><small>mg/kg</small></b> : <b className="na">{C.notPublished}</b>);
   const name = <><b>{q.brand}</b> <span>{q.oil}</span></>;
   return (
     <div className="dk-face dk-front">
       <div className="dk-photo">
         <p className="dk-rank">{q.score
-          ? <ScoreBadge q={q} harvest={harvest} />
-          : <><span className="ns">No score</span><span className="dk-sr">, no public lab report, {harvest} harvest</span></>}</p>
-        {src ? <img src={src} alt={`${q.brand} ${q.oil} bottle`} loading="lazy" draggable={false} /> : <span className="none" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} />}
+          ? <ScoreBadge q={q} harvest={harvest} ui={ui} lang={lang} />
+          : <><span className="ns">{C.noScore}</span><span className="dk-sr">{fill(C.noScoreSr, { h: harvest })}</span></>}</p>
+        {src ? <img src={src} alt={fill(C.bottle, { name: `${q.brand} ${q.oil}` })} loading="lazy" draggable={false} /> : <span className="none" role="img" aria-label={fill(C.noPhoto, { name: `${q.brand} ${q.oil}` })} />}
       </div>
       <div className="dk-body">
         <div>
@@ -312,33 +319,33 @@ export function CardFront({ q, harvest, cut, nameButton, children }: {
           {from && <p className="dk-from">{from}</p>}
         </div>
         <dl className="dk-figs">
-          <div className="dk-total"><dt className="dk-lab">On IOC Method 2</dt><dd><b><data value={String(q.total!.v)}>{total(q)}</data><small>mg/kg</small></b></dd></div>
+          <div className="dk-total"><dt className="dk-lab">{C.onM2}</dt><dd><b><data value={String(q.total!.v)}>{`${til(q.total!.est)}${nl(q.total!.v)}`}</data><small>mg/kg</small></b></dd></div>
           {q.total!.est
-            ? <div className="dk-print"><dt className="dk-lab">As printed by {q.pTotalMethod}</dt><dd><b>{q.pTotal !== null ? <data value={String(q.pTotal)}>{n(q.pTotal)}</data> : "–"}<small>mg/kg</small></b></dd></div>
-            : <div className="dk-print"><dt className="dk-lab">Measured by IOC Method 2, as printed</dt></div>}
-          <div className="dk-pair"><dt className="dk-lab">Oleocanthal</dt><dd>{fig(oc, q.oleocanthal)}</dd></div>
-          <div className="dk-pair"><dt className="dk-lab">Oleacein</dt><dd>{fig(oa, q.oleacein)}</dd></div>
+            ? <div className="dk-print"><dt className="dk-lab">{fill(C.printedBy, { m: q.pTotalMethod })}</dt><dd><b>{q.pTotal !== null ? <data value={String(q.pTotal)}>{nl(q.pTotal)}</data> : "–"}<small>mg/kg</small></b></dd></div>
+            : <div className="dk-print"><dt className="dk-lab">{C.measuredM2}</dt></div>}
+          <div className="dk-pair"><dt className="dk-lab">{C.oleocanthal}</dt><dd>{fig(oc, q.oleocanthal)}</dd></div>
+          <div className="dk-pair"><dt className="dk-lab">{C.oleacein}</dt><dd>{fig(oa, q.oleacein)}</dd></div>
         </dl>
       </div>
-      {q.reportStatus !== "viewable" && <span className="dk-stamp">{q.reportStatus === "pending" ? "Report pending" : "No public report"}</span>}
+      {q.reportStatus !== "viewable" && <span className="dk-stamp">{q.reportStatus === "pending" ? C.reportPending : C.reportNone}</span>}
       {children}
     </div>
   );
 }
 
-const pt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
+const pt = (v: number, lang = "en") => (Number.isInteger(v) ? String(v) : fmtDecStr(v.toFixed(1), lang));
 /** The score on its own; hover, focus or tap shows what it adds up. */
-function ScoreBadge({ q, harvest }: { q: BoardOil; harvest: string }) {
-  const s = q.score!;
+function ScoreBadge({ q, harvest, ui = uiEn, lang = "en" }: { q: BoardOil; harvest: string; ui?: BoardUi; lang?: string }) {
+  const s = q.score!, C = ui.card;
   const tip = `${cardId(q)}-score`;
-  const rows: [string, number, number][] = [["Oleocanthal + oleacein", s.parts.pair, SCORE_WEIGHTS.pair], ["Total polyphenols", s.parts.total, SCORE_WEIGHTS.total], ["The report", s.parts.proof, SCORE_WEIGHTS.proof]];
+  const rows: [string, number, number][] = [[C.tipPair, s.parts.pair, SCORE_WEIGHTS.pair], [C.tipTotal, s.parts.total, SCORE_WEIGHTS.total], [C.tipReport, s.parts.proof, SCORE_WEIGHTS.proof]];
   return (
     <span className="dk-score" tabIndex={0} aria-describedby={tip}>
       <b><data value={String(s.display)}>{s.display}</data></b>
-      <span className="dk-sr">Index score, rank {q.rank} of {q.of} in the {harvest} harvest</span>
+      <span className="dk-sr">{fill(C.scoreSr, { rank: q.rank ?? "", of: q.of, h: harvest })}</span>
       <span className="dk-tip" role="tooltip" id={tip}>
-        <span className="h">Index score {s.display}/100</span>
-        {rows.map(([k, v, of]) => <span key={k} className="r"><span>{k}</span><span>{pt(v)}/{of}</span></span>)}
+        <span className="h">{fill(C.scoreTip, { s: s.display })}</span>
+        {rows.map(([k, v, of]) => <span key={k} className="r"><span>{k}</span><span>{pt(v, lang)}/{of}</span></span>)}
       </span>
     </span>
   );
