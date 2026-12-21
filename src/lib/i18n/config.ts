@@ -384,8 +384,8 @@ export function shopifyContextForLocale(
 // Countries with their own Shopify price list inside the euro site (Gilles,
 // 21 Dec 2026: prices follow each country's olive-oil VAT). Mirrors the
 // Shopify markets "Baltics, Bulgaria, Slovakia", "Finland", "Italy and
-// Spain", "Low VAT (LU IE MT CH LI NO)", "United Kingdom", "Hungary" (HUF)
-// and "Romania" (RON). Every other euro country pays DEFAULT_LOCALE prices.
+// Spain", "Low VAT (LU IE MT CH LI NO)", "United Kingdom" (GBP), "Hungary"
+// (HUF) and "Romania" (RON). Every other euro country pays DEFAULT_LOCALE prices.
 // Applies only to euro-priced locales: the DKK/SEK/PLN/CZK locales keep
 // their own prices. Change a price here AND in its Shopify price list.
 type CountryPricing = { currency: Locale["currency"]; prices: Locale["prices"] };
@@ -404,7 +404,7 @@ export const COUNTRY_PRICING: Record<string, CountryPricing> = {
   FI: countryPrices(EUR_CURRENCY, 27, 26, 24, 98, 47, 66),
   IT: IT_ES, ES: IT_ES,
   LU: LOW_VAT, IE: LOW_VAT, MT: LOW_VAT, CH: LOW_VAT, LI: LOW_VAT, NO: LOW_VAT,
-  GB: countryPrices(EUR_CURRENCY, 27, 26, 24, 95, 47, 66),
+  GB: countryPrices({ code: "GBP", symbol: "£", symbolPosition: "before", decimals: 0 }, 23, 22, 20, 79, 39, 55),
   HU: countryPrices({ code: "HUF", symbol: "Ft", symbolPosition: "after", decimals: 0 }, 9999, 9499, 8499, 34999, 17199, 23799),
   RO: countryPrices({ code: "RON", symbol: "lei", symbolPosition: "after", decimals: 0 }, 140, 135, 124, 500, 243, 340),
 };
