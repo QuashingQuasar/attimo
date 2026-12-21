@@ -59,8 +59,8 @@ const showValue = t.value !== null && t.vis.kind !== "list" && t.vis.kind !== "t
 </article>
 
 <style>
-  /* Sober cells: no fills or rounded boxes; the grid around them draws hairlines. */
-  .tl { display: flex; flex-direction: column; gap: 12px; padding: 22px 26px 24px; background: var(--l-bg); color: var(--l-ink); font-family: 'Space Grotesk', sans-serif; }
+  /* Sober cells: no fills, boxes or dividers; one rule above each group carries the structure. */
+  .tl { display: flex; flex-direction: column; gap: 12px; padding: 24px 0 28px; color: var(--l-ink); font-family: 'Space Grotesk', sans-serif; }
   .tl--wide { grid-column: span 2; }
   .ico { display: inline-block; flex: none; background: var(--l-acc); -webkit-mask: var(--ico) center/contain no-repeat; mask: var(--ico) center/contain no-repeat; }
   .tl-k { display: flex; align-items: center; gap: 12px; font-size: .95rem; color: rgb(var(--l-ink-rgb) / .7); }
