@@ -45,11 +45,16 @@ export function labRange(slug: VarietySlug): LabRange | null {
  *  picual     Asoliva
  *  hojiblanca Asoliva
  *  peranzana  Veneziani et al. 2021 (one season, low confidence)
+ *  coratina   Terra di Bari DOP rules art. 4.7; University of Bari (best mid to late Nov)
+ *  frantoio   Famiani et al. 2002, Acta Hort. 586:671; Regione Toscana 2024 bulletin
+ *  leccino    Regione Toscana 2024; Famiani 2002; Lazzerini & Domenici 2017
+ *  nocellara  Valle del Belice DOP rules art. 5 (oil: October to December)
+ *  chetoui    Ben Youssef et al. 2012, Plant Prod. Sci. 15:228; Dbara et al. 2016
  *  null: still being researched. */
 export const RIPEN_MONTHS: Record<VarietySlug, [number, number] | null> = {
-  coratina: null, peranzana: [10, 11], frantoio: null, leccino: null, moraiolo: [10, 12], nocellara: null,
+  coratina: [11, 12], peranzana: [10, 11], frantoio: [11, 11], leccino: [10, 11], moraiolo: [10, 12], nocellara: [10, 12],
   picholine: [12, 13], koroneiki: [11, 14], manaki: [10, 12], kalamon: [11, 11], picual: [11, 12], arbequina: [11, 12],
-  hojiblanca: [11, 12], chetoui: null, galega: [10, 11],
+  hojiblanca: [11, 12], chetoui: [11, 12], galega: [10, 11],
 };
 export const SEASON = [9, 10, 11, 12, 13, 14];
 export const MONTH_SHORT: Record<number, string> = { 9: "Sep", 10: "Oct", 11: "Nov", 12: "Dec", 13: "Jan", 14: "Feb" };
