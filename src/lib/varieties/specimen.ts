@@ -1,0 +1,129 @@
+// What each variety's specimen card shows beyond the data sheet: its photo,
+// its fruit size, its harvest window and the colour of its country.
+//
+// Photos are real and credited (rule, 21 Dec 2026: never a generated image
+// of a named variety). `kind: "fruit"` is a photo of the variety's own fruit
+// or tree; `kind: "region"` stands in with an olive landscape of its home
+// region until a photo of the fruit can be licensed. Every photo here is
+// openly licensed (CC BY / CC BY-SA): the credit line is required.
+import type { CountryKey, VarietySlug } from "./data";
+
+import coratina from "@/assets/varieties/coratina.webp?url";
+import frantoio from "@/assets/varieties/frantoio.webp?url";
+import leccino from "@/assets/varieties/leccino.webp?url";
+import nocellara from "@/assets/varieties/nocellara.webp?url";
+import picholine from "@/assets/varieties/picholine.webp?url";
+import koroneiki from "@/assets/varieties/koroneiki.webp?url";
+import kalamon from "@/assets/varieties/kalamon.webp?url";
+import picual from "@/assets/varieties/picual.webp?url";
+import arbequina from "@/assets/varieties/arbequina.webp?url";
+import hojiblanca from "@/assets/varieties/hojiblanca.webp?url";
+import peranzana from "@/assets/varieties/peranzana.webp?url";
+import moraiolo from "@/assets/varieties/moraiolo.webp?url";
+import manaki from "@/assets/varieties/manaki.webp?url";
+import chetoui from "@/assets/varieties/chetoui.webp?url";
+import galega from "@/assets/varieties/galega.webp?url";
+
+export interface SpecimenPhoto {
+  src: string;
+  kind: "fruit" | "region";
+  /** CSS object-position: where the subject sits, so every crop keeps it. */
+  focal: string;
+  /** The map token's close-up: where the fruit is, and how far to zoom in. */
+  token?: { at: string; zoom: number };
+  author: string;
+  licence: string;
+  licenceUrl: string;
+  /** The photo's page on Wikimedia Commons (or its source). */
+  page: string;
+  /** For region photos: the place shown, in English. */
+  place?: string;
+}
+
+const BYSA = { licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/" };
+const BY2 = { licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/" };
+const COMMONS = (f: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}`;
+
+export const PHOTOS: Record<VarietySlug, SpecimenPhoto> = {
+  coratina: { src: coratina, kind: "fruit", token: { at: "78% 20%", zoom: 2.4 }, focal: "50% 40%", author: "MerchantAdventurer", ...BYSA, page: COMMONS("Coratina at different stages of ripening.jpg") },
+  frantoio: { src: frantoio, kind: "fruit", token: { at: "50% 50%", zoom: 1.9 }, focal: "50% 50%", author: "Veinticuatro de Jahén", ...BYSA, page: COMMONS("Frantoio en Hacienda La Laguna 24J 02.jpg") },
+  leccino: { src: leccino, kind: "fruit", token: { at: "45% 62%", zoom: 1.7 }, focal: "45% 62%", author: "Veinticuatro de Jahén", ...BYSA, page: COMMONS("Leccino 24J 02.jpg") },
+  nocellara: { src: nocellara, kind: "fruit", token: { at: "22% 50%", zoom: 1.5 }, focal: "50% 55%", author: "Hans Suter", ...BY2, page: COMMONS("Nocellara del Belice.jpg") },
+  picholine: { src: picholine, kind: "fruit", token: { at: "58% 40%", zoom: 1.7 }, focal: "50% 45%", author: "INRA DIST, Jean Weber", ...BY2, page: COMMONS("Olives (PICHOLINE) CL. J Weber (23148296045).jpg") },
+  koroneiki: { src: koroneiki, kind: "fruit", token: { at: "74% 56%", zoom: 2.0 }, focal: "62% 50%", author: "Petro Stelte", ...BYSA, page: COMMONS("Koroneiki-Olives-Sitia-Crete-7.jpg") },
+  kalamon: { src: kalamon, kind: "fruit", token: { at: "28% 52%", zoom: 1.4 }, focal: "50% 50%", author: "Koppi2", ...BYSA, page: COMMONS("Oliven Messenien.jpg") },
+  picual: { src: picual, kind: "fruit", token: { at: "55% 40%", zoom: 1.9 }, focal: "50% 50%", author: "Veinticuatro de Jahén", ...BYSA, page: COMMONS("Picual, envero 24J 04.jpg") },
+  arbequina: { src: arbequina, kind: "fruit", token: { at: "48% 42%", zoom: 1.6 }, focal: "50% 45%", author: "Veinticuatro de Jahén", ...BYSA, page: COMMONS("Arbequina 24J 04.jpg") },
+  hojiblanca: { src: hojiblanca, kind: "fruit", token: { at: "50% 55%", zoom: 1.4 }, focal: "50% 50%", author: "Veinticuatro de Jahén", ...BYSA, page: COMMONS("Hojiblanca 24J 04 (cropped).jpg") },
+  // Region photos: filled in from the region search (see PHOTO_REGION below).
+  peranzana: { src: peranzana, kind: "region", focal: "50% 50%", author: "", ...BYSA, page: "" },
+  moraiolo: { src: moraiolo, kind: "region", focal: "50% 50%", author: "", ...BYSA, page: "" },
+  manaki: { src: manaki, kind: "region", focal: "50% 50%", author: "", ...BYSA, page: "" },
+  chetoui: { src: chetoui, kind: "region", focal: "50% 50%", author: "", ...BYSA, page: "" },
+  galega: { src: galega, kind: "region", focal: "50% 50%", author: "", ...BYSA, page: "" },
+};
+
+/**
+ * Fruit weight on the IOC World Catalogue's classes: 1 low (under 2 g),
+ * 2 medium (2 to 4 g), 3 high (4 to 6 g). null: not in the catalogue.
+ */
+export const FRUIT: Record<VarietySlug, 1 | 2 | 3 | null> = {
+  coratina: 3, peranzana: 1, frantoio: 2, leccino: 2, moraiolo: null, nocellara: 3, picholine: 2,
+  koroneiki: 1, manaki: null, kalamon: 3, picual: 2, arbequina: 1, hojiblanca: 3, chetoui: 2, galega: 2,
+};
+
+/**
+ * Harvest timing (ripening period) on three steps, 1 early, 2 medium,
+ * 3 late, as a span [from, to]. Read from each variety's data-sheet facts
+ * (IOC catalogue, GRAB 2013, Sales 2020). null: no source gives it.
+ */
+export const RIPENING: Record<VarietySlug, [1 | 2 | 3, 1 | 2 | 3] | null> = {
+  coratina: [3, 3], peranzana: null, frantoio: [2, 3], leccino: [1, 1], moraiolo: null, nocellara: [3, 3],
+  picholine: [3, 3], koroneiki: [1, 2], manaki: null, kalamon: [3, 3], picual: [1, 1], arbequina: null,
+  hojiblanca: [3, 3], chetoui: [2, 2], galega: [1, 1],
+};
+
+/** One colour per country, used for its pins, its card mark and the map legend. */
+export const COUNTRY_COLOUR: Record<CountryKey, string> = {
+  italy: "#A8D98F",
+  greece: "#86BDE6",
+  spain: "#EBA27A",
+  france: "#BCA9EC",
+  tunisia: "#E9C76E",
+  portugal: "#74CDC4",
+};
+
+/** Atlas order: the specimen number on each card (No. 01 to 15). */
+export const ATLAS_ORDER: VarietySlug[] = [
+  "coratina", "peranzana", "frantoio", "leccino", "moraiolo", "nocellara",
+  "picholine",
+  "koroneiki", "manaki", "kalamon",
+  "picual", "arbequina", "hojiblanca",
+  "chetoui",
+  "galega",
+];
+export const specimenNo = (slug: VarietySlug) => String(ATLAS_ORDER.indexOf(slug) + 1).padStart(2, "0");
+
+/**
+ * Where each variety's photo token sits on the atlas map (map units, 1000 ×
+ * 446) and which side its name goes. Tokens in a cluster (Tuscany, Puglia,
+ * the Peloponnese, Andalusia) stand off their true spot, which keeps a dot
+ * and a hairline back to it.
+ */
+export const PINS: Record<VarietySlug, { x: number; y: number; side: "l" | "r" | "t" | "b" }> = {
+  frantoio: { x: 492, y: 82, side: "l" },
+  leccino: { x: 546, y: 48, side: "t" },
+  moraiolo: { x: 604, y: 70, side: "r" },
+  peranzana: { x: 664, y: 132, side: "r" },
+  coratina: { x: 736, y: 186, side: "r" },
+  nocellara: { x: 606, y: 374, side: "r" },
+  chetoui: { x: 486, y: 392, side: "l" },
+  picholine: { x: 372, y: 62, side: "r" },
+  arbequina: { x: 304, y: 146, side: "r" },
+  picual: { x: 214, y: 276, side: "r" },
+  hojiblanca: { x: 150, y: 384, side: "b" },
+  galega: { x: 46, y: 222, side: "t" },
+  manaki: { x: 908, y: 288, side: "r" },
+  kalamon: { x: 900, y: 362, side: "r" },
+  koroneiki: { x: 808, y: 400, side: "l" },
+};

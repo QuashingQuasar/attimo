@@ -106,5 +106,32 @@ export interface VarietyContent {
     others: { h2: string };
     sources: { h2: string; lead: string };
   };
+  /** The atlas interface: stage, views, specimen cards, profiles. */
+  atlas: AtlasText;
   varieties: Record<VarietySlug, VarietyText>;
+}
+
+export interface AtlasText {
+  stage: { eyebrow: string; h1: string; lead: string; legend: string };
+  views: { map: string; collection: string; compare: string };
+  card: {
+    no: string; intensity: string; fruit: string; harvest: string;
+    fruitSteps: [string, string, string]; harvestSteps: [string, string, string];
+    notCatalogued: string; notRecorded: string; average: string; range: string; noRange: string;
+    regionPhoto: string; open: string;
+  };
+  collection: { h2: string; lead: string; all: string; sort: string; sorts: { atlas: string; poly: string; fruit: string; intensity: string } };
+  intensityRow: { h2: string; lead: string };
+  credits: { h2: string; lead: string; photo: string; region: string };
+  profile: {
+    back: string; prev: string; next: string; of: string;
+    vitals: { h2: string; poly: string; polyNone: string; intensity: string; intensityLine: string; fruit: string; fruitLine: string; fruitNone: string; harvest: string; harvestNone: string; scale: string };
+    flavour: string;
+    story: string;
+    tree: string;
+    relatives: { h2: string; lead: string };
+    bottles: { h2: string; lead: string; blendLead: string; blend: string; open: string; attimo: string; attimoPast: string };
+    photo: string;
+    regionPhoto: string;
+  };
 }

@@ -1,228 +1,290 @@
 ---
-// One variety of the olive variety atlas: hero with its place on the map, the
-// data sheet (sourced polyphenol range, flavour, tree facts), the oils of that
-// variety in the Polyphenol Index with their lab figures, the prose, the other
-// varieties and the numbered sources. Strings come from `content`.
+// One specimen of the olive variety atlas (/varieties/<slug>):
+//   hero      the specimen card, its number, its name, its home on the map
+//   vitals    four figures on fixed scales (polyphenols, intensity, fruit, harvest)
+//   flavour   how the oil tastes
+//   story     the prose, with the tree's facts beside it
+//   relatives three varieties of the same intensity
+//   bottles   the oils of this variety in the Polyphenol Index (last: the
+//             variety is the subject, the bottles are where to taste it)
+//   sources   numbered studies and the photo credit
 import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
-import OilCard from "@astro/components/OilCard.astro";
-import InfoTip from "@astro/components/InfoTip.astro";
-import VarietyMap from "@astro/components/VarietyMap.astro";
+import SpecimenCard from "@astro/components/SpecimenCard.astro";
 import type { Locale } from "@/lib/i18n/config";
-import { GREEN, DEEP, CREAM, ACCENT, UDC, SG, h2, eyebrow, eyebrowSm, lead, small, body, stat, btn } from "@/lib/certificates/ui";
-import { VARIETIES, SOURCES, hubHrefFor, varietyHrefFor, type Variety } from "@/lib/varieties/data";
+import { MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
+import { VARIETIES, SOURCES, hubHrefFor, varietyHrefFor, type Variety, type CountryKey } from "@/lib/varieties/data";
+import { PHOTOS, FRUIT, RIPENING, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/varieties/specimen";
 import type { VarietyContent } from "@/lib/varieties/types";
 import type { VarietyIndexOil } from "@/lib/varieties/indexOils";
 import { inline, fill, numFor } from "@/lib/varieties/inline";
 import { rangeText } from "@/lib/varieties/range";
 import { indexHrefFor } from "@/lib/polyphenolIndexContent";
-import { certHrefFor } from "@/lib/certificatesContent";
-import { tipsFor } from "@/lib/oilTips";
 import { tr } from "@/lib/dataI18n";
 
 const { content: c, variety: v, oils, locale } = Astro.props as { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale };
 const t = c.varieties[v.slug];
+const A = c.atlas;
+const P = A.profile;
 const lang = c.lang;
 const num = numFor(lang);
-const onCream = (a = 0.6) => `color-mix(in srgb, var(--ink) ${Math.round(a * 1000) / 10}%, transparent)`;
-const onGreen = (a = 0.6) => `rgba(255,250,234,${a})`;
-const tips = tipsFor(lang);
-const linkOnGreen = `color:${ACCENT};`;
+const cc = COUNTRY_COLOUR[v.country];
+const photo = PHOTOS[v.slug];
+const hub = hubHrefFor(lang);
+const href = (slug: string) => varietyHrefFor(lang, slug as any);
 
-// Numbered sources: the range first, then the facts, in order of first use.
+// Previous and next specimen, in atlas order (wrapping round).
+const i = ATLAS_ORDER.indexOf(v.slug);
+const prev = VARIETIES.find((x) => x.slug === ATLAS_ORDER[(i + ATLAS_ORDER.length - 1) % ATLAS_ORDER.length])!;
+const next = VARIETIES.find((x) => x.slug === ATLAS_ORDER[(i + 1) % ATLAS_ORDER.length])!;
+
+// Numbered sources: the range first, then the facts, then studies linked in the prose.
 const srcOrder: string[] = [];
 const cite = (key?: string | null) => {
   if (!key || !SOURCES[key]) return null;
   if (!srcOrder.includes(key)) srcOrder.push(key);
   return srcOrder.indexOf(key) + 1;
 };
-const range = v.polyphenols;
-const rangeN = range ? cite(range.source) : null;
-const rt = range ? rangeText(range, c, num) : null;
+const r = v.polyphenols;
+const rangeN = r ? cite(r.source) : null;
+const rt = r ? rangeText(r, c, num) : null;
 const facts = t.facts.map((f) => ({ ...f, n: cite(f.source) }));
-// Studies linked in the prose join the list too, in order of first link.
-const proseLinks = t.sections.flatMap((s) => s.blocks.flatMap((b) => ("p" in b ? [b.p] : b.ul.map((i) => i.t))))
+const proseLinks = t.sections.flatMap((s) => s.blocks.flatMap((b) => ("p" in b ? [b.p] : b.ul.map((x) => x.t))))
   .flatMap((txt) => [...txt.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]));
-for (const href of proseLinks) {
-  const key = Object.keys(SOURCES).find((k) => SOURCES[k].url === href);
-  if (key) cite(key);
-}
+for (const u of proseLinks) { const k = Object.keys(SOURCES).find((s) => SOURCES[s].url === u); if (k) cite(k); }
 
-// The Index: single-variety oils first; the highest measured total on IOC Method 2.
+// Polyphenols on one fixed scale (0 to 1,000 mg/kg), so every profile compares.
+const SCALE = 1000;
+const pct = (x: number) => Math.min(100, (x / SCALE) * 100);
+const polyBig = r ? (r.mean !== undefined ? num(r.mean) : `${num(r.low!)}–${num(r.high!)}`) : null;
+const fruit = FRUIT[v.slug];
+const rip = RIPENING[v.slug];
+
+// Locator: the map, zoomed on the variety's home.
+const [hx, hy] = mapXY(v.lon, v.lat);
+const vb = { w: 260, h: 170 };
+const vx = Math.max(0, Math.min(1000 - vb.w, hx - vb.w / 2));
+const vy = Math.max(0, Math.min(446 - vb.h, hy - vb.h / 2));
+const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
+const neighbours = VARIETIES.filter((x) => x.slug !== v.slug).map((x) => ({ x, p: mapXY(x.lon, x.lat) }))
+  .filter(({ p }) => p[0] > vx && p[0] < vx + vb.w && p[1] > vy && p[1] < vy + vb.h);
+
+// The tree's facts, each with an ATTIMO icon by subject.
+const ICON: [RegExp, string][] = [
+  [/ripen/i, "sun-2"], [/yield/i, "amphora-2"], [/tree|vigour/i, "branch-2"], [/pest|climate/i, "flask"],
+  [/called|name/i, "book-2"], [/grown|origin|area|share/i, "column-2"], [/table/i, "basket-2"],
+];
+const iconFor = (label: string) => ICON.find(([re]) => re.test(label))?.[1] ?? "olive";
+
+// Relatives: the same intensity, other countries first.
+const rel = VARIETIES.filter((x) => x.slug !== v.slug && x.intensity === v.intensity)
+  .sort((a, b) => Number(a.country === v.country) - Number(b.country === v.country) || ATLAS_ORDER.indexOf(a.slug) - ATLAS_ORDER.indexOf(b.slug))
+  .slice(0, 3);
+
+// Bottles: single-variety oils first; blends only when there is no single one.
 const single = oils.filter((o) => !o.blend);
-const top = [...single].filter((o) => o.total).sort((a, b) => b.total!.value - a.total!.value)[0] ?? null;
+const bottles = [...(single.length ? single : oils)].sort((a, b) => (b.total?.value ?? -1) - (a.total?.value ?? -1));
 const indexHref = indexHrefFor(lang);
 const oilHref = (o: VarietyIndexOil) => (lang === "en" ? o.indexPath : `${indexHref}#oil-${o.id}`);
-const reportHref = (o: VarietyIndexOil) => {
-  const m = o.mine ? o.reportHref.match(/^\/certificates\/([^/]+)$/) : null;
-  return m ? certHrefFor(lang, m[1]) : o.reportHref;
-};
 const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "~"}${num(o.total.value)}` : "–");
-
-const attimoName = v.attimo ? `ATTIMO ${v.name === "Nocellara del Belice" ? "Nocellara" : v.name}` : null;
-const others = VARIETIES.filter((x) => x.slug !== v.slug);
-const hub = hubHrefFor(lang);
 ---
 
-<div class="relative min-h-screen">
-  <Header client:load locale={locale} pageNavLayout="leading"
-    pageNav={[
-      { label: c.page.nav.sheet, href: "#sheet" },
-      { label: c.page.nav.index, href: "#index" },
-      { label: c.page.nav.about, href: "#about" },
-      { label: c.page.nav.sources, href: "#sources" },
-    ]} />
+<div class="sp relative min-h-screen" style={`--cc:${cc};`}>
+  <Header client:load locale={locale} />
 
-  <main style={`color:var(--ink);`}>
-    <!-- HERO: the variety, its home and its place on the map -->
-    <section class="relative overflow-hidden" style={`background-color:${DEEP}; color:${CREAM};`}>
-      <div class="container mx-auto max-w-7xl px-6 pt-32 md:pt-40 pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
-        <div>
-          <p class="mb-5" style={`${eyebrow} color:${ACCENT};`}><a href={hub} class="underline underline-offset-4" style={`color:${ACCENT};`}>{c.page.eyebrow}</a> · {c.countries[v.country]}</p>
-          <h1 class="mb-6" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2.1rem,4.2vw,3.5rem); line-height:1.04; letter-spacing:-0.03em; color:${CREAM};`}>{t.h1}</h1>
-          <p style={`${lead} color:${onGreen(0.88)};`} set:html={inline(t.lead, linkOnGreen)} />
-          <div class="flex flex-wrap gap-2 mt-7">
-            <span class="inline-flex items-center rounded-full px-3.5 py-1.5" style={`${eyebrowSm} font-size:.8rem; background-color:${ACCENT}; color:${GREEN};`}>{c.intensity[v.intensity]}</span>
-            {v.uses.map((u) => <span class="inline-flex items-center rounded-full px-3.5 py-1.5" style={`${eyebrowSm} font-size:.8rem; border:1px solid ${onGreen(0.4)}; color:${CREAM};`}>{c.uses[u]}</span>)}
+  <main>
+    <!-- HERO -->
+    <section class="sp-hero">
+      <div class="sp-wrap">
+        <nav class="sp-crumbs" aria-label="breadcrumb">
+          <a href={hub}>{P.back}</a><span aria-hidden="true">/</span><span class="sp-cc"><i></i>{c.countries[v.country]}</span>
+        </nav>
+        <div class="sp-hero-grid">
+          <div class="sp-card-col">
+            <SpecimenCard v={v} c={c} size="lg" as="div" eager />
           </div>
-        </div>
-        <figure class="rounded-2xl p-3 md:p-5" style={`background-color:${GREEN};`}>
-          <VarietyMap lang={lang} focus={v.slug} title={`${v.name}: ${t.region}`} />
-          <figcaption class="mt-3 px-1" style={`font-family:${SG}; font-size:.9rem; color:${onGreen(0.75)};`}>{t.region}</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- DATA SHEET -->
-    <section id="sheet" class="py-16 md:py-24 px-6 scroll-mt-24" style={`background-color:var(--page);`}>
-      <div class="container mx-auto max-w-6xl">
-        <h2 class="mb-10" style={`${h2} color:var(--ink);`}>{fill(c.page.sheet.h2, { variety: v.name })}</h2>
-        <div class="rounded-2xl grid grid-cols-1 md:grid-cols-2 mb-8" style={`background-color:${GREEN}; color:${CREAM};`}>
-          <div class="p-6 md:p-8">
-            <p class="mb-3 flex items-center" style={`${eyebrowSm} font-size:.85rem; color:${onGreen(0.7)};`}>{c.page.sheet.range}{range && <sup class="ml-1"><a href={`#src-${rangeN}`} style={linkOnGreen}>[{rangeN}]</a></sup>}</p>
-            {rt
-              ? <>
-                  <p class="flex items-baseline gap-2 flex-wrap"><span style={`${stat} color:${ACCENT};`}>{rt.big}</span><span style={`font-family:${SG}; font-size:.95rem; color:${onGreen(0.8)};`}>{rt.unit}</span></p>
-                  <p class="mt-3" style={`${small} color:${onGreen(0.8)};`}><span class="tip-text" data-tip={c.methodTips[range!.method]} tabindex="0" style={`text-decoration-color:${onGreen(0.45)};`}>{rt.line}</span></p>
-                </>
-              : <>
-                  <p style={`${stat} font-size:clamp(1.6rem,3vw,2.2rem); color:${ACCENT};`}>{c.page.sheet.noRange}</p>
-                  <p class="mt-3" style={`${small} color:${onGreen(0.8)};`}>{c.page.sheet.noRangeLine}</p>
-                </>}
-          </div>
-          <div class="p-6 md:p-8 vs-split">
-            <p class="mb-3 flex items-center" style={`${eyebrowSm} font-size:.85rem; color:${onGreen(0.7)};`}>{c.page.sheet.indexHigh}{tips?.total && <InfoTip text={tips.total} label={(tips.label ?? "{x}").replace("{x}", c.page.sheet.indexHigh.toLowerCase())} tone="dark" />}</p>
-            {top
-              ? <>
-                  <p class="flex items-baseline gap-2 flex-wrap"><span style={`${stat} color:${ACCENT};`}>{fmtTotal(top)}</span><span style={`font-family:${SG}; font-size:.95rem; color:${onGreen(0.8)};`}>mg/kg</span></p>
-                  <p class="mt-3" style={`${small} color:${onGreen(0.8)};`} set:html={inline(fill(c.page.sheet.indexHighLine, { oil: `${top.brand} ${top.oil}`, harvest: top.harvest ?? "", count: fill(single.length === 1 ? c.page.sheet.oilsOne : c.page.sheet.oilsMany, { n: single.length }), href: "#index" }), linkOnGreen)} />
-                </>
-              : <>
-                  <p style={`${stat} font-size:clamp(1.6rem,3vw,2.2rem); color:${ACCENT};`}>{c.page.sheet.indexNone}</p>
-                  <p class="mt-3" style={`${small} color:${onGreen(0.8)};`} set:html={inline(fill(c.page.sheet.indexNoneLine, { href: indexHref }), linkOnGreen)} />
-                </>}
-          </div>
-        </div>
-
-        <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-10" style={`font-family:${SG};`}>
-          {[
-            { label: c.page.sheet.labels.origin, text: `${t.region}, ${c.countries[v.country]}`, n: null },
-            { label: c.page.sheet.labels.flavour, text: t.flavour, n: null },
-            { label: c.page.sheet.labels.intensity, text: c.intensity[v.intensity], n: null },
-            { label: c.page.sheet.labels.use, text: v.uses.map((u) => c.uses[u]).join(", "), n: null },
-            ...facts.map((f) => ({ label: f.label, text: f.text, n: f.n })),
-            ...(v.attimo ? [{ label: c.page.sheet.labels.attimo, text: fill(v.attimo.current ? c.page.sheet.attimoCurrent : c.page.sheet.attimoPast, { name: attimoName!, href: v.attimo.href }), n: null }] : []),
-          ].map((r) => (
-            <div class="grid grid-cols-1 sm:grid-cols-[9.5rem_1fr] gap-x-5 gap-y-1 py-4" style={`border-top:1px solid ${onCream(0.15)};`}>
-              <dt style={`${eyebrowSm} font-size:.85rem; color:${onCream(0.6)};`}>{r.label}</dt>
-              <dd style={`font-size:1.02rem; line-height:1.5; color:var(--ink);`}><span set:html={inline(r.text)} />{r.n && <sup class="ml-0.5"><a href={`#src-${r.n}`} style={`color:${onCream(0.6)};`}>[{r.n}]</a></sup>}</dd>
+          <div class="sp-hero-text">
+            <p class="sp-no">No. {specimenNo(v.slug)} <span>{P.of}</span></p>
+            <h1>{v.name}</h1>
+            <p class="sp-lead">{t.lead}</p>
+            <div class="sp-tags">
+              <span class="sp-tag sp-tag-on">{c.intensity[v.intensity]}</span>
+              {v.uses.map((u) => <span class="sp-tag">{c.uses[u]}</span>)}
             </div>
-          ))}
-        </dl>
+            <figure class="sp-locator">
+              <svg viewBox={`${vx} ${vy} ${vb.w} ${vb.h}`} aria-hidden="true">
+                {MAP_COUNTRIES.map((m) => <path d={m.d} class={m.iso === ISO[v.country] ? "sp-land sp-land-home" : "sp-land"} />)}
+                {neighbours.map(({ x, p }) => <circle cx={p[0]} cy={p[1]} r={2.4} class="sp-nb" style={`fill:${COUNTRY_COLOUR[x.country]};`} />)}
+                <circle cx={hx} cy={hy} r={11} class="sp-halo" />
+                <circle cx={hx} cy={hy} r={4.2} class="sp-home" />
+              </svg>
+              <figcaption><span>{t.region}</span><span>{v.lat.toFixed(1)}°N, {Math.abs(v.lon).toFixed(1)}°{v.lon < 0 ? "W" : "E"}</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="sp-pager">
+          <a href={href(prev.slug)} class="sp-pg" aria-label={`${P.prev}: ${prev.name}`}>
+            <span class="sp-pg-arrow" aria-hidden="true">←</span>
+            <span class="sp-pg-tok"><img src={PHOTOS[prev.slug].src} alt="" loading="lazy" /></span>
+            <span><small>No. {specimenNo(prev.slug)}</small>{prev.name}</span>
+          </a>
+          <a href={href(next.slug)} class="sp-pg sp-pg-next" aria-label={`${P.next}: ${next.name}`}>
+            <span><small>No. {specimenNo(next.slug)}</small>{next.name}</span>
+            <span class="sp-pg-tok"><img src={PHOTOS[next.slug].src} alt="" loading="lazy" /></span>
+            <span class="sp-pg-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- THE INDEX: oils of this variety with their lab figures -->
-    <section id="index" class="py-16 md:py-24 px-6 scroll-mt-24" style={`background-color:${GREEN}; color:${CREAM};`}>
-      <div class="container mx-auto max-w-7xl">
-        <h2 class="mb-5" style={`${h2} color:${CREAM};`}>{oils.length ? fill(c.page.index.h2, { variety: v.name, n: oils.length }) : fill(c.page.index.emptyH2, { variety: v.name })}</h2>
-        <p class="mb-12" style={`${lead} color:${onGreen(0.85)};`} set:html={inline(fill(oils.length ? c.page.index.lead : c.page.index.empty, { variety: v.name, href: indexHref }), linkOnGreen)} />
-        {oils.length > 0 && (
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
-            {oils.map((o) => (
-              <OilCard
-                id={`oil-${o.id}`}
-                brand={o.brand}
-                oil={o.oil}
-                sub={[o.blend ? fill(c.page.index.blend, { variety: tr(o.variety, lang) ?? "" }) : null, tr(o.origin, lang)].filter(Boolean).join(" · ")}
-                image={o.image}
-                imageAlt={`${o.brand} ${o.oil}`}
-                tipLabel={tips?.label}
-                pills={[{ label: o.printedMethod, accent: true }, ...(o.mine ? [{ label: c.page.index.mine }] : [])]}
-                stats={[
-                  { label: c.page.index.total, value: fmtTotal(o), lines: ["mg/kg", ...(o.total && !o.total.measured && o.printedTotal !== null ? [fill(c.page.index.printed, { v: num(o.printedTotal), method: o.printedMethod })] : [])], tip: tips?.total },
-                  { label: c.page.index.compounds, value: o.compounds !== null ? `${o.compoundsMeasured ? "" : "~"}${num(o.compounds)}` : "–", lines: o.compounds !== null ? ["mg/kg"] : ["", c.page.index.noScore], tip: tips?.compounds },
-                ]}
-                rows={[
-                  { label: c.page.index.harvest, parts: [{ text: o.harvest ?? c.page.index.harvestNone, strong: true }, o.reportPublic ? { text: c.page.index.labReport, href: reportHref(o), external: !o.mine } : { text: c.page.index.noReport }] },
-                  { label: c.page.index.score, parts: [{ text: o.score && o.rank ? fill(c.page.index.scoreLine, { score: o.score, rank: o.rank, of: o.rankedInHarvest, harvest: o.harvest ?? "" }) : c.page.index.noScore }] },
-                  { label: c.page.index.inIndex, parts: [{ text: c.page.index.open, href: oilHref(o) }] },
-                ]}
-              />
+    <!-- VITALS -->
+    <section class="sp-vitals">
+      <div class="sp-wrap">
+        <h2 class="sp-h2">{fill(P.vitals.h2, { variety: v.name })}</h2>
+        <div class="sp-vgrid">
+          <div class="sp-v sp-v-poly">
+            <p class="sp-v-label">{P.vitals.poly}{rangeN && <a href={`#src-${rangeN}`} class="sp-sup">[{rangeN}]</a>}</p>
+            {r && rt ? (
+              <>
+                <p class={`sp-v-big ${r.mean === undefined ? "is-range" : ""}`}>{polyBig}<span>mg/kg</span></p>
+                <div class="sp-scale" aria-hidden="true">
+                  {r.low !== undefined && r.high !== undefined && <span class="sp-scale-band" style={`left:${pct(r.low)}%; width:${pct(r.high) - pct(r.low)}%;`}></span>}
+                  {r.mean !== undefined && <span class="sp-scale-mark" style={`left:${pct(r.mean)}%;`}></span>}
+                </div>
+                <p class="sp-scale-ticks"><span>0</span><span>500</span><span>1,000</span></p>
+                <p class="sp-v-line">{rt.line}</p>
+              </>
+            ) : (
+              <>
+                <p class="sp-v-big sp-v-none">–</p>
+                <p class="sp-v-line">{fill(P.vitals.polyNone, { variety: v.name })}</p>
+              </>
+            )}
+          </div>
+
+          <div class="sp-v">
+            <p class="sp-v-label">{P.vitals.intensity}</p>
+            <div class="sp-olives-big" aria-label={c.intensity[v.intensity]}>{[1, 2, 3].map((n) => <span class={n <= v.intensity ? "on" : ""}></span>)}</div>
+            <p class="sp-v-word">{c.intensity[v.intensity]}</p>
+            <p class="sp-v-line">{fill(P.vitals.intensityLine, { grade: c.intensity[v.intensity] })}</p>
+          </div>
+
+          <div class="sp-v">
+            <p class="sp-v-label">{P.vitals.fruit}</p>
+            {fruit ? (
+              <>
+                <div class="sp-fruit-big">{[1, 2, 3].map((n) => <span class={`f${n} ${n === fruit ? "on" : ""}`}><i></i><small>{A.card.fruitSteps[n - 1]}</small></span>)}</div>
+                <p class="sp-v-line">{fill(P.vitals.fruitLine, { size: A.card.fruitSteps[fruit - 1] })}</p>
+              </>
+            ) : (
+              <>
+                <p class="sp-v-big sp-v-none">–</p>
+                <p class="sp-v-line">{fill(P.vitals.fruitNone, { variety: v.name })}</p>
+              </>
+            )}
+          </div>
+
+          <div class="sp-v">
+            <p class="sp-v-label">{P.vitals.harvest}</p>
+            {rip ? (
+              <div class="sp-harvest-big">{[1, 2, 3].map((n) => <span class={n >= rip[0] && n <= rip[1] ? "on" : ""}>{A.card.harvestSteps[n - 1]}</span>)}</div>
+            ) : (
+              <p class="sp-v-big sp-v-none">–</p>
+            )}
+            <p class="sp-v-line">{rip ? (facts.find((f) => /ripen/i.test(f.label))?.text ?? "") : P.vitals.harvestNone}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAVOUR -->
+    <section class="sp-flavour">
+      <div class="sp-wrap">
+        <p class="sp-eyebrow">{fill(P.flavour, { variety: v.name })}</p>
+        <p class="sp-flavour-line">{t.flavour}</p>
+      </div>
+    </section>
+
+    <!-- STORY + TREE -->
+    <section class="sp-story">
+      <div class="sp-wrap sp-story-grid">
+        <article class="sp-prose">
+          <p class="sp-eyebrow">{fill(P.story, { variety: v.name })}</p>
+          {t.sections.map((s) => (
+            <section>
+              <h2>{s.h2}</h2>
+              {s.blocks.map((b) => ("p" in b
+                ? <p set:html={inline(b.p)} />
+                : <ul>{b.ul.map((it) => <li>{it.k && <strong>{it.k}</strong>}{it.k && " — "}<span set:html={inline(it.t)} /></li>)}</ul>))}
+            </section>
+          ))}
+        </article>
+        <aside class="sp-tree">
+          <p class="sp-eyebrow">{P.tree}</p>
+          <dl>
+            {facts.map((f) => (
+              <div>
+                <span class="sp-ico" style={`--ico:url(/icons/${iconFor(f.label)}.svg);`} aria-hidden="true"></span>
+                <dt>{f.label}</dt>
+                <dd>{f.text}{f.n && <a href={`#src-${f.n}`} class="sp-sup">[{f.n}]</a>}</dd>
+              </div>
             ))}
-          </div>
-        )}
-        <p class="mt-10"><a href={indexHref} style={`${btn} background-color:${ACCENT}; color:${GREEN};`}>{c.page.index.cta} →</a></p>
+          </dl>
+        </aside>
       </div>
     </section>
 
-    <!-- ABOUT: the prose -->
-    <section id="about" class="py-16 md:py-24 px-6 scroll-mt-24" style={`background-color:var(--page);`}>
-      <div class="container mx-auto max-w-3xl">
-        {t.sections.map((s, i) => (
-          <div class={i > 0 ? "mt-14" : ""}>
-            <h2 class="mb-6" style={`${h2} font-size:clamp(1.7rem,2.6vw,2.5rem); color:var(--ink);`}>{s.h2}</h2>
-            {s.blocks.map((b) => ("p" in b
-              ? <p class="mb-5" style={`${body} color:${onCream(0.85)};`} set:html={inline(b.p)} />
-              : <ul class="mb-6 grid gap-3">{b.ul.map((it) => (
-                  <li class="pl-5 relative" style={`${body} color:${onCream(0.85)};`}>
-                    <span aria-hidden="true" class="absolute left-0 top-[.7em] rounded-full" style={`width:7px; height:7px; background-color:${GREEN};`}></span>
-                    {it.k && <strong style="color:var(--ink);">{it.k}</strong>}{it.k && " — "}<span set:html={inline(it.t)} />
-                  </li>
-                ))}</ul>))}
+    <!-- RELATIVES -->
+    {rel.length > 0 && (
+      <section class="sp-rel">
+        <div class="sp-wrap">
+          <h2 class="sp-h2">{P.relatives.h2}</h2>
+          <p class="sp-sub">{fill(P.relatives.lead, { grade: c.intensity[v.intensity].toLowerCase() })}</p>
+          <div class="sp-rel-grid">
+            {rel.map((x) => <SpecimenCard v={x} c={c} href={href(x.slug)} />)}
           </div>
-        ))}
-      </div>
-    </section>
+        </div>
+      </section>
+    )}
 
-    <!-- OTHER VARIETIES -->
-    <section class="py-16 md:py-20 px-6" style="background-color:var(--page-sand);">
-      <div class="container mx-auto max-w-6xl">
-        <h2 class="mb-8" style={`${h2} font-size:clamp(1.7rem,2.6vw,2.5rem); color:var(--ink);`}><a href={hub} class="hover:underline underline-offset-4">{c.page.others.h2}</a></h2>
-        <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-          {others.map((x) => (
-            <li>
-              <a href={varietyHrefFor(lang, x.slug)} class="block rounded-xl px-4 py-3.5 h-full transition-colors hover:bg-[var(--row-mine)]" style={`background-color:var(--surface); border:1px solid ${onCream(0.15)};`}>
-                <span class="block" style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; color:var(--ink);`}>{x.name}</span>
-                <span class="block mt-0.5" style={`font-family:${SG}; font-size:.85rem; color:${onCream(0.65)};`}>{c.countries[x.country]} · {c.intensity[x.intensity]}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <!-- BOTTLES -->
+    {(bottles.length > 0 || v.attimo) && (
+      <section class="sp-bottles">
+        <div class="sp-wrap">
+          <h2 class="sp-h2">{fill(P.bottles.h2, { variety: v.name })}</h2>
+          {bottles.length > 0 && <p class="sp-sub" set:html={inline(fill(single.length ? P.bottles.lead : P.bottles.blendLead, { variety: v.name }))} />}
+          {bottles.length > 0 && (
+            <ul class="sp-oils">
+              {bottles.map((o) => (
+                <li>
+                  <a href={oilHref(o)} class={o.mine ? "is-mine" : ""}>
+                    <span class="sp-oil-img">{o.image && <img src={o.image} alt="" loading="lazy" />}</span>
+                    <span class="sp-oil-name"><b>{o.brand} {o.oil}</b><small>{o.blend ? `${P.bottles.blend}: ${tr(o.variety, lang)}` : `${tr(o.origin, lang)}${o.harvest ? ` · ${o.harvest}` : ""}`}</small></span>
+                    <span class="sp-oil-val"><b>{fmtTotal(o)}</b><small>mg/kg · IOC Method 2</small></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {v.attimo && <p class="sp-attimo" set:html={inline(fill(v.attimo.current ? P.bottles.attimo : P.bottles.attimoPast, { variety: v.name === "Nocellara del Belice" ? "Nocellara" : v.name, href: v.attimo.href }))} />}
+        </div>
+      </section>
+    )}
 
     <!-- SOURCES -->
-    <section id="sources" class="py-14 md:py-16 px-6 scroll-mt-24" style={`background-color:var(--page);`}>
-      <div class="container mx-auto max-w-4xl">
-        <h2 class="mb-3" style={`${h2} font-size:clamp(1.5rem,2.2vw,2rem); color:var(--ink);`}>{c.page.sources.h2}</h2>
-        <p class="mb-6" style={`${small} color:${onCream(0.75)};`} set:html={inline(fill(c.page.sources.lead, { href: indexHref }))} />
-        <ol class="grid gap-3" style={`${small} font-size:.92rem; color:${onCream(0.8)};`}>
-          {srcOrder.map((k, i) => {
+    <section id="sources" class="sp-sources">
+      <div class="sp-wrap">
+        <h2>{c.page.sources.h2}</h2>
+        <ol>
+          {srcOrder.map((k, n) => {
             const s = SOURCES[k];
-            return <li id={`src-${i + 1}`} class="grid grid-cols-[2rem_1fr] scroll-mt-28"><span style={`font-family:${UDC}; font-weight:700; color:var(--ink);`}>[{i + 1}]</span><span>{s.cite}. <a href={s.url} rel="noopener" target="_blank" class="underline underline-offset-4">{s.title}</a>. <em>{s.venue}</em>.</span></li>;
+            return <li id={`src-${n + 1}`}><span>[{n + 1}]</span><span>{s.cite}. <a href={s.url} rel="noopener" target="_blank">{s.title}</a>. <em>{s.venue}</em>.</span></li>;
           })}
         </ol>
+        <p class="sp-credit">
+          {photo.kind === "region" && <>{fill(P.regionPhoto, { variety: v.name, place: photo.place ?? "" })} </>}
+          <a href={photo.page} rel="noopener" target="_blank">{fill(P.photo, { author: photo.author, licence: photo.licence })}</a>
+        </p>
       </div>
     </section>
   </main>
@@ -231,6 +293,138 @@ const hub = hubHrefFor(lang);
 </div>
 
 <style>
-  .vs-split { border-top: 1px solid rgba(255,250,234,.18); }
-  @media (min-width: 768px) { .vs-split { border-top: 0; border-left: 1px solid rgba(255,250,234,.18); } }
+  .sp { --stage: #0E1C15; --cream: #FFFAEA; --on: #CDDB2D; background: var(--stage); color: var(--cream); }
+  .sp-wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .sp-sup { margin-left: 3px; font-size: .7em; vertical-align: super; color: var(--on); text-decoration: none; }
+  .sp-h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 3rem); line-height: .96; letter-spacing: -.01em; text-transform: uppercase; }
+  .sp-sub { margin-top: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 1rem; line-height: 1.55; color: rgba(255,250,234,.65); max-width: 62ch; }
+  .sp-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: .9rem; color: var(--on); margin-bottom: 14px; }
+
+  /* Hero */
+  .sp-hero { padding: 128px 0 40px; }
+  @media (min-width: 768px) { .sp-hero { padding-top: 150px; } }
+  .sp-crumbs { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-size: .9rem; color: rgba(255,250,234,.55); margin-bottom: 28px; }
+  .sp-crumbs a { color: rgba(255,250,234,.8); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,250,234,.3); }
+  .sp-crumbs a:hover { color: var(--on); }
+  .sp-cc { display: inline-flex; align-items: center; gap: 7px; color: var(--cc); }
+  .sp-cc i { width: 8px; height: 8px; border-radius: 999px; background: var(--cc); }
+  .sp-hero-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 1024px) { .sp-hero-grid { grid-template-columns: minmax(340px, 420px) 1fr; gap: 64px; } }
+  .sp-card-col { max-width: 420px; width: 100%; margin: 0 auto; }
+  .sp-card-col :global(.sc) { transform: rotate(-1.5deg); }
+  .sp-no { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.2rem; letter-spacing: .06em; color: var(--cc); }
+  .sp-no span { color: rgba(255,250,234,.45); }
+  .sp-hero-text h1 { margin-top: 6px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3.2rem, 9vw, 7.5rem); line-height: .86; letter-spacing: -.025em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .sp-lead { margin-top: 20px; font-family: 'Space Grotesk', sans-serif; font-size: 1.12rem; line-height: 1.55; color: rgba(255,250,234,.78); max-width: 56ch; }
+  .sp-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sp-tag { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,250,234,.2); font-family: 'Space Grotesk', sans-serif; font-size: .85rem; font-weight: 500; color: rgba(255,250,234,.85); }
+  .sp-tag-on { background: var(--on); border-color: var(--on); color: #10221B; }
+  .sp-locator { margin-top: 28px; max-width: 460px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,250,234,.12); background: #0B1712; }
+  .sp-locator svg { display: block; width: 100%; height: auto; }
+  .sp-land { fill: #16281E; stroke: rgba(255,250,234,.1); stroke-width: .4; }
+  .sp-land-home { fill: color-mix(in srgb, var(--cc) 16%, #1B3024); stroke: color-mix(in srgb, var(--cc) 55%, transparent); stroke-width: .5; }
+  .sp-nb { opacity: .7; }
+  .sp-halo { fill: color-mix(in srgb, var(--cc) 22%, transparent); stroke: color-mix(in srgb, var(--cc) 60%, transparent); stroke-width: .6; }
+  .sp-home { fill: var(--on); stroke: #0E1C15; stroke-width: 1.2; }
+  .sp-locator figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid rgba(255,250,234,.1); font-family: 'Space Grotesk', sans-serif; font-size: .8rem; color: rgba(255,250,234,.65); }
+  .sp-pager { margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(255,250,234,.12); display: flex; justify-content: space-between; gap: 16px; }
+  .sp-pg { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .02em; }
+  .sp-pg small { display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: .75rem; letter-spacing: 0; text-transform: none; color: rgba(255,250,234,.5); }
+  .sp-pg-next { text-align: right; }
+  .sp-pg-tok { flex: none; width: 44px; height: 44px; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px rgba(255,250,234,.25); transition: box-shadow .2s; }
+  .sp-pg-tok img { width: 100%; height: 100%; object-fit: cover; }
+  .sp-pg-arrow { font-size: 1.4rem; color: var(--on); transition: transform .2s; }
+  .sp-pg:hover .sp-pg-tok { box-shadow: 0 0 0 2px var(--on); }
+  .sp-pg:hover .sp-pg-arrow { transform: translateX(-3px); }
+  .sp-pg-next:hover .sp-pg-arrow { transform: translateX(3px); }
+
+  /* Vitals */
+  .sp-vitals { padding: 56px 0 72px; }
+  .sp-vgrid { margin-top: 28px; display: grid; gap: 1px; background: rgba(255,250,234,.12); border: 1px solid rgba(255,250,234,.12); border-radius: 22px; overflow: hidden; }
+  @media (min-width: 768px) { .sp-vgrid { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+  .sp-v { background: var(--stage); padding: 26px 24px 28px; display: flex; flex-direction: column; }
+  .sp-v-label { font-family: 'Space Grotesk', sans-serif; font-size: .85rem; color: rgba(255,250,234,.6); margin-bottom: 14px; }
+  .sp-v-big { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3rem, 5vw, 4.4rem); line-height: .9; color: var(--on); letter-spacing: -.01em; }
+  .sp-v-big.is-range { font-size: clamp(2.4rem, 3.8vw, 3.4rem); }
+  .sp-v-big span { margin-left: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: .95rem; letter-spacing: 0; color: rgba(255,250,234,.6); }
+  .sp-v-none { color: rgba(255,250,234,.3); }
+  .sp-v-word { margin-top: 12px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.6rem; text-transform: uppercase; }
+  .sp-v-line { margin-top: auto; padding-top: 16px; font-family: 'Space Grotesk', sans-serif; font-size: .84rem; line-height: 1.5; color: rgba(255,250,234,.6); }
+  .sp-scale { position: relative; margin-top: 22px; height: 10px; border-radius: 999px; background: rgba(255,250,234,.1); }
+  .sp-scale-band { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: color-mix(in srgb, var(--on) 55%, transparent); }
+  .sp-scale-mark { position: absolute; top: -5px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--on); }
+  .sp-scale-ticks { margin-top: 8px; display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-size: .7rem; color: rgba(255,250,234,.4); }
+  .sp-olives-big { display: flex; gap: 8px; }
+  .sp-olives-big span, .sp-fruit-big i { display: block; background: rgba(255,250,234,.16); -webkit-mask: url(/icons/olive.svg) center/contain no-repeat; mask: url(/icons/olive.svg) center/contain no-repeat; }
+  .sp-olives-big span { width: 30px; height: 48px; }
+  .sp-olives-big span.on, .sp-fruit-big .on i { background: var(--on); }
+  .sp-fruit-big { display: flex; align-items: flex-end; gap: 18px; }
+  .sp-fruit-big > span { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .sp-fruit-big small { font-family: 'Space Grotesk', sans-serif; font-size: .72rem; color: rgba(255,250,234,.45); }
+  .sp-fruit-big .on small { color: var(--on); font-weight: 600; }
+  .sp-fruit-big .f1 i { width: 16px; height: 26px; }
+  .sp-fruit-big .f2 i { width: 23px; height: 37px; }
+  .sp-fruit-big .f3 i { width: 30px; height: 48px; }
+  .sp-harvest-big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .sp-harvest-big span { padding: 14px 0; text-align: center; border-radius: 8px; background: rgba(255,250,234,.07); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: .88rem; color: rgba(255,250,234,.45); }
+  .sp-harvest-big span.on { background: var(--on); color: #10221B; }
+
+  /* Flavour */
+  .sp-flavour { padding: 72px 0; background: color-mix(in srgb, var(--cc) 9%, #0E1C15); border-top: 1px solid rgba(255,250,234,.08); border-bottom: 1px solid rgba(255,250,234,.08); }
+  .sp-flavour-line { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.015em; text-transform: uppercase; max-width: 22ch; }
+
+  /* Story + tree */
+  .sp-story { padding: 80px 0; }
+  .sp-story-grid { display: grid; gap: 56px; }
+  @media (min-width: 1024px) { .sp-story-grid { grid-template-columns: 1fr 380px; gap: 72px; } }
+  .sp-prose section + section { margin-top: 44px; }
+  .sp-prose h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.02; text-transform: uppercase; margin-bottom: 14px; }
+  .sp-prose p, .sp-prose li { font-family: 'Space Grotesk', sans-serif; font-size: 1.06rem; line-height: 1.7; color: rgba(255,250,234,.82); }
+  .sp-prose p + p { margin-top: 14px; }
+  .sp-prose ul { margin-top: 12px; display: grid; gap: 10px; }
+  .sp-prose strong { color: var(--cream); }
+  .sp-prose :global(a) { color: var(--on); text-decoration: underline; text-underline-offset: 3px; }
+  .sp-tree { align-self: start; position: sticky; top: 110px; border: 1px solid rgba(255,250,234,.12); border-radius: 20px; padding: 24px; background: #12241A; }
+  .sp-tree dl { display: grid; gap: 16px; }
+  .sp-tree dl > div { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; }
+  .sp-ico { grid-row: span 2; width: 30px; height: 30px; background: var(--on); -webkit-mask: var(--ico) center/contain no-repeat; mask: var(--ico) center/contain no-repeat; }
+  .sp-tree dt { font-family: 'Space Grotesk', sans-serif; font-size: .78rem; color: rgba(255,250,234,.55); }
+  .sp-tree dd { margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: .92rem; line-height: 1.45; color: var(--cream); }
+
+  /* Relatives */
+  .sp-rel { padding: 72px 0; border-top: 1px solid rgba(255,250,234,.08); }
+  .sp-rel-grid { margin-top: 28px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+
+  /* Bottles */
+  .sp-bottles { padding: 64px 0; border-top: 1px solid rgba(255,250,234,.08); }
+  .sp-bottles .sp-h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+  .sp-oils { margin-top: 24px; display: grid; gap: 10px; max-width: 860px; }
+  .sp-oils a { display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: center; padding: 12px 18px 12px 12px; border-radius: 14px; border: 1px solid rgba(255,250,234,.1); text-decoration: none; color: var(--cream); transition: border-color .2s, background .2s; }
+  .sp-oils a:hover { border-color: rgba(255,250,234,.3); background: rgba(255,250,234,.03); }
+  .sp-oils a.is-mine { border-color: color-mix(in srgb, var(--on) 50%, transparent); }
+  .sp-oil-img { width: 56px; height: 72px; border-radius: 10px; background: #E8E2CC; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .sp-oil-img img { height: 64px; width: auto; object-fit: contain; }
+  .sp-oil-name b { display: block; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; }
+  .sp-oil-name small, .sp-oil-val small { display: block; font-family: 'Space Grotesk', sans-serif; font-size: .78rem; color: rgba(255,250,234,.55); }
+  .sp-oil-val { text-align: right; }
+  .sp-oil-val b { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.6rem; color: var(--on); }
+  .sp-attimo { margin-top: 18px; font-family: 'Space Grotesk', sans-serif; font-size: .95rem; color: rgba(255,250,234,.75); }
+  .sp-attimo :global(a) { color: var(--on); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Sources */
+  .sp-sources { padding: 56px 0 80px; border-top: 1px solid rgba(255,250,234,.08); }
+  .sp-sources h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.5rem; text-transform: uppercase; margin-bottom: 18px; }
+  .sp-sources ol { display: grid; gap: 10px; max-width: 900px; }
+  .sp-sources li { display: grid; grid-template-columns: 2.4rem 1fr; font-family: 'Space Grotesk', sans-serif; font-size: .86rem; line-height: 1.5; color: rgba(255,250,234,.7); scroll-margin-top: 120px; }
+  .sp-sources li > span:first-child { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; color: var(--cream); }
+  .sp-sources a, .sp-credit a { color: rgba(255,250,234,.85); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,250,234,.3); }
+  .sp-credit { margin-top: 24px; font-family: 'Space Grotesk', sans-serif; font-size: .82rem; color: rgba(255,250,234,.55); }
+
+  @media (max-width: 767px) {
+    .sp-pg { font-size: .95rem; }
+    .sp-pg-tok { width: 36px; height: 36px; }
+    .sp-tree { position: static; }
+    .sp-oils a { grid-template-columns: 48px 1fr; }
+    .sp-oil-val { grid-column: 2; text-align: left; }
+  }
 </style>

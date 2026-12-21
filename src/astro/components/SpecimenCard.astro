@@ -1,0 +1,136 @@
+---
+// The atlas's collectible: one variety as a specimen card. The same card
+// sits in the map's hover layer, the collection grid and the profile hero
+// (size "lg"). Every figure on it comes from data.ts / specimen.ts.
+import type { Variety } from "@/lib/varieties/data";
+import type { VarietyContent } from "@/lib/varieties/types";
+import { PHOTOS, FRUIT, RIPENING, COUNTRY_COLOUR, specimenNo } from "@/lib/varieties/specimen";
+import { numFor } from "@/lib/varieties/inline";
+
+interface Props {
+  v: Variety;
+  c: VarietyContent;
+  href?: string;
+  size?: "md" | "lg";
+  /** Render as a static block (no link), e.g. inside the hover layer that links itself. */
+  as?: "a" | "div";
+  class?: string;
+  eager?: boolean;
+}
+const { v, c, href, size = "md", as = "a", class: cls = "", eager = false } = Astro.props;
+const A = c.atlas.card;
+const num = numFor(c.lang);
+const photo = PHOTOS[v.slug];
+const fruit = FRUIT[v.slug];
+const rip = RIPENING[v.slug];
+const r = v.polyphenols;
+const big = r ? (r.mean !== undefined ? num(r.mean) : `${num(r.low!)}–${num(r.high!)}`) : null;
+const polyLabel = r ? `${r.mean !== undefined ? A.average : A.range} · ${c.methodsShort[r.method]}` : "";
+const Tag = as === "a" && href ? "a" : "div";
+---
+<Tag href={Tag === "a" ? href : undefined} class={`sc sc--${size} ${cls}`} style={`--cc:${COUNTRY_COLOUR[v.country]};`} data-slug={v.slug}>
+  <div class="sc-top">
+    <span class="sc-no">{A.no} {specimenNo(v.slug)}</span>
+    <span class="sc-country"><i aria-hidden="true"></i>{c.countries[v.country]}</span>
+  </div>
+  <div class="sc-photo">
+    <img src={photo.src} alt={v.name} loading={eager ? "eager" : "lazy"} decoding="async" style={`object-position:${photo.focal};`} />
+    {photo.kind === "region" && <span class="sc-photo-tag">{A.regionPhoto}</span>}
+  </div>
+  <div class="sc-name">{v.name}</div>
+  <div class="sc-region">{c.varieties[v.slug].region}</div>
+  <dl class="sc-stats">
+    <div>
+      <dt>{A.intensity}</dt>
+      <dd class="sc-olives" aria-label={c.intensity[v.intensity]}>
+        {[1, 2, 3].map((i) => <span class={i <= v.intensity ? "on" : ""}></span>)}
+      </dd>
+    </div>
+    <div>
+      <dt>{A.fruit}</dt>
+      {fruit
+        ? <dd class="sc-fruit" aria-label={A.fruitSteps[fruit - 1]}>{[1, 2, 3].map((i) => <span class={`f${i} ${i === fruit ? "on" : ""}`}></span>)}</dd>
+        : <dd class="sc-none">{A.notCatalogued}</dd>}
+    </div>
+    <div>
+      <dt>{A.harvest}</dt>
+      {rip
+        ? <dd class="sc-harvest">{[1, 2, 3].map((i) => <span class={i >= rip[0] && i <= rip[1] ? "on" : ""}>{A.harvestSteps[i - 1]}</span>)}</dd>
+        : <dd class="sc-none">{A.notRecorded}</dd>}
+    </div>
+  </dl>
+  <div class="sc-poly">
+    {big
+      ? <><b>{big}</b><span>mg/kg<br />{polyLabel}</span></>
+      : <span class="sc-none">{A.noRange}</span>}
+  </div>
+</Tag>
+
+<style>
+  .sc {
+    --ink: #FFFAEA;
+    --on: #CDDB2D;
+    display: flex; flex-direction: column;
+    background: #15291E;
+    border: 1px solid rgba(255,250,234,.14);
+    border-radius: 20px;
+    padding: 14px 14px 16px;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    box-shadow: 0 18px 40px -18px rgba(0,0,0,.55);
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s;
+    transform-style: preserve-3d;
+  }
+  a.sc:hover, a.sc:focus-visible { border-color: color-mix(in srgb, var(--cc) 70%, transparent); transform: translateY(-4px); box-shadow: 0 28px 50px -20px rgba(0,0,0,.7); outline: none; }
+  .sc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .sc-no { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: .95rem; letter-spacing: .04em; color: rgba(255,250,234,.62); }
+  .sc-country { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 500; color: var(--cc); }
+  .sc-country i { width: 8px; height: 8px; border-radius: 999px; background: var(--cc); }
+  .sc-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #0E1C15; }
+  .sc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sc-photo-tag { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(14,28,21,.82); font-size: .7rem; color: rgba(255,250,234,.85); }
+  .sc-name { margin-top: 12px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.65rem; line-height: .95; letter-spacing: -.01em; text-transform: uppercase; }
+  .sc-region { margin-top: 4px; font-size: .82rem; color: rgba(255,250,234,.6); min-height: 1.2em; }
+  .sc-stats { margin: 12px 0 0; padding: 10px 0; border-top: 1px solid rgba(255,250,234,.12); border-bottom: 1px solid rgba(255,250,234,.12); display: grid; gap: 7px; }
+  .sc-stats > div { display: grid; grid-template-columns: 5.2rem 1fr; align-items: center; }
+  .sc-stats dt { font-size: .74rem; color: rgba(255,250,234,.55); }
+  .sc-stats dd { margin: 0; display: flex; align-items: center; gap: 5px; min-height: 18px; }
+  .sc-olives span, .sc-fruit span {
+    display: inline-block; background: rgba(255,250,234,.18);
+    -webkit-mask: url(/icons/olive.svg) center/contain no-repeat; mask: url(/icons/olive.svg) center/contain no-repeat;
+  }
+  .sc-olives span { width: 11px; height: 18px; }
+  .sc-olives span.on, .sc-fruit span.on { background: var(--on); }
+  .sc-fruit { gap: 7px !important; align-items: flex-end !important; }
+  .sc-fruit .f1 { width: 7px; height: 11px; }
+  .sc-fruit .f2 { width: 9px; height: 15px; }
+  .sc-fruit .f3 { width: 11px; height: 18px; }
+  .sc-harvest { gap: 3px !important; }
+  .sc-harvest span { flex: 1; text-align: center; font-size: .66rem; line-height: 1; padding: 4px 0; border-radius: 4px; background: rgba(255,250,234,.08); color: rgba(255,250,234,.5); }
+  .sc-harvest span.on { background: var(--on); color: #10221B; font-weight: 600; }
+  .sc-none { font-size: .74rem; color: rgba(255,250,234,.45); }
+  .sc-poly { margin-top: 12px; display: flex; align-items: center; gap: 10px; min-height: 40px; }
+  .sc-poly b { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 2.1rem; line-height: 1; color: var(--on); letter-spacing: -.01em; }
+  .sc-poly span { font-size: .7rem; line-height: 1.25; color: rgba(255,250,234,.6); }
+
+  .sc--lg { padding: 20px 20px 22px; border-radius: 26px; }
+  .sc--lg .sc-top { margin-bottom: 14px; }
+  .sc--lg .sc-no { font-size: 1.15rem; }
+  .sc--lg .sc-country { font-size: .9rem; }
+  .sc--lg .sc-photo { aspect-ratio: 4 / 3.4; border-radius: 16px; }
+  .sc--lg .sc-name { font-size: 2.6rem; margin-top: 16px; }
+  .sc--lg .sc-region { font-size: .95rem; }
+  .sc--lg .sc-stats { gap: 10px; padding: 14px 0; margin-top: 16px; }
+  .sc--lg .sc-stats > div { grid-template-columns: 6.5rem 1fr; }
+  .sc--lg .sc-stats dt { font-size: .85rem; }
+  .sc--lg .sc-olives span { width: 14px; height: 22px; }
+  .sc--lg .sc-fruit .f1 { width: 9px; height: 14px; }
+  .sc--lg .sc-fruit .f2 { width: 12px; height: 19px; }
+  .sc--lg .sc-fruit .f3 { width: 14px; height: 22px; }
+  .sc--lg .sc-harvest span { font-size: .78rem; padding: 5px 0; }
+  .sc--lg .sc-poly b { font-size: 2.9rem; }
+  .sc-poly b { white-space: nowrap; }
+  @media (max-width: 480px) { .sc--lg .sc-poly b { font-size: 2.3rem; } .sc--lg .sc-name { font-size: 2.1rem; } }
+  .sc--lg .sc-poly span { font-size: .8rem; }
+</style>

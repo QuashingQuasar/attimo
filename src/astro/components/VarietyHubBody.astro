@@ -1,188 +1,215 @@
 ---
-// The olive variety atlas hub (/varieties): the map, one sortable table of
-// every variety, and how varieties differ. Strings come from `content`.
+// The olive variety atlas hub (/varieties). One dark stage with three views
+// of the same 15 specimens:
+//   Map         the Mediterranean as the interface: a photo token per variety,
+//               its specimen card on hover, a click opens its profile
+//   Collection  every specimen card in a grid, filtered and sorted in place
+//   Compare     one study, one orchard, one lab method; then light to intense
+// Phones get the map with dots and the cards as a swipeable row under it.
 import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
-import VarietyMap from "@astro/components/VarietyMap.astro";
+import SpecimenCard from "@astro/components/SpecimenCard.astro";
 import type { Locale } from "@/lib/i18n/config";
-import { GREEN, DEEP, CREAM, ACCENT, UDC, SG, h2, eyebrow, eyebrowSm, lead, small } from "@/lib/certificates/ui";
-import { VARIETIES, SOURCES, LIKE_FOR_LIKE, varietyHrefFor } from "@/lib/varieties/data";
+import { MAP_W, MAP_H, MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
+import { VARIETIES, SOURCES, LIKE_FOR_LIKE, varietyHrefFor, type CountryKey } from "@/lib/varieties/data";
+import { PHOTOS, PINS, COUNTRY_COLOUR, ATLAS_ORDER, FRUIT } from "@/lib/varieties/specimen";
 import type { VarietyContent } from "@/lib/varieties/types";
 import { inline, fill, numFor } from "@/lib/varieties/inline";
-import { rangeText } from "@/lib/varieties/range";
-import { indexHrefFor } from "@/lib/polyphenolIndexContent";
-import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
 
-const { content: c, locale, indexCounts } = Astro.props as { content: VarietyContent; locale: Locale; indexCounts: Record<string, number> };
+const { content: c, locale } = Astro.props as { content: VarietyContent; locale: Locale; indexCounts: Record<string, number> };
+const A = c.atlas;
 const lang = c.lang;
 const num = numFor(lang);
-const onCream = (a = 0.6) => `color-mix(in srgb, var(--ink) ${Math.round(a * 1000) / 10}%, transparent)`;
-const onGreen = (a = 0.6) => `rgba(255,250,234,${a})`;
-const indexHref = indexHrefFor(lang);
-const methodsHref = METHODS_SLUGS[lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
-const H = c.hub;
-const ORDER = ["italy", "greece", "spain", "france", "tunisia", "portugal"] as const;
-// Default order: highest published range first; varieties without one last.
-const mid = (v: (typeof VARIETIES)[number]) => (v.polyphenols ? rangeText(v.polyphenols, c, num).key : -1);
-const rows = [...VARIETIES].sort((a, b) => mid(b) - mid(a) || a.name.localeCompare(b.name));
-const COLS = [
-  { key: "variety", label: H.table.cols.variety, num: false, w: "17%", tip: null },
-  { key: "country", label: H.table.cols.country, num: false, w: "11%", tip: null },
-  { key: "poly", label: H.table.cols.polyphenols, num: true, w: "19%", tip: H.table.tips.polyphenols },
-  { key: "intensity", label: H.table.cols.intensity, num: true, w: "11%", tip: H.table.tips.intensity },
-  { key: "use", label: H.table.cols.use, num: false, w: "17%", tip: null },
-  { key: "index", label: H.table.cols.index, num: true, w: "10%", tip: H.table.tips.index },
-  { key: "attimo", label: H.table.cols.attimo, num: false, w: "15%", tip: null },
-];
+const list = ATLAS_ORDER.map((s) => VARIETIES.find((v) => v.slug === s)!);
+const href = (slug: string) => varietyHrefFor(lang, slug as any);
+
+// Map: land, the six growing countries tinted in their colour, a 5° graticule.
+const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
+const GROW = new Map(Object.entries(ISO).map(([k, iso]) => [iso, k as CountryKey]));
+const grid = {
+  lon: [-5, 0, 5, 10, 15, 20, 25].map((lon) => ({ lon, x: mapXY(lon, 40)[0] })),
+  lat: [35, 40, 45].map((lat) => ({ lat, y: mapXY(0, lat)[1] })),
+};
+const COUNTRY_LABEL: Record<CountryKey, { x: number; y: number; r?: number }> = {
+  france: { x: 280, y: 40 }, spain: { x: 236, y: 226 }, portugal: { x: 64, y: 318 },
+  italy: { x: 626, y: 186, r: 42 }, greece: { x: 838, y: 238 }, tunisia: { x: 548, y: 428 },
+};
+const pins = list.map((v) => {
+  const [x, y] = mapXY(v.lon, v.lat);
+  const p = PINS[v.slug];
+  // The card opens on the side with room: left of tokens in the east, right in the west.
+  const popX = p.x > 560 ? "l" : "r";
+  const popY = p.y < 150 ? "t" : p.y > 320 ? "b" : "m";
+  return { v, x, y, px: p.x, py: p.y, side: p.side, popX, popY };
+});
+
+const tokStyle = (slug: (typeof list)[number]["slug"]) => {
+  const t = PHOTOS[slug].token;
+  return t ? `object-position:${t.at}; transform:scale(${t.zoom}); transform-origin:${t.at};` : `object-position:${PHOTOS[slug].focal};`;
+};
+
+// Compare: the one-orchard study.
 const cmpMax = Math.max(...LIKE_FOR_LIKE.rows.map((r) => r.total));
 const cmp = LIKE_FOR_LIKE.rows.map((r) => ({ ...r, v: VARIETIES.find((x) => x.slug === r.slug)!, pct: (r.total / cmpMax) * 100 }));
-const legend = ORDER.map((k) => ({ country: c.countries[k], list: VARIETIES.filter((v) => v.country === k) }));
+const grades = ([1, 2, 3] as const).map((g) => ({ g, list: list.filter((v) => v.intensity === g) }));
+const polyKey = (v: (typeof list)[number]) => (v.polyphenols ? v.polyphenols.mean ?? (v.polyphenols.low! + v.polyphenols.high!) / 2 : -1);
+const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v) => v.country === k));
 ---
 
-<div class="relative min-h-screen">
-  <Header client:load locale={locale} pageNavLayout="leading"
-    pageNav={[
-      { label: H.nav.map, href: "#map" },
-      { label: H.nav.table, href: "#table" },
-      { label: H.nav.compare, href: "#compare" },
-      { label: H.nav.how, href: "#how" },
-    ]} />
+<div class="atlas relative min-h-screen">
+  <Header client:load locale={locale} />
 
-  <main style={`color:var(--ink);`}>
-    <!-- HERO + MAP -->
-    <section id="map" class="relative overflow-hidden scroll-mt-16" style={`background-color:${DEEP}; color:${CREAM};`}>
-      <div class="container mx-auto max-w-7xl px-6 pt-32 md:pt-40 pb-14 md:pb-20">
-        <div class="max-w-4xl">
-          <p class="mb-5" style={`${eyebrow} color:${ACCENT};`}>{H.eyebrow}</p>
-          <h1 class="mb-6" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2.1rem,4.2vw,3.7rem); line-height:1.02; letter-spacing:-0.03em; color:${CREAM};`}>{H.h1}</h1>
-          <p class="mb-10" style={`${lead} color:${onGreen(0.88)};`} set:html={inline(H.lead, `color:${ACCENT};`)} />
+  <main>
+    <section id="atlas" class="at-stage">
+      <div class="at-head">
+        <div class="at-title">
+          <p class="at-eyebrow">{A.stage.eyebrow}</p>
+          <h1>{A.stage.h1}</h1>
+          <p class="at-lead">{A.stage.lead}</p>
         </div>
-        <figure class="rounded-2xl p-3 md:p-6" style={`background-color:${GREEN};`}>
-          <VarietyMap lang={lang} title={H.mapCaption} />
-          <figcaption class="mt-4 px-1" style={`font-family:${SG}; font-size:.9rem; color:${onGreen(0.75)};`}>{H.mapCaption}</figcaption>
-        </figure>
-        <div class="md:hidden mt-8 grid grid-cols-2 gap-x-5 gap-y-5">
-          {legend.map((g) => (
-            <div>
-              <p class="mb-1.5" style={`${eyebrowSm} font-size:.85rem; color:${onGreen(0.65)};`}>{g.country}</p>
-              <ul>{g.list.map((v) => <li><a href={varietyHrefFor(lang, v.slug)} class="underline underline-offset-4" style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; color:${CREAM};`}>{v.name}</a></li>)}</ul>
-            </div>
+        <div class="at-views" role="tablist" aria-label={A.stage.eyebrow}>
+          {(["map", "collection", "compare"] as const).map((k, i) => (
+            <button type="button" role="tab" class="at-view-btn" data-view={k} aria-selected={i === 0 ? "true" : "false"}>{A.views[k]}</button>
           ))}
         </div>
       </div>
-    </section>
 
-    <!-- TABLE -->
-    <section id="table" class="py-16 md:py-24 px-6 scroll-mt-24" style="background-color:var(--page);">
-      <div class="container mx-auto max-w-7xl">
-        <p class="mb-5" style={`${eyebrow} color:${onCream(0.6)};`}>{H.table.eyebrow}</p>
-        <h2 class="mb-5" style={`${h2} color:var(--ink);`}>{H.table.h2}</h2>
-        <p class="mb-8" style={`${lead} color:${onCream(0.8)};`} set:html={inline(fill(H.table.lead, { href: indexHref }))} />
-        <div class="vt-wrap rounded-2xl" style={`background-color:var(--surface); border:1px solid ${onCream(0.2)};`}>
-          <table class="vt w-full" data-sortable style={`font-family:${SG}; border-collapse:collapse;`}>
-            <thead>
-              <tr>
-                {COLS.map((col) => (
-                  <th scope="col" class={`px-3 py-3 align-bottom text-left ${col.key === "variety" ? "vt-sticky" : ""}`} style={`border-bottom:2px dashed ${GREEN}; width:${col.w};`} aria-sort={col.key === "poly" ? "descending" : undefined}>
-                    <button type="button" class="vt-sort text-left" data-key={col.key} data-num={col.num ? "1" : "0"} data-tip={col.tip ?? undefined} style={`${eyebrowSm} font-size:.8rem; line-height:1.3; color:var(--ink);`}>
-                      <span class={col.tip ? "tip-text" : ""}>{col.label}</span><span class="vt-arrow" aria-hidden="true">{col.key === "poly" ? " ↓" : ""}</span>
-                    </button>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((v, i) => {
-                const r = v.polyphenols; const rt = r ? rangeText(r, c, num) : null; const n = indexCounts[v.slug] ?? 0;
-                return (
-                  <tr data-order={i} data-variety={v.name} data-country={c.countries[v.country]} data-poly={rt ? rt.key : ""} data-intensity={v.intensity} data-use={v.uses.map((u) => c.uses[u]).join(", ")} data-index={n} data-attimo={v.attimo ? "a" : "z"} style={`border-bottom:1px dashed ${onCream(0.35)};`}>
-                    <td class="px-3 py-3.5 vt-sticky" style="background-color:var(--surface);">
-                      <a href={varietyHrefFor(lang, v.slug)} class="group block">
-                        <span class="block group-hover:underline underline-offset-4" style={`font-family:${UDC}; font-weight:700; font-size:1.08rem; line-height:1.15; color:var(--ink);`}>{v.name}</span>
-                        <span class="block mt-0.5" style={`font-size:.82rem; color:${onCream(0.6)};`}>{c.varieties[v.slug].region}</span>
-                      </a>
-                    </td>
-                    <td class="px-3 py-3.5" style={`font-size:.95rem; color:var(--ink);`}>{c.countries[v.country]}</td>
-                    <td class="px-3 py-3.5">
-                      {rt
-                        ? <><span class="block whitespace-nowrap" style={`font-family:${UDC}; font-weight:700; font-size:1.08rem; color:var(--ink);`}>{rt.big} <span style={`font-family:${SG}; font-weight:400; font-size:.8rem; color:${onCream(0.6)};`}>{rt.hasRange ? "mg/kg" : c.page.sheet.averageUnit}</span></span>
-                            <span class="block mt-0.5" style={`font-size:.8rem; line-height:1.35; color:${onCream(0.6)};`}>{rt.short && <>{rt.short} · </>}<span class="tip-text" data-tip={`${c.methodTips[r!.method]} ${SOURCES[r!.source].cite}.`} tabindex="0">{c.methodsShort[r!.method]}</span></span></>
-                        : <span style={`font-size:.88rem; color:${onCream(0.5)};`}>{H.table.noRange}</span>}
-                    </td>
-                    <td class="px-3 py-3.5">
-                      <span class="inline-flex items-center gap-1.5" style={`font-size:.92rem; color:var(--ink);`}>
-                        <span aria-hidden="true" class="inline-flex gap-[3px]">{[1, 2, 3].map((k) => <span class="rounded-full" style={`width:8px; height:8px; background-color:${k <= v.intensity ? "var(--ink)" : onCream(0.18)};`}></span>)}</span>
-                        {c.intensity[v.intensity]}
-                      </span>
-                    </td>
-                    <td class="px-3 py-3.5" style={`font-size:.92rem; line-height:1.4; color:${onCream(0.85)};`}>{v.uses.map((u) => c.uses[u]).join(", ")}</td>
-                    <td class="px-3 py-3.5" style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; color:${n ? "var(--ink)" : onCream(0.35)};`}>{n ? <a href={`${varietyHrefFor(lang, v.slug)}#index`} class="underline underline-offset-4">{n}</a> : "–"}</td>
-                    <td class="px-3 py-3.5" style={`font-size:.92rem; color:var(--ink);`}>
-                      {v.attimo
-                        ? <a href={v.attimo.href} class="underline underline-offset-4" style="font-weight:600;">ATTIMO {v.attimo.oil === "nocellara" ? "Nocellara" : v.name}</a>
-                        : <span style={`color:${onCream(0.35)};`}>{H.table.none}</span>}
-                      {v.attimo && !v.attimo.current && <span class="block" style={`font-size:.8rem; color:${onCream(0.6)};`}>{H.table.soldOut}</span>}
-                    </td>
-                  </tr>
-                );
+      <!-- MAP -->
+      <div class="at-panel" data-panel="map">
+        <div class="at-map">
+          <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} class="at-svg" aria-hidden="true">
+            <g class="at-grid">
+              {grid.lon.map((g) => <line x1={g.x} y1={0} x2={g.x} y2={MAP_H} />)}
+              {grid.lat.map((g) => <line x1={0} y1={g.y} x2={MAP_W} y2={g.y} />)}
+            </g>
+            <g class="at-grid-labels">
+              {grid.lat.map((g) => <text x={6} y={g.y - 5}>{g.lat}°N</text>)}
+              {grid.lon.map((g) => <text x={g.x + 4} y={MAP_H - 6}>{Math.abs(g.lon)}°{g.lon < 0 ? "W" : "E"}</text>)}
+            </g>
+            <g>
+              {MAP_COUNTRIES.map((m) => {
+                const k = GROW.get(m.iso);
+                return <path d={m.d} class={k ? "at-land at-land-grow" : "at-land"} style={k ? `--cc:${COUNTRY_COLOUR[k]};` : undefined} />;
               })}
-            </tbody>
-          </table>
-        </div>
-        <ul class="mt-5 grid gap-1.5 list-disc pl-5" style={`${small} font-size:.88rem; color:${onCream(0.7)};`}>
-          {H.table.footnotes.map((f) => <li set:html={inline(fill(f, { index: indexHref, methods: methodsHref }))} />)}
-        </ul>
-      </div>
-    </section>
+            </g>
+            <g class="at-country-names">
+              {countries.map((k) => {
+                const l = COUNTRY_LABEL[k];
+                return <text x={l.x} y={l.y} transform={l.r ? `rotate(${l.r} ${l.x} ${l.y})` : undefined} text-anchor="middle">{c.countries[k].toUpperCase()}</text>;
+              })}
+            </g>
+            <g class="at-leaders">
+              {pins.map((p) => <line x1={p.x} y1={p.y} x2={p.px} y2={p.py} style={`--cc:${COUNTRY_COLOUR[p.v.country]};`} data-slug={p.v.slug} />)}
+            </g>
+            <g class="at-dots">
+              {pins.map((p) => <circle cx={p.x} cy={p.y} r={3.2} style={`fill:${COUNTRY_COLOUR[p.v.country]};`} data-slug={p.v.slug} />)}
+            </g>
+          </svg>
 
-    <!-- LIKE FOR LIKE: one orchard, one method -->
-    <section id="compare" class="py-16 md:py-24 px-6 scroll-mt-24" style="background-color:var(--page-sand);">
-      <div class="container mx-auto max-w-4xl">
-        <p class="mb-5" style={`${eyebrow} color:${onCream(0.6)};`}>{H.compare.eyebrow}</p>
-        <h2 class="mb-5" style={`${h2} color:var(--ink);`}>{H.compare.h2}</h2>
-        <p class="mb-10" style={`${lead} color:${onCream(0.8)};`} set:html={inline(fill(H.compare.lead, { url: SOURCES[LIKE_FOR_LIKE.source].url }))} />
-        <ol class="grid gap-2.5" aria-label={H.compare.h2}>
-          {cmp.map((r) => (
-            <li>
-              <a href={varietyHrefFor(r.v.slug, lang)} class="vc-above" aria-hidden="true" tabindex="-1" style={`color:var(--ink);`}>{r.v.name}</a>
-              <span class="vc-track relative block">
-                <a href={varietyHrefFor(r.v.slug, lang)} class="vc-bar flex items-center rounded-md" style={`width:${r.pct}%; background-color:${ACCENT}; color:${DEEP};`}>
-                  <span class="vc-name truncate">{r.v.name}</span>
-                </a>
-                <span class="absolute top-1/2 -translate-y-1/2 whitespace-nowrap" style={`left:calc(${r.pct}% + .6rem); font-family:${SG}; font-weight:600; font-variant-numeric:tabular-nums; color:var(--ink);`}>{num(r.total)}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-        <p class="mt-6" style={`${small} font-size:.92rem; color:${onCream(0.72)};`}>{H.compare.note}</p>
-      </div>
-    </section>
-
-    <!-- HOW VARIETIES DIFFER -->
-    <section id="how" class="py-16 md:py-24 px-6 scroll-mt-24" style={`background-color:${GREEN}; color:${CREAM};`}>
-      <div class="container mx-auto max-w-7xl">
-        <p class="mb-5" style={`${eyebrow} color:${ACCENT};`}>{H.how.eyebrow}</p>
-        <h2 class="mb-5" style={`${h2} color:${CREAM};`}>{H.how.h2}</h2>
-        <p class="mb-12" style={`${lead} color:${onGreen(0.85)};`} set:html={inline(H.how.lead, `color:${ACCENT};`)} />
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {H.how.items.map((it, i) => (
-            <div class="p-6 md:p-8 rounded-2xl" style="background-color:rgba(255,250,234,.07); border:1px solid rgba(255,250,234,.2);">
-              <p class="mb-3 flex items-baseline gap-3" style={`font-family:${UDC}; font-weight:700; font-size:1.3rem; line-height:1.2; color:${CREAM};`}><span style={`font-weight:300; color:${ACCENT};`}>{String(i + 1).padStart(2, "0")}</span>{it.k}</p>
-              <p style={`${small} font-size:1.02rem; color:${onGreen(0.82)};`} set:html={inline(it.t, `color:${ACCENT};`)} />
+          {pins.map((p) => (
+            <div class={`at-pin pop-${p.popX} pop-${p.popY}`} style={`left:${(p.px / MAP_W) * 100}%; top:${(p.py / MAP_H) * 100}%; --cc:${COUNTRY_COLOUR[p.v.country]};`} data-slug={p.v.slug}>
+              <a class="at-tok" href={href(p.v.slug)} aria-label={p.v.name}>
+                <img src={PHOTOS[p.v.slug].src} alt="" loading="eager" style={tokStyle(p.v.slug)} />
+              </a>
+              <span class={`at-tok-name side-${p.side}`} aria-hidden="true">{p.v.slug === "nocellara" ? "Nocellara" : p.v.name}</span>
+              <div class="at-pop">
+                <SpecimenCard v={p.v} c={c} href={href(p.v.slug)} />
+              </div>
             </div>
           ))}
         </div>
-        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px rounded-2xl overflow-hidden" style="background-color:rgba(255,250,234,.15);">
-          {[{ href: indexHref, ...H.links.index }, { href: methodsHref, ...H.links.methods }].map((l) => (
-            <a href={l.href} class="group flex items-start justify-between gap-6 p-7 md:p-8 transition-colors hover:bg-[#1f4b2f]" style={`background-color:${DEEP}; color:${CREAM};`}>
-              <span>
-                <span class="block mb-2" style={`font-family:${UDC}; font-weight:700; font-size:1.25rem; color:${CREAM};`}>{l.title}</span>
-                <span class="block" style={`${small} color:${onGreen(0.78)};`}>{l.text}</span>
-              </span>
-              <span aria-hidden="true" class="flex-shrink-0 transition-transform group-hover:translate-x-1" style={`font-family:${UDC}; font-size:1.6rem; line-height:1; color:${ACCENT};`}>→</span>
-            </a>
-          ))}
+
+        <div class="at-legend">
+          <span class="at-legend-label">{A.stage.legend}</span>
+          {countries.map((k) => <span class="at-legend-item" style={`--cc:${COUNTRY_COLOUR[k]};`}><i></i>{c.countries[k]}</span>)}
         </div>
+
+        <!-- Phones: the cards as a swipeable row under the map. -->
+        <div class="at-strip" aria-label={A.collection.h2}>
+          {list.map((v) => <SpecimenCard v={v} c={c} href={href(v.slug)} class="at-strip-card" />)}
+        </div>
+      </div>
+
+      <!-- COLLECTION -->
+      <div class="at-panel" data-panel="collection" hidden>
+        <div class="at-wrap">
+          <div class="at-tools">
+            <div class="at-chips" role="group">
+              <button type="button" class="at-chip is-on" data-country="all">{A.collection.all}</button>
+              {countries.map((k) => <button type="button" class="at-chip" data-country={k} style={`--cc:${COUNTRY_COLOUR[k]};`}><i></i>{c.countries[k]}</button>)}
+            </div>
+            <label class="at-sort">
+              <span>{A.collection.sort}</span>
+              <select data-sort>
+                {(Object.keys(A.collection.sorts) as (keyof typeof A.collection.sorts)[]).map((k) => <option value={k}>{A.collection.sorts[k]}</option>)}
+              </select>
+            </label>
+          </div>
+          <div class="at-grid-cards" data-collection>
+            {list.map((v, i) => (
+              <div class="at-cell" data-country={v.country} data-order={i} data-poly={polyKey(v)} data-fruit={FRUIT[v.slug] ?? 0} data-intensity={v.intensity}>
+                <SpecimenCard v={v} c={c} href={href(v.slug)} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPARE -->
+      <div class="at-panel" data-panel="compare" hidden>
+        <div class="at-wrap at-compare">
+          <div>
+            <p class="at-eyebrow">{c.hub.compare.eyebrow}</p>
+            <h2>{c.hub.compare.h2}</h2>
+            <p class="at-lead" set:html={inline(fill(c.hub.compare.lead, { url: SOURCES[LIKE_FOR_LIKE.source].url }), "color:#CDDB2D;")} />
+            <ol class="at-bars">
+              {cmp.map((r) => (
+                <li>
+                  <a href={href(r.v.slug)} class="at-bar-row" style={`--cc:${COUNTRY_COLOUR[r.v.country]};`}>
+                    <span class="at-bar-tok"><img src={PHOTOS[r.v.slug].src} alt="" loading="lazy" style={tokStyle(r.v.slug)} /></span>
+                    <span class="at-bar-track">
+                      <span class="at-bar" style={`width:${r.pct}%;`}><span class="at-bar-name">{r.v.name}</span></span>
+                      <span class="at-bar-val" style={`left:calc(${r.pct}% + .6rem);`}>{num(r.total)}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <p class="at-note">{c.hub.compare.note}</p>
+          </div>
+
+          <div class="at-grades">
+            <h2>{A.intensityRow.h2}</h2>
+            <p class="at-lead">{A.intensityRow.lead}</p>
+            <div class="at-grade-cols">
+              {grades.map((g) => (
+                <div class="at-grade">
+                  <p class="at-grade-name"><span class="at-olives">{[1, 2, 3].map((i) => <span class={i <= g.g ? "on" : ""}></span>)}</span>{c.intensity[g.g]}</p>
+                  <ul>
+                    {g.list.map((v) => (
+                      <li><a href={href(v.slug)} style={`--cc:${COUNTRY_COLOUR[v.country]};`}><span class="at-mini"><img src={PHOTOS[v.slug].src} alt="" loading="lazy" style={tokStyle(v.slug)} /></span><span>{v.name}<small>{c.countries[v.country]}</small></span></a></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDITS -->
+    <section class="at-credits">
+      <div class="at-wrap">
+        <h2>{A.credits.h2}</h2>
+        <p>{A.credits.lead}</p>
+        <ul>
+          {list.map((v) => {
+            const ph = PHOTOS[v.slug];
+            const line = fill(ph.kind === "region" ? A.credits.region : A.credits.photo, { variety: v.name, author: ph.author, licence: ph.licence, place: ph.place ?? "" });
+            return <li><a href={ph.page} rel="noopener" target="_blank">{line}</a></li>;
+          })}
+        </ul>
       </div>
     </section>
   </main>
@@ -191,59 +218,162 @@ const legend = ORDER.map((k) => ({ country: c.countries[k], list: VARIETIES.filt
 </div>
 
 <style>
-  .vt { table-layout: fixed; min-width: 860px; }
-  .vc-bar { height: 2.5rem; padding: 0 .75rem; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1rem; text-decoration: none; transition: filter .15s; }
-  .vc-bar:hover { filter: brightness(1.06); }
-  .vc-track { width: calc(100% - 4.8rem); }
-  .vc-above { display: none; }
-  @media (max-width: 480px) {
-    .vc-track { width: calc(100% - 3.4rem); }
-    .vc-bar { height: 1.1rem; padding: 0; }
-    .vc-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .vc-above { display: block; margin-bottom: .3rem; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: .9rem; text-decoration: none; }
-    .vc-track > span { font-size: .9rem; }
+  .atlas { background: #0E1C15; color: #FFFAEA; }
+  .at-stage { position: relative; padding: 128px 0 56px; }
+  @media (min-width: 768px) { .at-stage { padding-top: 150px; } }
+  .at-head { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .at-title { max-width: 640px; }
+  .at-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: .85rem; letter-spacing: .02em; color: #CDDB2D; margin-bottom: 10px; }
+  .at-title h1 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(2.4rem, 5.2vw, 4.6rem); line-height: .92; letter-spacing: -.02em; text-transform: uppercase; }
+  .at-lead { margin-top: 14px; font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; line-height: 1.55; color: rgba(255,250,234,.72); max-width: 60ch; }
+  .at-views { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255,250,234,.07); border: 1px solid rgba(255,250,234,.12); }
+  .at-view-btn { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: .92rem; padding: 9px 20px; border-radius: 999px; color: rgba(255,250,234,.75); transition: background .2s, color .2s; }
+  .at-view-btn[aria-selected="true"] { background: #CDDB2D; color: #10221B; }
+  .at-view-btn:not([aria-selected="true"]):hover { color: #FFFAEA; background: rgba(255,250,234,.08); }
+
+  /* Map */
+  .at-map { position: relative; width: min(100%, 1480px); margin: 20px auto 0; aspect-ratio: 1000 / 446; }
+  .at-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+  .at-grid line { stroke: rgba(255,250,234,.06); stroke-width: .6; }
+  .at-grid-labels text { fill: rgba(255,250,234,.28); font: 500 8px 'Space Grotesk', sans-serif; letter-spacing: .04em; }
+  .at-land { fill: #17291F; stroke: rgba(255,250,234,.10); stroke-width: .5; }
+  .at-land-grow { fill: color-mix(in srgb, var(--cc) 7%, #1B3024); stroke: color-mix(in srgb, var(--cc) 45%, transparent); stroke-width: .7; }
+  .at-country-names text { fill: rgba(255,250,234,.22); font: 700 11px 'UDC Working Man Sans', sans-serif; letter-spacing: .45em; }
+  .at-leaders line { stroke: color-mix(in srgb, var(--cc) 70%, transparent); stroke-width: .8; }
+  .at-dots circle { stroke: #0E1C15; stroke-width: 1.2; }
+
+  .at-pin { position: absolute; width: 0; height: 0; z-index: 2; }
+  .at-pin:hover, .at-pin:focus-within, .at-pin.is-hot { z-index: 20; }
+  .at-tok { position: absolute; left: 0; top: 0; width: clamp(40px, 4.3vw, 64px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--cc), 0 0 0 5px #0E1C15, 0 8px 18px rgba(0,0,0,.5); transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+  .at-tok img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .at-pin:hover .at-tok, .at-pin:focus-within .at-tok, .at-pin.is-hot .at-tok { transform: translate(-50%, -50%) scale(1.22); box-shadow: 0 0 0 2.5px #CDDB2D, 0 0 0 6px #0E1C15, 0 10px 24px rgba(0,0,0,.6); }
+  .at-tok-name { position: absolute; white-space: nowrap; pointer-events: none; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(.72rem, .9vw, .92rem); letter-spacing: .06em; text-transform: uppercase; color: #FFFAEA; text-shadow: 0 1px 0 #0E1C15, 0 0 6px #0E1C15, 0 0 10px #0E1C15; }
+  .at-tok-name.side-r { left: calc(clamp(40px, 4.3vw, 64px) / 2 + 9px); top: 0; transform: translateY(-50%); }
+  .at-tok-name.side-l { right: calc(clamp(40px, 4.3vw, 64px) / 2 + 9px); top: 0; transform: translateY(-50%); }
+  .at-tok-name.side-t { left: 0; bottom: calc(clamp(40px, 4.3vw, 64px) / 2 + 7px); transform: translateX(-50%); }
+  .at-tok-name.side-b { left: 0; top: calc(clamp(40px, 4.3vw, 64px) / 2 + 7px); transform: translateX(-50%); }
+
+  .at-pop { position: absolute; width: 272px; opacity: 0; visibility: hidden; transform: translateY(6px) scale(.97); transition: opacity .18s, transform .22s cubic-bezier(.2,.8,.2,1), visibility 0s .2s; }
+  .at-pin:hover .at-pop, .at-pin:focus-within .at-pop, .at-pin.is-hot .at-pop { opacity: 1; visibility: visible; transform: none; transition: opacity .18s, transform .22s cubic-bezier(.2,.8,.2,1); }
+  /* The padding is a transparent bridge from token to card, so the hover holds on the way over. */
+  .pop-r .at-pop { left: 18px; padding-left: 26px; }
+  .pop-l .at-pop { right: 18px; padding-right: 26px; }
+  .pop-t .at-pop { top: -60px; }
+  .pop-m .at-pop { top: -190px; }
+  .pop-b .at-pop { bottom: -50px; }
+
+  .at-legend { max-width: 1400px; margin: 18px auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-family: 'Space Grotesk', sans-serif; font-size: .85rem; color: rgba(255,250,234,.7); }
+  .at-legend-label { color: rgba(255,250,234,.45); }
+  .at-legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .at-legend-item i { width: 9px; height: 9px; border-radius: 999px; background: var(--cc); }
+
+  .at-strip { display: none; }
+
+  /* Collection */
+  .at-wrap { max-width: 1400px; margin: 0 auto; padding: 28px 24px 0; }
+  .at-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 24px; }
+  .at-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .at-chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(255,250,234,.16); font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: .88rem; color: rgba(255,250,234,.8); transition: background .2s, border-color .2s; }
+  .at-chip i { width: 8px; height: 8px; border-radius: 999px; background: var(--cc); }
+  .at-chip:hover { border-color: rgba(255,250,234,.4); }
+  .at-chip.is-on { background: #FFFAEA; color: #10221B; border-color: #FFFAEA; }
+  .at-sort { display: inline-flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-size: .88rem; color: rgba(255,250,234,.6); }
+  .at-sort select { background: rgba(255,250,234,.07); color: #FFFAEA; border: 1px solid rgba(255,250,234,.16); border-radius: 999px; padding: 8px 14px; font: inherit; }
+  .at-sort option { color: #10221B; }
+  .at-grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+  .at-cell[hidden] { display: none; }
+
+  /* Compare */
+  .at-compare { display: grid; gap: 72px; }
+  .at-compare h2, .at-credits h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: .98; letter-spacing: -.01em; text-transform: uppercase; max-width: 26ch; }
+  .at-bars { margin-top: 30px; display: grid; gap: 10px; max-width: 1000px; }
+  .at-bar-row { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .at-bar-tok { flex: none; width: 40px; height: 40px; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--cc); }
+  .at-bar-tok img { width: 100%; height: 100%; object-fit: cover; }
+  .at-bar-track { position: relative; flex: 1; margin-right: 4.4rem; }
+  .at-bar { display: flex; align-items: center; height: 40px; border-radius: 8px; background: #CDDB2D; color: #10221B; padding: 0 12px; transition: filter .15s; }
+  .at-bar-row:hover .at-bar { filter: brightness(1.08); }
+  .at-bar-name { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+  .at-bar-val { position: absolute; top: 50%; transform: translateY(-50%); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; color: #FFFAEA; }
+  .at-note { margin-top: 18px; max-width: 70ch; font-family: 'Space Grotesk', sans-serif; font-size: .88rem; line-height: 1.55; color: rgba(255,250,234,.55); }
+  .at-grade-cols { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,250,234,.12); border-radius: 18px; overflow: hidden; }
+  .at-grade { background: #0E1C15; padding: 22px; }
+  .at-grade-name { display: flex; align-items: center; gap: 12px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.4rem; text-transform: uppercase; margin-bottom: 16px; }
+  .at-olives { display: inline-flex; gap: 4px; }
+  .at-olives span { width: 12px; height: 19px; background: rgba(255,250,234,.18); -webkit-mask: url(/icons/olive.svg) center/contain no-repeat; mask: url(/icons/olive.svg) center/contain no-repeat; }
+  .at-olives span.on { background: #CDDB2D; }
+  .at-grade ul { display: grid; gap: 10px; }
+  .at-grade a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFAEA; font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+  .at-grade a:hover { color: #CDDB2D; }
+  .at-grade small { display: block; font-weight: 400; font-size: .78rem; color: rgba(255,250,234,.5); }
+  .at-mini { flex: none; width: 38px; height: 38px; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--cc); }
+  .at-mini img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Credits */
+  .at-credits { border-top: 1px solid rgba(255,250,234,.1); padding: 48px 0 72px; }
+  .at-credits h2 { font-size: 1.6rem; }
+  .at-credits p { margin-top: 10px; max-width: 70ch; font-family: 'Space Grotesk', sans-serif; font-size: .92rem; line-height: 1.55; color: rgba(255,250,234,.6); }
+  .at-credits ul { margin-top: 18px; columns: 2 320px; column-gap: 32px; font-family: 'Space Grotesk', sans-serif; font-size: .82rem; line-height: 1.5; }
+  .at-credits li { break-inside: avoid; margin-bottom: 6px; }
+  .at-credits a { color: rgba(255,250,234,.7); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,250,234,.25); }
+  .at-credits a:hover { color: #CDDB2D; }
+
+  @media (max-width: 767px) {
+    .at-stage { padding-top: 112px; }
+    .at-views { width: 100%; }
+    .at-view-btn { flex: 1; padding: 9px 8px; }
+    .at-map { margin-top: 14px; }
+    .at-pin { display: none; }
+    .at-leaders { display: none; }
+    .at-dots circle { r: 8; stroke-width: 2; }
+    .at-country-names text { font-size: 16px; }
+    .at-grid-labels { display: none; }
+    .at-strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 18px 24px 8px; scrollbar-width: none; }
+    .at-strip::-webkit-scrollbar { display: none; }
+    .at-strip :global(.at-strip-card) { flex: none; width: 78vw; max-width: 300px; scroll-snap-align: center; }
+    .at-legend { margin-top: 12px; }
+    .at-grade-cols { grid-template-columns: 1fr; }
+    .at-bar-name { font-size: .8rem; }
   }
-  .vt-wrap { overflow-x: auto; }
-  .vt-sort { cursor: pointer; }
-  .vt-sort:hover { text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 1023px) {
-    .vt-sticky { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 rgba(27,66,41,.12); }
-    th.vt-sticky { background: var(--surface); }
-  }
-  @media (min-width: 1024px) { .vt { min-width: 0; } .vt-wrap { overflow-x: visible; } }
 </style>
 
 <script>
-  document.querySelectorAll<HTMLTableElement>("table.vt[data-sortable]").forEach((table) => {
-    const tbody = table.tBodies[0];
-    let current = { key: "poly", dir: -1 };
-    const val = (tr: HTMLElement, key: string, num: boolean) => {
-      const v = tr.dataset[key] ?? "";
-      return num ? (v === "" ? null : parseFloat(v)) : v.toLowerCase();
-    };
-    const sort = (key: string, num: boolean, dir: number) => {
-      const rows = Array.from(tbody.rows);
-      rows.sort((a, b) => {
-        const va = val(a, key, num), vb = val(b, key, num);
-        if (va === null && vb === null) return Number(a.dataset.order) - Number(b.dataset.order);
-        if (va === null) return 1;
-        if (vb === null) return -1;
-        const d = num ? ((va as number) - (vb as number)) * dir : (va as string).localeCompare(vb as string) * dir;
-        return d !== 0 ? d : Number(a.dataset.order) - Number(b.dataset.order);
-      });
-      rows.forEach((r) => tbody.appendChild(r));
-      table.querySelectorAll<HTMLButtonElement>(".vt-sort").forEach((b) => {
-        const on = b.dataset.key === key;
-        b.closest("th")!.setAttribute("aria-sort", on ? (dir === 1 ? "ascending" : "descending") : "none");
-        b.querySelector(".vt-arrow")!.textContent = on ? (dir === 1 ? " ↑" : " ↓") : "";
-      });
-      current = { key, dir };
-    };
-    table.querySelectorAll<HTMLButtonElement>(".vt-sort").forEach((b) => {
-      b.addEventListener("click", () => {
-        const key = b.dataset.key!; const num = b.dataset.num === "1";
-        sort(key, num, current.key === key ? -current.dir : num ? -1 : 1);
-      });
+  // Views: Map / Collection / Compare, kept in the address (#collection etc.).
+  const btns = document.querySelectorAll<HTMLButtonElement>(".at-view-btn");
+  const panels = document.querySelectorAll<HTMLElement>(".at-panel");
+  const show = (view: string, push = false) => {
+    if (![...panels].some((p) => p.dataset.panel === view)) view = "map";
+    btns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== view));
+    if (push) history.replaceState(null, "", view === "map" ? location.pathname : `#${view}`);
+  };
+  btns.forEach((b) => b.addEventListener("click", () => show(b.dataset.view!, true)));
+  show(location.hash.slice(1) || "map");
+
+  // Map: on touch, the first tap on a token opens its card, the second follows it.
+  const pins = document.querySelectorAll<HTMLElement>(".at-pin");
+  const coarse = matchMedia("(hover: none)").matches;
+  pins.forEach((pin) => {
+    const tok = pin.querySelector<HTMLAnchorElement>(".at-tok")!;
+    if (coarse) tok.addEventListener("click", (e) => {
+      if (!pin.classList.contains("is-hot")) { e.preventDefault(); pins.forEach((p) => p.classList.remove("is-hot")); pin.classList.add("is-hot"); }
     });
   });
+
+  // Collection: filter by country, sort by any figure on the card.
+  const grid = document.querySelector<HTMLElement>("[data-collection]");
+  if (grid) {
+    const cells = [...grid.querySelectorAll<HTMLElement>(".at-cell")];
+    document.querySelectorAll<HTMLButtonElement>(".at-chip").forEach((chip) => chip.addEventListener("click", () => {
+      document.querySelectorAll(".at-chip").forEach((x) => x.classList.toggle("is-on", x === chip));
+      const k = chip.dataset.country;
+      cells.forEach((c) => (c.hidden = k !== "all" && c.dataset.country !== k));
+    }));
+    document.querySelector<HTMLSelectElement>("[data-sort]")?.addEventListener("change", (e) => {
+      const k = (e.target as HTMLSelectElement).value;
+      const val = (c: HTMLElement) => Number(c.dataset[k === "atlas" ? "order" : k] ?? 0);
+      cells.sort((a, b) => (k === "atlas" ? val(a) - val(b) : val(b) - val(a) || Number(a.dataset.order) - Number(b.dataset.order)));
+      cells.forEach((c) => grid.appendChild(c));
+    });
+  }
 </script>
