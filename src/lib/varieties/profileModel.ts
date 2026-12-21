@@ -40,9 +40,9 @@ export interface Tile {
 }
 
 export const GROUPS: { key: GroupKey; label: string; question: string }[] = [
-  { key: "oil", label: "The oil", question: "What is the oil like?" },
-  { key: "fruit", label: "The fruit", question: "When is it picked, and what does the fruit give?" },
-  { key: "tree", label: "The tree", question: "How does the tree grow, and where?" },
+  { key: "oil", label: "Oil", question: "What is the oil like?" },
+  { key: "fruit", label: "Fruit", question: "When is it picked, and what does the fruit give?" },
+  { key: "tree", label: "Tree", question: "How does the tree grow, and where?" },
 ];
 
 const ATLAS_ORDER_SLUGS = () => VARIETIES.map((x) => x.slug);
@@ -116,13 +116,13 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       key: "blend", group: "oil", label: "Blended with", question: "What is it blended with?", icon: "amphora-2",
       value: blend ? blend.partners.join(", ") : null,
       vis: { kind: "links", items: (blend?.partners ?? []).map((t) => ({ t, slug: atlasSlug(t) })) },
-      sub: blend?.rule, src: blend?.src ?? [],
+      sub: blend ? `Protected-origin oils (PDO) follow rules that name their varieties and the share of each. ${blend.rule}` : undefined, src: blend?.src ?? [],
     },
     {
-      key: "awards", group: "oil", label: "Competition awards", question: "How often does it win awards?", icon: "lyre-2",
-      value: aw ? String(aw.total) : null, unit: "awards, 2017–2026",
+      key: "awards", group: "oil", label: "Award-winning oils", question: "How often do its oils win awards?", icon: "lyre-2",
+      value: aw ? String(aw.total) : null, unit: "oils since 2017",
       vis: { kind: "none" },
-      sub: aw ? `${aw.gold ? `${aw.gold}% of them Gold. ` : ""}${aw.y2026} in 2026, for single-variety oils at the NYIOOC, the largest olive oil competition. Counts follow how many oils of the variety enter` : undefined,
+      sub: aw ? `Single-variety ${shortName(v.slug)} oils that won a medal at the New York International Olive Oil Competition (NYIOOC), the largest olive oil competition.${aw.gold ? ` ${aw.gold}% of them won Gold.` : ""} The count grows with the number of ${shortName(v.slug)} oils entered.` : undefined,
       src: aw ? ["nyiooc"] : [],
     },
     {
@@ -166,7 +166,7 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       scale: canopy ? { at: ((canopy - 1) / 4) * 100 } : undefined,
     },
     {
-      key: "crops", group: "tree", label: "Crops", question: "How does the tree crop?", icon: "basket-2",
+      key: "crops", group: "fruit", label: "Crops", question: "How does the tree crop?", icon: "basket-2",
       value: sl.tree?.v ?? null, vis: { kind: "text" },
       src: sl.tree?.src ?? [],
     },
@@ -178,7 +178,7 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       key: "pollination", group: "tree", label: "Pollinates well with", question: "Which varieties pollinate it?", icon: "lady-2",
       value: pollinators.length ? pollinators.map(shortName).join(", ") : null,
       vis: { kind: "links", items: pollinators.map((x) => ({ t: shortName(x), slug: x })) },
-      sub: "Olive flowers set fruit with pollen from the other of two compatibility groups; these are the atlas varieties in the other group",
+      sub: `Olive varieties fall into two pollination groups. ${shortName(v.slug)} sets fruit with pollen from the other group, which holds these atlas varieties.`,
       src: pg ? POLL_SRC : [],
     },
     {
@@ -190,21 +190,19 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
     },
     {
       key: "where", group: "tree", label: "Where it grows", question: "Where is it grown?", icon: "amphora-2",
-      value: sl.area?.v ?? sl.grownIn?.v ?? null, vis: { kind: "none" },
-      sub: sl.area && sl.grownIn ? sl.grownIn.v : undefined,
-      src: uniq([...(sl.area?.src ?? []), ...(sl.grownIn?.src ?? [])]),
-      wide: true,
+      value: sl.grownIn?.v ?? sl.area?.v ?? null, vis: { kind: "text" },
+      sub: sl.area && sl.grownIn && !area ? sl.area.v : undefined,
+      src: uniq([...(sl.grownIn?.src ?? []), ...(!area ? sl.area?.src ?? [] : [])]),
     },
     {
       key: "pests", group: "tree", label: "Pests and climate", question: "What does it stand up to, and what harms it?", icon: "column-2",
       value: sl.tolerates || sl.vulnerable ? "" : null,
       vis: { kind: "two", a: { k: "Tolerates", items: items(sl.tolerates) }, b: { k: "Vulnerable to", items: items(sl.vulnerable) } },
-      wideIf: !!(sl.tolerates && sl.vulnerable),
       src: uniq([...srcOf(sl.tolerates), ...srcOf(sl.vulnerable)]),
     },
   ];
   // Unpublished datapoints are left out, never shown as gaps.
-  return all.filter((x) => x.value !== null).map((x) => (x.wideIf ? { ...x, wide: true } : x));
+  return all.filter((x) => x.value !== null);
 }
 
 /** Kilograms of olives per litre of oil, rounded to the half kilo: [at the low yield, at the high yield]. */

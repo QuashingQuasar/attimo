@@ -71,10 +71,10 @@ const cmpData = mode === "e" ? Object.fromEntries(VARIETIES.map((x) => [x.slug, 
 
 // Journey stations (layout G).
 const STATIONS_ALL = [
-  { key: "grove", label: "The grove", icon: "branch-2", line: `Where ${v.name} grows and how the tree behaves`, tiles: ["where", "area", "grove", "tree", "crops", "pollination", "pests"] },
-  { key: "harvest", label: "The harvest", icon: "sun-2", line: "When the fruit is picked, and what it is like", tiles: ["harvest", "fruit", "table"] },
-  { key: "mill", label: "The mill", icon: "caraf-2", line: "How much oil the fruit gives, and how many polyphenols it carries", tiles: ["yield", "poly"] },
-  { key: "table", label: "The table", icon: "bread-2", line: "How the oil tastes, and what to use it for", tiles: ["intensity", "tastes", "uses", "blend", "awards"] },
+  { key: "grove", label: "Grove", icon: "branch-2", line: `Where ${v.name} grows and how the tree behaves`, tiles: ["where", "area", "grove", "tree", "pollination", "pests"] },
+  { key: "harvest", label: "Harvest", icon: "sun-2", line: "When the fruit is picked, and what it is like", tiles: ["harvest", "fruit", "table", "crops"] },
+  { key: "mill", label: "Mill", icon: "caraf-2", line: "How much oil the fruit gives, and how many polyphenols it carries", tiles: ["yield", "poly"] },
+  { key: "table", label: "Table", icon: "bread-2", line: "How the oil tastes, and what to use it for", tiles: ["intensity", "tastes", "uses", "blend", "awards"] },
 ];
 const STATIONS = STATIONS_ALL.map((st) => ({ ...st, tiles: st.tiles.filter((k) => tiles.some((x) => x.key === k)) })).filter((st) => st.tiles.length);
 
@@ -159,7 +159,7 @@ const fill = (list: Tile[], cols: number) => {
           {GROUPS.map((g) => (
             <>
               <h2 class="p2-row-k">{g.label}</h2>
-              <div class="p2-grid">{byGroup(g.key).map((x, k, all) => <LabTile {...tileProps(x)} span={fill(all, 4)[k]} />)}</div>
+              <div class="p2-grid">{byGroup(g.key).map((x) => <LabTile {...tileProps(x)} />)}</div>
             </>
           ))}
         </div>
@@ -214,7 +214,7 @@ const fill = (list: Tile[], cols: number) => {
             <p class="p2-lead">{t.lead}</p>
             <p class="p2-sum">{summary.join(" ")}</p>
             <div class="p2-tablist" role="tablist">
-              {[...GROUPS.map((g) => ({ key: g.key, label: g.label })), { key: "story", label: "The story" }].map((g, k) => (
+              {[...GROUPS.map((g) => ({ key: g.key, label: g.label })), { key: "story", label: "Story" }].map((g, k) => (
                 <button role="tab" id={`tab-${g.key}`} aria-controls={`panel-${g.key}`} aria-selected={k === 0 ? "true" : "false"} data-tab={g.key}>{g.label}</button>
               ))}
               <span class="p2-tab-ink" aria-hidden="true"></span>
@@ -268,7 +268,7 @@ const fill = (list: Tile[], cols: number) => {
     {mode !== "f" && (
       <section class="p2-story hero-full">
         <div class="p2-wrap">
-          <h2 class="p2-row-k">The story</h2>
+          <h2 class="p2-row-k">Story</h2>
           <div class="p2-prose">
             {sections.map((sec) => (
               <article>
@@ -377,7 +377,7 @@ const fill = (list: Tile[], cols: number) => {
   /* Grids and group labels */
   .p2-row-k { margin: 96px 0 18px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1; text-transform: uppercase; }
   .p2-sheet .p2-row-k:first-child { margin-top: 0; }
-  .p2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(40px, 5.5vw, 88px); border-top: 1px solid rgb(var(--l-ink-rgb) / .22); }
+  .p2-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(48px, 6vw, 104px); border-top: 1px solid rgb(var(--l-ink-rgb) / .22); }
   .p2-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .p2-sheet { padding: 24px 40px 56px; }
 

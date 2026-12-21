@@ -20,20 +20,20 @@ export const AREA_WORD = { 1: "Among the most planted", 2: "Widely planted", 3: 
 
 /** Partners named in protected-origin rules, and one rule worth showing. */
 export const BLEND: Partial<Record<VarietySlug, { partners: string[]; rule: string; src: string[] }>> = {
-  coratina: { partners: ["Ogliarola Barese", "Ogliarola", "Rotondella"], rule: "Terra di Bari PDO, Castel del Monte: at least 80% Coratina", src: ["pdo-terra-di-bari", "pdo-dauno"] },
-  peranzana: { partners: ["Coratina", "Frantoio", "Leccino", "Ogliarola"], rule: "Dauno PDO, Alto Tavoliere: at least 80% Peranzana; the partners come from the Olio di Puglia PGI", src: ["pdo-dauno"] },
-  frantoio: { partners: ["Leccino", "Moraiolo", "Correggiolo", "Leccio del Corno", "Pendolino"], rule: "Chianti Classico PDO: Frantoio, Correggiolo, Moraiolo, Leccino and Leccio del Corno together at least 80%", src: ["pdo-chianti-classico"] },
-  leccino: { partners: ["Frantoio", "Moraiolo", "Correggiolo", "Pendolino"], rule: "Chianti Classico PDO: Frantoio, Correggiolo, Moraiolo, Leccino and Leccio del Corno together at least 80%", src: ["pdo-chianti-classico", "pdo-umbria"] },
-  moraiolo: { partners: ["Frantoio", "Leccino", "San Felice", "Rajo", "Dolce Agogia"], rule: "Umbria PDO, Colli Assisi-Spoleto: at least 60% Moraiolo, at most 30% Leccino and Frantoio", src: ["pdo-umbria"] },
-  nocellara: { partners: ["Biancolilla", "Cerasuola"], rule: "Valle del Belice PDO: at least 70% Nocellara del Belice", src: ["pdo-valle-del-belice"] },
-  picholine: { partners: ["Négrette", "Noirette"], rule: "Huile d'olive de Nîmes AOP: at least 70% Picholine", src: ["pdo-nimes"] },
-  koroneiki: { partners: ["Manaki", "Mastoeidis", "Tsounati", "Throumbolia"], rule: "Kalamata PDO: Koroneiki, with at most 5% Mastoeidis", src: ["pdo-kalamata", "pdo-trizinia"] },
-  manaki: { partners: ["Koroneiki"], rule: "Trizinia PDO: Manaki alone or with at most 50% Koroneiki", src: ["pdo-trizinia"] },
-  picual: { partners: ["Hojiblanca", "Arbequina", "Picudo", "Manzanillo de Jaén"], rule: "Oli de Mallorca PDO: Arbequina for green fruit, Picual for pungency", src: ["pdo-mallorca", "pdo-jaen"] },
-  hojiblanca: { partners: ["Arbequina", "Picual", "Picudo", "Lechín"], rule: "Estepa PDO: Hojiblanca and Arbequina, each 20–80%", src: ["pdo-estepa"] },
-  arbequina: { partners: ["Hojiblanca", "Picual", "Empeltre", "Royal"], rule: "Estepa PDO: Hojiblanca and Arbequina, each 20–80%", src: ["pdo-estepa", "pdo-mallorca"] },
-  galega: { partners: ["Cobrançosa", "Cordovil de Serpa", "Verdeal"], rule: "Norte Alentejano PDO: at least 65% Galega", src: ["pdo-norte-alentejano"] },
-  chetoui: { partners: ["Jerboui"], rule: "Téboursouk AOC: 85–94% Chétoui, 5–10% Jerboui", src: ["pdo-teboursouk"] },
+  coratina: { partners: ["Ogliarola Barese", "Ogliarola", "Rotondella"], rule: "Castel del Monte oil, from Puglia, must be at least 80% Coratina.", src: ["pdo-terra-di-bari", "pdo-dauno"] },
+  peranzana: { partners: ["Coratina", "Frantoio", "Leccino", "Ogliarola"], rule: "Alto Tavoliere oil, from northern Puglia, must be at least 80% Peranzana. Its partners are named in the rules for Olio di Puglia.", src: ["pdo-dauno"] },
+  frantoio: { partners: ["Leccino", "Moraiolo", "Correggiolo", "Leccio del Corno", "Pendolino"], rule: "Chianti Classico oil must be at least 80% Frantoio, Correggiolo, Moraiolo, Leccino and Leccio del Corno together.", src: ["pdo-chianti-classico"] },
+  leccino: { partners: ["Frantoio", "Moraiolo", "Correggiolo", "Pendolino"], rule: "Chianti Classico oil must be at least 80% Frantoio, Correggiolo, Moraiolo, Leccino and Leccio del Corno together.", src: ["pdo-chianti-classico", "pdo-umbria"] },
+  moraiolo: { partners: ["Frantoio", "Leccino", "San Felice", "Rajo", "Dolce Agogia"], rule: "Colli Assisi-Spoleto oil, from Umbria, must be at least 60% Moraiolo, with at most 30% Leccino and Frantoio.", src: ["pdo-umbria"] },
+  nocellara: { partners: ["Biancolilla", "Cerasuola"], rule: "Valle del Belice oil, from western Sicily, must be at least 70% Nocellara del Belice.", src: ["pdo-valle-del-belice"] },
+  picholine: { partners: ["Négrette", "Noirette"], rule: "Nîmes oil, from southern France, must be at least 70% Picholine.", src: ["pdo-nimes"] },
+  koroneiki: { partners: ["Manaki", "Mastoeidis", "Tsounati", "Throumbolia"], rule: "Kalamata oil is Koroneiki, with at most 5% Mastoeidis.", src: ["pdo-kalamata", "pdo-trizinia"] },
+  manaki: { partners: ["Koroneiki"], rule: "Trizinia oil, from Greece, is Manaki alone or with at most 50% Koroneiki.", src: ["pdo-trizinia"] },
+  picual: { partners: ["Hojiblanca", "Arbequina", "Picudo", "Manzanillo de Jaén"], rule: "Mallorca oil blends Arbequina for green fruit with Picual for pepper.", src: ["pdo-mallorca", "pdo-jaen"] },
+  hojiblanca: { partners: ["Arbequina", "Picual", "Picudo", "Lechín"], rule: "Estepa oil, from Andalusia, can blend Hojiblanca and Arbequina at 20–80% each.", src: ["pdo-estepa"] },
+  arbequina: { partners: ["Hojiblanca", "Picual", "Empeltre", "Royal"], rule: "Estepa oil, from Andalusia, can blend Hojiblanca and Arbequina at 20–80% each.", src: ["pdo-estepa", "pdo-mallorca"] },
+  galega: { partners: ["Cobrançosa", "Cordovil de Serpa", "Verdeal"], rule: "Norte Alentejano oil, from Portugal, must be at least 65% Galega.", src: ["pdo-norte-alentejano"] },
+  chetoui: { partners: ["Jerboui"], rule: "Téboursouk oil, from northern Tunisia, is 85–94% Chétoui and 5–10% Jerboui.", src: ["pdo-teboursouk"] },
 };
 
 /** Pollination group from DNA studies (Saumitou-Laprade 2017; Mariotti 2021): a flower
