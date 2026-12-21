@@ -27,13 +27,15 @@ import type { VarietyIndexOil } from "@/lib/varieties/indexOils";
 import { inline, numFor } from "@/lib/varieties/inline";
 
 type Mode = "d" | "e" | "f" | "g";
-interface Props { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale; mode: Mode }
-const { content: c, variety: v, oils, locale, mode } = Astro.props;
+interface Props { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale; mode: Mode; iconSet?: "a" | "b" }
+const { content: c, variety: v, oils, locale, mode, iconSet } = Astro.props;
+// Icon-style trial (round 8): /lab/atlas/profile-d-a and -b use generated sets.
+const nameIco = (key: string, fallback: string) => (iconSet ? `/icons/lab-${iconSet}/${key}.png` : `/icons/${fallback}.svg`);
 const t = c.varieties[v.slug];
 const num = numFor(c.lang);
 const cc = COUNTRY_COLOUR[v.country];
 const photo = PHOTOS[v.slug];
-const self = (slug: string) => `/lab/atlas/profile-${mode}/${slug}`;
+const self = (slug: string) => `/lab/atlas/profile-${mode}${iconSet ? `-${iconSet}` : ""}/${slug}`;
 const name = v.slug === "nocellara" ? "Nocellara del Belice" : v.name;
 const sl = SLOTS[v.slug];
 const ordered = ATLAS_ORDER.map((s) => VARIETIES.find((x) => x.slug === s)!);
@@ -91,7 +93,7 @@ const rel = VARIETIES.filter((x) => x.slug !== v.slug && x.intensity === v.inten
 const single = oils.filter((o) => !o.blend);
 const bottles = [...(single.length ? single : oils)].sort((a, b) => (b.total?.value ?? -1) - (a.total?.value ?? -1)).slice(0, 6);
 const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "~"}${num(o.total.value)}` : "–");
-const tileProps = (x: Tile) => ({ tile: x, ns: tileN[x.key] ?? [], hrefFor: self });
+const tileProps = (x: Tile) => ({ tile: x, ns: tileN[x.key] ?? [], hrefFor: self, iconSet });
 // A row that is not full lets its last tile take the rest, so no empty cell shows.
 const fill = (list: Tile[], cols: number) => {
   // A tile whose row the next tile cannot fit into takes the rest of that row.
@@ -142,9 +144,9 @@ const fill = (list: Tile[], cols: number) => {
                 </svg>
               </figure>
               <dl class="p2-names">
-                {sl.alsoCalled && <div><dt><span class="ico" style="--ico:url(/icons/book-2.svg);"></span>Also called</dt><dd>{sl.alsoCalled.v}</dd></div>}
-                {sl.nameOrigin && <div><dt><span class="ico" style="--ico:url(/icons/lyre-2.svg);"></span>Name origin</dt><dd>{sl.nameOrigin.v}</dd></div>}
-                {NAME_TRAP[v.slug] && <div><dt><span class="ico" style="--ico:url(/icons/column-2.svg);"></span>Not to be confused with</dt><dd>{NAME_TRAP[v.slug]!.v}</dd></div>}
+                {sl.alsoCalled && <div><dt><span class="ico" style={`--ico:url(${nameIco("alsocalled", "book-2")});`}></span>Also called</dt><dd>{sl.alsoCalled.v}</dd></div>}
+                {sl.nameOrigin && <div><dt><span class="ico" style={`--ico:url(${nameIco("nameorigin", "lyre-2")});`}></span>Name origin</dt><dd>{sl.nameOrigin.v}</dd></div>}
+                {NAME_TRAP[v.slug] && <div><dt><span class="ico" style={`--ico:url(${nameIco("nametrap", "column-2")});`}></span>Not to be confused with</dt><dd>{NAME_TRAP[v.slug]!.v}</dd></div>}
               </dl>
             </div>
           </div>
@@ -204,8 +206,8 @@ const fill = (list: Tile[], cols: number) => {
           <aside class="p2-spec">
             <LabCardA v={v} c={c} eager />
             <dl class="p2-names p2-names-f">
-              {sl.alsoCalled && <div><dt><span class="ico" style="--ico:url(/icons/book-2.svg);"></span>Also called</dt><dd>{sl.alsoCalled.v}</dd></div>}
-              {sl.nameOrigin && <div><dt><span class="ico" style="--ico:url(/icons/lyre-2.svg);"></span>Name origin</dt><dd>{sl.nameOrigin.v}</dd></div>}
+              {sl.alsoCalled && <div><dt><span class="ico" style={`--ico:url(${nameIco("alsocalled", "book-2")});`}></span>Also called</dt><dd>{sl.alsoCalled.v}</dd></div>}
+              {sl.nameOrigin && <div><dt><span class="ico" style={`--ico:url(${nameIco("nameorigin", "lyre-2")});`}></span>Name origin</dt><dd>{sl.nameOrigin.v}</dd></div>}
             </dl>
           </aside>
           <div class="p2-panel">
