@@ -60,6 +60,9 @@ const slotN = mode === "d" ? {
   tree: ns(sl.tree?.src), pests: [...new Set([...(sl.tolerates ?? []), ...(sl.vulnerable ?? [])].flatMap((x: Item) => ns(x.src)))],
   area: ns([...(sl.area?.src ?? []), ...(sl.grownIn?.src ?? [])]),
 } : null;
+// The yield tile's caption: the source's own wording when it says more than the figure.
+const YIELD_PLAIN = /^(About )?[\d–]+% of the fruit.s weight$/;
+const yieldSub = sl.yield && !YIELD_PLAIN.test(sl.yield.v) && sl.yield.v.split(/[;,]/)[0] !== sl.yield.v ? sl.yield.v : "Oil as a share of the fruit's weight";
 const facts = mode === "d" ? [] : t.facts.map((f) => ({ ...f, n: cite(f.source) }));
 const sections = t.sections.filter((s) => !/^ATTIMO\b/.test(s.h2));
 for (const u of sections.flatMap((s) => s.blocks.flatMap((b) => ("p" in b ? [b.p] : b.ul.map((x) => x.t)))).flatMap((x) => [...x.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]))) {
@@ -345,10 +348,11 @@ const intensityWord = c.intensity[v.intensity];
             <h2 class="pd-row-k">The oil</h2>
             <div class="pd-row">
               <article class="pd-tile">
-                <p class="pd-k"><span class="ico" style="--ico:url(/icons/flask.svg);"></span>Polyphenols{rangeN && <a href={`#src-${rangeN}`} class="sup">[{rangeN}]</a>}{slotN.extra.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/flask.svg);"></span>Polyphenols</p>
                 <p class={range ? "pd-v" : "pd-v pd-none"}>{range ? <>{num(range.low)}–{num(range.high)}{" "}<small>mg/kg</small></> : "Not published"}</p>
                 <div class="pa-band pd-vis"><span>{range && <b style={`left:${polyPct(range.low)}%;width:${polyPct(range.high) - polyPct(range.low)}%;`}></b>}</span><p><i>0</i><i>500</i><i>1,000</i></p></div>
-                {rt && <p class="pd-sub">{rt.line}{sl.extra && <> {sl.extra.v}</>}</p>}
+                {rt && <p class="pd-sub">{rt.line}{sl.extra && <>{" "}{sl.extra.v}</>}</p>}
+                {[...(rangeN ? [rangeN] : []), ...slotN.extra].length > 0 && <p class="pd-src">Sources {[...(rangeN ? [rangeN] : []), ...slotN.extra].map((n, k) => <>{k ? ", " : ""}<a href={`#src-${n}`}>{n}</a></>)}</p>}
               </article>
               <article class="pd-tile">
                 <p class="pd-k"><span class="ico" style="--ico:url(/icons/olive.svg);"></span>Intensity</p>
@@ -370,10 +374,11 @@ const intensityWord = c.intensity[v.intensity];
             <h2 class="pd-row-k">The fruit</h2>
             <div class="pd-row">
               <article class="pd-tile">
-                <p class="pd-k"><span class="ico" style="--ico:url(/icons/sun-2.svg);"></span>Harvest{slotN.ripening.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/sun-2.svg);"></span>Harvest</p>
                 <p class={months ? "pd-v" : "pd-v pd-none"}>{months ? (months[0] === months[1] ? MONTH_SHORT[months[0]] : `${MONTH_SHORT[months[0]]} to ${MONTH_SHORT[months[1]]}`) : "Not published"}</p>
                 <div class="pa-season pd-vis">{SEASON.map((m) => <span class={months && m >= months[0] && m <= months[1] ? "on" : ""}>{MONTH_SHORT[m]}</span>)}</div>
                 {sl.ripening && <p class="pd-sub">Ripening: {sl.ripening.v.charAt(0).toLowerCase() + sl.ripening.v.slice(1)}</p>}
+                {slotN.ripening.length > 0 && <p class="pd-src">Sources {slotN.ripening.map((n, k) => <>{k ? ", " : ""}<a href={`#src-${n}`}>{n}</a></>)}</p>}
               </article>
               <article class="pd-tile">
                 <p class="pd-k"><span class="ico" style="--ico:url(/icons/basket-2.svg);"></span>Fruit weight</p>
@@ -381,16 +386,18 @@ const intensityWord = c.intensity[v.intensity];
                 <div class="pa-band pd-vis"><span>{fc && <b style={`left:${((fc - 1) / 3) * 100}%;width:${100 / 3}%;`}></b>}</span><p><i>0</i><i>2</i><i>4</i><i>6 g</i></p></div>
               </article>
               <article class="pd-tile">
-                <p class="pd-k"><span class="ico" style="--ico:url(/icons/caraf-2.svg);"></span>Oil yield{slotN.yield.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/caraf-2.svg);"></span>Oil yield</p>
                 <p class={sl.yield ? "pd-v" : "pd-v pd-none"}>{sl.yield ? (sl.yield.pct ? (sl.yield.pct[0] === sl.yield.pct[1] ? `About ${sl.yield.pct[0]}%` : `${sl.yield.pct[0]}–${sl.yield.pct[1]}%`) : sl.yield.v.split(/[;,]/)[0]) : "Not published"}</p>
                 <div class="pa-band pd-vis"><span>{sl.yield?.pct && <b style={`left:${(sl.yield.pct[0] / 30) * 100}%;width:${Math.max(1.6, ((sl.yield.pct[1] - sl.yield.pct[0]) / 30) * 100)}%;`}></b>}</span><p><i>0</i><i>10</i><i>20</i><i>30%</i></p></div>
-                <p class="pd-sub">{sl.yield && !/^(About )?[\d–]+% of the fruit's weight$/.test(sl.yield.v) && sl.yield.v.split(/[;,]/)[0] !== sl.yield.v ? sl.yield.v : "Oil as a share of the fruit's weight"}</p>
+                <p class="pd-sub">{yieldSub}</p>
+                {slotN.yield.length > 0 && <p class="pd-src">Sources {slotN.yield.map((n, k) => <>{k ? ", " : ""}<a href={`#src-${n}`}>{n}</a></>)}</p>}
               </article>
               <article class="pd-tile">
-                <p class="pd-k"><span class="ico" style="--ico:url(/icons/mortar.svg);"></span>Table olive{slotN.table.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/mortar.svg);"></span>Table olive</p>
                 <p class={sl.table ? "pd-v" : "pd-v pd-none"}>{sl.table ? TABLE_LEVEL[sl.table.level] : "Not published"}</p>
                 <div class="pd-steps pd-vis">{[1, 2, 3].map((n) => <span class={sl.table && n === sl.table.level ? "on" : ""}>{TABLE_LEVEL[n as 1 | 2 | 3]}</span>)}</div>
                 {sl.table && sl.table.v !== "Grown for oil" && <p class="pd-sub">{sl.table.v}</p>}
+                {slotN.table.length > 0 && <p class="pd-src">Sources {slotN.table.map((n, k) => <>{k ? ", " : ""}<a href={`#src-${n}`}>{n}</a></>)}</p>}
               </article>
             </div>
 
@@ -398,22 +405,25 @@ const intensityWord = c.intensity[v.intensity];
             <h2 class="pd-row-k">The tree</h2>
             <div class="pd-row">
               <article class="pd-tile">
-                <p class="pd-k"><span class="ico" style="--ico:url(/icons/branch-2.svg);"></span>Vigour and crops{slotN.tree.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/branch-2.svg);"></span>Vigour and crops</p>
                 <p class={sl.tree?.vigour ? "pd-v" : "pd-v pd-none"}>{sl.tree?.vigour ? VIGOUR_WORD(sl.tree.vigour) : "Not published"}</p>
                 <div class="pd-steps pd-vis">{["Weak", "Medium", "Strong"].map((w, k) => <span class={sl.tree?.vigour && Math.abs(sl.tree.vigour - (k + 1)) < 1 ? "on" : ""}>{w}</span>)}</div>
                 {sl.tree && <p class="pd-sub">{sl.tree.v}</p>}
+                {slotN.tree.length > 0 && <p class="pd-src">Sources {slotN.tree.map((n, k) => <>{k ? ", " : ""}<a href={`#src-${n}`}>{n}</a></>)}</p>}
               </article>
               <article class="pd-tile pd-wide">
-                <p class="pd-k"><span class="ico" style="--ico:url(/icons/column-2.svg);"></span>Pests and climate{slotN.pests.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/column-2.svg);"></span>Pests and climate</p>
                 <div class="pd-two">
                   <div><p class="pd-sk">Tolerates</p>{sl.tolerates ? <ul class="pd-list pd-list-sm">{sl.tolerates.map((x) => <li>{x.t}</li>)}</ul> : <p class="pd-v pd-none">Not published</p>}</div>
                   <div><p class="pd-sk">Vulnerable to</p>{sl.vulnerable ? <ul class="pd-list pd-list-sm">{sl.vulnerable.map((x) => <li>{x.t}</li>)}</ul> : <p class="pd-v pd-none">Not published</p>}</div>
                 </div>
+                {slotN.pests.length > 0 && <p class="pd-src">Sources {slotN.pests.map((n, k) => <>{k ? ", " : ""}<a href={`#src-${n}`}>{n}</a></>)}</p>}
               </article>
               <article class="pd-tile">
-                <p class="pd-k"><span class="ico" style="--ico:url(/icons/amphora-2.svg);"></span>Where it grows{slotN.area.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
+                <p class="pd-k"><span class="ico" style="--ico:url(/icons/amphora-2.svg);"></span>Where it grows</p>
                 <p class={sl.area || sl.grownIn ? "pd-v pd-v-sm" : "pd-v pd-none"}>{sl.area?.v ?? sl.grownIn?.v ?? "Not published"}</p>
                 {sl.area && sl.grownIn && <p class="pd-sub">{sl.grownIn.v}</p>}
+                {slotN.area.length > 0 && <p class="pd-src">Sources {slotN.area.map((n, k) => <>{k ? ", " : ""}<a href={`#src-${n}`}>{n}</a></>)}</p>}
               </article>
             </div>
           </div>
@@ -651,6 +661,10 @@ const intensityWord = c.intensity[v.intensity];
   .pd-names dd.pd-none { font-size: 1.02rem; }
   .pd-vis { margin-top: 2px; }
   .pd-sub { margin-top: auto; padding-top: 4px; font-size: .86rem; line-height: 1.5; color: rgba(255,250,234,.55); }
+  .pd-src { font-size: .78rem; color: rgba(255,250,234,.4); }
+  .pd-src a { color: rgba(205,219,45,.8); text-decoration: none; }
+  .pd-tile > .pd-src { margin-top: auto; }
+  .pd-tile > .pd-sub + .pd-src { margin-top: -4px; }
   .pd-list { display: grid; gap: 4px; }
   .pd-list li { position: relative; }
   .pd-list-sm { gap: 6px; }
