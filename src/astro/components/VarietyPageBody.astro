@@ -14,7 +14,7 @@ import SpecimenCard from "@astro/components/SpecimenCard.astro";
 import type { Locale } from "@/lib/i18n/config";
 import { MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
 import { VARIETIES, SOURCES, hubHrefFor, varietyHrefFor, type Variety, type CountryKey } from "@/lib/varieties/data";
-import { PHOTOS, FRUIT, RIPENING, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/varieties/specimen";
+import { PHOTOS, FRUIT, RIPENING, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo, polyFigure } from "@/lib/varieties/specimen";
 import type { VarietyContent } from "@/lib/varieties/types";
 import type { VarietyIndexOil } from "@/lib/varieties/indexOils";
 import { inline, fill, numFor } from "@/lib/varieties/inline";
@@ -56,7 +56,6 @@ for (const u of proseLinks) { const k = Object.keys(SOURCES).find((s) => SOURCES
 // Polyphenols on one fixed scale (0 to 1,000 mg/kg), so every profile compares.
 const SCALE = 1000;
 const pct = (x: number) => Math.min(100, (x / SCALE) * 100);
-const polyBig = r ? (r.mean !== undefined ? num(r.mean) : `${num(r.low!)}–${num(r.high!)}`) : null;
 const fruit = FRUIT[v.slug];
 const rip = RIPENING[v.slug];
 
@@ -69,12 +68,19 @@ const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "E
 const neighbours = VARIETIES.filter((x) => x.slug !== v.slug).map((x) => ({ x, p: mapXY(x.lon, x.lat) }))
   .filter(({ p }) => p[0] > vx && p[0] < vx + vb.w && p[1] > vy && p[1] < vy + vb.h);
 
-// The tree's facts, each with an ATTIMO icon by subject.
+// Every fact gets an ATTIMO icon by subject.
 const ICON: [RegExp, string][] = [
-  [/ripen/i, "sun-2"], [/yield/i, "amphora-2"], [/tree|vigour/i, "branch-2"], [/pest|climate/i, "flask"],
-  [/called|name/i, "book-2"], [/grown|origin|area|share/i, "column-2"], [/table/i, "basket-2"],
+  [/ripen/i, "sun-2"], [/yield|^oil$|protected/i, "amphora-2"], [/tree|hedgerow/i, "branch-2"],
+  [/pest|climate|xylella/i, "mortar"], [/called|name/i, "book-2"], [/table/i, "basket-2"],
+  [/planted|grown|share|origin|home|elsewhere|worldwide/i, "column-2"], [/polyphenol/i, "flask"],
 ];
 const iconFor = (label: string) => ICON.find(([re]) => re.test(label))?.[1] ?? "olive";
+const poly = polyFigure(v);
+// The ripening fact becomes the caption of the ripening tile when the IOC class is known.
+const ripenFact = facts.find((f) => /ripen/i.test(f.label));
+const tileFacts = facts.filter((f) => !(rip && f === ripenFact));
+// Field notes: the prose sections, without the ATTIMO ones (ATTIMO oils show in the Index list).
+const notesSections = t.sections.filter((sec) => !/^ATTIMO\b/.test(sec.h2));
 
 // Relatives: the same intensity, other countries first.
 const rel = VARIETIES.filter((x) => x.slug !== v.slug && x.intensity === v.intensity)
@@ -94,7 +100,7 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
 
   <main>
     <!-- HERO -->
-    <section class="sp-hero">
+    <section class="sp-hero hero-full">
       <div class="sp-wrap">
         <nav class="sp-crumbs" aria-label="breadcrumb">
           <a href={hub}>{P.back}</a><span aria-hidden="true">/</span><span class="sp-cc"><i></i>{c.countries[v.country]}</span>
@@ -137,106 +143,96 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
       </div>
     </section>
 
-    <!-- VITALS -->
-    <section class="sp-vitals">
+    <!-- AT A GLANCE: every figure and fact as one set of tiles -->
+    <section class="sp-glance hero-full">
       <div class="sp-wrap">
         <h2 class="sp-h2">{fill(P.vitals.h2, { variety: v.name })}</h2>
-        <div class="sp-vgrid">
-          <div class="sp-v sp-v-poly">
-            <p class="sp-v-label">{P.vitals.poly}{rangeN && <a href={`#src-${rangeN}`} class="sp-sup">[{rangeN}]</a>}</p>
-            {r && rt ? (
+        <div class="sp-tiles">
+          <div class="sp-tile sp-tile-wide">
+            <p class="sp-tile-label"><span class="sp-ico" style="--ico:url(/icons/flask.svg);" aria-hidden="true"></span>{P.vitals.poly}{rangeN && <a href={`#src-${rangeN}`} class="sp-sup">[{rangeN}]</a>}</p>
+            {r && rt && poly ? (
               <>
-                <p class={`sp-v-big ${r.mean === undefined ? "is-range" : ""}`}>{polyBig}<span>mg/kg</span></p>
+                <p class="sp-big">{poly.approx ? "~" : ""}{num(poly.value)}<span>mg/kg</span></p>
                 <div class="sp-scale" aria-hidden="true">
                   {r.low !== undefined && r.high !== undefined && <span class="sp-scale-band" style={`left:${pct(r.low)}%; width:${pct(r.high) - pct(r.low)}%;`}></span>}
-                  {r.mean !== undefined && <span class="sp-scale-mark" style={`left:${pct(r.mean)}%;`}></span>}
+                  <span class="sp-scale-mark" style={`left:${pct(poly.value)}%;`}></span>
                 </div>
                 <p class="sp-scale-ticks"><span>0</span><span>500</span><span>1,000</span></p>
-                <p class="sp-v-line">{rt.line}</p>
+                <p class="sp-tile-cap">{poly.approx && <>{P.vitals.typical}: {num(r.low!)}–{num(r.high!)} mg/kg. </>}{rt.line}</p>
               </>
             ) : (
               <>
-                <p class="sp-v-big sp-v-none">–</p>
-                <p class="sp-v-line">{fill(P.vitals.polyNone, { variety: v.name })}</p>
+                <p class="sp-big sp-none">–</p>
+                <p class="sp-tile-cap">{fill(P.vitals.polyNone, { variety: v.name })}</p>
               </>
             )}
           </div>
 
-          <div class="sp-v">
-            <p class="sp-v-label">{P.vitals.intensity}</p>
-            <div class="sp-olives-big" aria-label={c.intensity[v.intensity]}>{[1, 2, 3].map((n) => <span class={n <= v.intensity ? "on" : ""}></span>)}</div>
-            <p class="sp-v-word">{c.intensity[v.intensity]}</p>
-            <p class="sp-v-line">{fill(P.vitals.intensityLine, { grade: c.intensity[v.intensity] })}</p>
+          <div class="sp-tile">
+            <p class="sp-tile-label"><span class="sp-ico" style="--ico:url(/icons/olive.svg);" aria-hidden="true"></span>{P.vitals.intensity}</p>
+            <div class="sp-olives" aria-hidden="true">{[1, 2, 3].map((n) => <span class={n <= v.intensity ? "on" : ""}></span>)}</div>
+            <p class="sp-tile-value sp-strong">{c.intensity[v.intensity]}</p>
+            <p class="sp-tile-cap">{fill(P.vitals.intensityLine, { grade: c.intensity[v.intensity] })}</p>
           </div>
 
-          <div class="sp-v">
-            <p class="sp-v-label">{P.vitals.fruit}</p>
-            {fruit ? (
-              <>
-                <div class="sp-fruit-big">{[1, 2, 3].map((n) => <span class={`f${n} ${n === fruit ? "on" : ""}`}><i></i><small>{A.card.fruitSteps[n - 1]}</small></span>)}</div>
-                <p class="sp-v-line">{fill(P.vitals.fruitLine, { size: A.card.fruitSteps[fruit - 1] })}</p>
-              </>
-            ) : (
-              <>
-                <p class="sp-v-big sp-v-none">–</p>
-                <p class="sp-v-line">{fill(P.vitals.fruitNone, { variety: v.name })}</p>
-              </>
-            )}
+          <div class="sp-tile">
+            <p class="sp-tile-label"><span class="sp-ico" style="--ico:url(/icons/lady-2.svg);" aria-hidden="true"></span>{P.vitals.notes}</p>
+            <div class="sp-chips">{t.notes.map((n) => <span>{n}</span>)}</div>
+            <p class="sp-tile-cap">{t.flavour}</p>
           </div>
 
-          <div class="sp-v">
-            <p class="sp-v-label">{P.vitals.harvest}</p>
-            {rip ? (
-              <div class="sp-harvest-big">{[1, 2, 3].map((n) => <span class={n >= rip[0] && n <= rip[1] ? "on" : ""}>{A.card.harvestSteps[n - 1]}</span>)}</div>
-            ) : (
-              <p class="sp-v-big sp-v-none">–</p>
-            )}
-            <p class="sp-v-line">{rip ? (facts.find((f) => /ripen/i.test(f.label))?.text ?? "") : P.vitals.harvestNone}</p>
+          <div class="sp-tile">
+            <p class="sp-tile-label"><span class="sp-ico" style="--ico:url(/icons/bread-2.svg);" aria-hidden="true"></span>{P.vitals.bestFor}</p>
+            <div class="sp-chips sp-chips-on">{v.uses.map((u) => <span>{c.uses[u]}</span>)}</div>
           </div>
+
+          {rip && (
+            <div class="sp-tile">
+              <p class="sp-tile-label"><span class="sp-ico" style="--ico:url(/icons/sun-2.svg);" aria-hidden="true"></span>{P.vitals.ripens}{ripenFact?.n && <a href={`#src-${ripenFact.n}`} class="sp-sup">[{ripenFact.n}]</a>}</p>
+              <div class="sp-seg">{[1, 2, 3].map((n) => <span class={n >= rip[0] && n <= rip[1] ? "on" : ""}>{A.card.harvestSteps[n - 1]}</span>)}</div>
+              <p class="sp-tile-value">{ripenFact?.text}</p>
+              <p class="sp-tile-cap">{P.vitals.ripenNote}</p>
+            </div>
+          )}
+
+          {fruit && (
+            <div class="sp-tile">
+              <p class="sp-tile-label"><span class="sp-ico" style="--ico:url(/icons/basket-2.svg);" aria-hidden="true"></span>{P.vitals.fruitSize}</p>
+              <p class="sp-tile-value sp-strong">{A.card.fruitSteps[fruit - 1]}</p>
+              <p class="sp-tile-cap">{P.vitals.fruitNote}</p>
+            </div>
+          )}
+
+          {tileFacts.map((f) => (
+            <div class="sp-tile">
+              <p class="sp-tile-label"><span class="sp-ico" style={`--ico:url(/icons/${iconFor(f.label)}.svg);`} aria-hidden="true"></span>{f.label}{f.n && <a href={`#src-${f.n}`} class="sp-sup">[{f.n}]</a>}</p>
+              <p class="sp-tile-value">{f.text}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
 
-    <!-- FLAVOUR -->
-    <section class="sp-flavour">
+    <!-- FIELD NOTES: the prose, one tile per claim -->
+    <section class="sp-field hero-full">
       <div class="sp-wrap">
-        <p class="sp-eyebrow">{fill(P.flavour, { variety: v.name })}</p>
-        <p class="sp-flavour-line">{t.flavour}</p>
-      </div>
-    </section>
-
-    <!-- STORY + TREE -->
-    <section class="sp-story">
-      <div class="sp-wrap sp-story-grid">
-        <article class="sp-prose">
-          <p class="sp-eyebrow">{fill(P.story, { variety: v.name })}</p>
-          {t.sections.map((s) => (
-            <section>
-              <h2>{s.h2}</h2>
-              {s.blocks.map((b) => ("p" in b
+        <p class="sp-eyebrow">{fill(P.story, { variety: v.name })}</p>
+        <div class="sp-notes">
+          {notesSections.map((sec) => (
+            <article class="sp-tile sp-note">
+              <h2>{sec.h2}</h2>
+              {sec.blocks.map((b) => ("p" in b
                 ? <p set:html={inline(b.p)} />
-                : <ul>{b.ul.map((it) => <li>{it.k && <strong>{it.k}</strong>}{it.k && " — "}<span set:html={inline(it.t)} /></li>)}</ul>))}
-            </section>
+                : <ul>{b.ul.map((it) => <li>{it.k && <strong>{it.k}</strong>}<span set:html={inline(it.t)} /></li>)}</ul>))}
+            </article>
           ))}
-        </article>
-        <aside class="sp-tree">
-          <p class="sp-eyebrow">{P.tree}</p>
-          <dl>
-            {facts.map((f) => (
-              <div>
-                <span class="sp-ico" style={`--ico:url(/icons/${iconFor(f.label)}.svg);`} aria-hidden="true"></span>
-                <dt>{f.label}</dt>
-                <dd>{f.text}{f.n && <a href={`#src-${f.n}`} class="sp-sup">[{f.n}]</a>}</dd>
-              </div>
-            ))}
-          </dl>
-        </aside>
+        </div>
       </div>
     </section>
 
     <!-- RELATIVES -->
     {rel.length > 0 && (
-      <section class="sp-rel">
+      <section class="sp-rel hero-full">
         <div class="sp-wrap">
           <h2 class="sp-h2">{P.relatives.h2}</h2>
           <p class="sp-sub">{fill(P.relatives.lead, { grade: c.intensity[v.intensity].toLowerCase() })}</p>
@@ -248,11 +244,11 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
     )}
 
     <!-- BOTTLES -->
-    {(bottles.length > 0 || v.attimo) && (
-      <section class="sp-bottles">
+    {bottles.length > 0 && (
+      <section class="sp-bottles hero-full">
         <div class="sp-wrap">
           <h2 class="sp-h2">{fill(P.bottles.h2, { variety: v.name })}</h2>
-          {bottles.length > 0 && <p class="sp-sub" set:html={inline(fill(single.length ? P.bottles.lead : P.bottles.blendLead, { variety: v.name }))} />}
+          {<p class="sp-sub" set:html={inline(fill(single.length ? P.bottles.lead : P.bottles.blendLead, { variety: v.name }))} />}
           {bottles.length > 0 && (
             <ul class="sp-oils">
               {bottles.map((o) => (
@@ -266,13 +262,12 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
               ))}
             </ul>
           )}
-          {v.attimo && <p class="sp-attimo" set:html={inline(fill(v.attimo.current ? P.bottles.attimo : P.bottles.attimoPast, { variety: v.name === "Nocellara del Belice" ? "Nocellara" : v.name, href: v.attimo.href }))} />}
         </div>
       </section>
     )}
 
     <!-- SOURCES -->
-    <section id="sources" class="sp-sources">
+    <section id="sources" class="sp-sources hero-full">
       <div class="sp-wrap">
         <h2>{c.page.sources.h2}</h2>
         <ol>
@@ -293,8 +288,10 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
 </div>
 
 <style>
+  /* hero-full only opts out of the site's section zoom here; keep the natural height. */
+  section.hero-full { height: auto; }
   .sp { --stage: #0E1C15; --cream: #FFFAEA; --on: #CDDB2D; background: var(--stage); color: var(--cream); }
-  .sp-wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .sp-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
   .sp-sup { margin-left: 3px; font-size: .7em; vertical-align: super; color: var(--on); text-decoration: none; }
   .sp-h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 3rem); line-height: .96; letter-spacing: -.01em; text-transform: uppercase; }
   .sp-sub { margin-top: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 1rem; line-height: 1.55; color: rgba(255,250,234,.65); max-width: 62ch; }
@@ -311,7 +308,6 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
   .sp-hero-grid { display: grid; gap: 40px; align-items: center; }
   @media (min-width: 1024px) { .sp-hero-grid { grid-template-columns: minmax(340px, 420px) 1fr; gap: 64px; } }
   .sp-card-col { max-width: 420px; width: 100%; margin: 0 auto; }
-  .sp-card-col :global(.sc) { transform: rotate(-1.5deg); }
   .sp-no { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.2rem; letter-spacing: .06em; color: var(--cc); }
   .sp-no span { color: rgba(255,250,234,.45); }
   .sp-hero-text h1 { margin-top: 6px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3.2rem, 9vw, 7.5rem); line-height: .86; letter-spacing: -.025em; text-transform: uppercase; overflow-wrap: anywhere; }
@@ -338,58 +334,46 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
   .sp-pg:hover .sp-pg-arrow { transform: translateX(-3px); }
   .sp-pg-next:hover .sp-pg-arrow { transform: translateX(3px); }
 
-  /* Vitals */
-  .sp-vitals { padding: 56px 0 72px; }
-  .sp-vgrid { margin-top: 28px; display: grid; gap: 1px; background: rgba(255,250,234,.12); border: 1px solid rgba(255,250,234,.12); border-radius: 22px; overflow: hidden; }
-  @media (min-width: 768px) { .sp-vgrid { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
-  .sp-v { background: var(--stage); padding: 26px 24px 28px; display: flex; flex-direction: column; }
-  .sp-v-label { font-family: 'Space Grotesk', sans-serif; font-size: .85rem; color: rgba(255,250,234,.6); margin-bottom: 14px; }
-  .sp-v-big { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3rem, 5vw, 4.4rem); line-height: .9; color: var(--on); letter-spacing: -.01em; }
-  .sp-v-big.is-range { font-size: clamp(2.4rem, 3.8vw, 3.4rem); }
-  .sp-v-big span { margin-left: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: .95rem; letter-spacing: 0; color: rgba(255,250,234,.6); }
-  .sp-v-none { color: rgba(255,250,234,.3); }
-  .sp-v-word { margin-top: 12px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.6rem; text-transform: uppercase; }
-  .sp-v-line { margin-top: auto; padding-top: 16px; font-family: 'Space Grotesk', sans-serif; font-size: .84rem; line-height: 1.5; color: rgba(255,250,234,.6); }
+  /* At a glance: one tile skin for every figure and fact */
+  .sp-glance { padding: 56px 0 64px; }
+  .sp-tiles { margin-top: 28px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); grid-auto-flow: dense; }
+  .sp-tile { display: flex; flex-direction: column; padding: 22px 22px 24px; border-radius: 20px; background: #12241A; border: 1px solid rgba(255,250,234,.1); }
+  @media (min-width: 640px) { .sp-tile-wide { grid-column: span 2; } }
+  .sp-tile-label { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-size: .86rem; color: rgba(255,250,234,.62); }
+  .sp-ico { flex: none; width: 26px; height: 26px; background: var(--on); -webkit-mask: var(--ico) center/contain no-repeat; mask: var(--ico) center/contain no-repeat; }
+  .sp-tile-value { margin-top: 16px; font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; line-height: 1.45; color: var(--cream); }
+  .sp-strong { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.9rem; line-height: 1; text-transform: uppercase; }
+  .sp-tile-cap { margin-top: auto; padding-top: 16px; font-family: 'Space Grotesk', sans-serif; font-size: .84rem; line-height: 1.5; color: rgba(255,250,234,.55); }
+  .sp-big { margin-top: 14px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3.2rem, 5vw, 4.6rem); line-height: .9; color: var(--on); letter-spacing: -.01em; }
+  .sp-big span { margin-left: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 1rem; letter-spacing: 0; color: rgba(255,250,234,.6); }
+  .sp-none { color: rgba(255,250,234,.3); }
   .sp-scale { position: relative; margin-top: 22px; height: 10px; border-radius: 999px; background: rgba(255,250,234,.1); }
   .sp-scale-band { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: color-mix(in srgb, var(--on) 55%, transparent); }
   .sp-scale-mark { position: absolute; top: -5px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--on); }
-  .sp-scale-ticks { margin-top: 8px; display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-size: .7rem; color: rgba(255,250,234,.4); }
-  .sp-olives-big { display: flex; gap: 8px; }
-  .sp-olives-big span, .sp-fruit-big i { display: block; background: rgba(255,250,234,.16); -webkit-mask: url(/icons/olive.svg) center/contain no-repeat; mask: url(/icons/olive.svg) center/contain no-repeat; }
-  .sp-olives-big span { width: 30px; height: 48px; }
-  .sp-olives-big span.on, .sp-fruit-big .on i { background: var(--on); }
-  .sp-fruit-big { display: flex; align-items: flex-end; gap: 18px; }
-  .sp-fruit-big > span { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .sp-fruit-big small { font-family: 'Space Grotesk', sans-serif; font-size: .72rem; color: rgba(255,250,234,.45); }
-  .sp-fruit-big .on small { color: var(--on); font-weight: 600; }
-  .sp-fruit-big .f1 i { width: 16px; height: 26px; }
-  .sp-fruit-big .f2 i { width: 23px; height: 37px; }
-  .sp-fruit-big .f3 i { width: 30px; height: 48px; }
-  .sp-harvest-big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-  .sp-harvest-big span { padding: 14px 0; text-align: center; border-radius: 8px; background: rgba(255,250,234,.07); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: .88rem; color: rgba(255,250,234,.45); }
-  .sp-harvest-big span.on { background: var(--on); color: #10221B; }
+  .sp-scale-ticks { margin-top: 8px; display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-size: .72rem; color: rgba(255,250,234,.4); }
+  .sp-olives { margin-top: 16px; display: flex; gap: 8px; }
+  .sp-olives span { width: 26px; height: 42px; background: rgba(255,250,234,.16); -webkit-mask: url(/icons/olive.svg) center/contain no-repeat; mask: url(/icons/olive.svg) center/contain no-repeat; }
+  .sp-olives span.on { background: var(--on); }
+  .sp-olives + .sp-tile-value { margin-top: 12px; }
+  .sp-chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sp-chips span { padding: 7px 14px; border-radius: 999px; background: rgba(255,250,234,.08); font-family: 'Space Grotesk', sans-serif; font-size: .98rem; color: var(--cream); }
+  .sp-chips-on span { background: var(--on); color: #10221B; font-weight: 600; }
+  .sp-seg { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .sp-seg span { padding: 11px 0; text-align: center; border-radius: 8px; background: rgba(255,250,234,.07); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: .88rem; color: rgba(255,250,234,.45); }
+  .sp-seg span.on { background: var(--on); color: #10221B; }
+  .sp-seg + .sp-tile-value { font-size: .98rem; margin-top: 14px; }
 
-  /* Flavour */
-  .sp-flavour { padding: 72px 0; background: color-mix(in srgb, var(--cc) 9%, #0E1C15); border-top: 1px solid rgba(255,250,234,.08); border-bottom: 1px solid rgba(255,250,234,.08); }
-  .sp-flavour-line { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.015em; text-transform: uppercase; max-width: 22ch; }
-
-  /* Story + tree */
-  .sp-story { padding: 80px 0; }
-  .sp-story-grid { display: grid; gap: 56px; }
-  @media (min-width: 1024px) { .sp-story-grid { grid-template-columns: 1fr 380px; gap: 72px; } }
-  .sp-prose section + section { margin-top: 44px; }
-  .sp-prose h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.02; text-transform: uppercase; margin-bottom: 14px; }
-  .sp-prose p, .sp-prose li { font-family: 'Space Grotesk', sans-serif; font-size: 1.06rem; line-height: 1.7; color: rgba(255,250,234,.82); }
-  .sp-prose p + p { margin-top: 14px; }
-  .sp-prose ul { margin-top: 12px; display: grid; gap: 10px; }
-  .sp-prose strong { color: var(--cream); }
-  .sp-prose :global(a) { color: var(--on); text-decoration: underline; text-underline-offset: 3px; }
-  .sp-tree { align-self: start; position: sticky; top: 110px; border: 1px solid rgba(255,250,234,.12); border-radius: 20px; padding: 24px; background: #12241A; }
-  .sp-tree dl { display: grid; gap: 16px; }
-  .sp-tree dl > div { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; }
-  .sp-ico { grid-row: span 2; width: 30px; height: 30px; background: var(--on); -webkit-mask: var(--ico) center/contain no-repeat; mask: var(--ico) center/contain no-repeat; }
-  .sp-tree dt { font-family: 'Space Grotesk', sans-serif; font-size: .78rem; color: rgba(255,250,234,.55); }
-  .sp-tree dd { margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: .92rem; line-height: 1.45; color: var(--cream); }
+  /* Field notes: the prose in the same tiles */
+  .sp-field { padding: 8px 0 72px; }
+  .sp-notes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .sp-note { padding: 26px 26px 28px; }
+  .sp-note h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.02; text-transform: uppercase; margin-bottom: 14px; }
+  .sp-note p, .sp-note li { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; line-height: 1.62; color: rgba(255,250,234,.8); }
+  .sp-note p + p { margin-top: 12px; }
+  .sp-note ul { margin-top: 4px; display: grid; gap: 12px; }
+  .sp-note li { display: grid; gap: 2px; }
+  .sp-note li strong { color: var(--on); font-weight: 600; }
+  .sp-note :global(a) { color: var(--on); text-decoration: underline; text-underline-offset: 3px; }
 
   /* Relatives */
   .sp-rel { padding: 72px 0; border-top: 1px solid rgba(255,250,234,.08); }
@@ -408,8 +392,6 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
   .sp-oil-name small, .sp-oil-val small { display: block; font-family: 'Space Grotesk', sans-serif; font-size: .78rem; color: rgba(255,250,234,.55); }
   .sp-oil-val { text-align: right; }
   .sp-oil-val b { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.6rem; color: var(--on); }
-  .sp-attimo { margin-top: 18px; font-family: 'Space Grotesk', sans-serif; font-size: .95rem; color: rgba(255,250,234,.75); }
-  .sp-attimo :global(a) { color: var(--on); text-decoration: underline; text-underline-offset: 3px; }
 
   /* Sources */
   .sp-sources { padding: 56px 0 80px; border-top: 1px solid rgba(255,250,234,.08); }
@@ -423,7 +405,6 @@ const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "
   @media (max-width: 767px) {
     .sp-pg { font-size: .95rem; }
     .sp-pg-tok { width: 36px; height: 36px; }
-    .sp-tree { position: static; }
     .sp-oils a { grid-template-columns: 48px 1fr; }
     .sp-oil-val { grid-column: 2; text-align: left; }
   }

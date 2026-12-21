@@ -12,6 +12,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Coratina is an olive variety from the Murgia plateau in Puglia, southern Italy. Its oil is among the most bitter and peppery of any variety because it carries more polyphenols than most: in Italy's national database of single-variety oils, Coratina has the highest average of the Italian varieties in this atlas.",
     region: "Murgia plateau, Puglia",
     flavour: "Bitter and peppery, with green tomato, artichoke and fresh-cut grass",
+    notes: ["Green tomato", "Artichoke", "Fresh-cut grass"],
     facts: [
       { label: "Planted area", text: "About 70,000 ha in Puglia, most of it in the province of Bari", source: "ioc-coratina" },
       { label: "Ripening", text: "Late, spread over several weeks", source: "ioc-coratina" },
@@ -55,6 +56,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Peranzana is an olive variety from the Tavoliere plain around San Severo and Foggia, in the north of Puglia. It presses a light, fruity oil with notes of white fruit and toasted almond.",
     region: "Tavoliere plain, northern Puglia",
     flavour: "Light and fruity: white fruit, crisp lettuce and toasted almond, with a soft, peppery finish",
+    notes: ["White fruit", "Crisp lettuce", "Toasted almond"],
     facts: [
       { label: "Planted area", text: "5,000–6,000 ha in Puglia, mostly in the north-west of the province of Foggia", source: "ioc-peranzana" },
       { label: "Also called", text: "Provenzale, Provenzana, Francese, Tondina", source: "muzzalupo2012" },
@@ -96,6 +98,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Frantoio is the main oil olive of Tuscany. Growers have since planted it across the olive-growing world. Its oil is herbaceous and balanced, with fresh-cut grass, green apple and a light peppery finish.",
     region: "Tuscany",
     flavour: "Herbaceous and balanced, with fresh-cut grass, green apple and a light peppery finish",
+    notes: ["Fresh-cut grass", "Green apple", "Light pepper"],
     facts: [
       { label: "Grown in", text: "Tuscany, Umbria, Liguria and Puglia, under local names such as Correggiolo; also olive regions worldwide", source: "ioc-frantoio" },
       { label: "Ripening", text: "Medium to late, spread over several weeks", source: "ioc-frantoio" },
@@ -132,6 +135,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Leccino is an olive variety from Tuscany that gives a mild, smooth oil with fresh almond and a light fruitiness. Growers plant it far beyond Tuscany because the tree crops heavily every year. It also resists Xylella, the bacterium behind the olive die-off in southern Puglia.",
     region: "Tuscany",
     flavour: "Mild and smooth, with fresh almond, light fruit and a subtle sweetness",
+    notes: ["Fresh almond", "Light fruit", "Subtle sweetness"],
     facts: [
       { label: "Grown in", text: "Tuscany and much of central Italy; planted more recently in Umbria, Puglia and newer olive countries", source: "ioc-leccino" },
       { label: "Ripening", text: "Early", source: "ioc-leccino" },
@@ -167,6 +171,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Moraiolo is an olive variety from the hills of Tuscany and Umbria. Its oil is strongly peppery and bitter, with fresh artichoke and green leaf.",
     region: "Umbria and the hills of Tuscany",
     flavour: "Peppery and bitter, with fresh artichoke, green leaf and a long bitter finish",
+    notes: ["Fresh artichoke", "Green leaf", "Long bitterness"],
     facts: [
       { label: "Origin", text: "Tuscany", source: "muzzalupo2012" },
       { label: "Tree", text: "Medium vigour, grown for oil", source: "muzzalupo2012" },
@@ -199,6 +204,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Nocellara del Belice is an olive variety from the Belice valley in western Sicily. Its oil is fruity and round, with green almond, fresh herbs and ripe tomato.",
     region: "Belice valley, western Sicily",
     flavour: "Fruity and round, with green almond, fresh herbs and ripe tomato",
+    notes: ["Green almond", "Fresh herbs", "Ripe tomato"],
     facts: [
       { label: "Grown in", text: "Mainly the Belice valley in western Sicily", source: "ioc-nocellara" },
       { label: "Ripening", text: "Late", source: "ioc-nocellara" },
@@ -239,6 +245,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Picholine is an olive variety from the Gard, around Nîmes in Languedoc. It is the main variety of the Nîmes protected oil. Its oil is bright and grassy, with green apple, artichoke and a clean peppery finish.",
     region: "Gard, Languedoc and Provence",
     flavour: "Bright and grassy, with green apple, artichoke and a clean peppery finish",
+    notes: ["Grass", "Green apple", "Artichoke"],
     facts: [
       { label: "Home", text: "The Gard, around Nîmes, where it was first called Collias", source: "culture2020" },
       { label: "Name", text: "Possibly from the Picholini brothers, who developed a curing method near Collias in the 18th century", source: "culture2020" },
@@ -274,6 +281,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Koroneiki is the main olive variety of Greece, grown across the Peloponnese and Crete on half or more of the country's olive land. Its small fruit gives an intense oil: fruity, bitter and peppery, with green herbs.",
     region: "Messinia (Peloponnese) and Crete",
     flavour: "Intensely fruity, bitter and peppery, with green herbs and sometimes a hint of tropical fruit",
+    notes: ["Green herbs", "Tropical fruit", "Pepper"],
     facts: [
       { label: "Planted area", text: "50–60% of Greece's olive-growing land, mostly in Crete and the Peloponnese", source: "ioc-koroneiki" },
       { label: "Share of Greek oil", text: "About 70% of Greek olive oil, by an estimate in the largest study of Greek oils", source: "diamantakos2021" },
@@ -309,6 +317,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Manaki is an olive variety from the Peloponnese in Greece, grown mainly in Corinthia, Argolis and Arcadia. Its oil is delicate and floral, with chamomile, fresh herbs and almond.",
     region: "Corinthia, Argolis and Arcadia, Peloponnese",
     flavour: "Delicate and floral, with chamomile, fresh herbs, almond and soft fruit",
+    notes: ["Chamomile", "Fresh herbs", "Almond"],
     facts: [
       { label: "Grown in", text: "The Peloponnese, mainly Corinthia, Argolis and Arcadia", source: "revelou2021" },
       { label: "Polyphenols", text: "The lowest average of 13 Greek varieties in a study of nearly 5,000 Greek oils", source: "diamantakos2021" },
@@ -340,6 +349,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Kalamon is the variety behind the dark, almond-shaped Kalamata olive from the Peloponnese in Greece. Grown mostly for the table, it also presses an oil richer in oleocanthal than any other Greek variety.",
     region: "Messinia and Laconia, Peloponnese",
     flavour: "Rich and fruity, with ripe fruit, tomato and a strong peppery finish",
+    notes: ["Ripe fruit", "Tomato", "Strong pepper"],
     facts: [
       { label: "Grown in", text: "Messinia, Laconia, Arcadia, Ilia, Aetolia-Acarnania and Fthiotida", source: "ioc-kalamon" },
       { label: "Table olive", text: "About 24% of Greece's table-olive land, grown mainly for Greek-style black olives", source: "ioc-kalamon" },
@@ -374,6 +384,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Picual is the main olive variety of Spain, grown on more than 850,000 hectares in Andalusia and almost every grove in Jaén. Picked early, it gives an intense oil with green fig, tomato leaf and a bitter finish.",
     region: "Jaén, Andalusia",
     flavour: "Intense and slightly woody, with green fig, tomato leaf and a bitter, lightly peppery finish",
+    notes: ["Green fig", "Tomato leaf", "Wood"],
     facts: [
       { label: "Planted area", text: "More than 850,000 ha in Andalusia: 97% of the olive land in Jaén, about 40% in Córdoba and Granada", source: "ioc-picual" },
       { label: "Worldwide", text: "The most planted olive variety in the world, about a fifth of all olive groves", source: "olivaterm" },
@@ -411,6 +422,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Arbequina is an olive variety from Arbeca in Catalonia. Its oil is mild and buttery, with green banana, apple and fresh almond. It has almost no bitterness.",
     region: "Arbeca, Catalonia",
     flavour: "Mild and buttery, with green banana, apple and fresh almond",
+    notes: ["Green banana", "Apple", "Fresh almond"],
     facts: [
       { label: "Planted area", text: "The main variety of Catalonia; base of the Les Garrigues and Siurana protected oils", source: "ioc-arbequina" },
       { label: "Tree", text: "Low vigour, early to bear, high and regular crops", source: "ioc-arbequina" },
@@ -445,6 +457,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Hojiblanca is an olive variety from the provinces of Córdoba and Málaga in Andalusia. By planted area, it is the third variety of Spain. Its oil is balanced, with fresh herbs, green almond and a slightly sweet finish.",
     region: "Córdoba and Málaga, Andalusia",
     flavour: "Balanced, with fresh herbs, green almond and a slightly sweet finish",
+    notes: ["Fresh herbs", "Green almond", "Sweetness"],
     facts: [
       { label: "Planted area", text: "More than 265,000 ha: Córdoba 43%, Málaga 30%, Seville 17%, Granada 10%", source: "ioc-hojiblanca" },
       { label: "Name", text: "Hoja blanca, white leaf, after the pale underside of its leaves", source: "olivaterm" },
@@ -479,6 +492,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Chétoui is an olive variety from Manouba in northern Tunisia and the country's second oil variety after Chemlali. Its oil is bitter, peppery and herbaceous, with green herbs and wild rocket.",
     region: "Northern Tunisia",
     flavour: "Bitter, peppery and herbaceous, with fresh green herbs and wild rocket",
+    notes: ["Green herbs", "Wild rocket", "Pepper"],
     facts: [
       { label: "Origin", text: "Manouba, north of Tunis", source: "ioc-chetoui" },
       { label: "Planted area", text: "About 12% of Tunisia's olive land and 30% of its olive trees; Tunisia's second oil variety", source: "ioc-chetoui" },
@@ -513,6 +527,7 @@ export const varieties: VarietyContent["varieties"] = {
     lead: "Galega is the traditional olive variety of Portugal, with about 60% of the country's olive trees. Five of Portugal's six protected oils list it among their varieties. Its oil is mild and sweet, with ripe apple and fresh almond.",
     region: "Centre and south",
     flavour: "Mild and fruity, with ripe apple, fresh almond and a gentle sweetness",
+    notes: ["Ripe apple", "Fresh almond", "Sweetness"],
     facts: [
       { label: "Share", text: "About 60% of Portugal's olive trees; linked to 5 of the country's 6 protected oils", source: "sales2020" },
       { label: "Ripening", text: "Early, among the earliest Portuguese varieties", source: "sales2020" },

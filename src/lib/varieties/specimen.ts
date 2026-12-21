@@ -6,7 +6,7 @@
 // or tree; `kind: "region"` stands in with an olive landscape of its home
 // region until a photo of the fruit can be licensed. Every photo here is
 // openly licensed (CC BY / CC BY-SA): the credit line is required.
-import type { CountryKey, VarietySlug } from "./data";
+import type { CountryKey, Variety, VarietySlug } from "./data";
 
 import coratina from "@/assets/varieties/coratina.webp?url";
 import frantoio from "@/assets/varieties/frantoio.webp?url";
@@ -41,6 +41,10 @@ export interface SpecimenPhoto {
 }
 
 const BYSA = { licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/" };
+const BYSA3 = { licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/" };
+const BYSA2 = { licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/" };
+const BY4 = { licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/" };
+const CC0 = { licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/" };
 const BY2 = { licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/" };
 const COMMONS = (f: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}`;
 
@@ -56,11 +60,11 @@ export const PHOTOS: Record<VarietySlug, SpecimenPhoto> = {
   arbequina: { src: arbequina, kind: "fruit", token: { at: "48% 42%", zoom: 1.6 }, focal: "50% 45%", author: "Veinticuatro de Jahén", ...BYSA, page: COMMONS("Arbequina 24J 04.jpg") },
   hojiblanca: { src: hojiblanca, kind: "fruit", token: { at: "50% 55%", zoom: 1.4 }, focal: "50% 50%", author: "Veinticuatro de Jahén", ...BYSA, page: COMMONS("Hojiblanca 24J 04 (cropped).jpg") },
   // Region photos: filled in from the region search (see PHOTO_REGION below).
-  peranzana: { src: peranzana, kind: "region", focal: "50% 50%", author: "", ...BYSA, page: "" },
-  moraiolo: { src: moraiolo, kind: "region", focal: "50% 50%", author: "", ...BYSA, page: "" },
-  manaki: { src: manaki, kind: "region", focal: "50% 50%", author: "", ...BYSA, page: "" },
-  chetoui: { src: chetoui, kind: "region", focal: "50% 50%", author: "", ...BYSA, page: "" },
-  galega: { src: galega, kind: "region", focal: "50% 50%", author: "", ...BYSA, page: "" },
+  peranzana: { src: peranzana, kind: "region", focal: "50% 60%", token: { at: "70% 40%", zoom: 1.6 }, author: "Patrick Nouhailler", ...BYSA3, page: COMMONS("Olive Groves in Puglia Countryside - panoramio (2).jpg"), place: "the Gargano near Vieste, province of Foggia" },
+  moraiolo: { src: moraiolo, kind: "region", focal: "50% 60%", token: { at: "45% 50%", zoom: 1.5 }, author: "Adrian Michael", ...BYSA3, page: COMMONS("Olivenbäume Umbrien.jpg"), place: "Umbria" },
+  manaki: { src: manaki, kind: "region", focal: "50% 85%", token: { at: "40% 85%", zoom: 2.2 }, author: "Julien Seguinot", ...BYSA2, page: COMMONS("Olive trees and afternoon shadow (50841798801).jpg"), place: "Epidavros, Argolis" },
+  chetoui: { src: chetoui, kind: "region", focal: "50% 55%", token: { at: "45% 50%", zoom: 1.5 }, author: "Smailtn", ...BY4, page: COMMONS("Les vieux oliviers de Kesra.jpg"), place: "Kesra, north-west Tunisia" },
+  galega: { src: galega, kind: "region", focal: "50% 60%", token: { at: "55% 55%", zoom: 1.6 }, author: "Johan Schepers", ...CC0, page: COMMONS("Group of olive trees Portugal (53355016400).jpg"), place: "Vila Nova da Baronia, Alentejo" },
 };
 
 /**
@@ -127,3 +131,14 @@ export const PINS: Record<VarietySlug, { x: number; y: number; side: "l" | "r" |
   kalamon: { x: 900, y: 362, side: "r" },
   koroneiki: { x: 808, y: 400, side: "l" },
 };
+
+/** One polyphenol figure per variety, so every card shows the same kind of
+ *  number: the published average, or (where a study gives only a range) the
+ *  middle of that range, marked approximate. Null where no study gives one. */
+export function polyFigure(v: Variety): { value: number; approx: boolean } | null {
+  const r = v.polyphenols;
+  if (!r) return null;
+  if (r.mean !== undefined) return { value: r.mean, approx: false };
+  if (r.low !== undefined && r.high !== undefined) return { value: Math.round((r.low + r.high) / 2), approx: true };
+  return null;
+}

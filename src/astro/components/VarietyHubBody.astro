@@ -12,7 +12,7 @@ import SpecimenCard from "@astro/components/SpecimenCard.astro";
 import type { Locale } from "@/lib/i18n/config";
 import { MAP_W, MAP_H, MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
 import { VARIETIES, SOURCES, LIKE_FOR_LIKE, varietyHrefFor, type CountryKey } from "@/lib/varieties/data";
-import { PHOTOS, PINS, COUNTRY_COLOUR, ATLAS_ORDER, FRUIT } from "@/lib/varieties/specimen";
+import { PHOTOS, PINS, COUNTRY_COLOUR, ATLAS_ORDER, polyFigure } from "@/lib/varieties/specimen";
 import type { VarietyContent } from "@/lib/varieties/types";
 import { inline, fill, numFor } from "@/lib/varieties/inline";
 
@@ -52,7 +52,7 @@ const tokStyle = (slug: (typeof list)[number]["slug"]) => {
 const cmpMax = Math.max(...LIKE_FOR_LIKE.rows.map((r) => r.total));
 const cmp = LIKE_FOR_LIKE.rows.map((r) => ({ ...r, v: VARIETIES.find((x) => x.slug === r.slug)!, pct: (r.total / cmpMax) * 100 }));
 const grades = ([1, 2, 3] as const).map((g) => ({ g, list: list.filter((v) => v.intensity === g) }));
-const polyKey = (v: (typeof list)[number]) => (v.polyphenols ? v.polyphenols.mean ?? (v.polyphenols.low! + v.polyphenols.high!) / 2 : -1);
+const polyKey = (v: (typeof list)[number]) => polyFigure(v)?.value ?? -1;
 const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v) => v.country === k));
 ---
 
@@ -60,7 +60,7 @@ const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v)
   <Header client:load locale={locale} />
 
   <main>
-    <section id="atlas" class="at-stage">
+    <section id="atlas" class="at-stage hero-full" data-view="map">
       <div class="at-head">
         <div class="at-title">
           <p class="at-eyebrow">{A.stage.eyebrow}</p>
@@ -95,7 +95,7 @@ const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v)
             <g class="at-country-names">
               {countries.map((k) => {
                 const l = COUNTRY_LABEL[k];
-                return <text x={l.x} y={l.y} transform={l.r ? `rotate(${l.r} ${l.x} ${l.y})` : undefined} text-anchor="middle">{c.countries[k].toUpperCase()}</text>;
+                return <text x={l.x} y={l.y} transform={l.r ? `rotate(${l.r} ${l.x} ${l.y})` : undefined} text-anchor="middle">{c.countries[k]}</text>;
               })}
             </g>
             <g class="at-leaders">
@@ -122,6 +122,19 @@ const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v)
         <div class="at-legend">
           <span class="at-legend-label">{A.stage.legend}</span>
           {countries.map((k) => <span class="at-legend-item" style={`--cc:${COUNTRY_COLOUR[k]};`}><i></i>{c.countries[k]}</span>)}
+          <details class="at-credits">
+            <summary>{A.credits.summary}</summary>
+            <div class="at-credits-body">
+              <p>{A.credits.lead}</p>
+              <ul>
+                {list.map((v) => {
+                  const ph = PHOTOS[v.slug];
+                  const line = fill(ph.kind === "region" ? A.credits.region : A.credits.photo, { variety: v.name, author: ph.author, licence: ph.licence, place: ph.place ?? "" });
+                  return <li><a href={ph.page} rel="noopener" target="_blank">{line}</a></li>;
+                })}
+              </ul>
+            </div>
+          </details>
         </div>
 
         <!-- Phones: the cards as a swipeable row under the map. -->
@@ -147,7 +160,7 @@ const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v)
           </div>
           <div class="at-grid-cards" data-collection>
             {list.map((v, i) => (
-              <div class="at-cell" data-country={v.country} data-order={i} data-poly={polyKey(v)} data-fruit={FRUIT[v.slug] ?? 0} data-intensity={v.intensity}>
+              <div class="at-cell" data-country={v.country} data-order={i} data-poly={polyKey(v)} data-intensity={v.intensity}>
                 <SpecimenCard v={v} c={c} href={href(v.slug)} />
               </div>
             ))}
@@ -198,29 +211,28 @@ const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v)
       </div>
     </section>
 
-    <!-- CREDITS -->
-    <section class="at-credits">
-      <div class="at-wrap">
-        <h2>{A.credits.h2}</h2>
-        <p>{A.credits.lead}</p>
-        <ul>
-          {list.map((v) => {
-            const ph = PHOTOS[v.slug];
-            const line = fill(ph.kind === "region" ? A.credits.region : A.credits.photo, { variety: v.name, author: ph.author, licence: ph.licence, place: ph.place ?? "" });
-            return <li><a href={ph.page} rel="noopener" target="_blank">{line}</a></li>;
-          })}
-        </ul>
-      </div>
-    </section>
   </main>
 
   <Footer locale={locale} />
 </div>
 
 <style>
+  /* hero-full only opts out of the site's section zoom here; keep the natural height. */
+  section.hero-full { height: auto; }
   .atlas { background: #0E1C15; color: #FFFAEA; }
-  .at-stage { position: relative; padding: 128px 0 56px; }
-  @media (min-width: 768px) { .at-stage { padding-top: 150px; } }
+  .at-stage { position: relative; padding: 112px 0 56px; }
+  /* Desktop map view: the map fills the width right under the site header and
+     the title sits on it, over the Atlantic; the view switch over the Balkans. */
+  @media (min-width: 1024px) {
+    .at-stage { padding-top: 100px; }
+    .at-stage[data-view="map"] .at-head { position: absolute; z-index: 5; top: 112px; left: 0; right: 0; max-width: none; padding: 0 28px; align-items: flex-start; pointer-events: none; }
+    .at-stage[data-view="map"] .at-head > * { pointer-events: auto; }
+    .at-stage[data-view="map"] .at-title { max-width: 340px; }
+    .at-stage[data-view="map"] .at-title h1 { font-size: clamp(2rem, 2.9vw, 3.1rem); text-shadow: 0 0 18px #0E1C15, 0 0 6px #0E1C15; }
+    .at-stage[data-view="map"] .at-lead { font-size: .95rem; text-shadow: 0 0 10px #0E1C15, 0 0 4px #0E1C15; }
+    .at-stage[data-view="map"] .at-map { margin-top: 0; }
+    .at-stage:not([data-view="map"]) .at-head { margin-top: 24px; }
+  }
   .at-head { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
   .at-title { max-width: 640px; }
   .at-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: .85rem; letter-spacing: .02em; color: #CDDB2D; margin-bottom: 10px; }
@@ -238,7 +250,7 @@ const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v)
   .at-grid-labels text { fill: rgba(255,250,234,.28); font: 500 8px 'Space Grotesk', sans-serif; letter-spacing: .04em; }
   .at-land { fill: #17291F; stroke: rgba(255,250,234,.10); stroke-width: .5; }
   .at-land-grow { fill: color-mix(in srgb, var(--cc) 7%, #1B3024); stroke: color-mix(in srgb, var(--cc) 45%, transparent); stroke-width: .7; }
-  .at-country-names text { fill: rgba(255,250,234,.22); font: 700 11px 'UDC Working Man Sans', sans-serif; letter-spacing: .45em; }
+  .at-country-names text { fill: rgba(255,250,234,.32); font: 500 12px 'Space Grotesk', sans-serif; }
   .at-leaders line { stroke: color-mix(in srgb, var(--cc) 70%, transparent); stroke-width: .8; }
   .at-dots circle { stroke: #0E1C15; stroke-width: 1.2; }
 
@@ -253,19 +265,25 @@ const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v)
   .at-tok-name.side-t { left: 0; bottom: calc(clamp(40px, 4.3vw, 64px) / 2 + 7px); transform: translateX(-50%); }
   .at-tok-name.side-b { left: 0; top: calc(clamp(40px, 4.3vw, 64px) / 2 + 7px); transform: translateX(-50%); }
 
-  .at-pop { position: absolute; width: 272px; opacity: 0; visibility: hidden; transform: translateY(6px) scale(.97); transition: opacity .18s, transform .22s cubic-bezier(.2,.8,.2,1), visibility 0s .2s; }
+  .at-pop { position: absolute; top: -200px; width: 340px; opacity: 0; visibility: hidden; transform: translateY(6px) scale(.97); transition: opacity .18s, transform .22s cubic-bezier(.2,.8,.2,1), visibility 0s .2s; }
   .at-pin:hover .at-pop, .at-pin:focus-within .at-pop, .at-pin.is-hot .at-pop { opacity: 1; visibility: visible; transform: none; transition: opacity .18s, transform .22s cubic-bezier(.2,.8,.2,1); }
   /* The padding is a transparent bridge from token to card, so the hover holds on the way over. */
   .pop-r .at-pop { left: 18px; padding-left: 26px; }
   .pop-l .at-pop { right: 18px; padding-right: 26px; }
-  .pop-t .at-pop { top: -60px; }
-  .pop-m .at-pop { top: -190px; }
-  .pop-b .at-pop { bottom: -50px; }
 
   .at-legend { max-width: 1400px; margin: 18px auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-family: 'Space Grotesk', sans-serif; font-size: .85rem; color: rgba(255,250,234,.7); }
   .at-legend-label { color: rgba(255,250,234,.45); }
   .at-legend-item { display: inline-flex; align-items: center; gap: 7px; }
   .at-legend-item i { width: 9px; height: 9px; border-radius: 999px; background: var(--cc); }
+  .at-credits { margin-left: auto; position: relative; }
+  .at-credits summary { cursor: pointer; list-style: none; color: rgba(255,250,234,.45); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,250,234,.2); }
+  .at-credits summary::-webkit-details-marker { display: none; }
+  .at-credits summary:hover { color: rgba(255,250,234,.8); }
+  .at-credits-body { position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 30; width: min(560px, 90vw); padding: 18px 20px; border-radius: 16px; background: #15291E; border: 1px solid rgba(255,250,234,.14); box-shadow: 0 24px 50px -20px rgba(0,0,0,.7); }
+  .at-credits-body p { font-size: .82rem; line-height: 1.5; color: rgba(255,250,234,.6); }
+  .at-credits-body ul { margin-top: 10px; display: grid; gap: 4px; font-size: .78rem; line-height: 1.45; }
+  .at-credits-body a { color: rgba(255,250,234,.75); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,250,234,.25); }
+  .at-credits-body a:hover { color: #CDDB2D; }
 
   .at-strip { display: none; }
 
@@ -280,12 +298,12 @@ const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v)
   .at-sort { display: inline-flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-size: .88rem; color: rgba(255,250,234,.6); }
   .at-sort select { background: rgba(255,250,234,.07); color: #FFFAEA; border: 1px solid rgba(255,250,234,.16); border-radius: 999px; padding: 8px 14px; font: inherit; }
   .at-sort option { color: #10221B; }
-  .at-grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+  .at-grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
   .at-cell[hidden] { display: none; }
 
   /* Compare */
   .at-compare { display: grid; gap: 72px; }
-  .at-compare h2, .at-credits h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: .98; letter-spacing: -.01em; text-transform: uppercase; max-width: 26ch; }
+  .at-compare h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: .98; letter-spacing: -.01em; text-transform: uppercase; max-width: 26ch; }
   .at-bars { margin-top: 30px; display: grid; gap: 10px; max-width: 1000px; }
   .at-bar-row { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .at-bar-tok { flex: none; width: 40px; height: 40px; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--cc); }
@@ -310,16 +328,8 @@ const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v)
   .at-mini img { width: 100%; height: 100%; object-fit: cover; }
 
   /* Credits */
-  .at-credits { border-top: 1px solid rgba(255,250,234,.1); padding: 48px 0 72px; }
-  .at-credits h2 { font-size: 1.6rem; }
-  .at-credits p { margin-top: 10px; max-width: 70ch; font-family: 'Space Grotesk', sans-serif; font-size: .92rem; line-height: 1.55; color: rgba(255,250,234,.6); }
-  .at-credits ul { margin-top: 18px; columns: 2 320px; column-gap: 32px; font-family: 'Space Grotesk', sans-serif; font-size: .82rem; line-height: 1.5; }
-  .at-credits li { break-inside: avoid; margin-bottom: 6px; }
-  .at-credits a { color: rgba(255,250,234,.7); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,250,234,.25); }
-  .at-credits a:hover { color: #CDDB2D; }
 
   @media (max-width: 767px) {
-    .at-stage { padding-top: 112px; }
     .at-views { width: 100%; }
     .at-view-btn { flex: 1; padding: 9px 8px; }
     .at-map { margin-top: 14px; }
@@ -345,6 +355,7 @@ const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v)
     if (![...panels].some((p) => p.dataset.panel === view)) view = "map";
     btns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
     panels.forEach((p) => (p.hidden = p.dataset.panel !== view));
+    document.querySelector<HTMLElement>(".at-stage")!.dataset.view = view;
     if (push) history.replaceState(null, "", view === "map" ? location.pathname : `#${view}`);
   };
   btns.forEach((b) => b.addEventListener("click", () => show(b.dataset.view!, true)));
@@ -353,7 +364,18 @@ const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v)
   // Map: on touch, the first tap on a token opens its card, the second follows it.
   const pins = document.querySelectorAll<HTMLElement>(".at-pin");
   const coarse = matchMedia("(hover: none)").matches;
+  // Each card opens centred on its token, then moves up or down to stay on the map.
+  const place = (pin: HTMLElement) => {
+    const pop = pin.querySelector<HTMLElement>(".at-pop")!;
+    const map = pin.parentElement!.getBoundingClientRect();
+    const y = pin.getBoundingClientRect().top - map.top;
+    const h = pop.offsetHeight;
+    const top = Math.min(Math.max(y - h / 2, -24), map.height + 24 - h);
+    pop.style.top = `${Math.round(top - y)}px`;
+  };
   pins.forEach((pin) => {
+    pin.addEventListener("pointerenter", () => place(pin));
+    pin.addEventListener("focusin", () => place(pin));
     const tok = pin.querySelector<HTMLAnchorElement>(".at-tok")!;
     if (coarse) tok.addEventListener("click", (e) => {
       if (!pin.classList.contains("is-hot")) { e.preventDefault(); pins.forEach((p) => p.classList.remove("is-hot")); pin.classList.add("is-hot"); }

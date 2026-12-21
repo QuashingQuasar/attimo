@@ -16,6 +16,8 @@ export interface VarietyText {
   /** Home area, e.g. "Murgia plateau, Puglia". */
   region: string;
   flavour: string;
+  /** Three tasting notes, taken from `flavour`, for the specimen card. */
+  notes: [string, string, string];
   facts: Fact[];
   sections: Section[];
 }
@@ -119,13 +121,14 @@ export interface AtlasText {
     fruitSteps: [string, string, string]; harvestSteps: [string, string, string];
     notCatalogued: string; notRecorded: string; average: string; range: string; noRange: string;
     regionPhoto: string; open: string;
+    poly: string; notes: string; bestFor: string; noFigure: string;
   };
-  collection: { h2: string; lead: string; all: string; sort: string; sorts: { atlas: string; poly: string; fruit: string; intensity: string } };
+  collection: { h2: string; lead: string; all: string; sort: string; sorts: { atlas: string; poly: string; intensity: string } };
   intensityRow: { h2: string; lead: string };
-  credits: { h2: string; lead: string; photo: string; region: string };
+  credits: { h2: string; lead: string; photo: string; region: string; summary: string };
   profile: {
     back: string; prev: string; next: string; of: string;
-    vitals: { h2: string; poly: string; polyNone: string; intensity: string; intensityLine: string; fruit: string; fruitLine: string; fruitNone: string; harvest: string; harvestNone: string; scale: string };
+    vitals: { h2: string; poly: string; polyNone: string; intensity: string; intensityLine: string; fruit: string; fruitLine: string; fruitNone: string; harvest: string; harvestNone: string; scale: string; notes: string; bestFor: string; ripens: string; ripenNote: string; fruitSize: string; fruitNote: string; typical: string };
     flavour: string;
     story: string;
     tree: string;
