@@ -100,6 +100,7 @@ export const GET: APIRoute = async () => {
     link("Olive Oil Polyphenol Index", "/polyphenol-index"),
     link("Polyphenol Index (JSON)", "/polyphenol-index.json"),
     link("Polyphenol analysis methods", "/polyphenol-methods"),
+    link("Olive variety atlas: 15 olive varieties compared on flavour and polyphenols", "/varieties"),
     link("Lab certificates", "/certificates"),
     link("High-polyphenol olive oil", "/high-polyphenol-olive-oil"),
     link("Early-harvest olive oil", "/early-harvest-olive-oil"),

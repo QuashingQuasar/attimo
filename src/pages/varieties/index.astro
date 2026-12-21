@@ -1,0 +1,41 @@
+---
+import BaseLayout from "@astro/layouts/BaseLayout.astro";
+import VarietyHubBody from "@astro/components/VarietyHubBody.astro";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n/dictionaries";
+import { VARIETIES, hubHrefFor, varietyHrefFor, hubHreflangs } from "@/lib/varieties/data";
+import { countIndexOils } from "@/lib/varieties/indexOils";
+import { VARIETY_CONTENT } from "@/lib/varieties/content";
+import { SITE } from "@/lib/certificates";
+
+// The olive variety atlas, in English (the mother language).
+const locale = DEFAULT_LOCALE;
+const t = getDict(locale);
+const c = VARIETY_CONTENT.en;
+const counts = await countIndexOils(VARIETIES);
+const canonical = `${SITE}${hubHrefFor("en")}`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: c.hub.h1,
+    url: canonical,
+    numberOfItems: VARIETIES.length,
+    itemListElement: VARIETIES.map((v, i) => ({ "@type": "ListItem", position: i + 1, name: v.name, url: `${SITE}${varietyHrefFor("en", v.slug)}` })),
+  },
+];
+---
+
+<BaseLayout
+  title={c.hub.title}
+  description={c.hub.description}
+  canonical={canonical}
+  bodyStyle={`background-color:var(--page);`}
+  jsonLd={jsonLd}
+  hreflangs={hubHreflangs()}
+  htmlLang="en"
+  announceTier2={t.announce.freeShipping2}
+  announceTier3={t.announce.freeShipping3}
+>
+  <VarietyHubBody content={c} locale={locale} indexCounts={counts} />
+</BaseLayout>

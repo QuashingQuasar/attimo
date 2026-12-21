@@ -1,0 +1,108 @@
+// The olive variety atlas in English, the mother language: every other
+// language is translated from this file once Gilles approves it.
+// Lab values quoted in prose change every harvest: they are listed in
+// ~/brain/Attimo/content-update-register.md.
+import type { VarietyContent } from "../types";
+import { varieties } from "./en.varieties";
+
+export const en: VarietyContent = {
+  lang: "en",
+  countries: { italy: "Italy", greece: "Greece", spain: "Spain", france: "France", tunisia: "Tunisia", portugal: "Portugal" },
+  intensity: { 1: "Delicate", 2: "Medium", 3: "Robust" },
+  uses: { finishing: "Finishing", allround: "All-round", cooking: "Cooking", table: "Table olive" },
+  methods: { folin: "Folin–Ciocalteu", hplc: "HPLC", nmr: "NMR" },
+  methodTips: {
+    folin: "A colour reaction that counts every compound of one chemical type, polyphenols and a few others. On the same oil it reads higher than HPLC.",
+    hplc: "Separates the oil into its compounds, measures each one and adds them up. The International Olive Council's lab method is an HPLC method.",
+    nmr: "Identifies compounds by their magnetic signature. NMR totals count a different set of compounds from HPLC totals, so the two do not compare one to one.",
+  },
+  basis: {},
+  hub: {
+    title: "15 Olive Oil Varieties Compared | ATTIMO",
+    description: "Coratina, Koroneiki, Picual, Arbequina and 11 more olive varieties: where each grows, how its oil tastes, its polyphenol range from published studies and the oils of each variety in the Polyphenol Index.",
+    eyebrow: "Olive variety atlas",
+    h1: "15 olive oil varieties compared on flavour and polyphenols",
+    lead: "The variety of olive sets most of an oil's flavour and how high its polyphenols can go: the compounds behind the bitterness, the peppery catch in the throat and many of olive oil's health effects. Each variety here has its home region, its flavour, a polyphenol range from a published study and the oils made from it in the [Polyphenol Index](/polyphenol-index), with their lab figures.",
+    mapCaption: "Home region of each variety in the atlas",
+    nav: { map: "Map", table: "Table", how: "How they differ" },
+    table: {
+      eyebrow: "All 15 varieties",
+      h2: "Coratina, Koroneiki and Chétoui reach the most polyphenols; Arbequina and Leccino the fewest",
+      lead: "Sort by any column. Each polyphenol range comes from the study named under it. Ranges measured by different lab methods do not compare one to one. The Index column counts single-variety oils in the [Polyphenol Index]({href}), each with its own lab figures.",
+      cols: { variety: "Variety", country: "Country", polyphenols: "Polyphenols", intensity: "Intensity", use: "Use", attimo: "ATTIMO oil", index: "In the Index" },
+      tips: {
+        polyphenols: "Total polyphenols in the oil, in milligrams per kilo, from the study named under the figure. Early-harvest oil sits towards the top of a range and late-harvest oil towards the bottom.",
+        intensity: "How bitter and peppery early-harvest oil of this variety tastes, in the three words olive oil tasters use: delicate, medium, robust.",
+        index: "Single-variety oils of this variety in the Polyphenol Index. Each has its own lab figures.",
+      },
+      noRange: "No published range found",
+      none: "–",
+      soldOut: "2025/26 harvest, sold out",
+      footnotes: [
+        "Polyphenol ranges are totals as each study measured them. Folin–Ciocalteu reads higher than HPLC on the same oil, so compare ranges measured the same way. [How the lab methods differ]({methods}).",
+        "Figures for single oils, all converted to one lab scale, are in the [Polyphenol Index]({index}).",
+      ],
+    },
+    how: {
+      eyebrow: "How varieties differ",
+      h2: "What makes two olive varieties taste different",
+      lead: "Most supermarket olive oil blends several varieties and harvests, chosen for cost and volume, so its label names no variety. A single-variety oil is pressed from one variety only, and its flavour comes from that variety.",
+      items: [
+        { k: "Flavour", t: "Each variety has its own range of flavour. Arbequina is mild, with green apple and almond. Coratina is bitter and peppery, with artichoke and green tomato." },
+        { k: "Polyphenols", t: "Polyphenols are the compounds that make olive oil bitter and peppery. Under the same conditions, some varieties make several times more of them than others." },
+        { k: "Harvest timing", t: "Olives picked green give less oil, with more polyphenols and a stronger taste. Picked ripe, the same variety gives more oil, milder and with fewer polyphenols." },
+        { k: "Place", t: "Soil, altitude, rainfall and heat move a variety within its range. Frantoio from Tuscany and Frantoio from Australia share a profile and differ in the details." },
+      ],
+    },
+    links: {
+      index: { title: "Polyphenol Index", text: "Every olive oil whose producer publishes a polyphenol figure, converted to one lab scale and ranked per harvest." },
+      methods: { title: "How polyphenols are measured", text: "Why one oil reads different totals by different lab methods, and which figures you can compare." },
+    },
+  },
+  page: {
+    eyebrow: "Olive variety atlas",
+    nav: { sheet: "Data sheet", index: "In the Index", about: "About", sources: "Sources" },
+    sheet: {
+      h2: "{variety} data sheet",
+      range: "Polyphenols, published range",
+      rangeLine: "Total polyphenols by {method}, {basis}.",
+      noRange: "No published range",
+      noRangeLine: "We found no study that measured enough oils of this variety to give a range.",
+      indexHigh: "Highest in the Polyphenol Index",
+      indexHighLine: "{oil}, {harvest} harvest, on IOC Method 2, the Index's common lab scale. [{count}]({href})",
+      oilsOne: "1 oil of this variety in the Index",
+      oilsMany: "{n} oils of this variety in the Index",
+      indexNone: "None listed yet",
+      indexNoneLine: "The [Polyphenol Index]({href}) lists no single-variety oil of this variety yet.",
+      labels: { origin: "Origin", flavour: "Flavour", intensity: "Intensity", use: "Typical use", attimo: "ATTIMO oil" },
+      attimoCurrent: "[{name}]({href})",
+      attimoPast: "[{name}]({href}), 2025/26 harvest, sold out",
+    },
+    index: {
+      h2: "{variety} oils in the Polyphenol Index, with their lab figures",
+      lead: "The [Polyphenol Index]({href}) lists every olive oil whose producer publishes a polyphenol figure. Labs use different methods, so the Index converts each total to IOC Method 2, the International Olive Council's lab method, and shows the printed figure beside it. A ~ marks a converted figure.",
+      leadBlend: "",
+      emptyH2: "No single-variety {variety} in the Polyphenol Index yet",
+      empty: "The [Polyphenol Index]({href}) lists every olive oil whose producer publishes a polyphenol figure. We have not yet found a {variety} producer that does. If you make or sell one, send us its lab report.",
+      total: "Total polyphenols, IOC Method 2",
+      compounds: "Oleocanthal + oleacein",
+      printed: "printed: {v} by {method}",
+      estimated: "",
+      harvest: "Harvest",
+      harvestNone: "not stated",
+      labReport: "lab report",
+      noReport: "no report published",
+      score: "Index score",
+      scoreLine: "{score} of 100, rank {rank} of {of} in {harvest}",
+      noScore: "not scored",
+      inIndex: "Index page",
+      open: "Open in the Index",
+      blend: "Blend: {variety}",
+      mine: "ATTIMO",
+      cta: "See the full Polyphenol Index",
+    },
+    others: { h2: "The other 14 varieties in the atlas" },
+    sources: { h2: "Sources", lead: "Polyphenol ranges and tree facts come from the studies below. Lab figures for single oils come from each producer's own report, collected in the [Polyphenol Index]({href})." },
+  },
+  varieties,
+};

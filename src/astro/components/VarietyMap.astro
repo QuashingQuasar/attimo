@@ -1,0 +1,64 @@
+---
+// Outline map of the Mediterranean with one dot per variety in the atlas.
+// Static SVG, rendered on the server (paths from scripts/gen-variety-map.mjs).
+// `focus` highlights one variety (variety pages); without it every name shows
+// as a linked pill (hub, from md up; phones get the legend under the map).
+import { MAP_W, MAP_H, MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
+import { VARIETIES, varietyHrefFor, type VarietySlug, type CountryKey } from "@/lib/varieties/data";
+
+interface Props { lang: string; focus?: VarietySlug; title: string; names?: Record<string, string> }
+const { lang, focus, title, names = {} } = Astro.props as Props;
+const GROWERS = new Set(["ITA", "GRC", "ESP", "PRT", "FRA", "TUN"]);
+const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
+const focusIso = focus ? ISO[VARIETIES.find((v) => v.slug === focus)!.country] : null;
+const pts = VARIETIES.map((v) => {
+  const [x, y] = mapXY(v.lon, v.lat);
+  const name = names[v.slug] ?? v.name;
+  const w = Math.round(name.length * 9.4 + 26);
+  return { v, x, y, name, w, lx: x + v.label.dx, ly: y + v.label.dy };
+});
+const ordered = focus ? [...pts.filter((p) => p.v.slug !== focus), ...pts.filter((p) => p.v.slug === focus)] : pts;
+---
+
+<svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} class="variety-map block w-full h-auto" role="img" aria-label={title} data-focus={focus ?? undefined}>
+  <title>{title}</title>
+  <g class="vm-land">
+    {MAP_COUNTRIES.map((c) => (
+      <path d={c.d} class={c.iso === focusIso ? "vm-c vm-c-focus" : GROWERS.has(c.iso) ? "vm-c vm-c-grow" : "vm-c"} />
+    ))}
+  </g>
+  {ordered.map((p) => {
+    const on = !focus || p.v.slug === focus;
+    const href = varietyHrefFor(lang, p.v.slug);
+    return (
+      <a href={href} class={`vm-pt ${on ? "is-on" : "is-off"} ${focus && p.v.slug === focus ? "is-focus" : ""}`} aria-label={p.name}>
+        {(!focus || p.v.slug === focus) && (
+          <g class={focus ? "" : "vm-label"}>
+            <line x1={p.x} y1={p.y} x2={p.lx} y2={p.ly} class="vm-leader" />
+            <rect x={p.lx - p.w / 2} y={p.ly - 15} width={p.w} height={30} rx={15} class="vm-pill" />
+            <text x={p.lx} y={p.ly + 5.5} text-anchor="middle" class="vm-name">{p.name}</text>
+          </g>
+        )}
+        <circle cx={p.x} cy={p.y} r={focus && p.v.slug === focus ? 8 : 6.5} class="vm-dot" />
+      </a>
+    );
+  })}
+</svg>
+
+<style>
+  .variety-map { overflow: hidden; }
+  .vm-c { fill: rgba(255, 250, 234, 0.05); stroke: rgba(255, 250, 234, 0.28); stroke-width: 0.9; stroke-linejoin: round; }
+  .vm-c-grow { fill: rgba(255, 250, 234, 0.1); stroke: rgba(255, 250, 234, 0.45); }
+  .vm-c-focus { fill: rgba(205, 219, 45, 0.16); stroke: rgba(205, 219, 45, 0.75); }
+  .vm-dot { fill: #CDDB2D; stroke: #10221B; stroke-width: 2.5; }
+  .vm-pt.is-off .vm-dot { fill: rgba(255, 250, 234, 0.45); stroke-width: 2; }
+  .vm-pt.is-focus .vm-dot { fill: #CDDB2D; }
+  .vm-leader { stroke: rgba(255, 250, 234, 0.7); stroke-width: 1.3; }
+  .vm-pill { fill: #FFFAEA; }
+  .vm-name { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .02em; fill: #1B4229; }
+  .vm-pt:hover .vm-pill, .vm-pt:focus-visible .vm-pill { fill: #CDDB2D; }
+  .vm-pt:hover .vm-dot { fill: #FFFAEA; }
+  .vm-pt.is-off:hover .vm-dot { fill: #CDDB2D; }
+  /* Phones: the names would be too small to read, so the legend under the map carries them. */
+  @media (max-width: 767px) { .vm-label { display: none; } }
+</style>

@@ -1,0 +1,210 @@
+---
+// The olive variety atlas hub (/varieties): the map, one sortable table of
+// every variety, and how varieties differ. Strings come from `content`.
+import { Header } from "@/components/Header";
+import Footer from "@astro/components/Footer.astro";
+import VarietyMap from "@astro/components/VarietyMap.astro";
+import type { Locale } from "@/lib/i18n/config";
+import { GREEN, DEEP, CREAM, ACCENT, UDC, SG, h2, eyebrow, eyebrowSm, lead, small } from "@/lib/certificates/ui";
+import { VARIETIES, SOURCES, varietyHrefFor } from "@/lib/varieties/data";
+import type { VarietyContent } from "@/lib/varieties/types";
+import { inline, fill, numFor } from "@/lib/varieties/inline";
+import { indexHrefFor } from "@/lib/polyphenolIndexContent";
+import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
+
+const { content: c, locale, indexCounts } = Astro.props as { content: VarietyContent; locale: Locale; indexCounts: Record<string, number> };
+const lang = c.lang;
+const num = numFor(lang);
+const onCream = (a = 0.6) => `color-mix(in srgb, var(--ink) ${Math.round(a * 1000) / 10}%, transparent)`;
+const onGreen = (a = 0.6) => `rgba(255,250,234,${a})`;
+const indexHref = indexHrefFor(lang);
+const methodsHref = METHODS_SLUGS[lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
+const H = c.hub;
+const ORDER = ["italy", "greece", "spain", "france", "tunisia", "portugal"] as const;
+// Default order: highest published range first; varieties without one last.
+const rows = [...VARIETIES].sort((a, b) => (b.polyphenols?.high ?? -1) - (a.polyphenols?.high ?? -1) || a.name.localeCompare(b.name));
+const COLS = [
+  { key: "variety", label: H.table.cols.variety, num: false, w: "17%", tip: null },
+  { key: "country", label: H.table.cols.country, num: false, w: "11%", tip: null },
+  { key: "poly", label: H.table.cols.polyphenols, num: true, w: "19%", tip: H.table.tips.polyphenols },
+  { key: "intensity", label: H.table.cols.intensity, num: true, w: "11%", tip: H.table.tips.intensity },
+  { key: "use", label: H.table.cols.use, num: false, w: "17%", tip: null },
+  { key: "index", label: H.table.cols.index, num: true, w: "10%", tip: H.table.tips.index },
+  { key: "attimo", label: H.table.cols.attimo, num: false, w: "15%", tip: null },
+];
+const legend = ORDER.map((k) => ({ country: c.countries[k], list: VARIETIES.filter((v) => v.country === k) }));
+---
+
+<div class="relative min-h-screen">
+  <Header client:load locale={locale} pageNavLayout="leading"
+    pageNav={[
+      { label: H.nav.map, href: "#map" },
+      { label: H.nav.table, href: "#table" },
+      { label: H.nav.how, href: "#how" },
+    ]} />
+
+  <main style={`color:var(--ink);`}>
+    <!-- HERO + MAP -->
+    <section id="map" class="relative overflow-hidden scroll-mt-16" style={`background-color:${DEEP}; color:${CREAM};`}>
+      <div class="container mx-auto max-w-7xl px-6 pt-32 md:pt-40 pb-14 md:pb-20">
+        <div class="max-w-4xl">
+          <p class="mb-5" style={`${eyebrow} color:${ACCENT};`}>{H.eyebrow}</p>
+          <h1 class="mb-6" style={`font-family:${UDC}; font-weight:300; font-size:clamp(2.1rem,4.2vw,3.7rem); line-height:1.02; letter-spacing:-0.03em; color:${CREAM};`}>{H.h1}</h1>
+          <p class="mb-10" style={`${lead} color:${onGreen(0.88)};`} set:html={inline(H.lead, `color:${ACCENT};`)} />
+        </div>
+        <figure class="rounded-2xl p-3 md:p-6" style={`background-color:${GREEN};`}>
+          <VarietyMap lang={lang} title={H.mapCaption} />
+          <figcaption class="mt-4 px-1" style={`font-family:${SG}; font-size:.9rem; color:${onGreen(0.75)};`}>{H.mapCaption}</figcaption>
+        </figure>
+        <div class="md:hidden mt-8 grid grid-cols-2 gap-x-5 gap-y-5">
+          {legend.map((g) => (
+            <div>
+              <p class="mb-1.5" style={`${eyebrowSm} font-size:.85rem; color:${onGreen(0.65)};`}>{g.country}</p>
+              <ul>{g.list.map((v) => <li><a href={varietyHrefFor(lang, v.slug)} class="underline underline-offset-4" style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; color:${CREAM};`}>{v.name}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLE -->
+    <section id="table" class="py-16 md:py-24 px-6 scroll-mt-24" style="background-color:var(--page);">
+      <div class="container mx-auto max-w-7xl">
+        <p class="mb-5" style={`${eyebrow} color:${onCream(0.6)};`}>{H.table.eyebrow}</p>
+        <h2 class="mb-5" style={`${h2} color:var(--ink);`}>{H.table.h2}</h2>
+        <p class="mb-8" style={`${lead} color:${onCream(0.8)};`} set:html={inline(fill(H.table.lead, { href: indexHref }))} />
+        <div class="vt-wrap rounded-2xl" style={`background-color:var(--surface); border:1px solid ${onCream(0.2)};`}>
+          <table class="vt w-full" data-sortable style={`font-family:${SG}; border-collapse:collapse;`}>
+            <thead>
+              <tr>
+                {COLS.map((col) => (
+                  <th scope="col" class={`px-3 py-3 align-bottom text-left ${col.key === "variety" ? "vt-sticky" : ""}`} style={`border-bottom:2px dashed ${GREEN}; width:${col.w};`} aria-sort={col.key === "poly" ? "descending" : undefined}>
+                    <button type="button" class="vt-sort text-left" data-key={col.key} data-num={col.num ? "1" : "0"} data-tip={col.tip ?? undefined} style={`${eyebrowSm} font-size:.8rem; line-height:1.3; color:var(--ink);`}>
+                      <span class={col.tip ? "tip-text" : ""}>{col.label}</span><span class="vt-arrow" aria-hidden="true">{col.key === "poly" ? " ↓" : ""}</span>
+                    </button>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((v, i) => {
+                const r = v.polyphenols; const n = indexCounts[v.slug] ?? 0;
+                return (
+                  <tr data-order={i} data-variety={v.name} data-country={c.countries[v.country]} data-poly={r ? r.high : ""} data-intensity={v.intensity} data-use={v.uses.map((u) => c.uses[u]).join(", ")} data-index={n} data-attimo={v.attimo ? "a" : "z"} style={`border-bottom:1px dashed ${onCream(0.35)};`}>
+                    <td class="px-3 py-3.5 vt-sticky" style="background-color:var(--surface);">
+                      <a href={varietyHrefFor(lang, v.slug)} class="group block">
+                        <span class="block group-hover:underline underline-offset-4" style={`font-family:${UDC}; font-weight:700; font-size:1.08rem; line-height:1.15; color:var(--ink);`}>{v.name}</span>
+                        <span class="block mt-0.5" style={`font-size:.82rem; color:${onCream(0.6)};`}>{c.varieties[v.slug].region}</span>
+                      </a>
+                    </td>
+                    <td class="px-3 py-3.5" style={`font-size:.95rem; color:var(--ink);`}>{c.countries[v.country]}</td>
+                    <td class="px-3 py-3.5">
+                      {r
+                        ? <><span class="block whitespace-nowrap" style={`font-family:${UDC}; font-weight:700; font-size:1.08rem; color:var(--ink);`}>{num(r.low)}–{num(r.high)} <span style={`font-family:${SG}; font-weight:400; font-size:.8rem; color:${onCream(0.6)};`}>mg/kg</span></span>
+                            <span class="block mt-0.5" style={`font-size:.8rem; color:${onCream(0.6)};`}><span class="tip-text" data-tip={c.methodTips[r.method]} tabindex="0">{c.methods[r.method]}</span> · {SOURCES[r.source].cite}</span></>
+                        : <span style={`font-size:.88rem; color:${onCream(0.5)};`}>{H.table.noRange}</span>}
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="inline-flex items-center gap-1.5" style={`font-size:.92rem; color:var(--ink);`}>
+                        <span aria-hidden="true" class="inline-flex gap-[3px]">{[1, 2, 3].map((k) => <span class="rounded-full" style={`width:8px; height:8px; background-color:${k <= v.intensity ? "var(--ink)" : onCream(0.18)};`}></span>)}</span>
+                        {c.intensity[v.intensity]}
+                      </span>
+                    </td>
+                    <td class="px-3 py-3.5" style={`font-size:.92rem; line-height:1.4; color:${onCream(0.85)};`}>{v.uses.map((u) => c.uses[u]).join(", ")}</td>
+                    <td class="px-3 py-3.5" style={`font-family:${UDC}; font-weight:700; font-size:1.05rem; color:${n ? "var(--ink)" : onCream(0.35)};`}>{n ? <a href={`${varietyHrefFor(lang, v.slug)}#index`} class="underline underline-offset-4">{n}</a> : "–"}</td>
+                    <td class="px-3 py-3.5" style={`font-size:.92rem; color:var(--ink);`}>
+                      {v.attimo
+                        ? <a href={v.attimo.href} class="underline underline-offset-4" style="font-weight:600;">ATTIMO {v.attimo.oil === "nocellara" ? "Nocellara" : v.name}</a>
+                        : <span style={`color:${onCream(0.35)};`}>{H.table.none}</span>}
+                      {v.attimo && !v.attimo.current && <span class="block" style={`font-size:.8rem; color:${onCream(0.6)};`}>{H.table.soldOut}</span>}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <ul class="mt-5 grid gap-1.5 list-disc pl-5" style={`${small} font-size:.88rem; color:${onCream(0.7)};`}>
+          {H.table.footnotes.map((f) => <li set:html={inline(fill(f, { index: indexHref, methods: methodsHref }))} />)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- HOW VARIETIES DIFFER -->
+    <section id="how" class="py-16 md:py-24 px-6 scroll-mt-24" style={`background-color:${GREEN}; color:${CREAM};`}>
+      <div class="container mx-auto max-w-7xl">
+        <p class="mb-5" style={`${eyebrow} color:${ACCENT};`}>{H.how.eyebrow}</p>
+        <h2 class="mb-5" style={`${h2} color:${CREAM};`}>{H.how.h2}</h2>
+        <p class="mb-12" style={`${lead} color:${onGreen(0.85)};`} set:html={inline(H.how.lead, `color:${ACCENT};`)} />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {H.how.items.map((it, i) => (
+            <div class="p-6 md:p-8 rounded-2xl" style="background-color:rgba(255,250,234,.07); border:1px solid rgba(255,250,234,.2);">
+              <p class="mb-3 flex items-baseline gap-3" style={`font-family:${UDC}; font-weight:700; font-size:1.3rem; line-height:1.2; color:${CREAM};`}><span style={`font-weight:300; color:${ACCENT};`}>{String(i + 1).padStart(2, "0")}</span>{it.k}</p>
+              <p style={`${small} font-size:1.02rem; color:${onGreen(0.82)};`} set:html={inline(it.t, `color:${ACCENT};`)} />
+            </div>
+          ))}
+        </div>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px rounded-2xl overflow-hidden" style="background-color:rgba(255,250,234,.15);">
+          {[{ href: indexHref, ...H.links.index }, { href: methodsHref, ...H.links.methods }].map((l) => (
+            <a href={l.href} class="group flex items-start justify-between gap-6 p-7 md:p-8 transition-colors hover:bg-[#1f4b2f]" style={`background-color:${DEEP}; color:${CREAM};`}>
+              <span>
+                <span class="block mb-2" style={`font-family:${UDC}; font-weight:700; font-size:1.25rem; color:${CREAM};`}>{l.title}</span>
+                <span class="block" style={`${small} color:${onGreen(0.78)};`}>{l.text}</span>
+              </span>
+              <span aria-hidden="true" class="flex-shrink-0 transition-transform group-hover:translate-x-1" style={`font-family:${UDC}; font-size:1.6rem; line-height:1; color:${ACCENT};`}>→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+</div>
+
+<style>
+  .vt { table-layout: fixed; min-width: 860px; }
+  .vt-wrap { overflow-x: auto; }
+  .vt-sort { cursor: pointer; }
+  .vt-sort:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1023px) {
+    .vt-sticky { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 rgba(27,66,41,.12); }
+    th.vt-sticky { background: var(--surface); }
+  }
+  @media (min-width: 1024px) { .vt { min-width: 0; } .vt-wrap { overflow-x: visible; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLTableElement>("table.vt[data-sortable]").forEach((table) => {
+    const tbody = table.tBodies[0];
+    let current = { key: "poly", dir: -1 };
+    const val = (tr: HTMLElement, key: string, num: boolean) => {
+      const v = tr.dataset[key] ?? "";
+      return num ? (v === "" ? null : parseFloat(v)) : v.toLowerCase();
+    };
+    const sort = (key: string, num: boolean, dir: number) => {
+      const rows = Array.from(tbody.rows);
+      rows.sort((a, b) => {
+        const va = val(a, key, num), vb = val(b, key, num);
+        if (va === null && vb === null) return Number(a.dataset.order) - Number(b.dataset.order);
+        if (va === null) return 1;
+        if (vb === null) return -1;
+        const d = num ? ((va as number) - (vb as number)) * dir : (va as string).localeCompare(vb as string) * dir;
+        return d !== 0 ? d : Number(a.dataset.order) - Number(b.dataset.order);
+      });
+      rows.forEach((r) => tbody.appendChild(r));
+      table.querySelectorAll<HTMLButtonElement>(".vt-sort").forEach((b) => {
+        const on = b.dataset.key === key;
+        b.closest("th")!.setAttribute("aria-sort", on ? (dir === 1 ? "ascending" : "descending") : "none");
+        b.querySelector(".vt-arrow")!.textContent = on ? (dir === 1 ? " ↑" : " ↓") : "";
+      });
+      current = { key, dir };
+    };
+    table.querySelectorAll<HTMLButtonElement>(".vt-sort").forEach((b) => {
+      b.addEventListener("click", () => {
+        const key = b.dataset.key!; const num = b.dataset.num === "1";
+        sort(key, num, current.key === key ? -current.dir : num ? -1 : 1);
+      });
+    });
+  });
+</script>
