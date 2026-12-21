@@ -81,6 +81,12 @@ const IOC = (path: string, name: string): SourceRef => ({
 // side-session-notes/variety-sources-A.md and -B.md (21 Dec 2026).
 export const SOURCES: Record<string, SourceRef> = {
   // Round-4 lab sources (slot research, Dec 2026)
+  "umbria-moraiolo": { cite: "Regione Umbria, 2016", title: "Olivo Moraiolo, scheda identificativa (regional register of native genetic resources, no. 9)", venue: "Regione Umbria", url: "https://biodiversita.umbria.parco3a.org/wp-content/uploads/2020/04/Scheda-Iscrizione-Registro-Regionale-Olivo-Moraiolo.pdf" },
+  cordeiro2010: { cite: "Cordeiro et al., 2010", title: "Galega Vulgar (Variedades de oliveira)", venue: "Vida Rural, November 2010; INRB and INIA", url: "https://www.ccdrc.pt/wp-content/uploads/2025/02/018_variedades_oliveira_galega_vulgar_nov10.pdf" },
+  moral2017: { cite: "Moral et al., 2017", title: "Variability in susceptibility to anthracnose in the World Collection of Olive Cultivars of Cordoba", venue: "Frontiers in Plant Science 8, 1892", url: "https://doi.org/10.3389/fpls.2017.01892" },
+  boscia2019: { cite: "Boscia et al., 2019", title: "Response of a large number of olive cultivars to infections by Xylella fastidiosa subsp. pauca ST53", venue: "Conference presentation, CNR-IPSP Bari, hosted by EFSA", url: "https://efsa.europa.eu/sites/default/files/event/191029-xylella/S9.P3%20BOSCIA.pdf" },
+  markakis2022: { cite: "Markakis et al., 2022", title: "Evaluation of olive varieties resistance for sustainable management of Verticillium wilt", venue: "Sustainability 14, 9342", url: "https://doi.org/10.3390/su14159342" },
+  kahramanoglu2019: { cite: "Kahramanoğlu, 2019", title: "Yield and oil quality of Picual and Koroneiki olive cultivars under high density planting in Northern Cyprus", venue: "Anadolu Journal of Agricultural Sciences 34", url: "https://doi.org/10.7161/omuanajas.466015" },
   "ioc-italy2012": { cite: "International Olive Council, 2012", title: "Policies: Italy", venue: "International Olive Council country profile, citing UNAPROL", url: "https://www.internationaloliveoil.org/wp-content/uploads/2019/11/ENGLISH_POLICY_ITALY-2012_OK.pdf" },
   "ioc-france2012": { cite: "International Olive Council, 2012", title: "Politique: France", venue: "International Olive Council country profile", url: "https://www.internationaloliveoil.org/wp-content/uploads/2019/11/FRANCAIS_politique_France_2012.pdf" },
   "olivaterm-es": { cite: "OlivaTerm, Spanish entries", title: "OlivaTerm: glosario del olivar y el aceite", venue: "University of Jaén, 2024", url: "https://olivaterm.ujaen.es/es/" },

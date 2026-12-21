@@ -384,13 +384,13 @@ const intensityWord = c.intensity[v.intensity];
                 <p class="pd-k"><span class="ico" style="--ico:url(/icons/caraf-2.svg);"></span>Oil yield{slotN.yield.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
                 <p class={sl.yield ? "pd-v" : "pd-v pd-none"}>{sl.yield ? (sl.yield.pct ? (sl.yield.pct[0] === sl.yield.pct[1] ? `About ${sl.yield.pct[0]}%` : `${sl.yield.pct[0]}–${sl.yield.pct[1]}%`) : sl.yield.v.split(/[;,]/)[0]) : "Not published"}</p>
                 <div class="pa-band pd-vis"><span>{sl.yield?.pct && <b style={`left:${(sl.yield.pct[0] / 30) * 100}%;width:${Math.max(1.6, ((sl.yield.pct[1] - sl.yield.pct[0]) / 30) * 100)}%;`}></b>}</span><p><i>0</i><i>10</i><i>20</i><i>30%</i></p></div>
-                <p class="pd-sub">{sl.yield ? (sl.yield.pct ? "Oil as a share of the fruit's weight" : sl.yield.v) : "Oil as a share of the fruit's weight"}</p>
+                <p class="pd-sub">{sl.yield && !/^(About )?[\d–]+% of the fruit's weight$/.test(sl.yield.v) && sl.yield.v.split(/[;,]/)[0] !== sl.yield.v ? sl.yield.v : "Oil as a share of the fruit's weight"}</p>
               </article>
               <article class="pd-tile">
                 <p class="pd-k"><span class="ico" style="--ico:url(/icons/mortar.svg);"></span>Table olive{slotN.table.map((n) => <a href={`#src-${n}`} class="sup">[{n}]</a>)}</p>
                 <p class={sl.table ? "pd-v" : "pd-v pd-none"}>{sl.table ? TABLE_LEVEL[sl.table.level] : "Not published"}</p>
                 <div class="pd-steps pd-vis">{[1, 2, 3].map((n) => <span class={sl.table && n === sl.table.level ? "on" : ""}>{TABLE_LEVEL[n as 1 | 2 | 3]}</span>)}</div>
-                {sl.table && <p class="pd-sub">{sl.table.v}</p>}
+                {sl.table && sl.table.v !== "Grown for oil" && <p class="pd-sub">{sl.table.v}</p>}
               </article>
             </div>
 
