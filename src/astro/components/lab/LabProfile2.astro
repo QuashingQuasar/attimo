@@ -16,6 +16,7 @@ import LabSwitch from "@astro/components/lab/LabSwitch.astro";
 import LabTile from "@astro/components/lab/LabTile.astro";
 import type { Locale } from "@/lib/i18n/config";
 import { MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
+import { FACE_CSS } from "@/components/IndexDeck";
 import { VARIETIES, SOURCES, varietyHrefFor, hubHrefFor, type Variety, type VarietySlug, type CountryKey } from "@/lib/varieties/data";
 import { PHOTOS, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/varieties/specimen";
 import { SLOTS } from "@/lib/varieties/slots";
@@ -116,7 +117,8 @@ const fill = (list: Tile[], cols: number) => {
 
   <main>
     {/* Rail: all fifteen, one click away, in every layout */}
-    <div class="p2-top"><a class="p2-back" href={live ? hubHrefFor(c.lang) : "/lab/atlas"}><span aria-hidden="true">←</span>{c.atlas.card.backToMap}</a></div>
+    <div class="p2-railrow">
+    <a class="p2-back" href={live ? hubHrefFor(c.lang) : "/lab/atlas"} aria-label={c.atlas.card.backToMap}><i aria-hidden="true"></i><span>{c.atlas.card.mapLabel}</span></a>
     <nav class="p2-rail" aria-label="All varieties">
       {ordered.map((x) => (
         <a href={self(x.slug)} class={x.slug === v.slug ? "is-on" : ""} style={`--cc:${COUNTRY_COLOUR[x.country]};`} title={x.name}>
@@ -124,6 +126,7 @@ const fill = (list: Tile[], cols: number) => {
         </a>
       ))}
     </nav>
+    </div>
 
     {/* Identity: shared by D, E and G; F builds its own first screen */}
     {mode !== "f" && (
@@ -293,15 +296,35 @@ const fill = (list: Tile[], cols: number) => {
           <a href={self(next.slug)} class="p2-next"><span>{next.name}</span><img src={PHOTOS[next.slug].src} alt="" loading="lazy" /><span>→</span></a>
         </nav>
         {bottles.length > 0 && (
-          <div class="p2-block">
-            <h2>Where to taste {v.name}</h2>
-            <ul class="p2-oils">
+          <div class="p2-block p2-tasting">
+            <h2>Oils with {v.name}</h2>
+            <ul class="p2-oilcards">
               {bottles.map((o) => (
-                <li><a href={o.indexPath}>
-                  <span class="p2-oil-img">{o.image && <img src={o.image} alt="" loading="lazy" />}</span>
-                  <span class="p2-oil-name"><b>{o.brand} {o.oil}</b><small>{o.harvest ?? ""}</small></span>
-                  <span class="p2-oil-val"><b>{fmtTotal(o)}</b><small>mg/kg · IOC Method 2</small></span>
-                </a></li>
+                <li>
+                  <article class="ix-card" style={`--rc:#CDDB2D; --field:${o.field};`} aria-labelledby={`oil-${o.id}`}>
+                    <div class="dk-face dk-front">
+                      <div class="dk-photo">
+                        <p class="dk-rank">{o.score !== null ? <><b title={`Polyphenol Index score ${o.score}/100`}>{num(o.score)}</b><span class="dk-sr">Polyphenol Index score, of 100</span></> : <span class="ns">No score</span>}</p>
+                        {o.cutout ? <img src={o.cutout} alt={`${o.brand} ${o.oil} bottle`} loading="lazy" draggable="false" /> : <span class="none" role="img" aria-label={`${o.brand} ${o.oil}, no photo`}></span>}
+                      </div>
+                      <div class="dk-body">
+                        <div>
+                          <h3 class="dk-name" id={`oil-${o.id}`}><a class="dk-namebtn" href={o.indexPath}><b>{o.brand}</b> <span>{o.oil}</span></a></h3>
+                          <p class="dk-from">{[o.harvest, o.origin === "not stated" ? o.country : o.origin].filter(Boolean).join(" · ")}</p>
+                        </div>
+                        <dl class="dk-figs">
+                          <div class="dk-total"><dt class="dk-lab">On IOC Method 2</dt><dd>{o.total ? <b>{fmtTotal(o)}<small>mg/kg</small></b> : <b class="na">Not published</b>}</dd></div>
+                          {o.total && (o.total.measured
+                            ? <div class="dk-print"><dt class="dk-lab">Measured by IOC Method 2, as printed</dt></div>
+                            : <div class="dk-print"><dt class="dk-lab">As printed by {o.printedMethod}</dt><dd><b>{o.printedTotal !== null ? num(o.printedTotal) : "–"}<small>mg/kg</small></b></dd></div>)}
+                          <div class="dk-pair"><dt class="dk-lab">Oleocanthal</dt><dd>{o.oleocanthal ? <b>{o.oleocanthal.measured ? "" : "~"}{num(o.oleocanthal.value)}<small>mg/kg</small></b> : <b class="na">Not published</b>}</dd></div>
+                          <div class="dk-pair"><dt class="dk-lab">Oleacein</dt><dd>{o.oleacein ? <b>{o.oleacein.measured ? "" : "~"}{num(o.oleacein.value)}<small>mg/kg</small></b> : <b class="na">Not published</b>}</dd></div>
+                        </dl>
+                      </div>
+                      <div class="dk-foot p2-oilfoot"><span class="dk-btn">See in Polyphenol Index</span></div>
+                    </div>
+                  </article>
+                </li>
               ))}
             </ul>
           </div>
@@ -323,12 +346,20 @@ const fill = (list: Tile[], cols: number) => {
       </div>
     </section>
   </main>
+<script>
+  document.querySelectorAll(".p2-rail").forEach((r) => {
+    const on = r.querySelector<HTMLElement>("a.is-on");
+    if (on && r.scrollWidth > r.clientWidth) r.scrollLeft = on.offsetLeft - r.clientWidth / 2 + on.offsetWidth / 2;
+  });
+</script>
+
 
   {["poly", "intensity", "tastes", "uses", "blend", "awards"].map((n) => <link rel="preload" as="image" type="image/svg+xml" crossorigin="anonymous" href={`/icons/atlas/${n}.svg`} />)}
   <Footer locale={locale} />
   {!live && <LabSwitch current={{ profile: mode, slug: v.slug }} />}
 </div>
 
+<style is:inline set:html={FACE_CSS}></style>
 <style>
   section.hero-full { height: auto; }
   .p2 { background: var(--l-bg); color: var(--l-ink); font-family: 'Space Grotesk', sans-serif; }
@@ -346,12 +377,11 @@ const fill = (list: Tile[], cols: number) => {
   .p2-src a { color: var(--l-acc); text-decoration: none; }
 
   /* Rail */
-  .p2-top { position: relative; z-index: 5; max-width: 1320px; margin: 0 auto; padding: 96px 40px 0; }
-  .p2-back { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border-radius: 999px; font-size: .95rem; font-weight: 600; color: var(--l-ink); background: rgb(var(--l-ink-rgb) / .06); box-shadow: inset 0 0 0 1px rgb(var(--l-ink-rgb) / .14); text-decoration: none; transition: background .2s, box-shadow .2s; }
-  .p2-back span { font-size: 1.1rem; line-height: 1; transition: transform .2s; }
-  .p2-back:hover { background: rgb(var(--l-ink-rgb) / .1); box-shadow: inset 0 0 0 1px var(--l-acc); }
-  .p2-back:hover span { transform: translateX(-3px); }
-  .p2-rail { position: relative; z-index: 5; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; max-width: 1320px; margin: 0 auto; padding: 18px 40px 0; }
+  .p2-railrow { position: relative; z-index: 5; display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 24px; max-width: 1320px; margin: 0 auto; padding: 104px 40px 0; }
+  .p2-back { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 10px; border-radius: 999px; color: var(--l-ink); text-decoration: none; font-size: .9rem; font-weight: 600; box-shadow: 0 0 0 2px rgb(var(--l-ink-rgb) / .08); transition: transform .2s, box-shadow .2s; }
+  .p2-back i { width: 28px; height: 28px; flex: none; background: var(--l-acc); -webkit-mask: url(/icons/atlas/where.svg) center/contain no-repeat; mask: url(/icons/atlas/where.svg) center/contain no-repeat; }
+  .p2-back:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--l-acc); }
+  .p2-rail { position: relative; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
   .p2-rail a { position: relative; width: 40px; height: 40px; border-radius: 999px; box-shadow: 0 0 0 2px rgb(var(--l-ink-rgb) / .08); transition: transform .2s, box-shadow .2s; }
   .p2-rail img { width: 100%; height: 100%; border-radius: 999px; object-fit: cover; filter: saturate(.75) brightness(.8); transition: filter .2s; }
   .p2-rail a span { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .75rem; opacity: 0; pointer-events: none; transition: opacity .15s; }
@@ -462,13 +492,17 @@ const fill = (list: Tile[], cols: number) => {
   .p2-next { text-align: right; }
   .p2-block { margin-top: 72px; }
   .p2-block h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.6rem); text-transform: uppercase; margin-bottom: 22px; }
-  .p2-oils { display: grid; gap: 8px; max-width: 900px; }
-  .p2-oils a { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: center; padding: 10px 16px 10px 10px; border-radius: 14px; transition: background-color .15s;  text-decoration: none; color: var(--l-ink); }
-  .p2-oils a:hover { background: rgb(var(--l-ink-rgb) / .05); }
-  .p2-oil-img { width: 48px; height: 48px; border-radius: 10px; background: var(--l-ink); overflow: hidden; display: grid; place-items: center; }
-  .p2-oil-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  .p2-oil-name b { display: block; font-weight: 600; } .p2-oil-name small, .p2-oil-val small { font-size: .78rem; color: rgb(var(--l-ink-rgb) / .5); }
-  .p2-oil-val { text-align: right; } .p2-oil-val b { display: block; font-size: 1.2rem; color: var(--l-acc); }
+  .p2-oilcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 300px)); gap: 28px 20px; list-style: none; padding: 0; }
+  .p2-oilcards .ix-card { position: relative; display: block; height: 560px; border-radius: 22px; --dim: 0; transition: transform .25s ease-out; }
+  .p2-oilcards .ix-card :global(.dk-face) { height: 100%; }
+  @media (hover: hover) { .p2-oilcards .ix-card:hover { transform: translateY(-4px); } .p2-oilcards .ix-card:hover .dk-btn { background: var(--ix-hover, #FFFAEA); } }
+  @media (prefers-reduced-motion: reduce) { .p2-oilcards .ix-card { transition: none; } .p2-oilcards .ix-card:hover { transform: none; } }
+  .p2-oilfoot { padding: 12px 8px 8px; }
+  .p2-oilcards .dk-total dd > b.na { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--ix-mute, #9BAA95); }
+  :global(:root[data-theme="light"]) .p2-tasting {
+    --ix-ground: #FFFAEA; --ix-fg: #0E1C15; --ix-mute: #5C6E45; --ix-panel: #FFFFFF; --ix-acc: #3B6D11;
+    --ix-rct: #1B4229; --ix-hover: #B3E58C; --ix-shadow: 0 14px 34px rgba(14, 28, 21, 0.1); --ix-inset: inset 0 0 0 0 transparent;
+  }
   .p2-rel { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; }
   .p2-sources b { font-weight: 600; color: rgb(var(--l-ink-rgb) / .85); }
   .p2-src-note { list-style: none; margin-left: -20px; margin-bottom: 6px; }
@@ -491,7 +525,13 @@ const fill = (list: Tile[], cols: number) => {
     .p2-station { width: auto; padding: 32px 20px; }
   }
   @media (max-width: 640px) {
-    .p2-head, .p2-sheet, .p2-cmp, .p2-tabs, .p2-story, .p2-tail, .p2-rail { padding-left: 20px; padding-right: 20px; }
+    .p2-head, .p2-sheet, .p2-cmp, .p2-tabs, .p2-story, .p2-tail, .p2-railrow { padding-left: 20px; padding-right: 20px; }
+    .p2-railrow { gap: 10px; align-items: center; }
+    .p2-back span { display: none; }
+    .p2-back { padding: 0 6px; }
+    .p2-rail { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 4px; margin: -4px; }
+    .p2-rail::-webkit-scrollbar { display: none; }
+    .p2-rail a { flex: none; }
     .p2-grid, .p2-grid-2, .p2-grid-3, .p2-grid-2.p2-grid-st { grid-template-columns: 1fr; }
     .p2-idrow { grid-template-columns: 1fr; }
     .p2-loc { max-width: none; }

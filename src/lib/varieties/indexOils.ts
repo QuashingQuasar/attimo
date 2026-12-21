@@ -5,6 +5,8 @@
 import { getStandardIndex, METHOD_NAME, type StdEntry } from "@/lib/polyphenolStandard";
 import { INDEX_SLUGS } from "@/lib/polyphenolIndexContent";
 import type { Variety } from "./data";
+import { getIndexCutouts } from "@/lib/indexCutouts";
+import { bottleField } from "@/lib/indexBottleFields";
 
 export interface VarietyIndexOil {
   id: string;
@@ -35,6 +37,11 @@ export interface VarietyIndexOil {
   /** The oil's own address on the English Index board. */
   indexPath: string;
   blend: boolean;
+  /** Cut-out bottle photo and the label-colour field behind it, as on the Index cards. */
+  cutout: string | null;
+  field: string;
+  oleocanthal: { value: number; measured: boolean } | null;
+  oleacein: { value: number; measured: boolean } | null;
 }
 
 const harvestSlug = (h: string | null) => (h ? h.replace("/", "-") : "not-stated");
@@ -45,7 +52,10 @@ export async function getVarietyIndexOils(v: Variety): Promise<VarietyIndexOil[]
   const replaced = new Set(all.map((e) => e.supersedes).filter(Boolean) as string[]);
   const names = new Set(v.indexNames.map((n) => n.toLowerCase()));
   const own = all.filter((e) => !replaced.has(e.id) && ((e.variety && names.has(e.variety.toLowerCase())) || v.indexBlends.includes(e.id)));
+  const cut = getIndexCutouts();
+  const est = (x: StdEntry["std"]["oleocanthal"]) => (x ? { value: x.value, measured: x.measured } : null);
   const toOil = (e: StdEntry): VarietyIndexOil => {
+    const slug = e.supersedes ?? e.id;
     const t = e.std.total;
     const printed = e.std.total?.from ?? e.readings.find((r) => r.total !== null) ?? null;
     const pairFrom = e.std.compounds?.from ?? null;
@@ -73,6 +83,10 @@ export async function getVarietyIndexOils(v: Variety): Promise<VarietyIndexOil[]
       sourceUrl: e.source_url,
       indexPath: `${INDEX_SLUGS.en}/${harvestSlug(e.harvestKey)}/${e.supersedes ?? e.id}`,
       blend: v.indexBlends.includes(e.id),
+      cutout: cut[e.id] ?? cut[slug] ?? null,
+      field: bottleField(e.id, slug),
+      oleocanthal: est(e.std.oleocanthal),
+      oleacein: est(e.std.oleacein),
     };
   };
   return own

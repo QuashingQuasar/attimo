@@ -50,6 +50,7 @@ export const en: VarietyContent = {
       regionPhoto: "Home region",
       open: "Open profile",
       backToMap: "Back to map",
+      mapLabel: "Map",
       poly: "Polyphenols",
       notes: "Tastes of",
       bestFor: "Best for",
