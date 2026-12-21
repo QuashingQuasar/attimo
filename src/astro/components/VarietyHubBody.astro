@@ -6,9 +6,10 @@ import Footer from "@astro/components/Footer.astro";
 import VarietyMap from "@astro/components/VarietyMap.astro";
 import type { Locale } from "@/lib/i18n/config";
 import { GREEN, DEEP, CREAM, ACCENT, UDC, SG, h2, eyebrow, eyebrowSm, lead, small } from "@/lib/certificates/ui";
-import { VARIETIES, SOURCES, varietyHrefFor } from "@/lib/varieties/data";
+import { VARIETIES, SOURCES, LIKE_FOR_LIKE, varietyHrefFor } from "@/lib/varieties/data";
 import type { VarietyContent } from "@/lib/varieties/types";
 import { inline, fill, numFor } from "@/lib/varieties/inline";
+import { rangeText } from "@/lib/varieties/range";
 import { indexHrefFor } from "@/lib/polyphenolIndexContent";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
 
@@ -22,7 +23,8 @@ const methodsHref = METHODS_SLUGS[lang as keyof typeof METHODS_SLUGS] ?? METHODS
 const H = c.hub;
 const ORDER = ["italy", "greece", "spain", "france", "tunisia", "portugal"] as const;
 // Default order: highest published range first; varieties without one last.
-const rows = [...VARIETIES].sort((a, b) => (b.polyphenols?.high ?? -1) - (a.polyphenols?.high ?? -1) || a.name.localeCompare(b.name));
+const mid = (v: (typeof VARIETIES)[number]) => (v.polyphenols ? rangeText(v.polyphenols, c, num).key : -1);
+const rows = [...VARIETIES].sort((a, b) => mid(b) - mid(a) || a.name.localeCompare(b.name));
 const COLS = [
   { key: "variety", label: H.table.cols.variety, num: false, w: "17%", tip: null },
   { key: "country", label: H.table.cols.country, num: false, w: "11%", tip: null },
@@ -32,6 +34,8 @@ const COLS = [
   { key: "index", label: H.table.cols.index, num: true, w: "10%", tip: H.table.tips.index },
   { key: "attimo", label: H.table.cols.attimo, num: false, w: "15%", tip: null },
 ];
+const cmpMax = Math.max(...LIKE_FOR_LIKE.rows.map((r) => r.total));
+const cmp = LIKE_FOR_LIKE.rows.map((r) => ({ ...r, v: VARIETIES.find((x) => x.slug === r.slug)!, pct: (r.total / cmpMax) * 100 }));
 const legend = ORDER.map((k) => ({ country: c.countries[k], list: VARIETIES.filter((v) => v.country === k) }));
 ---
 
@@ -40,6 +44,7 @@ const legend = ORDER.map((k) => ({ country: c.countries[k], list: VARIETIES.filt
     pageNav={[
       { label: H.nav.map, href: "#map" },
       { label: H.nav.table, href: "#table" },
+      { label: H.nav.compare, href: "#compare" },
       { label: H.nav.how, href: "#how" },
     ]} />
 
@@ -88,9 +93,9 @@ const legend = ORDER.map((k) => ({ country: c.countries[k], list: VARIETIES.filt
             </thead>
             <tbody>
               {rows.map((v, i) => {
-                const r = v.polyphenols; const n = indexCounts[v.slug] ?? 0;
+                const r = v.polyphenols; const rt = r ? rangeText(r, c, num) : null; const n = indexCounts[v.slug] ?? 0;
                 return (
-                  <tr data-order={i} data-variety={v.name} data-country={c.countries[v.country]} data-poly={r ? r.high : ""} data-intensity={v.intensity} data-use={v.uses.map((u) => c.uses[u]).join(", ")} data-index={n} data-attimo={v.attimo ? "a" : "z"} style={`border-bottom:1px dashed ${onCream(0.35)};`}>
+                  <tr data-order={i} data-variety={v.name} data-country={c.countries[v.country]} data-poly={rt ? rt.key : ""} data-intensity={v.intensity} data-use={v.uses.map((u) => c.uses[u]).join(", ")} data-index={n} data-attimo={v.attimo ? "a" : "z"} style={`border-bottom:1px dashed ${onCream(0.35)};`}>
                     <td class="px-3 py-3.5 vt-sticky" style="background-color:var(--surface);">
                       <a href={varietyHrefFor(lang, v.slug)} class="group block">
                         <span class="block group-hover:underline underline-offset-4" style={`font-family:${UDC}; font-weight:700; font-size:1.08rem; line-height:1.15; color:var(--ink);`}>{v.name}</span>
@@ -99,9 +104,9 @@ const legend = ORDER.map((k) => ({ country: c.countries[k], list: VARIETIES.filt
                     </td>
                     <td class="px-3 py-3.5" style={`font-size:.95rem; color:var(--ink);`}>{c.countries[v.country]}</td>
                     <td class="px-3 py-3.5">
-                      {r
-                        ? <><span class="block whitespace-nowrap" style={`font-family:${UDC}; font-weight:700; font-size:1.08rem; color:var(--ink);`}>{num(r.low)}–{num(r.high)} <span style={`font-family:${SG}; font-weight:400; font-size:.8rem; color:${onCream(0.6)};`}>mg/kg</span></span>
-                            <span class="block mt-0.5" style={`font-size:.8rem; color:${onCream(0.6)};`}><span class="tip-text" data-tip={c.methodTips[r.method]} tabindex="0">{c.methods[r.method]}</span> · {SOURCES[r.source].cite}</span></>
+                      {rt
+                        ? <><span class="block whitespace-nowrap" style={`font-family:${UDC}; font-weight:700; font-size:1.08rem; color:var(--ink);`}>{rt.big} <span style={`font-family:${SG}; font-weight:400; font-size:.8rem; color:${onCream(0.6)};`}>{rt.hasRange ? "mg/kg" : c.page.sheet.averageUnit}</span></span>
+                            <span class="block mt-0.5" style={`font-size:.8rem; line-height:1.35; color:${onCream(0.6)};`}>{rt.short && <>{rt.short} · </>}<span class="tip-text" data-tip={`${c.methodTips[r!.method]} ${SOURCES[r!.source].cite}.`} tabindex="0">{c.methodsShort[r!.method]}</span></span></>
                         : <span style={`font-size:.88rem; color:${onCream(0.5)};`}>{H.table.noRange}</span>}
                     </td>
                     <td class="px-3 py-3.5">
@@ -127,6 +132,29 @@ const legend = ORDER.map((k) => ({ country: c.countries[k], list: VARIETIES.filt
         <ul class="mt-5 grid gap-1.5 list-disc pl-5" style={`${small} font-size:.88rem; color:${onCream(0.7)};`}>
           {H.table.footnotes.map((f) => <li set:html={inline(fill(f, { index: indexHref, methods: methodsHref }))} />)}
         </ul>
+      </div>
+    </section>
+
+    <!-- LIKE FOR LIKE: one orchard, one method -->
+    <section id="compare" class="py-16 md:py-24 px-6 scroll-mt-24" style="background-color:var(--page-sand);">
+      <div class="container mx-auto max-w-4xl">
+        <p class="mb-5" style={`${eyebrow} color:${onCream(0.6)};`}>{H.compare.eyebrow}</p>
+        <h2 class="mb-5" style={`${h2} color:var(--ink);`}>{H.compare.h2}</h2>
+        <p class="mb-10" style={`${lead} color:${onCream(0.8)};`} set:html={inline(fill(H.compare.lead, { url: SOURCES[LIKE_FOR_LIKE.source].url }))} />
+        <ol class="grid gap-2.5" aria-label={H.compare.h2}>
+          {cmp.map((r) => (
+            <li>
+              <a href={varietyHrefFor(r.v.slug, lang)} class="vc-above" aria-hidden="true" tabindex="-1" style={`color:var(--ink);`}>{r.v.name}</a>
+              <span class="vc-track relative block">
+                <a href={varietyHrefFor(r.v.slug, lang)} class="vc-bar flex items-center rounded-md" style={`width:${r.pct}%; background-color:${ACCENT}; color:${DEEP};`}>
+                  <span class="vc-name truncate">{r.v.name}</span>
+                </a>
+                <span class="absolute top-1/2 -translate-y-1/2 whitespace-nowrap" style={`left:calc(${r.pct}% + .6rem); font-family:${SG}; font-weight:600; font-variant-numeric:tabular-nums; color:var(--ink);`}>{num(r.total)}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-6" style={`${small} font-size:.92rem; color:${onCream(0.72)};`}>{H.compare.note}</p>
       </div>
     </section>
 
@@ -164,6 +192,17 @@ const legend = ORDER.map((k) => ({ country: c.countries[k], list: VARIETIES.filt
 
 <style>
   .vt { table-layout: fixed; min-width: 860px; }
+  .vc-bar { height: 2.5rem; padding: 0 .75rem; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1rem; text-decoration: none; transition: filter .15s; }
+  .vc-bar:hover { filter: brightness(1.06); }
+  .vc-track { width: calc(100% - 4.8rem); }
+  .vc-above { display: none; }
+  @media (max-width: 480px) {
+    .vc-track { width: calc(100% - 3.4rem); }
+    .vc-bar { height: 1.1rem; padding: 0; }
+    .vc-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .vc-above { display: block; margin-bottom: .3rem; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: .9rem; text-decoration: none; }
+    .vc-track > span { font-size: .9rem; }
+  }
   .vt-wrap { overflow-x: auto; }
   .vt-sort { cursor: pointer; }
   .vt-sort:hover { text-decoration: underline; text-underline-offset: 3px; }

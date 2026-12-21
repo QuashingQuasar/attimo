@@ -26,7 +26,7 @@ export interface VarietyIndexOil {
   /** Oleocanthal + oleacein as the Index card shows it. */
   compounds: number | null;
   compoundsMeasured: boolean;
-  score: string | null;
+  score: number | null;
   rank: number | null;
   rankedInHarvest: number;
   reportPublic: boolean;

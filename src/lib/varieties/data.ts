@@ -18,7 +18,7 @@ export type UseKey = "finishing" | "allround" | "cooking" | "table";
 export type AttimoOil = "coratina" | "peranzana" | "picual" | "nocellara";
 
 /** How a total-phenol figure was measured. Ranges from different methods do not compare. */
-export type RangeMethod = "folin" | "hplc" | "nmr";
+export type RangeMethod = "folin" | "hplc" | "nmr" | "unstated";
 
 export interface SourceRef {
   /** Short citation shown inline, e.g. "Fregapane and Salvador, 2013". */
@@ -31,8 +31,11 @@ export interface SourceRef {
 }
 
 export interface PolyRange {
-  low: number;
-  high: number;
+  /** Lowest and highest figure the source gives (single oils, or averages per site or ripeness: see basis). */
+  low?: number;
+  high?: number;
+  /** Average across the source's oils, when it gives one. */
+  mean?: number;
   method: RangeMethod;
   source: keyof typeof SOURCES;
   /** Key into content.basis: the samples behind the range, worded per language. */
@@ -61,25 +64,178 @@ export interface Variety {
   factSources: (keyof typeof SOURCES)[];
 }
 
-export const SOURCES = {
-  // Filled from the sourcing notes (side-session-notes/variety-sources-*.md).
-} satisfies Record<string, SourceRef> as Record<string, SourceRef>;
+const OLIMONO = (id: string, name: string): SourceRef => ({
+  cite: "Italian database of single-variety olive oils",
+  title: `Banca dati degli oli monovarietali italiani: ${name}`,
+  venue: "AMAP Marche and CNR-IBE, editions 2022 to 2026",
+  url: `https://www.olimonovarietali.it/database/monovarietale?id=${id}`,
+});
+const IOC = (path: string, name: string): SourceRef => ({
+  cite: "IOC World Catalogue of Olive Varieties",
+  title: name,
+  venue: "International Olive Council, World Catalogue of Olive Varieties",
+  url: `https://worldolivecatalogue.internationaloliveoil.org/en/variety/${path}`,
+});
+
+// Sourcing notes, with every figure and where it was read:
+// side-session-notes/variety-sources-A.md and -B.md (21 Dec 2026).
+export const SOURCES: Record<string, SourceRef> = {
+  "olimono-coratina": OLIMONO("CORATINA", "Coratina"),
+  "olimono-peranzana": OLIMONO("PERANZANA", "Peranzana"),
+  "olimono-frantoio": OLIMONO("FRANTOIO", "Frantoio"),
+  "olimono-leccino": OLIMONO("LECCINO", "Leccino"),
+  "olimono-moraiolo": OLIMONO("MORAIOLO", "Moraiolo"),
+  "olimono-nocellara": OLIMONO("NOCELLARA%20DEL%20BELICE", "Nocellara del Belice"),
+  "ioc-coratina": IOC("italy/coratina", "Coratina"),
+  "ioc-peranzana": IOC("italy/peranzana", "Peranzana"),
+  "ioc-frantoio": IOC("italy/frantoio", "Frantoio"),
+  "ioc-leccino": IOC("italy/leccino", "Leccino"),
+  "ioc-nocellara": IOC("italy/nocellara-del-belice", "Nocellara del Belice"),
+  "ioc-picholine": IOC("france/picholine-du-languedoc", "Picholine du Languedoc"),
+  muzzalupo2012: {
+    cite: "Muzzalupo (ed.), 2012",
+    title: "Olive Germplasm: Italian Catalogue of Olive Varieties",
+    venue: "IntechOpen",
+    url: "https://doi.org/10.5772/54437",
+  },
+  speranza2022: {
+    cite: "Speranza et al., 2022",
+    title: "Peranzana Alta Daunia table olives",
+    venue: "Foods 11: 2100",
+    url: "https://doi.org/10.3390/foods11142100",
+  },
+  surano2023: {
+    cite: "Surano et al., 2023",
+    title: "Olive cultivars resistant to Xylella fastidiosa",
+    venue: "Frontiers in Plant Science",
+    url: "https://doi.org/10.3389/fpls.2023.1343876",
+  },
+  culture2020: {
+    cite: "French Ministry of Culture, 2020",
+    title: "La culture et la transformation des olives dans le pays de Nîmes",
+    venue: "Inventaire du patrimoine culturel immatériel",
+    url: "https://www.culture.gouv.fr/fr/Media/Medias-creation-rapide/La-culture-et-la-transformation-des-olives-dans-le-pays-de-Nimes.pdf",
+  },
+  grab2013: {
+    cite: "GRAB, 2013",
+    title: "Fiche variétale Oliviers",
+    venue: "Groupe de Recherche en Agriculture Biologique",
+    url: "https://www.grab.fr/wp-content/uploads/2013/09/Fiche-Olivier-pr-visite.pdf",
+  },
+  bajoub2017: {
+    cite: "Bajoub et al., 2017",
+    title: "In-Depth Two-Year Study of Phenolic Profile Variability among Olive Oils from Autochthonous and Mediterranean Varieties in Morocco",
+    venue: "International Journal of Molecular Sciences 18(1): 52",
+    url: "https://doi.org/10.3390/ijms18010052",
+  },
+  "ioc-koroneiki": IOC("greece/koroneiki", "Koroneiki"),
+  "ioc-kalamon": IOC("greece/kalamon", "Kalamon"),
+  "ioc-picual": IOC("spain/picual", "Picual"),
+  "ioc-arbequina": IOC("spain/arbequina", "Arbequina"),
+  "ioc-hojiblanca": IOC("spain/hojiblanca", "Hojiblanca"),
+  "ioc-chetoui": IOC("tunisia/chetoui", "Chétoui"),
+  "ioc-chemlali": IOC("tunisia/chemlali-sfax", "Chemlali Sfax"),
+  "ioc-galega": IOC("portugal/galega-vulgar", "Galega Vulgar"),
+  diamantakos2021: {
+    cite: "Diamantakos et al., 2021",
+    title: "A New Definition of the Term 'High-Phenolic Olive Oil' Based on Large Scale Statistical Data of Greek Olive Oils Analyzed by qNMR",
+    venue: "Molecules 26: 1115",
+    url: "https://doi.org/10.3390/molecules26041115",
+  },
+  martinez2026: {
+    cite: "Martínez-Cañas et al., 2026",
+    title: "Phenolic content of Picual, Arbequina and other olive oils by ripening stage, Tierra de Barros",
+    venue: "Foods 15: 726",
+    url: "https://doi.org/10.3390/foods15040726",
+  },
+  borges2019: {
+    cite: "Borges et al., 2019",
+    title: "Hojiblanca and Arbequina olive oils: harvest time and antioxidant properties",
+    venue: "Antioxidants 8: 217",
+    url: "https://doi.org/10.3390/antiox8070217",
+  },
+  dabbou2009: {
+    cite: "Dabbou et al., 2009",
+    title: "Comparison of the chemical composition and the organoleptic profile of virgin olive oil from Tunisian and introduced cultivars",
+    venue: "Journal of the Science of Food and Agriculture 89: 1314–1325",
+    url: "https://doi.org/10.1002/jsfa.3588",
+  },
+  revelou2021: {
+    cite: "Revelou et al., 2021",
+    title: "Manaki olive oils of the Peloponnese",
+    venue: "Molecules 26: 4151",
+    url: "https://doi.org/10.3390/molecules26144151",
+  },
+  sales2020: {
+    cite: "Sales, Nunes and Vaz Patto, 2020",
+    title: "Achievements and Challenges towards a Sustainable Conservation and Use of 'Galega vulgar' Olea europaea Variety",
+    venue: "Agronomy 10: 1467",
+    url: "https://doi.org/10.3390/agronomy10101467",
+  },
+  diez2016: {
+    cite: "Díez et al., 2016",
+    title: "Cultivar and Tree Density As Key Factors in the Long-Term Performance of Super High-Density Olive Orchards",
+    venue: "Frontiers in Plant Science 7: 1226",
+    url: "https://doi.org/10.3389/fpls.2016.01226",
+  },
+  olivaterm: {
+    cite: "University of Jaén, OlivaTerm",
+    title: "OlivaTerm: olive growing and olive oil terminology",
+    venue: "Universidad de Jaén, 2024",
+    url: "https://olivaterm.ujaen.es/",
+  },
+  dilecce2020: {
+    cite: "Di Lecce et al., 2020",
+    title: "Eleven Monovarietal Extra Virgin Olive Oils from Olives Grown and Processed under the Same Conditions",
+    venue: "Foods 9(7): 904",
+    url: "https://doi.org/10.3390/foods9070904",
+  },
+  peres2016: {
+    cite: "Peres et al., 2016",
+    title: "Phenolic compounds of 'Galega Vulgar' and 'Cobrançosa' olive oils along early ripening stages",
+    venue: "Food Chemistry 211: 51–58",
+    url: "https://doi.org/10.1016/j.foodchem.2016.05.022",
+  },
+  miho2021: {
+    cite: "Miho et al., 2021",
+    title: "Influence of genetic and interannual factors on the phenolic profiles of virgin olive oils",
+    venue: "Food Chemistry 342: 128357",
+    url: "https://doi.org/10.1016/j.foodchem.2020.128357",
+  },
+};
+
+// One orchard, one method: Miho et al. 2021, World Olive Germplasm Bank,
+// Córdoba. Sum of nine phenols by LC-MS/MS, mg/kg, mean of three harvests
+// (Table 1). Only the eight atlas varieties the study grew.
+export const LIKE_FOR_LIKE: { source: keyof typeof SOURCES; rows: { slug: VarietySlug; total: number }[] } = {
+  source: "miho2021",
+  rows: [
+    { slug: "kalamon", total: 2514 },
+    { slug: "coratina", total: 2425 },
+    { slug: "koroneiki", total: 2132 },
+    { slug: "chetoui", total: 2122 },
+    { slug: "frantoio", total: 1944 },
+    { slug: "arbequina", total: 1148 },
+    { slug: "picual", total: 831 },
+    { slug: "hojiblanca", total: 812 },
+  ],
+};
 
 export const VARIETIES: Variety[] = [
-  { slug: "coratina", name: "Coratina", country: "italy", lon: 16.41, lat: 41.15, label: { dx: 18, dy: 26 }, intensity: 3, uses: ["finishing"], attimo: { oil: "coratina", href: "/product/coratina", current: true }, indexNames: ["Coratina"], indexBlends: [], polyphenols: null, factSources: [] },
-  { slug: "peranzana", name: "Peranzana", country: "italy", lon: 15.29, lat: 41.69, label: { dx: 16, dy: -22 }, intensity: 2, uses: ["allround", "table"], attimo: { oil: "peranzana", href: "/product/peranzana", current: true }, indexNames: ["Peranzana"], indexBlends: ["fratelli-carbone-equilibrato-2627"], polyphenols: null, factSources: [] },
-  { slug: "frantoio", name: "Frantoio", country: "italy", lon: 10.9, lat: 43.8, label: { dx: -20, dy: -30 }, intensity: 2, uses: ["allround"], attimo: null, indexNames: ["Frantoio"], indexBlends: [], polyphenols: null, factSources: [] },
-  { slug: "leccino", name: "Leccino", country: "italy", lon: 11.55, lat: 43.4, label: { dx: -40, dy: 30 }, intensity: 1, uses: ["cooking", "allround"], attimo: null, indexNames: ["Leccino"], indexBlends: ["marina-palusci-novus-2627"], polyphenols: null, factSources: [] },
-  { slug: "moraiolo", name: "Moraiolo", country: "italy", lon: 12.65, lat: 42.95, label: { dx: 22, dy: -34 }, intensity: 3, uses: ["finishing"], attimo: null, indexNames: ["Moraiolo"], indexBlends: [], polyphenols: null, factSources: [] },
-  { slug: "nocellara", name: "Nocellara del Belice", country: "italy", lon: 12.79, lat: 37.68, label: { dx: 92, dy: 30 }, intensity: 2, uses: ["allround", "table"], attimo: { oil: "nocellara", href: "/product/nocellara", current: false }, indexNames: ["Nocellara", "Nocellara del Belice"], indexBlends: [], polyphenols: null, factSources: [] },
+  { slug: "coratina", name: "Coratina", country: "italy", lon: 16.41, lat: 41.15, label: { dx: 18, dy: 26 }, intensity: 3, uses: ["finishing"], attimo: { oil: "coratina", href: "/product/coratina", current: true }, indexNames: ["Coratina"], indexBlends: [], polyphenols: { low: 332, high: 809, mean: 546, method: "folin", source: "olimono-coratina", basis: "olimono" }, factSources: ["ioc-coratina", "muzzalupo2012"] },
+  { slug: "peranzana", name: "Peranzana", country: "italy", lon: 15.29, lat: 41.69, label: { dx: 16, dy: -22 }, intensity: 2, uses: ["allround", "table"], attimo: { oil: "peranzana", href: "/product/peranzana", current: true }, indexNames: ["Peranzana"], indexBlends: ["fratelli-carbone-equilibrato-2627"], polyphenols: { low: 206, high: 655, mean: 396, method: "folin", source: "olimono-peranzana", basis: "olimono" }, factSources: ["ioc-peranzana", "muzzalupo2012", "speranza2022"] },
+  { slug: "frantoio", name: "Frantoio", country: "italy", lon: 10.9, lat: 43.8, label: { dx: -20, dy: -30 }, intensity: 2, uses: ["allround"], attimo: null, indexNames: ["Frantoio"], indexBlends: [], polyphenols: { low: 157, high: 715, mean: 509, method: "folin", source: "olimono-frantoio", basis: "olimono" }, factSources: ["ioc-frantoio"] },
+  { slug: "leccino", name: "Leccino", country: "italy", lon: 11.55, lat: 43.4, label: { dx: -40, dy: 30 }, intensity: 1, uses: ["cooking", "allround"], attimo: null, indexNames: ["Leccino"], indexBlends: ["marina-palusci-novus-2627"], polyphenols: { low: 217, high: 728, mean: 440, method: "folin", source: "olimono-leccino", basis: "olimono" }, factSources: ["ioc-leccino", "surano2023"] },
+  { slug: "moraiolo", name: "Moraiolo", country: "italy", lon: 12.65, lat: 42.95, label: { dx: 22, dy: -34 }, intensity: 3, uses: ["finishing"], attimo: null, indexNames: ["Moraiolo"], indexBlends: [], polyphenols: { low: 270, high: 632, mean: 423, method: "folin", source: "olimono-moraiolo", basis: "olimono" }, factSources: ["muzzalupo2012"] },
+  { slug: "nocellara", name: "Nocellara del Belice", country: "italy", lon: 12.79, lat: 37.68, label: { dx: 92, dy: 30 }, intensity: 2, uses: ["allround", "table"], attimo: { oil: "nocellara", href: "/product/nocellara", current: false }, indexNames: ["Nocellara", "Nocellara del Belice"], indexBlends: [], polyphenols: { low: 136, high: 581, mean: 330, method: "folin", source: "olimono-nocellara", basis: "olimono" }, factSources: ["ioc-nocellara"] },
   { slug: "picholine", name: "Picholine", country: "france", lon: 4.36, lat: 43.84, label: { dx: 0, dy: -28 }, intensity: 2, uses: ["allround", "table"], attimo: null, indexNames: ["Picholine"], indexBlends: [], polyphenols: null, factSources: [] },
-  { slug: "koroneiki", name: "Koroneiki", country: "greece", lon: 21.96, lat: 36.8, label: { dx: -48, dy: 26 }, intensity: 3, uses: ["finishing"], attimo: null, indexNames: ["Koroneiki"], indexBlends: [], polyphenols: null, factSources: [] },
-  { slug: "manaki", name: "Manaki", country: "greece", lon: 22.65, lat: 37.6, label: { dx: 36, dy: -24 }, intensity: 1, uses: ["allround"], attimo: null, indexNames: ["Manaki"], indexBlends: [], polyphenols: null, factSources: [] },
-  { slug: "kalamon", name: "Kalamon", country: "greece", lon: 22.11, lat: 37.04, label: { dx: 40, dy: 26 }, intensity: 2, uses: ["table", "allround"], attimo: null, indexNames: ["Kalamon"], indexBlends: [], polyphenols: null, factSources: [] },
-  { slug: "picual", name: "Picual", country: "spain", lon: -3.79, lat: 37.77, label: { dx: 24, dy: -24 }, intensity: 3, uses: ["finishing", "cooking"], attimo: { oil: "picual", href: "/product/picual", current: true }, indexNames: ["Picual"], indexBlends: [], polyphenols: null, factSources: [] },
-  { slug: "arbequina", name: "Arbequina", country: "spain", lon: 0.92, lat: 41.54, label: { dx: 0, dy: -26 }, intensity: 1, uses: ["cooking", "allround"], attimo: null, indexNames: ["Arbequina"], indexBlends: [], polyphenols: null, factSources: [] },
-  { slug: "hojiblanca", name: "Hojiblanca", country: "spain", lon: -4.55, lat: 37.2, label: { dx: -10, dy: 30 }, intensity: 2, uses: ["allround", "table"], attimo: null, indexNames: ["Hojiblanca"], indexBlends: [], polyphenols: null, factSources: [] },
-  { slug: "chetoui", name: "Chétoui", country: "tunisia", lon: 9.18, lat: 36.73, label: { dx: -34, dy: 30 }, intensity: 3, uses: ["finishing"], attimo: null, indexNames: ["Chetoui", "Chétoui"], indexBlends: [], polyphenols: null, factSources: [] },
+  { slug: "koroneiki", name: "Koroneiki", country: "greece", lon: 21.96, lat: 36.8, label: { dx: -48, dy: 26 }, intensity: 3, uses: ["finishing"], attimo: null, indexNames: ["Koroneiki"], indexBlends: [], polyphenols: { mean: 434, high: 2637, method: "nmr", source: "diamantakos2021", basis: "greekKoroneiki" }, factSources: [] },
+  { slug: "manaki", name: "Manaki", country: "greece", lon: 22.65, lat: 37.6, label: { dx: 36, dy: -24 }, intensity: 1, uses: ["allround"], attimo: null, indexNames: ["Manaki"], indexBlends: [], polyphenols: { mean: 260, method: "nmr", source: "diamantakos2021", basis: "greekManaki" }, factSources: [] },
+  { slug: "kalamon", name: "Kalamon", country: "greece", lon: 22.11, lat: 37.04, label: { dx: 40, dy: 26 }, intensity: 3, uses: ["table", "finishing"], attimo: null, indexNames: ["Kalamon"], indexBlends: [], polyphenols: { mean: 770, high: 4003, method: "nmr", source: "diamantakos2021", basis: "greekKalamon" }, factSources: [] },
+  { slug: "picual", name: "Picual", country: "spain", lon: -3.79, lat: 37.77, label: { dx: 24, dy: -24 }, intensity: 3, uses: ["finishing", "cooking"], attimo: { oil: "picual", href: "/product/picual", current: true }, indexNames: ["Picual"], indexBlends: [], polyphenols: { low: 409, high: 476, method: "folin", source: "martinez2026", basis: "badajoz" }, factSources: [] },
+  { slug: "arbequina", name: "Arbequina", country: "spain", lon: 0.92, lat: 41.54, label: { dx: 0, dy: -26 }, intensity: 1, uses: ["cooking", "allround"], attimo: null, indexNames: ["Arbequina"], indexBlends: [], polyphenols: { low: 150, high: 323, method: "folin", source: "martinez2026", basis: "badajoz" }, factSources: [] },
+  { slug: "hojiblanca", name: "Hojiblanca", country: "spain", lon: -4.55, lat: 37.2, label: { dx: -10, dy: 30 }, intensity: 2, uses: ["allround", "table"], attimo: null, indexNames: ["Hojiblanca"], indexBlends: [], polyphenols: { low: 367, high: 405, method: "folin", source: "borges2019", basis: "estepa" }, factSources: [] },
+  { slug: "chetoui", name: "Chétoui", country: "tunisia", lon: 10.1, lat: 36.81, label: { dx: -40, dy: 30 }, intensity: 3, uses: ["finishing"], attimo: null, indexNames: ["Chetoui", "Chétoui"], indexBlends: [], polyphenols: { low: 398, high: 446, method: "unstated", source: "dabbou2009", basis: "tunisia" }, factSources: [] },
   { slug: "galega", name: "Galega", country: "portugal", lon: -8.0, lat: 39.1, label: { dx: 0, dy: -26 }, intensity: 1, uses: ["allround", "cooking"], attimo: null, indexNames: ["Galega", "Galega Vulgar"], indexBlends: [], polyphenols: null, factSources: [] },
 ];
 

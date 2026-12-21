@@ -26,6 +26,8 @@ export interface VarietyContent {
   intensity: Record<Intensity, string>;
   uses: Record<UseKey, string>;
   methods: Record<RangeMethod, string>;
+  /** Method as a table label. */
+  methodsShort: Record<RangeMethod, string>;
   /** Tooltip per method: what it counts. */
   methodTips: Record<RangeMethod, string>;
   /** Sample basis behind each sourced range, keyed as in data.ts. */
@@ -37,11 +39,13 @@ export interface VarietyContent {
     h1: string;
     lead: string;
     mapCaption: string;
-    nav: { map: string; table: string; how: string };
+    nav: { map: string; table: string; compare: string; how: string };
     table: {
       eyebrow: string;
       h2: string;
       lead: string;
+      average: string;
+      upTo: string;
       cols: { variety: string; country: string; polyphenols: string; intensity: string; use: string; attimo: string; index: string };
       tips: { polyphenols: string; intensity: string; index: string };
       noRange: string;
@@ -49,6 +53,7 @@ export interface VarietyContent {
       soldOut: string;
       footnotes: string[];
     };
+    compare: { eyebrow: string; h2: string; lead: string; note: string; unit: string };
     how: { eyebrow: string; h2: string; lead: string; items: { k: string; t: string }[] };
     links: { index: { title: string; text: string }; methods: { title: string; text: string } };
   };
@@ -59,6 +64,10 @@ export interface VarietyContent {
       h2: string;
       range: string;
       rangeLine: string;
+      rangeLineNoMean: string;
+      meanLine: string;
+      meanLineMax: string;
+      averageUnit: string;
       noRange: string;
       noRangeLine: string;
       indexHigh: string;

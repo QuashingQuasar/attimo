@@ -14,6 +14,7 @@ import { VARIETIES, SOURCES, hubHrefFor, varietyHrefFor, type Variety } from "@/
 import type { VarietyContent } from "@/lib/varieties/types";
 import type { VarietyIndexOil } from "@/lib/varieties/indexOils";
 import { inline, fill, numFor } from "@/lib/varieties/inline";
+import { rangeText } from "@/lib/varieties/range";
 import { indexHrefFor } from "@/lib/polyphenolIndexContent";
 import { certHrefFor } from "@/lib/certificatesContent";
 import { tipsFor } from "@/lib/oilTips";
@@ -37,7 +38,15 @@ const cite = (key?: string | null) => {
 };
 const range = v.polyphenols;
 const rangeN = range ? cite(range.source) : null;
+const rt = range ? rangeText(range, c, num) : null;
 const facts = t.facts.map((f) => ({ ...f, n: cite(f.source) }));
+// Studies linked in the prose join the list too, in order of first link.
+const proseLinks = t.sections.flatMap((s) => s.blocks.flatMap((b) => ("p" in b ? [b.p] : b.ul.map((i) => i.t))))
+  .flatMap((txt) => [...txt.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]));
+for (const href of proseLinks) {
+  const key = Object.keys(SOURCES).find((k) => SOURCES[k].url === href);
+  if (key) cite(key);
+}
 
 // The Index: single-variety oils first; the highest measured total on IOC Method 2.
 const single = oils.filter((o) => !o.blend);
@@ -91,10 +100,10 @@ const hub = hubHrefFor(lang);
         <div class="rounded-2xl grid grid-cols-1 md:grid-cols-2 mb-8" style={`background-color:${GREEN}; color:${CREAM};`}>
           <div class="p-6 md:p-8">
             <p class="mb-3 flex items-center" style={`${eyebrowSm} font-size:.85rem; color:${onGreen(0.7)};`}>{c.page.sheet.range}{range && <sup class="ml-1"><a href={`#src-${rangeN}`} style={linkOnGreen}>[{rangeN}]</a></sup>}</p>
-            {range
+            {rt
               ? <>
-                  <p class="flex items-baseline gap-2 flex-wrap"><span style={`${stat} color:${ACCENT};`}>{num(range.low)}–{num(range.high)}</span><span style={`font-family:${SG}; font-size:.95rem; color:${onGreen(0.8)};`}>mg/kg</span></p>
-                  <p class="mt-3" style={`${small} color:${onGreen(0.8)};`}>{fill(c.page.sheet.rangeLine, { method: c.methods[range.method], basis: c.basis[range.basis] ?? "", source: SOURCES[range.source].cite })}<span class="tip-text ml-1" data-tip={c.methodTips[range.method]} tabindex="0" style={`text-decoration-color:${onGreen(0.5)};`}>?</span></p>
+                  <p class="flex items-baseline gap-2 flex-wrap"><span style={`${stat} color:${ACCENT};`}>{rt.big}</span><span style={`font-family:${SG}; font-size:.95rem; color:${onGreen(0.8)};`}>{rt.unit}</span></p>
+                  <p class="mt-3" style={`${small} color:${onGreen(0.8)};`}><span class="tip-text" data-tip={c.methodTips[range!.method]} tabindex="0" style={`text-decoration-color:${onGreen(0.45)};`}>{rt.line}</span></p>
                 </>
               : <>
                   <p style={`${stat} font-size:clamp(1.6rem,3vw,2.2rem); color:${ACCENT};`}>{c.page.sheet.noRange}</p>
