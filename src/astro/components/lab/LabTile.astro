@@ -13,23 +13,24 @@ interface Props {
   hrefFor?: (slug: string) => string;
   heading?: "label" | "question";
   class?: string;
+  span?: number;
 }
-const { tile: t, ns, strip, self, hrefFor, heading = "label", class: cls = "" } = Astro.props;
-const none = t.value === null;
+const { tile: t, ns, strip, self, hrefFor, heading = "label", class: cls = "", span } = Astro.props;
 const season = t.vis.kind === "season" ? t.vis.months.map((m) => ({ m: MONTH_SHORT[m], on: !!(t.vis.kind === "season" && t.vis.on && m >= t.vis.on[0] && m <= t.vis.on[1]) })) : [];
 const steps = t.vis.kind === "steps" ? t.vis.labels.map((l, i) => ({ l, on: t.vis.kind === "steps" && t.vis.on.includes(i) })) : [];
-const showValue = !none && t.vis.kind !== "list" && t.vis.kind !== "two" && t.value !== "";
+const showValue = t.value !== null && t.vis.kind !== "list" && t.vis.kind !== "two" && t.value !== "";
 ---
 
-<article class={`tl tl--${t.vis.kind} ${t.wide ? "tl--wide" : ""} ${cls}`} data-key={t.key}>
+<article class={`tl tl--${t.vis.kind} ${t.wide ? "tl--wide" : ""} ${cls}`} data-key={t.key} style={span ? `grid-column: span ${span};` : undefined}>
   <p class="tl-k"><span class="ico" style={`--ico:url(/icons/${t.icon}.svg);`}></span>{heading === "question" ? t.question : t.label}</p>
-  {heading === "question" && <p class="tl-k2">{t.label}</p>}
-  {none && <p class="tl-v tl-none">Not published</p>}
   {showValue && <p class="tl-v">{t.value}</p>}
 
-  {!none && t.vis.kind === "list" && <ul class="tl-list">{t.vis.items.map((x) => <li>{x}</li>)}</ul>}
+  {t.vis.kind === "list" && <ul class="tl-list">{t.vis.items.map((x) => <li>{x}</li>)}</ul>}
   {t.vis.kind === "band" && (
-    <div class="tl-band"><span>{!none && t.vis.to > t.vis.from && <b style={`--from:${t.vis.from}%;--to:${t.vis.to}%;`}></b>}</span><p>{t.vis.ticks.map((x) => <i>{x}</i>)}</p></div>
+    <div class="tl-band"><span><b style={`--from:${t.vis.from}%;--to:${Math.max(t.vis.to, t.vis.from + 1.5)}%;`}></b></span><p>{t.vis.ticks.map((x) => <i>{x}</i>)}</p></div>
+  )}
+  {t.vis.kind === "fill" && (
+    <div class="tl-band tl-fill"><span><b style={`--from:0%;--to:${t.vis.from}%;`}></b>{t.vis.to > t.vis.from && <b class="tl-spread" style={`--from:${t.vis.from}%;--to:${t.vis.to}%;`}></b>}</span><p>{t.vis.ticks.map((x) => <i>{x}</i>)}</p></div>
   )}
   {t.vis.kind === "steps" && (
     <div class="tl-steps">{steps.map((x) => <span class={x.on ? "on" : ""}><b></b><i>{x.l}</i></span>)}</div>
@@ -39,8 +40,8 @@ const showValue = !none && t.vis.kind !== "list" && t.vis.kind !== "two" && t.va
   )}
   {t.vis.kind === "two" && (
     <div class="tl-two">
-      {[t.vis.a, t.vis.b].map((col) => (
-        <div><p class="tl-sk">{col.k}</p>{col.items ? <ul class="tl-dots">{col.items.map((x) => <li>{x}</li>)}</ul> : <p class="tl-none tl-none-sm">Not published</p>}</div>
+      {[t.vis.a, t.vis.b].filter((col) => col.items).map((col) => (
+        <div><p class="tl-sk">{col.k}</p><ul class="tl-dots">{col.items!.map((x) => <li>{x}</li>)}</ul></div>
       ))}
     </div>
   )}
@@ -55,60 +56,55 @@ const showValue = !none && t.vis.kind !== "list" && t.vis.kind !== "two" && t.va
   )}
 
   {t.sub && <p class="tl-sub">{t.sub}</p>}
-  {ns.length > 0 && <p class="tl-src">Sources {ns.map((n, k) => <>{k ? ", " : ""}<a href={`#src-${n}`}>{n}</a></>)}</p>}
 </article>
 
 <style>
-  .tl { display: flex; flex-direction: column; gap: 12px; padding: 24px 24px 22px; border-radius: 20px; background: #15291E; border: 1px solid rgba(255,250,234,.06); color: #FFFAEA; font-family: 'Space Grotesk', sans-serif; }
+  /* Sober cells: no fills or rounded boxes; the grid around them draws hairlines. */
+  .tl { display: flex; flex-direction: column; gap: 12px; padding: 22px 26px 24px; background: var(--l-bg); color: var(--l-ink); font-family: 'Space Grotesk', sans-serif; }
   .tl--wide { grid-column: span 2; }
-  .ico { display: inline-block; flex: none; background: #CDDB2D; -webkit-mask: var(--ico) center/contain no-repeat; mask: var(--ico) center/contain no-repeat; }
-  .tl-k { display: flex; align-items: center; gap: 12px; font-size: .95rem; color: rgba(255,250,234,.72); }
-  .tl-k .ico { width: 44px; height: 44px; }
-  .tl-k2 { margin-top: -6px; font-size: .8rem; color: rgba(255,250,234,.45); }
-  .tl-v { font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
-  .tl-none { color: rgba(255,250,234,.35); font-weight: 500; font-size: 1.1rem; }
-  .tl-none-sm { font-size: .95rem; }
-  .tl-list { display: grid; gap: 2px; font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
-  .tl-sub { margin-top: auto; padding-top: 2px; font-size: .86rem; line-height: 1.5; color: rgba(255,250,234,.55); }
-  .tl-src { font-size: .78rem; color: rgba(255,250,234,.4); }
-  .tl > .tl-src:last-child { margin-top: auto; }
-  .tl-sub + .tl-src { margin-top: -4px !important; }
-  .tl-src a { color: rgba(205,219,45,.85); text-decoration: none; }
+  .ico { display: inline-block; flex: none; background: var(--l-acc); -webkit-mask: var(--ico) center/contain no-repeat; mask: var(--ico) center/contain no-repeat; }
+  .tl-k { display: flex; align-items: center; gap: 12px; font-size: .95rem; color: rgb(var(--l-ink-rgb) / .7); }
+  .tl-k .ico { width: 40px; height: 40px; }
+  .tl-v { font-size: 1.4rem; font-weight: 600; line-height: 1.25; }
+  .tl-list { display: grid; gap: 2px; font-size: 1.4rem; font-weight: 600; line-height: 1.25; }
+  .tl-sub { margin-top: auto; padding-top: 2px; font-size: .86rem; line-height: 1.5; color: rgb(var(--l-ink-rgb) / .58); }
 
   /* Visuals: every bar is the same height and fills in when the tile enters view. */
-  .tl-band span { position: relative; display: block; height: 10px; border-radius: 999px; background: rgba(255,250,234,.1); overflow: hidden; }
-  .tl-band b { position: absolute; top: 0; bottom: 0; left: var(--from); width: calc(max(var(--to) - var(--from), 1.6%)); border-radius: 999px; background: #CDDB2D; transform-origin: left; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
-  .tl-band p { display: flex; justify-content: space-between; margin-top: 8px; font-size: .78rem; color: rgba(255,250,234,.45); }
+  .tl-band span { position: relative; display: block; height: 8px; border-radius: 999px; background: rgb(var(--l-ink-rgb) / .1); overflow: hidden; }
+  .tl-band b { position: absolute; top: 0; bottom: 0; left: var(--from); width: calc(var(--to) - var(--from)); border-radius: 999px; background: var(--l-acc); transform-origin: left; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+  .tl-fill b:first-child:not(:only-child) { border-radius: 999px 0 0 999px; }
+  .tl-fill b.tl-spread { border-radius: 0 999px 999px 0; background: color-mix(in srgb, var(--l-acc) 45%, transparent); }
+  .tl-band p { display: flex; justify-content: space-between; margin-top: 8px; font-size: .78rem; color: rgb(var(--l-ink-rgb) / .45); }
   .tl-steps, .tl-season { display: grid; gap: 4px; }
   .tl-steps { grid-template-columns: repeat(3, 1fr); }
   .tl-season { grid-template-columns: repeat(6, 1fr); }
   .tl-steps span, .tl-season span { display: grid; gap: 8px; text-align: center; }
-  .tl-steps b, .tl-season b { height: 10px; border-radius: 999px; background: rgba(255,250,234,.1); transition: background-color .5s ease; }
-  .tl-steps i, .tl-season i, .tl-band i { font-style: normal; font-family: 'Space Grotesk', sans-serif; font-size: .78rem; line-height: 1.2; color: rgba(255,250,234,.45); }
-  .tl-steps span.on b, .tl-season span.on b { background: #CDDB2D; }
-  .tl-steps span.on i, .tl-season span.on i { color: #FFFAEA; font-weight: 600; }
+  .tl-steps b, .tl-season b { height: 8px; border-radius: 999px; background: rgb(var(--l-ink-rgb) / .1); transition: background-color .5s ease; }
+  .tl-steps i, .tl-season i, .tl-band i { font-style: normal; font-family: 'Space Grotesk', sans-serif; font-size: .78rem; line-height: 1.2; color: rgb(var(--l-ink-rgb) / .45); }
+  .tl-steps span.on b, .tl-season span.on b { background: var(--l-acc); }
+  .tl-steps span.on i, .tl-season span.on i { color: var(--l-ink); font-weight: 600; }
   :global(.tl-pre) .tl-band b { transform: scaleX(0); }
-  :global(.tl-pre) .tl-steps span.on b, :global(.tl-pre) .tl-season span.on b { background: rgba(255,250,234,.1); }
+  :global(.tl-pre) .tl-steps span.on b, :global(.tl-pre) .tl-season span.on b { background: rgb(var(--l-ink-rgb) / .1); }
 
-  .tl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .tl-sk { font-size: .82rem; color: rgba(255,250,234,.5); margin-bottom: 8px; }
+  .tl-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
+  .tl-sk { font-size: .82rem; color: rgb(var(--l-ink-rgb) / .55); margin-bottom: 8px; }
   .tl-dots { display: grid; gap: 6px; }
   .tl-dots li { position: relative; padding-left: 16px; font-size: 1rem; line-height: 1.4; }
-  .tl-dots li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 999px; background: #CDDB2D; }
+  .tl-dots li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 999px; background: var(--l-acc); }
 
   /* Comparison strip: all fifteen on the same scale, this one lit and named. */
   .tl-strip { position: relative; height: 34px; margin: 4px 6px 0; }
-  .tl-strip-line { position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: rgba(255,250,234,.12); }
-  .tl-strip a { position: absolute; top: 4px; left: var(--at); width: 14px; height: 14px; margin-left: -7px; border-radius: 999px; background: #3A4D40; border: 2px solid #15291E; transition: transform .2s, background-color .2s; }
-  .tl-strip a span { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .72rem; color: #FFFAEA; opacity: 0; pointer-events: none; transition: opacity .15s; }
-  .tl-strip a:hover { transform: scale(1.3); background: #FFFAEA; z-index: 2; }
+  .tl-strip-line { position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: rgb(var(--l-ink-rgb) / .12); }
+  .tl-strip a { position: absolute; top: 4px; left: var(--at); width: 14px; height: 14px; margin-left: -7px; border-radius: 999px; background: rgb(var(--l-ink-rgb) / .28); border: 2px solid var(--l-bg); transition: transform .2s, background-color .2s; }
+  .tl-strip a span { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .72rem; color: var(--l-ink); opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .tl-strip a:hover { transform: scale(1.3); background: var(--l-ink); z-index: 2; }
   .tl-strip a:hover span, .tl-strip a.is-self span { opacity: 1; }
-  .tl-strip a.is-self { background: #CDDB2D; width: 18px; height: 18px; margin-left: -9px; top: 2px; z-index: 3; }
-  .tl-strip a.is-self span { color: #CDDB2D; font-weight: 600; top: 20px; }
+  .tl-strip a.is-self { background: var(--l-acc); width: 18px; height: 18px; margin-left: -9px; top: 2px; z-index: 3; }
+  .tl-strip a.is-self span { color: var(--l-acc); font-weight: 600; top: 20px; }
   .tl-strip:hover a.is-self:not(:hover) span { opacity: 0; }
-  .tl-strip a.is-cmp { background: #FFFAEA; z-index: 2; }
-  .tl-strip a.is-cmp span { opacity: 1; color: #FFFAEA; }
+  .tl-strip a.is-cmp { background: var(--l-ink); z-index: 2; }
+  .tl-strip a.is-cmp span { opacity: 1; color: var(--l-ink); }
 
-  @media (max-width: 640px) { .tl--wide { grid-column: auto; } .tl-two { grid-template-columns: 1fr; gap: 14px; } }
+  @media (max-width: 640px) { .tl--wide { grid-column: auto; } .tl { padding: 20px 4px 22px; } }
   @media (prefers-reduced-motion: reduce) { .tl-band b, .tl-steps b, .tl-season b { transition: none; } }
 </style>

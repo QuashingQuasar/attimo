@@ -5,6 +5,7 @@
 //   map "c"  the map with lenses (country, polyphenols, intensity, harvest)
 //            and a dock of all 15 varieties under it
 // In both, the map stage fills the first screen from header to bottom edge.
+import "@astro/components/lab/lab-theme.css";
 import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
 import LabCardA from "@astro/components/lab/LabCardA.astro";
@@ -14,7 +15,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { MAP_W, MAP_H, MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
 import { VARIETIES, type CountryKey } from "@/lib/varieties/data";
 import { PHOTOS, PINS, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/varieties/specimen";
-import { labRange, RIPEN_MONTHS, SEASON, MONTH_SHORT, monthSpan, POLY_MAX } from "@/lib/varieties/lab";
+import { labRange, RIPEN_MONTHS, SEASON, MONTH_SHORT, monthSpan, POLY_MAX, polyPct, fruitClass, fruitGrams } from "@/lib/varieties/lab";
 import type { VarietyContent } from "@/lib/varieties/types";
 import { numFor } from "@/lib/varieties/inline";
 
@@ -51,6 +52,18 @@ const pins = list.map((v) => {
     monthText: monthSpan(v.slug) ?? "not published",
   };
 });
+const rows = list.map((v) => {
+  const range = labRange(v.slug);
+  const months = RIPEN_MONTHS[v.slug];
+  const fc = fruitClass(v.slug);
+  return {
+    v, range, months, grams: fruitGrams(v.slug),
+    polyMid: range ? (range.low + range.high) / 2 : -1,
+    harvestKey: months ? months[0] * 100 + months[1] : 9999,
+    fruitKey: fc ?? -1,
+    monthText: monthSpan(v.slug) ?? "",
+  };
+});
 const tokStyle = (slug: (typeof list)[number]["slug"]) => {
   const t = PHOTOS[slug].token;
   return t ? `object-position:${t.at}; transform:scale(${t.zoom}); transform-origin:${t.at};` : `object-position:${PHOTOS[slug].focal};`;
@@ -63,8 +76,8 @@ const LENSES = [
 ];
 ---
 
-<div class="lab relative">
-  <Header client:load locale={locale} />
+<div class="lab lab-root relative">
+  <Header client:load locale={locale} darkNav />
 
   <main>
     <section class={`lm hero-full lm--${map} lm-card-${card}`} data-view="map" data-lens="country">
@@ -73,7 +86,7 @@ const LENSES = [
           <div class="lm-hud">
             <div class="lm-title">
               <h1>Olive atlas</h1>
-              <p class="lm-desc">Where each olive variety grows, how its oil tastes and how many polyphenols it carries, with the study behind every figure.</p>
+              <p class="lm-desc">Hover over a variety to learn more</p>
               <div class="lm-legend">
                 {countries.map((k) => <span style={`--cc:${COUNTRY_COLOUR[k]};`}><i></i>{c.countries[k]}</span>)}
               </div>
@@ -81,6 +94,7 @@ const LENSES = [
             <div class="lm-views" role="tablist">
               <button type="button" class="lm-view" data-view="map" aria-selected="true">{A.views.map}</button>
               <button type="button" class="lm-view" data-view="collection" aria-selected="false">{A.views.collection}</button>
+              <button type="button" class="lm-view" data-view="list" aria-selected="false">List</button>
             </div>
           </div>
 
@@ -171,7 +185,6 @@ const LENSES = [
               <a class="lm-dock-item" href={profileHref(p.v.slug)} data-slug={p.v.slug} data-months={p.months} style={`--cc:${COUNTRY_COLOUR[p.v.country]};`}>
                 <span class="lm-dock-tok"><img src={PHOTOS[p.v.slug].src} alt="" loading="lazy" style={tokStyle(p.v.slug)} /></span>
                 <span class="lm-dock-text">
-                  <small>No. {specimenNo(p.v.slug)}</small>
                   <b>{p.v.slug === "nocellara" ? "Nocellara" : p.v.name}</b>
                   <em data-for="country">{c.countries[p.v.country]}</em>
                   <em data-for="poly">{p.range}{p.range !== "not published" && " mg/kg"}</em>
@@ -182,6 +195,36 @@ const LENSES = [
             ))}
           </nav>
         )}
+      </div>
+
+      <!-- LIST -->
+      <div class="lm-list" hidden>
+        <table class="lm-table">
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-sort="name">Variety</button></th>
+              <th scope="col"><button type="button" data-sort="country">Country</button></th>
+              <th scope="col"><button type="button" data-sort="poly">Polyphenols</button></th>
+              <th scope="col"><button type="button" data-sort="intensity">Intensity</button></th>
+              <th scope="col"><button type="button" data-sort="harvest">Harvest</button></th>
+              <th scope="col"><button type="button" data-sort="fruit">Olive weight</button></th>
+              <th scope="col">Tastes of</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr data-name={r.v.name} data-country={c.countries[r.v.country]} data-poly={r.polyMid} data-intensity={r.v.intensity} data-harvest={r.harvestKey} data-fruit={r.fruitKey} style={`--cc:${COUNTRY_COLOUR[r.v.country]};`}>
+                <th scope="row"><a href={profileHref(r.v.slug)}><span class="lm-row-tok"><img src={PHOTOS[r.v.slug].src} alt="" loading="lazy" style={tokStyle(r.v.slug)} /></span>{r.v.slug === "nocellara" ? "Nocellara del Belice" : r.v.name}</a></th>
+                <td><span class="lm-row-cc"><i></i>{c.countries[r.v.country]}</span><small>{c.varieties[r.v.slug].region}</small></td>
+                <td>{r.range ? <><b>{num(r.range.low)}–{num(r.range.high)}</b> mg/kg<span class="lm-row-band"><b style={`left:${polyPct(r.range.low)}%;width:${Math.max(1.5, polyPct(r.range.high) - polyPct(r.range.low))}%;`}></b></span></> : <span class="lm-row-none">–</span>}</td>
+                <td><b>{c.intensity[r.v.intensity]}</b><span class="lm-row-steps">{[1, 2, 3].map((i) => <i class={i <= r.v.intensity ? "on" : ""}></i>)}</span></td>
+                <td>{r.months ? <><b>{r.monthText}</b><span class="lm-row-season">{SEASON.map((m) => <i class={m >= r.months![0] && m <= r.months![1] ? "on" : ""}></i>)}</span></> : <span class="lm-row-none">–</span>}</td>
+                <td>{r.grams ? <b>{r.grams}</b> : <span class="lm-row-none">–</span>}</td>
+                <td class="lm-row-notes">{c.varieties[r.v.slug].notes.join(", ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       <!-- COLLECTION -->
@@ -201,41 +244,41 @@ const LENSES = [
 
 <style>
   section.hero-full { height: auto; }
-  .lab { background: #0E1C15; color: #FFFAEA; font-family: 'Space Grotesk', sans-serif; }
+  .lab { background: var(--l-bg); color: var(--l-ink); font-family: 'Space Grotesk', sans-serif; }
 
   /* The first screen: header to bottom edge, nothing else. */
   .lm-stage { height: calc(100svh - var(--announce-bar-h, 0px)); padding-top: 92px; display: flex; gap: 0; }
-  .lm[data-view="collection"] .lm-stage { display: none; }
+  .lm[data-view="collection"] .lm-stage, .lm[data-view="list"] .lm-stage { display: none; }
   .lm-mapcol { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .lm--c .lm-stage { flex-direction: column; }
 
-  .lm-hud { position: absolute; z-index: 6; top: 10px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; pointer-events: none; }
+  .lm-hud { position: absolute; z-index: 6; top: 48px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; pointer-events: none; }
   .lm-hud > * { pointer-events: auto; }
-  .lm-desc { margin-top: 12px; max-width: 34ch; font-size: .98rem; line-height: 1.5; color: rgba(255,250,234,.78); text-shadow: 0 0 10px #0E1C15; }
-  .lm-eyebrow { font-size: .85rem; color: #CDDB2D; margin-bottom: 8px; }
-  .lm-title h1 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3rem, 5.6vw, 5.8rem); line-height: .86; text-transform: uppercase; max-width: 9.5em; text-shadow: 0 0 18px #0E1C15, 0 0 6px #0E1C15; }
-  .lm-views { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(14,28,21,.8); border: 1px solid rgba(255,250,234,.14); backdrop-filter: blur(6px); }
-  .lm-view { font-weight: 600; font-size: .9rem; padding: 8px 18px; border-radius: 999px; color: rgba(255,250,234,.75); }
-  .lm-view[aria-selected="true"] { background: #CDDB2D; color: #10221B; }
+  .lm-desc { margin-top: 12px; max-width: 34ch; font-size: .98rem; line-height: 1.5; color: rgb(var(--l-ink-rgb) / .78); text-shadow: 0 0 10px var(--l-bg); }
+  .lm-eyebrow { font-size: .85rem; color: var(--l-acc); margin-bottom: 8px; }
+  .lm-title h1 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3rem, 5.6vw, 5.8rem); line-height: .86; text-transform: uppercase; max-width: 9.5em; text-shadow: 0 0 18px var(--l-bg), 0 0 6px var(--l-bg); }
+  .lm-views { display: inline-flex; padding: 4px; border-radius: 999px; background: rgb(var(--l-bg-rgb) / .8); border: 1px solid rgb(var(--l-ink-rgb) / .14); backdrop-filter: blur(6px); }
+  .lm-view { font-weight: 600; font-size: .9rem; padding: 8px 18px; border-radius: 999px; color: rgb(var(--l-ink-rgb) / .75); }
+  .lm-view[aria-selected="true"] { background: var(--l-acc); color: var(--l-on-acc); }
 
   .lm-mapbox { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
   .lm-map { position: relative; width: min(100cqw, calc(100cqh * 1000 / 542)); aspect-ratio: 1000 / 542; container-type: inline-size; }
   .lm-svg { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, #000 94%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent) intersect, linear-gradient(90deg, #000 94%, transparent); }
-  .lm-land { fill: #17291F; stroke: rgba(255,250,234,.10); stroke-width: .5; }
-  .lm-land-grow { fill: color-mix(in srgb, var(--cc) 7%, #1B3024); stroke: color-mix(in srgb, var(--cc) 45%, transparent); stroke-width: .7; }
-  .lm-cnames text { fill: rgba(255,250,234,.3); font: 500 12px 'Space Grotesk', sans-serif; }
-  .lm-leaders line { stroke: color-mix(in srgb, var(--cc) 70%, transparent); stroke-width: .8; }
-  .lm-dot { stroke: #0E1C15; stroke-width: 1.2; }
+  .lm-land { fill: var(--l-land); stroke: rgb(var(--l-ink-rgb) / .10); stroke-width: .5; }
+  .lm-land-grow { fill: color-mix(in srgb, var(--ccx) 7%, var(--l-land2)); stroke: color-mix(in srgb, var(--ccx) 45%, transparent); stroke-width: .7; }
+  .lm-cnames text { fill: rgb(var(--l-ink-rgb) / .3); font: 500 12px 'Space Grotesk', sans-serif; }
+  .lm-leaders line { stroke: color-mix(in srgb, var(--ccx) 70%, transparent); stroke-width: .8; }
+  .lm-dot { stroke: var(--l-bg); stroke-width: 1.2; }
 
   .lm-pin { --tk: clamp(36px, 5.4cqw, 72px); --sc: 1; position: absolute; width: 0; height: 0; z-index: 2; transition: opacity .3s; }
   .lm-pin.is-sel, .lm-pin:hover { z-index: 20; }
-  .lm-tok { position: absolute; left: 0; top: 0; width: var(--tk); aspect-ratio: 1; transform: translate(-50%, -50%) scale(var(--sc)); border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--cc), 0 0 0 5px #0E1C15, 0 8px 18px rgba(0,0,0,.5); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+  .lm-tok { position: absolute; left: 0; top: 0; width: var(--tk); aspect-ratio: 1; transform: translate(-50%, -50%) scale(var(--sc)); border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--ccx), 0 0 0 5px var(--l-bg), 0 8px 18px var(--l-shadow); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
   .lm-tok img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .lm-pin:hover .lm-tok, .lm-pin.is-sel .lm-tok { box-shadow: 0 0 0 3px #CDDB2D, 0 0 0 6px #0E1C15, 0 10px 24px rgba(0,0,0,.6); }
+  .lm-pin:hover .lm-tok, .lm-pin.is-sel .lm-tok { box-shadow: 0 0 0 3px var(--l-acc), 0 0 0 6px var(--l-bg), 0 10px 24px var(--l-shadow); }
   .lm-pin:hover { --sc: 1.18; }
-  .lm-name { position: absolute; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; pointer-events: none; text-shadow: 0 1px 0 #0E1C15, 0 0 6px #0E1C15, 0 0 10px #0E1C15; }
+  .lm-name { position: absolute; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; pointer-events: none; text-shadow: 0 1px 0 var(--l-bg), 0 0 6px var(--l-bg), 0 0 10px var(--l-bg); }
   .lm-name b { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(.72rem, 1.05cqw, 1rem); letter-spacing: .05em; text-transform: uppercase; }
-  .lm-name em { display: none; font-family: 'Space Grotesk', sans-serif; font-style: normal; font-size: clamp(.7rem, .95cqw, .9rem); font-weight: 600; color: #CDDB2D; }
+  .lm-name em { display: none; font-family: 'Space Grotesk', sans-serif; font-style: normal; font-size: clamp(.7rem, .95cqw, .9rem); font-weight: 600; color: var(--l-acc); }
   .lm-name.side-r { left: calc(var(--tk) * var(--sc) / 2 + 9px); top: 0; transform: translateY(-50%); }
   .lm-name.side-l { right: calc(var(--tk) * var(--sc) / 2 + 9px); top: 0; transform: translateY(-50%); align-items: flex-end; }
   .lm-name.side-t { left: 0; bottom: calc(var(--tk) * var(--sc) / 2 + 7px); transform: translateX(-50%); align-items: center; }
@@ -243,52 +286,52 @@ const LENSES = [
 
   /* Lenses (map C) */
   .lm-lenses { position: absolute; z-index: 6; left: 28px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .lm-lens-btns, .lm-months { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(14,28,21,.85); border: 1px solid rgba(255,250,234,.14); backdrop-filter: blur(6px); }
-  .lm-lens, .lm-month { font-weight: 600; font-size: .88rem; padding: 7px 15px; border-radius: 999px; color: rgba(255,250,234,.75); transition: background .2s, color .2s; }
+  .lm-lens-btns, .lm-months { display: inline-flex; padding: 4px; border-radius: 999px; background: rgb(var(--l-bg-rgb) / .85); border: 1px solid rgb(var(--l-ink-rgb) / .14); backdrop-filter: blur(6px); }
+  .lm-lens, .lm-month { font-weight: 600; font-size: .88rem; padding: 7px 15px; border-radius: 999px; color: rgb(var(--l-ink-rgb) / .75); transition: background .2s, color .2s; }
   .lm-month { padding: 6px 12px; font-size: .82rem; }
-  .lm-lens[aria-pressed="true"], .lm-month[aria-pressed="true"] { background: #CDDB2D; color: #10221B; }
+  .lm-lens[aria-pressed="true"], .lm-month[aria-pressed="true"] { background: var(--l-acc); color: var(--l-on-acc); }
   .lm-months { display: none; }
   .lm[data-lens="harvest"] .lm-months { display: inline-flex; }
-  .lm-lens-note { display: none; font-size: .82rem; color: rgba(255,250,234,.6); text-shadow: 0 0 8px #0E1C15; }
+  .lm-lens-note { display: none; font-size: .82rem; color: rgb(var(--l-ink-rgb) / .6); text-shadow: 0 0 8px var(--l-bg); }
   .lm[data-lens="country"] .lm-lens-note[data-for="country"], .lm[data-lens="poly"] .lm-lens-note[data-for="poly"], .lm[data-lens="intensity"] .lm-lens-note[data-for="intensity"], .lm[data-lens="harvest"] .lm-lens-note[data-for="harvest"] { display: block; }
   .lm[data-lens="poly"] .lm-pin { --sc: var(--ps); }
   .lm[data-lens="intensity"] .lm-pin { --sc: var(--is); }
   .lm[data-lens="poly"] .lm-name em[data-for="poly"], .lm[data-lens="intensity"] .lm-name em[data-for="intensity"], .lm[data-lens="harvest"] .lm-name em[data-for="harvest"] { display: block; }
   .lm-pin.is-dim { opacity: .18; }
   .lm-olives { display: inline-flex; gap: 3px; }
-  .lm-olives span { width: 9px; height: 14px; background: rgba(255,250,234,.2); -webkit-mask: url(/icons/olive.svg) center/contain no-repeat; mask: url(/icons/olive.svg) center/contain no-repeat; }
-  .lm-olives span.on { background: #CDDB2D; }
+  .lm-olives span { width: 9px; height: 14px; background: rgb(var(--l-ink-rgb) / .2); -webkit-mask: url(/icons/olive.svg) center/contain no-repeat; mask: url(/icons/olive.svg) center/contain no-repeat; }
+  .lm-olives span.on { background: var(--l-acc); }
 
-  .lm-legend { margin-top: 14px; max-width: 300px; display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: .82rem; color: rgba(255,250,234,.7); text-shadow: 0 0 8px #0E1C15; }
+  .lm-legend { margin-top: 14px; max-width: 300px; display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: .82rem; color: rgb(var(--l-ink-rgb) / .7); text-shadow: 0 0 8px var(--l-bg); }
   .lm-legend span { display: inline-flex; align-items: center; gap: 7px; }
-  .lm-legend i { width: 9px; height: 9px; border-radius: 999px; background: var(--cc); }
+  .lm-legend i { width: 9px; height: 9px; border-radius: 999px; background: var(--ccx); }
   .lm--c:not([data-lens="country"]) .lm-legend { display: none; }
 
   /* Map B: the specimen panel */
   .lm-panel { flex: none; width: clamp(360px, 28vw, 440px); height: 100%; padding: 6px 28px 18px 8px; display: flex; flex-direction: column; gap: 12px; }
   .lm-pager { display: flex; align-items: center; justify-content: space-between; }
-  .lm-pg { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255,250,234,.2); color: #FFFAEA; font-size: 1.1rem; transition: background .2s, color .2s; }
-  .lm-pg:hover { background: #CDDB2D; color: #10221B; border-color: #CDDB2D; }
-  .lm-pg-label { font-size: .9rem; color: rgba(255,250,234,.6); }
-  .lm-pg-label b { color: #FFFAEA; font-family: 'UDC Working Man Sans', sans-serif; font-size: 1.1rem; }
+  .lm-pg { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgb(var(--l-ink-rgb) / .2); color: var(--l-ink); font-size: 1.1rem; transition: background .2s, color .2s; }
+  .lm-pg:hover { background: var(--l-acc); color: var(--l-on-acc); border-color: var(--l-acc); }
+  .lm-pg-label { font-size: .9rem; color: rgb(var(--l-ink-rgb) / .6); }
+  .lm-pg-label b { color: var(--l-ink); font-family: 'UDC Working Man Sans', sans-serif; font-size: 1.1rem; }
   .lm-panel-cards { flex: 1; min-height: 0; display: grid; place-items: start center; }
   .lm-panel-card { width: 100%; }
   .lm-card-a .lm-panel-card { width: min(100%, calc((100svh - 92px - 140px) * 5 / 7)); margin: 0 auto; }
-  .lm-open { align-self: center; font-weight: 600; color: #CDDB2D; text-decoration: underline; text-underline-offset: 4px; }
+  .lm-open { align-self: center; font-weight: 600; color: var(--l-acc); text-decoration: underline; text-underline-offset: 4px; }
 
   /* Map C: the dock, and the card that floats over the map */
-  .lm-dock { flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 12px 28px 16px; border-top: 1px solid rgba(255,250,234,.1); background: #0B1711; scrollbar-width: thin; }
-  .lm-dock-item { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 14px; border: 1px solid rgba(255,250,234,.1); text-decoration: none; color: #FFFAEA; transition: border-color .2s, background .2s, opacity .3s; }
-  .lm-dock-item:hover, .lm-dock-item.is-sel { border-color: #CDDB2D; background: rgba(205,219,45,.08); }
+  .lm-dock { flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 12px 28px 16px; border-top: 1px solid rgb(var(--l-ink-rgb) / .1); background: var(--l-bg2); scrollbar-width: thin; }
+  .lm-dock-item { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 14px; border: 1px solid rgb(var(--l-ink-rgb) / .1); text-decoration: none; color: var(--l-ink); transition: border-color .2s, background .2s, opacity .3s; }
+  .lm-dock-item:hover, .lm-dock-item.is-sel { border-color: var(--l-acc); background: color-mix(in srgb, var(--l-acc) 8%, transparent); }
   .lm-dock-item.is-dim { opacity: .3; }
-  .lm-dock-tok { width: 44px; height: 44px; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--cc); flex: none; }
+  .lm-dock-tok { width: 44px; height: 44px; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--ccx); flex: none; }
   .lm-dock-tok img { width: 100%; height: 100%; object-fit: cover; }
   .lm-dock-text { display: flex; flex-direction: column; line-height: 1.2; }
-  .lm-dock-text small { font-size: .7rem; color: rgba(255,250,234,.5); }
+  .lm-dock-text small { font-size: .7rem; color: rgb(var(--l-ink-rgb) / .5); }
   .lm-dock-text b { font-family: 'UDC Working Man Sans', sans-serif; font-size: .98rem; letter-spacing: .04em; text-transform: uppercase; }
-  .lm-dock-text em { display: none; font-family: 'Space Grotesk', sans-serif; font-style: normal; font-size: .78rem; font-weight: 600; color: #CDDB2D; white-space: nowrap; }
+  .lm-dock-text em { display: none; font-family: 'Space Grotesk', sans-serif; font-style: normal; font-size: .78rem; font-weight: 600; color: var(--l-acc); white-space: nowrap; }
   .lm[data-lens="country"] .lm-dock-text em[data-for="country"], .lm[data-lens="poly"] .lm-dock-text em[data-for="poly"], .lm[data-lens="intensity"] .lm-dock-text em[data-for="intensity"], .lm[data-lens="harvest"] .lm-dock-text em[data-for="harvest"] { display: block; }
-  .lm[data-lens="country"] .lm-dock-text em { color: var(--cc); }
+  .lm[data-lens="country"] .lm-dock-text em { color: var(--ccx); }
 
   .lm-float { position: absolute; z-index: 30; top: 0; left: 0; pointer-events: none; }
   .lm-float-card { pointer-events: auto; position: absolute; animation: lm-in .22s cubic-bezier(.2,.8,.2,1); }
@@ -296,8 +339,40 @@ const LENSES = [
   .lm-card-b .lm-float-card { width: 540px; }
   @keyframes lm-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
 
+  /* List: one row per variety, the same scales as the cards, sortable */
+  .lm-list { max-width: 1440px; margin: 0 auto; padding: 150px 28px 80px; }
+  .lm-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .lm-table thead th { position: sticky; top: 76px; z-index: 2; background: var(--l-bg); text-align: left; font-weight: 500; border-bottom: 1px solid rgb(var(--l-ink-rgb) / .25); }
+  .lm-table thead button { padding: 12px 14px 12px 0; font: inherit; font-size: .85rem; color: rgb(var(--l-ink-rgb) / .6); cursor: pointer; }
+  .lm-table thead button::after { content: ""; display: inline-block; margin-left: 6px; width: 0; height: 0; border: 4px solid transparent; border-top-color: currentColor; vertical-align: 1px; opacity: .35; }
+  .lm-table thead button[aria-sort="ascending"]::after { border-top-color: transparent; border-bottom-color: currentColor; vertical-align: 4px; opacity: 1; }
+  .lm-table thead button[aria-sort="descending"]::after { opacity: 1; }
+  .lm-table thead button[aria-sort] { color: var(--l-ink); }
+  .lm-table thead th:last-child { padding: 12px 0; font-size: .85rem; color: rgb(var(--l-ink-rgb) / .6); }
+  .lm-table tbody tr { border-bottom: 1px solid rgb(var(--l-ink-rgb) / .1); transition: background-color .15s; }
+  .lm-table tbody tr:hover { background: rgb(var(--l-ink-rgb) / .04); }
+  .lm-table td, .lm-table tbody th { padding: 14px 18px 14px 0; vertical-align: middle; text-align: left; font-weight: 400; }
+  .lm-table tbody th a { display: flex; align-items: center; gap: 14px; color: var(--l-ink); text-decoration: none; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+  .lm-table tbody th a:hover { color: var(--l-acc); }
+  .lm-row-tok { width: 44px; height: 44px; flex: none; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--ccx); }
+  .lm-row-tok img { width: 100%; height: 100%; object-fit: cover; }
+  .lm-table td b { font-weight: 600; white-space: nowrap; }
+  .lm-table td small { display: block; font-size: .8rem; color: rgb(var(--l-ink-rgb) / .55); }
+  .lm-row-cc { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; }
+  .lm-row-cc i { width: 8px; height: 8px; border-radius: 999px; background: var(--ccx); }
+  .lm-row-band { position: relative; display: block; width: 120px; height: 6px; margin-top: 7px; border-radius: 999px; background: rgb(var(--l-ink-rgb) / .1); }
+  .lm-row-band b { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--l-acc); }
+  .lm-row-steps, .lm-row-season { display: grid; gap: 3px; margin-top: 7px; }
+  .lm-row-steps { grid-template-columns: repeat(3, 26px); }
+  .lm-row-season { grid-template-columns: repeat(6, 16px); }
+  .lm-row-steps i, .lm-row-season i { height: 6px; border-radius: 999px; background: rgb(var(--l-ink-rgb) / .1); }
+  .lm-row-steps i.on, .lm-row-season i.on { background: var(--l-acc); }
+  .lm-row-none { color: rgb(var(--l-ink-rgb) / .35); }
+  .lm-row-notes { color: rgb(var(--l-ink-rgb) / .75); min-width: 180px; }
+  @media (max-width: 900px) { .lm-list { padding: 110px 12px 48px; overflow-x: auto; } .lm-table { min-width: 880px; } }
+
   /* Collection */
-  .lm-collection { max-width: 1440px; margin: 0 auto; padding: 120px 28px 64px; }
+  .lm-collection { max-width: 1440px; margin: 0 auto; padding: 150px 28px 64px; }
   .lm-grid { display: grid; gap: 24px; }
   .lm-grid-a { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
   .lm-grid-b { grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); }
@@ -329,19 +404,37 @@ const LENSES = [
   // Views
   const views = document.querySelectorAll<HTMLButtonElement>(".lm-view");
   const coll = document.querySelector<HTMLElement>(".lm-collection")!;
+  const listEl = document.querySelector<HTMLElement>(".lm-list")!;
   const showView = (v: string) => {
     stage.dataset.view = v;
     views.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
     coll.hidden = v !== "collection";
+    listEl.hidden = v !== "list";
     history.replaceState(null, "", v === "map" ? location.pathname : `#${v}`);
   };
   views.forEach((b) => b.addEventListener("click", () => showView(b.dataset.view!)));
-  if (location.hash === "#collection") showView("collection");
+  if (location.hash === "#collection" || location.hash === "#list") showView(location.hash.slice(1));
 
   // A collection view needs a way back: the switch sits in the collection header.
   const back = document.querySelector<HTMLElement>(".lm-views")!.cloneNode(true) as HTMLElement;
   back.style.marginBottom = "28px";
   coll.prepend(back);
+  const back2 = back.cloneNode(true) as HTMLElement;
+  listEl.prepend(back2);
+  back2.querySelectorAll<HTMLButtonElement>(".lm-view").forEach((b) => b.addEventListener("click", () => { showView(b.dataset.view!); syncViews(); }));
+
+  // List: click a column to sort; again to reverse.
+  const tbody = listEl.querySelector("tbody")!;
+  listEl.querySelectorAll<HTMLButtonElement>("[data-sort]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.sort!;
+    const dir = b.getAttribute("aria-sort") === "descending" ? 1 : b.getAttribute("aria-sort") === "ascending" ? -1 : (k === "name" || k === "country" || k === "harvest" ? 1 : -1);
+    listEl.querySelectorAll("[data-sort]").forEach((x) => x.removeAttribute("aria-sort"));
+    b.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
+    const val = (r: HTMLElement) => (k === "name" || k === "country" ? r.dataset[k]! : Number(r.dataset[k]));
+    [...tbody.querySelectorAll<HTMLElement>("tr")]
+      .sort((a, z) => { const x = val(a), y = val(z); return (typeof x === "string" ? x.localeCompare(y as string) : (x as number) - (y as number)) * dir; })
+      .forEach((r) => tbody.append(r));
+  }));
   back.querySelectorAll<HTMLButtonElement>(".lm-view").forEach((b) => b.addEventListener("click", () => { showView(b.dataset.view!); syncViews(); }));
   const syncViews = () => document.querySelectorAll<HTMLButtonElement>(".lm-view").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === stage.dataset.view)));
   views.forEach((b) => b.addEventListener("click", syncViews));

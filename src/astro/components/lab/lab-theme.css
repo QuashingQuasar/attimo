@@ -1,0 +1,17 @@
+/* LAB atlas colours, dark and light. The site sets <html data-theme> before
+   paint (saved choice, else the device); every lab component reads these. */
+:root {
+  --l-bg: #0E1C15; --l-bg-rgb: 14 28 21; --l-bg2: #0B1711; --l-card: #15291E;
+  --l-ink: #FFFAEA; --l-ink-rgb: 255 250 234;
+  --l-acc: #CDDB2D; --l-on-acc: #10221B;
+  --l-land: #17291F; --l-land2: #1B3024; --l-shadow: rgba(0,0,0,.55);
+}
+:root[data-theme="light"] {
+  --l-bg: #FFFAEA; --l-bg-rgb: 255 250 234; --l-bg2: #F5EFD8; --l-card: #FFFDF5;
+  --l-ink: #1B4229; --l-ink-rgb: 27 66 41;
+  --l-acc: #3B6D11; --l-on-acc: #FFFAEA;
+  --l-land: #EEE7CF; --l-land2: #E6DEC1; --l-shadow: rgba(27,66,41,.22);
+}
+/* Country colours: the pastels read on dark; on cream they are deepened. */
+.lab-root, .lab-root * { --ccx: var(--cc); }
+:root[data-theme="light"] .lab-root, :root[data-theme="light"] .lab-root * { --ccx: color-mix(in srgb, var(--cc) 58%, #1B4229); }

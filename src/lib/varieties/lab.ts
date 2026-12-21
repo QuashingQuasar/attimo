@@ -64,7 +64,7 @@ export const monthSpan = (slug: VarietySlug) => {
 };
 
 /** Fruit weight in grams, from the IOC World Catalogue's weight class. */
-const GRAMS: Record<1 | 2 | 3, string> = { 1: "under 2 g", 2: "2–4 g", 3: "4–6 g" };
+const GRAMS: Record<1 | 2 | 3, string> = { 1: "Under 2 g", 2: "2–4 g", 3: "4–6 g" };
 // Moraiolo: Umbria register, "Peso: Basso (< 2 g)". Manaki: medium class in
 // the Athens university notes and the OLEA databank (ripening-fruit-r3.md).
 const EXTRA_FRUIT: Partial<Record<VarietySlug, 1 | 2 | 3>> = { moraiolo: 1, manaki: 2 };

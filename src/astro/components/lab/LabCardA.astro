@@ -27,7 +27,6 @@ const Tag = href ? "a" : "div";
   <div class="ca-in">
     <div class="ca-top">
       <span class="ca-name">{v.slug === "nocellara" ? "Nocellara" : v.name}</span>
-      <span class="ca-no">No. {specimenNo(v.slug)}</span>
     </div>
     <div class="ca-photo">
       <img src={photo.src} alt={v.name} loading={eager ? "eager" : "lazy"} decoding="async" style={`object-position:${photo.focal};`} />
@@ -69,56 +68,56 @@ const Tag = href ? "a" : "div";
 
 <style>
   /* .ca is the size container; the frame inside it sizes in cqw of the card itself. */
-  .ca { container-type: inline-size; display: block; color: #FFFAEA; text-decoration: none; font-family: 'Space Grotesk', sans-serif; }
+  .ca { container-type: inline-size; display: block; color: var(--l-ink); text-decoration: none; font-family: 'Space Grotesk', sans-serif; }
   .ca-frame {
     --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%;
     position: relative;
     padding: 1.3cqw; border-radius: 5.2cqw;
-    background: linear-gradient(155deg, var(--cc), color-mix(in srgb, var(--cc) 55%, #0E1C15));
-    box-shadow: 0 18px 40px -18px rgba(0,0,0,.6);
+    background: linear-gradient(155deg, var(--ccx), color-mix(in srgb, var(--ccx) 55%, var(--l-bg)));
+    box-shadow: 0 18px 40px -18px var(--l-shadow);
     transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
   }
   .ca-frame.is-tilting { transition: transform .08s linear, box-shadow .25s; }
   .ca:hover .ca-frame, .ca-frame.is-tilting { transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px); box-shadow: 0 30px 60px -22px rgba(0,0,0,.8); }
-  .ca-shine { display: none; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--mx) var(--my), rgba(255,250,234,.22), rgba(255,250,234,0) 50%); }
+  .ca-shine { display: none; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--mx) var(--my), rgb(var(--l-ink-rgb) / .22), rgb(var(--l-ink-rgb) / 0) 50%); }
   .ca:hover .ca-shine { display: block; }
 
-  .ca-in { height: 100%; border-radius: 4cqw; background: #15291E; padding: 4.4cqw 4.8cqw 4.6cqw; display: flex; flex-direction: column; }
+  .ca-in { height: 100%; border-radius: 4cqw; background: var(--l-card); padding: 4.4cqw 4.8cqw 4.6cqw; display: flex; flex-direction: column; }
   .ca-top { display: flex; justify-content: space-between; align-items: baseline; gap: 3cqw; }
   .ca-name { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 9.6cqw; line-height: .9; text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ca-no { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 4.4cqw; color: rgba(255,250,234,.55); white-space: nowrap; }
-  .ca-photo { position: relative; margin-top: 3.4cqw; aspect-ratio: 16 / 10; border-radius: 3cqw; overflow: hidden; box-shadow: 0 0 0 .7cqw rgba(255,250,234,.85); background: #0E1C15; }
+  .ca-no { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 4.4cqw; color: rgb(var(--l-ink-rgb) / .55); white-space: nowrap; }
+  .ca-photo { position: relative; margin-top: 3.4cqw; aspect-ratio: 16 / 10; border-radius: 3cqw; overflow: hidden; box-shadow: 0 0 0 .7cqw rgb(var(--l-ink-rgb) / .85); background: var(--l-bg); }
   .ca-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ca-tag { position: absolute; left: 2.4cqw; bottom: 2.4cqw; padding: .8cqw 2.6cqw; border-radius: 999px; background: rgba(14,28,21,.85); font-size: 3.2cqw; }
-  .ca-type { margin-top: 3.4cqw; display: flex; justify-content: space-between; gap: 3cqw; font-size: 3.7cqw; color: rgba(255,250,234,.62); }
-  .ca-type span:first-child { display: inline-flex; align-items: center; gap: 1.6cqw; color: var(--cc); font-weight: 500; white-space: nowrap; }
+  .ca-tag { position: absolute; left: 2.4cqw; bottom: 2.4cqw; padding: .8cqw 2.6cqw; border-radius: 999px; background: rgb(var(--l-bg-rgb) / .85); font-size: 3.2cqw; }
+  .ca-type { margin-top: 3.4cqw; display: flex; justify-content: space-between; gap: 3cqw; font-size: 3.7cqw; color: rgb(var(--l-ink-rgb) / .62); }
+  .ca-type span:first-child { display: inline-flex; align-items: center; gap: 1.6cqw; color: var(--ccx); font-weight: 500; white-space: nowrap; }
   .ca-type span:last-child { text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ca-type i { width: 2.4cqw; height: 2.4cqw; border-radius: 999px; background: var(--cc); }
+  .ca-type i { width: 2.4cqw; height: 2.4cqw; border-radius: 999px; background: var(--ccx); }
 
   /* Each stat: label left, value right, its scale on its own line beneath. */
   .ca-stats { margin: 4.2cqw 0 0; display: grid; gap: 4.4cqw; }
   .ca-stat { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 1.8cqw; }
-  .ca-stat dt { display: flex; align-items: center; gap: 2.2cqw; font-size: 3.9cqw; color: rgba(255,250,234,.7); }
-  .ca-ico { width: 5.6cqw; height: 5.6cqw; flex: none; background: #CDDB2D; -webkit-mask: var(--ico) center/contain no-repeat; mask: var(--ico) center/contain no-repeat; }
+  .ca-stat dt { display: flex; align-items: center; gap: 2.2cqw; font-size: 3.9cqw; color: rgb(var(--l-ink-rgb) / .7); }
+  .ca-ico { width: 5.6cqw; height: 5.6cqw; flex: none; background: var(--l-acc); -webkit-mask: var(--ico) center/contain no-repeat; mask: var(--ico) center/contain no-repeat; }
   .ca-v { margin: 0; font-size: 4.3cqw; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .ca-v small { margin-left: 1cqw; font-size: 3.2cqw; font-weight: 400; color: rgba(255,250,234,.55); }
+  .ca-v small { margin-left: 1cqw; font-size: 3.2cqw; font-weight: 400; color: rgb(var(--l-ink-rgb) / .55); }
   .ca-vis { grid-column: 1 / -1; margin: 0; }
-  .ca-band { position: relative; height: 1.8cqw; border-radius: 999px; background: rgba(255,250,234,.1); }
-  .ca-band b { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: #CDDB2D; }
+  .ca-band { position: relative; height: 1.8cqw; border-radius: 999px; background: rgb(var(--l-ink-rgb) / .1); }
+  .ca-band b { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--l-acc); }
   .ca-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; }
-  .ca-steps span { height: 1.8cqw; border-radius: 999px; background: rgba(255,250,234,.1); }
-  .ca-steps span.on { background: #CDDB2D; }
+  .ca-steps span { height: 1.8cqw; border-radius: 999px; background: rgb(var(--l-ink-rgb) / .1); }
+  .ca-steps span.on { background: var(--l-acc); }
   .ca-season { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1cqw; }
   .ca-season span { display: grid; gap: 1cqw; justify-items: center; }
-  .ca-season b { width: 100%; height: 1.8cqw; border-radius: 999px; background: rgba(255,250,234,.1); }
-  .ca-season i { font-style: normal; font-size: 2.9cqw; line-height: 1; color: rgba(255,250,234,.4); }
-  .ca-season span.on b { background: #CDDB2D; }
-  .ca-season span.on i { color: #FFFAEA; font-weight: 600; }
+  .ca-season b { width: 100%; height: 1.8cqw; border-radius: 999px; background: rgb(var(--l-ink-rgb) / .1); }
+  .ca-season i { font-style: normal; font-size: 2.9cqw; line-height: 1; color: rgb(var(--l-ink-rgb) / .4); }
+  .ca-season span.on b { background: var(--l-acc); }
+  .ca-season span.on i { color: var(--l-ink); font-weight: 600; }
 
-  .ca-foot { margin-top: 4.6cqw; padding-top: 3.4cqw; border-top: 1px solid rgba(255,250,234,.12); display: flex; justify-content: space-between; align-items: center; gap: 3cqw; }
+  .ca-foot { margin-top: 4.6cqw; padding-top: 3.4cqw; border-top: 1px solid rgb(var(--l-ink-rgb) / .12); display: flex; justify-content: space-between; align-items: center; gap: 3cqw; }
   .ca-flav { font-size: 3.7cqw; font-style: italic; line-height: 1.3; }
   .ca-uses { display: flex; gap: 1.2cqw; flex: none; }
-  .ca-uses span { padding: .8cqw 2.4cqw; border-radius: 999px; background: #CDDB2D; color: #10221B; font-size: 3.2cqw; font-weight: 600; white-space: nowrap; }
+  .ca-uses span { padding: .8cqw 2.4cqw; border-radius: 999px; background: var(--l-acc); color: var(--l-on-acc); font-size: 3.2cqw; font-weight: 600; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .ca-frame { transition: none; } .ca-shine { display: none; } }
   /* lab-i-font: the site styles <i> in a serif; scale labels stay in the UI face */
   i { font-family: 'Space Grotesk', sans-serif; }

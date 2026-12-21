@@ -47,7 +47,7 @@ export const SLOTS: Record<VarietySlug, Slots> = {
     area: { v: "5,000–6,000 ha in Puglia, mostly in the north-west of the province of Foggia", src: s("ioc-peranzana") },
     grownIn: { v: "North-west of the province of Foggia; under other names in Molise and Marche; in Sardinia the same genotype grows as Bosana, the island's main variety", src: s("ioc-peranzana") },
     alsoCalled: { v: "Provenzale, Provenzana, Francese, Tondina, Bosana", src: s("muzzalupo2012", "ioc-peranzana") },
-    nameOrigin: null,
+    nameOrigin: { v: "After its origins in the French Provence; around San Severo it is also called Provenzale", src: s("muzzalupo2012") },
   },
   frantoio: {
     ripening: { v: "Medium to late, spread over several weeks", src: s("ioc-frantoio") },
@@ -144,7 +144,7 @@ export const SLOTS: Record<VarietySlug, Slots> = {
     area: { v: "About 24% of Greece's table-olive land", src: s("ioc-kalamon") },
     grownIn: { v: "Messinia, Laconia, Arcadia, Ilia, Aetolia-Acarnania and Fthiotida; spreading to Thessaly, Macedonia, Epirus, Samos and Crete", src: s("ioc-kalamon") },
     alsoCalled: { v: "Kalamata, Kalamatiani, Aetonychi, Chondrolia, Tsigkeli", src: s("ioc-kalamon") },
-    nameOrigin: null,
+    nameOrigin: { v: "From Kalamata, the town in Messinia where it is grown", src: s("ioc-kalamon") },
   },
   picual: {
     ripening: { v: "Early; the fruit comes off the tree easily, which suits machine harvesting", src: s("ioc-picual") },
@@ -204,7 +204,7 @@ export const SLOTS: Record<VarietySlug, Slots> = {
     area: { v: "About 60% of Portugal's olive trees; linked to 5 of the country's 6 protected oils", src: s("sales2020") },
     grownIn: { v: "Almost all of Portugal, with the Alentejo its main olive region", src: s("sales2020") },
     alsoCalled: { v: "Galega miúda, Molar, Negrucha, Negroa", src: s("ioc-galega") },
-    nameOrigin: null,
+    nameOrigin: { v: "Galega is Portuguese for Galician" },
   },
 };
 

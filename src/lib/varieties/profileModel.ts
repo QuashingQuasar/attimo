@@ -10,6 +10,7 @@ import type { VarietyContent } from "./types";
 
 export type Vis =
   | { kind: "band"; from: number; to: number; ticks: string[] }   // from/to in % of the scale
+  | { kind: "fill"; from: number; to: number; ticks: string[] }   // filled from 0; from→to is the spread
   | { kind: "steps"; labels: string[]; on: number[] }              // indices that are lit
   | { kind: "season"; months: number[]; on: [number, number] | null }
   | { kind: "list"; items: string[] }
@@ -30,6 +31,7 @@ export interface Tile {
   /** Position on a 0–100 scale comparable across varieties, if the tile has one. */
   scale?: { at: number; span?: [number, number] };
   wide?: boolean;
+  wideIf?: boolean;
 }
 
 export const GROUPS: { key: GroupKey; label: string; question: string }[] = [
@@ -55,13 +57,12 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
   const uniq = (xs: string[]) => [...new Set(xs)];
   const yieldPlain = sl.yield && /^(About )?[\d–]+% of the fruit.s weight$/.test(sl.yield.v);
 
-  const polyNote = range?.note ?? (v.polyphenols ? null : null);
-  return [
+  const all: Tile[] = [
     {
       key: "poly", group: "oil", label: "Polyphenols", question: "How many polyphenols does the oil carry?", icon: "flask",
       value: range ? `${num(range.low)}–${num(range.high)} mg/kg` : null,
       vis: { kind: "band", from: range ? polyPct(range.low) : 0, to: range ? polyPct(range.high) : 0, ticks: ["0", "500", "1,000"] },
-      sub: [polyNote, sl.extra?.v].filter(Boolean).join(" ") || undefined,
+      sub: sl.extra?.v,
       src: uniq([...(range?.note ? [] : v.polyphenols ? [v.polyphenols.source] : []), ...(sl.extra?.src ?? [])]),
       scale: range ? { at: (polyPct(range.low) + polyPct(range.high)) / 2, span: [polyPct(range.low), polyPct(range.high)] } : undefined,
       wide: false,
@@ -91,17 +92,17 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       scale: months ? { at: (((months[0] + months[1]) / 2 - 9) / 5) * 100, span: [((months[0] - 9) / 6) * 100, ((months[1] - 8) / 6) * 100] } : undefined,
     },
     {
-      key: "fruit", group: "fruit", label: "Fruit weight", question: "How big is the fruit?", icon: "basket-2",
-      value: grams ?? null,
+      key: "fruit", group: "fruit", label: "Olive weight", question: "How big are the olives?", icon: "basket-2",
+      value: grams ? `${grams} per olive` : null,
       vis: { kind: "band", from: fc ? ((fc - 1) / 3) * 100 : 0, to: fc ? (fc / 3) * 100 : 0, ticks: ["0", "2", "4", "6 g"] },
       src: [],
       scale: fc ? { at: ((fc - 0.5) / 3) * 100, span: [((fc - 1) / 3) * 100, (fc / 3) * 100] } : undefined,
     },
     {
       key: "yield", group: "fruit", label: "Oil yield", question: "How much oil does the fruit give?", icon: "caraf-2",
-      value: sl.yield ? (sl.yield.pct ? (sl.yield.pct[0] === sl.yield.pct[1] ? `About ${sl.yield.pct[0]}%` : `${sl.yield.pct[0]}–${sl.yield.pct[1]}%`) : sl.yield.v.split(/[;,]/)[0]) : null,
-      vis: { kind: "band", from: sl.yield?.pct ? (sl.yield.pct[0] / 30) * 100 : 0, to: sl.yield?.pct ? (Math.max(sl.yield.pct[1], sl.yield.pct[0] + 0.5) / 30) * 100 : 0, ticks: ["0", "10", "20", "30%"] },
-      sub: sl.yield && !yieldPlain && sl.yield.v.split(/[;,]/)[0] !== sl.yield.v ? sl.yield.v : "Oil as a share of the fruit's weight",
+      value: sl.yield ? (sl.yield.pct ? `${sl.yield.pct[0] === sl.yield.pct[1] ? `About ${sl.yield.pct[0]}` : `${sl.yield.pct[0]}–${sl.yield.pct[1]}`}% of the olive's weight` : sl.yield.v.split(/[;,]/)[0]) : null,
+      vis: { kind: "fill", from: sl.yield?.pct ? (sl.yield.pct[0] / 30) * 100 : 0, to: sl.yield?.pct ? (sl.yield.pct[1] / 30) * 100 : 0, ticks: ["0", "10", "20", "30%"] },
+      sub: sl.yield && !yieldPlain && sl.yield.v.split(/[;,]/)[0] !== sl.yield.v ? `${sl.yield.v.charAt(0).toUpperCase()}${sl.yield.v.slice(1)}`.replace(/the fruit's weight/, "the olive's weight") : undefined,
       src: sl.yield?.src ?? [],
       scale: sl.yield?.pct ? { at: (((sl.yield.pct[0] + sl.yield.pct[1]) / 2) / 30) * 100, span: [(sl.yield.pct[0] / 30) * 100, (sl.yield.pct[1] / 30) * 100] } : undefined,
     },
@@ -124,7 +125,8 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       key: "pests", group: "tree", label: "Pests and climate", question: "What does it stand up to, and what harms it?", icon: "column-2",
       value: sl.tolerates || sl.vulnerable ? "" : null,
       vis: { kind: "two", a: { k: "Tolerates", items: items(sl.tolerates) }, b: { k: "Vulnerable to", items: items(sl.vulnerable) } },
-      src: uniq([...srcOf(sl.tolerates), ...srcOf(sl.vulnerable)]), wide: true,
+      wideIf: !!(sl.tolerates && sl.vulnerable),
+      src: uniq([...srcOf(sl.tolerates), ...srcOf(sl.vulnerable)]),
     },
     {
       key: "where", group: "tree", label: "Where it grows", question: "Where is it grown?", icon: "amphora-2",
@@ -133,6 +135,31 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       src: uniq([...(sl.area?.src ?? []), ...(sl.grownIn?.src ?? [])]),
     },
   ];
+  // Unpublished datapoints are left out, never shown as gaps.
+  return all.filter((x) => x.value !== null).map((x) => (x.wideIf ? { ...x, wide: true } : x));
+}
+
+const MONTH_LONG: Record<number, string> = { 9: "September", 10: "October", 11: "November", 12: "December", 13: "January", 14: "February" };
+
+/** A plain summary of the datapoints, for the top of the profile. */
+export function summaryFor(v: Variety, c: VarietyContent): string[] {
+  const sl = SLOTS[v.slug];
+  const range = labRange(v.slug);
+  const months = RIPEN_MONTHS[v.slug];
+  const grams = fruitGrams(v.slug);
+  const name = v.slug === "nocellara" ? "Nocellara del Belice" : v.name;
+  const out: string[] = [];
+  const taste = ({ 1: "mild", 2: "medium", 3: "strong" } as const)[v.intensity];
+  out.push(`${name} oil has ${taste} bitterness and pepper.`);
+  if (range) out.push(`It carries ${num(range.low)} to ${num(range.high)} mg/kg of polyphenols.`);
+  if (months) {
+    const when = months[0] === months[1] ? `in ${MONTH_LONG[months[0]]}` : `from ${MONTH_LONG[months[0]]} to ${MONTH_LONG[months[1]]}`;
+    out.push(grams ? `The olives are picked ${when} and weigh ${grams.replace(/^Under/, "under").replace(/ g$/, " grams")} each.` : `The olives are picked ${when}.`);
+  }
+  if (sl.yield?.pct) out.push(`They give ${sl.yield.pct[0] === sl.yield.pct[1] ? `about ${sl.yield.pct[0]}%` : `${sl.yield.pct[0]} to ${sl.yield.pct[1]}%`} of their weight in oil.`);
+  if (sl.table?.level === 2) out.push("They are also cured as table olives.");
+  if (sl.table?.level === 3) out.push("Most of the crop is cured as table olives.");
+  return out;
 }
 
 /** Every variety's position on each comparable tile, for comparison strips. */
