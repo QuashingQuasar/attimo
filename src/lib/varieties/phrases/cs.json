@@ -751,5 +751,20 @@
   "Median": "Medián",
   "Lowest": "Nejnižší",
   "Highest": "Nejvyšší",
-  "Span": "Rozpětí"
+  "Span": "Rozpětí",
+  "Atlas order": "Pořadí atlasu",
+  "Most polyphenols": "Nejvíce polyfenolů",
+  "Most intense": "Nejintenzivnější",
+  "Earliest harvest": "Nejdřívější sklizeň",
+  "Largest olives": "Největší olivy",
+  "Name": "Název",
+  "Filter and sort varieties": "Filtrovat a řadit odrůdy",
+  "Filter and sort": "Filtrovat a řadit",
+  "Best for": "Nejlepší na",
+  "In our shop": "V našem obchodě",
+  "Sold by ATTIMO": "Prodává ATTIMO",
+  "{n} of {total} varieties": "{n} z {total} odrůd",
+  "Clear filters": "Zrušit filtry",
+  "Sort": "Řadit",
+  "No variety matches these filters.": "Těmto filtrům neodpovídá žádná odrůda."
 }

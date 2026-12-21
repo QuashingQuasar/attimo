@@ -750,5 +750,20 @@
   "Median": "Median",
   "Lowest": "Lägsta",
   "Highest": "Högsta",
-  "Span": "Intervall"
+  "Span": "Intervall",
+  "Atlas order": "Atlasordning",
+  "Most polyphenols": "Mest polyfenoler",
+  "Most intense": "Mest intensiva",
+  "Earliest harvest": "Tidigast skörd",
+  "Largest olives": "Största oliver",
+  "Name": "Namn",
+  "Filter and sort varieties": "Filtrera och sortera sorter",
+  "Filter and sort": "Filtrera och sortera",
+  "Best for": "Bäst för",
+  "In our shop": "I vår butik",
+  "Sold by ATTIMO": "Säljs av ATTIMO",
+  "{n} of {total} varieties": "{n} av {total} sorter",
+  "Clear filters": "Rensa filter",
+  "Sort": "Sortera",
+  "No variety matches these filters.": "Ingen sort matchar filtren."
 }

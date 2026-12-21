@@ -750,5 +750,20 @@
   "Median": "Mediana",
   "Lowest": "Najniższa",
   "Highest": "Najwyższa",
-  "Span": "Zakres"
+  "Span": "Zakres",
+  "Atlas order": "Kolejność atlasu",
+  "Most polyphenols": "Najwięcej polifenoli",
+  "Most intense": "Najbardziej intensywne",
+  "Earliest harvest": "Najwcześniejszy zbiór",
+  "Largest olives": "Największe oliwki",
+  "Name": "Nazwa",
+  "Filter and sort varieties": "Filtruj i sortuj odmiany",
+  "Filter and sort": "Filtruj i sortuj",
+  "Best for": "Najlepsza do",
+  "In our shop": "W naszym sklepie",
+  "Sold by ATTIMO": "W sprzedaży w ATTIMO",
+  "{n} of {total} varieties": "{n} z {total} odmian",
+  "Clear filters": "Wyczyść filtry",
+  "Sort": "Sortuj",
+  "No variety matches these filters.": "Żadna odmiana nie pasuje do tych filtrów."
 }

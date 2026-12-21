@@ -18,7 +18,8 @@ import { PHOTOS, PINS, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/var
 import { labRange, RIPEN_MONTHS, SEASON, MONTH_SHORT, monthSpan, POLY_MAX, polyPct, fruitClass, fruitGrams } from "@/lib/varieties/lab";
 import type { VarietyContent } from "@/lib/varieties/types";
 import { numFor } from "@/lib/varieties/inline";
-import { tx } from "@/lib/varieties/i18n";
+import { tx, tf } from "@/lib/varieties/i18n";
+import { OIL_USE } from "@/lib/varieties/profileModel";
 
 interface Props { content: VarietyContent; locale: Locale; map: "b" | "c"; card: "a" | "b"; live?: boolean }
 const { content: c, locale, map, card, live = false } = Astro.props;
@@ -73,6 +74,16 @@ const tokStyle = (slug: (typeof list)[number]["slug"]) => {
   const t = PHOTOS[slug].token;
   return t ? `object-position:${t.at}; transform:scale(${t.zoom}); transform-origin:${t.at};` : `object-position:${PHOTOS[slug].focal};`;
 };
+// Collection filters: OR inside a group, AND across groups.
+const USES = [...(["finishing", "allround", "cooking"] as const).map((k) => ({ k, label: T(OIL_USE[k]) })), { k: "table", label: T("Table olive") }];
+const SORTS = [
+  { k: "atlas", label: T("Atlas order") },
+  { k: "poly", label: T("Most polyphenols") },
+  { k: "intensity", label: T("Most intense") },
+  { k: "harvest", label: T("Earliest harvest") },
+  { k: "fruit", label: T("Largest olives") },
+  { k: "name", label: T("Name") },
+];
 const LENSES = [
   { k: "country", label: T("Country"), note: "" },
   { k: "poly", label: T("Polyphenols"), note: T("Token size follows the middle of each published range, in mg/kg") },
@@ -234,9 +245,29 @@ const LENSES = [
 
       <!-- COLLECTION -->
       <div class="lm-collection" hidden>
-        <div class={`lm-grid lm-grid-${card}`}>
-          {list.map((v) => (card === "a" ? <LabCardA v={v} c={c} href={profileHref(v.slug)} /> : <LabCardB v={v} c={c} href={profileHref(v.slug)} />))}
+        <div class="lf" role="search" aria-label={T("Filter and sort varieties")}>
+          <button type="button" class="lf-toggle" aria-expanded="false" aria-controls="lf-panel">{T("Filter and sort")}<b class="lf-active" hidden></b></button>
+          <div class="lf-panel" id="lf-panel">
+            <div class="lf-group" data-f="country"><p class="lf-label">{T("Country")}</p><div class="lf-chips">{countries.map((k) => <button type="button" class="lf-chip" data-v={k} aria-pressed="false" style={`--cc:${COUNTRY_COLOUR[k]};`}><i></i>{c.countries[k]}</button>)}</div></div>
+            <div class="lf-group" data-f="intensity"><p class="lf-label">{T("Intensity")}</p><div class="lf-chips">{([1, 2, 3] as const).map((n) => <button type="button" class="lf-chip" data-v={n} aria-pressed="false"><span class="lm-olives">{[1, 2, 3].map((i) => <span class={i <= n ? "on" : ""}></span>)}</span>{c.intensity[n]}</button>)}</div></div>
+            <div class="lf-group" data-f="uses"><p class="lf-label">{T("Best for")}</p><div class="lf-chips">{USES.map((u) => <button type="button" class="lf-chip" data-v={u.k} aria-pressed="false">{u.label}</button>)}</div></div>
+            <div class="lf-group" data-f="months"><p class="lf-label">{T("Harvest month")}</p><div class="lf-chips">{SEASON.map((m) => <button type="button" class="lf-chip lf-chip-m" data-v={m} aria-pressed="false">{T(MONTH_SHORT[m])}</button>)}</div></div>
+            <div class="lf-group" data-f="attimo"><p class="lf-label">{T("In our shop")}</p><div class="lf-chips"><button type="button" class="lf-chip" data-v="1" aria-pressed="false">{T("Sold by ATTIMO")}</button></div></div>
+          </div>
+          <div class="lf-bar">
+            <p class="lf-count" data-tpl={tf(c.lang, "{n} of {total} varieties", { n: "{n}", total: num(list.length) })}>{tf(c.lang, "{n} of {total} varieties", { n: num(list.length), total: num(list.length) })}</p>
+            <button type="button" class="lf-clear" hidden>{T("Clear filters")}</button>
+            <label class="lf-sort"><span>{T("Sort")}</span><select>{SORTS.map((o) => <option value={o.k}>{o.label}</option>)}</select></label>
+          </div>
         </div>
+        <div class={`lm-grid lm-grid-${card}`}>
+          {rows.map((r, i) => (
+            <div class="lm-cell" data-order={i} data-name={r.v.name} data-country={r.v.country} data-intensity={r.v.intensity} data-uses={r.v.uses.join(" ")} data-months={r.months ? SEASON.filter((m) => m >= r.months![0] && m <= r.months![1]).join(" ") : ""} data-attimo={r.v.attimo?.current ? "1" : "0"} data-poly={r.polyMid} data-harvest={r.harvestKey} data-fruit={r.fruitKey}>
+              {card === "a" ? <LabCardA v={r.v} c={c} href={profileHref(r.v.slug)} /> : <LabCardB v={r.v} c={c} href={profileHref(r.v.slug)} />}
+            </div>
+          ))}
+        </div>
+        <p class="lf-empty" hidden>{T("No variety matches these filters.")} <button type="button" class="lf-clear-2">{T("Clear filters")}</button></p>
       </div>
     </section>
   </main>
@@ -381,6 +412,31 @@ const LENSES = [
   .lm-grid { display: grid; gap: 24px; }
   .lm-grid-a { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
   .lm-grid-b { grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); }
+  .lm-cell[hidden] { display: none; }
+  .lm-cell > :global(*) { height: 100%; }
+
+  /* Collection: filters and sort */
+  .lf { margin-bottom: 32px; }
+  .lf-toggle { display: none; }
+  .lf-panel { display: flex; flex-wrap: wrap; gap: 18px 30px; }
+  .lf-label { margin-bottom: 8px; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--l-ink-rgb) / .55); }
+  .lf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lf-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border: 1px solid rgb(var(--l-ink-rgb) / .22); border-radius: 999px; font-weight: 600; font-size: .86rem; color: rgb(var(--l-ink-rgb) / .8); transition: background .2s, border-color .2s, color .2s; }
+  .lf-chip:hover { border-color: rgb(var(--l-ink-rgb) / .55); }
+  .lf-chip[aria-pressed="true"] { background: var(--l-acc); border-color: var(--l-acc); color: var(--l-on-acc); }
+  .lf-chip i { width: 9px; height: 9px; border-radius: 99px; background: var(--ccx, var(--cc)); }
+  .lf-chip[aria-pressed="true"] i { box-shadow: 0 0 0 1.5px var(--l-on-acc); }
+  .lf-chip-m { padding: 7px 11px; }
+  .lf-chip .lm-olives { display: inline-flex; gap: 2px; }
+  .lf-chip .lm-olives span { width: 6px; height: 8px; border-radius: 50%; background: currentColor; opacity: .25; }
+  .lf-chip .lm-olives span.on { opacity: 1; }
+  .lf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; padding-top: 16px; border-top: 1px solid rgb(var(--l-ink-rgb) / .12); }
+  .lf-count { font-weight: 600; font-size: .95rem; }
+  .lf-clear, .lf-clear-2 { font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; color: rgb(var(--l-ink-rgb) / .7); }
+  .lf-clear:hover, .lf-clear-2:hover { color: var(--l-ink); }
+  .lf-sort { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; font-size: .86rem; color: rgb(var(--l-ink-rgb) / .6); }
+  .lf-sort select { padding: 8px 12px; border: 1px solid rgb(var(--l-ink-rgb) / .25); border-radius: 999px; background: var(--l-bg); color: var(--l-ink); font: inherit; font-weight: 600; font-size: .88rem; }
+  .lf-empty { padding: 48px 0; font-size: 1.05rem; color: rgb(var(--l-ink-rgb) / .7); }
 
   @media (max-width: 900px) {
     .lm-stage { height: auto; flex-direction: column; padding-top: 84px; }
@@ -394,6 +450,11 @@ const LENSES = [
     .lm-float { display: none; }
     .lm-grid-b { grid-template-columns: 1fr; }
     .lm-collection { padding: 100px 20px 48px; }
+    .lf-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid rgb(var(--l-ink-rgb) / .3); border-radius: 999px; font-weight: 600; font-size: .9rem; }
+    .lf-active { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--l-acc); color: var(--l-on-acc); font-size: .75rem; line-height: 20px; text-align: center; }
+    .lf-panel { display: none; margin-top: 16px; flex-direction: column; }
+    .lf.is-open .lf-panel { display: flex; }
+    .lf-sort { margin-left: 0; }
   }
   /* lab-i-font: the site styles <i> in a serif; scale labels stay in the UI face */
   i { font-family: 'Space Grotesk', sans-serif; }
@@ -443,6 +504,51 @@ const LENSES = [
   back.querySelectorAll<HTMLButtonElement>(".lm-view").forEach((b) => b.addEventListener("click", () => { showView(b.dataset.view!); syncViews(); }));
   const syncViews = () => document.querySelectorAll<HTMLButtonElement>(".lm-view").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === stage.dataset.view)));
   views.forEach((b) => b.addEventListener("click", syncViews));
+
+  // Collection: filters (OR inside a group, AND across groups) and sort.
+  const lf = coll.querySelector<HTMLElement>(".lf")!;
+  const grid = coll.querySelector<HTMLElement>(".lm-grid")!;
+  const cells = [...grid.querySelectorAll<HTMLElement>(".lm-cell")];
+  const sortSel = lf.querySelector<HTMLSelectElement>("select")!;
+  const countEl = lf.querySelector<HTMLElement>(".lf-count")!;
+  const clearBtns = coll.querySelectorAll<HTMLButtonElement>(".lf-clear, .lf-clear-2");
+  const empty = coll.querySelector<HTMLElement>(".lf-empty")!;
+  const active = lf.querySelector<HTMLElement>(".lf-active")!;
+  const picked = (f: string) => [...lf.querySelectorAll<HTMLButtonElement>(`[data-f="${f}"] .lf-chip[aria-pressed="true"]`)].map((b) => b.dataset.v!);
+  const has = (cell: HTMLElement, key: string, vals: string[]) => !vals.length || (cell.dataset[key] ?? "").split(" ").some((x) => vals.includes(x));
+  const SORT: Record<string, (c: HTMLElement) => number | string> = {
+    atlas: (c) => Number(c.dataset.order), name: (c) => c.dataset.name!,
+    poly: (c) => -Number(c.dataset.poly), intensity: (c) => -Number(c.dataset.intensity),
+    harvest: (c) => Number(c.dataset.harvest), fruit: (c) => -Number(c.dataset.fruit),
+  };
+  const missing = (k: string, c: HTMLElement) => (k === "poly" && Number(c.dataset.poly) < 0) || (k === "harvest" && Number(c.dataset.harvest) >= 9999) || (k === "fruit" && Number(c.dataset.fruit) < 0);
+  const applyFilters = () => {
+    const f = { country: picked("country"), intensity: picked("intensity"), uses: picked("uses"), months: picked("months"), attimo: picked("attimo") };
+    let n = 0;
+    cells.forEach((cell) => {
+      const on = has(cell, "country", f.country) && has(cell, "intensity", f.intensity) && has(cell, "uses", f.uses) && has(cell, "months", f.months) && has(cell, "attimo", f.attimo);
+      cell.hidden = !on;
+      if (on) n++;
+    });
+    const k = sortSel.value, key = SORT[k];
+    [...cells].sort((a, z) => {
+      const ma = missing(k, a), mz = missing(k, z);
+      if (ma !== mz) return ma ? 1 : -1;
+      const x = key(a), y = key(z);
+      return (typeof x === "string" ? x.localeCompare(y as string) : (x as number) - (y as number)) || Number(a.dataset.order) - Number(z.dataset.order);
+    }).forEach((c) => grid.append(c));
+    const total = Object.values(f).reduce((s, v) => s + v.length, 0);
+    countEl.textContent = countEl.dataset.tpl!.replace("{n}", String(n));
+    clearBtns.forEach((b) => (b.hidden = b.classList.contains("lf-clear") ? total === 0 : false));
+    empty.hidden = n > 0;
+    active.hidden = total === 0;
+    active.textContent = String(total);
+  };
+  lf.querySelectorAll<HTMLButtonElement>(".lf-chip").forEach((b) => b.addEventListener("click", () => { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); applyFilters(); }));
+  sortSel.addEventListener("change", applyFilters);
+  clearBtns.forEach((b) => b.addEventListener("click", () => { lf.querySelectorAll(".lf-chip").forEach((x) => x.setAttribute("aria-pressed", "false")); applyFilters(); }));
+  const lfToggle = lf.querySelector<HTMLButtonElement>(".lf-toggle")!;
+  lfToggle.addEventListener("click", () => { const open = !lf.classList.contains("is-open"); lf.classList.toggle("is-open", open); lfToggle.setAttribute("aria-expanded", String(open)); });
 
   const select = (slug: string) => {
     current = slug;

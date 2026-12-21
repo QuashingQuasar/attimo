@@ -750,5 +750,20 @@
   "Median": "Médiane",
   "Lowest": "Minimum",
   "Highest": "Maximum",
-  "Span": "Fourchette"
+  "Span": "Fourchette",
+  "Atlas order": "Ordre de l'atlas",
+  "Most polyphenols": "Plus de polyphénols",
+  "Most intense": "Plus intenses",
+  "Earliest harvest": "Récolte la plus précoce",
+  "Largest olives": "Plus grosses olives",
+  "Name": "Nom",
+  "Filter and sort varieties": "Filtrer et trier les variétés",
+  "Filter and sort": "Filtrer et trier",
+  "Best for": "Idéale pour",
+  "In our shop": "Dans notre boutique",
+  "Sold by ATTIMO": "Vendue par ATTIMO",
+  "{n} of {total} varieties": "{n} variétés sur {total}",
+  "Clear filters": "Effacer les filtres",
+  "Sort": "Trier",
+  "No variety matches these filters.": "Aucune variété ne correspond à ces filtres."
 }

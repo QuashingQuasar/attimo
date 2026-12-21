@@ -750,5 +750,20 @@
   "Median": "Mediaan",
   "Lowest": "Laagste",
   "Highest": "Hoogste",
-  "Span": "Spreiding"
+  "Span": "Spreiding",
+  "Atlas order": "Volgorde van de atlas",
+  "Most polyphenols": "Meeste polyfenolen",
+  "Most intense": "Meest intens",
+  "Earliest harvest": "Vroegste oogst",
+  "Largest olives": "Grootste olijven",
+  "Name": "Naam",
+  "Filter and sort varieties": "Variëteiten filteren en sorteren",
+  "Filter and sort": "Filteren en sorteren",
+  "Best for": "Beste voor",
+  "In our shop": "In onze winkel",
+  "Sold by ATTIMO": "Verkocht door ATTIMO",
+  "{n} of {total} varieties": "{n} van {total} variëteiten",
+  "Clear filters": "Filters wissen",
+  "Sort": "Sorteren",
+  "No variety matches these filters.": "Geen variëteit past bij deze filters."
 }
