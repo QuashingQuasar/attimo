@@ -199,7 +199,7 @@ export const SLOTS: Record<VarietySlug, Slots> = {
     yield: { v: "Low, below 18% of the fruit's weight", src: s("cordeiro2010", "sales2020") },
     table: { v: "Grown for oil and for black table olives", level: 2, src: s("cordeiro2010", "ioc-galega") },
     tree: { v: "Early to give its first crops, very productive, but yields alternate strongly between heavy and light years", vigour: 3, src: s("cordeiro2010") },
-    tolerates: [{ t: "Drought", src: s("cordeiro2010", "sales2020") }, { t: "Verticillium wilt", src: s("cordeiro2010") }],
+    tolerates: [{ t: "Drought", src: s("cordeiro2010", "sales2020") }],
     vulnerable: [{ t: "Anthracnose, very", src: s("cordeiro2010") }, { t: "Olive knot", src: s("cordeiro2010") }, { t: "Olive fly", src: s("cordeiro2010") }, { t: "Black scale", src: s("cordeiro2010") }, { t: "Cold", src: s("cordeiro2010") }, { t: "Salinity", src: s("cordeiro2010") }, { t: "Limestone soils", src: s("cordeiro2010") }],
     area: { v: "About 60% of Portugal's olive trees; linked to 5 of the country's 6 protected oils", src: s("sales2020") },
     grownIn: { v: "Almost all of Portugal, with the Alentejo its main olive region", src: s("sales2020") },
