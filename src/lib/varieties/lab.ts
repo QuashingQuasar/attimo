@@ -20,14 +20,14 @@ export interface LabRange { low: number; high: number; note?: string; src?: stri
  *  polyphenol-ranges-r3.md and new-varieties-r9-*.md. */
 const DB = (name: string) => `Lowest to highest ${name} oil in the Italian database of single-variety oils, 2022 to 2026 editions, by Folin–Ciocalteu.`;
 const EXTRA_RANGES: Partial<Record<VarietySlug, LabRange>> = {
-  coratina: { low: 332, high: 809, note: DB("Coratina"), src: ["olimono-coratina"] },
+  coratina: { low: 245, high: 1726, note: "Coratina oils in the Italian database of single-variety oils (332 to 809) and lab-milled oils from Coratina trees in Pakistan (245) and southern Brazil (1,726), by Folin–Ciocalteu.", src: ["olimono-coratina", "rizwan2019", "bruscatto2017"] },
   peranzana: { low: 206, high: 655, note: DB("Peranzana"), src: ["olimono-peranzana"] },
   frantoio: { low: 157, high: 715, note: DB("Frantoio"), src: ["olimono-frantoio"] },
-  leccino: { low: 217, high: 728, note: DB("Leccino"), src: ["olimono-leccino"] },
+  leccino: { low: 200, high: 728, note: "Leccino oils in the Italian database of single-variety oils (217 to 728) and a mid-October harvest in Istria (200), by Folin–Ciocalteu.", src: ["olimono-leccino", "koprivnjak2012"] },
   moraiolo: { low: 270, high: 632, note: DB("Moraiolo"), src: ["olimono-moraiolo"] },
   nocellara: { low: 136, high: 581, note: DB("Nocellara del Belice"), src: ["olimono-nocellara"] },
   carolea: { low: 218, high: 716, note: "Carolea oils in the Italian database of single-variety oils, 2022 to 2026 editions (218 to 393), and an oil from a November harvest in Calabria (716), by Folin–Ciocalteu.", src: ["olimono-carolea", "piscopo2018"] },
-  maurino: { low: 275, high: 633, note: DB("Maurino"), src: ["olimono-maurino"] },
+  maurino: { low: 259, high: 633, note: "Maurino oils in the Italian database of single-variety oils (275 to 633) and lab-milled oils from Maurino trees in Pakistan (259), by Folin–Ciocalteu.", src: ["olimono-maurino", "rizwan2019"] },
   picholine: { low: 60, high: 380, note: "Lowest to highest yearly figure for Picholine oils over five harvests, 2013 to 2017, by Folin–Ciocalteu, from trees grown in China (low confidence).", src: ["liu2021"] },
   "picholine-marocaine": { low: 260, high: 330, note: "Average figures for 30 oils from four towns around Fès and Meknès, 2021 and 2022 harvests, by Folin–Ciocalteu.", src: ["bechar2024"] },
   koroneiki: { low: 157, high: 609, note: "Lowest to highest Koroneiki oil over three seasons of harvest dates in a Californian hedgerow grove, by Folin–Ciocalteu. Greek, Moroccan and Tunisian figures fall inside.", src: ["polari2021"] },
@@ -100,5 +100,5 @@ export const fruitGrams = (slug: VarietySlug) => {
 };
 
 /** The polyphenol scale every card and map lens shares: 0 to 1,000 mg/kg. */
-export const POLY_MAX = 1400;
+export const POLY_MAX = 1800;
 export const polyPct = (x: number) => Math.min(100, (x / POLY_MAX) * 100);

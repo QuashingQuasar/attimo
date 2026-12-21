@@ -4,7 +4,7 @@
 // differ in arrangement only. `rank` places the variety on each comparable
 // scale among all fifteen, for the comparison strips.
 import { VARIETIES, type Variety, type VarietySlug } from "./data";
-import { labRange, RIPEN_MONTHS, MONTH_SHORT, fruitClass, fruitGrams, polyPct } from "./lab";
+import { labRange, RIPEN_MONTHS, MONTH_SHORT, fruitClass, fruitGrams, polyPct, POLY_MAX } from "./lab";
 import { SLOTS, TABLE_LEVEL, type Item } from "./slots";
 import { AREA, AREA_WORD, BLEND, POLL_GROUP, POLL_SRC, GROVE, AWARDS } from "./r7";
 import type { VarietyContent } from "./types";
@@ -93,7 +93,7 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
     {
       key: "poly", group: "oil", label: "Polyphenols", question: "How many polyphenols does the oil carry?", icon: "flask",
       value: range ? `${numFor(c.lang)(range.low)}–${numFor(c.lang)(range.high)}` : null, unit: "mg/kg",
-      vis: { kind: "band", from: range ? polyPct(range.low) : 0, to: range ? polyPct(range.high) : 0, ticks: ["0", numFor(c.lang)(700), numFor(c.lang)(1400)] },
+      vis: { kind: "band", from: range ? polyPct(range.low) : 0, to: range ? polyPct(range.high) : 0, ticks: ["0", numFor(c.lang)(POLY_MAX / 2), numFor(c.lang)(POLY_MAX)] },
       sub: range ? "Published lab results, by the Folin–Ciocalteu colour test" : sl.extra?.v,
       src: uniq([...(range?.src ?? []), ...(sl.extra?.src ?? [])]),
       scale: range ? { at: (polyPct(range.low) + polyPct(range.high)) / 2, span: [polyPct(range.low), polyPct(range.high)] } : undefined,

@@ -36,6 +36,7 @@ const atlasIco = (key: string) => `/icons/atlas/${key}.svg`;
 const t = c.varieties[v.slug];
 const num = numFor(c.lang);
 const T = (s: string) => tx(c.lang, s);
+const colon = c.lang === "fr" ? "\u00a0:" : ":";
 const cc = COUNTRY_COLOUR[v.country];
 const photo = PHOTOS[v.slug];
 const photoHost = (u: string) => u.includes("wikimedia") ? "Wikimedia Commons" : u.includes("ars-grin") ? "USDA GRIN" : u.includes("inaturalist") ? "iNaturalist" : u.includes("flickr") ? "Flickr" : T("Source");
@@ -341,9 +342,9 @@ const fill = (list: Tile[], cols: number) => {
         <div class="p2-block p2-sources">
           <h2>{T("Sources")}</h2>
           <ol>
-            {rangeNote && <li class="p2-src-note">{T("Polyphenols")}: {T(rangeNote)}</li>}
-            {srcOrder.map((k, n) => <li id={`src-${n + 1}`}>{backs[k] && <b>{backs[k].join(", ")}: </b>}<a href={SOURCES[k].url} rel="noopener" target="_blank">{SOURCES[k].cite}</a>, {SOURCES[k].title}. {SOURCES[k].venue}.</li>)}
-            <li>{T("Photo")}: {photo.author}, {T(photo.licence)}{photo.place ? `, ${T(photo.place)}` : ""}. <a href={photo.page} rel="noopener" target="_blank">{photoHost(photo.page)}</a>.</li>
+            {rangeNote && <li class="p2-src-note">{T("Polyphenols")}{colon} {T(rangeNote)}</li>}
+            {srcOrder.map((k, n) => <li id={`src-${n + 1}`}>{backs[k] && <b>{backs[k].join(", ")}{colon} </b>}<a href={SOURCES[k].url} rel="noopener" target="_blank">{SOURCES[k].cite}</a>, {SOURCES[k].title}. {SOURCES[k].venue}.</li>)}
+            <li>{T("Photo")}{colon} {photo.author}, {T(photo.licence)}{photo.place ? `, ${T(photo.place)}` : ""}. <a href={photo.page} rel="noopener" target="_blank">{photoHost(photo.page)}</a>.</li>
           </ol>
         </div>
       </div>

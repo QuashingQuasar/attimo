@@ -52,7 +52,7 @@ const pins = list.map((v) => {
     v, x, y, px: p.x, py: p.y, side: p.side,
     range: r ? `${num(r.low)}–${num(r.high)}` : T("Not published"),
     // Token scale on the polyphenol lens: 0.7 (no figure / low) to 1.5 (high).
-    polyScale: mid ? (0.7 + (mid / (POLY_MAX * 0.6)) * 0.8).toFixed(2) : "0.6",
+    polyScale: mid ? Math.min(1.5, 0.7 + (mid / 840) * 0.8).toFixed(2) : "0.6",
     months: m ? SEASON.filter((s) => s >= m[0] && s <= m[1]).join(",") : "",
     monthText: T(monthSpan(v.slug) ?? "Not published"),
   };
