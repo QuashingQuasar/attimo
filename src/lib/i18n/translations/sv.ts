@@ -586,7 +586,7 @@ export const sv: Dict = {
       { q: "Tillkommer tull eller importmoms?", a: "Inom EU, nej. Priset i kassan är slutpriset." },
     ],
     freeFromBottles: "{n} flaskor",
-    tierNames: { core: "Kärna", tier1: "Nivå 1", tier2: "Nivå 2", tier3: "Nivå 3", tier4: "Nivå 4", tier5: "Nivå 5" },
+    tierNames: { tier1: "Nivå 1", tier2: "Nivå 2", tier3: "Nivå 3", tier4: "Nivå 4", tier5: "Nivå 5", tier6: "Nivå 6", tier7: "Nivå 7" },
     // Delivery windows, filled from src/lib/shippingData.ts: tables and pills, then prose.
     daysRange: "{min}–{max} arbetsdagar",
     daysText: "{min} till {max} arbetsdagar",

@@ -593,7 +593,7 @@ export const nl: Dict = {
       { q: "Zijn er douanekosten of invoer-btw?", a: "Binnen de EU niet. De prijs bij het afrekenen is de eindprijs." },
     ],
     freeFromBottles: "{n} flessen",
-    tierNames: { core: "Kern", tier1: "Zone 1", tier2: "Zone 2", tier3: "Zone 3", tier4: "Zone 4", tier5: "Zone 5" },
+    tierNames: { tier1: "Zone 1", tier2: "Zone 2", tier3: "Zone 3", tier4: "Zone 4", tier5: "Zone 5", tier6: "Zone 6", tier7: "Zone 7" },
     // Delivery windows, filled from src/lib/shippingData.ts: tables and pills, then prose.
     daysRange: "{min}–{max} werkdagen",
     daysText: "{min} tot {max} werkdagen",

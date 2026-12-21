@@ -598,7 +598,7 @@ export const pl: Dict = {
     ],
     // Genitive plural: reads after "od" ("GRATIS od 2 butelek", "darmowa od {free}").
     freeFromBottles: "{n} butelek",
-    tierNames: { core: "Główna", tier1: "Strefa 1", tier2: "Strefa 2", tier3: "Strefa 3", tier4: "Strefa 4", tier5: "Strefa 5" },
+    tierNames: { tier1: "Strefa 1", tier2: "Strefa 2", tier3: "Strefa 3", tier4: "Strefa 4", tier5: "Strefa 5", tier6: "Strefa 6", tier7: "Strefa 7" },
     daysRange: "{min}–{max} dni roboczych",
     daysText: "od {min} do {max} dni roboczych",
     // Polish has no articles, so prose uses the plain country names.

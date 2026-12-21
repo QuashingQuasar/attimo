@@ -222,7 +222,7 @@ export const LOCALES: Locale[] = [
       duo: 360,
     },
     shipping: {
-      standard: 112,
+      standard: 90,
     },
     flag: "🇩🇰",
     flagCode: "DK",
@@ -256,10 +256,10 @@ export const LOCALES: Locale[] = [
       trio: 725,
       duo: 510,
     },
-    // Mid-EU €15 rate ≈168 SEK; free from 2 bottles (2×270 SEK). FX-converted
+    // Tier 2 €12 rate ≈134 SEK; free from 2 bottles (2×270 SEK). FX-converted
     // at checkout unless a fixed SEK shipping override is set in Shopify Markets.
     shipping: {
-      standard: 168,
+      standard: 134,
     },
     flag: "🇸🇪",
     flagCode: "SE",
@@ -295,8 +295,8 @@ export const LOCALES: Locale[] = [
       trio: 275,
       duo: 200,
     },
-    // Poland zone €10 (Gilles, 20 Dec: below the €15 Mid-EU rate because the
-    // carrier costs €4.04), ≈44 zł at FX; free from 2 bottles.
+    // Tier 1 €10 (shipping re-tiered from ShopWeDo costs, Gilles 21 Dec), ≈44 zł
+    // at FX; free from 2 bottles.
     shipping: {
       standard: 44,
     },
@@ -332,10 +332,10 @@ export const LOCALES: Locale[] = [
       trio: 1529,
       duo: 1089,
     },
-    // Czechia stays in the €15 Mid-EU zone (Gilles, 20 Dec), ≈369 Kč at FX;
-    // free from 2 bottles.
+    // Tier 2 €12 (shipping re-tiered from ShopWeDo costs, Gilles 21 Dec), ≈295 Kč
+    // at FX; free from 2 bottles.
     shipping: {
-      standard: 369,
+      standard: 295,
     },
     flag: "🇨🇿",
     flagCode: "CZ",

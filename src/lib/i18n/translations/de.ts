@@ -598,7 +598,7 @@ export const de: Dict = {
       { q: "Fallen Zoll oder Einfuhrsteuern an?", a: "Innerhalb der EU nicht. Der Preis an der Kasse ist der Endpreis." },
     ],
     freeFromBottles: "{n} Flaschen",
-    tierNames: { core: "Kern", tier1: "Stufe 1", tier2: "Stufe 2", tier3: "Stufe 3", tier4: "Stufe 4", tier5: "Stufe 5" },
+    tierNames: { tier1: "Stufe 1", tier2: "Stufe 2", tier3: "Stufe 3", tier4: "Stufe 4", tier5: "Stufe 5", tier6: "Stufe 6", tier7: "Stufe 7" },
     // Delivery windows, filled from src/lib/shippingData.ts: tables and pills, then prose.
     daysRange: "{min}–{max} Werktage",
     daysText: "{min} bis {max} Werktage",

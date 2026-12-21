@@ -643,7 +643,7 @@ export const en = {
       { q: "Are there customs charges or import VAT?", a: "Within the EU, none. Olive oil enters the United Kingdom free of import duty and VAT, so nothing is charged on delivery. Orders to Norway, Switzerland and Liechtenstein may be subject to local import VAT on delivery." },
     ],
     freeFromBottles: "{n} bottles",
-    tierNames: { core: "Core", tier1: "Tier 1", tier2: "Tier 2", tier3: "Tier 3", tier4: "Tier 4", tier5: "Tier 5" },
+    tierNames: { tier1: "Tier 1", tier2: "Tier 2", tier3: "Tier 3", tier4: "Tier 4", tier5: "Tier 5", tier6: "Tier 6", tier7: "Tier 7" },
     // Delivery windows, filled from src/lib/shippingData.ts: tables and pills, then prose.
     daysRange: "{min}–{max} business days",
     daysText: "{min} to {max} business days",

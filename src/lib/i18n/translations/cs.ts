@@ -597,7 +597,7 @@ export const cs: Dict = {
     ],
     // Genitive plural: reads after "od" ("ZDARMA od 2 lahví", "zdarma od {free}").
     freeFromBottles: "{n} lahví",
-    tierNames: { core: "Hlavní", tier1: "Zóna 1", tier2: "Zóna 2", tier3: "Zóna 3", tier4: "Zóna 4", tier5: "Zóna 5" },
+    tierNames: { tier1: "Zóna 1", tier2: "Zóna 2", tier3: "Zóna 3", tier4: "Zóna 4", tier5: "Zóna 5", tier6: "Zóna 6", tier7: "Zóna 7" },
     daysRange: "{min}–{max} pracovních dnů",
     daysText: "{min} až {max} pracovních dnů",
     // Czech has no articles, so prose uses the plain country names.

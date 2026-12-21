@@ -589,7 +589,7 @@ export const fr: Dict = {
       { q: "Y a-t-il des frais de douane ou une TVA à l'import ?", a: "Au sein de l'UE, aucun. Le prix affiché au paiement est le prix final." },
     ],
     freeFromBottles: "{n} bouteilles",
-    tierNames: { core: "Principal", tier1: "Palier 1", tier2: "Palier 2", tier3: "Palier 3", tier4: "Palier 4", tier5: "Palier 5" },
+    tierNames: { tier1: "Palier 1", tier2: "Palier 2", tier3: "Palier 3", tier4: "Palier 4", tier5: "Palier 5", tier6: "Palier 6", tier7: "Palier 7" },
     // Delivery windows, filled from src/lib/shippingData.ts: tables and pills, then prose.
     daysRange: "{min}–{max} jours ouvrés",
     daysText: "{min} à {max} jours ouvrés",
