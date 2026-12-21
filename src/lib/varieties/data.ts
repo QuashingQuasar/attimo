@@ -377,6 +377,13 @@ export const LIVE_LANGS: VarietyLang[] = ["en", "de", "fr", "sv", "da", "nl", "p
 const ORIGIN = "https://attimo-oil.com";
 export const hubHrefFor = (lang: string) => VARIETY_HUB_SLUGS[lang as VarietyLang] ?? VARIETY_HUB_SLUGS.en;
 export const varietyHrefFor = (lang: string, slug: VarietySlug) => `${hubHrefFor(lang)}/${slug}`;
+/** The evidence table behind the polyphenol ranges, under each hub. */
+export const DATA_SLUGS: Record<VarietyLang, string> = { en: "data", de: "daten", fr: "donnees", sv: "data", da: "data", nl: "gegevens", pl: "dane", cs: "data" };
+export const dataHrefFor = (lang: string) => `${hubHrefFor(lang)}/${DATA_SLUGS[lang as VarietyLang] ?? DATA_SLUGS.en}`;
+export const dataHreflangs = () => [
+  ...LIVE_LANGS.map((l) => ({ hreflang: l, href: ORIGIN + dataHrefFor(l) })),
+  { hreflang: "x-default", href: ORIGIN + dataHrefFor("en") },
+];
 export const hubHreflangs = () => [
   ...LIVE_LANGS.map((l) => ({ hreflang: l, href: ORIGIN + VARIETY_HUB_SLUGS[l] })),
   { hreflang: "x-default", href: ORIGIN + VARIETY_HUB_SLUGS.en },

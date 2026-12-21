@@ -1,0 +1,323 @@
+---
+// The evidence table behind every polyphenol range in the atlas, in one
+// language: /varieties/data and its localised twins. English is the key;
+// the study notes (reasons, table locators, ripeness wording) stay as the
+// studies and the English table give them.
+import BaseLayout from "@astro/layouts/BaseLayout.astro";
+import "@astro/components/lab/lab-theme.css";
+import { Header } from "@/components/Header";
+import Footer from "@astro/components/Footer.astro";
+import { DEFAULT_LOCALE, SLUG_TO_LOCALE } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n/dictionaries";
+import { VARIETIES, hubHrefFor, varietyHrefFor, dataHrefFor, dataHreflangs, type VarietyLang } from "@/lib/varieties/data";
+import { PUBLIC_FIGURES, STUDIES, TOTALS, DATASET, RULE_TEXT, RANGE_TEXT, LEFT_OUT_LABEL, METHOD_LABEL, evidenceFor, type PublicFigure, type LeftOut } from "@/lib/varieties/evidence/public";
+import { CHANGES, DATA_VERSION } from "@/lib/varieties/evidence/changes";
+import { POLY_MAX } from "@/lib/varieties/lab";
+import { SITE } from "@/lib/certificates";
+import { tx, tf } from "@/lib/varieties/i18n";
+import { numFor } from "@/lib/varieties/inline";
+
+interface Props { lang: VarietyLang }
+const { lang } = Astro.props;
+const LOCALE_SLUG: Record<VarietyLang, string> = { en: "", de: "de", fr: "fr", sv: "se", da: "dk", nl: "nl", pl: "pl", cs: "cz" };
+const DATE_LOCALE: Record<VarietyLang, string> = { en: "en-GB", de: "de-DE", fr: "fr-FR", sv: "sv-SE", da: "da-DK", nl: "nl-NL", pl: "pl-PL", cs: "cs-CZ" };
+const locale = lang === "en" ? DEFAULT_LOCALE : SLUG_TO_LOCALE[LOCALE_SLUG[lang]];
+const t = getDict(locale);
+const T = (s: string) => tx(lang, s);
+const F = (s: string, vars: Record<string, string | number>) => tf(lang, s, vars);
+// Whole numbers as the atlas writes them; printed decimals (66.7) kept, in the page's own notation.
+const num = (x: number) => (Number.isInteger(x) ? numFor(lang)(x) : x.toLocaleString(DATE_LOCALE[lang], { maximumFractionDigits: 4 }));
+const pct = (x: number) => Math.min(100, (x / POLY_MAX) * 100);
+const path = dataHrefFor(lang);
+const canonical = `${SITE}${path}`;
+const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(DATE_LOCALE[lang], { day: "numeric", month: "long", year: "numeric" });
+
+const rows = VARIETIES.map((v) => evidenceFor(v.slug)).sort((a, b) => (b.range?.high ?? -1) - (a.range?.high ?? -1) || a.name.localeCompare(b.name));
+const fig = (f: PublicFigure) => (f.value !== null ? num(f.value) : `${num(f.low ?? 0)}–${num(f.high ?? 0)}`);
+const statWord: Record<string, string> = { single: "One oil", mean: "Mean", median: "Median", min: "Lowest", max: "Highest", range: "Span" };
+const ripe = (f: PublicFigure) => (f.ripenessIndex !== null ? F("Ripeness {n} of 7", { n: num(f.ripenessIndex) }) : f.ripeness ? f.ripeness[0].toUpperCase() + f.ripeness.slice(1) : T("Not stated"));
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const where = (f: PublicFigure) => cap([f.region ?? T(f.country), f.harvest].filter(Boolean).join(", "));
+const reasons = (Object.keys(LEFT_OUT_LABEL) as LeftOut[]).map((k) => ({ k, label: T(LEFT_OUT_LABEL[k]), n: TOTALS.leftOut[k] })).filter((r) => r.n > 0);
+// The hero figure: what each check removes, from all figures down to the ranges.
+const funnel = (() => {
+  let left = TOTALS.figures;
+  const steps = [{ label: T("Published figures found"), n: left, cut: 0, kind: "all" }];
+  for (const r of reasons) { left -= r.n; steps.push({ label: r.label, n: left, cut: r.n, kind: r.k }); }
+  return steps;
+})();
+const leftOutTotal = TOTALS.figures - TOTALS.inRange;
+const datasetName = T(DATASET.name);
+const citeLine = `ATTIMO (${DATA_VERSION.slice(0, 4)}). ${datasetName}, ${T("version")} ${DATA_VERSION}. ${SITE.replace(/^https?:\/\//, "")}${path}`;
+
+const title = T("Olive Variety Polyphenol Data | ATTIMO");
+const description = F("{n} published polyphenol figures for {v} olive varieties, each with its study, test method, ripeness and harvest, and the rule that turns them into ranges.", { n: num(TOTALS.figures), v: TOTALS.varieties });
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: datasetName,
+    description: `${description} ${F("The olive atlas at {hub} builds each variety's polyphenol range from these figures: Folin–Ciocalteu totals on extra virgin oils, with figures from late fruit left out.", { hub: `attimo-oil.com${hubHrefFor(lang)}` })}`,
+    url: canonical,
+    sameAs: `${SITE}${hubHrefFor(lang)}`,
+    version: DATA_VERSION,
+    dateModified: DATA_VERSION,
+    copyrightHolder: { "@type": "Organization", name: "ATTIMO", url: SITE },
+    isAccessibleForFree: true,
+    inLanguage: lang,
+    keywords: ["olive oil", "polyphenols", "olive varieties", "cultivars", "Folin–Ciocalteu", "extra virgin olive oil", "total phenols"],
+    creator: { "@type": "Organization", name: "ATTIMO", url: SITE },
+    publisher: { "@type": "Organization", name: "ATTIMO", url: SITE },
+    spatialCoverage: [...new Set(PUBLIC_FIGURES.map((f) => f.country))].sort().join(", "),
+    variableMeasured: [
+      { "@type": "PropertyValue", name: "Total phenols", unitText: "mg/kg", description: "Total phenolic content of the oil, as printed by the study (gallic or caffeic acid equivalents for Folin–Ciocalteu)" },
+      { "@type": "PropertyValue", name: "Ripeness index", minValue: 0, maxValue: 7, description: "Jaén ripeness index of the fruit at harvest, when the study gives it" },
+    ],
+    citation: STUDIES.filter((s) => s.doi).slice(0, 100).map((s) => `https://doi.org/${s.doi}`),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} bodyStyle="background-color:var(--l-bg);" jsonLd={jsonLd} hreflangs={dataHreflangs()} htmlLang={lang} announceTier2={t.announce.freeShipping2} announceTier3={t.announce.freeShipping3}>
+  <div class="od lab-root">
+    <Header client:load locale={locale} darkNav />
+    <main>
+      <section class="od-head">
+        <div class="od-wrap od-hero">
+        <div>
+          <p class="od-kicker"><a href={hubHrefFor(lang)}>{T("Olive atlas")}</a><span>{T("Polyphenol data")}</span></p>
+          <h1>{F("{n} published polyphenol figures for {v} olive varieties", { n: num(TOTALS.figures), v: TOTALS.varieties })}</h1>
+          <p class="od-lead">{F("These are the figures behind every polyphenol range in the olive atlas, from {s} studies in {c} countries. Each one names its study, test method, ripeness, region and harvest. {k} figures count toward the ranges; the other {o} are left out, each with its reason.", { s: num(TOTALS.studies), c: TOTALS.countries, k: num(TOTALS.inRange), o: num(leftOutTotal) })}</p>
+          <dl class="od-stats">
+            <div><dt>{T("Figures")}</dt><dd>{num(TOTALS.figures)}</dd></div>
+            <div><dt>{T("Counted")}</dt><dd>{num(TOTALS.inRange)}</dd></div>
+            <div><dt>{T("Studies")}</dt><dd>{num(TOTALS.studies)}</dd></div>
+            <div><dt>{T("Countries")}</dt><dd>{TOTALS.countries}</dd></div>
+          </dl>
+          <p class="od-lic">{F("Version {date}. © ATTIMO. To cite a figure or a range, link this page.", { date: fmtDate(DATA_VERSION) })}</p>
+        </div>
+        <figure class="od-funnel" aria-label={F("From {n} published figures to {k} counted", { n: num(TOTALS.figures), k: num(TOTALS.inRange) })}>
+          <ol>
+            {funnel.map((f, k) => (
+              <li class={k === 0 ? "is-all" : ""}>
+                <span class="od-fl">{f.label}</span>
+                <span class="od-fb"><b style={`width:${(f.n / TOTALS.figures) * 100}%;`}></b>{k > 0 && <s style={`left:${(f.n / TOTALS.figures) * 100}%;width:${(f.cut / TOTALS.figures) * 100}%;`}></s>}</span>
+                <span class="od-fn">{k === 0 ? num(f.n) : `−${num(f.cut)}`}</span>
+              </li>
+            ))}
+            <li class="is-in"><span class="od-fl">{T("Counted")}</span><span class="od-fb"><b style={`width:${(TOTALS.inRange / TOTALS.figures) * 100}%;`}></b></span><span class="od-fn">{num(TOTALS.inRange)}</span></li>
+          </ol>
+        </figure>
+        </div>
+      </section>
+
+      <section class="od-sec">
+        <div class="od-wrap od-two">
+          <div>
+            <h2>{T("A figure counts when it passes 4 checks")}</h2>
+            <p class="od-p">{T("Studies measure polyphenols with different tests, on oils from fruit at every stage of ripeness. To keep the ranges comparable, the atlas uses only figures that pass all 4 checks.")}</p>
+            <ol class="od-rule">{RULE_TEXT.map((r) => <li>{T(r)}</li>)}</ol>
+          </div>
+          <div class="od-aside">
+            <h3>{T("Why only Folin–Ciocalteu")}</h3>
+            <p class="od-small">{T("Folin–Ciocalteu is a colour test: the phenols in an oil extract turn a reagent blue, and the depth of blue gives the total. More than half the figures in this table come from it. HPLC and NMR count each polyphenol separately and read lower or higher than Folin–Ciocalteu on the same oil, so their figures stay in the table without entering a range.")}</p>
+            <h3>{T("Why ripeness")}</h3>
+            <p class="od-small">{T("Polyphenols peak in green fruit and fall as the olive turns black. A late-harvest figure says more about the picking date than about the variety. Ripeness is scored from 0 (green skin) to 7 (black skin and flesh).")}</p>
+            <h3>{T("Older database editions")}</h3>
+            <p class="od-small">{T("The Italian database of single-variety oils gives its figures in caffeic-acid units from its 2022 edition on, and in gallic-acid units before. Its 2006 to 2021 figures stay in the table; the ranges use the editions from 2022 on.")}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="od-sec">
+        <div class="od-wrap">
+          <h2>{T("Each variety's range, with the figures behind it")}</h2>
+          <p class="od-p">{T(RANGE_TEXT)} {T("A variety with no counted figure shows no range.")}</p>
+          <table class="od-vars">
+            <thead><tr><th>{T("Variety")}</th><th>{T("Range, mg/kg")}</th><th>{T("Single oils")}</th><th class="od-barh" aria-hidden="true"><span>0</span><span>{num(POLY_MAX)}</span></th><th>{T("Counted")}</th><th>{T("Left out")}</th><th>{T("Studies")}</th><th>{T("Grown in")}</th></tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr>
+                  <td><a href={`${varietyHrefFor(lang, r.slug)}#data`}>{r.name}</a></td>
+                  <td>{r.range ? <>{num(r.range.low)}–{num(r.range.high)}<small class="od-kind">{r.range.kind === "typical" ? T("Typical") : T("Lowest to highest")}</small></> : <span class="od-na">{T("No range yet")}</span>}</td>
+                  <td>{r.range ? `${num(r.range.min)}–${num(r.range.max)}` : "–"}</td>
+                  <td class="od-bar" aria-hidden="true"><span>{r.range && <b style={`left:${pct(r.range.low)}%;width:${Math.max(1.2, pct(r.range.high) - pct(r.range.low))}%;`}></b>}{r.figures.map((f) => <i class={f.inRange ? "in" : ""} style={`left:${pct(f.value ?? f.low ?? 0)}%;`}></i>)}</span></td>
+                  <td>{num(r.inRange)}</td>
+                  <td>{num(r.leftOut)}</td>
+                  <td>{num(r.studies)}</td>
+                  <td>{r.countries.map(T).join(", ") || "–"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="od-sec" id="figures">
+        <div class="od-wrap">
+          <h2>{T("Every figure with its study, method and ripeness")}</h2>
+          <div class="od-filter" role="search">
+            <label><span>{T("Variety")}</span>
+              <select data-f="v"><option value="">{T("All varieties")}</option>{rows.slice().sort((a, b) => a.name.localeCompare(b.name)).map((r) => <option value={r.slug}>{r.name}</option>)}</select>
+            </label>
+            <div class="od-pills" role="radiogroup" aria-label={T("Status")}>
+              <button type="button" data-s="" aria-pressed="true">{T("All")}</button>
+              <button type="button" data-s="in" aria-pressed="false">{T("Counted")}</button>
+              <button type="button" data-s="out" aria-pressed="false">{T("Left out")}</button>
+            </div>
+            <label class="od-q"><span>{T("Search")}</span><input type="search" data-f="q" placeholder={T("Study, region, year")} /></label>
+            <p class="od-count" aria-live="polite" data-loc={DATE_LOCALE[lang]}>{(() => { const [a, b] = F("{n} of {total} figures", { n: "\u0000", total: num(TOTALS.figures) }).split("\u0000"); return <>{a}<b data-count>{num(TOTALS.figures)}</b>{b}</>; })()}</p>
+          </div>
+          <table class="od-all">
+            <thead><tr><th>{T("Variety")}</th><th>{T("Figure")}</th><th>{T("Method")}</th><th>{T("Ripeness")}</th><th>{T("Where and when")}</th><th>{T("Study")}</th><th>{T("Status")}</th></tr></thead>
+            <tbody>
+              {PUBLIC_FIGURES.map((f) => (
+                <tr data-v={f.variety} data-s={f.inRange ? "in" : "out"} data-q={[f.varietyName, f.study, f.citation, f.region, f.country, f.harvest, f.leftOutReason].filter(Boolean).join(" ").toLowerCase()}>
+                  <td data-k={T("Variety")}><a href={`${varietyHrefFor(lang, f.variety)}#data`}>{f.varietyName}</a></td>
+                  <td data-k={T("Figure")}><b>{fig(f)}</b> <small>{f.unit}</small><small class="od-stat">{T(statWord[f.statistic] ?? f.statistic)}{f.n ? `, n = ${f.n}` : ""}</small></td>
+                  <td data-k={T("Method")}>{T(METHOD_LABEL[f.method])}</td>
+                  <td data-k={T("Ripeness")}>{ripe(f)}</td>
+                  <td data-k={T("Where and when")}>{where(f)}</td>
+                  <td data-k={T("Study")}>{f.url ? <a href={f.url} rel="noopener" target="_blank" title={f.citation}>{f.study}</a> : <span title={f.citation}>{f.study}</span>}{lang === "en" && f.locator && <small>{f.locator}</small>}</td>
+                  <td data-k={T("Status")}>{f.inRange ? <span class="od-in">{T("Counted")}</span> : <span class="od-out">{T(LEFT_OUT_LABEL[f.leftOut!])}{lang === "en" && f.leftOutReason && <small>{f.leftOutReason}</small>}</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="od-sec">
+        <div class="od-wrap od-two">
+          <div>
+            <h2>{T("Every change to a range is dated")}</h2>
+            <ul class="od-changes">{CHANGES.map((c) => <li><time datetime={c.date}>{fmtDate(c.date)}</time><span>{T(c.text)}</span></li>)}</ul>
+          </div>
+          <div>
+            <h2>{T("Cite the data with a link to this page")}</h2>
+            <p class="od-p">{T("The table and the range rule are © ATTIMO. To quote a figure or a range, name ATTIMO and link this page:")}</p>
+            <p class="od-cite"><code>{citeLine}</code></p>
+            <p class="od-p">{T("Each study keeps its own copyright; the table holds the figures and where to read them.")}</p>
+            <p class="od-p">{T("For the full table as a file, for research or reporting, or to point out a missing study or a wrong figure, write to")} <a href="mailto:hello@attimo-oil.com">hello@attimo-oil.com</a>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer locale={locale} />
+  </div>
+</BaseLayout>
+
+<script>
+  const table = document.querySelector<HTMLTableElement>(".od-all");
+  if (table) {
+    const rows = [...table.tBodies[0].rows];
+    const sel = document.querySelector<HTMLSelectElement>('[data-f="v"]')!;
+    const q = document.querySelector<HTMLInputElement>('[data-f="q"]')!;
+    const pills = [...document.querySelectorAll<HTMLButtonElement>(".od-pills button")];
+    const count = document.querySelector("[data-count]")!;
+    let status = "";
+    const run = () => {
+      const v = sel.value, s = q.value.trim().toLowerCase();
+      let n = 0;
+      rows.forEach((r) => {
+        const on = (!v || r.dataset.v === v) && (!status || r.dataset.s === status) && (!s || r.dataset.q!.includes(s));
+        r.hidden = !on;
+        if (on) n++;
+      });
+      count.textContent = n.toLocaleString(count.closest<HTMLElement>("[data-loc]")?.dataset.loc ?? "en-GB");
+    };
+    sel.addEventListener("change", run);
+    q.addEventListener("input", run);
+    pills.forEach((b) => b.addEventListener("click", () => { status = b.dataset.s!; pills.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); run(); }));
+    const fromHash = new URLSearchParams(location.hash.slice(1)).get("variety");
+    if (fromHash) { sel.value = fromHash; run(); }
+  }
+</script>
+
+<style>
+  .od { background: var(--l-bg); color: var(--l-ink); font-family: 'Space Grotesk', sans-serif; }
+  .od i, .od em { font-family: 'Space Grotesk', sans-serif; }
+  .od-wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  .od-head { padding: 150px 0 72px; }
+  .od-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: end; }
+  .od-funnel ol { display: grid; gap: 12px; }
+  .od-funnel li { display: grid; grid-template-columns: 1fr 56px; grid-template-areas: 'l n' 'b b'; gap: 6px 10px; align-items: baseline; }
+  .od-fl { grid-area: l; font-size: .9rem; color: rgb(var(--l-ink-rgb) / .7); }
+  .od-fn { grid-area: n; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: rgb(var(--l-ink-rgb) / .7); }
+  .od-fb { grid-area: b; position: relative; display: block; height: 10px; border-radius: 99px; background: rgb(var(--l-ink-rgb) / .06); }
+  .od-fb b { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: rgb(var(--l-ink-rgb) / .3); }
+  .od-fb s { position: absolute; top: 0; bottom: 0; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgb(var(--l-ink-rgb) / .35); }
+  .od-funnel .is-all .od-fl, .od-funnel .is-all .od-fn { color: var(--l-ink); }
+  .od-funnel .is-in .od-fl, .od-funnel .is-in .od-fn { color: var(--l-ink); font-weight: 600; }
+  .od-funnel .is-in .od-fb b { background: var(--l-acc); }
+  .od-aside h3 { margin: 0 0 6px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: .03em; }
+  .od-aside p + h3 { margin-top: 24px; }
+  .od-kicker { display: flex; gap: 14px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .15em; text-transform: uppercase; color: rgb(var(--l-ink-rgb) / .55); }
+  .od-kicker a { color: var(--l-acc); text-decoration: none; }
+  .od-kicker a::after { content: "/"; margin-left: 14px; color: rgb(var(--l-ink-rgb) / .35); }
+  .od h1 { max-width: 17ch; margin-top: 22px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(2.6rem, 5.4vw, 5.2rem); line-height: .95; text-transform: uppercase; letter-spacing: -.02em; }
+  .od-lead { max-width: 62ch; margin-top: 26px; font-size: clamp(1.05rem, 1.25vw, 1.25rem); line-height: 1.55; color: rgb(var(--l-ink-rgb) / .8); }
+  .od-stats { display: flex; flex-wrap: wrap; gap: 14px 56px; margin-top: 40px; }
+  .od-stats dt { font-size: .9rem; color: rgb(var(--l-ink-rgb) / .6); }
+  .od-stats dd { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: 1; color: var(--l-acc); }
+  .od-lic { margin-top: 32px; font-size: .95rem; color: rgb(var(--l-ink-rgb) / .65); }
+  .od a { color: var(--l-ink); text-decoration: underline; text-decoration-color: var(--l-acc); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .od-sec { padding: 72px 0; border-top: 1px solid rgb(var(--l-ink-rgb) / .12); }
+  .od h2 { max-width: 24ch; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1; text-transform: uppercase; margin-bottom: 22px; }
+  .od-p { max-width: 62ch; margin-bottom: 18px; font-size: 1.05rem; line-height: 1.6; color: rgb(var(--l-ink-rgb) / .8); }
+  .od-two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; align-items: start; }
+  .od-rule { counter-reset: r; display: grid; gap: 14px; margin-top: 8px; }
+  .od-rule li { counter-increment: r; display: grid; grid-template-columns: 44px 1fr; font-size: 1.05rem; line-height: 1.55; }
+  .od-rule li::before { content: counter(r); font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.6rem; line-height: 1; color: var(--l-acc); }
+  .od-mini { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .od-mini caption { text-align: left; margin-bottom: 10px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: .03em; }
+  .od table th { padding: 10px 14px 10px 0; border-bottom: 2px dashed rgb(var(--l-ink-rgb) / .5); text-align: left; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: .9rem; letter-spacing: .03em; white-space: nowrap; }
+  .od table td { padding: 11px 14px 11px 0; border-bottom: 1px dashed rgb(var(--l-ink-rgb) / .22); vertical-align: top; font-size: .92rem; line-height: 1.45; color: rgb(var(--l-ink-rgb) / .82); }
+  .od-mini td:last-child, .od-mini th:last-child { text-align: right; padding-right: 0; }
+  .od-sum td { font-weight: 600; color: var(--l-ink); border-bottom: 0; }
+  .od-small { margin-top: 16px; font-size: .9rem; line-height: 1.55; color: rgb(var(--l-ink-rgb) / .6); }
+  .od-vars, .od-all { width: 100%; border-collapse: collapse; }
+  .od-vars td:first-child a { font-weight: 600; }
+  .od-kind { display: block; font-size: .75rem; color: rgb(var(--l-ink-rgb) / .55); }
+  .od-na { color: rgb(var(--l-ink-rgb) / .5); }
+  .od-barh { width: 26%; }
+  .od-barh span { font-family: 'Space Grotesk', sans-serif; font-weight: 400; font-size: .78rem; letter-spacing: 0; color: rgb(var(--l-ink-rgb) / .5); }
+  .od-barh span + span { float: right; }
+  .od-bar span { position: relative; display: block; height: 18px; margin-top: 1px; border-bottom: 1px solid rgb(var(--l-ink-rgb) / .15); }
+  .od-bar b { position: absolute; top: 2px; bottom: 2px; border-radius: 4px; background: rgb(var(--l-ink-rgb) / .1); }
+  .od-bar i { position: absolute; top: 5px; width: 8px; height: 8px; margin-left: -4px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgb(var(--l-ink-rgb) / .35); }
+  .od-bar i.in { background: var(--l-acc); box-shadow: none; z-index: 1; }
+  .od-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 22px; margin: 6px 0 24px; }
+  .od-filter label { display: grid; gap: 6px; font-size: .85rem; color: rgb(var(--l-ink-rgb) / .6); }
+  .od-filter select, .od-filter input { min-width: 200px; padding: 10px 12px; border: 1px solid rgb(var(--l-ink-rgb) / .35); border-radius: 8px; background: var(--l-bg); color: var(--l-ink); font: inherit; font-size: .95rem; }
+  .od-pills { display: flex; gap: 6px; }
+  .od-pills button { padding: 10px 16px; border: 1px solid rgb(var(--l-ink-rgb) / .35); border-radius: 9999px; background: none; color: rgb(var(--l-ink-rgb) / .7); font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: .95rem; letter-spacing: .04em; cursor: pointer; }
+  .od-pills button[aria-pressed="true"] { background: var(--l-ink); border-color: var(--l-ink); color: var(--l-bg); }
+  .od-count { margin-left: auto; font-size: .95rem; color: rgb(var(--l-ink-rgb) / .65); }
+  .od-count b { color: var(--l-ink); }
+  .od-all td b { font-weight: 600; color: var(--l-ink); }
+  .od-all small, .od-out small { display: block; font-size: .78rem; color: rgb(var(--l-ink-rgb) / .55); }
+  .od-all td > b + small { display: inline; margin-left: 3px; }
+  .od-all tr[data-s="out"] td:nth-child(2) b { color: rgb(var(--l-ink-rgb) / .6); }
+  .od-in { font-weight: 600; color: var(--l-ink); white-space: nowrap; }
+  .od-in::before, .od-out::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 999px; background: var(--l-acc); }
+  .od-out::before { background: none; box-shadow: inset 0 0 0 2px rgb(var(--l-ink-rgb) / .45); }
+  .od-changes { display: grid; gap: 16px; }
+  .od-changes li { display: grid; grid-template-columns: 130px 1fr; gap: 14px; font-size: .98rem; line-height: 1.55; color: rgb(var(--l-ink-rgb) / .82); }
+  .od-changes time { font-weight: 600; color: var(--l-ink); }
+  .od-cite { margin: 6px 0 22px; padding: 16px 18px; border-radius: 8px; background: rgb(var(--l-ink-rgb) / .06); font-size: .9rem; line-height: 1.55; }
+  .od-cite code { font-family: 'Space Grotesk', sans-serif; }
+  @media (max-width: 900px) {
+    .od-wrap { padding: 0 20px; }
+    .od-head { padding-top: 120px; }
+    .od-two, .od-hero { grid-template-columns: 1fr; gap: 48px; }
+    .od-vars th:nth-child(3), .od-vars td:nth-child(3), .od-vars th:nth-child(4), .od-vars td:nth-child(4), .od-vars th:nth-child(8), .od-vars td:nth-child(8) { display: none; }
+    .od-all thead { display: none; }
+    .od-all tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; padding: 14px 0; border-bottom: 1px dashed rgb(var(--l-ink-rgb) / .3); }
+    .od-all tr[hidden] { display: none; }
+    .od-all td { padding: 0; border: 0; }
+    .od-all td::before { content: attr(data-k); display: block; font-size: .72rem; color: rgb(var(--l-ink-rgb) / .5); }
+    .od-count { margin-left: 0; }
+    .od-changes li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

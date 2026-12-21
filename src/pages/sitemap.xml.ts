@@ -5,7 +5,7 @@ import { LOCALES, pathHasLocaleVariants } from "@/lib/i18n/config";
 import { getCertificates } from "@/lib/certificates";
 import { getCertificateOils, getPendingOils } from "@/lib/certificatesPage";
 import { CERT_SLUGS, certHrefFor, type CertLang } from "@/lib/certificatesContent";
-import { VARIETIES, LIVE_LANGS, hubHrefFor, varietyHrefFor } from "@/lib/varieties/data";
+import { VARIETIES, LIVE_LANGS, hubHrefFor, varietyHrefFor, dataHrefFor } from "@/lib/varieties/data";
 import { buildBoardPage } from "@/lib/polyphenolIndexPage";
 import { INDEX_SLUGS } from "@/lib/polyphenolIndexContent";
 
@@ -86,8 +86,8 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
     { loc: hubHrefFor(l), changefreq: "monthly", priority: "0.8" },
     ...VARIETIES.map((v) => ({ loc: varietyHrefFor(l, v.slug), changefreq: "monthly", priority: "0.7" })),
   ]),
-  // The open evidence table behind the atlas's polyphenol ranges (English).
-  { loc: "/varieties/data", changefreq: "monthly", priority: "0.7" },
+  // The evidence table behind the atlas's polyphenol ranges, in every live language.
+  ...LIVE_LANGS.map((l) => ({ loc: dataHrefFor(l), changefreq: "monthly", priority: "0.7" })),
   { loc: "/merch", changefreq: "weekly", priority: "0.7" },
   { loc: "/blog", changefreq: "weekly", priority: "0.8" },
   { loc: "/quiz", changefreq: "weekly", priority: "0.6" },

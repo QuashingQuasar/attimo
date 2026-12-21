@@ -6,7 +6,7 @@ import { evidenceFor, lo, hi, LEFT_OUT_LABEL, METHOD_LABEL, DATASET, TOTALS, typ
 import { POLY_MAX } from "@/lib/varieties/lab";
 import { numFor } from "@/lib/varieties/inline";
 import { tx, tf } from "@/lib/varieties/i18n";
-import type { VarietySlug } from "@/lib/varieties/data";
+import { dataHrefFor, type VarietySlug } from "@/lib/varieties/data";
 
 interface Props { slug: VarietySlug; lang: string }
 const { slug, lang } = Astro.props;
@@ -96,7 +96,7 @@ const ticks = [0, POLY_MAX / 2, POLY_MAX];
       </tbody>
     </table>
   </div>
-  <p class="ev-more"><a href={DATASET.path}>{tf(lang, "All {n} figures for {v} varieties, with the rule behind every range", { n: num(TOTALS.figures), v: num(TOTALS.varieties) })}</a></p>
+  <p class="ev-more"><a href={dataHrefFor(lang)}>{tf(lang, "All {n} figures for {v} varieties, with the rule behind every range", { n: num(TOTALS.figures), v: num(TOTALS.varieties) })}</a></p>
 </div>
 )}
 
