@@ -10,6 +10,7 @@ import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { OilCardCta, SOLD_OUT_IMAGE_STYLE, addBottleFromCard } from "@/components/OilCardCta";
 import { resolveShopifyHandle, getProductContent } from "@/lib/productContent";
+import { usePriceLocale } from "@/lib/i18n/usePriceLocale";
 
 const oilDefs = [
   {
@@ -80,7 +81,8 @@ const indexProducts = (products: ShopifyProduct[]) => {
   return { stock, byHandle };
 };
 
-export const YouMightAlsoLike = ({ currentHandle, accentColor, locale = DEFAULT_LOCALE, products, forceAvailable = false, ink }: YouMightAlsoLikeProps) => {
+export const YouMightAlsoLike = ({ currentHandle, accentColor, locale: baseLocale = DEFAULT_LOCALE, products, forceAvailable = false, ink }: YouMightAlsoLikeProps) => {
+  const locale = usePriceLocale(baseLocale);
   const t = getDict(locale);
   // EN keeps the component's own copy verbatim (no regression); FR pulls the
   // shared flavour/tagline from the dictionary.

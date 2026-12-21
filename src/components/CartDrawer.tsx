@@ -21,6 +21,7 @@ import { CORATINA_3L_HANDLE, CORATINA_3L_BOTTLE_EQUIVALENT } from "@/lib/coratin
 import { imageForColor, sizedImage } from "@/lib/merchImages";
 import { colorLabel } from "@/lib/merchContent";
 import { detectCountry, getFreeShippingThreshold, freeShippingAvailable, readShippingTierCookie } from "@/lib/shipping";
+import { usePriceLocale } from "@/lib/i18n/usePriceLocale";
 
 // Subscription items are sold at a fixed ~8% discount across all locales
 // (€22 vs €24 in the EUR config). Apply the same ratio to the displayed
@@ -109,7 +110,8 @@ function localizedLineTotal(item: CartItem, locale: Locale): number {
   return baseTotal * (1 - getVolumeDiscountPercent(item.quantity));
 }
 
-export const CartDrawer = ({ darkIcon = false, locale = DEFAULT_LOCALE }: { darkIcon?: boolean; locale?: Locale }) => {
+export const CartDrawer = ({ darkIcon = false, locale: baseLocale = DEFAULT_LOCALE }: { darkIcon?: boolean; locale?: Locale }) => {
+  const locale = usePriceLocale(baseLocale);
   const [isOpen, setIsOpen] = useState(false);
   const t = getDict(locale).cart;
   const {

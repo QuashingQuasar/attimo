@@ -1,6 +1,7 @@
 import { Package } from "lucide-react";
 import { DEFAULT_LOCALE, formatPrice, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
+import { usePriceLocale } from "@/lib/i18n/usePriceLocale";
 
 export type ProductFormat = "bottle" | "box";
 
@@ -41,8 +42,9 @@ export const FormatSelector = ({
   boxImageIsPlaceholder = false,
   bottleInStock = true,
   boxInStock = true,
-  locale = DEFAULT_LOCALE,
+  locale: baseLocale = DEFAULT_LOCALE,
 }: FormatSelectorProps) => {
+  const locale = usePriceLocale(baseLocale);
   const t = getDict(locale).product;
 
   const cardBase =

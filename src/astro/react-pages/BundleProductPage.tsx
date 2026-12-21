@@ -29,6 +29,7 @@ import {
   freeShippingAvailable,
   readShippingTierCookie,
 } from "@/lib/shipping";
+import { usePriceLocale } from "@/lib/i18n/usePriceLocale";
 
 const ACCENT = "#CDDB2D";
 
@@ -73,11 +74,12 @@ interface Props {
 
 export default function BundleProductPage({
   cfg,
-  locale = DEFAULT_LOCALE,
+  locale: baseLocale = DEFAULT_LOCALE,
   initialAvailable = true,
   initialAltAvailable = true,
   reviews,
 }: Props) {
+  const locale = usePriceLocale(baseLocale);
   const addItem = useCartStore((s) => s.addItem);
   const t = getDict(locale);
   // Per-locale bundle framing (title, taglines, descriptions); falls back to en.

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { SellingPlan } from "@/lib/shopify";
 import { DEFAULT_LOCALE, formatPrice, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
+import { usePriceLocale } from "@/lib/i18n/usePriceLocale";
 
 interface PurchaseOptionsProps {
   sellingPlans: SellingPlan[];
@@ -25,8 +26,9 @@ export const PurchaseOptions = ({
   onPurchaseTypeChange,
   selectedSellingPlanId,
   onSellingPlanChange,
-  locale = DEFAULT_LOCALE,
+  locale: baseLocale = DEFAULT_LOCALE,
 }: PurchaseOptionsProps) => {
+  const locale = usePriceLocale(baseLocale);
   const t = getDict(locale).purchase;
 
   // Default frequency options, localized. Used when Shopify returns no selling

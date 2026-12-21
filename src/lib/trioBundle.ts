@@ -11,8 +11,8 @@ import type { BundleConfig } from "@/lib/bundleTypes";
 // published to the Storefront channel, checkout for this line starts working
 // with no further code change (cartCreate resolves the variant GID).
 //
-// Fixed price-list overrides on the trio product for Denmark (505 DKK) and
-// Sweden (725 SEK) keep the checkout price equal to the per-locale prices in
+// Fixed price-list overrides on the trio product (every market with its own
+// price list, see COUNTRY_PRICING and the DKK/SEK/PLN/CZK locales) keep the checkout price equal to the per-locale prices in
 // i18n/config.ts. Without them, Shopify FX converts €63 and the cart/checkout
 // prices drift apart (same gotcha as the SE/DK singles).
 // Native Shopify bundle (components: Coratina + Picual + Peranzana). Inventory

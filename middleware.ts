@@ -1,5 +1,5 @@
 import { next } from "@vercel/edge";
-import { COUNTRY_TO_LOCALE, LOCALES } from "./src/lib/i18n/config.js";
+import { COUNTRY_PRICING, COUNTRY_TO_LOCALE, LOCALES } from "./src/lib/i18n/config.js";
 import { tierForIso } from "./src/lib/shippingData.js";
 import {
   CLICK_COOKIE,
@@ -69,6 +69,16 @@ export default function middleware(request: Request) {
 
   const headers = new Headers();
   headers.append("set-cookie", cookie);
+  // Visitor country for per-country prices (COUNTRY_PRICING in
+  // src/lib/i18n/config.ts, read client-side by usePriceLocale). Only set for
+  // countries with their own price list; cleared otherwise.
+  const priceCountry = COUNTRY_PRICING[country] ? country : "";
+  headers.append(
+    "set-cookie",
+    priceCountry
+      ? `attimo_cc=${priceCountry}; Path=/; Max-Age=86400; SameSite=Lax`
+      : `attimo_cc=; Path=/; Max-Age=0; SameSite=Lax`,
+  );
   const clickCookie = adClickCookie(request, url);
   if (clickCookie) headers.append("set-cookie", clickCookie);
 

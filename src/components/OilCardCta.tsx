@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { formatPrice, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 import type { ShopifyProduct } from "@/lib/shopify";
+import { usePriceLocale } from "@/lib/i18n/usePriceLocale";
 
 // The call to action under an oil card, shared by every card grid (homepage
 // shop grid, "More Varieties" on product pages) so the rules live in one place:
@@ -22,7 +23,8 @@ interface OilCardCtaProps {
   onClick?: (e: MouseEvent) => void;
 }
 
-export const OilCardCta = ({ available, price, regularPrice, locale, onClick }: OilCardCtaProps) => {
+export const OilCardCta = ({ available, price, regularPrice, locale: baseLocale, onClick }: OilCardCtaProps) => {
+  const locale = usePriceLocale(baseLocale);
   const t = getDict(locale);
   // Every sold-out oil is a 26/27 oil on its way: one label, no price.
   const plainSoldOut = !available;

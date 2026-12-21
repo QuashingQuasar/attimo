@@ -42,6 +42,7 @@ import { detectCountry, getFreeShippingThreshold, freeShippingAvailable, readShi
 import { UnsupportedCountryNotice } from "@/components/UnsupportedCountryNotice";
 import { DEFAULT_LOCALE, currentPrice, formatPrice, localizeHref, salePrice, shopifyContextForLocale, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
+import { usePriceLocale } from "@/lib/i18n/usePriceLocale";
 
 interface BlogPost {
   _id: string;
@@ -75,9 +76,10 @@ interface ProductPageProps {
   reviews?: ProductReview[];
 }
 
-const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design, stockState, contentFigures, reviews }: ProductPageProps = {}) => {
+const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans, initialBlogPosts, locale: baseLocale = DEFAULT_LOCALE, initialFormat, mockProduct, lab, season, design, stockState, contentFigures, reviews }: ProductPageProps = {}) => {
   const params = useParams<{handle: string;}>();
   const handle = handleProp ?? params.handle;
+  const locale = usePriceLocale(baseLocale);
   const t = getDict(locale).product;
   const [products, setProducts] = useState<ShopifyProduct[]>(initialProducts ?? []);
   const [loading, setLoading] = useState(initialProducts && initialProducts.length > 0 ? false : true);

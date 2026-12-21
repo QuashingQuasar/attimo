@@ -402,7 +402,7 @@ const sv: HubContent = {
   meta: {
     title: "Polyfenolrik Olivolja | Labbtestad 400–1.000+ mg/kg",
     description:
-      "Köp polyfenolrik olivolja, labbtestad till 400–1.000+ mg/kg — tre sortrena, polyfenolrika extra jungfruoljor rangordnade efter polyfenolhalt. Från 270 kr.",
+      "Köp polyfenolrik olivolja, labbtestad till 400–1.000+ mg/kg — tre sortrena, polyfenolrika extra jungfruoljor rangordnade efter polyfenolhalt. Från 265 kr.",
   },
   hero: {
     eyebrow: "Kategori · Extra Jungfruolivolja",
@@ -514,7 +514,7 @@ const da: HubContent = {
   meta: {
     title: "Polyfenolrig Olivenolie | Labtestet 400–1.000+ mg/kg",
     description:
-      "Køb polyfenolrig olivenolie, labtestet til 400–1.000+ mg/kg — tre enkeltsorts, polyfenolrige ekstra jomfruolier rangeret efter polyfenolindhold. Fra 185 kr.",
+      "Køb polyfenolrig olivenolie, labtestet til 400–1.000+ mg/kg — tre enkeltsorts, polyfenolrige ekstra jomfruolier rangeret efter polyfenolindhold. Fra 170 kr.",
   },
   hero: {
     eyebrow: "Kategori · Ekstra Jomfru Olivenolie",
@@ -740,7 +740,7 @@ const pl: HubContent = {
   meta: {
     title: "Oliwa bogata w polifenole | Badana w laboratorium, 400–1 000+ mg/kg",
     description:
-      "Kup oliwę bogatą w polifenole, badaną w laboratorium: 400–1 000+ mg/kg. Trzy jednoodmianowe oliwy z oliwek extra virgin uszeregowane według zawartości polifenoli. Od 99 zł.",
+      "Kup oliwę bogatą w polifenole, badaną w laboratorium: 400–1 000+ mg/kg. Trzy jednoodmianowe oliwy z oliwek extra virgin uszeregowane według zawartości polifenoli. Od 90 zł.",
   },
   hero: {
     eyebrow: "Kategoria · Oliwa z oliwek extra virgin",
@@ -864,7 +864,7 @@ const cs: HubContent = {
   meta: {
     title: "Olivový olej s vysokým obsahem polyfenolů | Laboratorně ověřený, 400–1 000+ mg/kg",
     description:
-      "Kup si olivový olej s vysokým obsahem polyfenolů, laboratorně ověřený: 400–1 000+ mg/kg. Tři jednoodrůdové extra panenské olivové oleje seřazené podle obsahu polyfenolů. Od 559 Kč.",
+      "Kup si olivový olej s vysokým obsahem polyfenolů, laboratorně ověřený: 400–1 000+ mg/kg. Tři jednoodrůdové extra panenské olivové oleje seřazené podle obsahu polyfenolů. Od 569 Kč.",
   },
   hero: {
     eyebrow: "Kategorie · Extra panenský olivový olej",

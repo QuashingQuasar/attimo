@@ -13,6 +13,7 @@ import { CORATINA_3L_IMAGE, CORATINA_3L_HANDLE, CORATINA_3L_VARIANT_ID, buildCor
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import type { ShopifyProduct } from "@/lib/shopify";
+import { usePriceLocale } from "@/lib/i18n/usePriceLocale";
 
 // Nocellara 25/26 is sold out and does not return (Dec 2026): off the cards.
 const oilDefs = [
@@ -93,7 +94,7 @@ interface OilProductWidgetsProps {
 }
 
 export const OilProductWidgets = ({
-  locale = DEFAULT_LOCALE,
+  locale: baseLocale = DEFAULT_LOCALE,
   heading,
   subtitle,
   sectionId = "oil-collection",
@@ -107,6 +108,7 @@ export const OilProductWidgets = ({
   soldOutButton = "notify",
   mobileCarousel = false,
 }: OilProductWidgetsProps = {}) => {
+  const locale = usePriceLocale(baseLocale);
   const udcHeading = headingFontFamily.includes("UDC");
   const t = getDict(locale);
   // Per-handle Shopify availability. `undefined` = not yet loaded or unknown

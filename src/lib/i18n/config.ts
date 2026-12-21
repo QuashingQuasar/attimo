@@ -43,7 +43,7 @@ export type Locale = {
     // 3L bag-in-box (separate Shopify product referenced from the Coratina
     // PDP). Optional so nothing outside the Coratina page depends on it;
     // populated for every locale below. EUR markets share €95; DK/SE mirror
-    // the fixed Shopify Markets price-list overrides (770 DKK / 1080 SEK).
+    // the fixed Shopify Markets price-list overrides (700 DKK / 1000 SEK).
     coratina3L?: number;
     // Trio bundle (Terzetto): Coratina + Picual + Peranzana from 26/27.
     // EUR markets €63 (vs €74 apart, save €11), set by Gilles 2026-12-20. DK/SE must
@@ -66,6 +66,9 @@ export type Locale = {
   // (country-flag-icons). The default market shows the EU flag, not Belgium's,
   // so this is tracked separately from `country`.
   flagCode: "EU" | "DK" | "SE" | "FR" | "DE" | "NL" | "PL" | "CZ";
+  // Set only on a locale returned by localeForCountry(): the visitor's
+  // country whose own Shopify price list replaced this locale's prices.
+  priceCountry?: string;
 };
 
 export const DEFAULT_LOCALE: Locale = {
@@ -210,16 +213,16 @@ export const LOCALES: Locale[] = [
       decimals: 0,
     },
     prices: {
-      coratina: 210,
+      coratina: 195,
       nocellara: 180,
-      picual: 185,
-      peranzana: 200,
-      // Fixed Shopify Markets override on the Denmark price list (770 DKK).
-      coratina3L: 770,
+      picual: 170,
+      peranzana: 185,
+      // Fixed Shopify Markets override on the Denmark price list (700 DKK).
+      coratina3L: 700,
       // Trio/duo: must match the fixed Denmark price-list overrides on the
-      // bundle products, or FX will mismatch. 26/27: set by Gilles 2026-12-20.
-      trio: 505,
-      duo: 360,
+      // bundle products, or FX will mismatch. Prices per country set by Gilles 2026-12-21.
+      trio: 470,
+      duo: 335,
     },
     shipping: {
       standard: 90,
@@ -247,16 +250,16 @@ export const LOCALES: Locale[] = [
     prices: {
       coratina: 295,
       nocellara: 280,
-      picual: 270,
+      picual: 265,
       peranzana: 285,
-      // Fixed Shopify Markets override on the Sweden price list (1080 SEK).
-      coratina3L: 1080,
+      // Fixed Shopify Markets override on the Sweden price list (1000 SEK).
+      coratina3L: 1000,
       // Trio/duo: must match the fixed Sweden price-list overrides on the
-      // bundle products. 26/27: set by Gilles 2026-12-20.
-      trio: 725,
+      // bundle products. Prices per country set by Gilles 2026-12-21.
+      trio: 720,
       duo: 510,
     },
-    // Tier 2 €12 rate ≈134 SEK; free from 2 bottles (2×270 SEK). FX-converted
+    // Tier 2 €12 rate ≈134 SEK; free from 2 bottles. FX-converted
     // at checkout unless a fixed SEK shipping override is set in Shopify Markets.
     shipping: {
       standard: 134,
@@ -268,8 +271,8 @@ export const LOCALES: Locale[] = [
     // Poland: a LANGUAGE market (Polish) with its own currency (PLN), like
     // Sweden and Denmark. Non-EUR, so Polish visitors geo-redirect here. The
     // Shopify "Poland" market (created 2026-12-20) carries fixed PLN prices for
-    // the four oils (115 / 109 / 99 / 419 zł, ECB 4.4383 on 18 Dec, rounded
-    // down); every other product converts at FX with Shopify rounding. Polish
+    // the oils and bundles (110 / 100 / 90 / 400 zł, set by Gilles 21 Dec
+    // after the VAT review); every other product converts at FX. Polish
     // is published in Shopify and assigned to shop.attimo-oil.com.
     slug: "pl",
     country: "PL",
@@ -284,16 +287,16 @@ export const LOCALES: Locale[] = [
       decimals: 0,
     },
     prices: {
-      coratina: 115,
+      coratina: 110,
       // Sold out; FX-converted Shopify price, not a fixed override.
       nocellara: 91,
-      picual: 99,
-      peranzana: 109,
-      coratina3L: 419,
-      // 26/27 bundles: fixed Poland price-list overrides set 2026-12-20 (same
-      // share off as EUR €63 / €45, rounded to 5 zł).
-      trio: 275,
-      duo: 200,
+      picual: 90,
+      peranzana: 100,
+      coratina3L: 400,
+      // Bundles: fixed Poland price-list overrides (same share off the singles
+      // as EUR €63 / €45, rounded), 21 Dec.
+      trio: 255,
+      duo: 185,
     },
     // Tier 1 €10 (shipping re-tiered from ShopWeDo costs, Gilles 21 Dec), ≈44 zł
     // at FX; free from 2 bottles.
@@ -307,8 +310,8 @@ export const LOCALES: Locale[] = [
     // Czechia: a LANGUAGE market (Czech, URL prefix /cz) with its own currency
     // (CZK), like Poland. Non-EUR, so Czech visitors geo-redirect here. The
     // Shopify "Czechia" market (created 2026-12-20) carries fixed CZK prices
-    // (ECB 24.500 on 18 Dec, rounded down; approved by Gilles 20 Dec): 629 /
-    // 599 / 559 Kč, 3L 2 290 Kč, Terzetto 1 529 Kč, Duetto 1 089 Kč. Czech is
+    // (set by Gilles 21 Dec after the VAT review): 635 / 609 / 569 Kč, 3L
+    // 2 300 Kč, Terzetto 1 539 Kč, Duetto 1 099 Kč. Czech is
     // published in Shopify and assigned to shop.attimo-oil.com.
     slug: "cz",
     country: "CZ",
@@ -323,14 +326,14 @@ export const LOCALES: Locale[] = [
       decimals: 0,
     },
     prices: {
-      coratina: 629,
+      coratina: 635,
       // Sold out; FX-converted Shopify price, not a fixed override.
       nocellara: 563,
-      picual: 559,
-      peranzana: 599,
-      coratina3L: 2290,
-      trio: 1529,
-      duo: 1089,
+      picual: 569,
+      peranzana: 609,
+      coratina3L: 2300,
+      trio: 1539,
+      duo: 1099,
     },
     // Tier 2 €12 (shipping re-tiered from ShopWeDo costs, Gilles 21 Dec), ≈295 Kč
     // at FX; free from 2 bottles.
@@ -371,8 +374,48 @@ export const SLUG_TO_LOCALE: Record<string, Locale> = Object.fromEntries(
 export function shopifyContextForLocale(
   locale: Locale,
 ): { country: string; language: string } | undefined {
+  // A visitor whose country has its own price list (COUNTRY_PRICING) checks
+  // out in that country's market, so the cart matches the prices shown.
+  if (locale.priceCountry) return { country: locale.priceCountry, language: locale.shopifyLanguage };
   if (locale.lang === "en") return undefined;
   return { country: locale.country, language: locale.shopifyLanguage };
+}
+
+// Countries with their own Shopify price list inside the euro site (Gilles,
+// 21 Dec 2026: prices follow each country's olive-oil VAT). Mirrors the
+// Shopify markets "Baltics, Bulgaria, Slovakia", "Finland", "Italy and
+// Spain", "Low VAT (LU IE MT CH LI NO)", "United Kingdom", "Hungary" (HUF)
+// and "Romania" (RON). Every other euro country pays DEFAULT_LOCALE prices.
+// Applies only to euro-priced locales: the DKK/SEK/PLN/CZK locales keep
+// their own prices. Change a price here AND in its Shopify price list.
+type CountryPricing = { currency: Locale["currency"]; prices: Locale["prices"] };
+const EUR_CURRENCY: Locale["currency"] = { code: "EUR", symbol: "€", symbolPosition: "before", decimals: 0 };
+function countryPrices(
+  currency: Locale["currency"],
+  coratina: number, peranzana: number, picual: number, coratina3L: number, duo: number, trio: number,
+): CountryPricing {
+  return { currency, prices: { coratina, peranzana, picual, nocellara: picual, coratina3L, duo, trio } };
+}
+const BALTIC_BG_SK = countryPrices(EUR_CURRENCY, 28, 27, 25, 98, 49, 68);
+const LOW_VAT = countryPrices(EUR_CURRENCY, 24, 23, 21, 90, 41, 58);
+const IT_ES = countryPrices(EUR_CURRENCY, 25, 24, 22, 90, 43, 60);
+export const COUNTRY_PRICING: Record<string, CountryPricing> = {
+  EE: BALTIC_BG_SK, LV: BALTIC_BG_SK, LT: BALTIC_BG_SK, BG: BALTIC_BG_SK, SK: BALTIC_BG_SK,
+  FI: countryPrices(EUR_CURRENCY, 27, 26, 24, 98, 47, 66),
+  IT: IT_ES, ES: IT_ES,
+  LU: LOW_VAT, IE: LOW_VAT, MT: LOW_VAT, CH: LOW_VAT, LI: LOW_VAT, NO: LOW_VAT,
+  GB: countryPrices(EUR_CURRENCY, 27, 26, 24, 95, 47, 66),
+  HU: countryPrices({ code: "HUF", symbol: "Ft", symbolPosition: "after", decimals: 0 }, 9999, 9499, 8499, 34999, 17199, 23799),
+  RO: countryPrices({ code: "RON", symbol: "lei", symbolPosition: "after", decimals: 0 }, 140, 135, 124, 500, 243, 340),
+};
+
+// The locale with the visitor's country prices applied, or the locale itself
+// when the country has no own price list or the locale is not euro-priced.
+export function localeForCountry(locale: Locale, countryCode: string | null | undefined): Locale {
+  if (!countryCode || locale.currency.code !== "EUR") return locale;
+  const pricing = COUNTRY_PRICING[countryCode.toUpperCase()];
+  if (!pricing) return locale;
+  return { ...locale, currency: pricing.currency, prices: pricing.prices, priceCountry: countryCode.toUpperCase() };
 }
 
 export function formatPrice(
@@ -388,7 +431,7 @@ export function formatPrice(
   let formatted = amount.toFixed(decimals);
   // Polish and Czech: decimal comma and a non-breaking space between
   // thousands (2 290 Kč, 19,06 Kč), as both languages write prices.
-  if (locale.lang === "pl" || locale.lang === "cs") {
+  if (locale.lang === "pl" || locale.lang === "cs" || locale.currency.code === "HUF") {
     const [int, frac] = formatted.split(".");
     formatted = int.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + (frac ? "," + frac : "");
   }

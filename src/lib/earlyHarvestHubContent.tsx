@@ -428,7 +428,7 @@ const sv: EHContent = {
   meta: {
     title: "Tidig Skörd Olivolja | Grön, Färsk & Polyfenolrik",
     description:
-      "Köp tidig skörd olivolja — oliver plockade gröna och unga, kallpressade inom timmar. Sortren, årets skörd, polyfenolrik. Från 270 kr.",
+      "Köp tidig skörd olivolja — oliver plockade gröna och unga, kallpressade inom timmar. Sortren, årets skörd, polyfenolrik. Från 265 kr.",
   },
   hero: {
     eyebrow: "Kategori · Extra Jungfruolivolja",
@@ -553,7 +553,7 @@ const da: EHContent = {
   meta: {
     title: "Tidlig Høst Olivenolie | Grøn, Frisk & Polyfenolrig",
     description:
-      "Køb tidlig høst olivenolie — oliven plukket grønne og unge, koldpresset inden for få timer. Enkeltsorts, dette års høst, polyfenolrig. Fra 185 kr.",
+      "Køb tidlig høst olivenolie — oliven plukket grønne og unge, koldpresset inden for få timer. Enkeltsorts, dette års høst, polyfenolrig. Fra 170 kr.",
   },
   hero: {
     eyebrow: "Kategori · Ekstra Jomfru Olivenolie",
@@ -804,7 +804,7 @@ const pl: EHContent = {
   meta: {
     title: "Oliwa z wczesnego zbioru | Zielona, świeża, bogata w polifenole",
     description:
-      "Kup oliwę z wczesnego zbioru: oliwki zbierane zielone i młode, tłoczone na zimno w ciągu kilku godzin. Jednoodmianowa, z tegorocznego zbioru, bogata w polifenole. Od 99 zł.",
+      "Kup oliwę z wczesnego zbioru: oliwki zbierane zielone i młode, tłoczone na zimno w ciągu kilku godzin. Jednoodmianowa, z tegorocznego zbioru, bogata w polifenole. Od 90 zł.",
   },
   hero: {
     eyebrow: "Kategoria · Oliwa z oliwek extra virgin",
@@ -930,7 +930,7 @@ const cs: EHContent = {
   meta: {
     title: "Olivový olej z rané sklizně | Zelený, čerstvý, s vysokým obsahem polyfenolů",
     description:
-      "Kup si olivový olej z rané sklizně: olivy sbírané zelené a mladé, lisované za studena do několika hodin. Jednoodrůdový, z letošní sklizně, s vysokým obsahem polyfenolů. Od 559 Kč.",
+      "Kup si olivový olej z rané sklizně: olivy sbírané zelené a mladé, lisované za studena do několika hodin. Jednoodrůdový, z letošní sklizně, s vysokým obsahem polyfenolů. Od 569 Kč.",
   },
   hero: {
     eyebrow: "Kategorie · Extra panenský olivový olej",
