@@ -13,18 +13,20 @@ import LabCardB from "@astro/components/lab/LabCardB.astro";
 import LabSwitch from "@astro/components/lab/LabSwitch.astro";
 import type { Locale } from "@/lib/i18n/config";
 import { MAP_W, MAP_H, MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
-import { VARIETIES, type CountryKey } from "@/lib/varieties/data";
+import { VARIETIES, varietyHrefFor, type CountryKey } from "@/lib/varieties/data";
 import { PHOTOS, PINS, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/varieties/specimen";
 import { labRange, RIPEN_MONTHS, SEASON, MONTH_SHORT, monthSpan, POLY_MAX, polyPct, fruitClass, fruitGrams } from "@/lib/varieties/lab";
 import type { VarietyContent } from "@/lib/varieties/types";
 import { numFor } from "@/lib/varieties/inline";
 
-interface Props { content: VarietyContent; locale: Locale; map: "b" | "c"; card: "a" | "b" }
-const { content: c, locale, map, card } = Astro.props;
+interface Props { content: VarietyContent; locale: Locale; map: "b" | "c"; card: "a" | "b"; live?: boolean }
+const { content: c, locale, map, card, live = false } = Astro.props;
 const A = c.atlas;
 const num = numFor(c.lang);
 const list = ATLAS_ORDER.map((s) => VARIETIES.find((v) => v.slug === s)!);
-const profileHref = (slug: string) => `/lab/atlas/profile-d/${slug}`;
+// Live pages (/varieties) link to the real profiles; the lab links to its own copies.
+const profileHref = (slug: string) => (live ? varietyHrefFor(c.lang, slug as (typeof VARIETIES)[number]["slug"]) : `/lab/atlas/profile-d/${slug}`);
+const profileBase = profileHref("coratina").replace(/coratina$/, "");
 
 const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
 const GROW = new Map(Object.entries(ISO).map(([k, iso]) => [iso, k as CountryKey]));
@@ -76,7 +78,7 @@ const LENSES = [
 ];
 ---
 
-<div class="lab lab-root relative">
+<div class="lab lab-root relative" data-profile-base={profileBase}>
   <Header client:load locale={locale} darkNav />
 
   <main>
@@ -239,7 +241,7 @@ const LENSES = [
   <Footer locale={locale} />
     {/* Mask icons load on first paint; fetch them up front so a card never shows blank. */}
   {["olive","flask","sun-2","basket-2","lady-2","bread-2","amphora-2","branch-2","column-2","mortar","book-2"].map((n) => <link rel="preload" as="image" type="image/svg+xml" crossorigin="anonymous" href={`/icons/${n}.svg`} />)}
-<LabSwitch current={{ map, card }} />
+{!live && <LabSwitch current={{ map, card }} />}
 </div>
 
 <style>
@@ -448,7 +450,7 @@ const LENSES = [
       const no = document.querySelector<HTMLElement>("[data-pg-no]");
       if (no) no.textContent = String(order.indexOf(slug) + 1).padStart(2, "0");
       const open = document.querySelector<HTMLAnchorElement>("[data-open]");
-      if (open) open.href = `/lab/atlas/profile-d/${slug}`;
+      if (open) open.href = `${document.querySelector<HTMLElement>(".lab-root")!.dataset.profileBase}${slug}`;
     }
   };
 

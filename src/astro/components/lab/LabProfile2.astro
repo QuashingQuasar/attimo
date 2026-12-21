@@ -16,7 +16,7 @@ import LabSwitch from "@astro/components/lab/LabSwitch.astro";
 import LabTile from "@astro/components/lab/LabTile.astro";
 import type { Locale } from "@/lib/i18n/config";
 import { MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
-import { VARIETIES, SOURCES, type Variety, type CountryKey } from "@/lib/varieties/data";
+import { VARIETIES, SOURCES, varietyHrefFor, type Variety, type VarietySlug, type CountryKey } from "@/lib/varieties/data";
 import { PHOTOS, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/varieties/specimen";
 import { SLOTS } from "@/lib/varieties/slots";
 import { labRange } from "@/lib/varieties/lab";
@@ -27,15 +27,15 @@ import type { VarietyIndexOil } from "@/lib/varieties/indexOils";
 import { inline, numFor } from "@/lib/varieties/inline";
 
 type Mode = "d" | "e" | "f" | "g";
-interface Props { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale; mode: Mode }
-const { content: c, variety: v, oils, locale, mode } = Astro.props;
+interface Props { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale; mode: Mode; live?: boolean }
+const { content: c, variety: v, oils, locale, mode, live = false } = Astro.props;
 // Atlas icon set (brush, chosen 21 Dec 2026): one icon per datapoint, in public/icons/atlas.
 const atlasIco = (key: string) => `/icons/atlas/${key}.svg`;
 const t = c.varieties[v.slug];
 const num = numFor(c.lang);
 const cc = COUNTRY_COLOUR[v.country];
 const photo = PHOTOS[v.slug];
-const self = (slug: string) => `/lab/atlas/profile-${mode}/${slug}`;
+const self = (slug: string) => (live ? varietyHrefFor(c.lang, slug as VarietySlug) : `/lab/atlas/profile-${mode}/${slug}`);
 const name = v.slug === "nocellara" ? "Nocellara del Belice" : v.name;
 const sl = SLOTS[v.slug];
 const ordered = ATLAS_ORDER.map((s) => VARIETIES.find((x) => x.slug === s)!);
@@ -324,7 +324,7 @@ const fill = (list: Tile[], cols: number) => {
 
   {["poly", "intensity", "tastes", "uses", "blend", "awards"].map((n) => <link rel="preload" as="image" type="image/svg+xml" crossorigin="anonymous" href={`/icons/atlas/${n}.svg`} />)}
   <Footer locale={locale} />
-  <LabSwitch current={{ profile: mode, slug: v.slug }} />
+  {!live && <LabSwitch current={{ profile: mode, slug: v.slug }} />}
 </div>
 
 <style>

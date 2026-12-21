@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
-import VarietyPageBody from "@astro/components/VarietyPageBody.astro";
+import LabProfile2 from "@astro/components/lab/LabProfile2.astro";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 import { VARIETIES, varietyHrefFor, varietyHreflangs, type Variety } from "@/lib/varieties/data";
@@ -24,12 +24,12 @@ const canonical = `${SITE}${varietyHrefFor("en", variety.slug)}`;
   title={c.varieties[variety.slug].title}
   description={c.varieties[variety.slug].description}
   canonical={canonical}
-  bodyStyle={`background-color:var(--page);`}
+  bodyStyle="background-color:var(--l-bg);"
   jsonLd={varietyJsonLd(c, variety, oils, canonical)}
   hreflangs={varietyHreflangs(variety.slug)}
   htmlLang="en"
   announceTier2={t.announce.freeShipping2}
   announceTier3={t.announce.freeShipping3}
 >
-  <VarietyPageBody content={c} variety={variety} oils={oils} locale={locale} />
+  <LabProfile2 content={c} variety={variety} oils={oils} locale={locale} mode="d" live />
 </BaseLayout>
