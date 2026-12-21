@@ -3,7 +3,7 @@
 // shortlisted card:
 //   map "b"  the map with a specimen panel on the right (Ptable / eBird)
 //   map "c"  the map with lenses (country, polyphenols, intensity, harvest)
-//            and a dock of all 15 varieties under it
+//            and a dock of every variety under it
 // In both, the map stage fills the first screen from header to bottom edge.
 import "@astro/components/lab/lab-theme.css";
 import { Header } from "@/components/Header";
@@ -28,11 +28,12 @@ const list = ATLAS_ORDER.map((s) => VARIETIES.find((v) => v.slug === s)!);
 const profileHref = (slug: string) => (live ? varietyHrefFor(c.lang, slug as (typeof VARIETIES)[number]["slug"]) : `/lab/atlas/profile-d/${slug}`);
 const profileBase = profileHref("coratina").replace(/coratina$/, "");
 
-const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
+const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT", croatia: "HRV", turkey: "TUR", morocco: "MAR" };
 const GROW = new Map(Object.entries(ISO).map(([k, iso]) => [iso, k as CountryKey]));
 const COUNTRY_LABEL: Record<CountryKey, { x: number; y: number; r?: number }> = {
   france: { x: 280, y: 40 }, spain: { x: 236, y: 226 }, portugal: { x: 64, y: 318 },
   italy: { x: 626, y: 186, r: 42 }, greece: { x: 838, y: 238 }, tunisia: { x: 548, y: 428 },
+  croatia: { x: 640, y: 92 }, turkey: { x: 958, y: 170 }, morocco: { x: 214, y: 436 },
 };
 // The paths carry about 1.5° of real land beyond the old window, so the lab
 // map shows more of it above and below and fades the cut edges out.
@@ -167,7 +168,7 @@ const LENSES = [
           <aside class="lm-panel" aria-live="polite">
             <div class="lm-pager">
               <button type="button" class="lm-pg" data-step="-1" aria-label="Previous variety">←</button>
-              <span class="lm-pg-label"><b data-pg-no>01</b> of 15</span>
+              <span class="lm-pg-label"><b data-pg-no>01</b> of {ATLAS_ORDER.length}</span>
               <button type="button" class="lm-pg" data-step="1" aria-label="Next variety">→</button>
             </div>
             <div class="lm-panel-cards">

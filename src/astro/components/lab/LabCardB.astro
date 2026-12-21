@@ -32,7 +32,7 @@ const Tag = href ? "a" : "div";
     <div class="cb-lab">
       <p class="cb-meta"><span><i></i>{c.countries[v.country]}</span><span>{t.region}</span></p>
       <p class="cb-name">{v.slug === "nocellara" ? "Nocellara" : v.name}</p>
-      <p class="cb-notes">{t.notes.map((n, i) => (i ? n.toLowerCase() : n)).join(", ")}</p>
+      {t.notes.length > 0 && <p class="cb-notes">{t.notes.map((n, i) => (i ? n.toLowerCase() : n)).join(", ")}</p>}
       <dl class="cb-grid">
         {range && (
           <div>

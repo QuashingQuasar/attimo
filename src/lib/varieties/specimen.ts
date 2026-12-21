@@ -5,7 +5,8 @@
 // of a named variety). `kind: "fruit"` is a photo of the variety's own fruit
 // or tree; `kind: "region"` stands in with an olive landscape of its home
 // region until a photo of the fruit can be licensed. Every photo here is
-// openly licensed (CC BY / CC BY-SA): the credit line is required.
+// openly licensed (CC BY / CC BY-SA) or in the public domain (USDA germplasm
+// photos): the credit line is required.
 import type { CountryKey, Variety, VarietySlug } from "./data";
 
 import coratina from "@/assets/varieties/coratina.webp?url";
@@ -23,6 +24,17 @@ import moraiolo from "@/assets/varieties/moraiolo.webp?url";
 import manaki from "@/assets/varieties/manaki.webp?url";
 import chetoui from "@/assets/varieties/chetoui.webp?url";
 import galega from "@/assets/varieties/galega.webp?url";
+import bjelica from "@/assets/varieties/bjelica.webp?url";
+import oblica from "@/assets/varieties/oblica.webp?url";
+import memecik from "@/assets/varieties/memecik.webp?url";
+import cornicabra from "@/assets/varieties/cornicabra.webp?url";
+import arbosana from "@/assets/varieties/arbosana.webp?url";
+import picholineMarocaine from "@/assets/varieties/picholine-marocaine.webp?url";
+import cobrancosa from "@/assets/varieties/cobrancosa.webp?url";
+import chemlali from "@/assets/varieties/chemlali.webp?url";
+import tsounati from "@/assets/varieties/tsounati.webp?url";
+import carolea from "@/assets/varieties/carolea.webp?url";
+import maurino from "@/assets/varieties/maurino.webp?url";
 
 export interface SpecimenPhoto {
   src: string;
@@ -45,6 +57,9 @@ const BYSA3 = { licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.or
 const BYSA2 = { licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/" };
 const BY4 = { licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/" };
 const CC0 = { licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/" };
+const BY3 = { licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0/" };
+const PD_US = { licence: "Public domain (US government work)", licenceUrl: "https://www.usa.gov/government-copyright" };
+const GRIN = (id: number) => `https://npgsweb.ars-grin.gov/gringlobal/accessiondetail?id=${id}`;
 const BY2 = { licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/" };
 const COMMONS = (f: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}`;
 
@@ -65,6 +80,17 @@ export const PHOTOS: Record<VarietySlug, SpecimenPhoto> = {
   manaki: { src: manaki, kind: "region", focal: "50% 85%", token: { at: "40% 85%", zoom: 2.2 }, author: "Julien Seguinot", ...BYSA2, page: COMMONS("Olive trees and afternoon shadow (50841798801).jpg"), place: "Epidavros, Argolis" },
   chetoui: { src: chetoui, kind: "region", focal: "50% 55%", token: { at: "45% 50%", zoom: 1.5 }, author: "Smailtn", ...BY4, page: COMMONS("Les vieux oliviers de Kesra.jpg"), place: "Kesra, north-west Tunisia" },
   galega: { src: galega, kind: "region", focal: "50% 60%", token: { at: "55% 55%", zoom: 1.6 }, author: "Johan Schepers", ...CC0, page: COMMONS("Group of olive trees Portugal (53355016400).jpg"), place: "Vila Nova da Baronia, Alentejo" },
+  bjelica: { src: bjelica, kind: "region", focal: "50% 60%", token: { at: "40% 55%", zoom: 1.6 }, author: "Dguendel", ...BY3, page: COMMONS("Poreč, Olivenhain.JPG"), place: "Poreč, Istria" },
+  oblica: { src: oblica, kind: "fruit", focal: "45% 45%", token: { at: "38% 38%", zoom: 2.2 }, author: "mirta (iNaturalist)", ...BY4, page: "https://www.inaturalist.org/observations/62915448" },
+  memecik: { src: memecik, kind: "region", focal: "35% 50%", token: { at: "35% 50%", zoom: 1.5 }, author: "Raicem", ...BYSA, page: COMMONS("Lagina-olive-tree.jpg"), place: "Lagina, Muğla province" },
+  cornicabra: { src: cornicabra, kind: "fruit", focal: "50% 55%", token: { at: "50% 45%", zoom: 1.6 }, author: "HugoLRH", ...BYSA, page: COMMONS("Olivar en Chinchón.jpg") },
+  arbosana: { src: arbosana, kind: "region", focal: "50% 60%", token: { at: "65% 55%", zoom: 1.6 }, author: "Enric", ...BYSA, page: COMMONS("75 Oliverar a la partida del Vinyet (Salomó), vora el camí de Mas Boronat.jpg"), place: "Salomó, Catalonia" },
+  "picholine-marocaine": { src: picholineMarocaine, kind: "fruit", focal: "50% 35%", token: { at: "50% 12%", zoom: 2.4 }, author: "Jenny Smith, USDA-ARS", ...PD_US, page: GRIN(1722598) },
+  cobrancosa: { src: cobrancosa, kind: "region", focal: "50% 55%", token: { at: "50% 50%", zoom: 1.6 }, author: "Klovovi", ...BY2, page: COMMONS("Olive trees around Macedo de Cavaleiros.jpg"), place: "Macedo de Cavaleiros, Trás-os-Montes" },
+  chemlali: { src: chemlali, kind: "fruit", focal: "50% 45%", token: { at: "50% 40%", zoom: 1.8 }, author: "Citizen59", ...BYSA2, page: "https://www.flickr.com/photos/t_abdelmoumen/24372416981/" },
+  tsounati: { src: tsounati, kind: "fruit", focal: "50% 35%", token: { at: "50% 14%", zoom: 2.4 }, author: "Jenny Smith, USDA-ARS", ...PD_US, page: GRIN(1003634) },
+  carolea: { src: carolea, kind: "fruit", focal: "55% 55%", token: { at: "62% 40%", zoom: 1.6 }, author: "Timpanaro et al., Horticulturae 2023", ...BY4, page: "https://doi.org/10.3390/horticulturae9040496" },
+  maurino: { src: maurino, kind: "fruit", focal: "50% 35%", token: { at: "50% 14%", zoom: 2.4 }, author: "Jenny Smith, USDA-ARS", ...PD_US, page: GRIN(1003487) },
 };
 
 /**
@@ -74,6 +100,9 @@ export const PHOTOS: Record<VarietySlug, SpecimenPhoto> = {
 export const FRUIT: Record<VarietySlug, 1 | 2 | 3 | null> = {
   coratina: 3, peranzana: 1, frantoio: 2, leccino: 2, moraiolo: null, nocellara: 3, picholine: 2,
   koroneiki: 1, manaki: null, kalamon: 3, picual: 2, arbequina: 1, hojiblanca: 3, chetoui: 2, galega: 2,
+  // Round 9 (IOC class, or grams from the r9 notes where IOC gives none).
+  bjelica: 2, oblica: 3, memecik: 3, cornicabra: 2, arbosana: 1, "picholine-marocaine": 2, cobrancosa: 2,
+  chemlali: 1, tsounati: 2, carolea: 3, maurino: 2,
 };
 
 /**
@@ -85,6 +114,8 @@ export const RIPENING: Record<VarietySlug, [1 | 2 | 3, 1 | 2 | 3] | null> = {
   coratina: [3, 3], peranzana: null, frantoio: [2, 3], leccino: [1, 1], moraiolo: null, nocellara: [3, 3],
   picholine: [3, 3], koroneiki: [1, 2], manaki: null, kalamon: [3, 3], picual: [1, 1], arbequina: null,
   hojiblanca: [3, 3], chetoui: [2, 2], galega: [1, 1],
+  bjelica: [3, 3], oblica: [1, 1], memecik: null, cornicabra: [3, 3], arbosana: [3, 3], "picholine-marocaine": null,
+  cobrancosa: [2, 2], chemlali: [1, 1], tsounati: [3, 3], carolea: [3, 3], maurino: [1, 1],
 };
 
 /** One colour per country, used for its pins, its card mark and the map legend. */
@@ -95,16 +126,22 @@ export const COUNTRY_COLOUR: Record<CountryKey, string> = {
   france: "#BCA9EC",
   tunisia: "#E9C76E",
   portugal: "#74CDC4",
+  croatia: "#E8A3C4",
+  turkey: "#F0937F",
+  morocco: "#C3CC74",
 };
 
-/** Atlas order: the specimen number on each card (No. 01 to 15). */
+/** Atlas order: the specimen number on each card, grouped by country. */
 export const ATLAS_ORDER: VarietySlug[] = [
-  "coratina", "peranzana", "frantoio", "leccino", "moraiolo", "nocellara",
+  "coratina", "peranzana", "frantoio", "leccino", "moraiolo", "maurino", "carolea", "nocellara",
   "picholine",
-  "koroneiki", "manaki", "kalamon",
-  "picual", "arbequina", "hojiblanca",
-  "chetoui",
-  "galega",
+  "bjelica", "oblica",
+  "koroneiki", "manaki", "kalamon", "tsounati",
+  "memecik",
+  "picual", "arbequina", "arbosana", "hojiblanca", "cornicabra",
+  "picholine-marocaine",
+  "chetoui", "chemlali",
+  "galega", "cobrancosa",
 ];
 export const specimenNo = (slug: VarietySlug) => String(ATLAS_ORDER.indexOf(slug) + 1).padStart(2, "0");
 
@@ -125,11 +162,22 @@ export const PINS: Record<VarietySlug, { x: number; y: number; side: "l" | "r" |
   picholine: { x: 372, y: 62, side: "r" },
   arbequina: { x: 304, y: 146, side: "r" },
   picual: { x: 214, y: 276, side: "r" },
-  hojiblanca: { x: 150, y: 384, side: "b" },
-  galega: { x: 46, y: 222, side: "t" },
+  hojiblanca: { x: 150, y: 384, side: "r" },
+  galega: { x: 46, y: 222, side: "b" },
   manaki: { x: 908, y: 288, side: "r" },
   kalamon: { x: 900, y: 362, side: "r" },
   koroneiki: { x: 808, y: 400, side: "l" },
+  bjelica: { x: 676, y: 28, side: "r" },
+  oblica: { x: 760, y: 104, side: "r" },
+  maurino: { x: 478, y: 132, side: "l" },
+  carolea: { x: 700, y: 262, side: "r" },
+  chemlali: { x: 548, y: 432, side: "r" },
+  tsounati: { x: 880, y: 426, side: "r" },
+  memecik: { x: 952, y: 226, side: "l" },
+  cornicabra: { x: 170, y: 206, side: "b" },
+  arbosana: { x: 326, y: 210, side: "r" },
+  cobrancosa: { x: 128, y: 162, side: "r" },
+  "picholine-marocaine": { x: 110, y: 426, side: "r" },
 };
 
 /** One polyphenol figure per variety, so every card shows the same kind of

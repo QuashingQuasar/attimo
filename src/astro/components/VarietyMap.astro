@@ -9,7 +9,7 @@ import { VARIETIES, varietyHrefFor, type VarietySlug, type CountryKey } from "@/
 interface Props { lang: string; focus?: VarietySlug; title: string; names?: Record<string, string> }
 const { lang, focus, title, names = {} } = Astro.props as Props;
 const GROWERS = new Set(["ITA", "GRC", "ESP", "PRT", "FRA", "TUN"]);
-const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
+const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT", croatia: "HRV", turkey: "TUR", morocco: "MAR" };
 const focusIso = focus ? ISO[VARIETIES.find((v) => v.slug === focus)!.country] : null;
 const pts = VARIETIES.map((v) => {
   const [x, y] = mapXY(v.lon, v.lat);

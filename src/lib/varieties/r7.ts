@@ -15,6 +15,12 @@ export const AREA: Partial<Record<VarietySlug, { cls: 1 | 2 | 3 | 4; fig: string
   galega: { cls: 1, fig: "About 60% of Portugal's olive trees", src: ["sales2020"] },
   coratina: { cls: 2, fig: "About 70,000 ha in Puglia, 60,000 of them in the province of Bari", src: ["ioc-coratina"] },
   peranzana: { cls: 4, fig: "5,000–6,000 ha in Puglia", src: ["ioc-peranzana"] },
+  cornicabra: { cls: 1, fig: "225,799 ha in Spain, 8% of its olive groves (2024)", src: ["esyrce2024"] },
+  "picholine-marocaine": { cls: 1, fig: "Most of Morocco's olive trees: about 80% by the IOC catalogue, over 96% by the IOC's 2012 country review", src: ["ioc-picholine-marocaine", "ioc-morocco2012"] },
+  chemlali: { cls: 1, fig: "56% of Tunisia's olive land and 69% of its olive trees", src: ["ioc-chemlali"] },
+  tsounati: { cls: 2, fig: "15–20% of Greece's olive groves, by the IOC's estimate", src: ["ioc-tsounati"] },
+  carolea: { cls: 2, fig: "More than 50,000 ha, the main variety of Calabria", src: ["ioc-carolea"] },
+  arbosana: { cls: 3, fig: "16,681 ha in Spain, under 1% of its olive groves (2024)", src: ["esyrce2024"] },
 };
 export const AREA_WORD = { 1: "Among the most planted", 2: "Widely planted", 3: "Regional", 4: "Rare" } as const;
 
@@ -34,16 +40,30 @@ export const BLEND: Partial<Record<VarietySlug, { partners: string[]; rule: stri
   arbequina: { partners: ["Hojiblanca", "Picual", "Empeltre", "Royal"], rule: "Estepa oil, from Andalusia, can blend Hojiblanca and Arbequina at 20–80% each.", src: ["pdo-estepa", "pdo-mallorca"] },
   galega: { partners: ["Cobrançosa", "Cordovil de Serpa", "Verdeal"], rule: "Norte Alentejano oil, from Portugal, must be at least 65% Galega.", src: ["pdo-norte-alentejano"] },
   chetoui: { partners: ["Jerboui"], rule: "Téboursouk oil, from northern Tunisia, is 85–94% Chétoui and 5–10% Jerboui.", src: ["pdo-teboursouk"] },
+  cornicabra: { partners: ["Picual", "Arbosana", "Hojiblanca", "Arbequina", "Koroneiki"], rule: "Montes de Toledo oil, from Castilla-La Mancha, is Cornicabra alone.", src: ["pdo-montes-de-toledo", "pdo-campo-de-calatrava"] },
+  arbosana: { partners: ["Cornicabra", "Picual", "Hojiblanca", "Arbequina", "Koroneiki"], rule: "Campo de Calatrava oil, from Castilla-La Mancha, is Cornicabra and Picual with at most 15% Arbosana and four other varieties.", src: ["pdo-campo-de-calatrava"] },
+  "picholine-marocaine": { partners: [], rule: "Ouezzane oil, from northern Morocco, is Picholine marocaine alone.", src: ["ig-ouezzane"] },
+  chemlali: { partners: [], rule: "Monastir oil, from Tunisia's east coast, is at least 98% Chemlali.", src: ["ip-monastir"] },
+  memecik: { partners: [], rule: "Milas oil, from the Aegean coast of Türkiye, is at least 95% Memecik.", src: ["pdo-milas", "pdo-aydin"] },
+  oblica: { partners: ["Levantinka"], rule: "Brač oil, from the Dalmatian island, must be at least 80% Oblica.", src: ["pdo-brac", "pdo-solta"] },
+  bjelica: { partners: ["Leccino", "Buga", "Črnica", "Maurino", "Frantoio", "Pendolino"], rule: "Slovenian Istria oil must be at least 30% Istrska belica, for its polyphenols.", src: ["pdo-slovenska-istra"] },
+  cobrancosa: { partners: ["Galega", "Cordovil de Serpa", "Lentisca", "Verdeal Transmontana", "Madural"], rule: "Ribatejo oil, from Portugal, is at least 55% Galega with at most 45% Cobrançosa.", src: ["pdo-ribatejo"] },
+  tsounati: { partners: ["Koroneiki", "Throumbolia"], rule: "Selino oil, from western Crete, is at least 60% Tsounati with at most 40% Koroneiki.", src: ["pdo-selino"] },
+  carolea: { partners: [], rule: "Lametia oil, from Calabria, must be at least 90% Carolea.", src: ["pdo-lametia"] },
+  maurino: { partners: ["Frantoio", "Leccino", "Moraiolo", "Correggiolo"], rule: "Terre di Siena oil, from Tuscany, allows up to 15% Maurino beside Frantoio, Correggiolo, Leccino and Moraiolo.", src: ["pdo-terre-di-siena"] },
 };
 
-/** Pollination group from DNA studies (Saumitou-Laprade 2017; Mariotti 2021): a flower
- *  sets fruit with pollen from the other group. Left out: Koroneiki (the studies
- *  disagree) and Manaki, Chétoui, Galega (a preprint only). */
+/** Pollination group from DNA studies (Saumitou-Laprade 2017; Mariotti 2021; Gómez-Gálvez
+ *  2026): a flower sets fruit with pollen from the other group. Left out: Koroneiki (the
+ *  studies disagree), Manaki, Chétoui, Istarska Bjelica, Oblica and Cobrançosa (a preprint
+ *  only) and Memecik (no study). Tsounati is Mastoidis in the studies. */
 export const POLL_GROUP: Partial<Record<VarietySlug, 1 | 2>> = {
   coratina: 2, peranzana: 2, nocellara: 2, kalamon: 2, picual: 2,
   frantoio: 1, leccino: 1, moraiolo: 1, picholine: 1, arbequina: 1, hojiblanca: 1,
+  arbosana: 2, "picholine-marocaine": 2, carolea: 2, maurino: 2, tsounati: 2,
+  cornicabra: 1, chemlali: 1, galega: 1,
 };
-export const POLL_SRC = ["saumitou2017", "mariotti2021"];
+export const POLL_SRC = ["saumitou2017", "mariotti2021", "gomezgalvez2026"];
 
 /** Names that lead to the wrong tree. */
 export const NAME_TRAP: Partial<Record<VarietySlug, { v: string; src: string[] }>> = {
@@ -53,6 +73,16 @@ export const NAME_TRAP: Partial<Record<VarietySlug, { v: string; src: string[] }
   picholine: { v: "Picholine marocaine, Morocco's main olive, is a different variety", src: ["saumitou2017", "mariotti2021"] },
   kalamon: { v: "The Kalamata table olive is Kalamon; Kalamata PDO oil is made from Koroneiki", src: ["ioc-kalamon", "pdo-kalamata"] },
   koroneiki: { v: "Kalamata PDO oil is Koroneiki; the Kalamata table olive is Kalamon", src: ["pdo-kalamata", "ioc-kalamon"] },
+  bjelica: { v: "Bjelica from southern Dalmatia is a different variety", src: ["klepo2024"] },
+  oblica: { v: "Krk lists Debela and Slatka, two of Oblica's other names, as varieties of its own", src: ["pdo-krk", "ioc-oblica", "klepo2024"] },
+  memecik: { v: "Memeli is a different Turkish variety, one of Memecik's pollinators", src: ["ioc-memecik"] },
+  arbosana: { v: "Arbequina is its mother, a different variety in the other pollination group", src: ["gomezgalvez2026", "mariotti2021"] },
+  "picholine-marocaine": { v: "Picholine from Languedoc, in France, is a different variety", src: ["saumitou2017", "mariotti2021"] },
+  chemlali: { v: "Chemlal from Kabylie, in Algeria, is a different variety", src: ["ioc-peacock"] },
+  cobrancosa: { v: "Verdeal Cobrançosa is Cobrançosa; Verdeal Transmontana is a different variety", src: ["ioc-cobrancosa"] },
+  tsounati: { v: "Sold as Athinolia in Laconia; no DNA study has compared the two yet", src: ["ioc-tsounati"] },
+  carolea: { v: "Borgese is listed both as another name for Carolea and as a variety of its own", src: ["ioc-carolea", "muzzalupo2012"] },
+  maurino: { v: "Corno maurino is another name for Razzola, a Ligurian variety", src: ["muzzalupo2012"] },
 };
 
 /** Grove type, where a source states it. */
@@ -64,6 +94,17 @@ export const GROVE: Partial<Record<VarietySlug, { v: string; src: string[] }>> =
   leccino: { v: "Its canopy has traits suited to hedgerow groves", src: ["lodolini2023"] },
   moraiolo: { v: "Its canopy has traits suited to hedgerow groves", src: ["lodolini2023"] },
   kalamon: { v: "Traditional groves; a strong, spreading tree", src: ["ioc-kalamon"] },
+  arbosana: { v: "With Arbequina, one of the two traditional varieties most planted in hedgerow groves", src: ["ioc-vigour-cordoba"] },
+  maurino: { v: "Suited to intensive and hedgerow groves; tested at about 1,480 trees per hectare in central Italy", src: ["ioc-maurino", "proietti2015"] },
+  chemlali: { v: "The rain-fed olive forest of Sfax: trees 24 m apart, about 17 per hectare", src: ["ioc-chemlali"] },
+  cornicabra: { v: "Traditional groves of 60–100 trees per hectare; its fruit clings, which makes machine harvesting hard", src: ["pdo-montes-de-toledo", "ioc-cornicabra"] },
+  "picholine-marocaine": { v: "Traditional groves: about 100 trees per hectare, dry-farmed in the north; 160, irrigated, in the south", src: ["ioc-morocco2012"] },
+  tsounati: { v: "Traditional mountain groves in Crete, where some trees are thousands of years old", src: ["ioc-tsounati", "pdo-selino"] },
+  oblica: { v: "Traditional terraced groves on the karst, worked and picked by hand", src: ["pdo-solta", "pdo-brac"] },
+  bjelica: { v: "Traditional terraced groves, which make machine harvesting hard", src: ["pdo-slovenska-istra"] },
+  memecik: { v: "Traditional rain-fed groves, often on mountain slopes", src: ["ioc-memecik", "pdo-milas"] },
+  cobrancosa: { v: "Traditional and irrigated groves; in a hedgerow trial since 2002 it gave as much fruit per tree as Arbequina", src: ["ferro2020", "bentodias2024"] },
+  carolea: { v: "Traditional groves; the Lametia rules allow new groves of up to 400 trees per hectare", src: ["pdo-lametia"] },
 };
 
 /** NYIOOC awards to single-variety oils, 2017–2026 and 2026 alone, with the Gold share
@@ -74,4 +115,10 @@ export const AWARDS: Partial<Record<VarietySlug, { total: number; y2026: number;
   leccino: { total: 48, y2026: 7 }, moraiolo: { total: 25, y2026: 3 }, nocellara: { total: 96, y2026: 10 },
   koroneiki: { total: 490, y2026: 76, gold: 51 }, manaki: { total: 19, y2026: 3 }, picual: { total: 484, y2026: 45, gold: 79 },
   arbequina: { total: 331, y2026: 30 }, hojiblanca: { total: 132, y2026: 10, gold: 86 }, chetoui: { total: 68, y2026: 4 }, galega: { total: 18, y2026: 5 },
+  // Round 9 (bestoliveoils.org feeds, 21 Dec 2026). Picholine marocaine left out: the guide does not
+  // separate the two Picholines. Tsounati counts the Athinolia label too.
+  bjelica: { total: 63, y2026: 11, gold: 84 }, oblica: { total: 127, y2026: 25, gold: 63 }, memecik: { total: 71, y2026: 9, gold: 70 },
+  cornicabra: { total: 26, y2026: 0, gold: 77 }, arbosana: { total: 37, y2026: 2, gold: 54 }, cobrancosa: { total: 48, y2026: 8, gold: 60 },
+  chemlali: { total: 48, y2026: 4, gold: 46 }, tsounati: { total: 29, y2026: 3, gold: 66 }, carolea: { total: 16, y2026: 2, gold: 31 },
+  maurino: { total: 6, y2026: 1, gold: 100 },
 };

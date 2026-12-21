@@ -90,7 +90,7 @@ const [hx, hy] = mapXY(v.lon, v.lat);
 const vb = { w: 300, h: 190 };
 const vx = Math.max(0, Math.min(1000 - vb.w, hx - vb.w / 2));
 const vy = Math.max(-40, Math.min(486 - vb.h, hy - vb.h / 2));
-const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
+const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT", croatia: "HRV", turkey: "TUR", morocco: "MAR" };
 
 const rel = VARIETIES.filter((x) => x.slug !== v.slug && x.intensity === v.intensity)
   .sort((a, b) => Number(a.country === v.country) - Number(b.country === v.country) || ATLAS_ORDER.indexOf(a.slug) - ATLAS_ORDER.indexOf(b.slug))

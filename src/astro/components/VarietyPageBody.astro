@@ -64,7 +64,7 @@ const [hx, hy] = mapXY(v.lon, v.lat);
 const vb = { w: 260, h: 170 };
 const vx = Math.max(0, Math.min(1000 - vb.w, hx - vb.w / 2));
 const vy = Math.max(0, Math.min(446 - vb.h, hy - vb.h / 2));
-const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
+const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT", croatia: "HRV", turkey: "TUR", morocco: "MAR" };
 const neighbours = VARIETIES.filter((x) => x.slug !== v.slug).map((x) => ({ x, p: mapXY(x.lon, x.lat) }))
   .filter(({ p }) => p[0] > vx && p[0] < vx + vb.w && p[1] > vy && p[1] < vy + vb.h);
 

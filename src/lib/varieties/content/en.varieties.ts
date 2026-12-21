@@ -540,7 +540,7 @@ export const varieties: VarietyContent["varieties"] = {
         h2: "Galega gives a soft, sweet oil",
         blocks: [
           { p: "Galega oil is smooth and fruity, with a gentle bitterness and a quiet pepper. It belongs to Portuguese food: grilled fish, salt cod, potatoes, vegetables." },
-          { p: "No study we found gives a polyphenol range for Galega. In oils from Castelo Branco, its phenols were highest from olives picked early and fell as the fruit ripened ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
+          { p: "Oils from healthy Galega fruit in Beira Baixa held 275 to 681 mg/kg of polyphenols over three harvests ([Peres et al., 2024](https://doi.org/10.3390/foods13111734)). In oils from Castelo Branco, its phenols were highest from olives picked early and fell as the fruit ripened ([Peres et al., 2016](https://doi.org/10.1016/j.foodchem.2016.05.022))." },
         ],
       },
       {
@@ -550,5 +550,726 @@ export const varieties: VarietyContent["varieties"] = {
         ],
       },
     ],
+  },
+
+  bjelica: {
+    "title": "Istarska Bjelica Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Istarska Bjelica, the cold-hardy olive of Istria: its bitter, peppery oil, its polyphenols and the protected oil that requires it.",
+    "h1": "Istarska Bjelica, the cold-hardy olive of Istria",
+    "lead": "Istarska Bjelica is the main olive variety of Istria, the peninsula shared by Croatia and Slovenia. It grows near the northern edge of olive country and stands cold better than most varieties. Its oil smells of fresh olives and cut grass, with a bitter taste and a peppery finish.",
+    "region": "Istria",
+    "flavour": "Fresh green olive and cut grass, with a bitter taste and a peppery finish",
+    "notes": [
+      "Cut grass",
+      "Green tomato",
+      "Artichoke"
+    ],
+    "facts": [
+      {
+        "label": "Origin",
+        "text": "Istria; by tradition from Dolina, near Trieste",
+        "source": "ioc-bjelica"
+      },
+      {
+        "label": "Share",
+        "text": "About 70% of Slovenia's olive plantings",
+        "source": "govsi"
+      },
+      {
+        "label": "Ripening",
+        "text": "Late; now picked from mid-October",
+        "source": "ioc-bjelica"
+      },
+      {
+        "label": "Climate",
+        "text": "Stands cold well",
+        "source": "ioc-bjelica"
+      },
+      {
+        "label": "Pests",
+        "text": "Very sensitive to the olive fruit fly",
+        "source": "ioc-bjelica"
+      }
+    ],
+    "sections": [
+      {
+        "h2": "Slovenian Istria oil must be at least 30% Istarska Bjelica",
+        "blocks": [
+          {
+            "p": "The protected oil of Slovenian Istria must contain at least 30% Istrska belica, as the variety is called in Slovenia. The rules give the reason: its oils carry far more polyphenols than the other local varieties ([Slovenian Istria PDO, 2014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52014XC0614(01)))."
+          },
+          {
+            "p": "Picked on the same October day in Istria, its oil held 642 mg/kg of polyphenols. [Leccino](/varieties/leccino) from the same harvest held 200 mg/kg ([Koprivnjak et al., 2012](https://hrcak.srce.hr/file/124878))."
+          },
+          {
+            "ul": [
+              {
+                "k": "Finishing",
+                "t": "grilled fish, beans, bitter greens, raw vegetables."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "Istarska Bjelica spread across Istria after the frost of 1956",
+        "blocks": [
+          {
+            "p": "After the hard frost of 1956, Istarska Bjelica spread fast across Istria because it stands low temperatures well ([IOC catalogue](https://worldolivecatalogue.internationaloliveoil.org/en/variety/slovenia/istarska-bjelica)). Climate change has since moved its harvest from mid-November to mid-October."
+          }
+        ]
+      }
+    ]
+  },
+
+  oblica: {
+    "title": "Oblica Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Oblica, Croatia's main olive: its fruity oil with notes of banana and tomato, its polyphenols and the islands of Brač and Šolta.",
+    "h1": "Oblica, the main olive of Croatia",
+    "lead": "Oblica is Croatia's most planted olive variety, grown in 60 to 75% of the country's olive groves. It comes from central Dalmatia and its islands. Its oil is fruity, with banana, tomato and green apple. Its bitterness is balanced.",
+    "region": "Central Dalmatia",
+    "flavour": "Fruity, with banana, tomato and green apple; balanced bitterness and pepper",
+    "notes": [
+      "Banana",
+      "Tomato",
+      "Green apple"
+    ],
+    "facts": [
+      {
+        "label": "Share",
+        "text": "60–75% of Croatia's olive groves",
+        "source": "ioc-oblica"
+      },
+      {
+        "label": "Ripening",
+        "text": "Early; picked from late September",
+        "source": "pdo-brac"
+      },
+      {
+        "label": "Fruit",
+        "text": "About 5 g, used for oil and table olives",
+        "source": "zanetic2021"
+      },
+      {
+        "label": "Pollination",
+        "text": "Cannot pollinate itself",
+        "source": "vuletin2021"
+      },
+      {
+        "label": "Climate",
+        "text": "Tolerates drought; sensitive to spring cold",
+        "source": "ioc-oblica"
+      }
+    ],
+    "sections": [
+      {
+        "h2": "Oblica oil smells of banana, tomato and green apple",
+        "blocks": [
+          {
+            "p": "In a comparison of four Dalmatian single-variety oils, only Oblica smelled of banana, alongside tomato and apple. It was also the least astringent ([Žanetić et al., 2021](https://doi.org/10.3390/plants10101995))."
+          },
+          {
+            "p": "Its polyphenols depend on where and when the olives are picked. Over three harvests in Dalmatia, oils ran from 185 to 760 mg/kg. Groves inland gave about twice as much as groves on the coast, where the figure fell by half as the fruit ripened ([Jukić Špika et al., 2021](https://doi.org/10.3390/antiox10050689))."
+          }
+        ]
+      },
+      {
+        "h2": "Šolta growers graft a second variety onto Oblica trees",
+        "blocks": [
+          {
+            "p": "Oblica cannot set fruit with its own pollen: in a Dalmatian orchard, none of its seeds came from self-pollination ([Vuletin Selak et al., 2021](https://doi.org/10.3390/plants10112356))."
+          },
+          {
+            "p": "On the island of Šolta, growers graft a branch of Levantinka onto Oblica trees. The grafted branch improves the tree's fertility and its yield ([Šolta PDO, 2016](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A52016XC0602%2802%29))."
+          }
+        ]
+      }
+    ]
+  },
+
+  memecik: {
+    "title": "Memecik Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Memecik, the olive of Türkiye's Aegean coast: its intense oil, why its polyphenols depend on the harvest date, and its table olives.",
+    "h1": "Memecik, the olive of Türkiye's Aegean coast",
+    "lead": "Memecik is the main olive variety of the south Aegean coast of Türkiye, around Aydın, İzmir and Muğla. It makes up about 19% of the country's olive trees. Its early-harvest oil is intense: green almond, green apple and cut grass, with strong bitterness and pepper.",
+    "region": "Aydın and Muğla",
+    "flavour": "Green almond, green apple and cut grass, with pronounced bitterness and pepper",
+    "notes": [
+      "Green almond",
+      "Green apple",
+      "Cut grass"
+    ],
+    "facts": [
+      {
+        "label": "Origin",
+        "text": "Muğla province",
+        "source": "ioc-memecik"
+      },
+      {
+        "label": "Share",
+        "text": "About 19% of Türkiye's olive trees",
+        "source": "ioc-memecik"
+      },
+      {
+        "label": "Ripening",
+        "text": "The fruit matures from mid-November to mid-December",
+        "source": "ioc-memecik"
+      },
+      {
+        "label": "Climate",
+        "text": "Highly drought-tolerant; suited to unirrigated groves",
+        "source": "ioc-memecik"
+      },
+      {
+        "label": "Table olive",
+        "text": "Protected as Aydın Memecik olives, sold green, pink and black",
+        "source": "pdo-aydin-table"
+      }
+    ],
+    "sections": [
+      {
+        "h2": "Memecik's polyphenols fall by over 90% between October and January",
+        "blocks": [
+          {
+            "p": "In a grove near İzmir, oil from green Memecik olives picked in mid-October held 615 mg/kg of polyphenols. Oil from the same trees in January, from fully ripe fruit, held 53 mg/kg. Its bitterness fell with them ([Yemişçioğlu et al., 2016](https://doi.org/10.15237/gida.GD16028))."
+          },
+          {
+            "p": "The protected oils of Milas and Aydın are made from Memecik alone, or at least 95% of it ([Milas PDO, 2020](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2020.270.01.0007.01.ENG))."
+          }
+        ]
+      },
+      {
+        "h2": "Memecik is named after the small point on its fruit",
+        "blocks": [
+          {
+            "p": "Memecik takes its name from the small, nipple-like point at the tip of the fruit, the trait that sets it apart from other varieties ([Aydın Memecik table olive PDO, 2024](https://eur-lex.europa.eu/eli/C/2024/6963))."
+          },
+          {
+            "p": "Its other names include Aşı Yeli, Tekir and Yağlık. Yağlık means oily and is also used for other Turkish varieties."
+          }
+        ]
+      }
+    ]
+  },
+
+  cornicabra: {
+    "title": "Cornicabra Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Cornicabra, the olive of central Spain: its almond-scented, bitter oil and one of the highest polyphenol levels of any variety.",
+    "h1": "Cornicabra, the olive of central Spain",
+    "lead": "Cornicabra is the main olive variety of Castilla-La Mancha, around Toledo and Ciudad Real. It is Spain's fourth most planted variety, on 225,799 ha. Its oil is fruity, with almond and green herbs. It ends on a bitter note.",
+    "region": "Toledo and Ciudad Real",
+    "flavour": "Medium to intense fruit, with almond and green herbs and a bitter finish",
+    "notes": [
+      "Almond",
+      "Green herbs",
+      "Bitter finish"
+    ],
+    "facts": [
+      {
+        "label": "Origin",
+        "text": "Mora, in the province of Toledo",
+        "source": "pdo-montes-de-toledo"
+      },
+      {
+        "label": "Planted area",
+        "text": "225,799 ha, 8% of Spain's olive groves (2024)",
+        "source": "esyrce2024"
+      },
+      {
+        "label": "Ripening",
+        "text": "Late",
+        "source": "ioc-cornicabra"
+      },
+      {
+        "label": "Climate",
+        "text": "Tolerates drought, frost and poor soils",
+        "source": "ioc-cornicabra"
+      },
+      {
+        "label": "Pests",
+        "text": "Extremely susceptible to verticillium wilt",
+        "source": "ioc-verticillium"
+      }
+    ],
+    "sections": [
+      {
+        "h2": "Cornicabra made the second-most polyphenols of 44 varieties grown side by side",
+        "blocks": [
+          {
+            "p": "In an orchard in Córdoba where 44 varieties grew under the same conditions, Cornicabra oil held the second-highest polyphenols over three harvests ([Miho et al., 2021](https://doi.org/10.1016/j.foodchem.2020.128357))."
+          },
+          {
+            "p": "In a Moroccan orchard of 13 varieties, it held the most of the polyphenols behind bitterness and pepper in both seasons ([Bajoub et al., 2017](https://doi.org/10.3390/ijms18010052))."
+          },
+          {
+            "ul": [
+              {
+                "k": "Finishing",
+                "t": "roast lamb, game, pulses, tomato salads."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "Montes de Toledo oil is Cornicabra alone",
+        "blocks": [
+          {
+            "p": "The protected oil of Montes de Toledo may only be made from Cornicabra. In 1977 the variety covered 99.6% of the olive groves of Toledo province ([Montes de Toledo PDO](https://www.mapa.gob.es/images/es/aceite_montes_toledo_2015_09_24_tcm30-211476.pdf))."
+          },
+          {
+            "p": "Its name means goat's horn, after the curved, horn-shaped fruit."
+          }
+        ]
+      }
+    ]
+  },
+
+  arbosana: {
+    "title": "Arbosana Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Arbosana, the Catalan olive of hedgerow groves: its polyphenols, why it is planted beside Arbequina, and its parents.",
+    "h1": "Arbosana, the hedgerow olive from Catalonia",
+    "lead": "Arbosana is an olive variety from Penedès in Catalonia. It is a small tree that bears early and every year. Growers plant it in hedgerow groves, close-set rows picked by machine, in Spain, California and beyond.",
+    "region": "Penedès, Catalonia",
+    "flavour": "",
+    "notes": [],
+    "facts": [
+      {
+        "label": "Origin",
+        "text": "Penedès, Catalonia",
+        "source": "ioc-arbosana"
+      },
+      {
+        "label": "Planted area",
+        "text": "16,681 ha in Spain (2024)",
+        "source": "esyrce2024"
+      },
+      {
+        "label": "Ripening",
+        "text": "Late",
+        "source": "ioc-arbosana"
+      },
+      {
+        "label": "Tree",
+        "text": "Small and dense; bears very early, heavily and every year",
+        "source": "ioc-arbosana"
+      },
+      {
+        "label": "Pests",
+        "text": "Highly resistant to peacock spot",
+        "source": "ioc-peacock"
+      }
+    ],
+    "sections": [
+      {
+        "h2": "Arbosana is planted with Arbequina in hedgerow groves",
+        "blocks": [
+          {
+            "p": "Arbequina and Arbosana are the two traditional varieties most planted in hedgerow groves ([IOC catalogue](https://worldolivecatalogue.internationaloliveoil.org/en/document/module-2-variability/cultivar-suitability-different-olive-growing-systems)). The two belong to opposite pollination groups, so they pollinate each other ([Mariotti et al., 2021](https://doi.org/10.1111/eva.13175))."
+          },
+          {
+            "p": "[Arbequina](/varieties/arbequina) is also Arbosana's mother. Its father is probably Vaneta, a local variety from the same area ([Gómez-Gálvez et al., 2026](https://doi.org/10.1186/s12870-026-08504-y))."
+          }
+        ]
+      },
+      {
+        "h2": "Arbosana oil holds the most polyphenols when picked early",
+        "blocks": [
+          {
+            "p": "In a Californian hedgerow grove, Arbosana oil held up to 420 mg/kg of polyphenols at the earliest harvests and about 110 mg/kg by early December ([Polari et al., 2021](https://doi.org/10.3390/agronomy11020313))."
+          },
+          {
+            "p": "In the Córdoba orchard of 44 varieties, all picked at the same ripeness, it ranked 41st ([Miho et al., 2021](https://doi.org/10.1016/j.foodchem.2020.128357))."
+          }
+        ]
+      }
+    ]
+  },
+
+  "picholine-marocaine": {
+    "title": "Picholine Marocaine Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Picholine marocaine, the olive of most of Morocco's groves: its oil, its table olives and how it differs from French Picholine.",
+    "h1": "Picholine marocaine, the olive of Morocco",
+    "lead": "Picholine marocaine is Morocco's main olive variety, on most of the country's olive trees. It grows from the mountains to the dry south and gives both oil and table olives. Its oil is medium fruity and balanced, with tomato and cardoon.",
+    "region": "Across Morocco",
+    "flavour": "Medium fruity and balanced, with tomato and cardoon and a smooth texture",
+    "notes": [
+      "Tomato",
+      "Cardoon",
+      "Smooth texture"
+    ],
+    "facts": [
+      {
+        "label": "Share",
+        "text": "About 80% of Morocco's olive groves by the IOC catalogue; over 96% of its trees by the IOC's 2012 review",
+        "source": "ioc-picholine-marocaine"
+      },
+      {
+        "label": "Climate",
+        "text": "Tolerates drought and heat",
+        "source": "ioc-drought"
+      },
+      {
+        "label": "Table olive",
+        "text": "Used green, turning and black",
+        "source": "ioc-picholine-marocaine"
+      },
+      {
+        "label": "Pollination",
+        "text": "Sheds plenty of pollen; a good pollinator",
+        "source": "ioc-picholine-marocaine"
+      },
+      {
+        "label": "Pests",
+        "text": "Highly susceptible to peacock spot",
+        "source": "ioc-peacock"
+      }
+    ],
+    "sections": [
+      {
+        "h2": "Picholine marocaine and French Picholine are different varieties",
+        "blocks": [
+          {
+            "p": "Picholine marocaine shares its name with [Picholine](/varieties/picholine) from Languedoc, in France. DNA tells the two apart; they also sit in opposite pollination groups ([Saumitou-Laprade et al., 2017](https://doi.org/10.1111/eva.12498))."
+          },
+          {
+            "p": "A 2026 DNA study names its parents as two Andalusian varieties, Gordal Sevillana and Lechín de Granada. [Cornicabra](/varieties/cornicabra) has the same two parents ([Gómez-Gálvez et al., 2026](https://doi.org/10.1186/s12870-026-08504-y))."
+          }
+        ]
+      },
+      {
+        "h2": "Ouezzane oil is Picholine marocaine alone",
+        "blocks": [
+          {
+            "p": "The protected oil of Ouezzane, in northern Morocco, may only be made from Picholine marocaine. It must hold at least 200 mg/kg of polyphenols ([Ouezzane IG, 2013](https://www.wipo.int/wipolex/fr/text/580719))."
+          },
+          {
+            "p": "Its oil stays fluid down to −12 °C ([IOC catalogue](https://worldolivecatalogue.internationaloliveoil.org/en/variety/marocco/picholine-marocaine))."
+          }
+        ]
+      }
+    ]
+  },
+
+  cobrancosa: {
+    "title": "Cobrançosa Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Cobrançosa, the olive of Trás-os-Montes: its green, peppery oil and its polyphenols, among the highest of Portugal's varieties.",
+    "h1": "Cobrançosa, the olive of northern Portugal",
+    "lead": "Cobrançosa is an olive variety from Trás-os-Montes in north-east Portugal, now grown across the country. Its oil is green and fruity, with tomato, cabbage and green apple. Its bitterness is medium and its pepper clear.",
+    "region": "Trás-os-Montes",
+    "flavour": "Green fruit with tomato, cabbage and green apple; medium bitterness and pepper",
+    "notes": [
+      "Tomato",
+      "Cabbage",
+      "Green apple"
+    ],
+    "facts": [
+      {
+        "label": "Origin",
+        "text": "Trás-os-Montes, north-east Portugal",
+        "source": "oliveira2025"
+      },
+      {
+        "label": "Ripening",
+        "text": "Medium; about two weeks after Galega",
+        "source": "ferro2020"
+      },
+      {
+        "label": "Oil yield",
+        "text": "18–22% of the fruit's weight",
+        "source": "oliveira2025"
+      },
+      {
+        "label": "Climate",
+        "text": "Tolerates heat and cold; sensitive to drought and salt",
+        "source": "ioc-portugal2012"
+      },
+      {
+        "label": "Tree",
+        "text": "Crops heavily and pollinates itself",
+        "source": "ioc-portugal2012"
+      }
+    ],
+    "sections": [
+      {
+        "h2": "Cobrançosa had the most polyphenols of 7 Portuguese varieties",
+        "blocks": [
+          {
+            "p": "In lab-milled oils from Trás-os-Montes and Beira Interior, Cobrançosa held about 700 mg/kg of polyphenols, the most of 7 Portuguese varieties tested. It also had the strongest green fruit ([Oliveira, MSc thesis](https://bibliotecadigital.ipb.pt/server/api/core/bitstreams/a21d25a6-b9a7-4391-9f06-b4620226fd8d/content))."
+          },
+          {
+            "ul": [
+              {
+                "k": "Finishing",
+                "t": "grilled fish, salt cod, tomato salads, greens."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "Cobrançosa is blended with Galega in Portugal's protected oils",
+        "blocks": [
+          {
+            "p": "Ribatejo oil must be at least 55% [Galega](/varieties/galega), with at most 45% Cobrançosa ([Ribatejo PDO](https://tradicional.dgadr.gov.pt/images/prod_imagens/azeites/docs/ce_az_ribatejo.pdf))."
+          },
+          {
+            "p": "On one Alentejo farm, Cobrançosa was picked two weeks after Galega, with fruit nearly twice the size ([Ferro et al., 2020](https://doi.org/10.3390/app10113930))."
+          }
+        ]
+      }
+    ]
+  },
+
+  chemlali: {
+    "title": "Chemlali Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Chemlali, the olive of Sfax and most of Tunisia: its mild oil, its tiny fruit and the olive forest of Sfax.",
+    "h1": "Chemlali, the olive of Sfax",
+    "lead": "Chemlali is Tunisia's main olive variety, on 56% of its olive land. It comes from Sfax. It grows across central and southern Tunisia, where it stands drought, heat and salt. Its fruit weighs about 1 g. Its oil is fruity and mild, with green almond.",
+    "region": "Sfax, central Tunisia",
+    "flavour": "Fruity and mild, with green almond and sometimes tomato",
+    "notes": [
+      "Green almond",
+      "Tomato"
+    ],
+    "facts": [
+      {
+        "label": "Share",
+        "text": "56% of Tunisia's olive land and 69% of its olive trees",
+        "source": "ioc-chemlali"
+      },
+      {
+        "label": "Ripening",
+        "text": "Early; picked from October",
+        "source": "ioc-chemlali"
+      },
+      {
+        "label": "Fruit",
+        "text": "About 1 g, among the smallest of any variety",
+        "source": "zarrouk2009"
+      },
+      {
+        "label": "Climate",
+        "text": "Tolerates drought, heat and salt",
+        "source": "ioc-chemlali"
+      },
+      {
+        "label": "Pests",
+        "text": "Extremely susceptible to verticillium wilt",
+        "source": "ioc-chemlali"
+      }
+    ],
+    "sections": [
+      {
+        "h2": "Chemlali grows in the olive forest of Sfax, 17 trees per hectare",
+        "blocks": [
+          {
+            "p": "Around Sfax, Chemlali trees grow without irrigation 24 m apart, about 17 trees per hectare. This planting is known as the olive forest of Sfax ([IOC catalogue](https://worldolivecatalogue.internationaloliveoil.org/en/variety/tunisia/chemlali-sfax))."
+          },
+          {
+            "p": "The variety is a parent of other varieties: a 2026 DNA study names it as a parent of Israel's Barnea and of six Egyptian varieties ([Gómez-Gálvez et al., 2026](https://doi.org/10.1186/s12870-026-08504-y))."
+          }
+        ]
+      },
+      {
+        "h2": "Chemlali oil from an October harvest held 730 to 890 mg/kg of polyphenols",
+        "blocks": [
+          {
+            "p": "In one orchard in central Tunisia, picked in October, Chemlali oil held 730 to 890 mg/kg of polyphenols ([Guerfel et al., 2012](https://doi.org/10.3989/gya.010712))."
+          },
+          {
+            "p": "The protected oil of Monastir, on Tunisia's east coast, must be at least 98% Chemlali ([Monastir IP, 2010](https://faolex.fao.org/docs/pdf/tun107155.pdf))."
+          }
+        ]
+      }
+    ]
+  },
+
+  tsounati: {
+    "title": "Tsounati Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Tsounati, the mountain olive of western Crete: its late harvest, its cold hardiness and its oil.",
+    "h1": "Tsounati, the mountain olive of Crete",
+    "lead": "Tsounati is an olive variety of western Crete and the southern Peloponnese, also called Mastoidis and, in Laconia, Athinolia. It stands cold, so in Crete it grows higher up than Koroneiki. Its olives are picked late, from the end of December.",
+    "region": "Western Crete",
+    "flavour": "Fruity, with a fruity olive aroma and mild bitterness and pepper",
+    "notes": [],
+    "facts": [
+      {
+        "label": "Share",
+        "text": "15–20% of Greece's olive groves, by the IOC's estimate",
+        "source": "ioc-tsounati"
+      },
+      {
+        "label": "Ripening",
+        "text": "Late; picked from late December, in the mountains until April",
+        "source": "pdo-selino"
+      },
+      {
+        "label": "Climate",
+        "text": "Stands cold; sensitive to heat",
+        "source": "ioc-tsounati"
+      },
+      {
+        "label": "Table olive",
+        "text": "Used green and as salted black olives",
+        "source": "ioc-tsounati"
+      },
+      {
+        "label": "Pests",
+        "text": "Extremely susceptible to verticillium wilt",
+        "source": "ioc-verticillium"
+      }
+    ],
+    "sections": [
+      {
+        "h2": "Tsounati grows above 500 m in Crete, where Koroneiki stops",
+        "blocks": [
+          {
+            "p": "In Selino, in western Crete, [Koroneiki](/varieties/koroneiki) is grown up to about 500 m. Higher up, growers plant Tsounati because it stands the cold ([Selino PDO, 2009](http://publications.europa.eu/resource/cellar/13d6b292-61d7-4be1-9705-7de5fff4f52e))."
+          },
+          {
+            "p": "Its harvest starts at the end of December, pauses in the coldest weeks and ends in April. Selino's protected oil is at least 60% Tsounati with at most 40% Koroneiki."
+          }
+        ]
+      },
+      {
+        "h2": "Greek oils sold as Athinolia carry more polyphenols than Koroneiki on average",
+        "blocks": [
+          {
+            "p": "Measured by NMR, a method that counts specific polyphenols, Greek oils sold as Athinolia averaged 585 mg/kg. Koroneiki oils averaged 434 mg/kg ([Diamantakos et al., 2021](https://doi.org/10.3390/molecules26041115))."
+          },
+          {
+            "p": "The IOC's entry for Tsounati notes that Crete has many olive trees thousands of years old that still bear fruit ([IOC catalogue](https://worldolivecatalogue.internationaloliveoil.org/en/variety/greece/tsounati))."
+          }
+        ]
+      }
+    ]
+  },
+
+  carolea: {
+    "title": "Carolea Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Carolea, the main olive of Calabria: its grassy oil, its table olives and the Lametia oil made almost entirely from it.",
+    "h1": "Carolea, the olive of Calabria",
+    "lead": "Carolea is the main olive variety of Calabria, on more than 50,000 ha, mostly around Catanzaro. It gives both oil and table olives. Its oil is medium fruity and grassy, with artichoke and fresh almond. Its bitterness and pepper are gentle.",
+    "region": "Lamezia plain, Calabria",
+    "flavour": "Grassy, with artichoke and fresh almond; gentle bitterness and pepper",
+    "notes": [
+      "Grass",
+      "Artichoke",
+      "Fresh almond"
+    ],
+    "facts": [
+      {
+        "label": "Planted area",
+        "text": "More than 50,000 ha",
+        "source": "ioc-carolea"
+      },
+      {
+        "label": "Ripening",
+        "text": "Late; picked in November and December",
+        "source": "pdo-lametia"
+      },
+      {
+        "label": "Oil yield",
+        "text": "18–22% of the fruit's weight",
+        "source": "ioc-carolea"
+      },
+      {
+        "label": "Climate",
+        "text": "Tolerates cold and drought",
+        "source": "ioc-carolea"
+      },
+      {
+        "label": "Pests",
+        "text": "Susceptible to the olive fruit fly",
+        "source": "ioc-carolea"
+      }
+    ],
+    "sections": [
+      {
+        "h2": "Lametia oil must be at least 90% Carolea",
+        "blocks": [
+          {
+            "p": "The protected oil of Lametia, from the plain around Lamezia Terme, must be at least 90% Carolea. The rest comes from trees planted among the Carolea to pollinate it ([Lametia PDO, 2026](https://www.gazzettaufficiale.it/eli/gu/2026/07/30/175/sg/pdf))."
+          },
+          {
+            "p": "The same rules say the variety was born near Nicastro, now part of Lamezia Terme. That is the source of another of its names, Nicastrese."
+          }
+        ]
+      },
+      {
+        "h2": "Carolea's polyphenols are highest early in the season",
+        "blocks": [
+          {
+            "p": "Calabrian Carolea oil from a November harvest held 716 mg/kg of polyphenols. The December harvest gave 450 mg/kg ([Piscopo et al., 2018](https://doi.org/10.9755/ejfa.2018.v30.i7.1739))."
+          },
+          {
+            "p": "Commercial Carolea oils in the Italian database of single-variety oils ran from 218 to 393 mg/kg ([Olimono](https://www.olimonovarietali.it/database/monovarietale?id=CAROLEA))."
+          }
+        ]
+      }
+    ]
+  },
+
+  maurino: {
+    "title": "Maurino Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Maurino, the Tuscan pollinator: why it is planted among Frantoio, Leccino and Moraiolo, its oil and its polyphenols.",
+    "h1": "Maurino, the pollinator of Tuscany",
+    "lead": "Maurino is an olive variety of Tuscany, one of the region's five most planted. Growers plant it among Frantoio, Leccino and Moraiolo because it pollinates all three. Its oil is green and fruity, with fresh almond, grass and artichoke. Its bitterness and pepper are medium.",
+    "region": "Tuscany",
+    "flavour": "Green fruit with fresh almond, grass and artichoke; medium bitterness and pepper",
+    "notes": [
+      "Fresh almond",
+      "Grass",
+      "Artichoke"
+    ],
+    "facts": [
+      {
+        "label": "Ripening",
+        "text": "Early",
+        "source": "ioc-maurino"
+      },
+      {
+        "label": "Oil yield",
+        "text": "Low, 13–16% of the fruit's weight",
+        "source": "ioc-maurino"
+      },
+      {
+        "label": "Tree",
+        "text": "Low vigour; bears early, heavily and every year",
+        "source": "ioc-maurino"
+      },
+      {
+        "label": "Pollination",
+        "text": "Needs other varieties; pollinates Frantoio, Leccino and Moraiolo",
+        "source": "saumitou2017"
+      },
+      {
+        "label": "Pests",
+        "text": "Resists peacock spot and olive knot",
+        "source": "ioc-maurino"
+      }
+    ],
+    "sections": [
+      {
+        "h2": "Maurino pollinates Frantoio, Leccino and Moraiolo",
+        "blocks": [
+          {
+            "p": "Olive varieties fall into two pollination groups: a flower sets fruit only with pollen from the other group. [Frantoio](/varieties/frantoio), [Leccino](/varieties/leccino) and [Moraiolo](/varieties/moraiolo) all belong to the first group. Maurino belongs to the second, so it can pollinate all three ([Saumitou-Laprade et al., 2017](https://doi.org/10.1111/eva.12498))."
+          },
+          {
+            "p": "The IOC lists it first among the pollinators of Moraiolo and of Leccino ([IOC, 2012](https://www.internationaloliveoil.org/wp-content/uploads/2019/11/ENGLISH_POLICY_ITALY-2012_OK.pdf))."
+          }
+        ]
+      },
+      {
+        "h2": "Maurino is one of the few old Italian varieties suited to hedgerow groves",
+        "blocks": [
+          {
+            "p": "Maurino bears early and gives a crop every year on a low-vigour tree. In a hedgerow grove in Umbria, planted at about 1,480 trees per hectare, it gave more olives per tree in its fourth year than Leccino and [Arbequina](/varieties/arbequina) ([Proietti et al., 2015](https://doi.org/10.1590/0103-9016-2014-0037))."
+          }
+        ]
+      }
+    ]
   },
 };

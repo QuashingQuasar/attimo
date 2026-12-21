@@ -24,7 +24,7 @@ const list = ATLAS_ORDER.map((s) => VARIETIES.find((v) => v.slug === s)!);
 const href = (slug: string) => varietyHrefFor(lang, slug as any);
 
 // Map: land, the six growing countries tinted in their colour, a 5° graticule.
-const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
+const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT", croatia: "HRV", turkey: "TUR", morocco: "MAR" };
 const GROW = new Map(Object.entries(ISO).map(([k, iso]) => [iso, k as CountryKey]));
 const grid = {
   lon: [-5, 0, 5, 10, 15, 20, 25].map((lon) => ({ lon, x: mapXY(lon, 40)[0] })),
@@ -33,6 +33,7 @@ const grid = {
 const COUNTRY_LABEL: Record<CountryKey, { x: number; y: number; r?: number }> = {
   france: { x: 280, y: 40 }, spain: { x: 236, y: 226 }, portugal: { x: 64, y: 318 },
   italy: { x: 626, y: 186, r: 42 }, greece: { x: 838, y: 238 }, tunisia: { x: 548, y: 428 },
+  croatia: { x: 640, y: 92 }, turkey: { x: 958, y: 170 }, morocco: { x: 214, y: 436 },
 };
 const pins = list.map((v) => {
   const [x, y] = mapXY(v.lon, v.lat);

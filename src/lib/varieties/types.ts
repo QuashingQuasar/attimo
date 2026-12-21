@@ -17,7 +17,7 @@ export interface VarietyText {
   region: string;
   flavour: string;
   /** Three tasting notes, taken from `flavour`, for the specimen card. */
-  notes: [string, string, string];
+  notes: string[];
   facts: Fact[];
   sections: Section[];
 }

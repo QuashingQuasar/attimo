@@ -56,6 +56,8 @@ export const OIL_USE: Record<string, string> = { finishing: "Finishing dishes", 
 export const CANOPY: Partial<Record<VarietySlug, 1 | 2 | 3 | 4 | 5>> = {
   coratina: 2, peranzana: 3, frantoio: 5, leccino: 5, nocellara: 2, picholine: 4, koroneiki: 3,
   kalamon: 3, picual: 3, arbequina: 3, hojiblanca: 3, chetoui: 2,
+  // Round 9: Bjelica listed as Bianchera, Tsounati as Mastoidis; Oblica, Memecik, Arbosana and Cobrançosa are not in the set.
+  bjelica: 3, cornicabra: 3, "picholine-marocaine": 3, chemlali: 3, tsounati: 3, carolea: 3, maurino: 4,
 };
 const CANOPY_WORD = { 1: "Small", 2: "Small to medium", 3: "Medium", 4: "Medium to large", 5: "Large" } as const;
 
@@ -89,9 +91,9 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
     {
       key: "poly", group: "oil", label: "Polyphenols", question: "How many polyphenols does the oil carry?", icon: "flask",
       value: range ? `${num(range.low)}–${num(range.high)}` : null, unit: "mg/kg",
-      vis: { kind: "band", from: range ? polyPct(range.low) : 0, to: range ? polyPct(range.high) : 0, ticks: ["0", "500", "1,000"] },
+      vis: { kind: "band", from: range ? polyPct(range.low) : 0, to: range ? polyPct(range.high) : 0, ticks: ["0", "700", "1,400"] },
       sub: sl.extra?.v,
-      src: uniq([...(range?.note ? [] : v.polyphenols ? [v.polyphenols.source] : []), ...(sl.extra?.src ?? [])]),
+      src: uniq([...(range?.src ?? []), ...(sl.extra?.src ?? [])]),
       scale: range ? { at: (polyPct(range.low) + polyPct(range.high)) / 2, span: [polyPct(range.low), polyPct(range.high)] } : undefined,
       rank: rankLine(v.slug, polyMid, true, "highest", "lowest", `${VARIETIES.filter((x) => polyMid(x.slug) !== null).length} varieties measured with the same lab method`),
       wide: false,
@@ -106,7 +108,7 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
     },
     {
       key: "tastes", group: "oil", label: "Tastes of", question: "What does it taste of?", icon: "lady-2",
-      value: t.notes.join(", "), vis: { kind: "list", items: t.notes }, src: [],
+      value: t.notes.length ? t.notes.join(", ") : null, vis: { kind: "list", items: t.notes }, src: [],
     },
     {
       key: "uses", group: "oil", label: "Oil best for", question: "What is the oil best for?", icon: "bread-2",
@@ -114,8 +116,8 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
     },
     {
       key: "blend", group: "oil", label: "Blended with", question: "What is it blended with?", icon: "amphora-2",
-      value: blend ? blend.partners.join(", ") : null,
-      vis: { kind: "links", items: (blend?.partners ?? []).map((t) => ({ t, slug: atlasSlug(t) })) },
+      value: blend ? (blend.partners.length ? blend.partners.join(", ") : "Its protected oil is single-variety") : null,
+      vis: blend && !blend.partners.length ? { kind: "text" } : { kind: "links", items: (blend?.partners ?? []).map((t) => ({ t, slug: atlasSlug(t) })) },
       sub: blend ? `Protected-origin oils (PDO) follow rules that name their varieties and the share of each. ${blend.rule}` : undefined, src: blend?.src ?? [],
     },
     {
@@ -215,9 +217,9 @@ export function kgPerLitre(pct?: [number, number]): [number, number] | null {
 const MONTH_LONG: Record<number, string> = { 9: "September", 10: "October", 11: "November", 12: "December", 13: "January", 14: "February" };
 
 const ORD = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th"}`;
-// Ranks only compare figures from the same lab method: Folin–Ciocalteu. Kalamon and Manaki
-// ranges are NMR, Chétoui's method is unstated (lab.ts notes), so they get no rank.
-const NOT_FOLIN = new Set<VarietySlug>(["kalamon", "manaki", "chetoui"]);
+// Ranks only compare figures from the same lab method: Folin–Ciocalteu. Every range in
+// lab.ts is Folin, so every variety with a range gets a rank.
+const NOT_FOLIN = new Set<VarietySlug>([]);
 const polyMid = (slug: VarietySlug) => { const r = labRange(slug); return r && !NOT_FOLIN.has(slug) ? (r.low + r.high) / 2 : null; };
 const kgMid = (slug: VarietySlug) => { const k = kgPerLitre(SLOTS[slug].yield?.pct); return k ? (k[0] + k[1]) / 2 : null; };
 /** "4th highest of 15 varieties": the variety's place on a scale every variety shares. */
