@@ -338,6 +338,8 @@ const intensityWord = c.intensity[v.intensity];
   </main>
 
   <Footer locale={locale} />
+  {/* Mask icons load on first paint; fetch them up front so a card never shows blank. */}
+  {["olive","flask","sun-2","basket-2","lady-2","bread-2","amphora-2","branch-2","column-2","mortar","book-2"].map((n) => <link rel="preload" as="image" type="image/svg+xml" crossorigin="anonymous" href={`/icons/${n}.svg`} />)}
   <LabSwitch current={{ profile: mode, slug: v.slug }} />
 </div>
 
