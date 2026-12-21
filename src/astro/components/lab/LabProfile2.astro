@@ -1,0 +1,524 @@
+---
+// LAB (round 5) variety profiles on one model (profileModel.ts): the same
+// tiles, arranged four ways.
+//   "d" spec sheet   three groups of tiles in a fixed grid
+//   "e" compared     question-led rows; every scale shows all fifteen
+//                    varieties, with a "compare with" picker
+//   "f" tabs         everything in the first screen: the specimen on the
+//                    left, the oil / fruit / tree / story as tabs on the right
+//   "g" journey      grove, harvest, mill, table: a horizontal walk driven by
+//                    scrolling, the tiles placed where they happen
+import { Header } from "@/components/Header";
+import Footer from "@astro/components/Footer.astro";
+import LabCardA from "@astro/components/lab/LabCardA.astro";
+import LabSwitch from "@astro/components/lab/LabSwitch.astro";
+import LabTile from "@astro/components/lab/LabTile.astro";
+import type { Locale } from "@/lib/i18n/config";
+import { MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
+import { VARIETIES, SOURCES, type Variety, type CountryKey } from "@/lib/varieties/data";
+import { PHOTOS, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/varieties/specimen";
+import { SLOTS } from "@/lib/varieties/slots";
+import { tilesFor, scalesAll, GROUPS, type Tile } from "@/lib/varieties/profileModel";
+import type { VarietyContent } from "@/lib/varieties/types";
+import type { VarietyIndexOil } from "@/lib/varieties/indexOils";
+import { inline, numFor } from "@/lib/varieties/inline";
+
+type Mode = "d" | "e" | "f" | "g";
+interface Props { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale; mode: Mode }
+const { content: c, variety: v, oils, locale, mode } = Astro.props;
+const t = c.varieties[v.slug];
+const num = numFor(c.lang);
+const cc = COUNTRY_COLOUR[v.country];
+const photo = PHOTOS[v.slug];
+const self = (slug: string) => `/lab/atlas/profile-${mode}/${slug}`;
+const name = v.slug === "nocellara" ? "Nocellara del Belice" : v.name;
+const sl = SLOTS[v.slug];
+const ordered = ATLAS_ORDER.map((s) => VARIETIES.find((x) => x.slug === s)!);
+const i = ATLAS_ORDER.indexOf(v.slug);
+const prev = ordered[(i + ordered.length - 1) % ordered.length];
+const next = ordered[(i + 1) % ordered.length];
+
+// Sources, numbered in reading order: the names, then each tile, then the story.
+const srcOrder: string[] = [];
+const cite = (k: string) => { if (!SOURCES[k]) return null; if (!srcOrder.includes(k)) srcOrder.push(k); return srcOrder.indexOf(k) + 1; };
+const nums = (ks: string[]) => [...new Set(ks.map(cite).filter((x): x is number => !!x))];
+const nameN = nums([...(sl.alsoCalled?.src ?? []), ...(sl.nameOrigin?.src ?? [])]);
+const tiles = tilesFor(v, c);
+const tileN: Record<string, number[]> = Object.fromEntries(tiles.map((x) => [x.key, nums(x.src)]));
+const sections = t.sections.filter((s) => !/^ATTIMO\b/.test(s.h2));
+for (const u of sections.flatMap((s) => s.blocks.flatMap((b) => ("p" in b ? [b.p] : b.ul.map((x) => x.t)))).flatMap((x) => [...x.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]))) {
+  const k = Object.keys(SOURCES).find((s) => SOURCES[s].url === u);
+  if (k) cite(k);
+}
+const byGroup = (g: string) => tiles.filter((x) => x.group === g);
+const tile = (k: string) => tiles.find((x) => x.key === k)!;
+const strips = mode === "e" ? scalesAll(c) : {};
+
+// "Compare with" data for layout E: every variety's value per tile.
+const cmpData = mode === "e" ? Object.fromEntries(VARIETIES.map((x) => [x.slug, { name: x.slug === "nocellara" ? "Nocellara" : x.name, v: Object.fromEntries(tilesFor(x, c).map((y) => [y.key, y.value])) }])) : null;
+
+// Journey stations (layout G).
+const STATIONS = [
+  { key: "grove", label: "The grove", icon: "branch-2", line: `Where ${v.name} grows and how the tree behaves`, tiles: ["where", "tree", "pests"] },
+  { key: "harvest", label: "The harvest", icon: "sun-2", line: "When the fruit is picked, and what it is like", tiles: ["harvest", "fruit", "table"] },
+  { key: "mill", label: "The mill", icon: "caraf-2", line: "How much oil the fruit gives, and how many polyphenols it carries", tiles: ["yield", "poly"] },
+  { key: "table", label: "The table", icon: "bread-2", line: "How the oil tastes, and what to use it for", tiles: ["intensity", "tastes", "uses"] },
+];
+
+// Locator map around the variety's home.
+const [hx, hy] = mapXY(v.lon, v.lat);
+const vb = { w: 300, h: 190 };
+const vx = Math.max(0, Math.min(1000 - vb.w, hx - vb.w / 2));
+const vy = Math.max(-40, Math.min(486 - vb.h, hy - vb.h / 2));
+const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
+
+const rel = VARIETIES.filter((x) => x.slug !== v.slug && x.intensity === v.intensity)
+  .sort((a, b) => Number(a.country === v.country) - Number(b.country === v.country) || ATLAS_ORDER.indexOf(a.slug) - ATLAS_ORDER.indexOf(b.slug))
+  .slice(0, 3);
+const single = oils.filter((o) => !o.blend);
+const bottles = [...(single.length ? single : oils)].sort((a, b) => (b.total?.value ?? -1) - (a.total?.value ?? -1)).slice(0, 6);
+const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "~"}${num(o.total.value)}` : "–");
+const tileProps = (x: Tile) => ({ tile: x, ns: tileN[x.key] ?? [] });
+---
+
+<div class={`p2 p2--${mode}`} style={`--cc:${cc};`} data-prev={self(prev.slug)} data-next={self(next.slug)}>
+  <Header client:load locale={locale} />
+
+  <main>
+    {/* Rail: all fifteen, one click away, in every layout */}
+    <nav class="p2-rail" aria-label="All varieties">
+      {ordered.map((x) => (
+        <a href={self(x.slug)} class={x.slug === v.slug ? "is-on" : ""} style={`--cc:${COUNTRY_COLOUR[x.country]};`} title={x.name}>
+          <img src={PHOTOS[x.slug].src} alt="" loading="lazy" style={`object-position:${PHOTOS[x.slug].focal};`} /><span>{x.slug === "nocellara" ? "Nocellara" : x.name}</span>
+        </a>
+      ))}
+    </nav>
+
+    {/* Identity: shared by D, E and G; F builds its own first screen */}
+    {mode !== "f" && (
+      <section class="p2-head hero-full">
+        <div class="p2-wrap p2-head-in">
+          <figure class="p2-photo">
+            <img src={photo.src} alt={v.name} style={`object-position:${photo.focal};`} />
+            {photo.kind === "region" && <figcaption>{c.atlas.card.regionPhoto}</figcaption>}
+          </figure>
+          <div class="p2-id">
+            <p class="p2-kicker"><span>No. {specimenNo(v.slug)} of 15</span><span class="p2-cc"><i></i>{c.countries[v.country]}</span><span>{t.region}</span></p>
+            <h1>{name}</h1>
+            <p class="p2-lead">{t.lead}</p>
+            <div class="p2-idrow">
+              <figure class="p2-loc">
+                <svg viewBox={`${vx} ${vy} ${vb.w} ${vb.h}`} aria-hidden="true">
+                  {MAP_COUNTRIES.map((m) => <path d={m.d} class={m.iso === ISO[v.country] ? "loc-land loc-home" : "loc-land"} />)}
+                  <circle cx={hx} cy={hy} r={12} class="loc-halo" /><circle cx={hx} cy={hy} r={4.5} class="loc-dot" />
+                </svg>
+              </figure>
+              <dl class="p2-names">
+                <div><dt><span class="ico" style="--ico:url(/icons/book-2.svg);"></span>Also called</dt><dd class={sl.alsoCalled ? "" : "p2-none"}>{sl.alsoCalled?.v ?? "Not published"}</dd></div>
+                <div><dt><span class="ico" style="--ico:url(/icons/lyre-2.svg);"></span>The name</dt><dd class={sl.nameOrigin ? "" : "p2-none"}>{sl.nameOrigin?.v ?? "Not published"}</dd></div>
+                {nameN.length > 0 && <p class="p2-src">Sources {nameN.map((n, k) => <>{k ? ", " : ""}<a href={`#src-${n}`}>{n}</a></>)}</p>}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {/* ───────── D: spec sheet ───────── */}
+    {mode === "d" && (
+      <section class="p2-sheet hero-full">
+        <div class="p2-wrap">
+          {GROUPS.map((g) => (
+            <>
+              <h2 class="p2-row-k">{g.label}</h2>
+              <div class="p2-grid">{byGroup(g.key).map((x) => <LabTile {...tileProps(x)} />)}</div>
+            </>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {/* ───────── E: compared ───────── */}
+    {mode === "e" && (
+      <section class="p2-cmp hero-full" data-self={v.slug}>
+        <div class="p2-wrap">
+          <div class="p2-cmp-bar">
+            <p>Every scale shows all fifteen varieties. {name} is the lit dot; hover a dot to see which variety it is.</p>
+            <label>Compare with
+              <select data-cmp>
+                <option value="">No comparison</option>
+                {ordered.filter((x) => x.slug !== v.slug).map((x) => <option value={x.slug}>{x.name}</option>)}
+              </select>
+            </label>
+          </div>
+          {GROUPS.map((g) => (
+            <div class="p2-cmp-group">
+              <h2>{g.question}</h2>
+              <div class="p2-cmp-rows">
+                {byGroup(g.key).map((x) => (
+                  <div class="p2-cmp-row">
+                    <LabTile {...tileProps(x)} heading="question" strip={strips[x.key]} self={v.slug} hrefFor={self} />
+                    <p class="p2-cmp-other" data-key={x.key} hidden></p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <script type="application/json" data-cmp-data set:html={JSON.stringify(cmpData)} />
+      </section>
+    )}
+
+    {/* ───────── F: tabs ───────── */}
+    {mode === "f" && (
+      <section class="p2-tabs hero-full">
+        <div class="p2-wrap p2-tabs-in">
+          <aside class="p2-spec">
+            <LabCardA v={v} c={c} eager />
+            <dl class="p2-names p2-names-f">
+              <div><dt><span class="ico" style="--ico:url(/icons/book-2.svg);"></span>Also called</dt><dd class={sl.alsoCalled ? "" : "p2-none"}>{sl.alsoCalled?.v ?? "Not published"}</dd></div>
+              <div><dt><span class="ico" style="--ico:url(/icons/lyre-2.svg);"></span>The name</dt><dd class={sl.nameOrigin ? "" : "p2-none"}>{sl.nameOrigin?.v ?? "Not published"}</dd></div>
+            </dl>
+          </aside>
+          <div class="p2-panel">
+            <p class="p2-kicker"><span>No. {specimenNo(v.slug)} of 15</span><span class="p2-cc"><i></i>{c.countries[v.country]}</span><span>{t.region}</span></p>
+            <h1>{name}</h1>
+            <p class="p2-lead">{t.lead}</p>
+            <div class="p2-tablist" role="tablist">
+              {[...GROUPS.map((g) => ({ key: g.key, label: g.label })), { key: "story", label: "The story" }].map((g, k) => (
+                <button role="tab" id={`tab-${g.key}`} aria-controls={`panel-${g.key}`} aria-selected={k === 0 ? "true" : "false"} data-tab={g.key}>{g.label}</button>
+              ))}
+              <span class="p2-tab-ink" aria-hidden="true"></span>
+            </div>
+            {GROUPS.map((g, k) => (
+              <div class="p2-tabpanel" role="tabpanel" id={`panel-${g.key}`} aria-labelledby={`tab-${g.key}`} hidden={k !== 0}>
+                <h2 class="sr-only">{g.label} of {name}</h2>
+                <div class="p2-grid p2-grid-2">{byGroup(g.key).map((x) => <LabTile {...tileProps(x)} />)}</div>
+              </div>
+            ))}
+            <div class="p2-tabpanel" role="tabpanel" id="panel-story" aria-labelledby="tab-story" hidden>
+              <div class="p2-prose p2-prose-tab">
+                {sections.map((sec) => (
+                  <article>
+                    <h2>{sec.h2}</h2>
+                    {sec.blocks.map((b) => ("p" in b ? <p set:html={inline(b.p)} /> : <ul>{b.ul.map((it) => <li>{it.k && <><strong>{it.k}</strong> — </>}<span set:html={inline(it.t)} /></li>)}</ul>))}
+                  </article>
+                ))}
+              </div>
+            </div>
+            <p class="p2-keys">Use ← and → to move between varieties</p>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {/* ───────── G: journey ───────── */}
+    {mode === "g" && (
+      <section class="p2-journey hero-full" style={`--n:${STATIONS.length};`}>
+        <div class="p2-journey-pin">
+          <ol class="p2-stations-nav">
+            {STATIONS.map((s, k) => <li data-st={k}><span class="ico" style={`--ico:url(/icons/${s.icon}.svg);`}></span>{s.label}</li>)}
+            <span class="p2-progress" aria-hidden="true"><b></b></span>
+          </ol>
+          <div class="p2-track">
+            {STATIONS.map((s) => (
+              <div class="p2-station">
+                <div class="p2-station-head">
+                  <span class="ico ico-xl" style={`--ico:url(/icons/${s.icon}.svg);`}></span>
+                  <div><h2>{s.label}</h2><p>{s.line}</p></div>
+                </div>
+                <div class={`p2-grid p2-grid-st p2-grid-${s.tiles.length}`}>{s.tiles.map((k) => <LabTile {...tileProps(tile(k))} />)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {/* The story: D, E and G (F carries it in a tab) */}
+    {mode !== "f" && (
+      <section class="p2-story hero-full">
+        <div class="p2-wrap">
+          <h2 class="p2-row-k">The story</h2>
+          <div class="p2-prose">
+            {sections.map((sec) => (
+              <article>
+                <h3>{sec.h2}</h3>
+                {sec.blocks.map((b) => ("p" in b ? <p set:html={inline(b.p)} /> : <ul>{b.ul.map((it) => <li>{it.k && <><strong>{it.k}</strong> — </>}<span set:html={inline(it.t)} /></li>)}</ul>))}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {/* Tail */}
+    <section class="p2-tail hero-full">
+      <div class="p2-wrap">
+        <nav class="p2-pager">
+          <a href={self(prev.slug)}><span>←</span><img src={PHOTOS[prev.slug].src} alt="" loading="lazy" /><span><small>No. {specimenNo(prev.slug)}</small>{prev.name}</span></a>
+          <a href={self(next.slug)} class="p2-next"><span><small>No. {specimenNo(next.slug)}</small>{next.name}</span><img src={PHOTOS[next.slug].src} alt="" loading="lazy" /><span>→</span></a>
+        </nav>
+        {bottles.length > 0 && (
+          <div class="p2-block">
+            <h2>Where to taste {v.name}</h2>
+            <ul class="p2-oils">
+              {bottles.map((o) => (
+                <li><a href={o.indexPath}>
+                  <span class="p2-oil-img">{o.image && <img src={o.image} alt="" loading="lazy" />}</span>
+                  <span class="p2-oil-name"><b>{o.brand} {o.oil}</b><small>{o.harvest ?? ""}</small></span>
+                  <span class="p2-oil-val"><b>{fmtTotal(o)}</b><small>mg/kg · IOC Method 2</small></span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {rel.length > 0 && (
+          <div class="p2-block">
+            <h2>Varieties of the same intensity</h2>
+            <div class="p2-rel">{rel.map((x) => <LabCardA v={x} c={c} href={self(x.slug)} />)}</div>
+          </div>
+        )}
+        <div class="p2-block p2-sources">
+          <h2>Sources</h2>
+          <ol>
+            {srcOrder.map((k, n) => <li id={`src-${n + 1}`}><a href={SOURCES[k].url} rel="noopener" target="_blank">{SOURCES[k].cite}</a>, {SOURCES[k].title}. {SOURCES[k].venue}.</li>)}
+            <li>Photo: {photo.author}, {photo.licence}{photo.place ? `, ${photo.place}` : ""}. <a href={photo.page} rel="noopener" target="_blank">Wikimedia Commons</a>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {["olive", "flask", "sun-2", "basket-2", "lady-2", "bread-2", "amphora-2", "branch-2", "column-2", "mortar", "book-2", "caraf-2", "lyre-2"].map((n) => <link rel="preload" as="image" type="image/svg+xml" crossorigin="anonymous" href={`/icons/${n}.svg`} />)}
+  <Footer locale={locale} />
+  <LabSwitch current={{ profile: mode, slug: v.slug }} />
+</div>
+
+<style>
+  section.hero-full { height: auto; }
+  .p2 { background: #0E1C15; color: #FFFAEA; font-family: 'Space Grotesk', sans-serif; }
+  .p2 i { font-family: 'Space Grotesk', sans-serif; }
+  .p2-wrap { max-width: 1320px; margin: 0 auto; }
+  .ico { display: inline-block; width: 22px; height: 22px; flex: none; background: #CDDB2D; -webkit-mask: var(--ico) center/contain no-repeat; mask: var(--ico) center/contain no-repeat; }
+  .ico-xl { width: 72px; height: 72px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .p2-kicker { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 1rem; color: rgba(255,250,234,.78); }
+  .p2-kicker span:first-child { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; letter-spacing: .04em; color: #CDDB2D; }
+  .p2-cc { display: inline-flex; align-items: center; gap: 7px; color: var(--cc); font-weight: 500; }
+  .p2-cc i { width: 9px; height: 9px; border-radius: 999px; background: var(--cc); }
+  .p2-none { color: rgba(255,250,234,.35); }
+  .p2-src { font-size: .78rem; color: rgba(255,250,234,.4); }
+  .p2-src a { color: rgba(205,219,45,.85); text-decoration: none; }
+
+  /* Rail */
+  .p2-rail { position: relative; z-index: 5; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; max-width: 1320px; margin: 0 auto; padding: 104px 40px 0; }
+  .p2-rail a { position: relative; width: 40px; height: 40px; border-radius: 999px; box-shadow: 0 0 0 2px rgba(255,250,234,.08); transition: transform .2s, box-shadow .2s; }
+  .p2-rail img { width: 100%; height: 100%; border-radius: 999px; object-fit: cover; filter: saturate(.75) brightness(.8); transition: filter .2s; }
+  .p2-rail a span { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .75rem; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .p2-rail a:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--cc); }
+  .p2-rail a:hover img, .p2-rail a.is-on img { filter: none; }
+  .p2-rail a:hover span { opacity: 1; }
+  .p2-rail a.is-on { box-shadow: 0 0 0 3px #CDDB2D; }
+
+  /* Identity */
+  .p2-head { padding: 28px 40px 40px; }
+  .p2-head-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; }
+  .p2-photo { position: relative; margin: 0; border-radius: 24px; overflow: hidden; min-height: 460px; }
+  .p2-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: p2-zoom 1.4s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes p2-zoom { from { transform: scale(1.08); opacity: .4; } }
+  .p2-photo figcaption { position: absolute; left: 14px; bottom: 14px; padding: 5px 12px; border-radius: 999px; background: rgba(14,28,21,.82); font-size: .8rem; }
+  .p2-id { display: flex; flex-direction: column; justify-content: center; }
+  .p2 h1 { margin-top: 12px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3.4rem, 7vw, 6.8rem); line-height: .86; text-transform: uppercase; letter-spacing: -.02em; }
+  .p2-lead { margin-top: 20px; font-size: 1.1rem; line-height: 1.6; color: rgba(255,250,234,.85); max-width: 60ch; }
+  .p2-idrow { margin-top: 28px; display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: start; }
+  .p2-loc { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,250,234,.12); }
+  .p2-loc svg { display: block; width: 100%; height: auto; background: #0B1711; }
+  .loc-land { fill: #17291F; stroke: rgba(255,250,234,.14); stroke-width: .6; }
+  .loc-home { fill: color-mix(in srgb, var(--cc) 22%, #1B3024); stroke: var(--cc); }
+  .loc-halo { fill: color-mix(in srgb, #CDDB2D 25%, transparent); }
+  .loc-dot { fill: #CDDB2D; stroke: #0E1C15; stroke-width: 1.5; }
+  .p2-names { display: grid; gap: 14px; margin: 0; }
+  .p2-names dt { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: rgba(255,250,234,.6); }
+  .p2-names dt .ico { width: 28px; height: 28px; }
+  .p2-names dd { margin: 4px 0 0 38px; font-size: 1.02rem; line-height: 1.45; }
+
+  /* Grids and group labels */
+  .p2-row-k { margin: 44px 0 16px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1; text-transform: uppercase; }
+  .p2-sheet .p2-row-k:first-child { margin-top: 0; }
+  .p2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .p2-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p2-sheet { padding: 24px 40px 40px; }
+
+  /* E: compared */
+  .p2-cmp { padding: 24px 40px 40px; }
+  .p2-cmp-bar { position: sticky; top: 84px; z-index: 6; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 14px 20px; border-radius: 16px; background: rgba(21,41,30,.92); backdrop-filter: blur(8px); border: 1px solid rgba(255,250,234,.1); }
+  .p2-cmp-bar p { font-size: .92rem; color: rgba(255,250,234,.7); }
+  .p2-cmp-bar label { display: flex; align-items: center; gap: 10px; font-size: .92rem; white-space: nowrap; }
+  .p2-cmp-bar select { padding: 8px 12px; border-radius: 999px; background: #0E1C15; color: #FFFAEA; border: 1px solid rgba(255,250,234,.25); font: inherit; }
+  .p2-cmp-group { margin-top: 48px; }
+  .p2-cmp-group h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1; text-transform: uppercase; margin-bottom: 18px; }
+  .p2-cmp-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .p2-cmp-row { display: flex; flex-direction: column; }
+  .p2-cmp-row > :global(.tl) { flex: 1; }
+  .p2-cmp-row:has(:global(.tl--wide)) { grid-column: span 2; }
+  .p2-cmp-other { margin: -12px 12px 0; padding: 18px 16px 10px; border-radius: 0 0 16px 16px; background: #FFFAEA; color: #10221B; font-size: .9rem; }
+  .p2-cmp-other b { font-weight: 700; }
+
+  /* F: tabs */
+  .p2-tabs { padding: 20px 40px 48px; }
+  .p2-tabs-in { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 56px; align-items: start; }
+  .p2-spec { position: sticky; top: 100px; display: grid; gap: 18px; }
+  .p2-names-f dd { margin-left: 38px; font-size: .95rem; }
+  .p2-tabs h1 { font-size: clamp(3rem, 6vw, 5.6rem); }
+  .p2-tablist { position: relative; margin-top: 28px; display: flex; gap: 6px; border-bottom: 1px solid rgba(255,250,234,.14); }
+  .p2-tablist button { padding: 12px 16px; font: inherit; font-weight: 600; font-size: 1.02rem; color: rgba(255,250,234,.55); background: none; border: 0; cursor: pointer; }
+  .p2-tablist button[aria-selected="true"] { color: #FFFAEA; }
+  .p2-tab-ink { position: absolute; bottom: -1px; height: 3px; border-radius: 3px; background: #CDDB2D; transition: left .3s cubic-bezier(.2,.8,.2,1), width .3s cubic-bezier(.2,.8,.2,1); }
+  .p2-tabpanel { padding-top: 22px; animation: p2-fade .35s ease both; }
+  @keyframes p2-fade { from { opacity: 0; transform: translateY(8px); } }
+  .p2-keys { margin-top: 18px; font-size: .8rem; color: rgba(255,250,234,.4); }
+  .p2-prose-tab { padding: 4px 4px 0; }
+
+  /* G: journey */
+  section.p2-journey.hero-full { position: relative; height: calc(var(--n) * 100vh); }
+  .p2-journey-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; padding-top: 96px; }
+  .p2-stations-nav { position: relative; display: flex; justify-content: center; gap: 40px; padding: 0 40px 16px; list-style: none; }
+  .p2-stations-nav li { display: flex; align-items: center; gap: 10px; font-weight: 600; color: rgba(255,250,234,.45); transition: color .3s; }
+  .p2-stations-nav li .ico { width: 28px; height: 28px; opacity: .45; transition: opacity .3s; }
+  .p2-stations-nav li.is-on { color: #FFFAEA; }
+  .p2-stations-nav li.is-on .ico { opacity: 1; }
+  .p2-progress { position: absolute; left: 40px; right: 40px; bottom: 0; height: 2px; background: rgba(255,250,234,.1); }
+  .p2-progress b { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: #CDDB2D; }
+  .p2-track { flex: 1; display: flex; width: calc(var(--n) * 100vw); transform: translateX(calc(var(--x, 0) * -100vw)); will-change: transform; }
+  .p2-station { flex: none; width: 100vw; padding: 32px 64px 40px; display: flex; flex-direction: column; justify-content: center; gap: 28px; max-width: none; }
+  .p2-station-head { display: flex; align-items: center; gap: 22px; max-width: 1320px; margin: 0 auto; width: 100%; }
+  .p2-station-head h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: .9; text-transform: uppercase; }
+  .p2-station-head p { margin-top: 6px; font-size: 1.05rem; color: rgba(255,250,234,.65); }
+  .p2-grid-st { max-width: 1320px; margin: 0 auto; width: 100%; }
+  .p2-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p2-grid-2.p2-grid-st { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p2-grid-st :global(.tl--wide) { grid-column: span 1; }
+
+  /* Story */
+  .p2-story { padding: 24px 40px 64px; }
+  .p2-prose { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+  .p2-prose article { padding: 26px 28px; border-radius: 20px; background: #15291E; border: 1px solid rgba(255,250,234,.06); }
+  .p2-prose h2, .p2-prose h3 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.05; text-transform: uppercase; margin-bottom: 14px; }
+  .p2-prose p, .p2-prose li { font-size: 1.02rem; line-height: 1.65; color: rgba(255,250,234,.86); }
+  .p2-prose p + p, .p2-prose ul + p, .p2-prose p + ul { margin-top: 12px; }
+  .p2-prose ul { display: grid; gap: 8px; }
+  .p2-prose strong { color: #CDDB2D; }
+  .p2-prose :global(a) { color: #CDDB2D; }
+  .p2-prose-tab { grid-template-columns: 1fr; }
+
+  /* Tail */
+  .p2-tail { padding: 24px 40px 120px; }
+  .p2-pager { display: flex; justify-content: space-between; gap: 16px; padding: 28px 0; border-top: 1px solid rgba(255,250,234,.12); border-bottom: 1px solid rgba(255,250,234,.12); }
+  .p2-pager a { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #FFFAEA; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.3rem; text-transform: uppercase; }
+  .p2-pager a:hover { color: #CDDB2D; }
+  .p2-pager small { display: block; font-family: 'Space Grotesk', sans-serif; font-size: .75rem; font-weight: 400; color: rgba(255,250,234,.5); text-transform: none; }
+  .p2-pager img { width: 56px; height: 56px; border-radius: 999px; object-fit: cover; }
+  .p2-next { text-align: right; }
+  .p2-block { margin-top: 72px; }
+  .p2-block h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.6rem); text-transform: uppercase; margin-bottom: 22px; }
+  .p2-oils { display: grid; gap: 8px; max-width: 900px; }
+  .p2-oils a { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: center; padding: 10px 16px 10px 10px; border-radius: 14px; border: 1px solid rgba(255,250,234,.1); text-decoration: none; color: #FFFAEA; }
+  .p2-oils a:hover { border-color: #CDDB2D; }
+  .p2-oil-img { width: 48px; height: 48px; border-radius: 10px; background: #FFFAEA; overflow: hidden; display: grid; place-items: center; }
+  .p2-oil-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .p2-oil-name b { display: block; font-weight: 600; } .p2-oil-name small, .p2-oil-val small { font-size: .78rem; color: rgba(255,250,234,.5); }
+  .p2-oil-val { text-align: right; } .p2-oil-val b { display: block; font-size: 1.2rem; color: #CDDB2D; }
+  .p2-rel { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; }
+  .p2-sources ol { list-style: decimal; padding-left: 20px; display: grid; gap: 6px; font-size: .85rem; line-height: 1.5; color: rgba(255,250,234,.6); max-width: 90ch; }
+  .p2-sources a { color: rgba(255,250,234,.85); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 1100px) {
+    .p2-head-in, .p2-tabs-in { grid-template-columns: 1fr; gap: 28px; }
+    .p2-spec { position: static; max-width: 380px; }
+    .p2-photo { min-height: 320px; }
+    .p2-grid, .p2-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .p2-cmp-rows { grid-template-columns: 1fr; }
+    .p2-cmp-row:has(:global(.tl--wide)) { grid-column: auto; }
+    /* The horizontal walk becomes a plain vertical one on small screens. */
+    section.p2-journey.hero-full { height: auto; }
+    .p2-journey-pin { position: static; height: auto; overflow: visible; }
+    .p2-stations-nav { display: none; }
+    .p2-track { display: block; width: auto; transform: none; }
+    .p2-station { width: auto; padding: 32px 20px; }
+  }
+  @media (max-width: 640px) {
+    .p2-head, .p2-sheet, .p2-cmp, .p2-tabs, .p2-story, .p2-tail, .p2-rail { padding-left: 20px; padding-right: 20px; }
+    .p2-grid, .p2-grid-2, .p2-grid-3, .p2-grid-2.p2-grid-st { grid-template-columns: 1fr; }
+    .p2-idrow { grid-template-columns: 1fr; }
+    .p2-loc { max-width: 260px; }
+    .p2-cmp-bar { flex-direction: column; align-items: flex-start; top: 64px; }
+  }
+</style>
+
+<script>
+  // Bars fill as tiles come into view.
+  const tiles = document.querySelectorAll<HTMLElement>(".tl");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    tiles.forEach((t) => t.classList.add("tl-pre"));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove("tl-pre"); io.unobserve(e.target); } }), { threshold: 0.35 });
+    tiles.forEach((t) => io.observe(t));
+  }
+
+  // ← and → step through the varieties (outside form fields).
+  const root = document.querySelector<HTMLElement>(".p2")!;
+  document.addEventListener("keydown", (e) => {
+    if ((e.target as HTMLElement).closest("input, select, textarea, [role=tab]")) return;
+    if (e.key === "ArrowLeft") location.href = root.dataset.prev!;
+    if (e.key === "ArrowRight") location.href = root.dataset.next!;
+  });
+
+  // E: compare with another variety.
+  const sel = document.querySelector<HTMLSelectElement>("[data-cmp]");
+  if (sel) {
+    const data = JSON.parse(document.querySelector("[data-cmp-data]")!.textContent!);
+    sel.addEventListener("change", () => {
+      const o = sel.value ? data[sel.value] : null;
+      document.querySelectorAll(".tl-strip a").forEach((a) => a.classList.toggle("is-cmp", !!o && (a as HTMLElement).dataset.slug === sel.value));
+      document.querySelectorAll<HTMLElement>(".p2-cmp-other").forEach((p) => {
+        if (!o) { p.hidden = true; return; }
+        const val = o.v[p.dataset.key!];
+        p.hidden = false;
+        p.innerHTML = `<b>${o.name}:</b> ${val === null ? "not published" : val === "" ? "see its profile" : val}`;
+      });
+    });
+  }
+
+  // F: tabs with a sliding underline; ↑/↓-free, click or Home/End.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+  const ink = document.querySelector<HTMLElement>(".p2-tab-ink");
+  const place = (b: HTMLElement) => { if (ink) { ink.style.left = `${b.offsetLeft}px`; ink.style.width = `${b.offsetWidth}px`; } };
+  const pick = (b: HTMLButtonElement) => {
+    tabs.forEach((x) => { const on = x === b; x.setAttribute("aria-selected", String(on)); document.getElementById(x.getAttribute("aria-controls")!)!.hidden = !on; });
+    place(b);
+    document.querySelectorAll<HTMLElement>(`#${b.getAttribute("aria-controls")} .tl`).forEach((t) => { t.classList.add("tl-pre"); requestAnimationFrame(() => requestAnimationFrame(() => t.classList.remove("tl-pre"))); });
+  };
+  tabs.forEach((b) => b.addEventListener("click", () => pick(b)));
+  if (tabs[0]) { place(tabs[0]); addEventListener("resize", () => place(tabs.find((b) => b.getAttribute("aria-selected") === "true")!)); }
+
+  // G: vertical scroll drives the horizontal walk.
+  const j = document.querySelector<HTMLElement>(".p2-journey");
+  if (j && matchMedia("(min-width: 1101px)").matches) {
+    const items = [...document.querySelectorAll<HTMLElement>(".p2-stations-nav li")];
+    const tick = () => {
+      const r = j.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      // Each station holds still for the first third of its stretch, then slides on.
+      const seg = p * (items.length - 1);
+      const k0 = Math.min(items.length - 2, Math.floor(seg));
+      const f = Math.min(1, Math.max(0, (seg - k0 - 0.3) / 0.7));
+      const x = k0 + f * f * (3 - 2 * f);
+      j.style.setProperty("--p", p.toFixed(4));
+      j.style.setProperty("--x", x.toFixed(4));
+      const k = Math.round(x);
+      items.forEach((li, n) => li.classList.toggle("is-on", n === k));
+    };
+    addEventListener("scroll", tick, { passive: true }); tick();
+    items.forEach((li, n) => { li.style.cursor = "pointer"; li.addEventListener("click", () => { const r = j.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (n / (items.length - 1)) * (r.height - innerHeight), behavior: "smooth" }); }); });
+  }
+</script>

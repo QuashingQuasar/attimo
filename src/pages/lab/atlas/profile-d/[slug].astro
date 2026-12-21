@@ -1,7 +1,7 @@
 ---
 // LAB (round 3): profile direction A. Not linked, noindex.
 import BaseLayout from "@astro/layouts/BaseLayout.astro";
-import LabProfile from "@astro/components/lab/LabProfile.astro";
+import LabProfile2 from "@astro/components/lab/LabProfile2.astro";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 import { VARIETIES, type Variety } from "@/lib/varieties/data";
@@ -18,5 +18,5 @@ const oils = await getVarietyIndexOils(variety);
 ---
 
 <BaseLayout title={`Atlas lab: profile D, ${variety.name}`} description="Design directions for the olive atlas." noIndex bodyStyle="background-color:#0E1C15;" htmlLang="en" announceTier2={t.announce.freeShipping2} announceTier3={t.announce.freeShipping3}>
-  <LabProfile content={c} variety={variety} oils={oils} locale={DEFAULT_LOCALE} mode="d" />
+  <LabProfile2 content={c} variety={variety} oils={oils} locale={DEFAULT_LOCALE} mode="d" />
 </BaseLayout>

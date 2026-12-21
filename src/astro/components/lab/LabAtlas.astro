@@ -56,7 +56,7 @@ const tokStyle = (slug: (typeof list)[number]["slug"]) => {
   return t ? `object-position:${t.at}; transform:scale(${t.zoom}); transform-origin:${t.at};` : `object-position:${PHOTOS[slug].focal};`;
 };
 const LENSES = [
-  { k: "country", label: "Country", note: "Each colour is a country" },
+  { k: "country", label: "Country", note: "" },
   { k: "poly", label: "Polyphenols", note: "Token size follows the middle of each published range, in mg/kg" },
   { k: "intensity", label: "Intensity", note: "Light, medium or intense on the IOC tasting grades" },
   { k: "harvest", label: "Harvest", note: "Pick a month to see which varieties are harvested then" },
@@ -72,8 +72,8 @@ const LENSES = [
         <div class="lm-mapcol">
           <div class="lm-hud">
             <div class="lm-title">
-              <p class="lm-eyebrow">{A.stage.eyebrow}</p>
-              <h1>{A.stage.h1}</h1>
+              <h1>Olive atlas</h1>
+              <p class="lm-desc">Where each olive variety grows, how its oil tastes and how many polyphenols it carries, with the study behind every figure.</p>
               <div class="lm-legend">
                 {countries.map((k) => <span style={`--cc:${COUNTRY_COLOUR[k]};`}><i></i>{c.countries[k]}</span>)}
               </div>
@@ -92,7 +92,7 @@ const LENSES = [
               <div class="lm-months" role="group" aria-label="Harvest month">
                 {SEASON.map((m) => <button type="button" class="lm-month" data-month={m} aria-pressed="false">{MONTH_SHORT[m]}</button>)}
               </div>
-              {LENSES.map((l) => <p class="lm-lens-note" data-for={l.k}>{l.note}</p>)}
+              {LENSES.filter((l) => l.note).map((l) => <p class="lm-lens-note" data-for={l.k}>{l.note}</p>)}
             </div>
           )}
 
@@ -211,8 +211,9 @@ const LENSES = [
 
   .lm-hud { position: absolute; z-index: 6; top: 10px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; pointer-events: none; }
   .lm-hud > * { pointer-events: auto; }
+  .lm-desc { margin-top: 12px; max-width: 34ch; font-size: .98rem; line-height: 1.5; color: rgba(255,250,234,.78); text-shadow: 0 0 10px #0E1C15; }
   .lm-eyebrow { font-size: .85rem; color: #CDDB2D; margin-bottom: 8px; }
-  .lm-title h1 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.9rem, 2.7vw, 3rem); line-height: .92; text-transform: uppercase; max-width: 9.5em; text-shadow: 0 0 18px #0E1C15, 0 0 6px #0E1C15; }
+  .lm-title h1 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3rem, 5.6vw, 5.8rem); line-height: .86; text-transform: uppercase; max-width: 9.5em; text-shadow: 0 0 18px #0E1C15, 0 0 6px #0E1C15; }
   .lm-views { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(14,28,21,.8); border: 1px solid rgba(255,250,234,.14); backdrop-filter: blur(6px); }
   .lm-view { font-weight: 600; font-size: .9rem; padding: 8px 18px; border-radius: 999px; color: rgba(255,250,234,.75); }
   .lm-view[aria-selected="true"] { background: #CDDB2D; color: #10221B; }
@@ -291,7 +292,7 @@ const LENSES = [
 
   .lm-float { position: absolute; z-index: 30; top: 0; left: 0; pointer-events: none; }
   .lm-float-card { pointer-events: auto; position: absolute; animation: lm-in .22s cubic-bezier(.2,.8,.2,1); }
-  .lm-card-a .lm-float-card { width: 320px; }
+  .lm-card-a .lm-float-card { width: 360px; }
   .lm-card-b .lm-float-card { width: 540px; }
   @keyframes lm-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
 
