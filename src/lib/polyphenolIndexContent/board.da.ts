@@ -15,7 +15,7 @@ export const boardDa: BoardLocale = {
     answerScore: "Den højeste indeksscore har {oil}, {score} af 100.",
     fromMeasured: "målt med {method}",
     fromEstimated: "anslået ud fra dens resultat med {method}",
-    filling: "For høsten {harvest} foreligger der indtil videre {n} laboratorierapporter.",
+    filling: "Laboratorierapporter fra høsten {harvest} indtil videre: {n}.",
     scoreHead: "Indeksscoren lægger 100 point sammen ud fra hver olies offentlige laboratorierapport",
     scoreParts: [
       { key: "pair", name: "Oleocanthal og oleacein", note: "De to polyfenoler med mest videnskabelig evidens og det tal, der bedst kan sammenlignes på tværs af laboratoriemetoder" },

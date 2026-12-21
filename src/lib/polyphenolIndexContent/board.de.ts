@@ -15,7 +15,7 @@ export const boardDe: BoardLocale = {
     answerScore: "Den höchsten Index-Score hat {oil}, {score} von 100.",
     fromMeasured: "gemessen per {method}",
     fromEstimated: "geschätzt aus seinem Ergebnis per {method}",
-    filling: "Für die Ernte {harvest} liegen bisher {n} Laborberichte vor.",
+    filling: "Laborberichte aus der Ernte {harvest} bisher: {n}.",
     scoreHead: "Der Index-Score zählt 100 Punkte aus dem öffentlichen Laborbericht jedes Öls zusammen",
     scoreParts: [
       { key: "pair", name: "Oleocanthal und Oleacein", note: "Die beiden Polyphenole mit der meisten wissenschaftlichen Evidenz und der Wert, der sich über Labormethoden hinweg am besten vergleichen lässt" },

@@ -15,7 +15,7 @@ export const boardNl: BoardLocale = {
     answerScore: "De hoogste Indexscore gaat naar {oil}, {score} van 100.",
     fromMeasured: "gemeten met {method}",
     fromEstimated: "geschat op basis van haar resultaat met {method}",
-    filling: "Voor de oogst {harvest} zijn er tot nu toe {n} labrapporten.",
+    filling: "Labrapporten uit de oogst {harvest} tot nu toe: {n}.",
     scoreHead: "De Indexscore telt 100 punten op uit het openbare labrapport van elke olie",
     scoreParts: [
       { key: "pair", name: "Oleocanthal en oleaceïne", note: "De twee polyfenolen met het meeste wetenschappelijke bewijs, en het cijfer dat zich het best laat vergelijken tussen labmethoden" },

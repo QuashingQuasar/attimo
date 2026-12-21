@@ -15,7 +15,7 @@ export const boardSv: BoardLocale = {
     answerScore: "Den högsta indexpoängen har {oil}, {score} av 100.",
     fromMeasured: "uppmätt med {method}",
     fromEstimated: "uppskattat från resultatet med {method}",
-    filling: "Från skörden {harvest} finns hittills {n} labbrapporter.",
+    filling: "Labbrapporter från skörden {harvest} hittills: {n}.",
     scoreHead: "Indexpoängen räknar ihop 100 poäng ur varje oljas offentliga labbrapport",
     scoreParts: [
       { key: "pair", name: "Oleocanthal och oleacein", note: "De två polyfenolerna med starkast vetenskapligt underlag, och det värde som går bäst att jämföra mellan labbmetoder" },

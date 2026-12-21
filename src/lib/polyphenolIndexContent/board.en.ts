@@ -21,7 +21,7 @@ export const board = {
     // {from}: how the total was arrived at.
     fromMeasured: "measured by {method}",
     fromEstimated: "estimated from its {method} result",
-    filling: "The {harvest} harvest has {n} lab reports so far.",
+    filling: "Lab reports from the {harvest} harvest so far: {n}.",
     // The hero's score block: what the points are for, one row per part.
     scoreHead: "The Index score adds up 100 points from each oil's public lab report",
     scoreParts: [

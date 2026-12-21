@@ -15,7 +15,7 @@ export const boardFr: BoardLocale = {
     answerScore: "Le score Index le plus élevé revient à {oil}, avec {score} sur 100.",
     fromMeasured: "mesurés par {method}",
     fromEstimated: "estimés à partir de son résultat par {method}",
-    filling: "La récolte {harvest} compte {n} rapports d'analyse à ce jour.",
+    filling: "Rapports d'analyse de la récolte {harvest} à ce jour : {n}.",
     scoreHead: "Le score Index additionne 100 points tirés du rapport d'analyse public de chaque huile",
     scoreParts: [
       { key: "pair", name: "Oléocanthal et oléacéine", note: "Les deux polyphénols les mieux étayés scientifiquement, et la valeur qui se compare le mieux d'une méthode d'analyse à l'autre" },
