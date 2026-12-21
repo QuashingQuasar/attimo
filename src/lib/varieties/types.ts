@@ -122,6 +122,7 @@ export interface AtlasText {
     notCatalogued: string; notRecorded: string; average: string; range: string; noRange: string;
     regionPhoto: string; open: string;
     poly: string; notes: string; bestFor: string; noFigure: string;
+    backToMap: string;
   };
   collection: { h2: string; lead: string; all: string; sort: string; sorts: { atlas: string; poly: string; intensity: string } };
   intensityRow: { h2: string; lead: string };

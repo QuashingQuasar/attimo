@@ -49,6 +49,7 @@ export const en: VarietyContent = {
       noRange: "No published range",
       regionPhoto: "Home region",
       open: "Open profile",
+      backToMap: "Back to map",
       poly: "Polyphenols",
       notes: "Tastes of",
       bestFor: "Best for",

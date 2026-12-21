@@ -16,7 +16,7 @@ import LabSwitch from "@astro/components/lab/LabSwitch.astro";
 import LabTile from "@astro/components/lab/LabTile.astro";
 import type { Locale } from "@/lib/i18n/config";
 import { MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
-import { VARIETIES, SOURCES, varietyHrefFor, type Variety, type VarietySlug, type CountryKey } from "@/lib/varieties/data";
+import { VARIETIES, SOURCES, varietyHrefFor, hubHrefFor, type Variety, type VarietySlug, type CountryKey } from "@/lib/varieties/data";
 import { PHOTOS, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/varieties/specimen";
 import { SLOTS } from "@/lib/varieties/slots";
 import { labRange } from "@/lib/varieties/lab";
@@ -35,6 +35,7 @@ const t = c.varieties[v.slug];
 const num = numFor(c.lang);
 const cc = COUNTRY_COLOUR[v.country];
 const photo = PHOTOS[v.slug];
+const photoHost = (u: string) => u.includes("wikimedia") ? "Wikimedia Commons" : u.includes("ars-grin") ? "USDA GRIN" : u.includes("inaturalist") ? "iNaturalist" : u.includes("flickr") ? "Flickr" : "Source";
 const self = (slug: string) => (live ? varietyHrefFor(c.lang, slug as VarietySlug) : `/lab/atlas/profile-${mode}/${slug}`);
 const name = v.slug === "nocellara" ? "Nocellara del Belice" : v.name;
 const sl = SLOTS[v.slug];
@@ -115,6 +116,7 @@ const fill = (list: Tile[], cols: number) => {
 
   <main>
     {/* Rail: all fifteen, one click away, in every layout */}
+    <div class="p2-top"><a class="p2-back" href={live ? hubHrefFor(c.lang) : "/lab/atlas"}><span aria-hidden="true">←</span>{c.atlas.card.backToMap}</a></div>
     <nav class="p2-rail" aria-label="All varieties">
       {ordered.map((x) => (
         <a href={self(x.slug)} class={x.slug === v.slug ? "is-on" : ""} style={`--cc:${COUNTRY_COLOUR[x.country]};`} title={x.name}>
@@ -315,7 +317,7 @@ const fill = (list: Tile[], cols: number) => {
           <ol>
             {rangeNote && <li class="p2-src-note">Polyphenols: {rangeNote}</li>}
             {srcOrder.map((k, n) => <li id={`src-${n + 1}`}>{backs[k] && <b>{backs[k].join(", ")}: </b>}<a href={SOURCES[k].url} rel="noopener" target="_blank">{SOURCES[k].cite}</a>, {SOURCES[k].title}. {SOURCES[k].venue}.</li>)}
-            <li>Photo: {photo.author}, {photo.licence}{photo.place ? `, ${photo.place}` : ""}. <a href={photo.page} rel="noopener" target="_blank">Wikimedia Commons</a>.</li>
+            <li>Photo: {photo.author}, {photo.licence}{photo.place ? `, ${photo.place}` : ""}. <a href={photo.page} rel="noopener" target="_blank">{photoHost(photo.page)}</a>.</li>
           </ol>
         </div>
       </div>
@@ -344,7 +346,12 @@ const fill = (list: Tile[], cols: number) => {
   .p2-src a { color: var(--l-acc); text-decoration: none; }
 
   /* Rail */
-  .p2-rail { position: relative; z-index: 5; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; max-width: 1320px; margin: 0 auto; padding: 104px 40px 0; }
+  .p2-top { position: relative; z-index: 5; max-width: 1320px; margin: 0 auto; padding: 96px 40px 0; }
+  .p2-back { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border-radius: 999px; font-size: .95rem; font-weight: 600; color: var(--l-ink); background: rgb(var(--l-ink-rgb) / .06); box-shadow: inset 0 0 0 1px rgb(var(--l-ink-rgb) / .14); text-decoration: none; transition: background .2s, box-shadow .2s; }
+  .p2-back span { font-size: 1.1rem; line-height: 1; transition: transform .2s; }
+  .p2-back:hover { background: rgb(var(--l-ink-rgb) / .1); box-shadow: inset 0 0 0 1px var(--l-acc); }
+  .p2-back:hover span { transform: translateX(-3px); }
+  .p2-rail { position: relative; z-index: 5; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; max-width: 1320px; margin: 0 auto; padding: 18px 40px 0; }
   .p2-rail a { position: relative; width: 40px; height: 40px; border-radius: 999px; box-shadow: 0 0 0 2px rgb(var(--l-ink-rgb) / .08); transition: transform .2s, box-shadow .2s; }
   .p2-rail img { width: 100%; height: 100%; border-radius: 999px; object-fit: cover; filter: saturate(.75) brightness(.8); transition: filter .2s; }
   .p2-rail a span { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .75rem; opacity: 0; pointer-events: none; transition: opacity .15s; }
