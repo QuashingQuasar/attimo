@@ -6,6 +6,8 @@ import { getCertificates } from "@/lib/certificates";
 import { getCertificateOils, getPendingOils } from "@/lib/certificatesPage";
 import { CERT_SLUGS, certHrefFor, type CertLang } from "@/lib/certificatesContent";
 import { VARIETIES, LIVE_LANGS, hubHrefFor, varietyHrefFor } from "@/lib/varieties/data";
+import { buildBoardPage } from "@/lib/polyphenolIndexPage";
+import { INDEX_SLUGS } from "@/lib/polyphenolIndexContent";
 
 const SITE = "https://attimo-oil.com";
 
@@ -128,12 +130,28 @@ function buildHreflangLinks(unprefixedPath: string): string {
   return links.join("\n");
 }
 
+// The Polyphenol Index's harvest and oil pages, in all eight languages. The
+// sub-paths are the same in every language, so each entry carries the full
+// hreflang cluster. The index roots are in STATIC_URLS.
+async function indexSubpageEntries(): Promise<string> {
+  const langs = Object.keys(INDEX_SLUGS) as (keyof typeof INDEX_SLUGS)[];
+  const paths = (await buildBoardPage("en")).states.map((st) => st.path).filter(Boolean);
+  return paths.flatMap((path) => {
+    const links = [
+      ...langs.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${INDEX_SLUGS[l]}/${path}" />`),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${INDEX_SLUGS.en}/${path}" />`,
+    ].join("\n");
+    return langs.map((l) => `  <url>\n    <loc>${SITE}${INDEX_SLUGS[l]}/${path}</loc>\n${links}\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`);
+  }).join("\n");
+}
+
 export const GET: APIRoute = async () => {
   const posts = await getAllPostMeta();
   // Merch PDPs (English-only, no locale variants). Degrades to none if Shopify
   // is unreachable.
   const merch = await fetchMerchProducts().catch(() => []);
   const certUrls = await certificateUrls();
+  const indexEntries = await indexSubpageEntries();
 
   // Locale-variant URLs (homepage, /product/*, /shipping) are emitted once
   // per locale, each with the full hreflang cluster. Non-variant URLs (blog,
@@ -197,7 +215,7 @@ export const GET: APIRoute = async () => {
     )
     .join("\n");
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${staticEntries}\n${certEntries}\n${postEntries}\n${merchEntries}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${staticEntries}\n${indexEntries}\n${certEntries}\n${postEntries}\n${merchEntries}\n</urlset>\n`;
 
   return new Response(xml, {
     headers: { "Content-Type": "application/xml; charset=utf-8" },

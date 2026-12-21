@@ -9,7 +9,7 @@ export const pl: IndexContent = {
   nav: { ranking: "Ranking", method: "Metoda", full: "Pełny indeks", totals: "Dlaczego sumy się różnią", who: "Kto publikuje", submit: "Zgłoś oliwę" },
   hero: {
     eyebrow: "Indeks Polifenoli w oliwie",
-    edition: "zbiór 2025/26",
+    edition: "najnowszy zbiór każdej oliwy",
     h1: "Ranking marek oliwy, które publikują swoje wyniki polifenoli",
     lead: "Producenci, którzy według naszych ustaleń publikują wynik polifenoli dla swojej obecnej oliwy, uszeregowani według dwóch udokumentowanych związków. Każda liczba prowadzi do strony producenta lub raportu z laboratorium.",
     ctaRanking: "Zobacz ranking",
@@ -22,7 +22,7 @@ export const pl: IndexContent = {
     producers: "Producenci w indeksie", producersValue: "{n}, z {c} krajów",
     rankedBy: "Ranking według", rankedByValue: "oleokantal + oleaceina, mg/kg",
     everyFigure: "Każda liczba", everyFigureValue: "przepisana ze strony lub certyfikatu producenta",
-    edition: "Edycja", editionValue: "{edition} · {next} po nowych tłoczeniach",
+    edition: "Edycja", editionValue: "{edition}",
   },
   method: {
     eyebrow: "Jak działa ranking",
@@ -104,7 +104,7 @@ export const pl: IndexContent = {
   faq: {
     heading: "Pytania o indeks",
     items: [
-      { question: "Która oliwa ma najwięcej polifenoli?", answer: "Przy różnych metodach laboratoryjnych nie da się podać jednej odpowiedzi, dlatego ten indeks szereguje oliwy według udokumentowanych związków. Prowadzi Laconiko ZOI z 1 196 mg/kg oleokantalu i oleaceiny, za nią The Governor Limited (875) i ATTIMO Coratina (807). Najwyższą opublikowaną sumę, 2 000, ma Pamako. W rejestrach konkursów są wyższe sumy, do 3 400 mg/kg, ale ich producenci sami nic nie publikują." },
+      { question: "Która oliwa ma najwięcej polifenoli?", answer: "Przy różnych metodach laboratoryjnych nie da się podać jednej odpowiedzi, dlatego ten indeks szereguje oliwy według udokumentowanych związków. Prowadzi Laconiko ZOI z 1 440 mg/kg oleokantalu i oleaceiny, za nią The Governor Limited (730) i Olive Oil Club Picholine (682). Najwyższą opublikowaną sumę, 2 000, ma Pamako. W rejestrach konkursów są wyższe sumy, do 3 400 mg/kg, ale ich producenci sami nic nie publikują." },
       { question: "Jaka zawartość polifenoli jest wysoka?", answer: "Zatwierdzone w UE oświadczenie zdrowotne wymaga 5 mg hydroksytyrozolu i pochodnych na 20 g oliwy, czyli około 250 mg/kg polifenoli ogółem. Przeciętna oliwa z supermarketu ma około 150 mg/kg. Każda oliwa w tym indeksie przekracza próg oświadczenia; te z czołówki mają około dziesięć razy więcej niż butelka z supermarketu." },
       { question: "Dlaczego dwa laboratoria podają dla tej samej oliwy różne liczby?", answer: "Liczą różne rzeczy w różnych jednostkach. NMR sumuje pełną masę długiej listy związków fenolowych; metoda COI wyraża sumę w ekwiwalentach tyrozolu, co z założenia daje niski wynik; Folin-Ciocalteu szacuje chemicznie całkowitą aktywność fenolową. Dwie marki w tym indeksie publikują tę samą oliwę w dwóch metodach, z różnicą 20% i 48%. Wyjątkiem są pojedyncze związki: mierzony na tych samych oliwach oleokantal metodą NMR i skalibrowaną metodą HPLC zgadza się z dokładnością do około 10%." },
       { question: "Czym są oleokantal i oleaceina?", answer: "To dwa najlepiej zbadane pojedyncze polifenole w oliwie. Oleokantal daje pieprzne drapanie w gardle i ma udokumentowane działanie przeciwzapalne; oleaceina to przeciwutleniacz badany pod kątem ochrony układu krążenia. Przeciętna oliwa z supermarketu zawiera około 45 mg/kg oleokantalu i 20 mg/kg oleaceiny (Da Ros i in., 2019: 25 mieszanek extra virgin kupionych we włoskich supermarketach)." },

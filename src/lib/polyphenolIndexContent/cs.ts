@@ -9,7 +9,7 @@ export const cs: IndexContent = {
   nav: { ranking: "Žebříček", method: "Metoda", full: "Celý index", totals: "Proč se součty liší", who: "Kdo zveřejňuje", submit: "Přihlásit olej" },
   hero: {
     eyebrow: "Index polyfenolů olivového oleje",
-    edition: "sklizeň 2025/26",
+    edition: "nejnovější sklizeň každého oleje",
     h1: "Žebříček všech značek olivového oleje, které zveřejňují obsah polyfenolů",
     lead: "Producenti, které jsme našli a kteří zveřejňují obsah polyfenolů ve svém aktuálním oleji, seřazení podle dvou doložených látek. Každé číslo vede na vlastní stránku producenta nebo na laboratorní rozbor.",
     ctaRanking: "Zobrazit žebříček",
@@ -22,7 +22,7 @@ export const cs: IndexContent = {
     producers: "Uvedení producenti", producersValue: "{n}, z {c} zemí",
     rankedBy: "Řazeno podle", rankedByValue: "oleokantal + oleacein, mg/kg",
     everyFigure: "Každé číslo", everyFigureValue: "převzaté z vlastní stránky nebo certifikátu producenta",
-    edition: "Vydání", editionValue: "{edition} · {next} vyjde po novém lisování",
+    edition: "Vydání", editionValue: "{edition}",
   },
   method: {
     eyebrow: "Jak žebříček funguje",
@@ -104,7 +104,7 @@ export const cs: IndexContent = {
   faq: {
     heading: "Otázky k indexu",
     items: [
-      { question: "Který olivový olej má nejvyšší obsah polyfenolů?", answer: "Napříč laboratorními metodami jednu odpověď dát nejde, a proto tento index řadí podle doložených látek. Vede Laconiko ZOI s 1 196 mg/kg oleokantalu + oleaceinu, následuje The Governor Limited (875) a ATTIMO Coratina (807). Nejvyšší zveřejněný součet má Pamako, 2 000. V registrech ocenění se objevují vyšší součty, až 3 400 mg/kg, ale jejich producenti sami nic nezveřejňují." },
+      { question: "Který olivový olej má nejvyšší obsah polyfenolů?", answer: "Napříč laboratorními metodami jednu odpověď dát nejde, a proto tento index řadí podle doložených látek. Vede Laconiko ZOI s 1 440 mg/kg oleokantalu + oleaceinu, následuje The Governor Limited (730) a Olive Oil Club Picholine (682). Nejvyšší zveřejněný součet má Pamako, 2 000. V registrech ocenění se objevují vyšší součty, až 3 400 mg/kg, ale jejich producenti sami nic nezveřejňují." },
       { question: "Jaký obsah polyfenolů je vysoký?", answer: "Schválené zdravotní tvrzení EU vyžaduje 5 mg hydroxytyrosolu a jeho derivátů na 20 g oleje, zhruba 250 mg/kg celkových polyfenolů. Průměrný olej ze supermarketu má asi 150 mg/kg. Všechny oleje v tomto indexu práh tvrzení překračují; ty na špici mají zhruba desetkrát víc než lahev ze supermarketu." },
       { question: "Proč dvě laboratoře naměří u stejného oleje různá čísla?", answer: "Počítají různé věci v různých jednotkách. NMR sčítá plnou hmotnost dlouhého seznamu fenolických látek; metoda COI vyjadřuje součet v ekvivalentech tyrosolu, takže z principu vychází nízko; Folin-Ciocalteu chemicky odhaduje celkovou fenolickou aktivitu. Dvě značky v tomto indexu zveřejňují tentýž olej dvěma metodami, s rozdílem 20 % a 48 %. Výjimkou jsou jednotlivé látky: na stejných olejích se oleokantal měřený NMR a kalibrovanou HPLC shoduje zhruba na 10 %." },
       { question: "Co jsou oleokantal a oleacein?", answer: "Dva nejvíce zkoumané jednotlivé polyfenoly v olivovém oleji. Oleokantal způsobuje pepřové škrábání vzadu v krku a má doloženou protizánětlivou aktivitu; oleacein je antioxidant zkoumaný kvůli ochraně srdce a cév. Průměrný olej ze supermarketu obsahuje asi 45 mg/kg oleokantalu a 20 mg/kg oleaceinu (Da Ros a kol., 2019: 25 extra panenských směsí koupených v italských supermarketech)." },

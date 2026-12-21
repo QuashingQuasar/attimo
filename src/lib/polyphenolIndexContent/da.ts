@@ -9,7 +9,7 @@ export const da: IndexContent = {
   nav: { ranking: "Rangering", method: "Metode", full: "Fuldt indeks", totals: "Hvorfor totaler afviger", who: "Hvem offentliggør", submit: "Indsend olie" },
   hero: {
     eyebrow: "Olivenolie-polyfenolindekset",
-    edition: "høst 2025/26",
+    edition: "seneste høst pr. olie",
     h1: "Alle olivenoliemærker, der offentliggør deres polyfenoltal, rangeret",
     lead: "De producenter, vi fandt, som offentliggør et polyfenoltal for deres aktuelle olie, rangeret efter de to dokumenterede forbindelser. Hvert tal linker til producentens egen side eller laboratorierapport.",
     ctaRanking: "Se rangeringen",
@@ -22,7 +22,7 @@ export const da: IndexContent = {
     producers: "Producenter på listen", producersValue: "{n}, fra {c} lande",
     rankedBy: "Rangeret efter", rankedByValue: "oleocanthal + oleacein, mg/kg",
     everyFigure: "Hvert tal", everyFigureValue: "kopieret fra producentens egen side eller certifikat",
-    edition: "Udgave", editionValue: "{edition} · {next} følger de nye presninger",
+    edition: "Udgave", editionValue: "{edition}",
   },
   method: {
     eyebrow: "Sådan fungerer rangeringen",
@@ -104,7 +104,7 @@ export const da: IndexContent = {
   faq: {
     heading: "Spørgsmål om indekset",
     items: [
-      { question: "Hvilken olivenolie har det højeste polyfenolindhold?", answer: "Intet entydigt svar er muligt på tværs af laboratoriemetoder, og det er grunden til, at dette indeks i stedet rangerer efter dokumenterede forbindelser. Laconiko ZOI fører med 1.196 mg/kg oleocanthal + oleacein, fulgt af The Governor Limited (875) og ATTIMO Coratina (807). Den største offentliggjorte total er Pamakos 2.000. Højere totaler findes i prisregistre, op til 3.400 mg/kg, men deres producenter offentliggør intet selv." },
+      { question: "Hvilken olivenolie har det højeste polyfenolindhold?", answer: "Intet entydigt svar er muligt på tværs af laboratoriemetoder, og det er grunden til, at dette indeks i stedet rangerer efter dokumenterede forbindelser. Laconiko ZOI fører med 1.440 mg/kg oleocanthal + oleacein, fulgt af The Governor Limited (730) og Olive Oil Club Picholine (682). Den største offentliggjorte total er Pamakos 2.000. Højere totaler findes i prisregistre, op til 3.400 mg/kg, men deres producenter offentliggør intet selv." },
       { question: "Hvad tæller som et højt polyfenolindhold?", answer: "EU's godkendte sundhedsanprisning kræver 5 mg hydroxytyrosol og derivater per 20 g olie, cirka 250 mg/kg totale polyfenoler. Den gennemsnitlige supermarkedsolie ligger på omkring 150 mg/kg. Alt i dette indeks ligger over anprisningens tærskel; de øverste poster indeholder omkring ti gange så meget som en supermarkedsflaske." },
       { question: "Hvorfor giver to laboratorier den samme olie forskellige tal?", answer: "De tæller forskellige ting i forskellige enheder. NMR summerer den fulde vægt af en lang liste af fenoliske forbindelser; COI-metoden udtrykker sin total i tyrosolækvivalenter, som ligger lavt per konstruktion; Folin-Ciocalteu estimerer den samlede fenoliske aktivitet kemisk. To mærker i dette indeks offentliggør den samme olie under to metoder, 20 % og 48 % fra hinanden. Enkeltforbindelser er undtagelsen: målt på de samme olier stemmer oleocanthal med NMR og med kalibreret HPLC overens inden for omkring 10 %." },
       { question: "Hvad er oleocanthal og oleacein?", answer: "De to mest undersøgte enkeltpolyfenoler i olivenolie. Oleocanthal giver det pebrede bid bagest i halsen, og studier har beskrevet antiinflammatorisk aktivitet for forbindelsen; oleacein er en antioxidant, der undersøges i forskning for en mulig beskyttende virkning på hjerte og kredsløb. Den gennemsnitlige supermarkedsolie indeholder cirka 45 mg/kg oleocanthal og 20 mg/kg oleacein (Da Ros et al., 2019: 25 blandinger af ekstra jomfruolie købt i italienske supermarkeder)." },

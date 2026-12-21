@@ -22,9 +22,9 @@ export const productContentFrMap: Record<string, ProductContent> = {
     labelDisclosure:
       "La bouteille présentée arbore notre futur label de marque ATTIMO. Votre huile de la récolte 2024/25 vous parviendra sous le label du producteur d'origine, contenant la même huile de qualité supérieure.", // REVIEW
     labTiles: [
-      { key: "polyphenols", label: "POLYPHÉNOLS BIOACTIFS", value: "847", unit: "mg/kg", avg: "moy. ~150mg/kg", description: "Antioxydants naturels qui confèrent à l'huile d'olive ses bienfaits pour la santé." }, // REVIEW
-      { key: "oleocanthal", label: "OLÉOCANTHAL", value: "471", unit: "mg/kg", avg: "moy. ~45mg/kg", description: "Un puissant composé anti-inflammatoire propre à l'huile d'olive." }, // REVIEW
-      { key: "oleacin", label: "OLÉACINE", value: "336", unit: "mg/kg", avg: "moy. ~20mg/kg", description: "Un puissant antioxydant associé à la protection cardiovasculaire." }, // REVIEW
+      { key: "polyphenols", label: "POLYPHÉNOLS BIOACTIFS", value: "1 094", unit: "mg/kg", avg: "moy. ~150mg/kg", description: "Antioxydants naturels qui confèrent à l'huile d'olive ses bienfaits pour la santé." }, // REVIEW
+      { key: "oleocanthal", label: "OLÉOCANTHAL", value: "120", unit: "mg/kg", avg: "moy. ~45mg/kg", description: "Un puissant composé anti-inflammatoire propre à l'huile d'olive." }, // REVIEW
+      { key: "oleacin", label: "OLÉACINE", value: "187", unit: "mg/kg", avg: "moy. ~20mg/kg", description: "Un puissant antioxydant associé à la protection cardiovasculaire." }, // REVIEW
       { key: "acidity", label: "ACIDITÉ", value: "0.19", unit: "%", avg: "moy. ~0.8%", description: "Une acidité plus faible signifie des olives plus fraîches et une qualité supérieure." }, // REVIEW
     ],
     tabs: {
@@ -90,15 +90,15 @@ export const productContentFrMap: Record<string, ProductContent> = {
       subheading:
         "Les allégations santé sans preuves ne sont que du marketing. Nous faisons tester chaque lot de manière indépendante en laboratoire sur des marqueurs de qualité clés que vous pouvez vérifier par vous-même.", // REVIEW
       values: [
-        { label: "Polyphénols", value: "847", unit: "mg/kg", standard: "moy. ~150 mg/kg", description: "Antioxydants naturels qui confèrent à l'huile d'olive ses bienfaits pour la santé." }, // REVIEW
-        { label: "Oléocanthal", value: "471", unit: "mg/kg", standard: "moy. ~45 mg/kg", description: "Un puissant composé anti-inflammatoire propre à l'huile d'olive." }, // REVIEW
-        { label: "Oléacine", value: "336", unit: "mg/kg", standard: "moy. ~20 mg/kg", description: "Un puissant antioxydant associé à la protection cardiovasculaire." }, // REVIEW
+        { label: "Polyphénols", value: "1 094", unit: "mg/kg", standard: "moy. ~150 mg/kg", description: "Antioxydants naturels qui confèrent à l'huile d'olive ses bienfaits pour la santé." }, // REVIEW
+        { label: "Oléocanthal", value: "120", unit: "mg/kg", standard: "moy. ~45 mg/kg", description: "Un puissant composé anti-inflammatoire propre à l'huile d'olive." }, // REVIEW
+        { label: "Oléacine", value: "187", unit: "mg/kg", standard: "moy. ~20 mg/kg", description: "Un puissant antioxydant associé à la protection cardiovasculaire." }, // REVIEW
         { label: "Acidité", value: "0.19", unit: "%", standard: "moy. ~0.8%", description: "Une acidité plus faible signifie des olives plus fraîches et une qualité supérieure." }, // REVIEW
         { label: "Peroxydes", value: "7.2", unit: "meq/kg", standard: "moy. ~20 meq/kg", description: "Indique la fraîcheur de l'huile. Un faible taux de peroxyde = moins d'oxydation." }, // REVIEW
         { label: "K270", value: "0.15", unit: "", standard: "moy. ~0.22", description: "Mesure l'oxydation au fil du temps. Des valeurs plus faibles indiquent une huile plus fraîche et mieux préservée." }, // REVIEW
       ],
     },
-    polyphenolValue: 847,
+    polyphenolValue: 1094,
     polyphenolLabel: "Coratina",
     buttonColor: "#B3E58C",
     tileBackground: "#10221B",
@@ -224,7 +224,7 @@ export const productContentFrMap: Record<string, ProductContent> = {
     labelDisclosure:
       "La bouteille présentée arbore notre future étiquette de marque ATTIMO. Votre huile de la récolte 2024/25 vous parviendra sous l'étiquette du producteur d'origine, contenant la même huile de qualité supérieure.", // REVIEW
     labTiles: [
-      { key: "polyphenols", label: "POLYPHÉNOLS", value: "675", unit: "mg/kg", avg: "moy. ~150mg/kg", description: "Antioxydants naturels qui confèrent à l'huile d'olive ses bienfaits pour la santé." }, // REVIEW
+      { key: "polyphenols", label: "POLYPHÉNOLS", value: "389", unit: "mg/kg", avg: "moy. ~150mg/kg", description: "Antioxydants naturels qui confèrent à l'huile d'olive ses bienfaits pour la santé." }, // REVIEW
       { key: "oleocanthal", label: "OLÉOCANTHAL", value: "—", unit: "mg/kg", avg: "moy. ~45mg/kg", description: "Un puissant composé anti-inflammatoire propre à l'huile d'olive." }, // REVIEW
       { key: "oleacin", label: "OLÉACINE", value: "—", unit: "mg/kg", avg: "moy. ~20mg/kg", description: "Un puissant antioxydant associé à la protection cardiovasculaire." }, // REVIEW
       { key: "acidity", label: "ACIDITÉ", value: "0.13", unit: "%", avg: "moy. ~0.8%", description: "Une acidité plus faible signifie des olives plus fraîches et une qualité supérieure." }, // REVIEW
@@ -292,7 +292,7 @@ export const productContentFrMap: Record<string, ProductContent> = {
       subheading:
         "Les allégations santé sans preuves ne sont que du marketing. Nous faisons tester chaque lot de façon indépendante en laboratoire sur des marqueurs de qualité clés que vous pouvez vérifier vous-même.", // REVIEW
       values: [
-        { label: "Polyphénols", value: "675", unit: "mg/kg", standard: "moy. ~150 mg/kg", description: "Antioxydants naturels qui confèrent à l'huile d'olive ses bienfaits pour la santé." }, // REVIEW
+        { label: "Polyphénols", value: "389", unit: "mg/kg", standard: "moy. ~150 mg/kg", description: "Antioxydants naturels qui confèrent à l'huile d'olive ses bienfaits pour la santé." }, // REVIEW
         { label: "Oléocanthal", value: "—", unit: "mg/kg", standard: "moy. ~45 mg/kg", description: "Un puissant composé anti-inflammatoire propre à l'huile d'olive." }, // REVIEW
         { label: "Oléacine", value: "—", unit: "mg/kg", standard: "moy. ~20 mg/kg", description: "Un puissant antioxydant associé à la protection cardiovasculaire." }, // REVIEW
         { label: "Acidité", value: "0.13", unit: "%", standard: "moy. ~0.8%", description: "Une acidité plus faible signifie des olives plus fraîches et une qualité supérieure." }, // REVIEW
@@ -300,7 +300,7 @@ export const productContentFrMap: Record<string, ProductContent> = {
         { label: "K270", value: "—", unit: "", standard: "moy. ~0.22", description: "Mesure l'oxydation au fil du temps. Des valeurs plus faibles indiquent une huile plus fraîche et mieux conservée." }, // REVIEW
       ],
     },
-    polyphenolValue: 675,
+    polyphenolValue: 389,
     polyphenolLabel: "Picual",
     buttonColor: "#B3E58C",
     tileBackground: "#B3E58C",

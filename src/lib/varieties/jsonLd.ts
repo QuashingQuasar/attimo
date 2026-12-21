@@ -3,7 +3,7 @@
 import { SITE } from "@/lib/certificates";
 import { SOURCES, hubHrefFor, type Variety } from "./data";
 import type { VarietyContent } from "./types";
-import type { VarietyIndexOil } from "./indexOils";
+import { indexPathFor, type VarietyIndexOil } from "./indexOils";
 
 export function varietyJsonLd(c: VarietyContent, v: Variety, oils: VarietyIndexOil[], canonical: string) {
   const t = c.varieties[v.slug];
@@ -43,7 +43,7 @@ export function varietyJsonLd(c: VarietyContent, v: Variety, oils: VarietyIndexO
           name: `${o.brand} ${o.oil}`,
           brand: { "@type": "Brand", name: o.brand },
           category: "Extra virgin olive oil",
-          url: `${SITE}${o.indexPath}`,
+          url: `${SITE}${indexPathFor(c.lang, o.indexPath)}`,
           additionalProperty: [
             o.total ? { "@type": "PropertyValue", name: "Total polyphenols, on IOC Method 2", value: o.total.value, unitText: "mg/kg", ...(o.total.measured ? {} : { minValue: o.total.low, maxValue: o.total.high }) } : null,
             o.printedTotal !== null ? { "@type": "PropertyValue", name: "Total polyphenols, as printed", value: o.printedTotal, unitText: "mg/kg", measurementTechnique: o.printedMethod } : null,

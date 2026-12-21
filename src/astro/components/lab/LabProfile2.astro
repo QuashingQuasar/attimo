@@ -27,6 +27,7 @@ import type { VarietyContent } from "@/lib/varieties/types";
 import type { VarietyIndexOil } from "@/lib/varieties/indexOils";
 import { inline, numFor } from "@/lib/varieties/inline";
 import { tx, tf } from "@/lib/varieties/i18n";
+import { indexPathFor } from "@/lib/varieties/indexOils";
 
 type Mode = "d" | "e" | "f" | "g";
 interface Props { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale; mode: Mode; live?: boolean }
@@ -313,7 +314,7 @@ const fill = (list: Tile[], cols: number) => {
                       </div>
                       <div class="dk-body">
                         <div>
-                          <h3 class="dk-name" id={`oil-${o.id}`}><a class="dk-namebtn" href={o.indexPath}><b>{o.brand}</b> <span>{o.oil}</span></a></h3>
+                          <h3 class="dk-name" id={`oil-${o.id}`}><a class="dk-namebtn" href={indexPathFor(c.lang, o.indexPath)}><b>{o.brand}</b> <span>{o.oil}</span></a></h3>
                           <p class="dk-from">{[o.harvest, T(o.origin === "not stated" ? o.country : o.origin)].filter(Boolean).join(" · ")}</p>
                         </div>
                         <dl class="dk-figs">

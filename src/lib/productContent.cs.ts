@@ -23,9 +23,9 @@ export const productContentCsMap: Record<string, ProductContent> = {
     labelDisclosure:
       "Na fotce je lahev s novou etiketou ATTIMO. Tvůj olej ze sklizně 2024/25 dorazí s původní etiketou výrobce. Uvnitř je tentýž olej stejně vysoké kvality.",
     labTiles: [
-      { key: "polyphenols", label: "BIOAKTIVNÍ POLYFENOLY", value: "847", unit: "mg/kg", avg: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
-      { key: "oleocanthal", label: "OLEOKANTAL", value: "471", unit: "mg/kg", avg: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
-      { key: "oleacin", label: "OLEACEIN", value: "336", unit: "mg/kg", avg: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
+      { key: "polyphenols", label: "BIOAKTIVNÍ POLYFENOLY", value: "1 094", unit: "mg/kg", avg: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
+      { key: "oleocanthal", label: "OLEOKANTAL", value: "120", unit: "mg/kg", avg: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
+      { key: "oleacin", label: "OLEACEIN", value: "187", unit: "mg/kg", avg: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
       { key: "acidity", label: "KYSELOST", value: "0.19", unit: "%", avg: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
     ],
     tabs: {
@@ -91,15 +91,15 @@ export const productContentCsMap: Record<string, ProductContent> = {
       subheading:
         "Zdravotní tvrzení bez důkazů jsou jen marketing. Každou šarži necháváme otestovat v nezávislé laboratoři. Klíčové ukazatele kvality si můžeš ověřit.",
       values: [
-        { label: "Polyfenoly", value: "847", unit: "mg/kg", standard: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
-        { label: "Oleokantal", value: "471", unit: "mg/kg", standard: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
-        { label: "Oleacein", value: "336", unit: "mg/kg", standard: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
+        { label: "Polyfenoly", value: "1 094", unit: "mg/kg", standard: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
+        { label: "Oleokantal", value: "120", unit: "mg/kg", standard: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
+        { label: "Oleacein", value: "187", unit: "mg/kg", standard: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
         { label: "Kyselost", value: "0.19", unit: "%", standard: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
         { label: "Peroxidové číslo", value: "7.2", unit: "meq/kg", standard: "prům. ~20 meq/kg", description: "Ukazuje, jak čerstvý je olej. Nízké peroxidové číslo = méně oxidace." },
         { label: "K270", value: "0.15", unit: "", standard: "prům. ~0,22", description: "Měří postup oxidace v čase. Nižší hodnota znamená čerstvější, lépe uchovaný olej." },
       ],
     },
-    polyphenolValue: 847,
+    polyphenolValue: 1094,
     polyphenolLabel: "Coratina",
     buttonColor: "#B3E58C",
     tileBackground: "#10221B",
@@ -225,7 +225,7 @@ export const productContentCsMap: Record<string, ProductContent> = {
     labelDisclosure:
       "Na fotce je lahev s novou etiketou ATTIMO. Tvůj olej ze sklizně 2024/25 dorazí s původní etiketou výrobce. Uvnitř je tentýž olej stejně vysoké kvality.",
     labTiles: [
-      { key: "polyphenols", label: "POLYFENOLY", value: "675", unit: "mg/kg", avg: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
+      { key: "polyphenols", label: "POLYFENOLY", value: "389", unit: "mg/kg", avg: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
       { key: "oleocanthal", label: "OLEOKANTAL", value: "—", unit: "mg/kg", avg: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
       { key: "oleacin", label: "OLEACEIN", value: "—", unit: "mg/kg", avg: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
       { key: "acidity", label: "KYSELOST", value: "0.13", unit: "%", avg: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
@@ -293,7 +293,7 @@ export const productContentCsMap: Record<string, ProductContent> = {
       subheading:
         "Zdravotní tvrzení bez důkazů jsou jen marketing. Každou šarži necháváme otestovat v nezávislé laboratoři. Klíčové ukazatele kvality si můžeš ověřit.",
       values: [
-        { label: "Polyfenoly", value: "675", unit: "mg/kg", standard: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
+        { label: "Polyfenoly", value: "389", unit: "mg/kg", standard: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
         { label: "Oleokantal", value: "—", unit: "mg/kg", standard: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
         { label: "Oleacein", value: "—", unit: "mg/kg", standard: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
         { label: "Kyselost", value: "0.13", unit: "%", standard: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
@@ -301,7 +301,7 @@ export const productContentCsMap: Record<string, ProductContent> = {
         { label: "K270", value: "—", unit: "", standard: "prům. ~0,22", description: "Měří postup oxidace v čase. Nižší hodnota znamená čerstvější, lépe uchovaný olej." },
       ],
     },
-    polyphenolValue: 675,
+    polyphenolValue: 389,
     polyphenolLabel: "Picual",
     buttonColor: "#B3E58C",
     tileBackground: "#B3E58C",

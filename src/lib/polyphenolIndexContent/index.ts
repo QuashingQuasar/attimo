@@ -32,17 +32,4 @@ export const INDEX_SLUGS = {
   cs: "/cz/index-polyfenolu-olivoveho-oleje",
 } as const;
 
-const ORIGIN = "https://attimo-oil.com";
-export const INDEX_HREFLANGS = [
-  { hreflang: "en", href: ORIGIN + INDEX_SLUGS.en },
-  { hreflang: "de", href: ORIGIN + INDEX_SLUGS.de },
-  { hreflang: "fr", href: ORIGIN + INDEX_SLUGS.fr },
-  { hreflang: "sv", href: ORIGIN + INDEX_SLUGS.sv },
-  { hreflang: "da", href: ORIGIN + INDEX_SLUGS.da },
-  { hreflang: "nl", href: ORIGIN + INDEX_SLUGS.nl },
-  { hreflang: "pl", href: ORIGIN + INDEX_SLUGS.pl },
-  { hreflang: "cs", href: ORIGIN + INDEX_SLUGS.cs },
-  { hreflang: "x-default", href: ORIGIN + INDEX_SLUGS.en },
-];
-
 export const indexHrefFor = (lang: string) => INDEX_SLUGS[lang as keyof typeof INDEX_SLUGS] ?? INDEX_SLUGS.en;

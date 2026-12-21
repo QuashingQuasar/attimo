@@ -100,3 +100,6 @@ export async function countIndexOils(vs: Variety[]): Promise<Record<string, numb
   for (const v of vs) out[v.slug] = (await getVarietyIndexOils(v)).filter((o) => !o.blend).length;
   return out;
 }
+
+/** The oil's Index page in the page's language (each localised Index has the same oil paths). */
+export const indexPathFor = (lang: keyof typeof INDEX_SLUGS, path: string) => path.replace(INDEX_SLUGS.en, INDEX_SLUGS[lang]);

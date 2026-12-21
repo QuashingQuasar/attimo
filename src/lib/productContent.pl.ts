@@ -22,9 +22,9 @@ export const productContentPlMap: Record<string, ProductContent> = {
     labelDisclosure:
       "Na zdjęciu butelka z nową etykietą ATTIMO. Twoja oliwa ze zbioru 2024/25 dotrze z oryginalną etykietą producenta. W środku jest ta sama oliwa najwyższej jakości.",
     labTiles: [
-      { key: "polyphenols", label: "BIOAKTYWNE POLIFENOLE", value: "847", unit: "mg/kg", avg: "śr. ~150 mg/kg", description: "Naturalne antyoksydanty, którym oliwa zawdzięcza swoje korzyści zdrowotne." },
-      { key: "oleocanthal", label: "OLEOKANTAL", value: "471", unit: "mg/kg", avg: "śr. ~45 mg/kg", description: "Silny związek przeciwzapalny, który występuje tylko w oliwie z oliwek." },
-      { key: "oleacin", label: "OLEACEINA", value: "336", unit: "mg/kg", avg: "śr. ~20 mg/kg", description: "Silny antyoksydant wiązany z ochroną serca i naczyń krwionośnych." },
+      { key: "polyphenols", label: "BIOAKTYWNE POLIFENOLE", value: "1 094", unit: "mg/kg", avg: "śr. ~150 mg/kg", description: "Naturalne antyoksydanty, którym oliwa zawdzięcza swoje korzyści zdrowotne." },
+      { key: "oleocanthal", label: "OLEOKANTAL", value: "120", unit: "mg/kg", avg: "śr. ~45 mg/kg", description: "Silny związek przeciwzapalny, który występuje tylko w oliwie z oliwek." },
+      { key: "oleacin", label: "OLEACEINA", value: "187", unit: "mg/kg", avg: "śr. ~20 mg/kg", description: "Silny antyoksydant wiązany z ochroną serca i naczyń krwionośnych." },
       { key: "acidity", label: "KWASOWOŚĆ", value: "0.19", unit: "%", avg: "śr. ~0,8%", description: "Niższa kwasowość oznacza świeższe oliwki i wyższą jakość." },
     ],
     tabs: {
@@ -90,15 +90,15 @@ export const productContentPlMap: Record<string, ProductContent> = {
       subheading:
         "Obietnice zdrowotne bez dowodów to tylko marketing. Każdą partię oddajemy do niezależnego laboratorium. Kluczowe wskaźniki jakości możesz sprawdzić samodzielnie.",
       values: [
-        { label: "Polifenole", value: "847", unit: "mg/kg", standard: "śr. ~150 mg/kg", description: "Naturalne antyoksydanty, którym oliwa zawdzięcza swoje korzyści zdrowotne." },
-        { label: "Oleokantal", value: "471", unit: "mg/kg", standard: "śr. ~45 mg/kg", description: "Silny związek przeciwzapalny, który występuje tylko w oliwie z oliwek." },
-        { label: "Oleaceina", value: "336", unit: "mg/kg", standard: "śr. ~20 mg/kg", description: "Silny antyoksydant wiązany z ochroną serca i naczyń krwionośnych." },
+        { label: "Polifenole", value: "1 094", unit: "mg/kg", standard: "śr. ~150 mg/kg", description: "Naturalne antyoksydanty, którym oliwa zawdzięcza swoje korzyści zdrowotne." },
+        { label: "Oleokantal", value: "120", unit: "mg/kg", standard: "śr. ~45 mg/kg", description: "Silny związek przeciwzapalny, który występuje tylko w oliwie z oliwek." },
+        { label: "Oleaceina", value: "187", unit: "mg/kg", standard: "śr. ~20 mg/kg", description: "Silny antyoksydant wiązany z ochroną serca i naczyń krwionośnych." },
         { label: "Kwasowość", value: "0.19", unit: "%", standard: "śr. ~0,8%", description: "Niższa kwasowość oznacza świeższe oliwki i wyższą jakość." },
         { label: "Liczba nadtlenkowa", value: "7.2", unit: "meq/kg", standard: "śr. ~20 meq/kg", description: "Pokazuje, jak świeża jest oliwa. Niska liczba nadtlenkowa = mniej utlenienia." },
         { label: "K270", value: "0.15", unit: "", standard: "śr. ~0,22", description: "Mierzy postęp utleniania. Niższa wartość oznacza świeższą, lepiej przechowaną oliwę." },
       ],
     },
-    polyphenolValue: 847,
+    polyphenolValue: 1094,
     polyphenolLabel: "Coratina",
     buttonColor: "#B3E58C",
     tileBackground: "#10221B",
@@ -224,7 +224,7 @@ export const productContentPlMap: Record<string, ProductContent> = {
     labelDisclosure:
       "Na zdjęciu butelka z nową etykietą ATTIMO. Twoja oliwa ze zbioru 2024/25 dotrze z oryginalną etykietą producenta. W środku jest ta sama oliwa najwyższej jakości.",
     labTiles: [
-      { key: "polyphenols", label: "POLIFENOLE", value: "675", unit: "mg/kg", avg: "śr. ~150 mg/kg", description: "Naturalne antyoksydanty, którym oliwa zawdzięcza swoje korzyści zdrowotne." },
+      { key: "polyphenols", label: "POLIFENOLE", value: "389", unit: "mg/kg", avg: "śr. ~150 mg/kg", description: "Naturalne antyoksydanty, którym oliwa zawdzięcza swoje korzyści zdrowotne." },
       { key: "oleocanthal", label: "OLEOKANTAL", value: "—", unit: "mg/kg", avg: "śr. ~45 mg/kg", description: "Silny związek przeciwzapalny, który występuje tylko w oliwie z oliwek." },
       { key: "oleacin", label: "OLEACEINA", value: "—", unit: "mg/kg", avg: "śr. ~20 mg/kg", description: "Silny antyoksydant wiązany z ochroną serca i naczyń krwionośnych." },
       { key: "acidity", label: "KWASOWOŚĆ", value: "0.13", unit: "%", avg: "śr. ~0,8%", description: "Niższa kwasowość oznacza świeższe oliwki i wyższą jakość." },
@@ -292,7 +292,7 @@ export const productContentPlMap: Record<string, ProductContent> = {
       subheading:
         "Obietnice zdrowotne bez dowodów to tylko marketing. Każdą partię oddajemy do niezależnego laboratorium. Kluczowe wskaźniki jakości możesz sprawdzić samodzielnie.",
       values: [
-        { label: "Polifenole", value: "675", unit: "mg/kg", standard: "śr. ~150 mg/kg", description: "Naturalne antyoksydanty, którym oliwa zawdzięcza swoje korzyści zdrowotne." },
+        { label: "Polifenole", value: "389", unit: "mg/kg", standard: "śr. ~150 mg/kg", description: "Naturalne antyoksydanty, którym oliwa zawdzięcza swoje korzyści zdrowotne." },
         { label: "Oleokantal", value: "—", unit: "mg/kg", standard: "śr. ~45 mg/kg", description: "Silny związek przeciwzapalny, który występuje tylko w oliwie z oliwek." },
         { label: "Oleaceina", value: "—", unit: "mg/kg", standard: "śr. ~20 mg/kg", description: "Silny antyoksydant wiązany z ochroną serca i naczyń krwionośnych." },
         { label: "Kwasowość", value: "0.13", unit: "%", standard: "śr. ~0,8%", description: "Niższa kwasowość oznacza świeższe oliwki i wyższą jakość." },
@@ -300,7 +300,7 @@ export const productContentPlMap: Record<string, ProductContent> = {
         { label: "K270", value: "—", unit: "", standard: "śr. ~0,22", description: "Mierzy postęp utleniania. Niższa wartość oznacza świeższą, lepiej przechowaną oliwę." },
       ],
     },
-    polyphenolValue: 675,
+    polyphenolValue: 389,
     polyphenolLabel: "Picual",
     buttonColor: "#B3E58C",
     tileBackground: "#B3E58C",

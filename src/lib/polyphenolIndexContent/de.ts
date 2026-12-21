@@ -9,7 +9,7 @@ export const de: IndexContent = {
   nav: { ranking: "Ranking", method: "Methode", full: "Gesamtindex", totals: "Warum Gesamtwerte abweichen", who: "Wer veröffentlicht", submit: "Öl einreichen" },
   hero: {
     eyebrow: "Der Olivenöl-Polyphenol-Index",
-    edition: "Ernte 2025/26",
+    edition: "neueste Ernte je Öl",
     h1: "Jede Olivenölmarke, die ihre Polyphenolwerte veröffentlicht, im Ranking",
     lead: "Die Produzenten, die wir gefunden haben und die einen Polyphenolwert für ihr aktuelles Öl veröffentlichen, geordnet nach den beiden dokumentierten Verbindungen. Jede Zahl verlinkt auf die eigene Seite oder den Laborbericht des Produzenten.",
     ctaRanking: "Zum Ranking",
@@ -22,7 +22,7 @@ export const de: IndexContent = {
     producers: "Gelistete Produzenten", producersValue: "{n}, aus {c} Ländern",
     rankedBy: "Geordnet nach", rankedByValue: "Oleocanthal + Oleacein, mg/kg",
     everyFigure: "Jede Zahl", everyFigureValue: "übernommen von der eigenen Seite oder dem Zertifikat des Produzenten",
-    edition: "Ausgabe", editionValue: "{edition} · {next} folgt den neuen Pressungen",
+    edition: "Ausgabe", editionValue: "{edition}",
   },
   method: {
     eyebrow: "So funktioniert die Rangfolge",
@@ -104,7 +104,7 @@ export const de: IndexContent = {
   faq: {
     heading: "Fragen zum Index",
     items: [
-      { question: "Welches Olivenöl hat den höchsten Polyphenolgehalt?", answer: "Über Labormethoden hinweg ist keine einzelne Antwort möglich, weshalb dieser Index stattdessen nach dokumentierten Verbindungen ordnet. Laconiko ZOI führt mit 1.196 mg/kg Oleocanthal + Oleacein, gefolgt von The Governor Limited (875) und ATTIMO Coratina (807). Der größte veröffentlichte Gesamtwert ist der von Pamako mit 2.000. Höhere Gesamtwerte existieren in Wettbewerbsregistern, bis zu 3.400 mg/kg, aber ihre Produzenten veröffentlichen selbst nichts." },
+      { question: "Welches Olivenöl hat den höchsten Polyphenolgehalt?", answer: "Über Labormethoden hinweg ist keine einzelne Antwort möglich, weshalb dieser Index stattdessen nach dokumentierten Verbindungen ordnet. Laconiko ZOI führt mit 1.440 mg/kg Oleocanthal + Oleacein, gefolgt von The Governor Limited (730) und Olive Oil Club Picholine (682). Der größte veröffentlichte Gesamtwert ist der von Pamako mit 2.000. Höhere Gesamtwerte existieren in Wettbewerbsregistern, bis zu 3.400 mg/kg, aber ihre Produzenten veröffentlichen selbst nichts." },
       { question: "Was gilt als hoher Polyphenolgehalt?", answer: "Die zugelassene gesundheitsbezogene Angabe der EU setzt 5 mg Hydroxytyrosol und Derivate pro 20 g Öl voraus, grob 250 mg/kg Gesamtpolyphenole. Das durchschnittliche Supermarktöl liegt bei etwa 150 mg/kg. Alles in diesem Index überschreitet die Schwelle der Angabe; die Spitzeneinträge tragen rund das Zehnfache einer Supermarktflasche." },
       { question: "Warum geben zwei Labore für dasselbe Öl unterschiedliche Zahlen an?", answer: "Sie zählen verschiedene Dinge in verschiedenen Einheiten. NMR summiert das volle Gewicht einer langen Liste phenolischer Verbindungen; die COI-Methode drückt ihren Gesamtwert in Tyrosol-Äquivalenten aus, was konstruktionsbedingt niedrig ausfällt; Folin-Ciocalteu schätzt die gesamte phenolische Aktivität chemisch. Zwei Marken in diesem Index veröffentlichen dasselbe Öl unter zwei Methoden, 20 % und 48 % auseinander. Einzelne Verbindungen sind die Ausnahme: An denselben Ölen gemessen, stimmt Oleocanthal per NMR und per kalibrierter HPLC auf etwa 10 % überein." },
       { question: "Was sind Oleocanthal und Oleacein?", answer: "Die beiden am besten erforschten einzelnen Polyphenole im Olivenöl. Oleocanthal erzeugt das pfeffrige Kratzen hinten im Hals und wird in der Forschung mit entzündungshemmender Aktivität in Verbindung gebracht; Oleacein ist ein Antioxidans, das im Hinblick auf den Schutz des Herz-Kreislauf-Systems untersucht wird. Das durchschnittliche Supermarktöl enthält etwa 45 mg/kg Oleocanthal und 20 mg/kg Oleacein (Da Ros et al., 2019: 25 Verschnitte nativen Olivenöls extra aus italienischen Supermärkten)." },

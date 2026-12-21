@@ -4,6 +4,8 @@ import IndexDeck, { CardFront, FACE_CSS, cardId, boardOrder } from "./IndexDeck"
 import { FRESHNESS, FRESH_KEYS, SCORE_WEIGHTS, type FreshKey } from "@/lib/polyphenolScore";
 import { bottleField } from "@/lib/indexBottleFields";
 import { OilPhoto, OilSheet } from "./IndexSheet";
+import { uiEn, type BoardUi } from "@/lib/polyphenolIndexContent/ui.en";
+import { fmtInt, fmtEur, fill, plural } from "@/lib/indexFormat";
 
 // Four mockups of the Polyphenol Index on real data for one harvest, ranked on
 // the Index score (src/lib/polyphenolScore.ts). Every figure is stated on IOC
@@ -28,14 +30,8 @@ const UDC = "'UDC Working Man Sans', sans-serif", SG = "'Space Grotesk', sans-se
 const cr = (a: number) => `color-mix(in srgb,${CREAM} ${Math.round(a * 1000) / 10}%,transparent)`;
 const LIQUID = "#4C8A3F";
 const PANEL = "var(--ix-panel,#152D20)";
-const REGIONS: Record<string, string> = { EU: "Europe", UK: "United Kingdom", US: "United States" };
-const n = (v: number) => Math.round(v).toLocaleString("en-US");
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-/** "2026-12" → "December 2026". */
-const monthName = (ym: string) => { const m = /^(\d{4})-(\d{2})/.exec(ym); return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : ym; };
 // A cut-out's URL carries its pixel height (?h=, see indexCutouts.ts); draw it no taller than 1.5 pixels per CSS pixel so it stays sharp.
 const sharpHeight = (src: string) => { const m = /[?&]h=(\d+)/.exec(src); return m ? Math.round(Number(m[1]) / 1.5) : null; };
-const eur = (v: number) => (Math.abs(v - Math.round(v)) < 0.005 ? `€${Math.round(v)}` : `€${v.toFixed(2)}`);
 
 const CSS = `
 .ix-fill{transform-origin:bottom;animation:ix-fill .9s cubic-bezier(.2,.75,.2,1) both}
@@ -89,15 +85,9 @@ const CSS = `
 `;
 
 type View = "cards" | "lineup" | "spotlight" | "gallery" | "duel";
-const VIEWS: { id: View; name: string }[] = [
-  { id: "cards", name: "Cards" },
-  { id: "lineup", name: "Lineup" },
-  { id: "spotlight", name: "Spotlight" },
-  { id: "gallery", name: "Gallery" },
-  { id: "duel", name: "Head to head" },
-];
+const VIEW_IDS: View[] = ["cards", "lineup", "spotlight", "gallery", "duel"];
 
-export default function IndexMocks({ oils, harvest: initialHarvest, cut, views = ["cards", "lineup", "spotlight", "gallery", "duel"], heading = true, base, initialOil }: {
+export default function IndexMocks({ oils, harvest: initialHarvest, cut, views = ["cards", "lineup", "spotlight", "gallery", "duel"], heading = true, base, initialOil, ui = uiEn, lang = "en" }: {
   oils: BoardOil[]; harvest: string; cut: Record<string, string>;
   /** Which views to offer, in order; the first is the default. */
   views?: View[];
@@ -107,7 +97,14 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
   base?: string;
   /** Oil to open on load (the page for one oil's address). */
   initialOil?: string | null;
+  /** The page language's board strings (ui.<lang>), and the language for numbers. */
+  ui?: BoardUi;
+  lang?: string;
 }) {
+  const U = ui.board;
+  const n = (v: number) => fmtInt(v, lang);
+  const eur = (v: number) => fmtEur(v, lang);
+  const VIEWS = VIEW_IDS.map((id) => ({ id, name: U.views[id] }));
   // Harvests with a ranked oil, newest first.
   const harvests = [...new Set(oils.filter((o) => o.harvest && o.total).map((o) => o.harvest!))].sort().reverse();
   const [harvest, setHarvest] = useState(initialHarvest);
@@ -142,7 +139,6 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
   const T = (q: BoardOil) => `${til(q.total!.est)}${n(q.total!.v)}`;
   const OC = (q: BoardOil) => (q.oleocanthal === null ? null : `${til(q.compounds?.est)}${n(q.oleocanthal)}`);
   const OA = (q: BoardOil) => (q.oleacein === null ? null : `${til(q.compounds?.est)}${n(q.oleacein)}`);
-  const place = (q: BoardOil) => q.sub.replace(" · ", " from ");
   const o = list[sel];
   // The lineup orders and draws either by Index score (the ranking) or by total polyphenols.
   const [order, setOrder] = useState<"score" | "total">("score");
@@ -150,12 +146,12 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
   const lineAt = line.findIndex((x) => x.id === o?.id);
   const lineStep = (d: number) => { const next = line[Math.min(line.length - 1, Math.max(0, lineAt + d))]; setSel(list.indexOf(next)); };
   const linePct = (q: BoardOil) => (order === "score" ? q.score?.display ?? 0 : lvl(q.total!.v));
-  const lineTop = (q: BoardOil) => (order === "score" ? (q.score ? String(q.score.display) : "No score") : T(q));
+  const lineTop = (q: BoardOil) => (order === "score" ? (q.score ? String(q.score.display) : U.noScore) : T(q));
 
   const Bottle = (q: BoardOil, h: number | string) => {
     const src = cut[q.id] ?? cut[q.slug];
     if (src) return <img className="ix-bottle" src={src} alt={`${q.brand} ${q.oil}`} style={{ height: h, maxHeight: sharpHeight(src) ?? undefined, alignSelf: "flex-end", width: "auto", maxWidth: "100%", display: "block", objectFit: "contain", objectPosition: "center bottom", filter: "drop-shadow(0 12px 14px rgba(14,28,21,.3))" }} />;
-    return <span className="ix-bottle" role="img" aria-label={`${q.brand} ${q.oil}, no photo`} style={{ height: h, aspectRatio: "1 / 3.1", maxWidth: "100%", display: "block", borderRadius: "38% 38% 10px 10px / 22% 22% 10px 10px", background: LEAF, border: `1px solid ${cr(0.18)}` }} />;
+    return <span className="ix-bottle" role="img" aria-label={fill(ui.sheet.noPhoto, { name: `${q.brand} ${q.oil}` })} style={{ height: h, aspectRatio: "1 / 3.1", maxWidth: "100%", display: "block", borderRadius: "38% 38% 10px 10px / 22% 22% 10px 10px", background: LEAF, border: `1px solid ${cr(0.18)}` }} />;
   };
 
   // The level: a column of light from the bottom of its box to the oil's total.
@@ -175,15 +171,15 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
     </span>
   );
   const Big = (v: string | null, size: string, color = CREAM) => (
-    <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: v ? size : "1.1rem", lineHeight: 1, letterSpacing: "-.03em", color: v ? color : SAGE, fontVariantNumeric: "tabular-nums" }}>{v ?? "Not published"}</span>
+    <span style={{ fontFamily: UDC, fontWeight: 700, fontSize: v ? size : "1.1rem", lineHeight: 1, letterSpacing: "-.03em", color: v ? color : SAGE, fontVariantNumeric: "tabular-nums" }}>{v ?? U.notPublished}</span>
   );
 
   // One oil's panel (IndexSheet.tsx, shared with the certificate pages), with the board's buttons beside the name.
   const Sheet = (q: BoardOil, i: number, actions: { spotlight?: boolean; close?: () => void } = {}) => (
-    <OilSheet q={q} actions={<>
-      {actions.spotlight && views.includes("spotlight") && <button type="button" className="ix-btn" onClick={() => go("spotlight", i)} style={{ ...btn(false), minHeight: 40, fontSize: ".9rem" }}>Spotlight</button>}
-      {views.includes("duel") && <button type="button" className="ix-btn" onClick={() => compare(i)} style={{ ...btn(false), minHeight: 40, fontSize: ".9rem" }}>Compare</button>}
-      {actions.close && <button type="button" className="ix-btn" onClick={actions.close} aria-label="Close" style={round}>×</button>}
+    <OilSheet q={q} ui={ui} lang={lang} actions={<>
+      {actions.spotlight && views.includes("spotlight") && <button type="button" className="ix-btn" onClick={() => go("spotlight", i)} style={{ ...btn(false), minHeight: 40, fontSize: ".9rem" }}>{U.spotlight}</button>}
+      {views.includes("duel") && <button type="button" className="ix-btn" onClick={() => compare(i)} style={{ ...btn(false), minHeight: 40, fontSize: ".9rem" }}>{U.compare}</button>}
+      {actions.close && <button type="button" className="ix-btn" onClick={actions.close} aria-label={U.close} style={round}>×</button>}
     </>} />
   );
 
@@ -197,7 +193,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
   );
 
   // The chosen oil's bottle on its own, large and whole, with its score (IndexSheet.tsx).
-  const Photo = (q: BoardOil, _i: number, h: string) => <OilPhoto q={q} cut={cut} h={h} />;
+  const Photo = (q: BoardOil, _i: number, h: string) => <OilPhoto q={q} cut={cut} h={h} ui={ui} />;
 
   return (
     <div style={{ color: CREAM }}>
@@ -205,16 +201,16 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
 
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
         {heading ? <div>
-          <h1 style={{ color: CREAM, fontFamily: UDC, fontWeight: 300, fontSize: "clamp(2.1rem,4.4vw,3.8rem)", lineHeight: 1, letterSpacing: "-.035em", maxWidth: "18ch" }}>Olive oils ranked by polyphenols, {harvest} harvest</h1>
+          <h1 style={{ color: CREAM, fontFamily: UDC, fontWeight: 300, fontSize: "clamp(2.1rem,4.4vw,3.8rem)", lineHeight: 1, letterSpacing: "-.035em", maxWidth: "18ch" }}>{fill(U.heading, { h: harvest })}</h1>
           <p className="mt-4" style={{ fontFamily: SG, fontSize: "1.05rem", lineHeight: 1.6, color: SAGE, maxWidth: "62ch" }}>
-            {list.length} oils with a published lab figure, ranked by Index score. A figure marked ~ is estimated on IOC Method 2 from the method its lab used.
+            {fill(U.headingLead, { n: list.length })}
           </p>
         </div> : (
           // Harvests as one segmented control, so they read apart from the view pills on the right.
-          <div className="ix-scroll inline-flex gap-1 overflow-x-auto max-w-full" role="group" aria-label="Harvest" style={{ padding: 4, borderRadius: 999, border: `1px solid ${cr(0.22)}`, background: "var(--ix-chip,rgba(16,34,27,.55))" }}>
+          <div className="ix-scroll inline-flex gap-1 overflow-x-auto max-w-full" role="group" aria-label={U.harvestGroup} style={{ padding: 4, borderRadius: 999, border: `1px solid ${cr(0.22)}`, background: "var(--ix-chip,rgba(16,34,27,.55))" }}>
             {harvests.map((h) => {
               const n = oils.filter((o) => o.harvest === h && o.total).length;
-              const inner = <>Harvest {h}<span style={{ fontSize: ".85rem", fontWeight: 400, opacity: 0.6, marginLeft: 8 }}>{n === 1 ? "1 oil" : `${n} oils`}</span></>;
+              const inner = <>{fill(U.harvestPill, { h })}<span style={{ fontSize: ".85rem", fontWeight: 400, opacity: 0.6, marginLeft: 8 }}>{plural(U.oilCount, n, lang)}</span></>;
               // With an address root each harvest pill is a link to that harvest's own page, so crawlers reach every harvest.
               return base
                 ? <a key={h} href={`${base}/${hs(h)}`} className="ix-btn inline-flex items-center" aria-current={harvest === h ? "page" : undefined} onClick={(e) => { e.preventDefault(); pickHarvest(h); }} style={seg(harvest === h)}>{inner}</a>
@@ -222,13 +218,13 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
             })}
           </div>
         )}
-        <div role="tablist" aria-label="View" className="ix-scroll flex gap-2 overflow-x-auto max-w-full">
+        <div role="tablist" aria-label={U.viewGroup} className="ix-scroll flex gap-2 overflow-x-auto max-w-full">
           {VIEW_LIST.map((v) => <button key={v.id} role="tab" aria-selected={view === v.id} type="button" className="ix-btn" onClick={() => setView(v.id)} style={btn(view === v.id)}>{v.name}</button>)}
         </div>
       </div>
 
       {/* The ranking's heading for the outline; the harvest pills already say it on screen. */}
-      {!heading && <h2 className="sr-only">{harvest} harvest: {list.filter((o) => o.score).length} olive oils ranked by Index score{list.some((o) => !o.score) ? `, ${list.filter((o) => !o.score).length} listed without a score` : ""}</h2>}
+      {!heading && <h2 className="sr-only">{fill(U.srHeading, { h: harvest, n: list.filter((o) => o.score).length })}{list.some((o) => !o.score) ? fill(U.srUnscored, { n: list.filter((o) => !o.score).length }) : ""}</h2>}
       <div key={view} className="ix-in">
         {/* ── Cards ── */}
         {view === "cards" && <div className="mt-10"><IndexDeck oils={oils} cut={cut} /></div>}
@@ -236,20 +232,20 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
         {/* ── Lineup ── */}
         {view === "lineup" && (
           <div className="mt-8">
-            <div className="flex flex-wrap items-center gap-2 mb-6" role="group" aria-label="Order the lineup by">
-              <span style={{ ...label, marginRight: 6 }}>Order by</span>
-              <button type="button" className="ix-btn" aria-pressed={order === "score"} onClick={() => setOrder("score")} style={{ ...btn(order === "score"), minHeight: 40, fontSize: ".92rem" }}>Index score</button>
-              <button type="button" className="ix-btn" aria-pressed={order === "total"} onClick={() => setOrder("total")} style={{ ...btn(order === "total"), minHeight: 40, fontSize: ".92rem" }}>Total polyphenols</button>
+            <div className="flex flex-wrap items-center gap-2 mb-6" role="group" aria-label={U.orderGroup}>
+              <span style={{ ...label, marginRight: 6 }}>{U.orderBy}</span>
+              <button type="button" className="ix-btn" aria-pressed={order === "score"} onClick={() => setOrder("score")} style={{ ...btn(order === "score"), minHeight: 40, fontSize: ".92rem" }}>{U.orderScore}</button>
+              <button type="button" className="ix-btn" aria-pressed={order === "total"} onClick={() => setOrder("total")} style={{ ...btn(order === "total"), minHeight: 40, fontSize: ".92rem" }}>{U.orderTotal}</button>
             </div>
             <div ref={shelfRef} className="ix-scroll overflow-x-auto pb-2">
-              <div role="listbox" aria-label="Oils" style={{ minWidth: line.length * 88 }}
+              <div role="listbox" aria-label={U.oils} style={{ minWidth: line.length * 88 }}
                 onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); lineStep(1); } if (e.key === "ArrowLeft") { e.preventDefault(); lineStep(-1); } }}>
                 {/* Keyed on order and harvest so every bar refills together when either changes. */}
                 <div key={`${order}-${harvest}`} className="flex" style={{ height: "clamp(420px,50vw,540px)", borderBottom: `2px solid ${cr(0.4)}` }}>
                   {line.map((q, j) => {
                     const i = list.indexOf(q), on = i === sel, pct = linePct(q);
                     return (
-                      <button key={q.id} type="button" data-i={i} role="option" aria-selected={on} tabIndex={on ? 0 : -1} className="ix-col relative flex-1 h-full" style={{ minWidth: 88 }} onClick={() => setSel(i)} aria-label={`${q.brand} ${q.oil}, ${q.score ? `score ${q.score.display}` : "no score"}, ${T(q)} mg/kg`}>
+                      <button key={q.id} type="button" data-i={i} role="option" aria-selected={on} tabIndex={on ? 0 : -1} className="ix-col relative flex-1 h-full" style={{ minWidth: 88 }} onClick={() => setSel(i)} aria-label={fill(U.colLabel, { name: `${q.brand} ${q.oil}`, score: q.score ? fill(U.colScore, { s: q.score.display }) : U.colNoScore, v: T(q) })}>
                         <div className="absolute" style={{ left: "14%", right: "14%", top: 0, bottom: 0 }}>{pct > 0 && Level(q, { delay: j * 45, dim: !on, radius: 14, pct })}</div>
                         <span className="absolute left-0 right-0 text-center" style={{ bottom: `max(calc(${pct}% + 8px), calc(clamp(128px,16vw,184px) + 14px))`, zIndex: 1, fontFamily: order === "score" ? SG : UDC, fontWeight: on ? 700 : order === "score" ? 500 : 300, fontSize: order === "score" && !q.score ? ".9rem" : on ? "1.45rem" : "1.1rem", letterSpacing: "-.02em", color: on ? ACC : CREAM, fontVariantNumeric: "tabular-nums", transition: "color .2s ease-out" }}>{lineTop(q)}</span>
                         <span className="absolute left-0 right-0 bottom-0 flex justify-center" style={{ paddingBottom: 6 }}>{Bottle(q, "clamp(128px,16vw,184px)")}</span>
@@ -271,8 +267,8 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
             </div>
             <div key={o.id} className="ix-in mt-8" style={{ borderRadius: 28, background: PANEL, border: `1px solid ${cr(0.1)}`, padding: "clamp(20px,3vw,40px)" }}>
               <div className="flex justify-end gap-2 mb-2">
-                <button type="button" className="ix-btn" onClick={() => lineStep(-1)} disabled={lineAt <= 0} aria-label="Previous oil" style={{ ...round, opacity: lineAt <= 0 ? 0.35 : 1 }}>‹</button>
-                <button type="button" className="ix-btn" onClick={() => lineStep(1)} disabled={lineAt >= line.length - 1} aria-label="Next oil" style={{ ...round, opacity: lineAt >= line.length - 1 ? 0.35 : 1 }}>›</button>
+                <button type="button" className="ix-btn" onClick={() => lineStep(-1)} disabled={lineAt <= 0} aria-label={U.prev} style={{ ...round, opacity: lineAt <= 0 ? 0.35 : 1 }}>‹</button>
+                <button type="button" className="ix-btn" onClick={() => lineStep(1)} disabled={lineAt >= line.length - 1} aria-label={U.next} style={{ ...round, opacity: lineAt >= line.length - 1 ? 0.35 : 1 }}>›</button>
               </div>
               <div className="ix-feat">
                 {Photo(o, sel, "clamp(300px,40vw,560px)")}
@@ -291,8 +287,8 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
               <div key={`b-${o.id}`} className="ix-in">{Box(o, sel, "clamp(380px,46vw,600px)")}</div>
               <div key={`s-${o.id}`} className="ix-in min-w-0">
                 <div className="flex justify-end gap-2 mb-2">
-                  <button type="button" className="ix-btn" onClick={() => step(-1)} disabled={sel === 0} aria-label="Previous oil" style={{ ...round, opacity: sel === 0 ? 0.35 : 1 }}>‹</button>
-                  <button type="button" className="ix-btn" onClick={() => step(1)} disabled={sel === list.length - 1} aria-label="Next oil" style={{ ...round, opacity: sel === list.length - 1 ? 0.35 : 1 }}>›</button>
+                  <button type="button" className="ix-btn" onClick={() => step(-1)} disabled={sel === 0} aria-label={U.prev} style={{ ...round, opacity: sel === 0 ? 0.35 : 1 }}>‹</button>
+                  <button type="button" className="ix-btn" onClick={() => step(1)} disabled={sel === list.length - 1} aria-label={U.next} style={{ ...round, opacity: sel === list.length - 1 ? 0.35 : 1 }}>›</button>
                 </div>
                 {Sheet(o, sel)}
               </div>
@@ -322,7 +318,7 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
                 <li key={q.id} id={cardId(q)}>
                   <article className={`ix-card${q.reportStatus === "viewable" ? "" : " soon"}${on ? " on" : ""}`} aria-labelledby={`${cardId(q)}-n`}
                     style={{ ["--rc" as string]: LIME, ["--field" as string]: bottleField(q.id, q.slug), opacity: open !== null && !on ? 0.55 : 1 }}>
-                    <CardFront q={q} harvest={harvest} cut={cut} nameButton={{ onClick: () => setOpen(on ? null : i), expanded: on, controls: sheetId }} />
+                    <CardFront q={q} harvest={harvest} cut={cut} ui={ui} lang={lang} nameButton={{ onClick: () => setOpen(on ? null : i), expanded: on, controls: sheetId }} />
                   </article>
                 </li>
               ), (
@@ -342,29 +338,29 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
         {view === "duel" && (() => {
           const a = list[left], b = list[right];
           const rows: { k: string; av: number | null; bv: number | null; show: (q: BoardOil) => string; low?: boolean }[] = [
-            { k: "Index score", av: a.score?.display ?? null, bv: b.score?.display ?? null, show: (q) => (q.score ? String(q.score.display) : "No score") },
-            { k: "Total polyphenols, mg/kg", av: a.total!.v, bv: b.total!.v, show: T },
-            { k: "Oleocanthal, mg/kg", av: a.oleocanthal, bv: b.oleocanthal, show: (q) => OC(q) ?? "–" },
-            { k: "Oleacein, mg/kg", av: a.oleacein, bv: b.oleacein, show: (q) => OA(q) ?? "–" },
-            { k: "Price for 500 ml", av: a.priceEur500, bv: b.priceEur500, show: (q) => (q.priceEur500 === null ? "–" : eur(q.priceEur500)), low: true },
-            { k: "Price per 100 mg of oleocanthal + oleacein", av: a.value, bv: b.value, show: (q) => (q.value === null ? "–" : `${q.compounds?.est ? "~" : ""}${eur(q.value)}`), low: true },
+            { k: U.duel.score, av: a.score?.display ?? null, bv: b.score?.display ?? null, show: (q) => (q.score ? String(q.score.display) : U.noScore) },
+            { k: U.duel.total, av: a.total!.v, bv: b.total!.v, show: T },
+            { k: U.duel.oleocanthal, av: a.oleocanthal, bv: b.oleocanthal, show: (q) => OC(q) ?? "–" },
+            { k: U.duel.oleacein, av: a.oleacein, bv: b.oleacein, show: (q) => OA(q) ?? "–" },
+            { k: U.duel.price, av: a.priceEur500, bv: b.priceEur500, show: (q) => (q.priceEur500 === null ? "–" : eur(q.priceEur500)), low: true },
+            { k: U.duel.value, av: a.value, bv: b.value, show: (q) => (q.value === null ? "–" : `${q.compounds?.est ? "~" : ""}${eur(q.value)}`), low: true },
           ];
           const tank = (q: BoardOil, i: number, set: (v: number) => void, side: string) => (
             <div className="min-w-0">
               <div key={q.id} className="ix-in">{Box(q, i, "clamp(300px,40vw,460px)")}</div>
               <label className="block mt-4">
-                <span className="sr-only">Oil on the {side}</span>
+                <span className="sr-only">{fill(U.duel.side, { side })}</span>
                 <select className="ix-sel w-full" value={i} onChange={(e) => set(Number(e.target.value))} style={{ fontFamily: SG, fontSize: ".95rem", fontWeight: 500, minHeight: 44, color: GRD, background: CREAM, border: "none", borderRadius: 999, padding: "0 .9rem", cursor: "pointer", textOverflow: "ellipsis" }}>
                   {list.map((x, j) => <option key={x.id} value={j}>{x.rank ? `${x.rank}. ` : ""}{x.brand} {x.oil}</option>)}
                 </select>
               </label>
-              <p className="mt-3" style={{ fontFamily: SG, fontSize: ".92rem", lineHeight: 1.5, color: SAGE }}>{q.method}<br />{q.lab ?? "Lab not named"}</p>
-              {views.includes("spotlight") && <button type="button" className="ix-btn mt-3" onClick={() => go("spotlight", i)} style={{ ...btn(false), whiteSpace: "normal", maxWidth: "100%" }}>Show in spotlight</button>}
+              <p className="mt-3" style={{ fontFamily: SG, fontSize: ".92rem", lineHeight: 1.5, color: SAGE }}>{q.method}<br />{q.lab ?? U.duel.labNotNamed}</p>
+              {views.includes("spotlight") && <button type="button" className="ix-btn mt-3" onClick={() => go("spotlight", i)} style={{ ...btn(false), whiteSpace: "normal", maxWidth: "100%" }}>{U.duel.showSpotlight}</button>}
             </div>
           );
           return (
             <div className="ix-duel mt-10">
-              <div className="ix-da">{tank(a, left, setLeft, "left")}</div>
+              <div className="ix-da">{tank(a, left, setLeft, U.duel.left)}</div>
               <div className="ix-dm lg:pt-2">
                 <p className="grid grid-cols-2 gap-6 mb-6">
                   <span className="text-right">{Name(a, "clamp(1.1rem,1.8vw,1.5rem)")}</span>
@@ -384,9 +380,9 @@ export default function IndexMocks({ oils, harvest: initialHarvest, cut, views =
                     </div>
                   );
                 })}
-                <p className="pt-4" style={{ fontFamily: SG, fontSize: ".88rem", lineHeight: 1.55, color: SAGE, borderTop: `1px solid ${cr(0.14)}` }}>Both boxes use the same scale, so the levels compare directly. On each row the higher figure is lit, or the lower price.</p>
+                <p className="pt-4" style={{ fontFamily: SG, fontSize: ".88rem", lineHeight: 1.55, color: SAGE, borderTop: `1px solid ${cr(0.14)}` }}>{U.duel.note}</p>
               </div>
-              <div className="ix-db">{tank(b, right, setRight, "right")}</div>
+              <div className="ix-db">{tank(b, right, setRight, U.duel.right)}</div>
             </div>
           );
         })()}
