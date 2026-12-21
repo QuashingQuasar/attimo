@@ -65,7 +65,7 @@ const strips = mode === "e" ? scalesAll(c) : {};
 const summary = summaryFor(v, c);
 
 // "Compare with" data for layout E: every variety's value per tile.
-const cmpData = mode === "e" ? Object.fromEntries(VARIETIES.map((x) => [x.slug, { name: x.slug === "nocellara" ? "Nocellara" : x.name, v: Object.fromEntries(tilesFor(x, c).map((y) => [y.key, y.value])) }])) : null;
+const cmpData = mode === "e" ? Object.fromEntries(VARIETIES.map((x) => [x.slug, { name: x.slug === "nocellara" ? "Nocellara" : x.name, v: Object.fromEntries(tilesFor(x, c).map((y) => [y.key, y.value && y.unit ? `${y.value} ${y.unit}` : y.value])) }])) : null;
 
 // Journey stations (layout G).
 const STATIONS_ALL = [
@@ -368,11 +368,11 @@ const fill = (list: Tile[], cols: number) => {
   .p2-names dd { margin: 4px 0 0 38px; font-size: 1.02rem; line-height: 1.45; }
 
   /* Grids and group labels */
-  .p2-row-k { margin: 56px 0 14px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1; text-transform: uppercase; }
+  .p2-row-k { margin: 96px 0 18px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1; text-transform: uppercase; }
   .p2-sheet .p2-row-k:first-child { margin-top: 0; }
-  .p2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid rgb(var(--l-ink-rgb) / .22); }
+  .p2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(40px, 5.5vw, 88px); border-top: 1px solid rgb(var(--l-ink-rgb) / .22); }
   .p2-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .p2-sheet { padding: 24px 40px 40px; }
+  .p2-sheet { padding: 24px 40px 56px; }
 
   /* E: compared */
   .p2-cmp { padding: 24px 40px 40px; }
@@ -382,7 +382,7 @@ const fill = (list: Tile[], cols: number) => {
   .p2-cmp-bar select { padding: 8px 12px; border-radius: 999px; background: var(--l-bg); color: var(--l-ink); border: 1px solid rgb(var(--l-ink-rgb) / .25); font: inherit; }
   .p2-cmp-group { margin-top: 48px; }
   .p2-cmp-group h2 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1; text-transform: uppercase; margin-bottom: 18px; }
-  .p2-cmp-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid rgb(var(--l-ink-rgb) / .22); }
+  .p2-cmp-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(48px, 6vw, 96px); border-top: 1px solid rgb(var(--l-ink-rgb) / .22); }
   .p2-cmp-row { display: flex; flex-direction: column; }
   .p2-cmp-row > :global(.tl) { flex: 1; }
   .p2-cmp-row:has(:global(.tl--wide)) { grid-column: span 2; }

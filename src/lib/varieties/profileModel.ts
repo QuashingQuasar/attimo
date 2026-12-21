@@ -25,6 +25,7 @@ export interface Tile {
   question: string;      // the reader's question this tile answers (for question-led layouts)
   icon: string;
   value: string | null;  // null: not published
+  unit?: string;         // set smaller after the value
   vis: Vis;
   sub?: string;
   src: string[];         // SOURCES keys
@@ -60,7 +61,7 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
   const all: Tile[] = [
     {
       key: "poly", group: "oil", label: "Polyphenols", question: "How many polyphenols does the oil carry?", icon: "flask",
-      value: range ? `${num(range.low)}–${num(range.high)} mg/kg` : null,
+      value: range ? `${num(range.low)}–${num(range.high)}` : null, unit: "mg/kg",
       vis: { kind: "band", from: range ? polyPct(range.low) : 0, to: range ? polyPct(range.high) : 0, ticks: ["0", "500", "1,000"] },
       sub: sl.extra?.v,
       src: uniq([...(range?.note ? [] : v.polyphenols ? [v.polyphenols.source] : []), ...(sl.extra?.src ?? [])]),
@@ -93,14 +94,15 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
     },
     {
       key: "fruit", group: "fruit", label: "Olive weight", question: "How big are the olives?", icon: "basket-2",
-      value: grams ? `${grams} per olive` : null,
+      value: grams, unit: "per olive",
       vis: { kind: "band", from: fc ? ((fc - 1) / 3) * 100 : 0, to: fc ? (fc / 3) * 100 : 0, ticks: ["0", "2", "4", "6 g"] },
       src: [],
       scale: fc ? { at: ((fc - 0.5) / 3) * 100, span: [((fc - 1) / 3) * 100, (fc / 3) * 100] } : undefined,
     },
     {
       key: "yield", group: "fruit", label: "Oil yield", question: "How much oil does the fruit give?", icon: "caraf-2",
-      value: sl.yield ? (sl.yield.pct ? `${sl.yield.pct[0] === sl.yield.pct[1] ? `About ${sl.yield.pct[0]}` : `${sl.yield.pct[0]}–${sl.yield.pct[1]}`}% of the olive's weight` : sl.yield.v.split(/[;,]/)[0]) : null,
+      value: sl.yield ? (sl.yield.pct ? `${sl.yield.pct[0] === sl.yield.pct[1] ? `About ${sl.yield.pct[0]}` : `${sl.yield.pct[0]}–${sl.yield.pct[1]}`}%` : sl.yield.v.split(/[;,]/)[0]) : null,
+      unit: sl.yield?.pct ? "of the olive's weight" : undefined,
       vis: { kind: "fill", from: sl.yield?.pct ? (sl.yield.pct[0] / 30) * 100 : 0, to: sl.yield?.pct ? (sl.yield.pct[1] / 30) * 100 : 0, ticks: ["0", "10", "20", "30%"] },
       sub: sl.yield && !yieldPlain && sl.yield.v.split(/[;,]/)[0] !== sl.yield.v ? `${sl.yield.v.charAt(0).toUpperCase()}${sl.yield.v.slice(1)}`.replace(/the fruit's weight/, "the olive's weight") : undefined,
       src: sl.yield?.src ?? [],
