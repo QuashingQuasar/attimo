@@ -1,0 +1,406 @@
+---
+// LAB atlas hub (round 3). Two shortlisted map directions, each with either
+// shortlisted card:
+//   map "b"  the map with a specimen panel on the right (Ptable / eBird)
+//   map "c"  the map with lenses (country, polyphenols, intensity, harvest)
+//            and a dock of all 15 varieties under it
+// In both, the map stage fills the first screen from header to bottom edge.
+import { Header } from "@/components/Header";
+import Footer from "@astro/components/Footer.astro";
+import LabCardA from "@astro/components/lab/LabCardA.astro";
+import LabCardB from "@astro/components/lab/LabCardB.astro";
+import LabSwitch from "@astro/components/lab/LabSwitch.astro";
+import type { Locale } from "@/lib/i18n/config";
+import { MAP_W, MAP_H, MAP_COUNTRIES, mapXY } from "@/lib/varieties/mapPaths";
+import { VARIETIES, type CountryKey } from "@/lib/varieties/data";
+import { PHOTOS, PINS, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/varieties/specimen";
+import { labRange, RIPEN_MONTHS, SEASON, MONTH_SHORT, monthSpan, POLY_MAX } from "@/lib/varieties/lab";
+import type { VarietyContent } from "@/lib/varieties/types";
+import { numFor } from "@/lib/varieties/inline";
+
+interface Props { content: VarietyContent; locale: Locale; map: "b" | "c"; card: "a" | "b" }
+const { content: c, locale, map, card } = Astro.props;
+const A = c.atlas;
+const num = numFor(c.lang);
+const list = ATLAS_ORDER.map((s) => VARIETIES.find((v) => v.slug === s)!);
+const profileHref = (slug: string) => `/lab/atlas/profile-a/${slug}`;
+
+const ISO: Record<CountryKey, string> = { italy: "ITA", greece: "GRC", spain: "ESP", france: "FRA", tunisia: "TUN", portugal: "PRT" };
+const GROW = new Map(Object.entries(ISO).map(([k, iso]) => [iso, k as CountryKey]));
+const COUNTRY_LABEL: Record<CountryKey, { x: number; y: number; r?: number }> = {
+  france: { x: 280, y: 40 }, spain: { x: 236, y: 226 }, portugal: { x: 64, y: 318 },
+  italy: { x: 626, y: 186, r: 42 }, greece: { x: 838, y: 238 }, tunisia: { x: 548, y: 428 },
+};
+// The paths carry about 1.5° of real land beyond the old window, so the lab
+// map shows more of it above and below and fades the cut edges out.
+const VB_Y = -48, VB_H = MAP_H + 96;
+const countries = (Object.keys(ISO) as CountryKey[]).filter((k) => list.some((v) => v.country === k));
+
+const pins = list.map((v) => {
+  const [x, y] = mapXY(v.lon, v.lat);
+  const p = PINS[v.slug];
+  const r = labRange(v.slug);
+  const mid = r ? (r.low + r.high) / 2 : null;
+  const m = RIPEN_MONTHS[v.slug];
+  return {
+    v, x, y, px: p.x, py: p.y, side: p.side,
+    range: r ? `${num(r.low)}–${num(r.high)}` : "not published",
+    // Token scale on the polyphenol lens: 0.7 (no figure / low) to 1.5 (high).
+    polyScale: mid ? (0.7 + (mid / (POLY_MAX * 0.6)) * 0.8).toFixed(2) : "0.6",
+    months: m ? SEASON.filter((s) => s >= m[0] && s <= m[1]).join(",") : "",
+    monthText: monthSpan(v.slug) ?? "not published",
+  };
+});
+const tokStyle = (slug: (typeof list)[number]["slug"]) => {
+  const t = PHOTOS[slug].token;
+  return t ? `object-position:${t.at}; transform:scale(${t.zoom}); transform-origin:${t.at};` : `object-position:${PHOTOS[slug].focal};`;
+};
+const LENSES = [
+  { k: "country", label: "Country", note: "Each colour is a country" },
+  { k: "poly", label: "Polyphenols", note: "Token size follows the middle of each published range, in mg/kg" },
+  { k: "intensity", label: "Intensity", note: "Light, medium or intense on the IOC tasting grades" },
+  { k: "harvest", label: "Harvest", note: "Pick a month to see which varieties are harvested then" },
+];
+---
+
+<div class="lab relative">
+  <Header client:load locale={locale} />
+
+  <main>
+    <section class={`lm hero-full lm--${map} lm-card-${card}`} data-view="map" data-lens="country">
+      <div class="lm-stage">
+        <div class="lm-mapcol">
+          <div class="lm-hud">
+            <div class="lm-title">
+              <p class="lm-eyebrow">{A.stage.eyebrow}</p>
+              <h1>{A.stage.h1}</h1>
+              <div class="lm-legend">
+                {countries.map((k) => <span style={`--cc:${COUNTRY_COLOUR[k]};`}><i></i>{c.countries[k]}</span>)}
+              </div>
+            </div>
+            <div class="lm-views" role="tablist">
+              <button type="button" class="lm-view" data-view="map" aria-selected="true">{A.views.map}</button>
+              <button type="button" class="lm-view" data-view="collection" aria-selected="false">{A.views.collection}</button>
+            </div>
+          </div>
+
+          {map === "c" && (
+            <div class="lm-lenses">
+              <div class="lm-lens-btns" role="group" aria-label="Map lens">
+                {LENSES.map((l, i) => <button type="button" class="lm-lens" data-lens={l.k} aria-pressed={i === 0 ? "true" : "false"}>{l.label}</button>)}
+              </div>
+              <div class="lm-months" role="group" aria-label="Harvest month">
+                {SEASON.map((m) => <button type="button" class="lm-month" data-month={m} aria-pressed="false">{MONTH_SHORT[m]}</button>)}
+              </div>
+              {LENSES.map((l) => <p class="lm-lens-note" data-for={l.k}>{l.note}</p>)}
+            </div>
+          )}
+
+          <div class="lm-mapbox">
+            <div class="lm-map">
+              <svg viewBox={`0 ${VB_Y} ${MAP_W} ${VB_H}`} class="lm-svg" aria-hidden="true">
+                <g>
+                  {MAP_COUNTRIES.map((m) => {
+                    const k = GROW.get(m.iso);
+                    return <path d={m.d} class={k ? "lm-land lm-land-grow" : "lm-land"} style={k ? `--cc:${COUNTRY_COLOUR[k]};` : undefined} />;
+                  })}
+                </g>
+                <g class="lm-cnames">
+                  {countries.map((k) => {
+                    const l = COUNTRY_LABEL[k];
+                    return <text x={l.x} y={l.y} transform={l.r ? `rotate(${l.r} ${l.x} ${l.y})` : undefined} text-anchor="middle">{c.countries[k]}</text>;
+                  })}
+                </g>
+                <g class="lm-leaders">
+                  {pins.map((p) => <line x1={p.x} y1={p.y} x2={p.px} y2={p.py} style={`--cc:${COUNTRY_COLOUR[p.v.country]};`} />)}
+                </g>
+                <g>
+                  {pins.map((p) => <circle cx={p.x} cy={p.y} r={3.2} class="lm-dot" style={`fill:${COUNTRY_COLOUR[p.v.country]};`} />)}
+                </g>
+              </svg>
+
+              {pins.map((p) => (
+                <div class="lm-pin" style={`left:${(p.px / MAP_W) * 100}%; top:${((p.py - VB_Y) / VB_H) * 100}%; --cc:${COUNTRY_COLOUR[p.v.country]}; --ps:${p.polyScale}; --is:${0.7 + p.v.intensity * 0.22};`} data-slug={p.v.slug} data-months={p.months}>
+                  <a class="lm-tok" href={profileHref(p.v.slug)} aria-label={p.v.name}>
+                    <img src={PHOTOS[p.v.slug].src} alt="" loading="eager" style={tokStyle(p.v.slug)} />
+                  </a>
+                  <span class={`lm-name side-${p.side}`} aria-hidden="true">
+                    <b>{p.v.slug === "nocellara" ? "Nocellara" : p.v.name}</b>
+                    {map === "c" && (
+                      <>
+                        <em data-for="poly">{p.range}</em>
+                        <em data-for="intensity"><span class="lm-olives">{[1, 2, 3].map((i) => <span class={i <= p.v.intensity ? "on" : ""}></span>)}</span></em>
+                        <em data-for="harvest">{p.monthText}</em>
+                      </>
+                    )}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {map === "c" && (
+            <div class="lm-float" aria-live="polite">
+              {list.map((v) => <div class="lm-float-card" data-slug={v.slug} hidden>{card === "a" ? <LabCardA v={v} c={c} href={profileHref(v.slug)} /> : <LabCardB v={v} c={c} href={profileHref(v.slug)} />}</div>)}
+            </div>
+          )}
+
+        </div>
+
+        {map === "b" && (
+          <aside class="lm-panel" aria-live="polite">
+            <div class="lm-pager">
+              <button type="button" class="lm-pg" data-step="-1" aria-label="Previous variety">←</button>
+              <span class="lm-pg-label"><b data-pg-no>01</b> of 15</span>
+              <button type="button" class="lm-pg" data-step="1" aria-label="Next variety">→</button>
+            </div>
+            <div class="lm-panel-cards">
+              {list.map((v, i) => (
+                <div class="lm-panel-card" data-slug={v.slug} hidden={i !== 0}>
+                  {card === "a" ? <LabCardA v={v} c={c} href={profileHref(v.slug)} eager={i === 0} /> : <LabCardB v={v} c={c} href={profileHref(v.slug)} stack eager={i === 0} />}
+                </div>
+              ))}
+            </div>
+            <a class="lm-open" data-open href={profileHref(list[0].slug)}>Open the full profile <span aria-hidden="true">→</span></a>
+          </aside>
+        )}
+
+        {map === "c" && (
+          <nav class="lm-dock" aria-label="All varieties">
+            {pins.map((p) => (
+              <a class="lm-dock-item" href={profileHref(p.v.slug)} data-slug={p.v.slug} data-months={p.months} style={`--cc:${COUNTRY_COLOUR[p.v.country]};`}>
+                <span class="lm-dock-tok"><img src={PHOTOS[p.v.slug].src} alt="" loading="lazy" style={tokStyle(p.v.slug)} /></span>
+                <span class="lm-dock-text">
+                  <small>No. {specimenNo(p.v.slug)}</small>
+                  <b>{p.v.slug === "nocellara" ? "Nocellara" : p.v.name}</b>
+                  <em data-for="country">{c.countries[p.v.country]}</em>
+                  <em data-for="poly">{p.range}{p.range !== "not published" && " mg/kg"}</em>
+                  <em data-for="intensity">{c.intensity[p.v.intensity]}</em>
+                  <em data-for="harvest">{p.monthText}</em>
+                </span>
+              </a>
+            ))}
+          </nav>
+        )}
+      </div>
+
+      <!-- COLLECTION -->
+      <div class="lm-collection" hidden>
+        <div class={`lm-grid lm-grid-${card}`}>
+          {list.map((v) => (card === "a" ? <LabCardA v={v} c={c} href={profileHref(v.slug)} /> : <LabCardB v={v} c={c} href={profileHref(v.slug)} />))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+  <LabSwitch current={{ map, card }} />
+</div>
+
+<style>
+  section.hero-full { height: auto; }
+  .lab { background: #0E1C15; color: #FFFAEA; font-family: 'Space Grotesk', sans-serif; }
+
+  /* The first screen: header to bottom edge, nothing else. */
+  .lm-stage { height: calc(100svh - var(--announce-bar-h, 0px)); padding-top: 92px; display: flex; gap: 0; }
+  .lm[data-view="collection"] .lm-stage { display: none; }
+  .lm-mapcol { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .lm--c .lm-stage { flex-direction: column; }
+
+  .lm-hud { position: absolute; z-index: 6; top: 10px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; pointer-events: none; }
+  .lm-hud > * { pointer-events: auto; }
+  .lm-eyebrow { font-size: .85rem; color: #CDDB2D; margin-bottom: 8px; }
+  .lm-title h1 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(1.9rem, 2.7vw, 3rem); line-height: .92; text-transform: uppercase; max-width: 9.5em; text-shadow: 0 0 18px #0E1C15, 0 0 6px #0E1C15; }
+  .lm-views { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(14,28,21,.8); border: 1px solid rgba(255,250,234,.14); backdrop-filter: blur(6px); }
+  .lm-view { font-weight: 600; font-size: .9rem; padding: 8px 18px; border-radius: 999px; color: rgba(255,250,234,.75); }
+  .lm-view[aria-selected="true"] { background: #CDDB2D; color: #10221B; }
+
+  .lm-mapbox { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+  .lm-map { position: relative; width: min(100cqw, calc(100cqh * 1000 / 542)); aspect-ratio: 1000 / 542; container-type: inline-size; }
+  .lm-svg { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, #000 94%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent) intersect, linear-gradient(90deg, #000 94%, transparent); }
+  .lm-land { fill: #17291F; stroke: rgba(255,250,234,.10); stroke-width: .5; }
+  .lm-land-grow { fill: color-mix(in srgb, var(--cc) 7%, #1B3024); stroke: color-mix(in srgb, var(--cc) 45%, transparent); stroke-width: .7; }
+  .lm-cnames text { fill: rgba(255,250,234,.3); font: 500 12px 'Space Grotesk', sans-serif; }
+  .lm-leaders line { stroke: color-mix(in srgb, var(--cc) 70%, transparent); stroke-width: .8; }
+  .lm-dot { stroke: #0E1C15; stroke-width: 1.2; }
+
+  .lm-pin { --tk: clamp(36px, 5.4cqw, 72px); --sc: 1; position: absolute; width: 0; height: 0; z-index: 2; transition: opacity .3s; }
+  .lm-pin.is-sel, .lm-pin:hover { z-index: 20; }
+  .lm-tok { position: absolute; left: 0; top: 0; width: var(--tk); aspect-ratio: 1; transform: translate(-50%, -50%) scale(var(--sc)); border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--cc), 0 0 0 5px #0E1C15, 0 8px 18px rgba(0,0,0,.5); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+  .lm-tok img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lm-pin:hover .lm-tok, .lm-pin.is-sel .lm-tok { box-shadow: 0 0 0 3px #CDDB2D, 0 0 0 6px #0E1C15, 0 10px 24px rgba(0,0,0,.6); }
+  .lm-pin:hover { --sc: 1.18; }
+  .lm-name { position: absolute; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; pointer-events: none; text-shadow: 0 1px 0 #0E1C15, 0 0 6px #0E1C15, 0 0 10px #0E1C15; }
+  .lm-name b { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(.72rem, 1.05cqw, 1rem); letter-spacing: .05em; text-transform: uppercase; }
+  .lm-name em { display: none; font-family: 'Space Grotesk', sans-serif; font-style: normal; font-size: clamp(.7rem, .95cqw, .9rem); font-weight: 600; color: #CDDB2D; }
+  .lm-name.side-r { left: calc(var(--tk) * var(--sc) / 2 + 9px); top: 0; transform: translateY(-50%); }
+  .lm-name.side-l { right: calc(var(--tk) * var(--sc) / 2 + 9px); top: 0; transform: translateY(-50%); align-items: flex-end; }
+  .lm-name.side-t { left: 0; bottom: calc(var(--tk) * var(--sc) / 2 + 7px); transform: translateX(-50%); align-items: center; }
+  .lm-name.side-b { left: 0; top: calc(var(--tk) * var(--sc) / 2 + 7px); transform: translateX(-50%); align-items: center; }
+
+  /* Lenses (map C) */
+  .lm-lenses { position: absolute; z-index: 6; left: 28px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .lm-lens-btns, .lm-months { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(14,28,21,.85); border: 1px solid rgba(255,250,234,.14); backdrop-filter: blur(6px); }
+  .lm-lens, .lm-month { font-weight: 600; font-size: .88rem; padding: 7px 15px; border-radius: 999px; color: rgba(255,250,234,.75); transition: background .2s, color .2s; }
+  .lm-month { padding: 6px 12px; font-size: .82rem; }
+  .lm-lens[aria-pressed="true"], .lm-month[aria-pressed="true"] { background: #CDDB2D; color: #10221B; }
+  .lm-months { display: none; }
+  .lm[data-lens="harvest"] .lm-months { display: inline-flex; }
+  .lm-lens-note { display: none; font-size: .82rem; color: rgba(255,250,234,.6); text-shadow: 0 0 8px #0E1C15; }
+  .lm[data-lens="country"] .lm-lens-note[data-for="country"], .lm[data-lens="poly"] .lm-lens-note[data-for="poly"], .lm[data-lens="intensity"] .lm-lens-note[data-for="intensity"], .lm[data-lens="harvest"] .lm-lens-note[data-for="harvest"] { display: block; }
+  .lm[data-lens="poly"] .lm-pin { --sc: var(--ps); }
+  .lm[data-lens="intensity"] .lm-pin { --sc: var(--is); }
+  .lm[data-lens="poly"] .lm-name em[data-for="poly"], .lm[data-lens="intensity"] .lm-name em[data-for="intensity"], .lm[data-lens="harvest"] .lm-name em[data-for="harvest"] { display: block; }
+  .lm-pin.is-dim { opacity: .18; }
+  .lm-olives { display: inline-flex; gap: 3px; }
+  .lm-olives span { width: 9px; height: 14px; background: rgba(255,250,234,.2); -webkit-mask: url(/icons/olive.svg) center/contain no-repeat; mask: url(/icons/olive.svg) center/contain no-repeat; }
+  .lm-olives span.on { background: #CDDB2D; }
+
+  .lm-legend { margin-top: 14px; max-width: 300px; display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: .82rem; color: rgba(255,250,234,.7); text-shadow: 0 0 8px #0E1C15; }
+  .lm-legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .lm-legend i { width: 9px; height: 9px; border-radius: 999px; background: var(--cc); }
+  .lm--c:not([data-lens="country"]) .lm-legend { display: none; }
+
+  /* Map B: the specimen panel */
+  .lm-panel { flex: none; width: clamp(360px, 28vw, 440px); height: 100%; padding: 6px 28px 18px 8px; display: flex; flex-direction: column; gap: 12px; }
+  .lm-pager { display: flex; align-items: center; justify-content: space-between; }
+  .lm-pg { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255,250,234,.2); color: #FFFAEA; font-size: 1.1rem; transition: background .2s, color .2s; }
+  .lm-pg:hover { background: #CDDB2D; color: #10221B; border-color: #CDDB2D; }
+  .lm-pg-label { font-size: .9rem; color: rgba(255,250,234,.6); }
+  .lm-pg-label b { color: #FFFAEA; font-family: 'UDC Working Man Sans', sans-serif; font-size: 1.1rem; }
+  .lm-panel-cards { flex: 1; min-height: 0; display: grid; place-items: start center; }
+  .lm-panel-card { width: 100%; }
+  .lm-card-a .lm-panel-card { width: min(100%, calc((100svh - 92px - 140px) * 5 / 7)); margin: 0 auto; }
+  .lm-open { align-self: center; font-weight: 600; color: #CDDB2D; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Map C: the dock, and the card that floats over the map */
+  .lm-dock { flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 12px 28px 16px; border-top: 1px solid rgba(255,250,234,.1); background: #0B1711; scrollbar-width: thin; }
+  .lm-dock-item { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 14px; border: 1px solid rgba(255,250,234,.1); text-decoration: none; color: #FFFAEA; transition: border-color .2s, background .2s, opacity .3s; }
+  .lm-dock-item:hover, .lm-dock-item.is-sel { border-color: #CDDB2D; background: rgba(205,219,45,.08); }
+  .lm-dock-item.is-dim { opacity: .3; }
+  .lm-dock-tok { width: 44px; height: 44px; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--cc); flex: none; }
+  .lm-dock-tok img { width: 100%; height: 100%; object-fit: cover; }
+  .lm-dock-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .lm-dock-text small { font-size: .7rem; color: rgba(255,250,234,.5); }
+  .lm-dock-text b { font-family: 'UDC Working Man Sans', sans-serif; font-size: .98rem; letter-spacing: .04em; text-transform: uppercase; }
+  .lm-dock-text em { display: none; font-family: 'Space Grotesk', sans-serif; font-style: normal; font-size: .78rem; font-weight: 600; color: #CDDB2D; white-space: nowrap; }
+  .lm[data-lens="country"] .lm-dock-text em[data-for="country"], .lm[data-lens="poly"] .lm-dock-text em[data-for="poly"], .lm[data-lens="intensity"] .lm-dock-text em[data-for="intensity"], .lm[data-lens="harvest"] .lm-dock-text em[data-for="harvest"] { display: block; }
+  .lm[data-lens="country"] .lm-dock-text em { color: var(--cc); }
+
+  .lm-float { position: absolute; z-index: 30; top: 0; left: 0; pointer-events: none; }
+  .lm-float-card { pointer-events: auto; position: absolute; animation: lm-in .22s cubic-bezier(.2,.8,.2,1); }
+  .lm-card-a .lm-float-card { width: 320px; }
+  .lm-card-b .lm-float-card { width: 540px; }
+  @keyframes lm-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+
+  /* Collection */
+  .lm-collection { max-width: 1440px; margin: 0 auto; padding: 120px 28px 64px; }
+  .lm-grid { display: grid; gap: 24px; }
+  .lm-grid-a { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .lm-grid-b { grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); }
+
+  @media (max-width: 900px) {
+    .lm-stage { height: auto; flex-direction: column; padding-top: 84px; }
+    .lm-hud { position: static; padding: 0 20px 10px; flex-direction: column; }
+    .lm-mapbox { container-type: inline-size; }
+    .lm-map { width: 100%; }
+    .lm-pin { display: none; }
+    .lm-lenses, .lm-legend { position: static; padding: 10px 20px; }
+    .lm-panel { width: 100%; height: auto; padding: 10px 20px 24px; }
+    .lm-card-a .lm-panel-card { width: 100%; }
+    .lm-float { display: none; }
+    .lm-grid-b { grid-template-columns: 1fr; }
+    .lm-collection { padding: 100px 20px 48px; }
+  }
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>(".lm")!;
+  const isB = stage.classList.contains("lm--b");
+  const order = [...document.querySelectorAll<HTMLElement>(".lm-pin")].map((p) => p.dataset.slug!);
+  const pins = new Map([...document.querySelectorAll<HTMLElement>(".lm-pin")].map((p) => [p.dataset.slug!, p]));
+  let current = order[0];
+
+  // Views
+  const views = document.querySelectorAll<HTMLButtonElement>(".lm-view");
+  const coll = document.querySelector<HTMLElement>(".lm-collection")!;
+  const showView = (v: string) => {
+    stage.dataset.view = v;
+    views.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
+    coll.hidden = v !== "collection";
+    history.replaceState(null, "", v === "map" ? location.pathname : `#${v}`);
+  };
+  views.forEach((b) => b.addEventListener("click", () => showView(b.dataset.view!)));
+  if (location.hash === "#collection") showView("collection");
+
+  // A collection view needs a way back: the switch sits in the collection header.
+  const back = document.querySelector<HTMLElement>(".lm-views")!.cloneNode(true) as HTMLElement;
+  back.style.marginBottom = "28px";
+  coll.prepend(back);
+  back.querySelectorAll<HTMLButtonElement>(".lm-view").forEach((b) => b.addEventListener("click", () => { showView(b.dataset.view!); syncViews(); }));
+  const syncViews = () => document.querySelectorAll<HTMLButtonElement>(".lm-view").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === stage.dataset.view)));
+  views.forEach((b) => b.addEventListener("click", syncViews));
+
+  const select = (slug: string) => {
+    current = slug;
+    pins.forEach((p, s) => p.classList.toggle("is-sel", s === slug));
+    document.querySelectorAll<HTMLElement>(".lm-dock-item").forEach((d) => d.classList.toggle("is-sel", d.dataset.slug === slug));
+    if (isB) {
+      document.querySelectorAll<HTMLElement>(".lm-panel-card").forEach((c) => (c.hidden = c.dataset.slug !== slug));
+      const no = document.querySelector<HTMLElement>("[data-pg-no]");
+      if (no) no.textContent = String(order.indexOf(slug) + 1).padStart(2, "0");
+      const open = document.querySelector<HTMLAnchorElement>("[data-open]");
+      if (open) open.href = `/lab/atlas/profile-a/${slug}`;
+    }
+  };
+
+  if (isB) {
+    select(current);
+    pins.forEach((p, s) => p.addEventListener("pointerenter", () => select(s)));
+    pins.forEach((p, s) => p.addEventListener("focusin", () => select(s)));
+    const step = (d: number) => select(order[(order.indexOf(current) + d + order.length) % order.length]);
+    document.querySelectorAll<HTMLButtonElement>(".lm-pg").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.step))));
+    addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+  } else {
+    // Map C: lenses, harvest month, and the floating card.
+    const col = document.querySelector<HTMLElement>(".lm-mapcol")!;
+    const float = document.querySelector<HTMLElement>(".lm-float")!;
+    const cards = new Map([...float.querySelectorAll<HTMLElement>(".lm-float-card")].map((c) => [c.dataset.slug!, c]));
+    let hideT = 0;
+    const showCard = (slug: string) => {
+      clearTimeout(hideT);
+      select(slug);
+      const pin = pins.get(slug)!;
+      const box = col.getBoundingClientRect();
+      const pr = pin.getBoundingClientRect();
+      cards.forEach((c, s) => (c.hidden = s !== slug));
+      const card = cards.get(slug)!;
+      const w = card.offsetWidth, h = card.offsetHeight;
+      const px = pr.left - box.left, py = pr.top - box.top;
+      const gap = 56;
+      const x = px > box.width / 2 ? px - gap - w : px + gap;
+      const y = Math.min(Math.max(py - h / 2, 12), box.height - h - 12);
+      card.style.left = `${Math.round(Math.min(Math.max(x, 12), box.width - w - 12))}px`;
+      card.style.top = `${Math.round(y)}px`;
+    };
+    const hide = () => { hideT = window.setTimeout(() => { cards.forEach((c) => (c.hidden = true)); pins.forEach((p) => p.classList.remove("is-sel")); document.querySelectorAll(".lm-dock-item").forEach((d) => d.classList.remove("is-sel")); }, 220); };
+    pins.forEach((p, s) => { p.addEventListener("pointerenter", () => showCard(s)); p.addEventListener("pointerleave", hide); p.addEventListener("focusin", () => showCard(s)); });
+    cards.forEach((c) => { c.addEventListener("pointerenter", () => clearTimeout(hideT)); c.addEventListener("pointerleave", hide); });
+    document.querySelectorAll<HTMLElement>(".lm-dock-item").forEach((d) => { d.addEventListener("pointerenter", () => showCard(d.dataset.slug!)); d.addEventListener("pointerleave", hide); d.addEventListener("focusin", () => showCard(d.dataset.slug!)); });
+
+    let month = 0;
+    const applyMonth = () => {
+      const on = stage.dataset.lens === "harvest" && month > 0;
+      pins.forEach((p) => p.classList.toggle("is-dim", on && !(p.dataset.months ?? "").split(",").includes(String(month))));
+      document.querySelectorAll<HTMLElement>(".lm-dock-item").forEach((d) => d.classList.toggle("is-dim", on && !(d.dataset.months ?? "").split(",").includes(String(month))));
+      document.querySelectorAll<HTMLButtonElement>(".lm-month").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.month) === month)));
+    };
+    document.querySelectorAll<HTMLButtonElement>(".lm-lens").forEach((b) => b.addEventListener("click", () => {
+      stage.dataset.lens = b.dataset.lens!;
+      document.querySelectorAll(".lm-lens").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      if (b.dataset.lens === "harvest" && !month) month = 11;
+      applyMonth();
+    }));
+    document.querySelectorAll<HTMLButtonElement>(".lm-month").forEach((b) => b.addEventListener("click", () => { const m = Number(b.dataset.month); month = month === m ? 0 : m; applyMonth(); }));
+  }
+</script>

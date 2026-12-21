@@ -1,0 +1,38 @@
+---
+// LAB: the floating switch between the shortlisted directions (round 3).
+// Hub pages pass { map, card }; profile pages pass { profile, slug }.
+interface Props { current: { map?: "b" | "c"; card?: "a" | "b"; profile?: "a" | "b" | "c"; slug?: string } }
+const { current: cur } = Astro.props;
+const map = cur.map ?? "b";
+const card = cur.card ?? "a";
+const slug = cur.slug ?? "coratina";
+const hub = (m: string, c: string) => `/lab/atlas/map-${m}-card-${c}`;
+const prof = (p: string) => `/lab/atlas/profile-${p}/${slug}`;
+const on = (x: boolean) => (x ? "is-on" : "");
+const onHub = !cur.profile;
+---
+
+<nav class="ls" aria-label="Design directions">
+  <span class="ls-k">Map</span>
+  <a class={on(onHub && map === "b")} href={hub("b", card)}>B</a>
+  <a class={on(onHub && map === "c")} href={hub("c", card)}>C</a>
+  <span class="ls-sep"></span>
+  <span class="ls-k">Card</span>
+  <a class={on(card === "a")} href={onHub ? hub(map, "a") : hub("b", "a")}>A</a>
+  <a class={on(card === "b")} href={onHub ? hub(map, "b") : hub("b", "b")}>B</a>
+  <span class="ls-sep"></span>
+  <span class="ls-k">Profile</span>
+  <a class={on(cur.profile === "a")} href={prof("a")}>A</a>
+  <a class={on(cur.profile === "b")} href={prof("b")}>B</a>
+  <a class={on(cur.profile === "c")} href={prof("c")}>C</a>
+</nav>
+
+<style>
+  .ls { position: fixed; z-index: 80; left: 50%; top: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px 8px; border-radius: 999px; background: #FFFAEA; color: #10221B; box-shadow: 0 14px 40px -10px rgba(0,0,0,.6); font-family: 'Space Grotesk', sans-serif; font-size: .85rem; }
+  .ls-k { padding: 0 6px 0 8px; color: #5C685F; }
+  .ls a { min-width: 32px; height: 32px; display: grid; place-items: center; border-radius: 999px; font-weight: 700; color: #10221B; text-decoration: none; }
+  .ls a:hover { background: rgba(16,34,27,.08); }
+  .ls a.is-on { background: #10221B; color: #CDDB2D; }
+  .ls-sep { width: 1px; height: 20px; background: rgba(16,34,27,.18); margin: 0 6px; }
+  @media (max-width: 1100px) { .ls { top: auto; bottom: 14px; } }
+</style>
