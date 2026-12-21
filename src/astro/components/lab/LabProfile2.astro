@@ -20,6 +20,7 @@ import { VARIETIES, SOURCES, type Variety, type CountryKey } from "@/lib/varieti
 import { PHOTOS, COUNTRY_COLOUR, ATLAS_ORDER, specimenNo } from "@/lib/varieties/specimen";
 import { SLOTS } from "@/lib/varieties/slots";
 import { labRange } from "@/lib/varieties/lab";
+import { NAME_TRAP } from "@/lib/varieties/r7";
 import { tilesFor, scalesAll, summaryFor, GROUPS, type Tile } from "@/lib/varieties/profileModel";
 import type { VarietyContent } from "@/lib/varieties/types";
 import type { VarietyIndexOil } from "@/lib/varieties/indexOils";
@@ -44,7 +45,7 @@ const next = ordered[(i + 1) % ordered.length];
 const srcOrder: string[] = [];
 const cite = (k: string) => { if (!SOURCES[k]) return null; if (!srcOrder.includes(k)) srcOrder.push(k); return srcOrder.indexOf(k) + 1; };
 const nums = (ks: string[]) => [...new Set(ks.map(cite).filter((x): x is number => !!x))];
-const nameN = nums([...(sl.alsoCalled?.src ?? []), ...(sl.nameOrigin?.src ?? [])]);
+const nameN = nums([...(sl.alsoCalled?.src ?? []), ...(sl.nameOrigin?.src ?? []), ...(NAME_TRAP[v.slug]?.src ?? [])]);
 const tiles = tilesFor(v, c);
 const tileN: Record<string, number[]> = Object.fromEntries(tiles.map((x) => [x.key, nums(x.src)]));
 const sections = t.sections.filter((s) => !/^ATTIMO\b/.test(s.h2));
@@ -57,6 +58,7 @@ const backs: Record<string, string[]> = {};
 const back = (k: string, label: string) => { (backs[k] ??= []).includes(label) || backs[k].push(label); };
 (sl.alsoCalled?.src ?? []).forEach((k) => back(k, "Also called"));
 (sl.nameOrigin?.src ?? []).forEach((k) => back(k, "Name origin"));
+(NAME_TRAP[v.slug]?.src ?? []).forEach((k) => back(k, "Not to be confused with"));
 tiles.forEach((x) => x.src.forEach((k) => back(k, x.label)));
 const rangeNote = labRange(v.slug)?.note;
 const byGroup = (g: string) => tiles.filter((x) => x.group === g);
@@ -69,10 +71,10 @@ const cmpData = mode === "e" ? Object.fromEntries(VARIETIES.map((x) => [x.slug, 
 
 // Journey stations (layout G).
 const STATIONS_ALL = [
-  { key: "grove", label: "The grove", icon: "branch-2", line: `Where ${v.name} grows and how the tree behaves`, tiles: ["where", "area", "tree", "crops", "pests"] },
+  { key: "grove", label: "The grove", icon: "branch-2", line: `Where ${v.name} grows and how the tree behaves`, tiles: ["where", "area", "grove", "tree", "crops", "pollination", "pests"] },
   { key: "harvest", label: "The harvest", icon: "sun-2", line: "When the fruit is picked, and what it is like", tiles: ["harvest", "fruit", "table"] },
   { key: "mill", label: "The mill", icon: "caraf-2", line: "How much oil the fruit gives, and how many polyphenols it carries", tiles: ["yield", "poly"] },
-  { key: "table", label: "The table", icon: "bread-2", line: "How the oil tastes, and what to use it for", tiles: ["intensity", "tastes", "uses", "blend"] },
+  { key: "table", label: "The table", icon: "bread-2", line: "How the oil tastes, and what to use it for", tiles: ["intensity", "tastes", "uses", "blend", "awards"] },
 ];
 const STATIONS = STATIONS_ALL.map((st) => ({ ...st, tiles: st.tiles.filter((k) => tiles.some((x) => x.key === k)) })).filter((st) => st.tiles.length);
 
@@ -142,6 +144,7 @@ const fill = (list: Tile[], cols: number) => {
               <dl class="p2-names">
                 {sl.alsoCalled && <div><dt><span class="ico" style="--ico:url(/icons/book-2.svg);"></span>Also called</dt><dd>{sl.alsoCalled.v}</dd></div>}
                 {sl.nameOrigin && <div><dt><span class="ico" style="--ico:url(/icons/lyre-2.svg);"></span>Name origin</dt><dd>{sl.nameOrigin.v}</dd></div>}
+                {NAME_TRAP[v.slug] && <div><dt><span class="ico" style="--ico:url(/icons/column-2.svg);"></span>Not to be confused with</dt><dd>{NAME_TRAP[v.slug]!.v}</dd></div>}
               </dl>
             </div>
           </div>

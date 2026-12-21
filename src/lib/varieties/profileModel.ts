@@ -6,7 +6,7 @@
 import { VARIETIES, type Variety, type VarietySlug } from "./data";
 import { labRange, RIPEN_MONTHS, MONTH_SHORT, fruitClass, fruitGrams, polyPct } from "./lab";
 import { SLOTS, TABLE_LEVEL, type Item } from "./slots";
-import { AREA, AREA_WORD, BLEND } from "./r7";
+import { AREA, AREA_WORD, BLEND, POLL_GROUP, POLL_SRC, GROVE, AWARDS } from "./r7";
 import type { VarietyContent } from "./types";
 
 export type Vis =
@@ -45,6 +45,9 @@ export const GROUPS: { key: GroupKey; label: string; question: string }[] = [
   { key: "tree", label: "The tree", question: "How does the tree grow, and where?" },
 ];
 
+const ATLAS_ORDER_SLUGS = () => VARIETIES.map((x) => x.slug);
+const shortName = (slug: VarietySlug) => (slug === "nocellara" ? "Nocellara" : VARIETIES.find((x) => x.slug === slug)!.name);
+
 /** What the oil is best for, in words that name the oil's use (the table-olive use has its own tile). */
 export const OIL_USE: Record<string, string> = { finishing: "Finishing dishes", allround: "Everyday use", cooking: "Cooking" };
 
@@ -73,6 +76,10 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
   // A litre of olive oil weighs about 0.916 kg, so a yield of p% takes 0.916 / p kg of olives.
   const canopy = CANOPY[v.slug];
   const area = AREA[v.slug];
+  const pg = POLL_GROUP[v.slug];
+  const pollinators = pg ? ATLAS_ORDER_SLUGS().filter((x) => POLL_GROUP[x] && POLL_GROUP[x] !== pg) : [];
+  const grove = GROVE[v.slug];
+  const aw = AWARDS[v.slug];
   const blend = BLEND[v.slug];
   const atlasSlug = (n: string) => VARIETIES.find((x) => x.name === n || (x.slug === "nocellara" && n.startsWith("Nocellara")))?.slug;
   const oilUses = v.uses.filter((u) => u !== "table").map((u) => OIL_USE[u]);
@@ -110,6 +117,13 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       value: blend ? blend.partners.join(", ") : null,
       vis: { kind: "links", items: (blend?.partners ?? []).map((t) => ({ t, slug: atlasSlug(t) })) },
       sub: blend?.rule, src: blend?.src ?? [],
+    },
+    {
+      key: "awards", group: "oil", label: "Competition awards", question: "How often does it win awards?", icon: "lyre-2",
+      value: aw ? String(aw.total) : null, unit: "awards, 2017–2026",
+      vis: { kind: "none" },
+      sub: aw ? `${aw.gold ? `${aw.gold}% of them Gold. ` : ""}${aw.y2026} in 2026, for single-variety oils at the NYIOOC, the largest olive oil competition. Counts follow how many oils of the variety enter` : undefined,
+      src: aw ? ["nyiooc"] : [],
     },
     {
       key: "harvest", group: "fruit", label: "Harvest", question: "When is it harvested?", icon: "sun-2",
@@ -155,6 +169,17 @@ export function tilesFor(v: Variety, c: VarietyContent): Tile[] {
       key: "crops", group: "tree", label: "Crops", question: "How does the tree crop?", icon: "basket-2",
       value: sl.tree?.v ?? null, vis: { kind: "text" },
       src: sl.tree?.src ?? [],
+    },
+    {
+      key: "grove", group: "tree", label: "Grove type", question: "What kind of grove is it grown in?", icon: "branch-2",
+      value: grove?.v ?? null, vis: { kind: "text" }, src: grove?.src ?? [],
+    },
+    {
+      key: "pollination", group: "tree", label: "Pollinates well with", question: "Which varieties pollinate it?", icon: "lady-2",
+      value: pollinators.length ? pollinators.map(shortName).join(", ") : null,
+      vis: { kind: "links", items: pollinators.map((x) => ({ t: shortName(x), slug: x })) },
+      sub: "Olive flowers set fruit with pollen from the other of two compatibility groups; these are the atlas varieties in the other group",
+      src: pg ? POLL_SRC : [],
     },
     {
       key: "area", group: "tree", label: "Rarity", question: "How rare is it?", icon: "column-2",

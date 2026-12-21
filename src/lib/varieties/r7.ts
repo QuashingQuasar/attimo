@@ -35,3 +35,43 @@ export const BLEND: Partial<Record<VarietySlug, { partners: string[]; rule: stri
   galega: { partners: ["Cobrançosa", "Cordovil de Serpa", "Verdeal"], rule: "Norte Alentejano PDO: at least 65% Galega", src: ["pdo-norte-alentejano"] },
   chetoui: { partners: ["Jerboui"], rule: "Téboursouk AOC: 85–94% Chétoui, 5–10% Jerboui", src: ["pdo-teboursouk"] },
 };
+
+/** Pollination group from DNA studies (Saumitou-Laprade 2017; Mariotti 2021): a flower
+ *  sets fruit with pollen from the other group. Left out: Koroneiki (the studies
+ *  disagree) and Manaki, Chétoui, Galega (a preprint only). */
+export const POLL_GROUP: Partial<Record<VarietySlug, 1 | 2>> = {
+  coratina: 2, peranzana: 2, nocellara: 2, kalamon: 2, picual: 2,
+  frantoio: 1, leccino: 1, moraiolo: 1, picholine: 1, arbequina: 1, hojiblanca: 1,
+};
+export const POLL_SRC = ["saumitou2017", "mariotti2021"];
+
+/** Names that lead to the wrong tree. */
+export const NAME_TRAP: Partial<Record<VarietySlug, { v: string; src: string[] }>> = {
+  peranzana: { v: "Same DNA as Bosana, the main variety of Sardinia", src: ["mariotti2021", "ioc-peranzana"] },
+  leccino: { v: "Leccio del Corno, also Tuscan, is a different variety", src: ["mariotti2021"] },
+  nocellara: { v: "Nocellara Messinese and Nocellara Etnea are different varieties", src: ["mariotti2021"] },
+  picholine: { v: "Picholine marocaine, Morocco's main olive, is a different variety", src: ["saumitou2017", "mariotti2021"] },
+  kalamon: { v: "The Kalamata table olive is Kalamon; Kalamata PDO oil is made from Koroneiki", src: ["ioc-kalamon", "pdo-kalamata"] },
+  koroneiki: { v: "Kalamata PDO oil is Koroneiki; the Kalamata table olive is Kalamon", src: ["pdo-kalamata", "ioc-kalamon"] },
+};
+
+/** Grove type, where a source states it. */
+export const GROVE: Partial<Record<VarietySlug, { v: string; src: string[] }>> = {
+  arbequina: { v: "The standard variety of hedgerow groves, planted close and picked by machine", src: ["diez2016"] },
+  koroneiki: { v: "Also grown in hedgerow groves, where it grows more vigorously than Arbequina", src: ["diez2016", "godini2011"] },
+  coratina: { v: "Traditional and intensive groves; in a hedgerow trial its crown outgrew the harvesting machine", src: ["godini2011"] },
+  nocellara: { v: "Traditional groves; it adapts poorly to tight hedgerow spacing", src: ["massenti2024"] },
+  leccino: { v: "Its canopy has traits suited to hedgerow groves", src: ["lodolini2023"] },
+  moraiolo: { v: "Its canopy has traits suited to hedgerow groves", src: ["lodolini2023"] },
+  kalamon: { v: "Traditional groves; a strong, spreading tree", src: ["ioc-kalamon"] },
+};
+
+/** NYIOOC awards to single-variety oils, 2017–2026 and 2026 alone, with the Gold share
+ *  where the guide's data gives it. Entries per variety are not published. Left out:
+ *  Picholine (mixes the Moroccan variety) and Kalamon (listed as "Kalamata"). */
+export const AWARDS: Partial<Record<VarietySlug, { total: number; y2026: number; gold?: number }>> = {
+  coratina: { total: 299, y2026: 36, gold: 87 }, peranzana: { total: 20, y2026: 2 }, frantoio: { total: 162, y2026: 18, gold: 80 },
+  leccino: { total: 48, y2026: 7 }, moraiolo: { total: 25, y2026: 3 }, nocellara: { total: 96, y2026: 10 },
+  koroneiki: { total: 490, y2026: 76, gold: 51 }, manaki: { total: 19, y2026: 3 }, picual: { total: 484, y2026: 45, gold: 79 },
+  arbequina: { total: 331, y2026: 30 }, hojiblanca: { total: 132, y2026: 10, gold: 86 }, chetoui: { total: 68, y2026: 4 }, galega: { total: 18, y2026: 5 },
+};
