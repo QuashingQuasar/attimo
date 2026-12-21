@@ -176,7 +176,7 @@ export const PINS: Record<VarietySlug, { x: number; y: number; side: "l" | "r" |
   memecik: { x: 952, y: 226, side: "l" },
   cornicabra: { x: 170, y: 206, side: "b" },
   arbosana: { x: 326, y: 210, side: "r" },
-  cobrancosa: { x: 128, y: 162, side: "r" },
+  cobrancosa: { x: 104, y: 176, side: "r" },
   "picholine-marocaine": { x: 110, y: 426, side: "r" },
 };
 

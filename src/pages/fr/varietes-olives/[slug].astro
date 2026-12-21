@@ -1,0 +1,10 @@
+---
+import VarietyProfileRoute from "@astro/components/varieties/VarietyProfileRoute.astro";
+import { VARIETIES, type Variety } from "@/lib/varieties/data";
+
+export function getStaticPaths() {
+  return VARIETIES.map((v) => ({ params: { slug: v.slug }, props: { variety: v } }));
+}
+const { variety } = Astro.props as { variety: Variety };
+---
+<VarietyProfileRoute lang="fr" variety={variety} />

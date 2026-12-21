@@ -370,7 +370,7 @@ export const VARIETY_HUB_SLUGS: Record<VarietyLang, string> = {
   pl: "/pl/odmiany-oliwek",
   cs: "/cz/odrudy-oliv",
 };
-export const LIVE_LANGS: VarietyLang[] = ["en"];
+export const LIVE_LANGS: VarietyLang[] = ["en", "de", "fr", "sv", "da", "nl", "pl", "cs"];
 const ORIGIN = "https://attimo-oil.com";
 export const hubHrefFor = (lang: string) => VARIETY_HUB_SLUGS[lang as VarietyLang] ?? VARIETY_HUB_SLUGS.en;
 export const varietyHrefFor = (lang: string, slug: VarietySlug) => `${hubHrefFor(lang)}/${slug}`;

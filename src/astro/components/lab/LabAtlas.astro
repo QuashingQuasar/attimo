@@ -50,11 +50,11 @@ const pins = list.map((v) => {
   const m = RIPEN_MONTHS[v.slug];
   return {
     v, x, y, px: p.x, py: p.y, side: p.side,
-    range: r ? `${num(r.low)}–${num(r.high)}` : "not published",
+    range: r ? `${num(r.low)}–${num(r.high)}` : T("Not published"),
     // Token scale on the polyphenol lens: 0.7 (no figure / low) to 1.5 (high).
     polyScale: mid ? (0.7 + (mid / (POLY_MAX * 0.6)) * 0.8).toFixed(2) : "0.6",
     months: m ? SEASON.filter((s) => s >= m[0] && s <= m[1]).join(",") : "",
-    monthText: monthSpan(v.slug) ?? "not published",
+    monthText: T(monthSpan(v.slug) ?? "Not published"),
   };
 });
 const rows = list.map((v) => {
@@ -224,7 +224,7 @@ const LENSES = [
                 <td>{r.range ? <><b>{num(r.range.low)}–{num(r.range.high)}</b> {T("mg/kg")}<span class="lm-row-band"><b style={`left:${polyPct(r.range.low)}%;width:${Math.max(1.5, polyPct(r.range.high) - polyPct(r.range.low))}%;`}></b></span></> : <span class="lm-row-none">–</span>}</td>
                 <td><b>{c.intensity[r.v.intensity]}</b><span class="lm-row-steps">{[1, 2, 3].map((i) => <i class={i <= r.v.intensity ? "on" : ""}></i>)}</span></td>
                 <td>{r.months ? <><b>{r.monthText}</b><span class="lm-row-season">{SEASON.map((m) => <i class={m >= r.months![0] && m <= r.months![1] ? "on" : ""}></i>)}</span></> : <span class="lm-row-none">–</span>}</td>
-                <td>{r.grams ? <b>{r.grams}</b> : <span class="lm-row-none">–</span>}</td>
+                <td>{r.grams ? <b>{T(r.grams)}</b> : <span class="lm-row-none">–</span>}</td>
                 <td class="lm-row-notes">{c.varieties[r.v.slug].notes.join(", ")}</td>
               </tr>
             ))}
@@ -259,7 +259,7 @@ const LENSES = [
 
   .lm-hud { position: absolute; z-index: 6; top: 48px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; pointer-events: none; }
   .lm-hud > * { pointer-events: auto; }
-  .lm-desc { margin-top: 12px; max-width: 34ch; font-size: .98rem; line-height: 1.5; color: rgb(var(--l-ink-rgb) / .78); text-shadow: 0 0 10px var(--l-bg); }
+  .lm-desc { margin-top: 12px; max-width: 46ch; font-size: .98rem; line-height: 1.5; color: rgb(var(--l-ink-rgb) / .78); text-shadow: 0 0 10px var(--l-bg); }
   .lm-eyebrow { font-size: .85rem; color: var(--l-acc); margin-bottom: 8px; }
   .lm-title h1 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3rem, 5.6vw, 5.8rem); line-height: .86; text-transform: uppercase; max-width: 9.5em; text-shadow: 0 0 18px var(--l-bg), 0 0 6px var(--l-bg); }
   .lm-views { display: inline-flex; padding: 4px; border-radius: 999px; background: rgb(var(--l-bg-rgb) / .8); border: 1px solid rgb(var(--l-ink-rgb) / .14); backdrop-filter: blur(6px); }
