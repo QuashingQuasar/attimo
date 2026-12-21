@@ -14,10 +14,9 @@ interface Props {
   heading?: "label" | "question";
   class?: string;
   span?: number;
-  iconSet?: "a" | "b";
 }
-const { tile: t, ns, strip, self, hrefFor, heading = "label", class: cls = "", span, iconSet } = Astro.props;
-const icoUrl = iconSet ? `/icons/lab-${iconSet}/${t.key}.png` : `/icons/${t.icon}.svg`;
+const { tile: t, ns, strip, self, hrefFor, heading = "label", class: cls = "", span } = Astro.props;
+const icoUrl = `/icons/atlas/${t.key}.svg`;
 const season = t.vis.kind === "season" ? t.vis.months.map((m) => ({ m: MONTH_SHORT[m], on: !!(t.vis.kind === "season" && t.vis.on && m >= t.vis.on[0] && m <= t.vis.on[1]) })) : [];
 const steps = t.vis.kind === "steps" ? t.vis.labels.map((l, i) => ({ l, on: t.vis.kind === "steps" && t.vis.on.includes(i) })) : [];
 const showValue = t.value !== null && t.vis.kind !== "text" && t.vis.kind !== "links" && t.vis.kind !== "list" && t.vis.kind !== "two" && t.value !== "";
@@ -68,8 +67,7 @@ const showValue = t.value !== null && t.vis.kind !== "text" && t.vis.kind !== "l
   .tl { display: flex; flex-direction: column; gap: 16px; padding: 44px 0 52px; color: var(--l-ink); font-family: 'Space Grotesk', sans-serif; }
   .ico { display: inline-block; flex: none; background: var(--l-acc); -webkit-mask: var(--ico) center/contain no-repeat; mask: var(--ico) center/contain no-repeat; }
   .tl-k { display: flex; align-items: center; gap: 12px; font-size: 1.02rem; color: rgb(var(--l-ink-rgb) / .7); }
-  .tl-k .ico { width: 40px; height: 40px; }
-  .tl-k .ico[style*="/lab-"] { width: 48px; height: 48px; }
+  .tl-k .ico { width: 48px; height: 48px; }
   .tl-v { font-size: 1.7rem; font-weight: 600; line-height: 1.25; }
   .tl-v small { font-size: 1rem; font-weight: 400; color: rgb(var(--l-ink-rgb) / .6); }
   .tl-list { display: grid; gap: 6px; font-size: 1.4rem; font-weight: 600; line-height: 1.3; }

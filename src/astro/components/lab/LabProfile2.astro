@@ -27,15 +27,15 @@ import type { VarietyIndexOil } from "@/lib/varieties/indexOils";
 import { inline, numFor } from "@/lib/varieties/inline";
 
 type Mode = "d" | "e" | "f" | "g";
-interface Props { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale; mode: Mode; iconSet?: "a" | "b" }
-const { content: c, variety: v, oils, locale, mode, iconSet } = Astro.props;
-// Icon-style trial (round 8): /lab/atlas/profile-d-a and -b use generated sets.
-const nameIco = (key: string, fallback: string) => (iconSet ? `/icons/lab-${iconSet}/${key}.png` : `/icons/${fallback}.svg`);
+interface Props { content: VarietyContent; variety: Variety; oils: VarietyIndexOil[]; locale: Locale; mode: Mode }
+const { content: c, variety: v, oils, locale, mode } = Astro.props;
+// Atlas icon set (brush, chosen 21 Dec 2026): one icon per datapoint, in public/icons/atlas.
+const atlasIco = (key: string) => `/icons/atlas/${key}.svg`;
 const t = c.varieties[v.slug];
 const num = numFor(c.lang);
 const cc = COUNTRY_COLOUR[v.country];
 const photo = PHOTOS[v.slug];
-const self = (slug: string) => `/lab/atlas/profile-${mode}${iconSet ? `-${iconSet}` : ""}/${slug}`;
+const self = (slug: string) => `/lab/atlas/profile-${mode}/${slug}`;
 const name = v.slug === "nocellara" ? "Nocellara del Belice" : v.name;
 const sl = SLOTS[v.slug];
 const ordered = ATLAS_ORDER.map((s) => VARIETIES.find((x) => x.slug === s)!);
@@ -73,10 +73,10 @@ const cmpData = mode === "e" ? Object.fromEntries(VARIETIES.map((x) => [x.slug, 
 
 // Journey stations (layout G).
 const STATIONS_ALL = [
-  { key: "grove", label: "Grove", icon: "branch-2", line: `Where ${v.name} grows and how the tree behaves`, tiles: ["where", "area", "grove", "tree", "pollination", "pests"] },
-  { key: "harvest", label: "Harvest", icon: "sun-2", line: "When the fruit is picked, and what it is like", tiles: ["harvest", "fruit", "table", "crops"] },
-  { key: "mill", label: "Mill", icon: "caraf-2", line: "How much oil the fruit gives, and how many polyphenols it carries", tiles: ["yield", "poly"] },
-  { key: "table", label: "Table", icon: "bread-2", line: "How the oil tastes, and what to use it for", tiles: ["intensity", "tastes", "uses", "blend", "awards"] },
+  { key: "grove", label: "Grove", icon: "grove", line: `Where ${v.name} grows and how the tree behaves`, tiles: ["where", "area", "grove", "tree", "pollination", "pests"] },
+  { key: "harvest", label: "Harvest", icon: "harvest", line: "When the fruit is picked, and what it is like", tiles: ["harvest", "fruit", "table", "crops"] },
+  { key: "mill", label: "Mill", icon: "yield", line: "How much oil the fruit gives, and how many polyphenols it carries", tiles: ["yield", "poly"] },
+  { key: "table", label: "Table", icon: "uses", line: "How the oil tastes, and what to use it for", tiles: ["intensity", "tastes", "uses", "blend", "awards"] },
 ];
 const STATIONS = STATIONS_ALL.map((st) => ({ ...st, tiles: st.tiles.filter((k) => tiles.some((x) => x.key === k)) })).filter((st) => st.tiles.length);
 
@@ -93,7 +93,7 @@ const rel = VARIETIES.filter((x) => x.slug !== v.slug && x.intensity === v.inten
 const single = oils.filter((o) => !o.blend);
 const bottles = [...(single.length ? single : oils)].sort((a, b) => (b.total?.value ?? -1) - (a.total?.value ?? -1)).slice(0, 6);
 const fmtTotal = (o: VarietyIndexOil) => (o.total ? `${o.total.measured ? "" : "~"}${num(o.total.value)}` : "–");
-const tileProps = (x: Tile) => ({ tile: x, ns: tileN[x.key] ?? [], hrefFor: self, iconSet });
+const tileProps = (x: Tile) => ({ tile: x, ns: tileN[x.key] ?? [], hrefFor: self });
 // A row that is not full lets its last tile take the rest, so no empty cell shows.
 const fill = (list: Tile[], cols: number) => {
   // A tile whose row the next tile cannot fit into takes the rest of that row.
@@ -144,9 +144,9 @@ const fill = (list: Tile[], cols: number) => {
                 </svg>
               </figure>
               <dl class="p2-names">
-                {sl.alsoCalled && <div><dt><span class="ico" style={`--ico:url(${nameIco("alsocalled", "book-2")});`}></span>Also called</dt><dd>{sl.alsoCalled.v}</dd></div>}
-                {sl.nameOrigin && <div><dt><span class="ico" style={`--ico:url(${nameIco("nameorigin", "lyre-2")});`}></span>Name origin</dt><dd>{sl.nameOrigin.v}</dd></div>}
-                {NAME_TRAP[v.slug] && <div><dt><span class="ico" style={`--ico:url(${nameIco("nametrap", "column-2")});`}></span>Not to be confused with</dt><dd>{NAME_TRAP[v.slug]!.v}</dd></div>}
+                {sl.alsoCalled && <div><dt><span class="ico" style={`--ico:url(${atlasIco("alsocalled")});`}></span>Also called</dt><dd>{sl.alsoCalled.v}</dd></div>}
+                {sl.nameOrigin && <div><dt><span class="ico" style={`--ico:url(${atlasIco("nameorigin")});`}></span>Name origin</dt><dd>{sl.nameOrigin.v}</dd></div>}
+                {NAME_TRAP[v.slug] && <div><dt><span class="ico" style={`--ico:url(${atlasIco("nametrap")});`}></span>Not to be confused with</dt><dd>{NAME_TRAP[v.slug]!.v}</dd></div>}
               </dl>
             </div>
           </div>
@@ -206,8 +206,8 @@ const fill = (list: Tile[], cols: number) => {
           <aside class="p2-spec">
             <LabCardA v={v} c={c} eager />
             <dl class="p2-names p2-names-f">
-              {sl.alsoCalled && <div><dt><span class="ico" style={`--ico:url(${nameIco("alsocalled", "book-2")});`}></span>Also called</dt><dd>{sl.alsoCalled.v}</dd></div>}
-              {sl.nameOrigin && <div><dt><span class="ico" style={`--ico:url(${nameIco("nameorigin", "lyre-2")});`}></span>Name origin</dt><dd>{sl.nameOrigin.v}</dd></div>}
+              {sl.alsoCalled && <div><dt><span class="ico" style={`--ico:url(${atlasIco("alsocalled")});`}></span>Also called</dt><dd>{sl.alsoCalled.v}</dd></div>}
+              {sl.nameOrigin && <div><dt><span class="ico" style={`--ico:url(${atlasIco("nameorigin")});`}></span>Name origin</dt><dd>{sl.nameOrigin.v}</dd></div>}
             </dl>
           </aside>
           <div class="p2-panel">
@@ -248,14 +248,14 @@ const fill = (list: Tile[], cols: number) => {
       <section class="p2-journey hero-full" style={`--n:${STATIONS.length};`}>
         <div class="p2-journey-pin">
           <ol class="p2-stations-nav">
-            {STATIONS.map((s, k) => <li data-st={k}><span class="ico" style={`--ico:url(/icons/${s.icon}.svg);`}></span>{s.label}</li>)}
+            {STATIONS.map((s, k) => <li data-st={k}><span class="ico" style={`--ico:url(${atlasIco(s.icon)});`}></span>{s.label}</li>)}
             <span class="p2-progress" aria-hidden="true"><b></b></span>
           </ol>
           <div class="p2-track">
             {STATIONS.map((s) => (
               <div class="p2-station">
                 <div class="p2-station-head">
-                  <span class="ico ico-xl" style={`--ico:url(/icons/${s.icon}.svg);`}></span>
+                  <span class="ico ico-xl" style={`--ico:url(${atlasIco(s.icon)});`}></span>
                   <div><h2>{s.label}</h2><p>{s.line}</p></div>
                 </div>
                 <div class={`p2-grid p2-grid-st p2-grid-${s.tiles.length}`}>{s.tiles.map((k) => <LabTile {...tileProps(tile(k))} />)}</div>
@@ -322,7 +322,7 @@ const fill = (list: Tile[], cols: number) => {
     </section>
   </main>
 
-  {["olive", "flask", "sun-2", "basket-2", "lady-2", "bread-2", "amphora-2", "branch-2", "column-2", "mortar", "book-2", "caraf-2", "lyre-2"].map((n) => <link rel="preload" as="image" type="image/svg+xml" crossorigin="anonymous" href={`/icons/${n}.svg`} />)}
+  {["poly", "intensity", "tastes", "uses", "blend", "awards"].map((n) => <link rel="preload" as="image" type="image/svg+xml" crossorigin="anonymous" href={`/icons/atlas/${n}.svg`} />)}
   <Footer locale={locale} />
   <LabSwitch current={{ profile: mode, slug: v.slug }} />
 </div>
