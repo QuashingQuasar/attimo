@@ -15,6 +15,7 @@
   "drinking-olive-oil-koroneiki": "Green Koroneiki olives on the tree in Sitia, Crete",
   "drinking-olive-oil-morning": "A shot glass of olive oil at breakfast, with espresso, bread and figs",
   "drinking-olive-oil-lemon": "A shot of olive oil with a slice of lemon next to a bottle of ATTIMO Picual",
+  "drinking-olive-oil-table": "ATTIMO Coratina 3L box on an outdoor table with salad, burrata and bread",
   "drinking-olive-oil-bottle": "A bottle of ATTIMO Coratina on a pantry shelf"
  },
  "credits": {
@@ -1088,7 +1089,7 @@
      "_key": "k0147",
      "_type": "span",
      "marks": [],
-     "text": "Drinking it has 2 practical advantages. You know how much you've had, which is hard to tell when you pour from the bottle. You also have it raw, so you get all the polyphenols that heat would partly break down."
+     "text": "@@drinking-olive-oil-table@@"
     }
    ],
    "markDefs": [],
@@ -1102,7 +1103,7 @@
      "_key": "k0149",
      "_type": "span",
      "marks": [],
-     "text": "On days when a spoonful doesn't appeal, pour the same tablespoon over warm vegetables, soup or a slice of bread."
+     "text": "Drinking it has 2 practical advantages. You know how much you've had, which is hard to tell when you pour from the bottle. You also have it raw, so you get all the polyphenols that heat would partly break down."
     }
    ],
    "markDefs": [],
@@ -1116,11 +1117,11 @@
      "_key": "k0151",
      "_type": "span",
      "marks": [],
-     "text": "Which olive oil is best to drink?"
+     "text": "On days when a spoonful doesn't appeal, pour the same tablespoon over warm vegetables, soup or a slice of bread."
     }
    ],
    "markDefs": [],
-   "style": "h2"
+   "style": "normal"
   },
   {
    "_key": "k0154",
@@ -1130,6 +1131,20 @@
      "_key": "k0153",
      "_type": "span",
      "marks": [],
+     "text": "Which olive oil is best to drink?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0156",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0155",
+     "_type": "span",
+     "marks": [],
      "text": "The best olive oil to drink is a fresh extra virgin with a high polyphenol number. The calories are the same in every olive oil, while the polyphenols vary widely. An average supermarket extra virgin has about 2 mg per tablespoon. ATTIMO Coratina 26/27 has 15 mg."
     }
    ],
@@ -1137,11 +1152,11 @@
    "style": "normal"
   },
   {
-   "_key": "k0157",
+   "_key": "k0159",
    "_type": "block",
    "children": [
     {
-     "_key": "k0155",
+     "_key": "k0157",
      "_type": "span",
      "marks": [
       "strong"
@@ -1149,7 +1164,7 @@
      "text": "Harvest date"
     },
     {
-     "_key": "k0156",
+     "_key": "k0158",
      "_type": "span",
      "marks": [],
      "text": " — polyphenols fade with time, so choose the latest harvest."
@@ -1161,11 +1176,11 @@
    "level": 1
   },
   {
-   "_key": "k0163",
+   "_key": "k0165",
    "_type": "block",
    "children": [
     {
-     "_key": "k0159",
+     "_key": "k0161",
      "_type": "span",
      "marks": [
       "strong"
@@ -1173,21 +1188,21 @@
      "text": "Polyphenol number"
     },
     {
-     "_key": "k0160",
+     "_key": "k0162",
      "_type": "span",
      "marks": [],
      "text": " — given in mg/kg and backed by a lab report. The "
     },
     {
-     "_key": "k0161",
+     "_key": "k0163",
      "_type": "span",
      "marks": [
-      "k0158"
+      "k0160"
      ],
      "text": "Olive Oil Polyphenol Index"
     },
     {
-     "_key": "k0162",
+     "_key": "k0164",
      "_type": "span",
      "marks": [],
      "text": " lists brands that publish theirs."
@@ -1195,7 +1210,7 @@
    ],
    "markDefs": [
     {
-     "_key": "k0158",
+     "_key": "k0160",
      "_type": "link",
      "href": "/polyphenol-index"
     }
@@ -1205,11 +1220,11 @@
    "level": 1
   },
   {
-   "_key": "k0166",
+   "_key": "k0168",
    "_type": "block",
    "children": [
     {
-     "_key": "k0164",
+     "_key": "k0166",
      "_type": "span",
      "marks": [
       "strong"
@@ -1217,7 +1232,7 @@
      "text": "Taste"
     },
     {
-     "_key": "k0165",
+     "_key": "k0167",
      "_type": "span",
      "marks": [],
      "text": " — bitterness and a sting in the throat are signs that the polyphenols are there."
@@ -1229,11 +1244,11 @@
    "level": 1
   },
   {
-   "_key": "k0168",
+   "_key": "k0170",
    "_type": "block",
    "children": [
     {
-     "_key": "k0167",
+     "_key": "k0169",
      "_type": "span",
      "marks": [],
      "text": "@@drinking-olive-oil-bottle@@"
@@ -1243,19 +1258,19 @@
    "style": "normal"
   },
   {
-   "_key": "k0172",
+   "_key": "k0174",
    "_type": "block",
    "children": [
     {
-     "_key": "k0170",
+     "_key": "k0172",
      "_type": "span",
      "marks": [
-      "k0169"
+      "k0171"
      ],
      "text": "Olive oil shots"
     },
     {
-     "_key": "k0171",
+     "_key": "k0173",
      "_type": "span",
      "marks": [],
      "text": " goes further into choosing one."
@@ -1263,26 +1278,12 @@
    ],
    "markDefs": [
     {
-     "_key": "k0169",
+     "_key": "k0171",
      "_type": "link",
      "href": "/blog/olive-oil-shot"
     }
    ],
    "style": "normal"
-  },
-  {
-   "_key": "k0174",
-   "_type": "block",
-   "children": [
-    {
-     "_key": "k0173",
-     "_type": "span",
-     "marks": [],
-     "text": "Start with a tablespoon a day for 4 weeks"
-    }
-   ],
-   "markDefs": [],
-   "style": "h2"
   },
   {
    "_key": "k0176",
@@ -1292,11 +1293,11 @@
      "_key": "k0175",
      "_type": "span",
      "marks": [],
-     "text": "Four weeks is long enough to notice a difference in your digestion and to find out which moment suits you. Take 1 tablespoon a day at a fixed moment, such as when you make coffee. Let it replace butter or another fat."
+     "text": "Start with a tablespoon a day for 4 weeks"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h2"
   },
   {
    "_key": "k0178",
@@ -1306,7 +1307,7 @@
      "_key": "k0177",
      "_type": "span",
      "marks": [],
-     "text": "After that, keep going in whichever way you enjoy most, from the spoon or on your food. The benefits for your heart come from the years that follow."
+     "text": "Four weeks is long enough to notice a difference in your digestion and to find out which moment suits you. Take 1 tablespoon a day at a fixed moment, such as when you make coffee. Let it replace butter or another fat."
     }
    ],
    "markDefs": [],
@@ -1320,11 +1321,11 @@
      "_key": "k0179",
      "_type": "span",
      "marks": [],
-     "text": "FAQ"
+     "text": "After that, keep going in whichever way you enjoy most, from the spoon or on your food. The benefits for your heart come from the years that follow."
     }
    ],
    "markDefs": [],
-   "style": "h2"
+   "style": "normal"
   },
   {
    "_key": "k0182",
@@ -1334,11 +1335,11 @@
      "_key": "k0181",
      "_type": "span",
      "marks": [],
-     "text": "Is it safe to drink olive oil every day?"
+     "text": "FAQ"
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "h2"
   },
   {
    "_key": "k0184",
@@ -1348,11 +1349,11 @@
      "_key": "k0183",
      "_type": "span",
      "marks": [],
-     "text": "Yes, 1 to 2 tablespoons a day is safe for most people. Count the calories as part of what you eat: about 120 per tablespoon."
+     "text": "Is it safe to drink olive oil every day?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0186",
@@ -1362,11 +1363,11 @@
      "_key": "k0185",
      "_type": "span",
      "marks": [],
-     "text": "Is drinking olive oil good for your skin?"
+     "text": "Yes, 1 to 2 tablespoons a day is safe for most people. Count the calories as part of what you eat: about 120 per tablespoon."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0188",
@@ -1376,11 +1377,11 @@
      "_key": "k0187",
      "_type": "span",
      "marks": [],
-     "text": "It may be, but nobody has tested drinking it. In a study of 2,919 French adults, those who got more of their fat from olive oil had less sun damage to their face."
+     "text": "Is drinking olive oil good for your skin?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0190",
@@ -1390,11 +1391,11 @@
      "_key": "k0189",
      "_type": "span",
      "marks": [],
-     "text": "Does olive oil break a fast?"
+     "text": "It may be, but nobody has tested drinking it. In a study of 2,919 French adults, those who got more of their fat from olive oil had less sun damage to their face."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0192",
@@ -1404,11 +1405,11 @@
      "_key": "k0191",
      "_type": "span",
      "marks": [],
-     "text": "Yes, a tablespoon has about 120 calories. It has no carbohydrates or protein."
+     "text": "Does olive oil break a fast?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0194",
@@ -1418,11 +1419,11 @@
      "_key": "k0193",
      "_type": "span",
      "marks": [],
-     "text": "Should you drink olive oil before alcohol?"
+     "text": "Yes, a tablespoon has about 120 calories. It has no carbohydrates or protein."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0196",
@@ -1432,11 +1433,11 @@
      "_key": "k0195",
      "_type": "span",
      "marks": [],
-     "text": "Eat a meal instead. Food in your stomach lowers the peak of alcohol in your blood. A spoonful of olive oil on its own hasn't been tested."
+     "text": "Should you drink olive oil before alcohol?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0198",
@@ -1446,11 +1447,11 @@
      "_key": "k0197",
      "_type": "span",
      "marks": [],
-     "text": "Can you drink regular olive oil?"
+     "text": "Eat a meal instead. Food in your stomach lowers the peak of alcohol in your blood. A spoonful of olive oil on its own hasn't been tested."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0200",
@@ -1460,11 +1461,11 @@
      "_key": "k0199",
      "_type": "span",
      "marks": [],
-     "text": "Yes, but extra virgin is the better choice. Regular olive oil is mostly refined, which removes nearly all the polyphenols."
+     "text": "Can you drink regular olive oil?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0202",
@@ -1474,11 +1475,11 @@
      "_key": "k0201",
      "_type": "span",
      "marks": [],
-     "text": "Why does olive oil make you cough?"
+     "text": "Yes, but extra virgin is the better choice. Regular olive oil is mostly refined, which removes nearly all the polyphenols."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0204",
@@ -1488,11 +1489,11 @@
      "_key": "k0203",
      "_type": "span",
      "marks": [],
-     "text": "Oleocanthal, one of its polyphenols, stings a receptor in your throat. It's harmless and fades within a few minutes."
+     "text": "Why does olive oil make you cough?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0206",
@@ -1502,6 +1503,20 @@
      "_key": "k0205",
      "_type": "span",
      "marks": [],
+     "text": "Oleocanthal, one of its polyphenols, stings a receptor in your throat. It's harmless and fades within a few minutes."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0208",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0207",
+     "_type": "span",
+     "marks": [],
      "text": "Sources"
     }
    ],
@@ -1509,27 +1524,27 @@
    "style": "h2"
   },
   {
-   "_key": "k0210",
+   "_key": "k0212",
    "_type": "block",
    "children": [
     {
-     "_key": "k0208",
+     "_key": "k0210",
      "_type": "span",
      "marks": [],
      "text": "Peyrot des Gachons C, et al. Unusual pungency from extra-virgin olive oil is attributable to restricted spatial expression of the receptor of oleocanthal. J Neurosci. 2011;31(3):999–1009. "
     },
     {
-     "_key": "k0209",
+     "_key": "k0211",
      "_type": "span",
      "marks": [
-      "k0207"
+      "k0209"
      ],
      "text": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0207",
+     "_key": "k0209",
      "_type": "link",
      "href": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
     }
@@ -1539,27 +1554,27 @@
    "level": 1
   },
   {
-   "_key": "k0214",
+   "_key": "k0216",
    "_type": "block",
    "children": [
     {
-     "_key": "k0212",
+     "_key": "k0214",
      "_type": "span",
      "marks": [],
      "text": "Cicerale S, et al. Sensory characterization of the irritant properties of oleocanthal, a natural anti-inflammatory agent in extra virgin olive oils. Chem Senses. 2009;34:333–339. "
     },
     {
-     "_key": "k0213",
+     "_key": "k0215",
      "_type": "span",
      "marks": [
-      "k0211"
+      "k0213"
      ],
      "text": "https://doi.org/10.1093/chemse/bjp006"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0211",
+     "_key": "k0213",
      "_type": "link",
      "href": "https://doi.org/10.1093/chemse/bjp006"
     }
@@ -1569,27 +1584,27 @@
    "level": 1
   },
   {
-   "_key": "k0218",
+   "_key": "k0220",
    "_type": "block",
    "children": [
     {
-     "_key": "k0216",
+     "_key": "k0218",
      "_type": "span",
      "marks": [],
      "text": "Joukar F, et al. Comparative efficacy of extra virgin olive oil versus refined olive oil in the treatment of individuals suffering from constipation: a double-blind randomized clinical trial study. Caspian J Intern Med. 2025;16(4):674–685. "
     },
     {
-     "_key": "k0217",
+     "_key": "k0219",
      "_type": "span",
      "marks": [
-      "k0215"
+      "k0217"
      ],
      "text": "https://doi.org/10.22088/cjim.16.4.674"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0215",
+     "_key": "k0217",
      "_type": "link",
      "href": "https://doi.org/10.22088/cjim.16.4.674"
     }
@@ -1599,27 +1614,27 @@
    "level": 1
   },
   {
-   "_key": "k0222",
+   "_key": "k0224",
    "_type": "block",
    "children": [
     {
-     "_key": "k0220",
+     "_key": "k0222",
      "_type": "span",
      "marks": [],
      "text": "Al-Humadi A, et al. Laxative properties of microencapsulated oleic acid delivered to the distal small intestine in patients with constipation after bariatric surgery or treatment with glucagon-like-peptide 1 analogues. Obes Surg. 2024;34:3807–3812. "
     },
     {
-     "_key": "k0221",
+     "_key": "k0223",
      "_type": "span",
      "marks": [
-      "k0219"
+      "k0221"
      ],
      "text": "https://doi.org/10.1007/s11695-024-07492-y"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0219",
+     "_key": "k0221",
      "_type": "link",
      "href": "https://doi.org/10.1007/s11695-024-07492-y"
     }
@@ -1629,27 +1644,27 @@
    "level": 1
   },
   {
-   "_key": "k0226",
+   "_key": "k0228",
    "_type": "block",
    "children": [
     {
-     "_key": "k0224",
+     "_key": "k0226",
      "_type": "span",
      "marks": [],
      "text": "Covas MI, et al. The effect of polyphenols in olive oil on heart disease risk factors: a randomized trial. Ann Intern Med. 2006;145(5):333–341. "
     },
     {
-     "_key": "k0225",
+     "_key": "k0227",
      "_type": "span",
      "marks": [
-      "k0223"
+      "k0225"
      ],
      "text": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0223",
+     "_key": "k0225",
      "_type": "link",
      "href": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
     }
@@ -1659,27 +1674,27 @@
    "level": 1
   },
   {
-   "_key": "k0230",
+   "_key": "k0232",
    "_type": "block",
    "children": [
     {
-     "_key": "k0228",
+     "_key": "k0230",
      "_type": "span",
      "marks": [],
      "text": "Moreno-Luna R, et al. Olive oil polyphenols decrease blood pressure and improve endothelial function in young women with mild hypertension. Am J Hypertens. 2012;25(12):1299–1304. "
     },
     {
-     "_key": "k0229",
+     "_key": "k0231",
      "_type": "span",
      "marks": [
-      "k0227"
+      "k0229"
      ],
      "text": "https://doi.org/10.1038/ajh.2012.128"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0227",
+     "_key": "k0229",
      "_type": "link",
      "href": "https://doi.org/10.1038/ajh.2012.128"
     }
@@ -1689,27 +1704,27 @@
    "level": 1
   },
   {
-   "_key": "k0234",
+   "_key": "k0236",
    "_type": "block",
    "children": [
     {
-     "_key": "k0232",
+     "_key": "k0234",
      "_type": "span",
      "marks": [],
      "text": "Guasch-Ferré M, et al. Consumption of olive oil and risk of total and cause-specific mortality among U.S. adults. J Am Coll Cardiol. 2022;79(2):101–112. "
     },
     {
-     "_key": "k0233",
+     "_key": "k0235",
      "_type": "span",
      "marks": [
-      "k0231"
+      "k0233"
      ],
      "text": "https://doi.org/10.1016/j.jacc.2021.10.041"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0231",
+     "_key": "k0233",
      "_type": "link",
      "href": "https://doi.org/10.1016/j.jacc.2021.10.041"
     }
@@ -1719,27 +1734,27 @@
    "level": 1
   },
   {
-   "_key": "k0238",
+   "_key": "k0240",
    "_type": "block",
    "children": [
     {
-     "_key": "k0236",
+     "_key": "k0238",
      "_type": "span",
      "marks": [],
      "text": "Xia M, et al. Olive oil consumption and risk of cardiovascular disease and all-cause mortality: a meta-analysis of prospective cohort studies. Front Nutr. 2022;9:1041203. "
     },
     {
-     "_key": "k0237",
+     "_key": "k0239",
      "_type": "span",
      "marks": [
-      "k0235"
+      "k0237"
      ],
      "text": "https://doi.org/10.3389/fnut.2022.1041203"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0235",
+     "_key": "k0237",
      "_type": "link",
      "href": "https://doi.org/10.3389/fnut.2022.1041203"
     }
@@ -1749,27 +1764,27 @@
    "level": 1
   },
   {
-   "_key": "k0242",
+   "_key": "k0244",
    "_type": "block",
    "children": [
     {
-     "_key": "k0240",
+     "_key": "k0242",
      "_type": "span",
      "marks": [],
      "text": "Gentilcore D, et al. Effects of fat on gastric emptying of and the glycemic, insulin, and incretin responses to a carbohydrate meal in type 2 diabetes. J Clin Endocrinol Metab. 2006;91(6):2062–2067. "
     },
     {
-     "_key": "k0241",
+     "_key": "k0243",
      "_type": "span",
      "marks": [
-      "k0239"
+      "k0241"
      ],
      "text": "https://doi.org/10.1210/jc.2005-2644"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0239",
+     "_key": "k0241",
      "_type": "link",
      "href": "https://doi.org/10.1210/jc.2005-2644"
     }
@@ -1779,27 +1794,27 @@
    "level": 1
   },
   {
-   "_key": "k0246",
+   "_key": "k0248",
    "_type": "block",
    "children": [
     {
-     "_key": "k0244",
+     "_key": "k0246",
      "_type": "span",
      "marks": [],
      "text": "Sies CW, Brooker J. Could these be gallstones? Lancet. 2005;365(9468):1388. "
     },
     {
-     "_key": "k0245",
+     "_key": "k0247",
      "_type": "span",
      "marks": [
-      "k0243"
+      "k0245"
      ],
      "text": "https://doi.org/10.1016/S0140-6736(05)66373-8"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0243",
+     "_key": "k0245",
      "_type": "link",
      "href": "https://doi.org/10.1016/S0140-6736(05)66373-8"
     }
@@ -1809,27 +1824,27 @@
    "level": 1
   },
   {
-   "_key": "k0250",
+   "_key": "k0252",
    "_type": "block",
    "children": [
     {
-     "_key": "k0248",
+     "_key": "k0250",
      "_type": "span",
      "marks": [],
      "text": "Marciani L, et al. Enhancement of intragastric acid stability of a fat emulsion meal delays gastric emptying and increases cholecystokinin release and gallbladder contraction. Am J Physiol Gastrointest Liver Physiol. 2007;292:G1607–G1613. "
     },
     {
-     "_key": "k0249",
+     "_key": "k0251",
      "_type": "span",
      "marks": [
-      "k0247"
+      "k0249"
      ],
      "text": "https://doi.org/10.1152/ajpgi.00452.2006"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0247",
+     "_key": "k0249",
      "_type": "link",
      "href": "https://doi.org/10.1152/ajpgi.00452.2006"
     }
@@ -1839,27 +1854,27 @@
    "level": 1
   },
   {
-   "_key": "k0254",
+   "_key": "k0256",
    "_type": "block",
    "children": [
     {
-     "_key": "k0252",
+     "_key": "k0254",
      "_type": "span",
      "marks": [],
      "text": "Castro M, et al. Assessment of Helicobacter pylori eradication by virgin olive oil. Helicobacter. 2012;17:305–311. "
     },
     {
-     "_key": "k0253",
+     "_key": "k0255",
      "_type": "span",
      "marks": [
-      "k0251"
+      "k0253"
      ],
      "text": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0251",
+     "_key": "k0253",
      "_type": "link",
      "href": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
     }
@@ -1869,27 +1884,27 @@
    "level": 1
   },
   {
-   "_key": "k0258",
+   "_key": "k0260",
    "_type": "block",
    "children": [
     {
-     "_key": "k0256",
+     "_key": "k0258",
      "_type": "span",
      "marks": [],
      "text": "Guasch-Ferré M, et al. Changes in olive oil consumption and long-term body weight changes in 3 United States prospective cohort studies. Am J Clin Nutr. 2025;121(5):1149–1156. "
     },
     {
-     "_key": "k0257",
+     "_key": "k0259",
      "_type": "span",
      "marks": [
-      "k0255"
+      "k0257"
      ],
      "text": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0255",
+     "_key": "k0257",
      "_type": "link",
      "href": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
     }
@@ -1899,27 +1914,27 @@
    "level": 1
   },
   {
-   "_key": "k0262",
+   "_key": "k0264",
    "_type": "block",
    "children": [
     {
-     "_key": "k0260",
+     "_key": "k0262",
      "_type": "span",
      "marks": [],
      "text": "Latreille J, et al. Dietary monounsaturated fatty acids intake and risk of skin photoaging. PLoS One. 2012;7:e44490. "
     },
     {
-     "_key": "k0261",
+     "_key": "k0263",
      "_type": "span",
      "marks": [
-      "k0259"
+      "k0261"
      ],
      "text": "https://doi.org/10.1371/journal.pone.0044490"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0259",
+     "_key": "k0261",
      "_type": "link",
      "href": "https://doi.org/10.1371/journal.pone.0044490"
     }
@@ -1929,27 +1944,27 @@
    "level": 1
   },
   {
-   "_key": "k0266",
+   "_key": "k0268",
    "_type": "block",
    "children": [
     {
-     "_key": "k0264",
+     "_key": "k0266",
      "_type": "span",
      "marks": [],
      "text": "Jones AW, et al. Effect of high-fat, high-protein, and high-carbohydrate meals on the pharmacokinetics of a small dose of ethanol. Br J Clin Pharmacol. 1997;44:521–526. "
     },
     {
-     "_key": "k0265",
+     "_key": "k0267",
      "_type": "span",
      "marks": [
-      "k0263"
+      "k0265"
      ],
      "text": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0263",
+     "_key": "k0265",
      "_type": "link",
      "href": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
     }
@@ -1959,27 +1974,27 @@
    "level": 1
   },
   {
-   "_key": "k0270",
+   "_key": "k0272",
    "_type": "block",
    "children": [
     {
-     "_key": "k0268",
+     "_key": "k0270",
      "_type": "span",
      "marks": [],
      "text": "Da Ros A, et al. Complementary untargeted and targeted metabolomics for differentiation of extra virgin olive oils of different origin of purchase based on volatile and phenolic composition and sensory quality. Molecules. 2019;24(16):2896. "
     },
     {
-     "_key": "k0269",
+     "_key": "k0271",
      "_type": "span",
      "marks": [
-      "k0267"
+      "k0269"
      ],
      "text": "https://doi.org/10.3390/molecules24162896"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0267",
+     "_key": "k0269",
      "_type": "link",
      "href": "https://doi.org/10.3390/molecules24162896"
     }
