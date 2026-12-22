@@ -4,8 +4,8 @@
 // Run by .github/workflows/indexnow.yml after each production deploy. Reads
 // the sitemap, fetches every page, hashes its visible text and submits only
 // the URLs whose text changed since the previous run (hashes kept in the file
-// passed as --state, carried between runs by the Actions cache). The first
-// run, with no state, submits everything once.
+// passed as --state, carried between runs as a workflow artifact). A run with
+// no state only records the hashes and submits nothing.
 //
 // Manual use: node scripts/indexnow.mjs --urls /polyphenol-index,/de/olivenoel-polyphenol-index
 //
@@ -74,7 +74,8 @@ async function main() {
     return submit(args.urls.split(",").map((p) => (p.startsWith("http") ? p : ORIGIN + p.trim())));
   }
   const statePath = args.state ?? ".indexnow-state.json";
-  const prev = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : {};
+  const hasState = existsSync(statePath);
+  const prev = hasState ? JSON.parse(readFileSync(statePath, "utf8")) : {};
   const urls = await sitemapUrls();
   const next = {};
   const changed = [];
@@ -84,7 +85,11 @@ async function main() {
       const url = urls[i++];
       try {
         const r = await fetch(url, { redirect: "manual", headers: { "User-Agent": "attimo-indexnow" } });
-        if (r.status !== 200) continue;
+        if (r.status !== 200) {
+          // Keep the old hash, so a page that fails once isn't resubmitted as new.
+          if (prev[url]) next[url] = prev[url];
+          continue;
+        }
         next[url] = textHash(await r.text());
         if (prev[url] !== next[url]) changed.push(url);
       } catch (e) {
@@ -94,6 +99,11 @@ async function main() {
     }
   };
   await Promise.all(Array.from({ length: 8 }, worker));
+  if (!hasState) {
+    console.log(`IndexNow: no earlier state, recorded ${Object.keys(next).length} pages, submitted nothing`);
+    writeFileSync(statePath, JSON.stringify(next));
+    return;
+  }
   console.log(`IndexNow: ${urls.length} sitemap URLs, ${changed.length} changed`);
   if (await submit(changed.sort())) writeFileSync(statePath, JSON.stringify(next));
 }
