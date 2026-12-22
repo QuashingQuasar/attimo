@@ -383,6 +383,18 @@ export const POST_NAV_LABELS: Record<string, Record<string, string>> = {
     "Submit an oil": "Submit",
     "FAQ": "FAQ"
   },
+  "en/drinking-olive-oil": {
+    "What happens right after you drink olive oil?": "First minutes",
+    "What changes after a few weeks?": "Weeks",
+    "What does olive oil do for you over the years?": "Years",
+    "When is the best time to drink olive oil?": "Best time",
+    "Does lemon juice make olive oil work better?": "Lemon",
+    "How much olive oil should you drink a day?": "Amount",
+    "What are the side effects of drinking olive oil?": "Side effects",
+    "Is drinking olive oil better than having it on food?": "On food",
+    "Which olive oil is best to drink?": "Best oil",
+    "FAQ": "FAQ"
+  },
   "en/olive-oil-shot": {
     "What is the olive oil shot?": "Definition",
     "The medicinal compound: polyphenols": "Polyphenols",
