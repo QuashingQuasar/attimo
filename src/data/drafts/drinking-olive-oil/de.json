@@ -1,0 +1,2015 @@
+{
+ "lang": "de",
+ "slug": "olivenoel-trinken",
+ "title": "Was passiert, wenn du jeden Tag Olivenöl trinkst",
+ "seoTitle": "Täglich Olivenöl trinken: Wirkung, Zeitpunkt und Menge",
+ "seoDescription": "Olivenöl trinken: was ein Löffel am Tag für Verdauung, Herz und Gewicht tut, wann du ihn nimmst, wie viel sinnvoll ist und ob Zitrone etwas ändert.",
+ "category": "health",
+ "excerpt": "Was ein Löffel am Tag in den ersten Minuten, in den ersten Wochen und über die Jahre bewirkt, wann du ihn am besten nimmst und wie viel es sein sollte.",
+ "figures": {
+  "drinking-olive-oil-constipation": "Liniendiagramm der Verstopfungswerte vor und nach 4 Wochen mit 2 Esslöffeln Olivenöl am Tag. Natives Olivenöl extra: von 11,3 auf 3,5. Raffiniertes Olivenöl: von 11,4 auf 7,7. Weniger ist besser.",
+  "drinking-olive-oil-timeline": "Zeitstrahl: jeden Tag Olivenöl trinken. Nach 15 Sekunden: ein Kratzen im Hals. Nach 3 Wochen: besser geschütztes Cholesterin. Nach 4 Wochen: weniger Verstopfung. Nach 2 Monaten: Der Blutdruck könnte sinken. Über Jahre: weniger Herzkrankheiten und ein längeres Leben.",
+  "drinking-olive-oil-shot-glass": "Vier Schnapsgläser mit 40 ml. 1 Teelöffel, 5 ml, 40 Kalorien, bedeckt den Boden. 1 Esslöffel, 15 ml, 120 Kalorien, füllt etwas weniger als die Hälfte. 1½ Esslöffel, 22 ml, 175 Kalorien, füllen etwas mehr als die Hälfte. Ein volles Glas, 40 ml, hat 320 Kalorien."
+ },
+ "photos": {
+  "drinking-olive-oil-tasting": "Zwei Hände umschließen ein blaues Verkostungsglas mit Olivenöl",
+  "drinking-olive-oil-koroneiki": "Grüne Koroneiki-Oliven am Baum in Sitia auf Kreta",
+  "drinking-olive-oil-morning": "Ein Schnapsglas Olivenöl zum Frühstück, dazu Espresso, Brot und Feigen",
+  "drinking-olive-oil-lemon": "Ein Shot Olivenöl mit einer Zitronenscheibe neben einer Flasche ATTIMO Picual",
+  "drinking-olive-oil-soup": "Suppe mit weißen Bohnen und Schwarzkohl, darüber rohes Olivenöl",
+  "drinking-olive-oil-bottle": "Eine Flasche ATTIMO Coratina im Vorratsregal"
+ },
+ "credits": {
+  "drinking-olive-oil-koroneiki": "Foto: Petro Stelte, CC BY-SA 4.0"
+ },
+ "coverAlt": "Sieben Schnapsgläser mit Olivenöl in einer Reihe, das erste ist leer",
+ "cover": "/figures/drinking-olive-oil/drinking-olive-oil-cover.webp",
+ "body": [
+  {
+   "_key": "k0001",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0002",
+     "_type": "span",
+     "marks": [],
+     "text": "Manche beginnen den Tag mit einem Löffel Olivenöl. Andere nehmen ihn vor dem Schlafengehen, oft mit einem Spritzer Zitrone, für die Verdauung, das Herz oder die Haut."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0003",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0004",
+     "_type": "span",
+     "marks": [],
+     "text": "Nach einem Löffel bemerkst du vor allem den bitteren Geschmack und ein Kratzen im Hals. Die Veränderungen, auf die viele hoffen, brauchen Zeit: bei der Verdauung ein paar Wochen, beim Herzen Jahre."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0005",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0006",
+     "_type": "span",
+     "marks": [],
+     "text": "Wie viel du davon merkst, hängt davon ab, wie oft du Olivenöl trinkst, was es in deiner Ernährung ersetzt und welches du auswählst."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0007",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0008",
+     "_type": "span",
+     "marks": [],
+     "text": "Kurz gefasst"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0009",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0010",
+     "_type": "span",
+     "marks": [],
+     "text": "Ein frisches natives Olivenöl extra kratzt innerhalb von Sekunden hinten im Hals. Das Kratzen kommt von Oleocanthal, einem seiner Polyphenole."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0011",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0012",
+     "_type": "span",
+     "marks": [],
+     "text": "Nach 4 Wochen mit 2 Esslöffeln am Tag hatten Menschen mit chronischer Verstopfung deutlich weniger Beschwerden. Polyphenolreiche Olivenöle tragen außerdem innerhalb von 3 Wochen dazu bei, dein Cholesterin vor Oxidation zu schützen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0013",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0014",
+     "_type": "span",
+     "marks": [],
+     "text": "Über die Jahre haben Menschen, die täglich Olivenöl zu sich nehmen, seltener Herzkrankheiten und leben länger. Am deutlichsten ist das, wenn es Butter ersetzt."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0015",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0016",
+     "_type": "span",
+     "marks": [],
+     "text": "Du kannst es zu jeder Tageszeit trinken. Wenn du einen empfindlichen Magen hast, nimm es zum Essen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0017",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0018",
+     "_type": "span",
+     "marks": [],
+     "text": "Mit Zitrone trinkt sich Olivenöl leichter. Gallensteine spült sie nicht aus."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0019",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0020",
+     "_type": "span",
+     "marks": [],
+     "text": "Fang mit 1 Esslöffel am Tag an, das ist etwas weniger als die Hälfte eines Schnapsglases mit 40 ml. Ab etwa 20 g, also anderthalb Esslöffeln, flacht der Nutzen ab."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0021",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0022",
+     "_type": "span",
+     "marks": [],
+     "text": "Übelkeit und weicher Stuhl sind die häufigsten Nebenwirkungen, meist nach großen Mengen auf einmal."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0023",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0024",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivenöl im Essen zählt genauso viel wie Olivenöl vom Löffel."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0025",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0026",
+     "_type": "span",
+     "marks": [],
+     "text": "In einem Esslöffel können 2 mg Polyphenole stecken oder 15 mg, je nach Olivenöl."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0027",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0028",
+     "_type": "span",
+     "marks": [],
+     "text": "Was passiert direkt nach dem Trinken von Olivenöl?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0029",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0030",
+     "_type": "span",
+     "marks": [],
+     "text": "Zuerst schmeckst du es: Ein frisches natives Olivenöl extra ist bitter und kratzt hinten im Hals. Am stärksten ist das Kratzen nach etwa 15 Sekunden, innerhalb weniger Minuten lässt es nach. Viele müssen davon husten."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0031",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0032",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-tasting@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0033",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0034",
+     "_type": "span",
+     "marks": [],
+     "text": "Der Auslöser ist Oleocanthal, eines der Polyphenole im Olivenöl. Oliven bilden diese Stoffe, um sich vor Sonne und Insekten zu schützen. Oleocanthal wirkt auf einen Rezeptor, der im Rachen sitzt und sonst kaum irgendwo im Mund. Ibuprofen wirkt auf denselben Rezeptor, deshalb kratzt eine aufgelöste Tablette an derselben Stelle."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0035",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0036",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-koroneiki@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0038",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0039",
+     "_type": "span",
+     "marks": [],
+     "text": "Danach geht es langsam weiter, denn Fett sorgt dafür, dass sich der Magen gemächlicher leert. In den Stunden darauf nimmt dein Darm das Fett zusammen mit den Polyphenolen auf. "
+    },
+    {
+     "_key": "k0040",
+     "_type": "span",
+     "marks": [
+      "k0037"
+     ],
+     "text": "Was sind Polyphenole im Olivenöl?"
+    },
+    {
+     "_key": "k0041",
+     "_type": "span",
+     "marks": [],
+     "text": " erklärt, was die einzelnen Polyphenole bewirken."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0037",
+     "_type": "link",
+     "href": "/de/blog/polyphenole-im-olivenoel"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0042",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0043",
+     "_type": "span",
+     "marks": [],
+     "text": "Was verändert sich nach ein paar Wochen?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0044",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0045",
+     "_type": "span",
+     "marks": [],
+     "text": "Nach ein paar Wochen mit täglichem Olivenöl zeigen sich die ersten Veränderungen in der Verdauung und im Blut."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0046",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0047",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivenöl hilft bei Verstopfung"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0048",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0049",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivenöl macht den Stuhl weicher und bringt den Darm in Bewegung. Fett, das bis ans Ende des Dünndarms gelangt, sorgt dafür, dass der Darm seinen Inhalt schneller weiterschiebt."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0050",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0051",
+     "_type": "span",
+     "marks": [],
+     "text": "In einer Studie von 2025 tranken 140 Erwachsene mit chronischer Verstopfung 4 Wochen lang 2 Esslöffel rohes Olivenöl am Tag. Die Hälfte bekam natives Olivenöl extra. Die anderen bekamen raffiniertes Olivenöl, das genauso viel Fett und kaum Polyphenole enthält. Die Forschenden bewerteten Beschwerden wie harten Stuhl und starkes Pressen mit Punkten."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0052",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0053",
+     "_type": "span",
+     "marks": [],
+     "text": "Beiden Gruppen ging es danach besser, am deutlichsten mit nativem Olivenöl extra: Dort sank der Durchschnitt von 11,3 auf 3,5 Punkte. Mit raffiniertem Olivenöl ging er von 11,4 auf 7,7 zurück."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0054",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0055",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-constipation@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0056",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0057",
+     "_type": "span",
+     "marks": [],
+     "text": "Alle in dieser Studie nahmen irgendein Olivenöl, ein Teil der Besserung wäre also vielleicht auch ohne eingetreten. Wenn Verstopfung für dich neu ist oder wochenlang anhält, lass sie ärztlich abklären."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0058",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0059",
+     "_type": "span",
+     "marks": [],
+     "text": "Polyphenole helfen, dein Cholesterin zu schützen"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0060",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0061",
+     "_type": "span",
+     "marks": [],
+     "text": "Polyphenole tragen dazu bei, das LDL-Cholesterin in deinem Blut vor Oxidation zu schützen, derselben Reaktion, die einen aufgeschnittenen Apfel braun werden lässt. Es ist das oxidierte LDL, das sich in den Arterienwänden festsetzt und sie mit den Jahren verengt."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0062",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0063",
+     "_type": "span",
+     "marks": [],
+     "text": "Dieser Effekt lässt sich innerhalb von 3 Wochen messen. Als 200 Männer täglich 25 ml Olivenöl nahmen, sank ihr oxidiertes LDL am stärksten mit dem Olivenöl, das die meisten Polyphenole enthielt."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0064",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0065",
+     "_type": "span",
+     "marks": [],
+     "text": "Auch der Blutdruck könnte sinken. In einer kleinen Studie nahmen 24 junge Frauen mit leicht erhöhtem Blutdruck 2 Monate lang täglich Olivenöl. Mit einem polyphenolreichen Olivenöl sank der obere Wert um etwa 8 mmHg. Mit einem Olivenöl ohne Polyphenole veränderte er sich nicht signifikant."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0066",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0067",
+     "_type": "span",
+     "marks": [],
+     "text": "Was bringt dir Olivenöl über die Jahre?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0068",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0069",
+     "_type": "span",
+     "marks": [],
+     "text": "Über die Jahre bekommen Menschen, die täglich Olivenöl zu sich nehmen, seltener Herzkrankheiten und leben länger. In den USA begleiteten Forschende 92.383 Erwachsene 28 Jahre lang. Wer mehr als einen halben Esslöffel am Tag nahm, hatte ein um 19 % geringeres Risiko, in dieser Zeit zu sterben, als Menschen, die selten Olivenöl zu sich nahmen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0070",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0071",
+     "_type": "span",
+     "marks": [],
+     "text": "Wer gern Olivenöl isst, isst oft auch mehr Gemüse, das Öl allein erklärt den Unterschied also nicht. Deutlich ins Gewicht fiel, was es ersetzte: Anstelle von Butter, Margarine oder Mayonnaise ging Olivenöl mit einem längeren Leben einher. Anstelle anderer Pflanzenöle machte es keinen Unterschied."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0072",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0073",
+     "_type": "span",
+     "marks": [],
+     "text": "Daraus ergibt sich ein einfacher Weg, es in deinen Tag einzubauen: Wenn du zum Frühstück einen Löffel nimmst, lass die Butter auf dem Brot weg."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0074",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0075",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-timeline@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0076",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0077",
+     "_type": "span",
+     "marks": [],
+     "text": "Wann ist die beste Zeit, um Olivenöl zu trinken?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0078",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0079",
+     "_type": "span",
+     "marks": [],
+     "text": "Du kannst Olivenöl zu jeder Tageszeit trinken. Keine Studie hat gezeigt, dass der Nutzen von der Uhrzeit abhängt. Such dir also einen Moment aus, an den du leicht denkst."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0080",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0081",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-morning@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0082",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0083",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Morgens auf nüchternen Magen"
+    },
+    {
+     "_key": "k0084",
+     "_type": "span",
+     "marks": [],
+     "text": " — der beliebteste Moment und eine Gewohnheit, die sich leicht beibehalten lässt. Wenn dir davon flau wird, nimm es zum Frühstück."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0085",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0086",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Vor dem Essen"
+    },
+    {
+     "_key": "k0087",
+     "_type": "span",
+     "marks": [],
+     "text": " — Fett bremst den Magen. In einer Studie mit 6 Männern mit Typ-2-Diabetes ließen 30 ml Olivenöl eine halbe Stunde vor einer Portion Kartoffelpüree den Blutzucker später und langsamer ansteigen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0088",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0089",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Zum Essen"
+    },
+    {
+     "_key": "k0090",
+     "_type": "span",
+     "marks": [],
+     "text": " — am schonendsten für den Magen. Das Fett hilft dir auch, die Vitamine A, D, E und K aus dem Essen aufzunehmen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0091",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0092",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Vor dem Schlafengehen"
+    },
+    {
+     "_key": "k0093",
+     "_type": "span",
+     "marks": [],
+     "text": " — in Ordnung, wenn es dir bekommt. Ob es beim Schlafen oder Abnehmen hilft, hat niemand untersucht. Wenn du nachts Sodbrennen bekommst, nimm es früher."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0094",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0095",
+     "_type": "span",
+     "marks": [],
+     "text": "Wirkt Olivenöl mit Zitronensaft besser?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0096",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0097",
+     "_type": "span",
+     "marks": [],
+     "text": "Mit Zitronensaft trinkt sich Olivenöl leichter, weil die Säure das ölige Gefühl im Mund mildert. Ein wenig Vitamin C bekommst du auch dazu. Dass Olivenöl dadurch gesünder wird, hat keine Studie gezeigt."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0098",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0099",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-lemon@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0100",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0101",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivenöl und Zitrone spülen keine Gallensteine aus"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0102",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0103",
+     "_type": "span",
+     "marks": [],
+     "text": "Vielleicht hast du gelesen, dass ein großes Glas Olivenöl mit Zitronensaft die Gallenblase reinigen soll. Danach werden auch weiche grüne Klümpchen ausgeschieden. Als Ärzte solche Klümpchen untersuchen ließen, stellte sich heraus, dass sie aus dem Olivenöl und dem Zitronensaft selbst bestanden."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0104",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0105",
+     "_type": "span",
+     "marks": [],
+     "text": "Wenn du Gallensteine hast, sprich mit deinem Arzt oder deiner Ärztin, bevor du anfängst, Olivenöl zu trinken. Durch Fett zieht sich die Gallenblase zusammen, und das kann Schmerzen auslösen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0106",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0107",
+     "_type": "span",
+     "marks": [],
+     "text": "Wie viel Olivenöl solltest du am Tag trinken?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0108",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0109",
+     "_type": "span",
+     "marks": [],
+     "text": "Fang mit 1 Esslöffel am Tag an. In Studien mit fast einer Million Menschen wuchs der Nutzen bis etwa 20 g am Tag (anderthalb Esslöffel). Darüber hinaus flachte er ab."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0110",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0111",
+     "_type": "span",
+     "marks": [],
+     "text": "Ein Schnapsglas mit 40 ml ist mit einem Esslöffel etwas weniger als halb voll, das sind 120 Kalorien. Mit anderthalb Esslöffeln ist es etwas mehr als halb voll, das sind 175 Kalorien. Ein volles Glas hat 320."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0112",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0113",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-shot-glass@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0115",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0116",
+     "_type": "span",
+     "marks": [],
+     "text": "Das Olivenöl auf deinem Salat zählt zu denselben 20 g dazu. "
+    },
+    {
+     "_key": "k0117",
+     "_type": "span",
+     "marks": [
+      "k0114"
+     ],
+     "text": "Wie viel Olivenöl pro Tag?"
+    },
+    {
+     "_key": "k0118",
+     "_type": "span",
+     "marks": [],
+     "text": " zeigt, was für welche Menge belegt ist."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0114",
+     "_type": "link",
+     "href": "/de/blog/wie-viel-olivenoel-pro-tag"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0119",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0120",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivenöl trinken und dein Gewicht"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0122",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0123",
+     "_type": "span",
+     "marks": [],
+     "text": "Ein Esslöffel am Tag bringt 120 Kalorien zusätzlich, mit der Zeit nimmst du also zu, wenn sich sonst nichts ändert. Anstelle von Butter wird Olivenöl mit einer etwas geringeren Gewichtszunahme in Verbindung gebracht. Olivenöl allein lässt dich nicht abnehmen, egal ob du es morgens oder vor dem Schlafengehen trinkst. "
+    },
+    {
+     "_key": "k0124",
+     "_type": "span",
+     "marks": [
+      "k0121"
+     ],
+     "text": "Ist Olivenöl ein natürliches Ozempic?"
+    },
+    {
+     "_key": "k0125",
+     "_type": "span",
+     "marks": [],
+     "text": " erklärt, was es mit deinem Appetit macht."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0121",
+     "_type": "link",
+     "href": "/de/blog/olivenoel-natuerliches-ozempic"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0126",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0127",
+     "_type": "span",
+     "marks": [],
+     "text": "Welche Nebenwirkungen hat es, Olivenöl zu trinken?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0128",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0129",
+     "_type": "span",
+     "marks": [],
+     "text": "Die häufigsten Nebenwirkungen sind Übelkeit und weicher Stuhl, meist nach großen Mengen auf einmal. In 2 kleinen Studien mit 30 g am Tag hörten 13 von 60 Personen wegen des Geschmacks oder wegen Übelkeit auf."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0130",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0131",
+     "_type": "span",
+     "marks": [],
+     "text": "Ein paar Dinge helfen:"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0132",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0133",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Kleinere Mengen"
+    },
+    {
+     "_key": "k0134",
+     "_type": "span",
+     "marks": [],
+     "text": " — fang mit einem Teelöffel an und steigere dich über ein bis zwei Wochen auf einen Esslöffel."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0135",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0136",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Etwas zu essen"
+    },
+    {
+     "_key": "k0137",
+     "_type": "span",
+     "marks": [],
+     "text": " — ein Stück Brot oder ein paar Bissen vom Frühstück beruhigen den Magen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0138",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0139",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Zwei Portionen"
+    },
+    {
+     "_key": "k0140",
+     "_type": "span",
+     "marks": [],
+     "text": " — nimm die eine Hälfte morgens und die andere abends."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0141",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0142",
+     "_type": "span",
+     "marks": [],
+     "text": "Frag vorher deinen Arzt oder deine Ärztin, wenn du Gallensteine hast, Medikamente nimmst oder chronisch krank bist."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0143",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0144",
+     "_type": "span",
+     "marks": [],
+     "text": "Ist Olivenöl trinken besser als Olivenöl im Essen?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0145",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0146",
+     "_type": "span",
+     "marks": [],
+     "text": "Nein, Olivenöl im Essen zählt genauso viel. In den Langzeitstudien nahmen es die Menschen zu ihren Mahlzeiten: auf Salat, auf Brot und beim Kochen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0147",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0148",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-soup@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0149",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0150",
+     "_type": "span",
+     "marks": [],
+     "text": "Es zu trinken hat 2 praktische Vorteile. Du weißt, wie viel du genommen hast, was beim Gießen aus der Flasche schwer zu schätzen ist. Außerdem nimmst du es roh und bekommst so alle Polyphenole, die Hitze zum Teil abbauen würde."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0151",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0152",
+     "_type": "span",
+     "marks": [],
+     "text": "An Tagen, an denen du keine Lust auf einen Löffel pur hast, gib denselben Esslöffel über warmes Gemüse, eine Suppe oder eine Scheibe Brot."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0153",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0154",
+     "_type": "span",
+     "marks": [],
+     "text": "Welches Olivenöl eignet sich am besten zum Trinken?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0155",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0156",
+     "_type": "span",
+     "marks": [],
+     "text": "Am besten eignet sich ein frisches natives Olivenöl extra mit einem hohen Polyphenolwert. Kalorien hat jedes Olivenöl gleich viele, bei den Polyphenolen sind die Unterschiede groß. Ein durchschnittliches natives Olivenöl extra aus dem Supermarkt hat etwa 2 mg pro Esslöffel. ATTIMO Coratina 26/27 hat 15 mg."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0157",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0158",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Erntedatum"
+    },
+    {
+     "_key": "k0159",
+     "_type": "span",
+     "marks": [],
+     "text": " — Polyphenole bauen sich mit der Zeit ab, nimm also die jüngste Ernte."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0161",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0162",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Polyphenolwert"
+    },
+    {
+     "_key": "k0163",
+     "_type": "span",
+     "marks": [],
+     "text": " — angegeben in mg/kg und mit einem Laborbericht belegt. Der "
+    },
+    {
+     "_key": "k0164",
+     "_type": "span",
+     "marks": [
+      "k0160"
+     ],
+     "text": "Olivenöl-Polyphenol-Index"
+    },
+    {
+     "_key": "k0165",
+     "_type": "span",
+     "marks": [],
+     "text": " führt Marken auf, die ihren Wert veröffentlichen."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0160",
+     "_type": "link",
+     "href": "/de/olivenoel-polyphenol-index"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0166",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0167",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Geschmack"
+    },
+    {
+     "_key": "k0168",
+     "_type": "span",
+     "marks": [],
+     "text": " — Bitterkeit und ein Kratzen im Hals sind Zeichen dafür, dass Polyphenole drin sind."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0169",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0170",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-bottle@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0172",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0173",
+     "_type": "span",
+     "marks": [],
+     "text": "Mehr zur Auswahl steht im Artikel über "
+    },
+    {
+     "_key": "k0174",
+     "_type": "span",
+     "marks": [
+      "k0171"
+     ],
+     "text": "Olivenöl-Shots"
+    },
+    {
+     "_key": "k0175",
+     "_type": "span",
+     "marks": [],
+     "text": "."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0171",
+     "_type": "link",
+     "href": "/de/blog/olivenoel-shot"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0176",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0177",
+     "_type": "span",
+     "marks": [],
+     "text": "Fang mit einem Esslöffel am Tag an, 4 Wochen lang"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0178",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0179",
+     "_type": "span",
+     "marks": [],
+     "text": "Vier Wochen reichen, um bei der Verdauung einen Unterschied zu merken und herauszufinden, welcher Moment zu dir passt. Nimm 1 Esslöffel am Tag zu einem festen Zeitpunkt, zum Beispiel beim Kaffeekochen. Lass dafür Butter oder ein anderes Fett weg."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0180",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0181",
+     "_type": "span",
+     "marks": [],
+     "text": "Danach machst du so weiter, wie es dir am besten schmeckt, vom Löffel oder im Essen. Der Nutzen für dein Herz kommt mit den Jahren, die folgen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0182",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0183",
+     "_type": "span",
+     "marks": [],
+     "text": "FAQ"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0184",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0185",
+     "_type": "span",
+     "marks": [],
+     "text": "Ist es unbedenklich, jeden Tag Olivenöl zu trinken?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0186",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0187",
+     "_type": "span",
+     "marks": [],
+     "text": "Ja, 1 bis 2 Esslöffel am Tag sind für die meisten Menschen unbedenklich. Rechne die Kalorien zu deinem Essen dazu: etwa 120 pro Esslöffel."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0188",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0189",
+     "_type": "span",
+     "marks": [],
+     "text": "Ist Olivenöl trinken gut für die Haut?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0190",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0191",
+     "_type": "span",
+     "marks": [],
+     "text": "Vielleicht, aber das Trinken selbst hat niemand untersucht. In einer Studie mit 2.919 Erwachsenen in Frankreich hatten diejenigen, die mehr von ihrem Fett aus Olivenöl bezogen, weniger Sonnenschäden im Gesicht."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0192",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0193",
+     "_type": "span",
+     "marks": [],
+     "text": "Unterbricht Olivenöl das Fasten?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0194",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0195",
+     "_type": "span",
+     "marks": [],
+     "text": "Ja, ein Esslöffel hat etwa 120 Kalorien. Kohlenhydrate oder Eiweiß enthält er nicht."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0196",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0197",
+     "_type": "span",
+     "marks": [],
+     "text": "Sollte man vor dem Alkohol Olivenöl trinken?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0198",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0199",
+     "_type": "span",
+     "marks": [],
+     "text": "Iss lieber eine Mahlzeit. Essen im Magen senkt den Höchstwert des Alkohols im Blut. Ein Löffel Olivenöl allein wurde nicht untersucht."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0200",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0201",
+     "_type": "span",
+     "marks": [],
+     "text": "Kann man normales Olivenöl trinken?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0202",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0203",
+     "_type": "span",
+     "marks": [],
+     "text": "Ja, aber natives Olivenöl extra ist die bessere Wahl. Normales Olivenöl ist größtenteils raffiniert, und dabei gehen fast alle Polyphenole verloren."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0204",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0205",
+     "_type": "span",
+     "marks": [],
+     "text": "Warum muss man von Olivenöl husten?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0206",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0207",
+     "_type": "span",
+     "marks": [],
+     "text": "Oleocanthal, eines seiner Polyphenole, reizt einen Rezeptor im Rachen. Das ist harmlos und lässt innerhalb weniger Minuten nach."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0208",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0209",
+     "_type": "span",
+     "marks": [],
+     "text": "Quellen"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0211",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0212",
+     "_type": "span",
+     "marks": [],
+     "text": "Peyrot des Gachons C, et al. Unusual pungency from extra-virgin olive oil is attributable to restricted spatial expression of the receptor of oleocanthal. J Neurosci. 2011;31(3):999–1009. "
+    },
+    {
+     "_key": "k0213",
+     "_type": "span",
+     "marks": [
+      "k0210"
+     ],
+     "text": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0210",
+     "_type": "link",
+     "href": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0215",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0216",
+     "_type": "span",
+     "marks": [],
+     "text": "Cicerale S, et al. Sensory characterization of the irritant properties of oleocanthal, a natural anti-inflammatory agent in extra virgin olive oils. Chem Senses. 2009;34:333–339. "
+    },
+    {
+     "_key": "k0217",
+     "_type": "span",
+     "marks": [
+      "k0214"
+     ],
+     "text": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0214",
+     "_type": "link",
+     "href": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0219",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0220",
+     "_type": "span",
+     "marks": [],
+     "text": "Joukar F, et al. Comparative efficacy of extra virgin olive oil versus refined olive oil in the treatment of individuals suffering from constipation: a double-blind randomized clinical trial study. Caspian J Intern Med. 2025;16(4):674–685. "
+    },
+    {
+     "_key": "k0221",
+     "_type": "span",
+     "marks": [
+      "k0218"
+     ],
+     "text": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0218",
+     "_type": "link",
+     "href": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0223",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0224",
+     "_type": "span",
+     "marks": [],
+     "text": "Al-Humadi A, et al. Laxative properties of microencapsulated oleic acid delivered to the distal small intestine in patients with constipation after bariatric surgery or treatment with glucagon-like-peptide 1 analogues. Obes Surg. 2024;34:3807–3812. "
+    },
+    {
+     "_key": "k0225",
+     "_type": "span",
+     "marks": [
+      "k0222"
+     ],
+     "text": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0222",
+     "_type": "link",
+     "href": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0227",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0228",
+     "_type": "span",
+     "marks": [],
+     "text": "Covas MI, et al. The effect of polyphenols in olive oil on heart disease risk factors: a randomized trial. Ann Intern Med. 2006;145(5):333–341. "
+    },
+    {
+     "_key": "k0229",
+     "_type": "span",
+     "marks": [
+      "k0226"
+     ],
+     "text": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0226",
+     "_type": "link",
+     "href": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0231",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0232",
+     "_type": "span",
+     "marks": [],
+     "text": "Moreno-Luna R, et al. Olive oil polyphenols decrease blood pressure and improve endothelial function in young women with mild hypertension. Am J Hypertens. 2012;25(12):1299–1304. "
+    },
+    {
+     "_key": "k0233",
+     "_type": "span",
+     "marks": [
+      "k0230"
+     ],
+     "text": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0230",
+     "_type": "link",
+     "href": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0235",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0236",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Consumption of olive oil and risk of total and cause-specific mortality among U.S. adults. J Am Coll Cardiol. 2022;79(2):101–112. "
+    },
+    {
+     "_key": "k0237",
+     "_type": "span",
+     "marks": [
+      "k0234"
+     ],
+     "text": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0234",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0239",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0240",
+     "_type": "span",
+     "marks": [],
+     "text": "Xia M, et al. Olive oil consumption and risk of cardiovascular disease and all-cause mortality: a meta-analysis of prospective cohort studies. Front Nutr. 2022;9:1041203. "
+    },
+    {
+     "_key": "k0241",
+     "_type": "span",
+     "marks": [
+      "k0238"
+     ],
+     "text": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0238",
+     "_type": "link",
+     "href": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0243",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0244",
+     "_type": "span",
+     "marks": [],
+     "text": "Gentilcore D, et al. Effects of fat on gastric emptying of and the glycemic, insulin, and incretin responses to a carbohydrate meal in type 2 diabetes. J Clin Endocrinol Metab. 2006;91(6):2062–2067. "
+    },
+    {
+     "_key": "k0245",
+     "_type": "span",
+     "marks": [
+      "k0242"
+     ],
+     "text": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0242",
+     "_type": "link",
+     "href": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0247",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0248",
+     "_type": "span",
+     "marks": [],
+     "text": "Sies CW, Brooker J. Could these be gallstones? Lancet. 2005;365(9468):1388. "
+    },
+    {
+     "_key": "k0249",
+     "_type": "span",
+     "marks": [
+      "k0246"
+     ],
+     "text": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0246",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0251",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0252",
+     "_type": "span",
+     "marks": [],
+     "text": "Marciani L, et al. Enhancement of intragastric acid stability of a fat emulsion meal delays gastric emptying and increases cholecystokinin release and gallbladder contraction. Am J Physiol Gastrointest Liver Physiol. 2007;292:G1607–G1613. "
+    },
+    {
+     "_key": "k0253",
+     "_type": "span",
+     "marks": [
+      "k0250"
+     ],
+     "text": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0250",
+     "_type": "link",
+     "href": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0255",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0256",
+     "_type": "span",
+     "marks": [],
+     "text": "Castro M, et al. Assessment of Helicobacter pylori eradication by virgin olive oil. Helicobacter. 2012;17:305–311. "
+    },
+    {
+     "_key": "k0257",
+     "_type": "span",
+     "marks": [
+      "k0254"
+     ],
+     "text": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0254",
+     "_type": "link",
+     "href": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0259",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0260",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Changes in olive oil consumption and long-term body weight changes in 3 United States prospective cohort studies. Am J Clin Nutr. 2025;121(5):1149–1156. "
+    },
+    {
+     "_key": "k0261",
+     "_type": "span",
+     "marks": [
+      "k0258"
+     ],
+     "text": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0258",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0263",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0264",
+     "_type": "span",
+     "marks": [],
+     "text": "Latreille J, et al. Dietary monounsaturated fatty acids intake and risk of skin photoaging. PLoS One. 2012;7:e44490. "
+    },
+    {
+     "_key": "k0265",
+     "_type": "span",
+     "marks": [
+      "k0262"
+     ],
+     "text": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0262",
+     "_type": "link",
+     "href": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0267",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0268",
+     "_type": "span",
+     "marks": [],
+     "text": "Jones AW, et al. Effect of high-fat, high-protein, and high-carbohydrate meals on the pharmacokinetics of a small dose of ethanol. Br J Clin Pharmacol. 1997;44:521–526. "
+    },
+    {
+     "_key": "k0269",
+     "_type": "span",
+     "marks": [
+      "k0266"
+     ],
+     "text": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0266",
+     "_type": "link",
+     "href": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0271",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0272",
+     "_type": "span",
+     "marks": [],
+     "text": "Da Ros A, et al. Complementary untargeted and targeted metabolomics for differentiation of extra virgin olive oils of different origin of purchase based on volatile and phenolic composition and sensory quality. Molecules. 2019;24(16):2896. "
+    },
+    {
+     "_key": "k0273",
+     "_type": "span",
+     "marks": [
+      "k0270"
+     ],
+     "text": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0270",
+     "_type": "link",
+     "href": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,2015 @@
+{
+ "lang": "cs",
+ "slug": "piti-olivoveho-oleje",
+ "title": "Co se stane, když budeš každý den pít olivový olej",
+ "seoTitle": "Pití olivového oleje každý den: účinky, kdy a kolik",
+ "seoDescription": "Co pití olivového oleje (lžíce denně) udělá s trávením, srdcem a váhou, kdy ho pít, kolik si dát a jestli na citronu záleží.",
+ "category": "health",
+ "excerpt": "Co lžíce denně udělá v prvních minutách, v prvních týdnech a během let. A taky kdy si ji dát a kolik oleje stačí.",
+ "figures": {
+  "drinking-olive-oil-constipation": "Graf skóre zácpy před 4 týdny se 2 lžícemi olivového oleje denně a po nich. Extra panenský olivový olej: z 11,3 na 3,5. Rafinovaný olivový olej: z 11,4 na 7,7. Nižší je lepší.",
+  "drinking-olive-oil-timeline": "Časová osa každodenního pití olivového oleje. Po 15 vteřinách: pálení v krku. Po 3 týdnech: lépe chráněný cholesterol. Po 4 týdnech: mírnější zácpa. Po 2 měsících: krevní tlak může klesnout. Během let: méně srdečních onemocnění a delší život.",
+  "drinking-olive-oil-shot-glass": "Čtyři 40ml panákové skleničky. 1 lžička, 5 ml, 40 kalorií, zakryje dno. 1 lžíce, 15 ml, 120 kalorií, sahá kousek pod polovinu. 1½ lžíce, 22 ml, 175 kalorií, sahá kousek nad polovinu. Plná sklenička, 40 ml, má 320 kalorií."
+ },
+ "photos": {
+  "drinking-olive-oil-tasting": "Dlaně kolem modré degustační skleničky s olivovým olejem",
+  "drinking-olive-oil-koroneiki": "Zelené olivy Koroneiki na stromě v Sitii na Krétě",
+  "drinking-olive-oil-morning": "Panák olivového oleje u snídaně s espresem, chlebem a fíky",
+  "drinking-olive-oil-lemon": "Panák olivového oleje s plátkem citronu vedle lahve ATTIMO Picual",
+  "drinking-olive-oil-soup": "Polévka z bílých fazolí a černé kapusty zakápnutá syrovým olivovým olejem",
+  "drinking-olive-oil-bottle": "Lahev ATTIMO Coratina na polici ve spíži"
+ },
+ "credits": {
+  "drinking-olive-oil-koroneiki": "Foto: Petro Stelte, CC BY-SA 4.0"
+ },
+ "coverAlt": "Sedm panákových skleniček s olivovým olejem v řadě, první je prázdná",
+ "cover": "/figures/drinking-olive-oil/drinking-olive-oil-cover.webp",
+ "body": [
+  {
+   "_key": "k0001",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0002",
+     "_type": "span",
+     "marks": [],
+     "text": "Někdo začíná den lžící olivového oleje. Jiný si ji dá před spaním, často s trochou citronové šťávy, kvůli trávení, srdci nebo pleti."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0003",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0004",
+     "_type": "span",
+     "marks": [],
+     "text": "Po jedné lžíci si všimneš hlavně hořké chuti a pálení v krku. Změny, ve které lidé doufají, přicházejí časem: u trávení za pár týdnů, u srdce za roky."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0005",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0006",
+     "_type": "span",
+     "marks": [],
+     "text": "Kolik toho poznáš, záleží na tom, jak často olivový olej piješ, co ve tvém jídelníčku nahradí a jaký si vybereš."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0007",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0008",
+     "_type": "span",
+     "marks": [],
+     "text": "Ve zkratce"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0009",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0010",
+     "_type": "span",
+     "marks": [],
+     "text": "Čerstvý extra panenský olivový olej začne během pár vteřin pálit vzadu v krku. Pálení způsobuje oleokantal, jeden z jeho polyfenolů."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0011",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0012",
+     "_type": "span",
+     "marks": [],
+     "text": "Po 4 týdnech se 2 lžícemi denně měli lidé s chronickou zácpou mnohem méně potíží. Olivové oleje bohaté na polyfenoly také do 3 týdnů pomáhají chránit cholesterol před oxidací."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0013",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0014",
+     "_type": "span",
+     "marks": [],
+     "text": "Lidé, kteří si olivový olej dávají každý den, mají v průběhu let méně srdečních onemocnění a žijí déle. Nejzřetelnější je to tam, kde olej nahradí máslo."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0015",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0016",
+     "_type": "span",
+     "marks": [],
+     "text": "Pít ho můžeš kdykoli během dne. Pokud máš citlivý žaludek, dej si ho s jídlem."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0017",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0018",
+     "_type": "span",
+     "marks": [],
+     "text": "S citronem se olivový olej pije snáz. Žlučové kameny nevyplaví."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0019",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0020",
+     "_type": "span",
+     "marks": [],
+     "text": "Začni s 1 lžící denně, to je o něco méně než polovina 40ml panákové skleničky. Přínos přestává růst zhruba u 20 g, tedy u lžíce a půl."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0021",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0022",
+     "_type": "span",
+     "marks": [],
+     "text": "Nejčastější vedlejší účinky jsou nevolnost a řídká stolice, většinou po velkém množství najednou."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0023",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0024",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivový olej v jídle se počítá stejně jako olivový olej ze lžíce."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0025",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0026",
+     "_type": "span",
+     "marks": [],
+     "text": "Lžíce může obsahovat 2 mg polyfenolů, nebo taky 15 mg. Záleží na tom, jaký olivový olej to je."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0027",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0028",
+     "_type": "span",
+     "marks": [],
+     "text": "Co se děje hned po vypití olivového oleje?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0029",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0030",
+     "_type": "span",
+     "marks": [],
+     "text": "Nejdřív ucítíš chuť: čerstvý extra panenský olivový olej je hořký a pálí vzadu v krku. Pálení je nejsilnější asi po 15 vteřinách a během několika minut odezní. Hodně lidí se po něm rozkašle."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0031",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0032",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-tasting@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0033",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0034",
+     "_type": "span",
+     "marks": [],
+     "text": "Může za to oleokantal, jeden z polyfenolů v olivovém oleji. Olivy si tyto látky vytvářejí, aby se chránily před sluncem a hmyzem. Oleokantal působí na receptor, který máš v krku a jinde v ústech skoro nikde. Na stejný receptor působí i ibuprofen, a proto rozpuštěná tableta pálí na stejném místě."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0035",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0036",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-koroneiki@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0038",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0039",
+     "_type": "span",
+     "marks": [],
+     "text": "Dál už jde všechno pomalu, protože s tukem se žaludek vyprazdňuje pozvolněji. V dalších hodinách střevo vstřebá tuk i polyfenoly, které v něm jsou. V článku "
+    },
+    {
+     "_key": "k0040",
+     "_type": "span",
+     "marks": [
+      "k0037"
+     ],
+     "text": "Co jsou polyfenoly v olivovém oleji?"
+    },
+    {
+     "_key": "k0041",
+     "_type": "span",
+     "marks": [],
+     "text": " najdeš, co který z nich dělá."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0037",
+     "_type": "link",
+     "href": "/cz/blog/polyfenoly-v-olivovem-oleji"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0042",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0043",
+     "_type": "span",
+     "marks": [],
+     "text": "Co se změní po několika týdnech?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0044",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0045",
+     "_type": "span",
+     "marks": [],
+     "text": "Když piješ olivový olej každý den, první změny se po několika týdnech projeví v trávení a v krvi."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0046",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0047",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivový olej pomáhá při zácpě"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0048",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0049",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivový olej změkčuje stolici a rozhýbe střeva. Když se tuk dostane až na konec tenkého střeva, střevo začne svůj obsah posouvat rychleji."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0050",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0051",
+     "_type": "span",
+     "marks": [],
+     "text": "Ve studii z roku 2025 pilo 140 dospělých s chronickou zácpou každý den po dobu 4 týdnů 2 lžíce syrového olivového oleje. Polovina z nich dostávala extra panenský olivový olej. Ostatní dostávali rafinovaný, který má stejný tuk a skoro žádné polyfenoly. Výzkumníci bodovali jejich potíže, například tvrdou stolici a silné tlačení."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0052",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0053",
+     "_type": "span",
+     "marks": [],
+     "text": "Zlepšily se obě skupiny, nejvíc ta s extra panenským olejem: průměrné skóre kleslo z 11,3 na 3,5. S rafinovaným olivovým olejem kleslo z 11,4 na 7,7."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0054",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0055",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-constipation@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0056",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0057",
+     "_type": "span",
+     "marks": [],
+     "text": "Nějaký olivový olej dostávali v této studii všichni, takže část zlepšení mohla přijít i bez něj. Pokud je pro tebe zácpa něco nového nebo trvá celé týdny, zajdi k lékaři."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0058",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0059",
+     "_type": "span",
+     "marks": [],
+     "text": "Polyfenoly pomáhají chránit tvůj cholesterol"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0060",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0061",
+     "_type": "span",
+     "marks": [],
+     "text": "Polyfenoly pomáhají chránit LDL cholesterol v krvi před oxidací, stejnou reakcí, při které hnědne rozkrojené jablko. Právě oxidovaný LDL se zachytává ve stěnách tepen a během let je zužuje."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0062",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0063",
+     "_type": "span",
+     "marks": [],
+     "text": "Tento účinek se dá změřit už do 3 týdnů. Když 200 mužů užívalo 25 ml olivového oleje denně, klesl jim oxidovaný LDL nejvíc po oleji s největším množstvím polyfenolů."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0064",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0065",
+     "_type": "span",
+     "marks": [],
+     "text": "Klesnout může i krevní tlak. V malé studii si 24 mladých žen s mírně zvýšeným tlakem dávalo 2 měsíce každý den olivový olej. S olejem bohatým na polyfenoly jim horní hodnota klesla asi o 8 bodů. S olivovým olejem bez polyfenolů se významně nezměnila."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0066",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0067",
+     "_type": "span",
+     "marks": [],
+     "text": "Co ti olivový olej přinese během let?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0068",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0069",
+     "_type": "span",
+     "marks": [],
+     "text": "Lidé, kteří si olivový olej dávají každý den, mají v průběhu let méně srdečních onemocnění a žijí déle. Výzkumníci v USA sledovali 92 383 dospělých po dobu 28 let. Ti, kteří snědli víc než půl lžíce denně, měli o 19 % nižší riziko, že v té době zemřou, než ti, kteří olivový olej jedli jen výjimečně."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0070",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0071",
+     "_type": "span",
+     "marks": [],
+     "text": "Lidé, kterým olivový olej chutná, často jedí i víc zeleniny, takže všechny zásluhy mu připsat nejde. Zřetelně záleželo na tom, co nahradil: když ho lidé jedli místo másla, margarínu nebo majonézy, byl spojený s delším životem. Když nahradil jiné rostlinné oleje, žádný rozdíl se neukázal."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0072",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0073",
+     "_type": "span",
+     "marks": [],
+     "text": "Z toho plyne jednoduchý způsob, jak ho zařadit do dne. Když si dáš lžíci ke snídani, nemaž si už na chleba máslo."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0074",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0075",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-timeline@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0076",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0077",
+     "_type": "span",
+     "marks": [],
+     "text": "Kdy je nejlepší pít olivový olej?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0078",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0079",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivový olej můžeš pít kdykoli během dne. Žádná studie nezjistila, že by jeho přínosy závisely na denní době, takže si vyber chvíli, na kterou nezapomeneš."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0080",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0081",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-morning@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0082",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0083",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Ráno nalačno"
+    },
+    {
+     "_key": "k0084",
+     "_type": "span",
+     "marks": [],
+     "text": " — nejoblíbenější chvíle a zvyk, který se snadno udrží. Pokud se ti po oleji dělá nevolno, dej si ho ke snídani."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0085",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0086",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Před jídlem"
+    },
+    {
+     "_key": "k0087",
+     "_type": "span",
+     "marks": [],
+     "text": " — tuk zpomaluje žaludek. Když si v jedné studii 6 mužů s cukrovkou 2. typu dalo 30 ml olivového oleje půl hodiny před bramborovou kaší, stoupal jim krevní cukr později a pomaleji."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0088",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0089",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "S jídlem"
+    },
+    {
+     "_key": "k0090",
+     "_type": "span",
+     "marks": [],
+     "text": " — možnost, která je k žaludku nejšetrnější. Tuk ti také pomůže vstřebat z jídla vitaminy A, D, E a K."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0091",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0092",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Před spaním"
+    },
+    {
+     "_key": "k0093",
+     "_type": "span",
+     "marks": [],
+     "text": " — v pořádku, pokud ti to vyhovuje. Nikdo netestoval, jestli to pomáhá na spánek nebo na hubnutí. Pokud tě v noci pálí žáha, dej si olej dřív."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0094",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0095",
+     "_type": "span",
+     "marks": [],
+     "text": "Funguje olivový olej líp s citronovou šťávou?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0096",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0097",
+     "_type": "span",
+     "marks": [],
+     "text": "S citronovou šťávou se olivový olej pije snáz, protože kyselost přebije mastný pocit v ústech. Dostaneš i trochu vitaminu C. Žádná studie neukázala, že by olivový olej byl díky citronu zdravější."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0098",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0099",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-lemon@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0100",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0101",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivový olej s citronem žlučové kameny nevyplaví"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0102",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0103",
+     "_type": "span",
+     "marks": [],
+     "text": "Možná znáš radu vypít na pročištění žlučníku velkou sklenici olivového oleje s citronovou šťávou. Lidem po ní odcházejí měkké zelené hrudky. Když lékaři nechali takové hrudky analyzovat, ukázalo se, že vznikly ze samotného olivového oleje a citronové šťávy."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0104",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0105",
+     "_type": "span",
+     "marks": [],
+     "text": "Pokud máš žlučové kameny, promluv si s lékařem, než začneš olivový olej pít. Tuk přiměje žlučník ke stahu a to může vyvolat bolest."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0106",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0107",
+     "_type": "span",
+     "marks": [],
+     "text": "Kolik olivového oleje denně pít?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0108",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0109",
+     "_type": "span",
+     "marks": [],
+     "text": "Začni s 1 lžící denně. Ve studiích s téměř milionem lidí přínosy rostly zhruba do 20 g denně (lžíce a půl). Nad tímto množstvím už se nezvyšovaly."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0110",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0111",
+     "_type": "span",
+     "marks": [],
+     "text": "Ve 40ml panákové skleničce sahá lžíce kousek pod polovinu a má 120 kalorií. Lžíce a půl sahá kousek nad polovinu a má 175 kalorií. Plná sklenička má 320."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0112",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0113",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-shot-glass@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0115",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0116",
+     "_type": "span",
+     "marks": [],
+     "text": "Do stejných 20 g se počítá i olivový olej na salátu. Důkazy pro jednotlivá množství rozebírá článek "
+    },
+    {
+     "_key": "k0117",
+     "_type": "span",
+     "marks": [
+      "k0114"
+     ],
+     "text": "Kolik olivového oleje denně"
+    },
+    {
+     "_key": "k0118",
+     "_type": "span",
+     "marks": [],
+     "text": "."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0114",
+     "_type": "link",
+     "href": "/cz/blog/kolik-olivoveho-oleje-denne"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0119",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0120",
+     "_type": "span",
+     "marks": [],
+     "text": "Pití olivového oleje a váha"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0122",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0123",
+     "_type": "span",
+     "marks": [],
+     "text": "Lžíce denně přidá 120 kalorií, takže pokud nic dalšího nezměníš, časem přibereš. Když olivový olej nahradí máslo, je spojený s o něco menším přibíráním. Sám o sobě olivový olej hubnutí nezpůsobí, ať ho piješ ráno, nebo před spaním. V článku "
+    },
+    {
+     "_key": "k0124",
+     "_type": "span",
+     "marks": [
+      "k0121"
+     ],
+     "text": "Je olivový olej přírodní Ozempic?"
+    },
+    {
+     "_key": "k0125",
+     "_type": "span",
+     "marks": [],
+     "text": " najdeš, co dělá s chutí k jídlu."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0121",
+     "_type": "link",
+     "href": "/cz/blog/olivovy-olej-prirodni-ozempic"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0126",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0127",
+     "_type": "span",
+     "marks": [],
+     "text": "Jaké má pití olivového oleje vedlejší účinky?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0128",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0129",
+     "_type": "span",
+     "marks": [],
+     "text": "Nejčastější vedlejší účinky jsou nevolnost a řídká stolice, většinou po velkém množství najednou. Ve 2 malých studiích s 30 g denně přestalo kvůli chuti nebo nevolnosti 13 z 60 lidí."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0130",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0131",
+     "_type": "span",
+     "marks": [],
+     "text": "Pomáhá pár věcí:"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0132",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0133",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Menší množství"
+    },
+    {
+     "_key": "k0134",
+     "_type": "span",
+     "marks": [],
+     "text": " — začni se lžičkou a během týdne nebo dvou se dostaň na lžíci."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0135",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0136",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Jídlo"
+    },
+    {
+     "_key": "k0137",
+     "_type": "span",
+     "marks": [],
+     "text": " — kousek chleba nebo pár soust snídaně žaludek uklidní."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0138",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0139",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Dvě dávky"
+    },
+    {
+     "_key": "k0140",
+     "_type": "span",
+     "marks": [],
+     "text": " — polovinu si dej ráno a polovinu večer."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0141",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0142",
+     "_type": "span",
+     "marks": [],
+     "text": "Pokud máš žlučové kameny, bereš léky nebo se léčíš s chronickým onemocněním, poraď se nejdřív s lékařem."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0143",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0144",
+     "_type": "span",
+     "marks": [],
+     "text": "Je pití olivového oleje lepší než olej v jídle?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0145",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0146",
+     "_type": "span",
+     "marks": [],
+     "text": "Ne, olivový olej v jídle se počítá stejně. V dlouhých studiích ho lidé měli k jídlu: na salátech, na chlebu a při vaření."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0147",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0148",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-soup@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0149",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0150",
+     "_type": "span",
+     "marks": [],
+     "text": "Pití má 2 praktické výhody. Víš, kolik oleje si dáváš, což se při nalévání z lahve těžko odhaduje. A piješ ho syrový, takže dostaneš všechny polyfenoly, které by teplo zčásti rozložilo."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0151",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0152",
+     "_type": "span",
+     "marks": [],
+     "text": "Ve dnech, kdy na lžíci nemáš chuť, přelij stejným množstvím teplou zeleninu, polévku nebo krajíc chleba."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0153",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0154",
+     "_type": "span",
+     "marks": [],
+     "text": "Který olivový olej je na pití nejlepší?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0155",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0156",
+     "_type": "span",
+     "marks": [],
+     "text": "Na pití je nejlepší čerstvý extra panenský olivový olej s vysokým obsahem polyfenolů. Kalorie mají všechny olivové oleje stejné, v polyfenolech se hodně liší. Průměrný extra panenský olej ze supermarketu má asi 2 mg na lžíci. ATTIMO Coratina 26/27 má 15 mg."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0157",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0158",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Datum sklizně"
+    },
+    {
+     "_key": "k0159",
+     "_type": "span",
+     "marks": [],
+     "text": " — polyfenolů časem ubývá, proto si vyber nejnovější sklizeň."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0161",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0162",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Obsah polyfenolů"
+    },
+    {
+     "_key": "k0163",
+     "_type": "span",
+     "marks": [],
+     "text": " — udává se v mg/kg a dokládá ho laboratorní rozbor. "
+    },
+    {
+     "_key": "k0164",
+     "_type": "span",
+     "marks": [
+      "k0160"
+     ],
+     "text": "Index polyfenolů olivového oleje"
+    },
+    {
+     "_key": "k0165",
+     "_type": "span",
+     "marks": [],
+     "text": " uvádí značky, které ten svůj zveřejňují."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0160",
+     "_type": "link",
+     "href": "/cz/index-polyfenolu-olivoveho-oleje"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0166",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0167",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Chuť"
+    },
+    {
+     "_key": "k0168",
+     "_type": "span",
+     "marks": [],
+     "text": " — hořkost a pálení v krku jsou známky toho, že v oleji polyfenoly jsou."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0169",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0170",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-bottle@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0172",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0173",
+     "_type": "span",
+     "marks": [],
+     "text": "Výběru se podrobněji věnuje článek "
+    },
+    {
+     "_key": "k0174",
+     "_type": "span",
+     "marks": [
+      "k0171"
+     ],
+     "text": "Shot olivového oleje"
+    },
+    {
+     "_key": "k0175",
+     "_type": "span",
+     "marks": [],
+     "text": "."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0171",
+     "_type": "link",
+     "href": "/cz/blog/shot-olivoveho-oleje-nalacno"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0176",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0177",
+     "_type": "span",
+     "marks": [],
+     "text": "Dávej si 4 týdny lžíci denně"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0178",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0179",
+     "_type": "span",
+     "marks": [],
+     "text": "Čtyři týdny stačí na to, aby se dal poznat rozdíl v trávení a aby se ukázalo, která chvíle ti vyhovuje. Dávej si 1 lžíci denně ve stejnou dobu, třeba když si děláš kávu. Nahraď jí máslo nebo jiný tuk."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0180",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0181",
+     "_type": "span",
+     "marks": [],
+     "text": "Potom pokračuj tak, jak ti to chutná nejvíc, ze lžíce nebo v jídle. Přínos pro srdce přichází s roky, které následují."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0182",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0183",
+     "_type": "span",
+     "marks": [],
+     "text": "Časté otázky"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0184",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0185",
+     "_type": "span",
+     "marks": [],
+     "text": "Je bezpečné pít olivový olej každý den?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0186",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0187",
+     "_type": "span",
+     "marks": [],
+     "text": "Ano, 1 až 2 lžíce denně jsou pro většinu lidí bezpečné. Kalorie započítej do toho, co sníš: zhruba 120 na lžíci."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0188",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0189",
+     "_type": "span",
+     "marks": [],
+     "text": "Je pití olivového oleje dobré na pleť?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0190",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0191",
+     "_type": "span",
+     "marks": [],
+     "text": "Možná ano, ale pití nikdo netestoval. Ve studii s 2 919 dospělými z Francie měli ti, kteří získávali větší část tuků z olivového oleje, obličej méně poškozený sluncem."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0192",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0193",
+     "_type": "span",
+     "marks": [],
+     "text": "Přeruší olivový olej půst?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0194",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0195",
+     "_type": "span",
+     "marks": [],
+     "text": "Ano, lžíce má asi 120 kalorií. Sacharidy ani bílkoviny neobsahuje."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0196",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0197",
+     "_type": "span",
+     "marks": [],
+     "text": "Mám si dát olivový olej před alkoholem?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0198",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0199",
+     "_type": "span",
+     "marks": [],
+     "text": "Radši se najez. Jídlo v žaludku snižuje nejvyšší hladinu alkoholu v krvi. Samotnou lžíci olivového oleje nikdo netestoval."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0200",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0201",
+     "_type": "span",
+     "marks": [],
+     "text": "Dá se pít i obyčejný olivový olej?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0202",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0203",
+     "_type": "span",
+     "marks": [],
+     "text": "Ano, ale extra panenský je lepší volba. Obyčejný olivový olej je z větší části rafinovaný a rafinace odstraní skoro všechny polyfenoly."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0204",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0205",
+     "_type": "span",
+     "marks": [],
+     "text": "Proč se po olivovém oleji kašle?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0206",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0207",
+     "_type": "span",
+     "marks": [],
+     "text": "Oleokantal, jeden z jeho polyfenolů, dráždí receptor v krku. Je to neškodné a během několika minut to odezní."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0208",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0209",
+     "_type": "span",
+     "marks": [],
+     "text": "Zdroje"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0211",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0212",
+     "_type": "span",
+     "marks": [],
+     "text": "Peyrot des Gachons C, et al. Unusual pungency from extra-virgin olive oil is attributable to restricted spatial expression of the receptor of oleocanthal. J Neurosci. 2011;31(3):999–1009. "
+    },
+    {
+     "_key": "k0213",
+     "_type": "span",
+     "marks": [
+      "k0210"
+     ],
+     "text": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0210",
+     "_type": "link",
+     "href": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0215",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0216",
+     "_type": "span",
+     "marks": [],
+     "text": "Cicerale S, et al. Sensory characterization of the irritant properties of oleocanthal, a natural anti-inflammatory agent in extra virgin olive oils. Chem Senses. 2009;34:333–339. "
+    },
+    {
+     "_key": "k0217",
+     "_type": "span",
+     "marks": [
+      "k0214"
+     ],
+     "text": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0214",
+     "_type": "link",
+     "href": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0219",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0220",
+     "_type": "span",
+     "marks": [],
+     "text": "Joukar F, et al. Comparative efficacy of extra virgin olive oil versus refined olive oil in the treatment of individuals suffering from constipation: a double-blind randomized clinical trial study. Caspian J Intern Med. 2025;16(4):674–685. "
+    },
+    {
+     "_key": "k0221",
+     "_type": "span",
+     "marks": [
+      "k0218"
+     ],
+     "text": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0218",
+     "_type": "link",
+     "href": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0223",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0224",
+     "_type": "span",
+     "marks": [],
+     "text": "Al-Humadi A, et al. Laxative properties of microencapsulated oleic acid delivered to the distal small intestine in patients with constipation after bariatric surgery or treatment with glucagon-like-peptide 1 analogues. Obes Surg. 2024;34:3807–3812. "
+    },
+    {
+     "_key": "k0225",
+     "_type": "span",
+     "marks": [
+      "k0222"
+     ],
+     "text": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0222",
+     "_type": "link",
+     "href": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0227",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0228",
+     "_type": "span",
+     "marks": [],
+     "text": "Covas MI, et al. The effect of polyphenols in olive oil on heart disease risk factors: a randomized trial. Ann Intern Med. 2006;145(5):333–341. "
+    },
+    {
+     "_key": "k0229",
+     "_type": "span",
+     "marks": [
+      "k0226"
+     ],
+     "text": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0226",
+     "_type": "link",
+     "href": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0231",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0232",
+     "_type": "span",
+     "marks": [],
+     "text": "Moreno-Luna R, et al. Olive oil polyphenols decrease blood pressure and improve endothelial function in young women with mild hypertension. Am J Hypertens. 2012;25(12):1299–1304. "
+    },
+    {
+     "_key": "k0233",
+     "_type": "span",
+     "marks": [
+      "k0230"
+     ],
+     "text": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0230",
+     "_type": "link",
+     "href": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0235",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0236",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Consumption of olive oil and risk of total and cause-specific mortality among U.S. adults. J Am Coll Cardiol. 2022;79(2):101–112. "
+    },
+    {
+     "_key": "k0237",
+     "_type": "span",
+     "marks": [
+      "k0234"
+     ],
+     "text": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0234",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0239",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0240",
+     "_type": "span",
+     "marks": [],
+     "text": "Xia M, et al. Olive oil consumption and risk of cardiovascular disease and all-cause mortality: a meta-analysis of prospective cohort studies. Front Nutr. 2022;9:1041203. "
+    },
+    {
+     "_key": "k0241",
+     "_type": "span",
+     "marks": [
+      "k0238"
+     ],
+     "text": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0238",
+     "_type": "link",
+     "href": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0243",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0244",
+     "_type": "span",
+     "marks": [],
+     "text": "Gentilcore D, et al. Effects of fat on gastric emptying of and the glycemic, insulin, and incretin responses to a carbohydrate meal in type 2 diabetes. J Clin Endocrinol Metab. 2006;91(6):2062–2067. "
+    },
+    {
+     "_key": "k0245",
+     "_type": "span",
+     "marks": [
+      "k0242"
+     ],
+     "text": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0242",
+     "_type": "link",
+     "href": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0247",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0248",
+     "_type": "span",
+     "marks": [],
+     "text": "Sies CW, Brooker J. Could these be gallstones? Lancet. 2005;365(9468):1388. "
+    },
+    {
+     "_key": "k0249",
+     "_type": "span",
+     "marks": [
+      "k0246"
+     ],
+     "text": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0246",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0251",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0252",
+     "_type": "span",
+     "marks": [],
+     "text": "Marciani L, et al. Enhancement of intragastric acid stability of a fat emulsion meal delays gastric emptying and increases cholecystokinin release and gallbladder contraction. Am J Physiol Gastrointest Liver Physiol. 2007;292:G1607–G1613. "
+    },
+    {
+     "_key": "k0253",
+     "_type": "span",
+     "marks": [
+      "k0250"
+     ],
+     "text": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0250",
+     "_type": "link",
+     "href": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0255",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0256",
+     "_type": "span",
+     "marks": [],
+     "text": "Castro M, et al. Assessment of Helicobacter pylori eradication by virgin olive oil. Helicobacter. 2012;17:305–311. "
+    },
+    {
+     "_key": "k0257",
+     "_type": "span",
+     "marks": [
+      "k0254"
+     ],
+     "text": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0254",
+     "_type": "link",
+     "href": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0259",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0260",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Changes in olive oil consumption and long-term body weight changes in 3 United States prospective cohort studies. Am J Clin Nutr. 2025;121(5):1149–1156. "
+    },
+    {
+     "_key": "k0261",
+     "_type": "span",
+     "marks": [
+      "k0258"
+     ],
+     "text": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0258",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0263",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0264",
+     "_type": "span",
+     "marks": [],
+     "text": "Latreille J, et al. Dietary monounsaturated fatty acids intake and risk of skin photoaging. PLoS One. 2012;7:e44490. "
+    },
+    {
+     "_key": "k0265",
+     "_type": "span",
+     "marks": [
+      "k0262"
+     ],
+     "text": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0262",
+     "_type": "link",
+     "href": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0267",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0268",
+     "_type": "span",
+     "marks": [],
+     "text": "Jones AW, et al. Effect of high-fat, high-protein, and high-carbohydrate meals on the pharmacokinetics of a small dose of ethanol. Br J Clin Pharmacol. 1997;44:521–526. "
+    },
+    {
+     "_key": "k0269",
+     "_type": "span",
+     "marks": [
+      "k0266"
+     ],
+     "text": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0266",
+     "_type": "link",
+     "href": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0271",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0272",
+     "_type": "span",
+     "marks": [],
+     "text": "Da Ros A, et al. Complementary untargeted and targeted metabolomics for differentiation of extra virgin olive oils of different origin of purchase based on volatile and phenolic composition and sensory quality. Molecules. 2019;24(16):2896. "
+    },
+    {
+     "_key": "k0273",
+     "_type": "span",
+     "marks": [
+      "k0270"
+     ],
+     "text": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0270",
+     "_type": "link",
+     "href": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  }
+ ]
+}

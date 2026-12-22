@@ -1,0 +1,2015 @@
+{
+ "lang": "sv",
+ "slug": "dricka-olivolja",
+ "title": "Vad händer när du dricker olivolja varje dag?",
+ "seoTitle": "Dricka olivolja varje dag: fördelar, bästa tid och mängd",
+ "seoDescription": "Vad en sked olivolja om dagen gör för magen, hjärtat och vikten, när och hur mycket olivolja du bör dricka och om citron gör någon skillnad.",
+ "category": "health",
+ "excerpt": "Vad en sked om dagen gör under de första minuterna, de första veckorna och på lång sikt, samt när du ska ta den och hur mycket.",
+ "figures": {
+  "drinking-olive-oil-constipation": "Linjediagram över förstoppningspoäng före och efter 4 veckor med 2 matskedar olivolja om dagen. Extra jungfruolja: från 11,3 till 3,5. Raffinerad olivolja: från 11,4 till 7,7. Lägre är bättre.",
+  "drinking-olive-oil-timeline": "Tidslinje över att dricka olivolja varje dag. Efter 15 sekunder: det river i halsen. Efter 3 veckor: bättre skyddat kolesterol. Efter 4 veckor: mindre förstoppning. Efter 2 månader: blodtrycket kan sjunka. Efter flera år: mindre hjärtsjukdom och längre liv.",
+  "drinking-olive-oil-shot-glass": "Fyra shotglas på 40 ml. 1 tesked, 5 ml, 40 kalorier, täcker botten. 1 matsked, 15 ml, 120 kalorier, fyller knappt hälften. 1½ matsked, 22 ml, 175 kalorier, fyller drygt hälften. Ett fullt glas, 40 ml, ger 320 kalorier."
+ },
+ "photos": {
+  "drinking-olive-oil-tasting": "Händer som kupas runt ett blått provsmakningsglas med olivolja",
+  "drinking-olive-oil-koroneiki": "Gröna Koroneiki-oliver på trädet i Sitia på Kreta",
+  "drinking-olive-oil-morning": "Ett shotglas med olivolja på frukostbordet, med espresso, bröd och fikon",
+  "drinking-olive-oil-lemon": "En olivoljeshot med en citronskiva bredvid en flaska ATTIMO Picual",
+  "drinking-olive-oil-soup": "Soppa på vita bönor och svartkål med rå olivolja på toppen",
+  "drinking-olive-oil-bottle": "En flaska ATTIMO Coratina på en hylla i skafferiet"
+ },
+ "credits": {
+  "drinking-olive-oil-koroneiki": "Foto: Petro Stelte, CC BY-SA 4.0"
+ },
+ "coverAlt": "Sju shotglas med olivolja på rad, det första tomt",
+ "cover": "/figures/drinking-olive-oil/drinking-olive-oil-cover.webp",
+ "body": [
+  {
+   "_key": "k0001",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0002",
+     "_type": "span",
+     "marks": [],
+     "text": "En del börjar dagen med en sked olivolja. Andra tar den före läggdags, ofta med lite pressad citron, för magens, hjärtats eller hudens skull."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0003",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0004",
+     "_type": "span",
+     "marks": [],
+     "text": "Efter en sked märker du mest den beska smaken och att det river i halsen. Förändringarna som många hoppas på kommer med tiden: på några veckor för magen, på flera år för hjärtat."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0005",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0006",
+     "_type": "span",
+     "marks": [],
+     "text": "Hur mycket du märker beror på hur ofta du dricker den, vad den ersätter i kosten och vilken olivolja du väljer."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0007",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0008",
+     "_type": "span",
+     "marks": [],
+     "text": "Sammanfattning"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0009",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0010",
+     "_type": "span",
+     "marks": [],
+     "text": "En färsk extra jungfruolivolja river långt bak i halsen inom några sekunder. Det beror på oleocanthal, en av polyfenolerna i oljan."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0011",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0012",
+     "_type": "span",
+     "marks": [],
+     "text": "Efter 4 veckor med 2 matskedar om dagen hade personer med kronisk förstoppning betydligt mindre besvär. Inom 3 veckor bidrar olivoljor som är rika på polyfenoler också till att skydda kolesterolet mot oxidation."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0013",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0014",
+     "_type": "span",
+     "marks": [],
+     "text": "På lång sikt drabbas de som tar olivolja varje dag mer sällan av hjärtsjukdom och lever längre, tydligast när oljan ersätter smör."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0015",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0016",
+     "_type": "span",
+     "marks": [],
+     "text": "Du kan dricka den när som helst på dagen. Har du känslig mage tar du den till maten."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0017",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0018",
+     "_type": "span",
+     "marks": [],
+     "text": "Citron gör olivoljan lättare att dricka. Den driver inte ut gallsten."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0019",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0020",
+     "_type": "span",
+     "marks": [],
+     "text": "Börja med en matsked om dagen, knappt hälften av ett shotglas på 40 ml. Nyttan planar ut vid ungefär 20 g, en och en halv matsked."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0021",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0022",
+     "_type": "span",
+     "marks": [],
+     "text": "Illamående och lös avföring är de vanligaste biverkningarna, oftast efter stora mängder på en gång."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0023",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0024",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivolja på maten räknas lika mycket som olivolja från sked."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0025",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0026",
+     "_type": "span",
+     "marks": [],
+     "text": "En matsked kan innehålla 2 mg polyfenoler eller 15 mg, beroende på vilken olivolja det är."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0027",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0028",
+     "_type": "span",
+     "marks": [],
+     "text": "Vad händer direkt efter att du har druckit olivolja?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0029",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0030",
+     "_type": "span",
+     "marks": [],
+     "text": "Först känner du smaken: en färsk extra jungfruolja är besk och river långt bak i halsen. Det river som mest efter ungefär 15 sekunder och går över på några minuter. Många börjar hosta."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0031",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0032",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-tasting@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0033",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0034",
+     "_type": "span",
+     "marks": [],
+     "text": "Det som river är oleocanthal, en av polyfenolerna i olivolja. Oliver bildar de här ämnena för att skydda sig mot sol och insekter. Oleocanthal verkar på en receptor som sitter i halsen och nästan ingen annanstans i munnen. Ibuprofen verkar på samma receptor, och därför river en upplöst tablett på samma ställe."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0035",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0036",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-koroneiki@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0038",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0039",
+     "_type": "span",
+     "marks": [],
+     "text": "Därefter går det långsamt, eftersom fett gör att magsäcken töms i lugnare takt. Under timmarna som följer tar tarmen upp fettet och polyfenolerna i det. "
+    },
+    {
+     "_key": "k0040",
+     "_type": "span",
+     "marks": [
+      "k0037"
+     ],
+     "text": "Vad är polyfenoler i olivolja?"
+    },
+    {
+     "_key": "k0041",
+     "_type": "span",
+     "marks": [],
+     "text": " förklarar vad var och en av dem gör."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0037",
+     "_type": "link",
+     "href": "/se/blog/polyfenoler-i-olivolja"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0042",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0043",
+     "_type": "span",
+     "marks": [],
+     "text": "Vad förändras efter några veckor?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0044",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0045",
+     "_type": "span",
+     "marks": [],
+     "text": "Efter några veckor med olivolja varje dag kommer de första förändringarna i matsmältningen och i blodet."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0046",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0047",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivolja hjälper mot förstoppning"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0048",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0049",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivolja gör avföringen mjukare och sätter fart på tarmen. Fett som når slutet av tunntarmen får tarmen att föra innehållet vidare snabbare."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0050",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0051",
+     "_type": "span",
+     "marks": [],
+     "text": "I en studie från 2025 drack 140 vuxna med kronisk förstoppning 2 matskedar rå olivolja om dagen i 4 veckor. Hälften fick extra jungfruolja. De andra fick raffinerad olivolja, som har samma fett men nästan inga polyfenoler. Forskarna poängsatte besvären, till exempel hård avföring och att behöva krysta."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0052",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0053",
+     "_type": "span",
+     "marks": [],
+     "text": "Båda grupperna blev bättre, och förbättringen var störst med extra jungfruolja: genomsnittspoängen sjönk från 11,3 till 3,5. Med raffinerad olivolja gick den från 11,4 till 7,7."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0054",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0055",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-constipation@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0056",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0057",
+     "_type": "span",
+     "marks": [],
+     "text": "Alla i studien fick någon form av olivolja, så en del av förbättringen hade kanske kommit ändå. Om du inte brukar vara förstoppad, eller om besvären håller i sig i flera veckor, bör du kontakta läkare."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0058",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0059",
+     "_type": "span",
+     "marks": [],
+     "text": "Polyfenoler bidrar till att skydda kolesterolet"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0060",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0061",
+     "_type": "span",
+     "marks": [],
+     "text": "Polyfenoler bidrar till att skydda LDL-kolesterolet i blodet mot oxidation, samma reaktion som gör ett skuret äpple brunt. Det är oxiderat LDL som fastnar i artärväggarna och gör artärerna trängre med åren."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0062",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0063",
+     "_type": "span",
+     "marks": [],
+     "text": "Effekten går att mäta inom 3 veckor. När 200 män tog 25 ml olivolja om dagen sjönk deras oxiderade LDL mest med den olivolja som innehöll mest polyfenoler."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0064",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0065",
+     "_type": "span",
+     "marks": [],
+     "text": "Även blodtrycket kan sjunka. I en liten studie fick 24 unga kvinnor med lätt förhöjt blodtryck olivolja varje dag i 2 månader. Med en polyfenolrik olivolja sjönk det övre värdet med ungefär 8 enheter. Med en olivolja utan polyfenoler förändrades det inte signifikant."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0066",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0067",
+     "_type": "span",
+     "marks": [],
+     "text": "Vad gör olivolja för dig på lång sikt?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0068",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0069",
+     "_type": "span",
+     "marks": [],
+     "text": "På lång sikt drabbas de som tar olivolja varje dag mer sällan av hjärtsjukdom, och de lever längre. Forskare i USA följde 92 383 vuxna i 28 år. De som fick i sig mer än en halv matsked om dagen hade 19 % lägre risk att dö under den tiden än de som sällan åt olivolja."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0070",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0071",
+     "_type": "span",
+     "marks": [],
+     "text": "De som tycker om olivolja äter ofta mer grönsaker också, så oljan kan inte få hela äran. Vad den ersatte gjorde tydlig skillnad: i stället för smör, margarin eller majonnäs hängde olivolja ihop med ett längre liv. I stället för andra vegetabiliska oljor gjorde den ingen skillnad."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0072",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0073",
+     "_type": "span",
+     "marks": [],
+     "text": "Så kan du enkelt få in den i vardagen. Tar du en sked till frukosten hoppar du över smöret på mackan."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0074",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0075",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-timeline@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0076",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0077",
+     "_type": "span",
+     "marks": [],
+     "text": "När är det bäst att dricka olivolja?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0078",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0079",
+     "_type": "span",
+     "marks": [],
+     "text": "Du kan dricka olivolja när som helst på dagen. Ingen studie har visat att nyttan beror på klockslaget, så välj en tid som är lätt att komma ihåg."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0080",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0081",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-morning@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0082",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0083",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "På morgonen, på fastande mage"
+    },
+    {
+     "_key": "k0084",
+     "_type": "span",
+     "marks": [],
+     "text": " — den populäraste tiden och en vana som är lätt att hålla. Mår du illa av det tar du den till frukosten."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0085",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0086",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Före en måltid"
+    },
+    {
+     "_key": "k0087",
+     "_type": "span",
+     "marks": [],
+     "text": " — fett gör att magsäcken arbetar långsammare. I en studie med 6 män med typ 2-diabetes gjorde 30 ml olivolja en halvtimme före potatismos att blodsockret steg senare och långsammare."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0088",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0089",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Till maten"
+    },
+    {
+     "_key": "k0090",
+     "_type": "span",
+     "marks": [],
+     "text": " — det skonsammaste alternativet för magen. Fettet hjälper dig också att ta upp vitamin A, D, E och K ur maten."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0091",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0092",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Före läggdags"
+    },
+    {
+     "_key": "k0093",
+     "_type": "span",
+     "marks": [],
+     "text": " — går bra om det passar dig. Ingen har undersökt om det hjälper dig att sova eller gå ner i vikt. Får du halsbränna på natten tar du den tidigare."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0094",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0095",
+     "_type": "span",
+     "marks": [],
+     "text": "Fungerar olivolja bättre med citronsaft?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0096",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0097",
+     "_type": "span",
+     "marks": [],
+     "text": "Citronsaft gör olivolja lättare att dricka, eftersom syran bryter av mot det oljiga. Du får också i dig lite C-vitamin. Ingen studie har visat att citronsaften gör olivoljan nyttigare."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0098",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0099",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-lemon@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0100",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0101",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivolja och citron driver inte ut gallsten"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0102",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0103",
+     "_type": "span",
+     "marks": [],
+     "text": "Du kanske har läst att man kan rensa gallblåsan genom att dricka ett stort glas olivolja med citronsaft. Det stämmer att det kommer ut mjuka, gröna klumpar efteråt. När läkare lät analysera sådana klumpar visade de sig bestå av just olivoljan och citronsaften."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0104",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0105",
+     "_type": "span",
+     "marks": [],
+     "text": "Har du gallsten bör du prata med din läkare innan du börjar dricka olivolja. Fett får gallblåsan att dra ihop sig, vilket kan utlösa smärta."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0106",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0107",
+     "_type": "span",
+     "marks": [],
+     "text": "Hur mycket olivolja bör du dricka om dagen?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0108",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0109",
+     "_type": "span",
+     "marks": [],
+     "text": "Börja med en matsked om dagen. I studier med nästan en miljon människor ökade nyttan upp till ungefär 20 g om dagen (en och en halv matsked). Därefter planade den ut."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0110",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0111",
+     "_type": "span",
+     "marks": [],
+     "text": "I ett shotglas på 40 ml når en matsked till strax under hälften och ger 120 kalorier. En och en halv matsked når till strax över hälften och ger 175 kalorier. Ett fullt glas ger 320."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0112",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0113",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-shot-glass@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0115",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0116",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivoljan på salladen räknas in i samma 20 g. "
+    },
+    {
+     "_key": "k0117",
+     "_type": "span",
+     "marks": [
+      "k0114"
+     ],
+     "text": "Hur mycket olivolja per dag?"
+    },
+    {
+     "_key": "k0118",
+     "_type": "span",
+     "marks": [],
+     "text": " går igenom vad forskningen säger om varje mängd."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0114",
+     "_type": "link",
+     "href": "/se/blog/hur-mycket-olivolja-per-dag"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0119",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0120",
+     "_type": "span",
+     "marks": [],
+     "text": "Så påverkar olivoljan vikten"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0122",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0123",
+     "_type": "span",
+     "marks": [],
+     "text": "En matsked om dagen ger 120 extra kalorier, så med tiden går du upp i vikt om inget annat ändras. När olivoljan ersätter smör är den kopplad till något mindre viktuppgång. Du går inte ner i vikt av olivolja i sig, vare sig du dricker den på morgonen eller före läggdags. "
+    },
+    {
+     "_key": "k0124",
+     "_type": "span",
+     "marks": [
+      "k0121"
+     ],
+     "text": "Är olivolja ett naturligt Ozempic?"
+    },
+    {
+     "_key": "k0125",
+     "_type": "span",
+     "marks": [],
+     "text": " handlar om hur den påverkar aptiten."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0121",
+     "_type": "link",
+     "href": "/se/blog/olivolja-naturlig-ozempic"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0126",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0127",
+     "_type": "span",
+     "marks": [],
+     "text": "Vilka biverkningar kan du få av att dricka olivolja?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0128",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0129",
+     "_type": "span",
+     "marks": [],
+     "text": "De vanligaste biverkningarna är illamående och lös avföring, oftast efter stora mängder på en gång. I två små studier med 30 g om dagen hoppade 13 av 60 personer av på grund av smaken eller illamående."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0130",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0131",
+     "_type": "span",
+     "marks": [],
+     "text": "Det här brukar hjälpa:"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0132",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0133",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Mindre mängder"
+    },
+    {
+     "_key": "k0134",
+     "_type": "span",
+     "marks": [],
+     "text": " — börja med en tesked och öka till en matsked under en vecka eller två."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0135",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0136",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Mat"
+    },
+    {
+     "_key": "k0137",
+     "_type": "span",
+     "marks": [],
+     "text": " — en bit bröd eller några tuggor frukost lugnar magen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0138",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0139",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Två tillfällen"
+    },
+    {
+     "_key": "k0140",
+     "_type": "span",
+     "marks": [],
+     "text": " — ta hälften på morgonen och hälften på kvällen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0141",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0142",
+     "_type": "span",
+     "marks": [],
+     "text": "Prata först med din läkare om du har gallsten, tar medicin eller har en kronisk sjukdom."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0143",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0144",
+     "_type": "span",
+     "marks": [],
+     "text": "Är det bättre att dricka olivolja än att ha den på maten?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0145",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0146",
+     "_type": "span",
+     "marks": [],
+     "text": "Nej, olivolja på maten räknas lika mycket. I de långa studierna fick deltagarna i sig den med maten: på sallad, på bröd och i matlagningen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0147",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0148",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-soup@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0149",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0150",
+     "_type": "span",
+     "marks": [],
+     "text": "Att dricka den har två praktiska fördelar. Du vet hur mycket du har fått i dig, vilket är svårt att avgöra när du häller direkt ur flaskan. Du får den också rå, med alla de polyfenoler som värme delvis skulle bryta ner."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0151",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0152",
+     "_type": "span",
+     "marks": [],
+     "text": "De dagar du inte är sugen på en sked häller du samma matsked över varma grönsaker, soppa eller en skiva bröd."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0153",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0154",
+     "_type": "span",
+     "marks": [],
+     "text": "Vilken olivolja är bäst att dricka?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0155",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0156",
+     "_type": "span",
+     "marks": [],
+     "text": "Bäst att dricka är en färsk extra jungfruolja med högt polyfenolvärde. Kalorierna är desamma i all olivolja, medan polyfenolerna varierar kraftigt. En genomsnittlig extra jungfruolja från mataffären innehåller ungefär 2 mg per matsked. ATTIMO Coratina 26/27 innehåller 15 mg."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0157",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0158",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Skördedatum"
+    },
+    {
+     "_key": "k0159",
+     "_type": "span",
+     "marks": [],
+     "text": " — polyfenolerna avtar med tiden, så välj den senaste skörden."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0161",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0162",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Polyfenolvärde"
+    },
+    {
+     "_key": "k0163",
+     "_type": "span",
+     "marks": [],
+     "text": " — anges i mg/kg och styrks av en labbrapport. "
+    },
+    {
+     "_key": "k0164",
+     "_type": "span",
+     "marks": [
+      "k0160"
+     ],
+     "text": "Olivoljans polyfenolindex"
+    },
+    {
+     "_key": "k0165",
+     "_type": "span",
+     "marks": [],
+     "text": " listar varumärken som publicerar sina värden."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0160",
+     "_type": "link",
+     "href": "/se/olivolja-polyfenolindex"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0166",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0167",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Smak"
+    },
+    {
+     "_key": "k0168",
+     "_type": "span",
+     "marks": [],
+     "text": " — beska och en rivande känsla i halsen är tecken på att polyfenolerna finns där."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0169",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0170",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-bottle@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0172",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0173",
+     "_type": "span",
+     "marks": [],
+     "text": "Artikeln om "
+    },
+    {
+     "_key": "k0174",
+     "_type": "span",
+     "marks": [
+      "k0171"
+     ],
+     "text": "olivoljeshots"
+    },
+    {
+     "_key": "k0175",
+     "_type": "span",
+     "marks": [],
+     "text": " går djupare in på hur du väljer."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0171",
+     "_type": "link",
+     "href": "/se/blog/olivolja-shot"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0176",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0177",
+     "_type": "span",
+     "marks": [],
+     "text": "Börja med en matsked om dagen i 4 veckor"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0178",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0179",
+     "_type": "span",
+     "marks": [],
+     "text": "Fyra veckor räcker för att du ska hinna märka skillnad i magen och komma på vilken tid som passar dig. Ta en matsked om dagen vid en fast tidpunkt, till exempel när du gör kaffe. Låt den ersätta smör eller något annat fett."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0180",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0181",
+     "_type": "span",
+     "marks": [],
+     "text": "Fortsätt sedan på det sätt du tycker bäst om, från skeden eller på maten. Nyttan för hjärtat kommer med åren som följer."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0182",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0183",
+     "_type": "span",
+     "marks": [],
+     "text": "Vanliga frågor"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0184",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0185",
+     "_type": "span",
+     "marks": [],
+     "text": "Är det säkert att dricka olivolja varje dag?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0186",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0187",
+     "_type": "span",
+     "marks": [],
+     "text": "Ja, 1 till 2 matskedar om dagen är säkert för de flesta. Räkna in kalorierna i det du äter: ungefär 120 per matsked."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0188",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0189",
+     "_type": "span",
+     "marks": [],
+     "text": "Är det bra för huden att dricka olivolja?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0190",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0191",
+     "_type": "span",
+     "marks": [],
+     "text": "Kanske, men ingen har testat vad som händer när man dricker den. I en studie med 2 919 franska vuxna hade de som fick mer av sitt fett från olivolja mindre solskador i ansiktet."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0192",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0193",
+     "_type": "span",
+     "marks": [],
+     "text": "Bryter olivolja fastan?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0194",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0195",
+     "_type": "span",
+     "marks": [],
+     "text": "Ja, en matsked innehåller ungefär 120 kalorier. Den innehåller inga kolhydrater och inget protein."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0196",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0197",
+     "_type": "span",
+     "marks": [],
+     "text": "Bör man dricka olivolja före alkohol?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0198",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0199",
+     "_type": "span",
+     "marks": [],
+     "text": "Ät en måltid i stället. Med mat i magen blir den högsta alkoholhalten i blodet lägre. En sked olivolja för sig har inte testats."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0200",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0201",
+     "_type": "span",
+     "marks": [],
+     "text": "Kan man dricka vanlig olivolja?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0202",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0203",
+     "_type": "span",
+     "marks": [],
+     "text": "Ja, men extra jungfruolja är ett bättre val. Vanlig olivolja är till största delen raffinerad, och då försvinner nästan alla polyfenoler."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0204",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0205",
+     "_type": "span",
+     "marks": [],
+     "text": "Varför hostar man av olivolja?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0206",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0207",
+     "_type": "span",
+     "marks": [],
+     "text": "Oleocanthal, en av polyfenolerna, retar en receptor i halsen. Det är ofarligt och går över på några minuter."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0208",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0209",
+     "_type": "span",
+     "marks": [],
+     "text": "Källor"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0211",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0212",
+     "_type": "span",
+     "marks": [],
+     "text": "Peyrot des Gachons C, et al. Unusual pungency from extra-virgin olive oil is attributable to restricted spatial expression of the receptor of oleocanthal. J Neurosci. 2011;31(3):999–1009. "
+    },
+    {
+     "_key": "k0213",
+     "_type": "span",
+     "marks": [
+      "k0210"
+     ],
+     "text": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0210",
+     "_type": "link",
+     "href": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0215",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0216",
+     "_type": "span",
+     "marks": [],
+     "text": "Cicerale S, et al. Sensory characterization of the irritant properties of oleocanthal, a natural anti-inflammatory agent in extra virgin olive oils. Chem Senses. 2009;34:333–339. "
+    },
+    {
+     "_key": "k0217",
+     "_type": "span",
+     "marks": [
+      "k0214"
+     ],
+     "text": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0214",
+     "_type": "link",
+     "href": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0219",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0220",
+     "_type": "span",
+     "marks": [],
+     "text": "Joukar F, et al. Comparative efficacy of extra virgin olive oil versus refined olive oil in the treatment of individuals suffering from constipation: a double-blind randomized clinical trial study. Caspian J Intern Med. 2025;16(4):674–685. "
+    },
+    {
+     "_key": "k0221",
+     "_type": "span",
+     "marks": [
+      "k0218"
+     ],
+     "text": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0218",
+     "_type": "link",
+     "href": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0223",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0224",
+     "_type": "span",
+     "marks": [],
+     "text": "Al-Humadi A, et al. Laxative properties of microencapsulated oleic acid delivered to the distal small intestine in patients with constipation after bariatric surgery or treatment with glucagon-like-peptide 1 analogues. Obes Surg. 2024;34:3807–3812. "
+    },
+    {
+     "_key": "k0225",
+     "_type": "span",
+     "marks": [
+      "k0222"
+     ],
+     "text": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0222",
+     "_type": "link",
+     "href": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0227",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0228",
+     "_type": "span",
+     "marks": [],
+     "text": "Covas MI, et al. The effect of polyphenols in olive oil on heart disease risk factors: a randomized trial. Ann Intern Med. 2006;145(5):333–341. "
+    },
+    {
+     "_key": "k0229",
+     "_type": "span",
+     "marks": [
+      "k0226"
+     ],
+     "text": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0226",
+     "_type": "link",
+     "href": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0231",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0232",
+     "_type": "span",
+     "marks": [],
+     "text": "Moreno-Luna R, et al. Olive oil polyphenols decrease blood pressure and improve endothelial function in young women with mild hypertension. Am J Hypertens. 2012;25(12):1299–1304. "
+    },
+    {
+     "_key": "k0233",
+     "_type": "span",
+     "marks": [
+      "k0230"
+     ],
+     "text": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0230",
+     "_type": "link",
+     "href": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0235",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0236",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Consumption of olive oil and risk of total and cause-specific mortality among U.S. adults. J Am Coll Cardiol. 2022;79(2):101–112. "
+    },
+    {
+     "_key": "k0237",
+     "_type": "span",
+     "marks": [
+      "k0234"
+     ],
+     "text": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0234",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0239",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0240",
+     "_type": "span",
+     "marks": [],
+     "text": "Xia M, et al. Olive oil consumption and risk of cardiovascular disease and all-cause mortality: a meta-analysis of prospective cohort studies. Front Nutr. 2022;9:1041203. "
+    },
+    {
+     "_key": "k0241",
+     "_type": "span",
+     "marks": [
+      "k0238"
+     ],
+     "text": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0238",
+     "_type": "link",
+     "href": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0243",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0244",
+     "_type": "span",
+     "marks": [],
+     "text": "Gentilcore D, et al. Effects of fat on gastric emptying of and the glycemic, insulin, and incretin responses to a carbohydrate meal in type 2 diabetes. J Clin Endocrinol Metab. 2006;91(6):2062–2067. "
+    },
+    {
+     "_key": "k0245",
+     "_type": "span",
+     "marks": [
+      "k0242"
+     ],
+     "text": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0242",
+     "_type": "link",
+     "href": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0247",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0248",
+     "_type": "span",
+     "marks": [],
+     "text": "Sies CW, Brooker J. Could these be gallstones? Lancet. 2005;365(9468):1388. "
+    },
+    {
+     "_key": "k0249",
+     "_type": "span",
+     "marks": [
+      "k0246"
+     ],
+     "text": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0246",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0251",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0252",
+     "_type": "span",
+     "marks": [],
+     "text": "Marciani L, et al. Enhancement of intragastric acid stability of a fat emulsion meal delays gastric emptying and increases cholecystokinin release and gallbladder contraction. Am J Physiol Gastrointest Liver Physiol. 2007;292:G1607–G1613. "
+    },
+    {
+     "_key": "k0253",
+     "_type": "span",
+     "marks": [
+      "k0250"
+     ],
+     "text": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0250",
+     "_type": "link",
+     "href": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0255",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0256",
+     "_type": "span",
+     "marks": [],
+     "text": "Castro M, et al. Assessment of Helicobacter pylori eradication by virgin olive oil. Helicobacter. 2012;17:305–311. "
+    },
+    {
+     "_key": "k0257",
+     "_type": "span",
+     "marks": [
+      "k0254"
+     ],
+     "text": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0254",
+     "_type": "link",
+     "href": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0259",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0260",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Changes in olive oil consumption and long-term body weight changes in 3 United States prospective cohort studies. Am J Clin Nutr. 2025;121(5):1149–1156. "
+    },
+    {
+     "_key": "k0261",
+     "_type": "span",
+     "marks": [
+      "k0258"
+     ],
+     "text": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0258",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0263",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0264",
+     "_type": "span",
+     "marks": [],
+     "text": "Latreille J, et al. Dietary monounsaturated fatty acids intake and risk of skin photoaging. PLoS One. 2012;7:e44490. "
+    },
+    {
+     "_key": "k0265",
+     "_type": "span",
+     "marks": [
+      "k0262"
+     ],
+     "text": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0262",
+     "_type": "link",
+     "href": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0267",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0268",
+     "_type": "span",
+     "marks": [],
+     "text": "Jones AW, et al. Effect of high-fat, high-protein, and high-carbohydrate meals on the pharmacokinetics of a small dose of ethanol. Br J Clin Pharmacol. 1997;44:521–526. "
+    },
+    {
+     "_key": "k0269",
+     "_type": "span",
+     "marks": [
+      "k0266"
+     ],
+     "text": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0266",
+     "_type": "link",
+     "href": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0271",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0272",
+     "_type": "span",
+     "marks": [],
+     "text": "Da Ros A, et al. Complementary untargeted and targeted metabolomics for differentiation of extra virgin olive oils of different origin of purchase based on volatile and phenolic composition and sensory quality. Molecules. 2019;24(16):2896. "
+    },
+    {
+     "_key": "k0273",
+     "_type": "span",
+     "marks": [
+      "k0270"
+     ],
+     "text": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0270",
+     "_type": "link",
+     "href": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  }
+ ]
+}

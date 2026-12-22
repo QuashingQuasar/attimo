@@ -1,0 +1,2015 @@
+{
+ "lang": "pl",
+ "slug": "picie-oliwy",
+ "title": "Co się dzieje, gdy codziennie pijesz oliwę",
+ "seoTitle": "Codzienne picie oliwy: korzyści, najlepsza pora, ile pić",
+ "seoDescription": "Co daje codzienne picie oliwy: wpływ na trawienie, serce i wagę, najlepsza pora, właściwa ilość i to, czy sok z cytryny coś zmienia.",
+ "category": "health",
+ "excerpt": "Co daje łyżka oliwy dziennie w pierwszych minutach, w pierwszych tygodniach i po latach, a także kiedy ją pić i w jakiej ilości.",
+ "figures": {
+  "drinking-olive-oil-constipation": "Wykres nasilenia objawów zaparcia w punktach: na początku i po 4 tygodniach picia 2 łyżek oliwy dziennie. Oliwa extra virgin: z 11,3 do 3,5. Oliwa rafinowana: z 11,4 do 7,7. Im mniej punktów, tym lepiej.",
+  "drinking-olive-oil-timeline": "Oś czasu codziennego picia oliwy. Po 15 sekundach: pieczenie w gardle. Po 3 tygodniach: lepiej chroniony cholesterol. Po 4 tygodniach: łagodniejsze zaparcia. Po 2 miesiącach: ciśnienie krwi może spaść. Po latach: mniej chorób serca i dłuższe życie.",
+  "drinking-olive-oil-shot-glass": "Cztery kieliszki 40 ml. 1 łyżeczka, 5 ml, 40 kalorii, zakrywa dno. 1 łyżka, 15 ml, 120 kalorii, sięga trochę poniżej połowy. 1½ łyżki, 22 ml, 175 kalorii, sięga trochę powyżej połowy. Pełny kieliszek, 40 ml, to 320 kalorii."
+ },
+ "photos": {
+  "drinking-olive-oil-tasting": "Dłonie obejmujące niebieski kieliszek degustacyjny z oliwą",
+  "drinking-olive-oil-koroneiki": "Zielone oliwki odmiany Koroneiki na drzewie w Sitii na Krecie",
+  "drinking-olive-oil-morning": "Kieliszek oliwy przy śniadaniu, obok espresso, chleb i figi",
+  "drinking-olive-oil-lemon": "Kieliszek oliwy z plasterkiem cytryny obok butelki ATTIMO Picual",
+  "drinking-olive-oil-soup": "Zupa z białej fasoli i jarmużu toskańskiego polana surową oliwą",
+  "drinking-olive-oil-bottle": "Butelka ATTIMO Coratina na półce w spiżarni"
+ },
+ "credits": {
+  "drinking-olive-oil-koroneiki": "Zdjęcie: Petro Stelte, CC BY-SA 4.0"
+ },
+ "coverAlt": "Siedem kieliszków z oliwą w rzędzie, pierwszy jest pusty",
+ "cover": "/figures/drinking-olive-oil/drinking-olive-oil-cover.webp",
+ "body": [
+  {
+   "_key": "k0001",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0002",
+     "_type": "span",
+     "marks": [],
+     "text": "Niektórzy zaczynają dzień od łyżki oliwy. Inni piją ją przed snem, często z odrobiną soku z cytryny, z myślą o trawieniu, sercu albo skórze."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0003",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0004",
+     "_type": "span",
+     "marks": [],
+     "text": "Po jednej łyżce poczujesz głównie gorzki smak i pieczenie w gardle. Zmiany, na które ludzie liczą, przychodzą z czasem: dla trawienia po kilku tygodniach, dla serca po latach."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0005",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0006",
+     "_type": "span",
+     "marks": [],
+     "text": "To, ile zauważysz, zależy od tego, jak często ją pijesz, co zastępuje w twojej diecie i jaką oliwę wybierzesz."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0007",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0008",
+     "_type": "span",
+     "marks": [],
+     "text": "W skrócie"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0009",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0010",
+     "_type": "span",
+     "marks": [],
+     "text": "Świeża oliwa z oliwek extra virgin już po kilku sekundach piecze z tyłu gardła. Odpowiada za to oleokantal, jeden z jej polifenoli."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0011",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0012",
+     "_type": "span",
+     "marks": [],
+     "text": "Po 4 tygodniach picia 2 łyżek dziennie osoby z przewlekłymi zaparciami miały znacznie mniej objawów. Oliwa bogata w polifenole pomaga też chronić cholesterol przed utlenianiem, i to już w ciągu 3 tygodni."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0013",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0014",
+     "_type": "span",
+     "marks": [],
+     "text": "Osoby, które latami codziennie sięgają po oliwę, rzadziej chorują na serce i żyją dłużej. Najwyraźniej widać to wtedy, gdy oliwa zastępuje masło."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0015",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0016",
+     "_type": "span",
+     "marks": [],
+     "text": "Oliwę możesz pić o dowolnej porze dnia. Jeśli masz wrażliwy żołądek, łącz ją z jedzeniem."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0017",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0018",
+     "_type": "span",
+     "marks": [],
+     "text": "Z cytryną oliwę łatwiej wypić. Kamieni żółciowych cytryna nie wypłukuje."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0019",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0020",
+     "_type": "span",
+     "marks": [],
+     "text": "Zacznij od 1 łyżki dziennie: w kieliszku 40 ml sięga trochę poniżej połowy. Korzyści przestają rosnąć przy około 20 g, czyli przy półtorej łyżki."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0021",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0022",
+     "_type": "span",
+     "marks": [],
+     "text": "Najczęstsze skutki uboczne to nudności i luźne stolce, zwykle po dużej ilości wypitej naraz."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0023",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0024",
+     "_type": "span",
+     "marks": [],
+     "text": "Oliwa dodana do jedzenia liczy się tak samo jak oliwa z łyżki."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0025",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0026",
+     "_type": "span",
+     "marks": [],
+     "text": "W jednej łyżce może być 2 mg polifenoli albo 15 mg, zależnie od oliwy."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0027",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0028",
+     "_type": "span",
+     "marks": [],
+     "text": "Co się dzieje zaraz po wypiciu oliwy?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0029",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0030",
+     "_type": "span",
+     "marks": [],
+     "text": "Najpierw czujesz smak: świeża oliwa extra virgin jest gorzka i piecze z tyłu gardła. Pieczenie jest najsilniejsze po około 15 sekundach i mija w ciągu kilku minut. Wiele osób zaczyna wtedy kaszleć."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0031",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0032",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-tasting@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0033",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0034",
+     "_type": "span",
+     "marks": [],
+     "text": "Pieczenie wywołuje oleokantal, jeden z polifenoli zawartych w oliwie. Oliwki wytwarzają te związki, żeby chronić się przed słońcem i owadami. Oleokantal działa na receptor, który znajduje się w gardle i prawie nigdzie indziej w jamie ustnej. Na ten sam receptor działa ibuprofen, dlatego rozpuszczona tabletka piecze w tym samym miejscu."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0035",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0036",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-koroneiki@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0038",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0039",
+     "_type": "span",
+     "marks": [],
+     "text": "Dalej wszystko toczy się powoli, bo tłuszcz spowalnia opróżnianie żołądka. W ciągu kolejnych godzin jelita wchłaniają tłuszcz razem z zawartymi w nim polifenolami. W tekście "
+    },
+    {
+     "_key": "k0040",
+     "_type": "span",
+     "marks": [
+      "k0037"
+     ],
+     "text": "Czym są polifenole w oliwie?"
+    },
+    {
+     "_key": "k0041",
+     "_type": "span",
+     "marks": [],
+     "text": " wyjaśniamy, jak działa każdy z nich."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0037",
+     "_type": "link",
+     "href": "/pl/blog/polifenole-w-oliwie"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0042",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0043",
+     "_type": "span",
+     "marks": [],
+     "text": "Co się zmienia po kilku tygodniach?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0044",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0045",
+     "_type": "span",
+     "marks": [],
+     "text": "Po kilku tygodniach z oliwą każdego dnia pierwsze zmiany zachodzą w trawieniu i we krwi."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0046",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0047",
+     "_type": "span",
+     "marks": [],
+     "text": "Oliwa pomaga na zaparcia"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0048",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0049",
+     "_type": "span",
+     "marks": [],
+     "text": "Oliwa zmiękcza stolec i pobudza jelita do pracy. Gdy tłuszcz dociera do końca jelita cienkiego, jelita szybciej przesuwają swoją zawartość."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0050",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0051",
+     "_type": "span",
+     "marks": [],
+     "text": "W badaniu z 2025 roku 140 dorosłych z przewlekłymi zaparciami przez 4 tygodnie piło 2 łyżki surowej oliwy dziennie. Połowa dostawała oliwę extra virgin. Pozostali dostawali oliwę rafinowaną, która ma ten sam tłuszcz i prawie żadnych polifenoli. Badacze oceniali w punktach objawy, takie jak twardy stolec i silne parcie."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0052",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0053",
+     "_type": "span",
+     "marks": [],
+     "text": "Poprawa nastąpiła w obu grupach, a większa była przy oliwie extra virgin: średni wynik spadł z 11,3 do 3,5. Przy oliwie rafinowanej spadł z 11,4 do 7,7."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0054",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0055",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-constipation@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0056",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0057",
+     "_type": "span",
+     "marks": [],
+     "text": "Wszyscy uczestnicy tego badania dostawali jakąś oliwę, więc część poprawy mogła nastąpić i bez niej. Jeśli zaparcia to dla ciebie coś nowego albo trwają tygodniami, idź do lekarza."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0058",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0059",
+     "_type": "span",
+     "marks": [],
+     "text": "Polifenole pomagają chronić cholesterol"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0060",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0061",
+     "_type": "span",
+     "marks": [],
+     "text": "Polifenole pomagają chronić cholesterol LDL we krwi przed utlenianiem, czyli tą samą reakcją, od której brązowieje przekrojone jabłko. To właśnie utleniony LDL odkłada się w ścianach tętnic i z latami je zwęża."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0062",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0063",
+     "_type": "span",
+     "marks": [],
+     "text": "Ten efekt da się zmierzyć już w ciągu 3 tygodni. Gdy 200 mężczyzn przyjmowało 25 ml oliwy dziennie, poziom utlenionego LDL spadł najbardziej przy oliwie z największą ilością polifenoli."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0064",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0065",
+     "_type": "span",
+     "marks": [],
+     "text": "Może spaść też ciśnienie krwi. W małym badaniu 24 młode kobiety z lekko podwyższonym ciśnieniem przez 2 miesiące codziennie przyjmowały oliwę. Przy oliwie bogatej w polifenole górna wartość ciśnienia spadła o około 8 punktów. Przy oliwie bez polifenoli nie zmieniła się istotnie."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0066",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0067",
+     "_type": "span",
+     "marks": [],
+     "text": "Co daje oliwa po latach?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0068",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0069",
+     "_type": "span",
+     "marks": [],
+     "text": "Osoby, które przez lata codziennie sięgają po oliwę, rzadziej chorują na serce i żyją dłużej. Badacze w USA obserwowali 92 383 dorosłych przez 28 lat. Osoby, które spożywały ponad pół łyżki oliwy dziennie, miały o 19% niższe ryzyko śmierci w tym czasie niż te, które sięgały po nią rzadko."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0070",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0071",
+     "_type": "span",
+     "marks": [],
+     "text": "Kto lubi oliwę, często je też więcej warzyw, więc nie wszystko jest jej zasługą. Wyraźną różnicę robiło to, co zastępowała: oliwa zamiast masła, margaryny czy majonezu szła w parze z dłuższym życiem. Gdy zastępowała inne oleje roślinne, różnicy nie było."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0072",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0073",
+     "_type": "span",
+     "marks": [],
+     "text": "Wynika z tego prosty sposób na włączenie oliwy do codziennego jadłospisu. Jeśli pijesz łyżkę do śniadania, nie smaruj pieczywa masłem."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0074",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0075",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-timeline@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0076",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0077",
+     "_type": "span",
+     "marks": [],
+     "text": "Kiedy najlepiej pić oliwę?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0078",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0079",
+     "_type": "span",
+     "marks": [],
+     "text": "Oliwę możesz pić o dowolnej porze dnia. Żadne badanie nie wykazało, że korzyści zależą od godziny, więc wybierz moment, o którym łatwo ci pamiętać."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0080",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0081",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-morning@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0082",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0083",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Rano na czczo"
+    },
+    {
+     "_key": "k0084",
+     "_type": "span",
+     "marks": [],
+     "text": " — najpopularniejsza pora i nawyk, który łatwo utrzymać. Jeśli robi ci się niedobrze, pij oliwę do śniadania."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0085",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0086",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Przed posiłkiem"
+    },
+    {
+     "_key": "k0087",
+     "_type": "span",
+     "marks": [],
+     "text": " — tłuszcz spowalnia pracę żołądka. W badaniu z udziałem 6 mężczyzn z cukrzycą typu 2 po wypiciu 30 ml oliwy pół godziny przed porcją purée ziemniaczanego cukier we krwi rósł później i wolniej."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0088",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0089",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Do posiłku"
+    },
+    {
+     "_key": "k0090",
+     "_type": "span",
+     "marks": [],
+     "text": " — opcja najłagodniejsza dla żołądka. Tłuszcz pomaga też wchłaniać z jedzenia witaminy A, D, E i K."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0091",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0092",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Przed snem"
+    },
+    {
+     "_key": "k0093",
+     "_type": "span",
+     "marks": [],
+     "text": " — czemu nie, jeśli ci to odpowiada. Nikt nie sprawdził, czy oliwa pomaga wtedy lepiej spać albo schudnąć. Jeśli w nocy miewasz zgagę, pij ją wcześniej."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0094",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0095",
+     "_type": "span",
+     "marks": [],
+     "text": "Czy oliwa działa lepiej z sokiem z cytryny?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0096",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0097",
+     "_type": "span",
+     "marks": [],
+     "text": "Z sokiem z cytryny oliwę łatwiej wypić, bo kwas przełamuje wrażenie tłustości. Dostajesz też trochę witaminy C. Żadne badanie nie wykazało, że sok z cytryny czyni oliwę zdrowszą."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0098",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0099",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-lemon@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0100",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0101",
+     "_type": "span",
+     "marks": [],
+     "text": "Oliwa z cytryną nie wypłukuje kamieni żółciowych"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0102",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0103",
+     "_type": "span",
+     "marks": [],
+     "text": "Może znasz poradę, żeby na oczyszczenie woreczka żółciowego wypić dużą szklankę oliwy z sokiem z cytryny. Po takiej kuracji ludzie rzeczywiście wydalają miękkie zielone grudki. Gdy lekarze zlecili analizę takich grudek, okazało się, że powstały z samej oliwy i soku z cytryny."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0104",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0105",
+     "_type": "span",
+     "marks": [],
+     "text": "Jeśli masz kamienie żółciowe, porozmawiaj z lekarzem, zanim zaczniesz pić oliwę. Pod wpływem tłuszczu woreczek żółciowy się kurczy, a to może wywołać ból."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0106",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0107",
+     "_type": "span",
+     "marks": [],
+     "text": "Ile oliwy pić dziennie?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0108",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0109",
+     "_type": "span",
+     "marks": [],
+     "text": "Zacznij od 1 łyżki dziennie. W badaniach obejmujących prawie milion osób korzyści rosły do około 20 g dziennie (półtorej łyżki). Powyżej tej ilości przestawały rosnąć."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0110",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0111",
+     "_type": "span",
+     "marks": [],
+     "text": "W kieliszku 40 ml łyżka oliwy sięga trochę poniżej połowy i ma 120 kalorii. Półtorej łyżki sięga trochę powyżej połowy i ma 175 kalorii. Pełny kieliszek to 320 kalorii."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0112",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0113",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-shot-glass@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0115",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0116",
+     "_type": "span",
+     "marks": [],
+     "text": "Oliwa w sałatce wlicza się do tych samych 20 g. W tekście "
+    },
+    {
+     "_key": "k0117",
+     "_type": "span",
+     "marks": [
+      "k0114"
+     ],
+     "text": "Ile oliwy dziennie"
+    },
+    {
+     "_key": "k0118",
+     "_type": "span",
+     "marks": [],
+     "text": " opisujemy, jakie dowody stoją za każdą ilością."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0114",
+     "_type": "link",
+     "href": "/pl/blog/ile-oliwy-dziennie"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0119",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0120",
+     "_type": "span",
+     "marks": [],
+     "text": "Picie oliwy a waga"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0122",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0123",
+     "_type": "span",
+     "marks": [],
+     "text": "Łyżka dziennie to dodatkowe 120 kalorii, więc jeśli nic innego się nie zmieni, z czasem przytyjesz. Oliwa zamiast masła wiąże się z nieco mniejszym przyrostem masy ciała. Sama oliwa nie odchudza, bez względu na to, czy pijesz ją rano, czy przed snem. W tekście "
+    },
+    {
+     "_key": "k0124",
+     "_type": "span",
+     "marks": [
+      "k0121"
+     ],
+     "text": "Czy oliwa to naturalny Ozempic?"
+    },
+    {
+     "_key": "k0125",
+     "_type": "span",
+     "marks": [],
+     "text": " piszemy o tym, jak wpływa na apetyt."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0121",
+     "_type": "link",
+     "href": "/pl/blog/oliwa-naturalny-ozempic"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0126",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0127",
+     "_type": "span",
+     "marks": [],
+     "text": "Jakie są skutki uboczne picia oliwy?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0128",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0129",
+     "_type": "span",
+     "marks": [],
+     "text": "Najczęstsze skutki uboczne to nudności i luźne stolce, zwykle po dużej ilości wypitej naraz. W 2 małych badaniach, w których podawano 30 g dziennie, 13 z 60 osób zrezygnowało z powodu smaku lub nudności."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0130",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0131",
+     "_type": "span",
+     "marks": [],
+     "text": "Pomaga kilka rzeczy:"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0132",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0133",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Mniejsze ilości"
+    },
+    {
+     "_key": "k0134",
+     "_type": "span",
+     "marks": [],
+     "text": " — zacznij od łyżeczki i w ciągu tygodnia lub dwóch dojdź do łyżki."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0135",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0136",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Jedzenie"
+    },
+    {
+     "_key": "k0137",
+     "_type": "span",
+     "marks": [],
+     "text": " — kromka chleba albo kilka kęsów śniadania uspokoi żołądek."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0138",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0139",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Dwie pory"
+    },
+    {
+     "_key": "k0140",
+     "_type": "span",
+     "marks": [],
+     "text": " — połowę wypij rano, a połowę wieczorem."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0141",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0142",
+     "_type": "span",
+     "marks": [],
+     "text": "Jeśli masz kamienie żółciowe, przyjmujesz leki albo chorujesz przewlekle, najpierw porozmawiaj z lekarzem."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0143",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0144",
+     "_type": "span",
+     "marks": [],
+     "text": "Czy lepiej pić oliwę, niż dodawać ją do jedzenia?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0145",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0146",
+     "_type": "span",
+     "marks": [],
+     "text": "Nie, oliwa dodana do jedzenia liczy się tak samo. W wieloletnich badaniach uczestnicy spożywali ją z posiłkami: w sałatkach, na chlebie i w gotowanych daniach."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0147",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0148",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-soup@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0149",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0150",
+     "_type": "span",
+     "marks": [],
+     "text": "Picie oliwy ma 2 praktyczne zalety. Wiesz, ile jej było, a przy nalewaniu prosto z butelki trudno to ocenić. Pijesz ją też na surowo, więc dostajesz wszystkie polifenole, które wysoka temperatura częściowo by rozłożyła."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0151",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0152",
+     "_type": "span",
+     "marks": [],
+     "text": "W dni, gdy nie masz ochoty na oliwę z łyżki, polej tą samą ilością ciepłe warzywa, zupę albo kromkę chleba."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0153",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0154",
+     "_type": "span",
+     "marks": [],
+     "text": "Jaka oliwa jest najlepsza do picia?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0155",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0156",
+     "_type": "span",
+     "marks": [],
+     "text": "Najlepsza do picia jest świeża oliwa extra virgin z wysoką zawartością polifenoli. Kalorii jest tyle samo w każdej oliwie, za to ilość polifenoli bardzo się różni. Przeciętna oliwa extra virgin z supermarketu ma około 2 mg w łyżce. ATTIMO Coratina 26/27 ma 15 mg."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0157",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0158",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Data zbioru"
+    },
+    {
+     "_key": "k0159",
+     "_type": "span",
+     "marks": [],
+     "text": " — polifenoli z czasem ubywa, więc wybieraj oliwę z ostatniego zbioru."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0161",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0162",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Zawartość polifenoli"
+    },
+    {
+     "_key": "k0163",
+     "_type": "span",
+     "marks": [],
+     "text": " — podana w mg/kg i potwierdzona raportem z laboratorium. "
+    },
+    {
+     "_key": "k0164",
+     "_type": "span",
+     "marks": [
+      "k0160"
+     ],
+     "text": "Indeks Polifenoli Oliwy"
+    },
+    {
+     "_key": "k0165",
+     "_type": "span",
+     "marks": [],
+     "text": " zestawia marki, które publikują swoje wyniki."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0160",
+     "_type": "link",
+     "href": "/pl/indeks-polifenoli-oliwy"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0166",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0167",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Smak"
+    },
+    {
+     "_key": "k0168",
+     "_type": "span",
+     "marks": [],
+     "text": " — goryczka i pieczenie w gardle to znak, że polifenole tam są."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0169",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0170",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-bottle@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0172",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0173",
+     "_type": "span",
+     "marks": [],
+     "text": "Więcej o wyborze oliwy piszemy w tekście "
+    },
+    {
+     "_key": "k0174",
+     "_type": "span",
+     "marks": [
+      "k0171"
+     ],
+     "text": "Shoty z oliwy"
+    },
+    {
+     "_key": "k0175",
+     "_type": "span",
+     "marks": [],
+     "text": "."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0171",
+     "_type": "link",
+     "href": "/pl/blog/shot-z-oliwy"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0176",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0177",
+     "_type": "span",
+     "marks": [],
+     "text": "Zacznij od łyżki dziennie przez 4 tygodnie"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0178",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0179",
+     "_type": "span",
+     "marks": [],
+     "text": "Cztery tygodnie wystarczą, żeby zauważyć różnicę w trawieniu i sprawdzić, która pora ci odpowiada. Pij 1 łyżkę dziennie o stałej porze, na przykład wtedy, gdy robisz kawę. Niech zastąpi masło albo inny tłuszcz."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0180",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0181",
+     "_type": "span",
+     "marks": [],
+     "text": "Potem zostań przy oliwie w takiej formie, jaką lubisz najbardziej: z łyżki albo w jedzeniu. Korzyści dla serca przychodzą w kolejnych latach."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0182",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0183",
+     "_type": "span",
+     "marks": [],
+     "text": "Najczęstsze pytania"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0184",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0185",
+     "_type": "span",
+     "marks": [],
+     "text": "Czy codzienne picie oliwy jest bezpieczne?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0186",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0187",
+     "_type": "span",
+     "marks": [],
+     "text": "Tak, 1 do 2 łyżek dziennie to dla większości osób bezpieczna ilość. Wliczaj te kalorie do tego, co jesz: to około 120 na łyżkę."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0188",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0189",
+     "_type": "span",
+     "marks": [],
+     "text": "Czy picie oliwy dobrze wpływa na skórę?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0190",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0191",
+     "_type": "span",
+     "marks": [],
+     "text": "Być może, ale nikt nie zbadał pod tym kątem picia oliwy. W badaniu z udziałem 2 919 dorosłych z Francji osoby, u których więcej tłuszczu w diecie pochodziło z oliwy, miały na twarzy mniej uszkodzeń skóry od słońca."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0192",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0193",
+     "_type": "span",
+     "marks": [],
+     "text": "Czy oliwa przerywa post?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0194",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0195",
+     "_type": "span",
+     "marks": [],
+     "text": "Tak, łyżka ma około 120 kalorii. Nie zawiera węglowodanów ani białka."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0196",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0197",
+     "_type": "span",
+     "marks": [],
+     "text": "Czy warto pić oliwę przed alkoholem?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0198",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0199",
+     "_type": "span",
+     "marks": [],
+     "text": "Lepiej zjedz posiłek. Jedzenie w żołądku obniża szczytowe stężenie alkoholu we krwi. Samej łyżki oliwy nikt pod tym kątem nie zbadał."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0200",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0201",
+     "_type": "span",
+     "marks": [],
+     "text": "Czy można pić zwykłą oliwę?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0202",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0203",
+     "_type": "span",
+     "marks": [],
+     "text": "Tak, ale lepszym wyborem jest extra virgin. Zwykła oliwa jest w większości rafinowana, a rafinacja usuwa prawie wszystkie polifenole."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0204",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0205",
+     "_type": "span",
+     "marks": [],
+     "text": "Dlaczego po oliwie chce się kaszleć?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0206",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0207",
+     "_type": "span",
+     "marks": [],
+     "text": "Oleokantal, jeden z jej polifenoli, drażni receptor w gardle. To nieszkodliwe i mija w ciągu kilku minut."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0208",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0209",
+     "_type": "span",
+     "marks": [],
+     "text": "Źródła"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0211",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0212",
+     "_type": "span",
+     "marks": [],
+     "text": "Peyrot des Gachons C, et al. Unusual pungency from extra-virgin olive oil is attributable to restricted spatial expression of the receptor of oleocanthal. J Neurosci. 2011;31(3):999–1009. "
+    },
+    {
+     "_key": "k0213",
+     "_type": "span",
+     "marks": [
+      "k0210"
+     ],
+     "text": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0210",
+     "_type": "link",
+     "href": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0215",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0216",
+     "_type": "span",
+     "marks": [],
+     "text": "Cicerale S, et al. Sensory characterization of the irritant properties of oleocanthal, a natural anti-inflammatory agent in extra virgin olive oils. Chem Senses. 2009;34:333–339. "
+    },
+    {
+     "_key": "k0217",
+     "_type": "span",
+     "marks": [
+      "k0214"
+     ],
+     "text": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0214",
+     "_type": "link",
+     "href": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0219",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0220",
+     "_type": "span",
+     "marks": [],
+     "text": "Joukar F, et al. Comparative efficacy of extra virgin olive oil versus refined olive oil in the treatment of individuals suffering from constipation: a double-blind randomized clinical trial study. Caspian J Intern Med. 2025;16(4):674–685. "
+    },
+    {
+     "_key": "k0221",
+     "_type": "span",
+     "marks": [
+      "k0218"
+     ],
+     "text": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0218",
+     "_type": "link",
+     "href": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0223",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0224",
+     "_type": "span",
+     "marks": [],
+     "text": "Al-Humadi A, et al. Laxative properties of microencapsulated oleic acid delivered to the distal small intestine in patients with constipation after bariatric surgery or treatment with glucagon-like-peptide 1 analogues. Obes Surg. 2024;34:3807–3812. "
+    },
+    {
+     "_key": "k0225",
+     "_type": "span",
+     "marks": [
+      "k0222"
+     ],
+     "text": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0222",
+     "_type": "link",
+     "href": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0227",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0228",
+     "_type": "span",
+     "marks": [],
+     "text": "Covas MI, et al. The effect of polyphenols in olive oil on heart disease risk factors: a randomized trial. Ann Intern Med. 2006;145(5):333–341. "
+    },
+    {
+     "_key": "k0229",
+     "_type": "span",
+     "marks": [
+      "k0226"
+     ],
+     "text": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0226",
+     "_type": "link",
+     "href": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0231",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0232",
+     "_type": "span",
+     "marks": [],
+     "text": "Moreno-Luna R, et al. Olive oil polyphenols decrease blood pressure and improve endothelial function in young women with mild hypertension. Am J Hypertens. 2012;25(12):1299–1304. "
+    },
+    {
+     "_key": "k0233",
+     "_type": "span",
+     "marks": [
+      "k0230"
+     ],
+     "text": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0230",
+     "_type": "link",
+     "href": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0235",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0236",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Consumption of olive oil and risk of total and cause-specific mortality among U.S. adults. J Am Coll Cardiol. 2022;79(2):101–112. "
+    },
+    {
+     "_key": "k0237",
+     "_type": "span",
+     "marks": [
+      "k0234"
+     ],
+     "text": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0234",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0239",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0240",
+     "_type": "span",
+     "marks": [],
+     "text": "Xia M, et al. Olive oil consumption and risk of cardiovascular disease and all-cause mortality: a meta-analysis of prospective cohort studies. Front Nutr. 2022;9:1041203. "
+    },
+    {
+     "_key": "k0241",
+     "_type": "span",
+     "marks": [
+      "k0238"
+     ],
+     "text": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0238",
+     "_type": "link",
+     "href": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0243",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0244",
+     "_type": "span",
+     "marks": [],
+     "text": "Gentilcore D, et al. Effects of fat on gastric emptying of and the glycemic, insulin, and incretin responses to a carbohydrate meal in type 2 diabetes. J Clin Endocrinol Metab. 2006;91(6):2062–2067. "
+    },
+    {
+     "_key": "k0245",
+     "_type": "span",
+     "marks": [
+      "k0242"
+     ],
+     "text": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0242",
+     "_type": "link",
+     "href": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0247",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0248",
+     "_type": "span",
+     "marks": [],
+     "text": "Sies CW, Brooker J. Could these be gallstones? Lancet. 2005;365(9468):1388. "
+    },
+    {
+     "_key": "k0249",
+     "_type": "span",
+     "marks": [
+      "k0246"
+     ],
+     "text": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0246",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0251",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0252",
+     "_type": "span",
+     "marks": [],
+     "text": "Marciani L, et al. Enhancement of intragastric acid stability of a fat emulsion meal delays gastric emptying and increases cholecystokinin release and gallbladder contraction. Am J Physiol Gastrointest Liver Physiol. 2007;292:G1607–G1613. "
+    },
+    {
+     "_key": "k0253",
+     "_type": "span",
+     "marks": [
+      "k0250"
+     ],
+     "text": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0250",
+     "_type": "link",
+     "href": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0255",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0256",
+     "_type": "span",
+     "marks": [],
+     "text": "Castro M, et al. Assessment of Helicobacter pylori eradication by virgin olive oil. Helicobacter. 2012;17:305–311. "
+    },
+    {
+     "_key": "k0257",
+     "_type": "span",
+     "marks": [
+      "k0254"
+     ],
+     "text": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0254",
+     "_type": "link",
+     "href": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0259",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0260",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Changes in olive oil consumption and long-term body weight changes in 3 United States prospective cohort studies. Am J Clin Nutr. 2025;121(5):1149–1156. "
+    },
+    {
+     "_key": "k0261",
+     "_type": "span",
+     "marks": [
+      "k0258"
+     ],
+     "text": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0258",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0263",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0264",
+     "_type": "span",
+     "marks": [],
+     "text": "Latreille J, et al. Dietary monounsaturated fatty acids intake and risk of skin photoaging. PLoS One. 2012;7:e44490. "
+    },
+    {
+     "_key": "k0265",
+     "_type": "span",
+     "marks": [
+      "k0262"
+     ],
+     "text": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0262",
+     "_type": "link",
+     "href": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0267",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0268",
+     "_type": "span",
+     "marks": [],
+     "text": "Jones AW, et al. Effect of high-fat, high-protein, and high-carbohydrate meals on the pharmacokinetics of a small dose of ethanol. Br J Clin Pharmacol. 1997;44:521–526. "
+    },
+    {
+     "_key": "k0269",
+     "_type": "span",
+     "marks": [
+      "k0266"
+     ],
+     "text": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0266",
+     "_type": "link",
+     "href": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0271",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0272",
+     "_type": "span",
+     "marks": [],
+     "text": "Da Ros A, et al. Complementary untargeted and targeted metabolomics for differentiation of extra virgin olive oils of different origin of purchase based on volatile and phenolic composition and sensory quality. Molecules. 2019;24(16):2896. "
+    },
+    {
+     "_key": "k0273",
+     "_type": "span",
+     "marks": [
+      "k0270"
+     ],
+     "text": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0270",
+     "_type": "link",
+     "href": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,2009 @@
+{
+ "lang": "da",
+ "slug": "drikke-olivenolie",
+ "title": "Det sker der, når du drikker olivenolie hver dag",
+ "seoTitle": "At drikke olivenolie hver dag: fordele, tidspunkt og mængde",
+ "seoDescription": "Hvad en daglig skefuld gør for fordøjelse, hjerte og vægt, hvornår du skal drikke olivenolie, hvor meget du bør tage, og om citron gør en forskel.",
+ "category": "health",
+ "excerpt": "Det gør en daglig skefuld i de første minutter, i de første uger og gennem årene. Læs også, hvornår du skal tage den, og hvor meget.",
+ "figures": {
+  "drinking-olive-oil-constipation": "Diagram over score for forstoppelse før og efter 4 uger med 2 spiseskefulde olivenolie om dagen. Ekstra jomfruolivenolie: fra 11,3 til 3,5. Raffineret olivenolie: fra 11,4 til 7,7. Lavere er bedre.",
+  "drinking-olive-oil-timeline": "Tidslinje over, hvad der sker, når man drikker olivenolie hver dag. Efter 15 sekunder: en svien i halsen. Efter 3 uger: bedre beskyttet kolesterol. Efter 4 uger: mindre forstoppelse. Efter 2 måneder: blodtrykket falder måske. Gennem årene: mindre hjertesygdom og længere liv.",
+  "drinking-olive-oil-shot-glass": "Fire shotglas på 40 ml. 1 teskefuld, 5 ml, 40 kalorier, dækker bunden. 1 spiseskefuld, 15 ml, 120 kalorier, fylder glasset lidt under halvt op. 1½ spiseskefuld, 22 ml, 175 kalorier, fylder det lidt over halvt op. Et fuldt glas, 40 ml, er 320 kalorier."
+ },
+ "photos": {
+  "drinking-olive-oil-tasting": "Hænder om et blåt smageglas med olivenolie",
+  "drinking-olive-oil-koroneiki": "Grønne Koroneiki-oliven på træet i Sitia på Kreta",
+  "drinking-olive-oil-morning": "Et shotglas med olivenolie på morgenbordet med espresso, brød og figner",
+  "drinking-olive-oil-lemon": "Et shot olivenolie med en skive citron ved siden af en flaske ATTIMO Picual",
+  "drinking-olive-oil-soup": "Suppe med hvide bønner og palmekål, toppet med rå olivenolie",
+  "drinking-olive-oil-bottle": "En flaske ATTIMO Coratina på en hylde i spisekammeret"
+ },
+ "credits": {
+  "drinking-olive-oil-koroneiki": "Foto: Petro Stelte, CC BY-SA 4.0"
+ },
+ "coverAlt": "Syv shotglas med olivenolie på række, det første er tomt",
+ "cover": "/figures/drinking-olive-oil/drinking-olive-oil-cover.webp",
+ "body": [
+  {
+   "_key": "k0001",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0002",
+     "_type": "span",
+     "marks": [],
+     "text": "Nogle begynder dagen med en skefuld olivenolie. Andre tager den før sengetid, ofte med lidt citronsaft, for fordøjelsens, hjertets eller hudens skyld."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0003",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0004",
+     "_type": "span",
+     "marks": [],
+     "text": "Efter én skefuld mærker du mest den bitre smag og en svien i halsen. De forandringer, folk håber på, kommer med tiden: på nogle uger for fordøjelsen, over flere år for hjertet."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0005",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0006",
+     "_type": "span",
+     "marks": [],
+     "text": "Hvor meget du mærker, afhænger af, hvor ofte du drikker den, hvad den erstatter i din kost, og hvilken olivenolie du vælger."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0007",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0008",
+     "_type": "span",
+     "marks": [],
+     "text": "Kort fortalt"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0009",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0010",
+     "_type": "span",
+     "marks": [],
+     "text": "En frisk ekstra jomfruolivenolie svier bagest i halsen i løbet af få sekunder. Svien kommer fra oleocanthal, en af oliens polyfenoler."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0011",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0012",
+     "_type": "span",
+     "marks": [],
+     "text": "Efter 4 uger med 2 spiseskefulde om dagen havde mennesker med kronisk forstoppelse langt færre symptomer. Polyfenolrige olivenolier er også med til at beskytte dit kolesterol mod oxidation inden for 3 uger."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0013",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0014",
+     "_type": "span",
+     "marks": [],
+     "text": "Gennem årene rammes folk, der spiser olivenolie hver dag, sjældnere af hjertesygdom og lever længere. Det ses tydeligst, når olien erstatter smør."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0015",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0016",
+     "_type": "span",
+     "marks": [],
+     "text": "Du kan drikke den når som helst på dagen. Har du en følsom mave, så tag den sammen med mad."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0017",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0018",
+     "_type": "span",
+     "marks": [],
+     "text": "Citron gør olivenolie lettere at drikke. Den skyller ikke galdesten ud."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0019",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0020",
+     "_type": "span",
+     "marks": [],
+     "text": "Start med 1 spiseskefuld om dagen. Det fylder et shotglas på 40 ml lidt under halvt op. Fordelene flader ud ved cirka 20 g, halvanden spiseskefuld."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0021",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0022",
+     "_type": "span",
+     "marks": [],
+     "text": "Kvalme og tynd mave er de mest almindelige bivirkninger, især efter store mængder på én gang."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0023",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0024",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivenolie på maden tæller lige så meget som olivenolie fra en ske."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0025",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0026",
+     "_type": "span",
+     "marks": [],
+     "text": "En spiseskefuld kan indeholde 2 mg polyfenoler eller 15 mg, alt efter hvilken olivenolie du vælger."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0027",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0028",
+     "_type": "span",
+     "marks": [],
+     "text": "Hvad sker der, lige efter du har drukket olivenolie?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0029",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0030",
+     "_type": "span",
+     "marks": [],
+     "text": "Først kommer smagen: en frisk ekstra jomfruolivenolie er bitter og svier bagest i halsen. Svien er stærkest efter cirka 15 sekunder og forsvinder i løbet af få minutter. Den får mange til at hoste."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0031",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0032",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-tasting@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0033",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0034",
+     "_type": "span",
+     "marks": [],
+     "text": "Den kommer fra oleocanthal, en af polyfenolerne i olivenolie. Oliven danner disse stoffer for at beskytte sig mod sol og insekter. Oleocanthal virker på en receptor, der sidder i halsen og næsten ikke findes andre steder i munden. Ibuprofen virker på den samme receptor, og derfor svier en opløst tablet samme sted."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0035",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0036",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-koroneiki@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0038",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0039",
+     "_type": "span",
+     "marks": [],
+     "text": "Derfra går det langsomt, for fedt gør, at mavesækken tømmes mere gradvist. I timerne efter optager tarmen fedtet sammen med de polyfenoler, der er i det. "
+    },
+    {
+     "_key": "k0040",
+     "_type": "span",
+     "marks": [
+      "k0037"
+     ],
+     "text": "Hvad er polyfenoler i olivenolie?"
+    },
+    {
+     "_key": "k0041",
+     "_type": "span",
+     "marks": [],
+     "text": " forklarer, hvad hver af dem gør."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0037",
+     "_type": "link",
+     "href": "/dk/blog/polyfenoler-i-olivenolie"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0042",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0043",
+     "_type": "span",
+     "marks": [],
+     "text": "Hvad ændrer sig efter nogle uger?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0044",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0045",
+     "_type": "span",
+     "marks": [],
+     "text": "Efter nogle uger med olivenolie hver dag ses de første ændringer i fordøjelsen og i blodet."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0046",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0047",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivenolie hjælper mod forstoppelse"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0048",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0049",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivenolie gør afføringen blødere og sætter gang i tarmen. Når fedt når ned til enden af tyndtarmen, skubber tarmen indholdet hurtigere videre."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0050",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0051",
+     "_type": "span",
+     "marks": [],
+     "text": "I et forsøg fra 2025 drak 140 voksne med kronisk forstoppelse 2 spiseskefulde rå olivenolie om dagen i 4 uger. Halvdelen fik ekstra jomfruolivenolie. De andre fik raffineret olivenolie, som har det samme fedt og næsten ingen polyfenoler. Forskerne gav point for symptomerne, for eksempel hård afføring og besvær med at komme af med den."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0052",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0053",
+     "_type": "span",
+     "marks": [],
+     "text": "Begge grupper fik det bedre, og bedringen var størst med ekstra jomfru: den gennemsnitlige score faldt fra 11,3 til 3,5. Med raffineret olivenolie gik den fra 11,4 til 7,7."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0054",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0055",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-constipation@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0056",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0057",
+     "_type": "span",
+     "marks": [],
+     "text": "Alle i forsøget fik en form for olivenolie, så en del af bedringen var måske også kommet uden. Er forstoppelse nyt for dig, eller varer den i ugevis, så tal med din læge."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0058",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0059",
+     "_type": "span",
+     "marks": [],
+     "text": "Polyfenoler er med til at beskytte dit kolesterol"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0060",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0061",
+     "_type": "span",
+     "marks": [],
+     "text": "Polyfenoler er med til at beskytte LDL-kolesterolet i blodet mod oxidation, den samme reaktion, der gør et overskåret æble brunt. Det er oxideret LDL, der sætter sig fast i årernes vægge og gør dem smallere med tiden."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0062",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0063",
+     "_type": "span",
+     "marks": [],
+     "text": "Effekten kan måles inden for 3 uger. Da 200 mænd tog 25 ml olivenolie om dagen, faldt deres oxiderede LDL mest med den olivenolie, der havde flest polyfenoler."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0064",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0065",
+     "_type": "span",
+     "marks": [],
+     "text": "Blodtrykket følger måske med. I et lille forsøg fik 24 unge kvinder med let forhøjet blodtryk olivenolie hver dag i 2 måneder. Med en polyfenolrig olivenolie faldt det øverste tal med cirka 8 mmHg. Med en olivenolie uden polyfenoler ændrede det sig ikke signifikant."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0066",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0067",
+     "_type": "span",
+     "marks": [],
+     "text": "Hvad gør olivenolie for dig gennem årene?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0068",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0069",
+     "_type": "span",
+     "marks": [],
+     "text": "Gennem årene rammes folk, der spiser olivenolie hver dag, sjældnere af hjertesygdom, og de lever længere. Forskere i USA fulgte 92.383 voksne i 28 år. De, der fik mere end en halv spiseskefuld om dagen, havde 19 % lavere risiko for at dø i den periode end dem, der sjældent fik olivenolie."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0070",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0071",
+     "_type": "span",
+     "marks": [],
+     "text": "Folk, der er glade for olivenolie, spiser ofte også flere grøntsager, så olien kan ikke tage hele æren. Det gjorde en klar forskel, hvad den erstattede: i stedet for smør, margarine eller mayonnaise hang olivenolie sammen med et længere liv. I stedet for andre planteolier gjorde den ingen forskel."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0072",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0073",
+     "_type": "span",
+     "marks": [],
+     "text": "Det gør det nemt at finde plads til den i hverdagen. Tager du en skefuld til morgenmaden, så spring smørret på brødet over."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0074",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0075",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-timeline@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0076",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0077",
+     "_type": "span",
+     "marks": [],
+     "text": "Hvornår er det bedst at drikke olivenolie?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0078",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0079",
+     "_type": "span",
+     "marks": [],
+     "text": "Du kan drikke olivenolie når som helst på dagen. Intet studie har vist, at fordelene afhænger af klokkeslættet, så vælg et tidspunkt, du kan huske."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0080",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0081",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-morning@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0082",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0083",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Om morgenen på tom mave"
+    },
+    {
+     "_key": "k0084",
+     "_type": "span",
+     "marks": [],
+     "text": " — det mest populære tidspunkt og en vane, der er nem at holde fast i. Får du kvalme af det, så tag den til morgenmaden."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0085",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0086",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Før et måltid"
+    },
+    {
+     "_key": "k0087",
+     "_type": "span",
+     "marks": [],
+     "text": " — fedt får maven til at arbejde langsommere. I et studie med 6 mænd med type 2-diabetes fik 30 ml olivenolie en halv time før kartoffelmos blodsukkeret til at stige senere og langsommere."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0088",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0089",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Til et måltid"
+    },
+    {
+     "_key": "k0090",
+     "_type": "span",
+     "marks": [],
+     "text": " — den mest skånsomme løsning for maven. Fedtet hjælper dig også med at optage A-, D-, E- og K-vitamin fra maden."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0091",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0092",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Før sengetid"
+    },
+    {
+     "_key": "k0093",
+     "_type": "span",
+     "marks": [],
+     "text": " — helt fint, hvis det passer dig. Ingen har undersøgt, om det hjælper dig med at sove eller tabe dig. Får du halsbrand om natten, så tag den tidligere."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0094",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0095",
+     "_type": "span",
+     "marks": [],
+     "text": "Virker olivenolie bedre med citronsaft?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0096",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0097",
+     "_type": "span",
+     "marks": [],
+     "text": "Citronsaft gør olivenolie lettere at drikke, fordi syren skærer igennem det fede. Du får også lidt C-vitamin. Intet studie har vist, at den gør olivenolie sundere."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0098",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0099",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-lemon@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0100",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0101",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivenolie og citron skyller ikke galdesten ud"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0102",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0103",
+     "_type": "span",
+     "marks": [],
+     "text": "Du har måske læst om at drikke et stort glas olivenolie med citronsaft for at rense galdeblæren. Der kommer ganske rigtigt bløde, grønne klumper ud bagefter. Da læger fik den slags klumper analyseret, viste de sig at bestå af selve olivenolien og citronsaften."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0104",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0105",
+     "_type": "span",
+     "marks": [],
+     "text": "Har du galdesten, så tal med din læge, før du begynder at drikke olivenolie. Fedt får galdeblæren til at trække sig sammen, og det kan udløse smerter."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0106",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0107",
+     "_type": "span",
+     "marks": [],
+     "text": "Hvor meget olivenolie skal du drikke om dagen?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0108",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0109",
+     "_type": "span",
+     "marks": [],
+     "text": "Start med 1 spiseskefuld om dagen. I studier med næsten en million mennesker voksede fordelene op til cirka 20 g om dagen (halvanden spiseskefuld). Derover fladede de ud."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0110",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0111",
+     "_type": "span",
+     "marks": [],
+     "text": "Bruger du et shotglas på 40 ml, fylder en spiseskefuld det lidt under halvt op og giver 120 kalorier. Halvanden spiseskefuld når lidt over halvt op og giver 175 kalorier. Et fuldt glas er 320."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0112",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0113",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-shot-glass@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0115",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0116",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivenolien på din salat tæller med i de samme 20 g. "
+    },
+    {
+     "_key": "k0117",
+     "_type": "span",
+     "marks": [
+      "k0114"
+     ],
+     "text": "Hvor meget olivenolie om dagen?"
+    },
+    {
+     "_key": "k0118",
+     "_type": "span",
+     "marks": [],
+     "text": " gennemgår evidensen bag hver mængde."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0114",
+     "_type": "link",
+     "href": "/dk/blog/hvor-meget-olivenolie-per-dag"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0119",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0120",
+     "_type": "span",
+     "marks": [],
+     "text": "Olivenolie og din vægt"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0122",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0123",
+     "_type": "span",
+     "marks": [],
+     "text": "En spiseskefuld om dagen lægger 120 kalorier til, så med tiden tager du på, hvis intet andet ændrer sig. Når den erstatter smør, er den forbundet med lidt mindre vægtøgning. Du taber dig ikke af olivenolie alene, uanset om du drikker den om morgenen eller før sengetid. "
+    },
+    {
+     "_key": "k0124",
+     "_type": "span",
+     "marks": [
+      "k0121"
+     ],
+     "text": "Er olivenolie en naturlig Ozempic?"
+    },
+    {
+     "_key": "k0125",
+     "_type": "span",
+     "marks": [],
+     "text": " handler om, hvad den gør ved din appetit."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0121",
+     "_type": "link",
+     "href": "/dk/blog/olivenolie-naturlig-ozempic"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0126",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0127",
+     "_type": "span",
+     "marks": [],
+     "text": "Hvilke bivirkninger er der ved at drikke olivenolie?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0128",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0129",
+     "_type": "span",
+     "marks": [],
+     "text": "De mest almindelige bivirkninger er kvalme og tynd mave, især efter store mængder på én gang. I to små studier med 30 g om dagen stoppede 13 ud af 60 personer på grund af smagen eller kvalme."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0130",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0131",
+     "_type": "span",
+     "marks": [],
+     "text": "Et par ting hjælper:"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0132",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0133",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Mindre mængder"
+    },
+    {
+     "_key": "k0134",
+     "_type": "span",
+     "marks": [],
+     "text": " — begynd med en teskefuld, og arbejd dig op til en spiseskefuld i løbet af en uge eller to."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0135",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0136",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Mad"
+    },
+    {
+     "_key": "k0137",
+     "_type": "span",
+     "marks": [],
+     "text": " — et stykke brød eller et par bidder morgenmad giver ro i maven."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0138",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0139",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "To tidspunkter"
+    },
+    {
+     "_key": "k0140",
+     "_type": "span",
+     "marks": [],
+     "text": " — tag halvdelen om morgenen og halvdelen om aftenen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0141",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0142",
+     "_type": "span",
+     "marks": [],
+     "text": "Tal først med din læge, hvis du har galdesten, tager medicin eller har en kronisk sygdom."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0143",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0144",
+     "_type": "span",
+     "marks": [],
+     "text": "Er det bedre at drikke olivenolie end at få den på maden?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0145",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0146",
+     "_type": "span",
+     "marks": [],
+     "text": "Nej, olivenolie på maden tæller lige så meget. I de lange studier fik folk den til deres måltider: på salater, på brød og i madlavningen."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0147",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0148",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-soup@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0149",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0150",
+     "_type": "span",
+     "marks": [],
+     "text": "Det har to praktiske fordele at drikke den. Du ved, hvor meget du har fået, og det er svært at vurdere, når du hælder fra flasken. Du får den også rå og dermed alle de polyfenoler, som varme delvist ville nedbryde."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0151",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0152",
+     "_type": "span",
+     "marks": [],
+     "text": "De dage, hvor du ikke har lyst til en skefuld, kan du hælde den samme spiseskefuld over varme grøntsager, suppe eller en skive brød."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0153",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0154",
+     "_type": "span",
+     "marks": [],
+     "text": "Hvilken olivenolie er bedst at drikke?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0155",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0156",
+     "_type": "span",
+     "marks": [],
+     "text": "Den bedste olivenolie at drikke er en frisk ekstra jomfru med et højt polyfenoltal. Kalorierne er de samme i alle olivenolier, mens indholdet af polyfenoler svinger meget. En gennemsnitlig ekstra jomfru fra supermarkedet har cirka 2 mg per spiseskefuld. ATTIMO Coratina 26/27 har 15 mg."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0157",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0158",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Høstdato"
+    },
+    {
+     "_key": "k0159",
+     "_type": "span",
+     "marks": [],
+     "text": " — polyfenolerne aftager med tiden, så vælg den nyeste høst."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0161",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0162",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Polyfenoltal"
+    },
+    {
+     "_key": "k0163",
+     "_type": "span",
+     "marks": [],
+     "text": " — opgivet i mg/kg og dokumenteret med en laboratorierapport. "
+    },
+    {
+     "_key": "k0164",
+     "_type": "span",
+     "marks": [
+      "k0160"
+     ],
+     "text": "Polyfenolindekset"
+    },
+    {
+     "_key": "k0165",
+     "_type": "span",
+     "marks": [],
+     "text": " viser de mærker, der offentliggør deres."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0160",
+     "_type": "link",
+     "href": "/dk/olivenolie-polyfenolindeks"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0166",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0167",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Smag"
+    },
+    {
+     "_key": "k0168",
+     "_type": "span",
+     "marks": [],
+     "text": " — bitterhed og en svien i halsen er tegn på, at polyfenolerne er der."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0169",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0170",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-bottle@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0172",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0173",
+     "_type": "span",
+     "marks": [
+      "k0171"
+     ],
+     "text": "Shots af olivenolie"
+    },
+    {
+     "_key": "k0174",
+     "_type": "span",
+     "marks": [],
+     "text": " går mere i dybden med, hvordan du vælger en."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0171",
+     "_type": "link",
+     "href": "/dk/blog/olivenolie-shot"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0175",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0176",
+     "_type": "span",
+     "marks": [],
+     "text": "Start med en spiseskefuld om dagen i 4 uger"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0177",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0178",
+     "_type": "span",
+     "marks": [],
+     "text": "Fire uger er længe nok til at mærke en forskel i fordøjelsen og finde ud af, hvilket tidspunkt der passer dig. Tag 1 spiseskefuld om dagen på et fast tidspunkt, for eksempel når du laver kaffe. Lad den erstatte smør eller et andet fedtstof."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0179",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0180",
+     "_type": "span",
+     "marks": [],
+     "text": "Fortsæt derefter på den måde, du bedst kan lide, fra skeen eller på maden. Fordelene for hjertet kommer i årene, der følger."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0181",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0182",
+     "_type": "span",
+     "marks": [],
+     "text": "FAQ"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0183",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0184",
+     "_type": "span",
+     "marks": [],
+     "text": "Er det sikkert at drikke olivenolie hver dag?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0185",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0186",
+     "_type": "span",
+     "marks": [],
+     "text": "Ja, 1 til 2 spiseskefulde om dagen er sikkert for de fleste. Regn kalorierne med i det, du spiser: cirka 120 per spiseskefuld."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0187",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0188",
+     "_type": "span",
+     "marks": [],
+     "text": "Er det godt for huden at drikke olivenolie?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0189",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0190",
+     "_type": "span",
+     "marks": [],
+     "text": "Måske, men ingen har undersøgt effekten af at drikke den. I et studie med 2.919 franske voksne havde de, der fik mere af deres fedt fra olivenolie, færre solskader i ansigtet."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0191",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0192",
+     "_type": "span",
+     "marks": [],
+     "text": "Bryder olivenolie en faste?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0193",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0194",
+     "_type": "span",
+     "marks": [],
+     "text": "Ja, en spiseskefuld har cirka 120 kalorier. Den indeholder hverken kulhydrater eller protein."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0195",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0196",
+     "_type": "span",
+     "marks": [],
+     "text": "Skal man drikke olivenolie før alkohol?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0197",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0198",
+     "_type": "span",
+     "marks": [],
+     "text": "Spis hellere et måltid. Mad i maven sænker den højeste alkoholpromille, du når op på. En skefuld olivenolie alene er ikke undersøgt."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0199",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0200",
+     "_type": "span",
+     "marks": [],
+     "text": "Kan man drikke almindelig olivenolie?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0201",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0202",
+     "_type": "span",
+     "marks": [],
+     "text": "Ja, men ekstra jomfru er et bedre valg. Almindelig olivenolie er for det meste raffineret, og det fjerner næsten alle polyfenolerne."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0203",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0204",
+     "_type": "span",
+     "marks": [],
+     "text": "Hvorfor får olivenolie dig til at hoste?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0205",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0206",
+     "_type": "span",
+     "marks": [],
+     "text": "Oleocanthal, en af oliens polyfenoler, irriterer en receptor i halsen, så det svier. Det er ufarligt og går over i løbet af få minutter."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0207",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0208",
+     "_type": "span",
+     "marks": [],
+     "text": "Kilder"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0210",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0211",
+     "_type": "span",
+     "marks": [],
+     "text": "Peyrot des Gachons C, et al. Unusual pungency from extra-virgin olive oil is attributable to restricted spatial expression of the receptor of oleocanthal. J Neurosci. 2011;31(3):999–1009. "
+    },
+    {
+     "_key": "k0212",
+     "_type": "span",
+     "marks": [
+      "k0209"
+     ],
+     "text": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0209",
+     "_type": "link",
+     "href": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0214",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0215",
+     "_type": "span",
+     "marks": [],
+     "text": "Cicerale S, et al. Sensory characterization of the irritant properties of oleocanthal, a natural anti-inflammatory agent in extra virgin olive oils. Chem Senses. 2009;34:333–339. "
+    },
+    {
+     "_key": "k0216",
+     "_type": "span",
+     "marks": [
+      "k0213"
+     ],
+     "text": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0213",
+     "_type": "link",
+     "href": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0218",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0219",
+     "_type": "span",
+     "marks": [],
+     "text": "Joukar F, et al. Comparative efficacy of extra virgin olive oil versus refined olive oil in the treatment of individuals suffering from constipation: a double-blind randomized clinical trial study. Caspian J Intern Med. 2025;16(4):674–685. "
+    },
+    {
+     "_key": "k0220",
+     "_type": "span",
+     "marks": [
+      "k0217"
+     ],
+     "text": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0217",
+     "_type": "link",
+     "href": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0222",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0223",
+     "_type": "span",
+     "marks": [],
+     "text": "Al-Humadi A, et al. Laxative properties of microencapsulated oleic acid delivered to the distal small intestine in patients with constipation after bariatric surgery or treatment with glucagon-like-peptide 1 analogues. Obes Surg. 2024;34:3807–3812. "
+    },
+    {
+     "_key": "k0224",
+     "_type": "span",
+     "marks": [
+      "k0221"
+     ],
+     "text": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0221",
+     "_type": "link",
+     "href": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0226",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0227",
+     "_type": "span",
+     "marks": [],
+     "text": "Covas MI, et al. The effect of polyphenols in olive oil on heart disease risk factors: a randomized trial. Ann Intern Med. 2006;145(5):333–341. "
+    },
+    {
+     "_key": "k0228",
+     "_type": "span",
+     "marks": [
+      "k0225"
+     ],
+     "text": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0225",
+     "_type": "link",
+     "href": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0230",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0231",
+     "_type": "span",
+     "marks": [],
+     "text": "Moreno-Luna R, et al. Olive oil polyphenols decrease blood pressure and improve endothelial function in young women with mild hypertension. Am J Hypertens. 2012;25(12):1299–1304. "
+    },
+    {
+     "_key": "k0232",
+     "_type": "span",
+     "marks": [
+      "k0229"
+     ],
+     "text": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0229",
+     "_type": "link",
+     "href": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0234",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0235",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Consumption of olive oil and risk of total and cause-specific mortality among U.S. adults. J Am Coll Cardiol. 2022;79(2):101–112. "
+    },
+    {
+     "_key": "k0236",
+     "_type": "span",
+     "marks": [
+      "k0233"
+     ],
+     "text": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0233",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0238",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0239",
+     "_type": "span",
+     "marks": [],
+     "text": "Xia M, et al. Olive oil consumption and risk of cardiovascular disease and all-cause mortality: a meta-analysis of prospective cohort studies. Front Nutr. 2022;9:1041203. "
+    },
+    {
+     "_key": "k0240",
+     "_type": "span",
+     "marks": [
+      "k0237"
+     ],
+     "text": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0237",
+     "_type": "link",
+     "href": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0242",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0243",
+     "_type": "span",
+     "marks": [],
+     "text": "Gentilcore D, et al. Effects of fat on gastric emptying of and the glycemic, insulin, and incretin responses to a carbohydrate meal in type 2 diabetes. J Clin Endocrinol Metab. 2006;91(6):2062–2067. "
+    },
+    {
+     "_key": "k0244",
+     "_type": "span",
+     "marks": [
+      "k0241"
+     ],
+     "text": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0241",
+     "_type": "link",
+     "href": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0246",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0247",
+     "_type": "span",
+     "marks": [],
+     "text": "Sies CW, Brooker J. Could these be gallstones? Lancet. 2005;365(9468):1388. "
+    },
+    {
+     "_key": "k0248",
+     "_type": "span",
+     "marks": [
+      "k0245"
+     ],
+     "text": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0245",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0250",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0251",
+     "_type": "span",
+     "marks": [],
+     "text": "Marciani L, et al. Enhancement of intragastric acid stability of a fat emulsion meal delays gastric emptying and increases cholecystokinin release and gallbladder contraction. Am J Physiol Gastrointest Liver Physiol. 2007;292:G1607–G1613. "
+    },
+    {
+     "_key": "k0252",
+     "_type": "span",
+     "marks": [
+      "k0249"
+     ],
+     "text": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0249",
+     "_type": "link",
+     "href": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0254",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0255",
+     "_type": "span",
+     "marks": [],
+     "text": "Castro M, et al. Assessment of Helicobacter pylori eradication by virgin olive oil. Helicobacter. 2012;17:305–311. "
+    },
+    {
+     "_key": "k0256",
+     "_type": "span",
+     "marks": [
+      "k0253"
+     ],
+     "text": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0253",
+     "_type": "link",
+     "href": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0258",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0259",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Changes in olive oil consumption and long-term body weight changes in 3 United States prospective cohort studies. Am J Clin Nutr. 2025;121(5):1149–1156. "
+    },
+    {
+     "_key": "k0260",
+     "_type": "span",
+     "marks": [
+      "k0257"
+     ],
+     "text": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0257",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0262",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0263",
+     "_type": "span",
+     "marks": [],
+     "text": "Latreille J, et al. Dietary monounsaturated fatty acids intake and risk of skin photoaging. PLoS One. 2012;7:e44490. "
+    },
+    {
+     "_key": "k0264",
+     "_type": "span",
+     "marks": [
+      "k0261"
+     ],
+     "text": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0261",
+     "_type": "link",
+     "href": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0266",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0267",
+     "_type": "span",
+     "marks": [],
+     "text": "Jones AW, et al. Effect of high-fat, high-protein, and high-carbohydrate meals on the pharmacokinetics of a small dose of ethanol. Br J Clin Pharmacol. 1997;44:521–526. "
+    },
+    {
+     "_key": "k0268",
+     "_type": "span",
+     "marks": [
+      "k0265"
+     ],
+     "text": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0265",
+     "_type": "link",
+     "href": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0270",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0271",
+     "_type": "span",
+     "marks": [],
+     "text": "Da Ros A, et al. Complementary untargeted and targeted metabolomics for differentiation of extra virgin olive oils of different origin of purchase based on volatile and phenolic composition and sensory quality. Molecules. 2019;24(16):2896. "
+    },
+    {
+     "_key": "k0272",
+     "_type": "span",
+     "marks": [
+      "k0269"
+     ],
+     "text": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0269",
+     "_type": "link",
+     "href": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  }
+ ]
+}

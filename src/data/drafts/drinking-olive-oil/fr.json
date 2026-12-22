@@ -1,0 +1,2015 @@
+{
+ "lang": "fr",
+ "slug": "boire-huile-olive",
+ "title": "Que se passe-t-il quand on boit de l'huile d'olive tous les jours ?",
+ "seoTitle": "Boire de l'huile d'olive : bienfaits, moment idéal, quantité",
+ "seoDescription": "Boire de l'huile d'olive chaque jour : effets sur la digestion, le cœur et le poids, meilleur moment, quantité, et si le citron change quelque chose.",
+ "category": "health",
+ "excerpt": "Ce que fait une cuillerée par jour dans les premières minutes, les premières semaines et au fil des années, quand la prendre et en quelle quantité.",
+ "figures": {
+  "drinking-olive-oil-constipation": "Graphique des scores de constipation avant et après 4 semaines à 2 cuillères à soupe d'huile d'olive par jour. Huile d'olive extra vierge : de 11,3 à 3,5. Huile d'olive raffinée : de 11,4 à 7,7. Plus le score est bas, mieux c'est.",
+  "drinking-olive-oil-timeline": "Chronologie des effets quand on boit de l'huile d'olive tous les jours. Après 15 secondes : un picotement dans la gorge. Après 3 semaines : un cholestérol mieux protégé. Après 4 semaines : moins de constipation. Après 2 mois : la tension peut baisser. Au fil des années : moins de maladies cardiaques et une vie plus longue.",
+  "drinking-olive-oil-shot-glass": "Quatre verres à shot de 40 ml. 1 cuillère à café, 5 ml, 40 calories, couvre le fond. 1 cuillère à soupe, 15 ml, 120 calories, remplit un peu moins de la moitié. 1½ cuillère à soupe, 22 ml, 175 calories, remplit un peu plus de la moitié. Un verre plein, 40 ml, compte 320 calories."
+ },
+ "photos": {
+  "drinking-olive-oil-tasting": "Deux mains autour d'un verre de dégustation bleu rempli d'huile d'olive",
+  "drinking-olive-oil-koroneiki": "Olives Koroneiki vertes sur l'arbre à Sitia, en Crète",
+  "drinking-olive-oil-morning": "Un verre à shot d'huile d'olive au petit-déjeuner, avec un espresso, du pain et des figues",
+  "drinking-olive-oil-lemon": "Un shot d'huile d'olive avec une rondelle de citron, à côté d'une bouteille d'ATTIMO Picual",
+  "drinking-olive-oil-soup": "Soupe de haricots blancs et de chou noir, avec un filet d'huile d'olive crue",
+  "drinking-olive-oil-bottle": "Une bouteille d'ATTIMO Coratina sur une étagère de garde-manger"
+ },
+ "credits": {
+  "drinking-olive-oil-koroneiki": "Photo : Petro Stelte, CC BY-SA 4.0"
+ },
+ "coverAlt": "Sept verres à shot d'huile d'olive alignés, le premier vide",
+ "cover": "/figures/drinking-olive-oil/drinking-olive-oil-cover.webp",
+ "body": [
+  {
+   "_key": "k0001",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0002",
+     "_type": "span",
+     "marks": [],
+     "text": "Certaines personnes commencent la journée par une cuillerée d'huile d'olive. D'autres la prennent avant de se coucher, souvent avec un filet de citron, pour leur digestion, leur cœur ou leur peau."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0003",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0004",
+     "_type": "span",
+     "marks": [],
+     "text": "Après une cuillerée, vous remarquez surtout le goût amer et un picotement dans la gorge. Les changements espérés viennent avec le temps : en quelques semaines pour la digestion, en plusieurs années pour le cœur."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0005",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0006",
+     "_type": "span",
+     "marks": [],
+     "text": "Ce que vous remarquerez dépend de la fréquence à laquelle vous en buvez, de ce qu'elle remplace dans votre alimentation et de l'huile d'olive que vous choisissez."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0007",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0008",
+     "_type": "span",
+     "marks": [],
+     "text": "En bref"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0009",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0010",
+     "_type": "span",
+     "marks": [],
+     "text": "Une huile d'olive extra vierge fraîche pique le fond de la gorge en quelques secondes. Ce picotement vient de l'oléocanthal, l'un de ses polyphénols."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0011",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0012",
+     "_type": "span",
+     "marks": [],
+     "text": "Après 4 semaines à raison de 2 cuillères à soupe par jour, des personnes souffrant de constipation chronique avaient beaucoup moins de symptômes. Les huiles d'olive riches en polyphénols contribuent aussi à protéger votre cholestérol de l'oxydation, et cela dès 3 semaines."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0013",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0014",
+     "_type": "span",
+     "marks": [],
+     "text": "Au fil des années, les personnes qui consomment de l'huile d'olive tous les jours ont moins de maladies cardiaques et vivent plus longtemps, surtout quand elle remplace le beurre."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0015",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0016",
+     "_type": "span",
+     "marks": [],
+     "text": "Vous pouvez boire de l'huile d'olive à toute heure de la journée. Si vous avez l'estomac sensible, prenez-la en mangeant."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0017",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0018",
+     "_type": "span",
+     "marks": [],
+     "text": "Le citron rend l'huile d'olive plus facile à boire. Il n'aide pas à évacuer les calculs biliaires."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0019",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0020",
+     "_type": "span",
+     "marks": [],
+     "text": "Commencez par 1 cuillère à soupe par jour, soit un peu moins de la moitié d'un verre à shot de 40 ml. Les bienfaits plafonnent vers 20 g, une cuillère à soupe et demie."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0021",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0022",
+     "_type": "span",
+     "marks": [],
+     "text": "Les nausées et les selles molles sont les effets secondaires les plus courants, surtout après de grandes quantités prises d'un coup."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0023",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0024",
+     "_type": "span",
+     "marks": [],
+     "text": "L'huile d'olive versée sur vos plats compte tout autant que celle prise à la cuillère."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0025",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0026",
+     "_type": "span",
+     "marks": [],
+     "text": "Une cuillère à soupe peut contenir 2 mg de polyphénols ou 15 mg, selon l'huile d'olive."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0027",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0028",
+     "_type": "span",
+     "marks": [],
+     "text": "Que se passe-t-il juste après une cuillerée d'huile d'olive ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0029",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0030",
+     "_type": "span",
+     "marks": [],
+     "text": "Vous sentez d'abord son goût : une huile d'olive extra vierge fraîche est amère et pique le fond de la gorge. Le picotement est le plus fort au bout de 15 secondes environ et s'estompe en quelques minutes. Il fait tousser beaucoup de gens."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0031",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0032",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-tasting@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0033",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0034",
+     "_type": "span",
+     "marks": [],
+     "text": "Il vient de l'oléocanthal, l'un des polyphénols de l'huile d'olive. Les olives fabriquent ces composés pour se protéger du soleil et des insectes. L'oléocanthal agit sur un récepteur présent dans la gorge et presque nulle part ailleurs dans la bouche. L'ibuprofène agit sur le même récepteur : c'est pourquoi un comprimé dissous dans l'eau pique au même endroit."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0035",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0036",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-koroneiki@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0038",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0039",
+     "_type": "span",
+     "marks": [],
+     "text": "Ensuite, tout va lentement, car la graisse ralentit la vidange de l'estomac. Dans les heures qui suivent, votre intestin absorbe la graisse et les polyphénols qu'elle contient. "
+    },
+    {
+     "_key": "k0040",
+     "_type": "span",
+     "marks": [
+      "k0037"
+     ],
+     "text": "Que sont les polyphénols de l'huile d'olive ?"
+    },
+    {
+     "_key": "k0041",
+     "_type": "span",
+     "marks": [],
+     "text": " explique ce que fait chacun d'eux."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0037",
+     "_type": "link",
+     "href": "/fr/blog/polyphenols-huile-olive"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0042",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0043",
+     "_type": "span",
+     "marks": [],
+     "text": "Qu'est-ce qui change après quelques semaines ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0044",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0045",
+     "_type": "span",
+     "marks": [],
+     "text": "Après quelques semaines d'huile d'olive tous les jours, les premiers changements concernent votre digestion et votre sang."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0046",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0047",
+     "_type": "span",
+     "marks": [],
+     "text": "L'huile d'olive aide en cas de constipation"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0048",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0049",
+     "_type": "span",
+     "marks": [],
+     "text": "L'huile d'olive ramollit les selles et stimule l'intestin. Quand de la graisse arrive au bout de l'intestin grêle, l'intestin fait avancer son contenu plus vite."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0050",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0051",
+     "_type": "span",
+     "marks": [],
+     "text": "Dans un essai de 2025, 140 adultes souffrant de constipation chronique ont bu 2 cuillères à soupe d'huile d'olive crue par jour pendant 4 semaines. La moitié d'entre eux prenait de l'huile d'olive extra vierge. Les autres prenaient de l'huile d'olive raffinée, qui apporte les mêmes graisses et presque aucun polyphénol. Les chercheurs ont noté leurs symptômes, comme les selles dures et les efforts pour aller à la selle."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0052",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0053",
+     "_type": "span",
+     "marks": [],
+     "text": "Les deux groupes allaient mieux, avec la plus forte amélioration sous extra vierge : le score moyen est passé de 11,3 à 3,5. Avec l'huile d'olive raffinée, il est passé de 11,4 à 7,7."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0054",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0055",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-constipation@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0056",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0057",
+     "_type": "span",
+     "marks": [],
+     "text": "Tous les participants prenaient une huile d'olive, quelle qu'elle soit : une partie de l'amélioration serait donc peut-être survenue sans elle. Si votre constipation est récente ou dure depuis des semaines, consultez votre médecin."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0058",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0059",
+     "_type": "span",
+     "marks": [],
+     "text": "Les polyphénols contribuent à protéger votre cholestérol"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0060",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0061",
+     "_type": "span",
+     "marks": [],
+     "text": "Les polyphénols contribuent à protéger le cholestérol LDL de votre sang contre l'oxydation, la réaction qui fait brunir une pomme coupée. C'est le LDL oxydé qui se fixe dans la paroi des artères et les rétrécit au fil des années."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0062",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0063",
+     "_type": "span",
+     "marks": [],
+     "text": "Cet effet est mesurable en 3 semaines. Quand 200 hommes ont pris 25 ml d'huile d'olive par jour, leur LDL oxydé a le plus baissé avec l'huile d'olive la plus riche en polyphénols."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0064",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0065",
+     "_type": "span",
+     "marks": [],
+     "text": "La tension pourrait suivre. Dans un petit essai, 24 jeunes femmes à la tension légèrement élevée ont pris de l'huile d'olive tous les jours pendant 2 mois. Avec une huile d'olive riche en polyphénols, leur tension systolique (le premier chiffre) a baissé d'environ 8 mmHg. Avec une huile d'olive sans polyphénols, elle n'a pas changé de façon significative."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0066",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0067",
+     "_type": "span",
+     "marks": [],
+     "text": "Que vous apporte l'huile d'olive au fil des années ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0068",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0069",
+     "_type": "span",
+     "marks": [],
+     "text": "Au fil des années, les personnes qui consomment de l'huile d'olive tous les jours ont moins de maladies cardiaques et vivent plus longtemps. Des chercheurs américains ont suivi 92 383 adultes pendant 28 ans. Chez ceux qui en consommaient plus d'une demi-cuillère à soupe par jour, le risque de mourir au cours de cette période était inférieur de 19 % à celui des personnes qui n'en prenaient que rarement."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0070",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0071",
+     "_type": "span",
+     "marks": [],
+     "text": "Les amateurs d'huile d'olive mangent souvent plus de légumes aussi : tout le mérite ne revient donc pas à l'huile. Ce qu'elle remplaçait faisait une nette différence. À la place du beurre, de la margarine ou de la mayonnaise, l'huile d'olive allait de pair avec une vie plus longue. À la place d'autres huiles végétales, elle ne changeait rien."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0072",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0073",
+     "_type": "span",
+     "marks": [],
+     "text": "Cela vous donne une façon simple de l'intégrer à votre journée. Si vous en prenez une cuillerée au petit-déjeuner, laissez le beurre de côté sur vos tartines."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0074",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0075",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-timeline@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0076",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0077",
+     "_type": "span",
+     "marks": [],
+     "text": "Quel est le meilleur moment pour boire de l'huile d'olive ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0078",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0079",
+     "_type": "span",
+     "marks": [],
+     "text": "Vous pouvez boire de l'huile d'olive à toute heure de la journée. Aucune étude n'a montré que ses bienfaits dépendent de l'heure : choisissez donc un moment que vous n'oublierez pas."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0080",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0081",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-morning@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0082",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0083",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Le matin à jeun"
+    },
+    {
+     "_key": "k0084",
+     "_type": "span",
+     "marks": [],
+     "text": " — le moment le plus répandu et une habitude facile à garder. Si elle vous donne la nausée, prenez-la avec le petit-déjeuner."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0085",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0086",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Avant un repas"
+    },
+    {
+     "_key": "k0087",
+     "_type": "span",
+     "marks": [],
+     "text": " — la graisse ralentit l'estomac. Dans une étude menée auprès de 6 hommes atteints de diabète de type 2, 30 ml d'huile d'olive une demi-heure avant une purée de pommes de terre ont rendu la hausse de leur glycémie plus tardive et plus lente."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0088",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0089",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Pendant un repas"
+    },
+    {
+     "_key": "k0090",
+     "_type": "span",
+     "marks": [],
+     "text": " — l'option la plus douce pour l'estomac. La graisse vous aide aussi à absorber les vitamines A, D, E et K de vos aliments."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0091",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0092",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Avant de dormir"
+    },
+    {
+     "_key": "k0093",
+     "_type": "span",
+     "marks": [],
+     "text": " — pas de problème si cela vous convient. Personne n'a vérifié si elle aide à dormir ou à perdre du poids. Si vous avez des brûlures d'estomac la nuit, prenez-la plus tôt."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0094",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0095",
+     "_type": "span",
+     "marks": [],
+     "text": "Le jus de citron rend-il l'huile d'olive plus efficace ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0096",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0097",
+     "_type": "span",
+     "marks": [],
+     "text": "Le jus de citron rend l'huile d'olive plus facile à boire, car son acidité atténue la sensation de gras. Il apporte aussi un peu de vitamine C. Aucune étude n'a montré qu'il rend l'huile d'olive meilleure pour la santé."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0098",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0099",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-lemon@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0100",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0101",
+     "_type": "span",
+     "marks": [],
+     "text": "L'huile d'olive au citron n'évacue pas les calculs biliaires"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0102",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0103",
+     "_type": "span",
+     "marks": [],
+     "text": "Vous avez peut-être lu qu'un grand verre d'huile d'olive avec du jus de citron nettoie la vésicule biliaire. On retrouve bien, ensuite, de petites boules vertes et molles dans les selles. Quand des médecins en ont fait analyser, il s'est avéré qu'elles étaient faites de cette même huile d'olive et de ce même jus de citron."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0104",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0105",
+     "_type": "span",
+     "marks": [],
+     "text": "Si vous avez des calculs biliaires, parlez-en à votre médecin avant de commencer à boire de l'huile d'olive. La graisse provoque une contraction de la vésicule, ce qui peut déclencher des douleurs."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0106",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0107",
+     "_type": "span",
+     "marks": [],
+     "text": "Quelle quantité d'huile d'olive boire par jour ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0108",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0109",
+     "_type": "span",
+     "marks": [],
+     "text": "Commencez par 1 cuillère à soupe par jour. Dans des études portant sur près d'un million de personnes, les bienfaits augmentaient jusqu'à environ 20 g par jour (une cuillère à soupe et demie). Au-delà, ils plafonnaient."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0110",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0111",
+     "_type": "span",
+     "marks": [],
+     "text": "Dans un verre à shot de 40 ml, une cuillère à soupe arrive un peu en dessous de la moitié, pour 120 calories. Une cuillère à soupe et demie arrive un peu au-dessus de la moitié, pour 175 calories. Un verre plein en compte 320."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0112",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0113",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-shot-glass@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0115",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0116",
+     "_type": "span",
+     "marks": [],
+     "text": "L'huile d'olive de votre salade compte dans ces mêmes 20 g. "
+    },
+    {
+     "_key": "k0117",
+     "_type": "span",
+     "marks": [
+      "k0114"
+     ],
+     "text": "Quelle quantité d'huile d'olive par jour ?"
+    },
+    {
+     "_key": "k0118",
+     "_type": "span",
+     "marks": [],
+     "text": " détaille les données derrière chaque quantité."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0114",
+     "_type": "link",
+     "href": "/fr/blog/quelle-quantite-huile-olive-par-jour"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0119",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0120",
+     "_type": "span",
+     "marks": [],
+     "text": "Boire de l'huile d'olive et votre poids"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0122",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0123",
+     "_type": "span",
+     "marks": [],
+     "text": "Une cuillère à soupe par jour ajoute 120 calories : avec le temps, vous prendrez du poids si rien d'autre ne change. À la place du beurre, elle est associée à une prise de poids légèrement moindre. L'huile d'olive ne fait pas maigrir à elle seule, que vous la buviez le matin ou avant de dormir. "
+    },
+    {
+     "_key": "k0124",
+     "_type": "span",
+     "marks": [
+      "k0121"
+     ],
+     "text": "L'huile d'olive est-elle un Ozempic naturel ?"
+    },
+    {
+     "_key": "k0125",
+     "_type": "span",
+     "marks": [],
+     "text": " explique son effet sur l'appétit."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0121",
+     "_type": "link",
+     "href": "/fr/blog/huile-olive-ozempic-naturel"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0126",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0127",
+     "_type": "span",
+     "marks": [],
+     "text": "Quels sont les effets secondaires quand on boit de l'huile d'olive ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0128",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0129",
+     "_type": "span",
+     "marks": [],
+     "text": "Les effets secondaires les plus courants sont les nausées et les selles molles, surtout après de grandes quantités prises d'un coup. Dans deux petites études à 30 g par jour, 13 personnes sur 60 ont arrêté à cause du goût ou des nausées."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0130",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0131",
+     "_type": "span",
+     "marks": [],
+     "text": "Quelques gestes aident :"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0132",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0133",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "De plus petites quantités"
+    },
+    {
+     "_key": "k0134",
+     "_type": "span",
+     "marks": [],
+     "text": " — commencez par une cuillère à café et montez jusqu'à une cuillère à soupe en une ou deux semaines."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0135",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0136",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Un peu de nourriture"
+    },
+    {
+     "_key": "k0137",
+     "_type": "span",
+     "marks": [],
+     "text": " — un morceau de pain ou quelques bouchées de petit-déjeuner calment l'estomac."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0138",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0139",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Deux prises"
+    },
+    {
+     "_key": "k0140",
+     "_type": "span",
+     "marks": [],
+     "text": " — la moitié le matin, l'autre moitié le soir."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0141",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0142",
+     "_type": "span",
+     "marks": [],
+     "text": "Demandez d'abord l'avis de votre médecin si vous avez des calculs biliaires, prenez des médicaments ou vivez avec une maladie chronique."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0143",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0144",
+     "_type": "span",
+     "marks": [],
+     "text": "Vaut-il mieux boire l'huile d'olive que la verser sur ses plats ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0145",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0146",
+     "_type": "span",
+     "marks": [],
+     "text": "Non, l'huile d'olive versée sur vos plats compte tout autant. Dans les études de longue durée, les gens la consommaient aux repas : en salade, sur du pain et en cuisine."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0147",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0148",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-soup@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0149",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0150",
+     "_type": "span",
+     "marks": [],
+     "text": "La boire a deux avantages pratiques. Vous savez combien vous en avez pris, ce qui est difficile à estimer quand on verse à la bouteille. Vous la prenez aussi crue et profitez ainsi de tous les polyphénols, que la chaleur dégraderait en partie."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0151",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0152",
+     "_type": "span",
+     "marks": [],
+     "text": "Les jours où la cuillère ne vous tente pas, versez la même quantité sur des légumes chauds, une soupe ou une tranche de pain."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0153",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0154",
+     "_type": "span",
+     "marks": [],
+     "text": "Quelle huile d'olive choisir pour la boire ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0155",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0156",
+     "_type": "span",
+     "marks": [],
+     "text": "La meilleure huile d'olive à boire est une extra vierge fraîche, avec un taux de polyphénols élevé. Les calories sont les mêmes dans toutes les huiles d'olive, alors que les polyphénols varient fortement. Une extra vierge moyenne de supermarché en contient environ 2 mg par cuillère à soupe. ATTIMO Coratina 26/27 en contient 15 mg."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0157",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0158",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Date de récolte"
+    },
+    {
+     "_key": "k0159",
+     "_type": "span",
+     "marks": [],
+     "text": " — les polyphénols diminuent avec le temps : choisissez la dernière récolte."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0161",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0162",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Taux de polyphénols"
+    },
+    {
+     "_key": "k0163",
+     "_type": "span",
+     "marks": [],
+     "text": " — indiqué en mg/kg et appuyé par une analyse de laboratoire. L'"
+    },
+    {
+     "_key": "k0164",
+     "_type": "span",
+     "marks": [
+      "k0160"
+     ],
+     "text": "Index des polyphénols de l'huile d'olive"
+    },
+    {
+     "_key": "k0165",
+     "_type": "span",
+     "marks": [],
+     "text": " recense les marques qui publient le leur."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0160",
+     "_type": "link",
+     "href": "/fr/index-polyphenols-huile-olive"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0166",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0167",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Goût"
+    },
+    {
+     "_key": "k0168",
+     "_type": "span",
+     "marks": [],
+     "text": " — l'amertume et un picotement dans la gorge indiquent que les polyphénols sont là."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0169",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0170",
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-bottle@@"
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0172",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0173",
+     "_type": "span",
+     "marks": [],
+     "text": "Notre article sur "
+    },
+    {
+     "_key": "k0174",
+     "_type": "span",
+     "marks": [
+      "k0171"
+     ],
+     "text": "les shots d'huile d'olive"
+    },
+    {
+     "_key": "k0175",
+     "_type": "span",
+     "marks": [],
+     "text": " va plus loin sur le choix de l'huile."
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0171",
+     "_type": "link",
+     "href": "/fr/blog/shot-huile-olive"
+    }
+   ],
+   "style": "normal"
+  },
+  {
+   "_key": "k0176",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0177",
+     "_type": "span",
+     "marks": [],
+     "text": "Commencez par une cuillère à soupe par jour pendant 4 semaines"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0178",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0179",
+     "_type": "span",
+     "marks": [],
+     "text": "Quatre semaines suffisent pour remarquer une différence dans votre digestion et trouver le moment qui vous convient. Prenez 1 cuillère à soupe par jour à moment fixe, par exemple en préparant votre café. Faites-lui remplacer le beurre ou une autre matière grasse."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0180",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0181",
+     "_type": "span",
+     "marks": [],
+     "text": "Continuez ensuite de la façon qui vous plaît le plus, à la cuillère ou sur vos plats. Les bienfaits pour le cœur viennent avec les années qui suivent."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0182",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0183",
+     "_type": "span",
+     "marks": [],
+     "text": "FAQ"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0184",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0185",
+     "_type": "span",
+     "marks": [],
+     "text": "Peut-on boire de l'huile d'olive tous les jours sans risque ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0186",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0187",
+     "_type": "span",
+     "marks": [],
+     "text": "Oui, 1 à 2 cuillères à soupe par jour sont sans danger pour la plupart des gens. Comptez ces calories dans votre alimentation : environ 120 par cuillère à soupe."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0188",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0189",
+     "_type": "span",
+     "marks": [],
+     "text": "Boire de l'huile d'olive est-il bon pour la peau ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0190",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0191",
+     "_type": "span",
+     "marks": [],
+     "text": "Peut-être, mais personne n'a testé l'effet quand on la boit. Dans une étude menée auprès de 2 919 adultes français, ceux dont les graisses provenaient davantage de l'huile d'olive avaient moins de dommages dus au soleil sur le visage."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0192",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0193",
+     "_type": "span",
+     "marks": [],
+     "text": "L'huile d'olive rompt-elle le jeûne ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0194",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0195",
+     "_type": "span",
+     "marks": [],
+     "text": "Oui, une cuillère à soupe contient environ 120 calories. Elle n'apporte ni glucides ni protéines."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0196",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0197",
+     "_type": "span",
+     "marks": [],
+     "text": "Faut-il boire de l'huile d'olive avant l'alcool ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0198",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0199",
+     "_type": "span",
+     "marks": [],
+     "text": "Mangez plutôt un repas. La nourriture dans l'estomac abaisse le pic d'alcool dans le sang. Une cuillerée d'huile d'olive seule n'a pas été testée."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0200",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0201",
+     "_type": "span",
+     "marks": [],
+     "text": "Peut-on boire de l'huile d'olive ordinaire ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0202",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0203",
+     "_type": "span",
+     "marks": [],
+     "text": "Oui, mais l'extra vierge est un meilleur choix. L'huile d'olive ordinaire est en grande partie raffinée, ce qui élimine presque tous les polyphénols."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0204",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0205",
+     "_type": "span",
+     "marks": [],
+     "text": "Pourquoi l'huile d'olive fait-elle tousser ?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0206",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0207",
+     "_type": "span",
+     "marks": [],
+     "text": "L'oléocanthal, l'un de ses polyphénols, pique un récepteur dans la gorge. C'est sans danger et cela s'estompe en quelques minutes."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0208",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0209",
+     "_type": "span",
+     "marks": [],
+     "text": "Sources"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0211",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0212",
+     "_type": "span",
+     "marks": [],
+     "text": "Peyrot des Gachons C, et al. Unusual pungency from extra-virgin olive oil is attributable to restricted spatial expression of the receptor of oleocanthal. J Neurosci. 2011;31(3):999–1009. "
+    },
+    {
+     "_key": "k0213",
+     "_type": "span",
+     "marks": [
+      "k0210"
+     ],
+     "text": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0210",
+     "_type": "link",
+     "href": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0215",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0216",
+     "_type": "span",
+     "marks": [],
+     "text": "Cicerale S, et al. Sensory characterization of the irritant properties of oleocanthal, a natural anti-inflammatory agent in extra virgin olive oils. Chem Senses. 2009;34:333–339. "
+    },
+    {
+     "_key": "k0217",
+     "_type": "span",
+     "marks": [
+      "k0214"
+     ],
+     "text": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0214",
+     "_type": "link",
+     "href": "https://doi.org/10.1093/chemse/bjp006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0219",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0220",
+     "_type": "span",
+     "marks": [],
+     "text": "Joukar F, et al. Comparative efficacy of extra virgin olive oil versus refined olive oil in the treatment of individuals suffering from constipation: a double-blind randomized clinical trial study. Caspian J Intern Med. 2025;16(4):674–685. "
+    },
+    {
+     "_key": "k0221",
+     "_type": "span",
+     "marks": [
+      "k0218"
+     ],
+     "text": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0218",
+     "_type": "link",
+     "href": "https://doi.org/10.22088/cjim.16.4.674"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0223",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0224",
+     "_type": "span",
+     "marks": [],
+     "text": "Al-Humadi A, et al. Laxative properties of microencapsulated oleic acid delivered to the distal small intestine in patients with constipation after bariatric surgery or treatment with glucagon-like-peptide 1 analogues. Obes Surg. 2024;34:3807–3812. "
+    },
+    {
+     "_key": "k0225",
+     "_type": "span",
+     "marks": [
+      "k0222"
+     ],
+     "text": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0222",
+     "_type": "link",
+     "href": "https://doi.org/10.1007/s11695-024-07492-y"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0227",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0228",
+     "_type": "span",
+     "marks": [],
+     "text": "Covas MI, et al. The effect of polyphenols in olive oil on heart disease risk factors: a randomized trial. Ann Intern Med. 2006;145(5):333–341. "
+    },
+    {
+     "_key": "k0229",
+     "_type": "span",
+     "marks": [
+      "k0226"
+     ],
+     "text": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0226",
+     "_type": "link",
+     "href": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0231",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0232",
+     "_type": "span",
+     "marks": [],
+     "text": "Moreno-Luna R, et al. Olive oil polyphenols decrease blood pressure and improve endothelial function in young women with mild hypertension. Am J Hypertens. 2012;25(12):1299–1304. "
+    },
+    {
+     "_key": "k0233",
+     "_type": "span",
+     "marks": [
+      "k0230"
+     ],
+     "text": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0230",
+     "_type": "link",
+     "href": "https://doi.org/10.1038/ajh.2012.128"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0235",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0236",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Consumption of olive oil and risk of total and cause-specific mortality among U.S. adults. J Am Coll Cardiol. 2022;79(2):101–112. "
+    },
+    {
+     "_key": "k0237",
+     "_type": "span",
+     "marks": [
+      "k0234"
+     ],
+     "text": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0234",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.jacc.2021.10.041"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0239",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0240",
+     "_type": "span",
+     "marks": [],
+     "text": "Xia M, et al. Olive oil consumption and risk of cardiovascular disease and all-cause mortality: a meta-analysis of prospective cohort studies. Front Nutr. 2022;9:1041203. "
+    },
+    {
+     "_key": "k0241",
+     "_type": "span",
+     "marks": [
+      "k0238"
+     ],
+     "text": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0238",
+     "_type": "link",
+     "href": "https://doi.org/10.3389/fnut.2022.1041203"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0243",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0244",
+     "_type": "span",
+     "marks": [],
+     "text": "Gentilcore D, et al. Effects of fat on gastric emptying of and the glycemic, insulin, and incretin responses to a carbohydrate meal in type 2 diabetes. J Clin Endocrinol Metab. 2006;91(6):2062–2067. "
+    },
+    {
+     "_key": "k0245",
+     "_type": "span",
+     "marks": [
+      "k0242"
+     ],
+     "text": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0242",
+     "_type": "link",
+     "href": "https://doi.org/10.1210/jc.2005-2644"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0247",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0248",
+     "_type": "span",
+     "marks": [],
+     "text": "Sies CW, Brooker J. Could these be gallstones? Lancet. 2005;365(9468):1388. "
+    },
+    {
+     "_key": "k0249",
+     "_type": "span",
+     "marks": [
+      "k0246"
+     ],
+     "text": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0246",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/S0140-6736(05)66373-8"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0251",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0252",
+     "_type": "span",
+     "marks": [],
+     "text": "Marciani L, et al. Enhancement of intragastric acid stability of a fat emulsion meal delays gastric emptying and increases cholecystokinin release and gallbladder contraction. Am J Physiol Gastrointest Liver Physiol. 2007;292:G1607–G1613. "
+    },
+    {
+     "_key": "k0253",
+     "_type": "span",
+     "marks": [
+      "k0250"
+     ],
+     "text": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0250",
+     "_type": "link",
+     "href": "https://doi.org/10.1152/ajpgi.00452.2006"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0255",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0256",
+     "_type": "span",
+     "marks": [],
+     "text": "Castro M, et al. Assessment of Helicobacter pylori eradication by virgin olive oil. Helicobacter. 2012;17:305–311. "
+    },
+    {
+     "_key": "k0257",
+     "_type": "span",
+     "marks": [
+      "k0254"
+     ],
+     "text": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0254",
+     "_type": "link",
+     "href": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0259",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0260",
+     "_type": "span",
+     "marks": [],
+     "text": "Guasch-Ferré M, et al. Changes in olive oil consumption and long-term body weight changes in 3 United States prospective cohort studies. Am J Clin Nutr. 2025;121(5):1149–1156. "
+    },
+    {
+     "_key": "k0261",
+     "_type": "span",
+     "marks": [
+      "k0258"
+     ],
+     "text": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0258",
+     "_type": "link",
+     "href": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0263",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0264",
+     "_type": "span",
+     "marks": [],
+     "text": "Latreille J, et al. Dietary monounsaturated fatty acids intake and risk of skin photoaging. PLoS One. 2012;7:e44490. "
+    },
+    {
+     "_key": "k0265",
+     "_type": "span",
+     "marks": [
+      "k0262"
+     ],
+     "text": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0262",
+     "_type": "link",
+     "href": "https://doi.org/10.1371/journal.pone.0044490"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0267",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0268",
+     "_type": "span",
+     "marks": [],
+     "text": "Jones AW, et al. Effect of high-fat, high-protein, and high-carbohydrate meals on the pharmacokinetics of a small dose of ethanol. Br J Clin Pharmacol. 1997;44:521–526. "
+    },
+    {
+     "_key": "k0269",
+     "_type": "span",
+     "marks": [
+      "k0266"
+     ],
+     "text": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0266",
+     "_type": "link",
+     "href": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_key": "k0271",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0272",
+     "_type": "span",
+     "marks": [],
+     "text": "Da Ros A, et al. Complementary untargeted and targeted metabolomics for differentiation of extra virgin olive oils of different origin of purchase based on volatile and phenolic composition and sensory quality. Molecules. 2019;24(16):2896. "
+    },
+    {
+     "_key": "k0273",
+     "_type": "span",
+     "marks": [
+      "k0270"
+     ],
+     "text": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "markDefs": [
+    {
+     "_key": "k0270",
+     "_type": "link",
+     "href": "https://doi.org/10.3390/molecules24162896"
+    }
+   ],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
+  }
+ ]
+}
