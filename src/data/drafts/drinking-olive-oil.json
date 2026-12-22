@@ -11,8 +11,8 @@
   "drinking-olive-oil-shot-glass": "Four 40 ml shot glasses. 1 teaspoon, 5 ml, 40 calories, covers the bottom. 1 tablespoon, 15 ml, 120 calories, fills a little under half. 1½ tablespoons, 22 ml, 175 calories, fills a little over half. A full glass, 40 ml, is 320 calories."
  },
  "photos": {
-  "drinking-olive-oil-tasting": "A blue tasting glass of olive oil next to apple slices and a glass of water",
-  "drinking-olive-oil-morning": "A shot glass of olive oil next to a cup of coffee on a kitchen counter",
+  "drinking-olive-oil-olives": "Green olives on the branch of an olive tree",
+  "drinking-olive-oil-morning": "A shot glass of olive oil at breakfast, with espresso, bread and figs",
   "drinking-olive-oil-tomato": "Tomato and mozzarella with olive oil, and two slices of bread"
  },
  "cover": "/figures/drinking-olive-oil/drinking-olive-oil-cover.webp",
@@ -267,7 +267,7 @@
      "_key": "k0033",
      "_type": "span",
      "marks": [],
-     "text": "@@drinking-olive-oil-tasting@@"
+     "text": "@@drinking-olive-oil-olives@@"
     }
    ],
    "markDefs": [],
