@@ -1,7 +1,7 @@
 ---
 // Drafts only: swaps @@name@@ paragraphs for local light and dark figures, in the markup PortableText uses for live charts.
-interface Props { figures: Record<string, string>; photos?: Record<string, string>; dir: string }
-const { figures, photos = {}, dir } = Astro.props;
+interface Props { figures: Record<string, string>; photos?: Record<string, string>; credits?: Record<string, string>; dir: string }
+const { figures, photos = {}, credits = {}, dir } = Astro.props;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 let html = await Astro.slots.render("default");
 for (const [name, alt] of Object.entries(figures)) {
@@ -10,7 +10,7 @@ for (const [name, alt] of Object.entries(figures)) {
 }
 for (const [name, alt] of Object.entries(photos)) {
   html = html.replace(new RegExp(`<p[^>]*>@@${name}@@</p>`), () =>
-    `<div class="my-8 rounded-xl overflow-hidden"><img src="${dir}/${name}.webp" alt="${esc(alt)}" class="w-full h-auto" loading="lazy" /></div>`);
+    `<div class="my-8 rounded-xl overflow-hidden"><img src="${dir}/${name}.webp" alt="${esc(alt)}" class="w-full h-auto" loading="lazy" />${credits[name] ? `<p class="mt-2 mb-0 text-xs opacity-70">${esc(credits[name])}</p>` : ""}</div>`);
 }
 ---
 

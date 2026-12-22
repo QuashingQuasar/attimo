@@ -11,9 +11,15 @@
   "drinking-olive-oil-shot-glass": "Four 40 ml shot glasses. 1 teaspoon, 5 ml, 40 calories, covers the bottom. 1 tablespoon, 15 ml, 120 calories, fills a little under half. 1½ tablespoons, 22 ml, 175 calories, fills a little over half. A full glass, 40 ml, is 320 calories."
  },
  "photos": {
-  "drinking-olive-oil-olives": "Green olives on the branch of an olive tree",
+  "drinking-olive-oil-tasting": "Hands cupping a blue tasting glass of olive oil",
+  "drinking-olive-oil-koroneiki": "Green Koroneiki olives on the tree in Sitia, Crete",
   "drinking-olive-oil-morning": "A shot glass of olive oil at breakfast, with espresso, bread and figs",
-  "drinking-olive-oil-tomato": "Tomato and mozzarella with olive oil, and two slices of bread"
+  "drinking-olive-oil-lemon": "A shot of olive oil with a slice of lemon next to a bottle of ATTIMO Picual",
+  "drinking-olive-oil-focaccia": "ATTIMO Coratina poured over focaccia with tomatoes, red onion and thyme",
+  "drinking-olive-oil-bottle": "A bottle of ATTIMO Coratina on a pantry shelf"
+ },
+ "credits": {
+  "drinking-olive-oil-koroneiki": "Photo: Petro Stelte, CC BY-SA 4.0"
  },
  "cover": "/figures/drinking-olive-oil/drinking-olive-oil-cover.webp",
  "body": [
@@ -253,7 +259,7 @@
      "_key": "k0031",
      "_type": "span",
      "marks": [],
-     "text": "It comes from oleocanthal, one of the polyphenols in olive oil. Olives make these compounds to protect themselves against sun and insects. Oleocanthal acts on a receptor that sits in your throat and hardly anywhere else in your mouth. Ibuprofen acts on the same one, which is why a dissolved tablet stings in the same place."
+     "text": "@@drinking-olive-oil-tasting@@"
     }
    ],
    "markDefs": [],
@@ -267,44 +273,24 @@
      "_key": "k0033",
      "_type": "span",
      "marks": [],
-     "text": "@@drinking-olive-oil-olives@@"
+     "text": "It comes from oleocanthal, one of the polyphenols in olive oil. Olives make these compounds to protect themselves against sun and insects. Oleocanthal acts on a receptor that sits in your throat and hardly anywhere else in your mouth. Ibuprofen acts on the same one, which is why a dissolved tablet stings in the same place."
     }
    ],
    "markDefs": [],
    "style": "normal"
   },
   {
-   "_key": "k0039",
+   "_key": "k0036",
    "_type": "block",
    "children": [
     {
-     "_key": "k0036",
-     "_type": "span",
-     "marks": [],
-     "text": "From there, things go slowly, because fat makes your stomach empty more gradually. In the hours after, your gut absorbs the fat together with the polyphenols in it. "
-    },
-    {
-     "_key": "k0037",
-     "_type": "span",
-     "marks": [
-      "k0035"
-     ],
-     "text": "What are polyphenols in olive oil?"
-    },
-    {
-     "_key": "k0038",
-     "_type": "span",
-     "marks": [],
-     "text": " explains what each of them does."
-    }
-   ],
-   "markDefs": [
-    {
      "_key": "k0035",
-     "_type": "link",
-     "href": "/blog/polyphenols-olive-oil"
+     "_type": "span",
+     "marks": [],
+     "text": "@@drinking-olive-oil-koroneiki@@"
     }
    ],
+   "markDefs": [],
    "style": "normal"
   },
   {
@@ -312,14 +298,34 @@
    "_type": "block",
    "children": [
     {
+     "_key": "k0038",
+     "_type": "span",
+     "marks": [],
+     "text": "From there, things go slowly, because fat makes your stomach empty more gradually. In the hours after, your gut absorbs the fat together with the polyphenols in it. "
+    },
+    {
+     "_key": "k0039",
+     "_type": "span",
+     "marks": [
+      "k0037"
+     ],
+     "text": "What are polyphenols in olive oil?"
+    },
+    {
      "_key": "k0040",
      "_type": "span",
      "marks": [],
-     "text": "What changes after a few weeks?"
+     "text": " explains what each of them does."
     }
    ],
-   "markDefs": [],
-   "style": "h2"
+   "markDefs": [
+    {
+     "_key": "k0037",
+     "_type": "link",
+     "href": "/blog/polyphenols-olive-oil"
+    }
+   ],
+   "style": "normal"
   },
   {
    "_key": "k0043",
@@ -329,11 +335,11 @@
      "_key": "k0042",
      "_type": "span",
      "marks": [],
-     "text": "After a few weeks of olive oil every day, the first changes are in your digestion and your blood."
+     "text": "What changes after a few weeks?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h2"
   },
   {
    "_key": "k0045",
@@ -343,11 +349,11 @@
      "_key": "k0044",
      "_type": "span",
      "marks": [],
-     "text": "Olive oil helps with constipation"
+     "text": "After a few weeks of olive oil every day, the first changes are in your digestion and your blood."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0047",
@@ -357,11 +363,11 @@
      "_key": "k0046",
      "_type": "span",
      "marks": [],
-     "text": "Olive oil softens stools and gets your gut moving. Fat that reaches the end of your small intestine makes the gut push its contents along faster."
+     "text": "Olive oil helps with constipation"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0049",
@@ -371,7 +377,7 @@
      "_key": "k0048",
      "_type": "span",
      "marks": [],
-     "text": "In a trial from 2025, 140 adults with chronic constipation drank 2 tablespoons of raw olive oil a day for 4 weeks. Half of them had extra virgin olive oil. The others had refined olive oil, which has the same fat and hardly any polyphenols. Researchers scored their symptoms, such as hard stools and straining."
+     "text": "Olive oil softens stools and gets your gut moving. Fat that reaches the end of your small intestine makes the gut push its contents along faster."
     }
    ],
    "markDefs": [],
@@ -385,7 +391,7 @@
      "_key": "k0050",
      "_type": "span",
      "marks": [],
-     "text": "Both groups got better, with the biggest improvement on extra virgin: the average score fell from 11.3 to 3.5. On refined olive oil, it went from 11.4 to 7.7."
+     "text": "In a trial from 2025, 140 adults with chronic constipation drank 2 tablespoons of raw olive oil a day for 4 weeks. Half of them had extra virgin olive oil. The others had refined olive oil, which has the same fat and hardly any polyphenols. Researchers scored their symptoms, such as hard stools and straining."
     }
    ],
    "markDefs": [],
@@ -399,7 +405,7 @@
      "_key": "k0052",
      "_type": "span",
      "marks": [],
-     "text": "@@drinking-olive-oil-constipation@@"
+     "text": "Both groups got better, with the biggest improvement on extra virgin: the average score fell from 11.3 to 3.5. On refined olive oil, it went from 11.4 to 7.7."
     }
    ],
    "markDefs": [],
@@ -413,7 +419,7 @@
      "_key": "k0054",
      "_type": "span",
      "marks": [],
-     "text": "Everyone in this trial had some kind of olive oil, so part of the improvement may have come without it. If constipation is new for you or lasts for weeks, see your doctor."
+     "text": "@@drinking-olive-oil-constipation@@"
     }
    ],
    "markDefs": [],
@@ -427,11 +433,11 @@
      "_key": "k0056",
      "_type": "span",
      "marks": [],
-     "text": "Polyphenols help protect your cholesterol"
+     "text": "Everyone in this trial had some kind of olive oil, so part of the improvement may have come without it. If constipation is new for you or lasts for weeks, see your doctor."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0059",
@@ -441,11 +447,11 @@
      "_key": "k0058",
      "_type": "span",
      "marks": [],
-     "text": "Polyphenols help protect the LDL cholesterol in your blood from oxidation, the same reaction that turns a cut apple brown. Oxidised LDL is what gets stuck in artery walls and narrows them over the years."
+     "text": "Polyphenols help protect your cholesterol"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0061",
@@ -455,7 +461,7 @@
      "_key": "k0060",
      "_type": "span",
      "marks": [],
-     "text": "This effect is measurable within 3 weeks. When 200 men took 25 ml of olive oil a day, their oxidised LDL went down most on the olive oil with the most polyphenols."
+     "text": "Polyphenols help protect the LDL cholesterol in your blood from oxidation, the same reaction that turns a cut apple brown. Oxidised LDL is what gets stuck in artery walls and narrows them over the years."
     }
    ],
    "markDefs": [],
@@ -469,7 +475,7 @@
      "_key": "k0062",
      "_type": "span",
      "marks": [],
-     "text": "Blood pressure may follow. In a small trial, 24 young women with slightly raised blood pressure had olive oil every day for 2 months. With a polyphenol-rich olive oil, the upper number fell by about 8 points. With an olive oil without polyphenols, it didn't change significantly."
+     "text": "This effect is measurable within 3 weeks. When 200 men took 25 ml of olive oil a day, their oxidised LDL went down most on the olive oil with the most polyphenols."
     }
    ],
    "markDefs": [],
@@ -483,11 +489,11 @@
      "_key": "k0064",
      "_type": "span",
      "marks": [],
-     "text": "What does olive oil do for you over the years?"
+     "text": "Blood pressure may follow. In a small trial, 24 young women with slightly raised blood pressure had olive oil every day for 2 months. With a polyphenol-rich olive oil, the upper number fell by about 8 points. With an olive oil without polyphenols, it didn't change significantly."
     }
    ],
    "markDefs": [],
-   "style": "h2"
+   "style": "normal"
   },
   {
    "_key": "k0067",
@@ -497,11 +503,11 @@
      "_key": "k0066",
      "_type": "span",
      "marks": [],
-     "text": "Over the years, people who have olive oil every day get less heart disease and live longer. Researchers in the US followed 92,383 adults for 28 years. Those who had more than half a tablespoon a day were 19% less likely to die in that time than those who rarely had any."
+     "text": "What does olive oil do for you over the years?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h2"
   },
   {
    "_key": "k0069",
@@ -511,7 +517,7 @@
      "_key": "k0068",
      "_type": "span",
      "marks": [],
-     "text": "People who like olive oil often eat more vegetables too, so the oil can't take all the credit. What it replaced made a clear difference: in place of butter, margarine or mayonnaise, olive oil went together with a longer life. In place of other vegetable oils, it made no difference."
+     "text": "Over the years, people who have olive oil every day get less heart disease and live longer. Researchers in the US followed 92,383 adults for 28 years. Those who had more than half a tablespoon a day were 19% less likely to die in that time than those who rarely had any."
     }
    ],
    "markDefs": [],
@@ -525,7 +531,7 @@
      "_key": "k0070",
      "_type": "span",
      "marks": [],
-     "text": "That gives you a simple way to fit it into your day. If you have a spoonful at breakfast, leave the butter off your toast."
+     "text": "People who like olive oil often eat more vegetables too, so the oil can't take all the credit. What it replaced made a clear difference: in place of butter, margarine or mayonnaise, olive oil went together with a longer life. In place of other vegetable oils, it made no difference."
     }
    ],
    "markDefs": [],
@@ -539,7 +545,7 @@
      "_key": "k0072",
      "_type": "span",
      "marks": [],
-     "text": "@@drinking-olive-oil-timeline@@"
+     "text": "That gives you a simple way to fit it into your day. If you have a spoonful at breakfast, leave the butter off your toast."
     }
    ],
    "markDefs": [],
@@ -553,11 +559,11 @@
      "_key": "k0074",
      "_type": "span",
      "marks": [],
-     "text": "When is the best time to drink olive oil?"
+     "text": "@@drinking-olive-oil-timeline@@"
     }
    ],
    "markDefs": [],
-   "style": "h2"
+   "style": "normal"
   },
   {
    "_key": "k0077",
@@ -567,11 +573,11 @@
      "_key": "k0076",
      "_type": "span",
      "marks": [],
-     "text": "You can drink olive oil at any time of day. No study has found that its benefits depend on the hour, so pick a moment you'll remember."
+     "text": "When is the best time to drink olive oil?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h2"
   },
   {
    "_key": "k0079",
@@ -581,6 +587,20 @@
      "_key": "k0078",
      "_type": "span",
      "marks": [],
+     "text": "You can drink olive oil at any time of day. No study has found that its benefits depend on the hour, so pick a moment you'll remember."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0081",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0080",
+     "_type": "span",
+     "marks": [],
      "text": "@@drinking-olive-oil-morning@@"
     }
    ],
@@ -588,11 +608,11 @@
    "style": "normal"
   },
   {
-   "_key": "k0082",
+   "_key": "k0084",
    "_type": "block",
    "children": [
     {
-     "_key": "k0080",
+     "_key": "k0082",
      "_type": "span",
      "marks": [
       "strong"
@@ -600,7 +620,7 @@
      "text": "In the morning, on an empty stomach"
     },
     {
-     "_key": "k0081",
+     "_key": "k0083",
      "_type": "span",
      "marks": [],
      "text": " — the most popular moment and an easy habit to keep. If it makes you queasy, have it with breakfast."
@@ -612,11 +632,11 @@
    "level": 1
   },
   {
-   "_key": "k0085",
+   "_key": "k0087",
    "_type": "block",
    "children": [
     {
-     "_key": "k0083",
+     "_key": "k0085",
      "_type": "span",
      "marks": [
       "strong"
@@ -624,7 +644,7 @@
      "text": "Before a meal"
     },
     {
-     "_key": "k0084",
+     "_key": "k0086",
      "_type": "span",
      "marks": [],
      "text": " — fat slows down your stomach. In a study of 6 men with type 2 diabetes, 30 ml of olive oil half an hour before mashed potato made their blood sugar rise later and more slowly."
@@ -636,11 +656,11 @@
    "level": 1
   },
   {
-   "_key": "k0088",
+   "_key": "k0090",
    "_type": "block",
    "children": [
     {
-     "_key": "k0086",
+     "_key": "k0088",
      "_type": "span",
      "marks": [
       "strong"
@@ -648,34 +668,10 @@
      "text": "With a meal"
     },
     {
-     "_key": "k0087",
+     "_key": "k0089",
      "_type": "span",
      "marks": [],
      "text": " — the gentlest option for your stomach. The fat also helps you absorb vitamins A, D, E and K from your food."
-    }
-   ],
-   "markDefs": [],
-   "style": "normal",
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_key": "k0091",
-   "_type": "block",
-   "children": [
-    {
-     "_key": "k0089",
-     "_type": "span",
-     "marks": [
-      "strong"
-     ],
-     "text": "Before bed"
-    },
-    {
-     "_key": "k0090",
-     "_type": "span",
-     "marks": [],
-     "text": " — fine if it suits you. Nobody has tested whether it helps you sleep or lose weight. If you get heartburn at night, take it earlier."
     }
    ],
    "markDefs": [],
@@ -688,14 +684,24 @@
    "_type": "block",
    "children": [
     {
+     "_key": "k0091",
+     "_type": "span",
+     "marks": [
+      "strong"
+     ],
+     "text": "Before bed"
+    },
+    {
      "_key": "k0092",
      "_type": "span",
      "marks": [],
-     "text": "Does lemon juice make olive oil work better?"
+     "text": " — fine if it suits you. Nobody has tested whether it helps you sleep or lose weight. If you get heartburn at night, take it earlier."
     }
    ],
    "markDefs": [],
-   "style": "h2"
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_key": "k0095",
@@ -705,11 +711,11 @@
      "_key": "k0094",
      "_type": "span",
      "marks": [],
-     "text": "Lemon juice makes olive oil easier to drink, because the acid cuts through the oily feel. You also get a little vitamin C. No study has shown that it makes olive oil healthier."
+     "text": "Does lemon juice make olive oil work better?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h2"
   },
   {
    "_key": "k0097",
@@ -719,11 +725,11 @@
      "_key": "k0096",
      "_type": "span",
      "marks": [],
-     "text": "Olive oil and lemon don't flush out gallstones"
+     "text": "Lemon juice makes olive oil easier to drink, because the acid cuts through the oily feel. You also get a little vitamin C. No study has shown that it makes olive oil healthier."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0099",
@@ -733,7 +739,7 @@
      "_key": "k0098",
      "_type": "span",
      "marks": [],
-     "text": "You may have read about drinking a large glass of olive oil with lemon juice to clear your gallbladder. People do pass soft green lumps afterwards. When doctors had such lumps analysed, they turned out to be made of the olive oil and lemon juice themselves."
+     "text": "@@drinking-olive-oil-lemon@@"
     }
    ],
    "markDefs": [],
@@ -747,11 +753,11 @@
      "_key": "k0100",
      "_type": "span",
      "marks": [],
-     "text": "If you have gallstones, talk to your doctor before you start drinking olive oil. Fat makes the gallbladder squeeze, which can set off pain."
+     "text": "Olive oil and lemon don't flush out gallstones"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0103",
@@ -761,11 +767,11 @@
      "_key": "k0102",
      "_type": "span",
      "marks": [],
-     "text": "How much olive oil should you drink a day?"
+     "text": "You may have read about drinking a large glass of olive oil with lemon juice to clear your gallbladder. People do pass soft green lumps afterwards. When doctors had such lumps analysed, they turned out to be made of the olive oil and lemon juice themselves."
     }
    ],
    "markDefs": [],
-   "style": "h2"
+   "style": "normal"
   },
   {
    "_key": "k0105",
@@ -775,7 +781,7 @@
      "_key": "k0104",
      "_type": "span",
      "marks": [],
-     "text": "Start with 1 tablespoon a day. In studies with almost a million people, the benefits grew up to about 20 g a day (a tablespoon and a half). Beyond that, they levelled off."
+     "text": "If you have gallstones, talk to your doctor before you start drinking olive oil. Fat makes the gallbladder squeeze, which can set off pain."
     }
    ],
    "markDefs": [],
@@ -789,11 +795,11 @@
      "_key": "k0106",
      "_type": "span",
      "marks": [],
-     "text": "If you use a 40 ml shot glass, a tablespoon fills it to a little under half, for 120 calories. A tablespoon and a half comes to a little over half, for 175 calories. A full glass is 320."
+     "text": "How much olive oil should you drink a day?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h2"
   },
   {
    "_key": "k0109",
@@ -803,6 +809,34 @@
      "_key": "k0108",
      "_type": "span",
      "marks": [],
+     "text": "Start with 1 tablespoon a day. In studies with almost a million people, the benefits grew up to about 20 g a day (a tablespoon and a half). Beyond that, they levelled off."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0111",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0110",
+     "_type": "span",
+     "marks": [],
+     "text": "If you use a 40 ml shot glass, a tablespoon fills it to a little under half, for 120 calories. A tablespoon and a half comes to a little over half, for 175 calories. A full glass is 320."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0113",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0112",
+     "_type": "span",
+     "marks": [],
      "text": "@@drinking-olive-oil-shot-glass@@"
     }
    ],
@@ -810,25 +844,25 @@
    "style": "normal"
   },
   {
-   "_key": "k0114",
+   "_key": "k0118",
    "_type": "block",
    "children": [
     {
-     "_key": "k0111",
+     "_key": "k0115",
      "_type": "span",
      "marks": [],
      "text": "The olive oil on your salad counts towards the same 20 g. "
     },
     {
-     "_key": "k0112",
+     "_key": "k0116",
      "_type": "span",
      "marks": [
-      "k0110"
+      "k0114"
      ],
      "text": "How much olive oil per day"
     },
     {
-     "_key": "k0113",
+     "_key": "k0117",
      "_type": "span",
      "marks": [],
      "text": " covers the evidence behind each amount."
@@ -836,7 +870,7 @@
    ],
    "markDefs": [
     {
-     "_key": "k0110",
+     "_key": "k0114",
      "_type": "link",
      "href": "/blog/how-much-olive-oil-per-day"
     }
@@ -844,11 +878,11 @@
    "style": "normal"
   },
   {
-   "_key": "k0116",
+   "_key": "k0120",
    "_type": "block",
    "children": [
     {
-     "_key": "k0115",
+     "_key": "k0119",
      "_type": "span",
      "marks": [],
      "text": "Drinking olive oil and your weight"
@@ -858,25 +892,25 @@
    "style": "h3"
   },
   {
-   "_key": "k0121",
+   "_key": "k0125",
    "_type": "block",
    "children": [
     {
-     "_key": "k0118",
+     "_key": "k0122",
      "_type": "span",
      "marks": [],
      "text": "A tablespoon a day adds 120 calories, so over time you'll gain weight if nothing else changes. In place of butter, it's linked to slightly less weight gain. Olive oil doesn't make you lose weight by itself, whether you drink it in the morning or before bed. "
     },
     {
-     "_key": "k0119",
+     "_key": "k0123",
      "_type": "span",
      "marks": [
-      "k0117"
+      "k0121"
      ],
      "text": "Is olive oil a natural Ozempic?"
     },
     {
-     "_key": "k0120",
+     "_key": "k0124",
      "_type": "span",
      "marks": [],
      "text": " covers what it does to your appetite."
@@ -884,39 +918,11 @@
    ],
    "markDefs": [
     {
-     "_key": "k0117",
+     "_key": "k0121",
      "_type": "link",
      "href": "/blog/olive-oil-natural-ozempic"
     }
    ],
-   "style": "normal"
-  },
-  {
-   "_key": "k0123",
-   "_type": "block",
-   "children": [
-    {
-     "_key": "k0122",
-     "_type": "span",
-     "marks": [],
-     "text": "What are the side effects of drinking olive oil?"
-    }
-   ],
-   "markDefs": [],
-   "style": "h2"
-  },
-  {
-   "_key": "k0125",
-   "_type": "block",
-   "children": [
-    {
-     "_key": "k0124",
-     "_type": "span",
-     "marks": [],
-     "text": "The most common side effects are nausea and loose stools, mostly after large amounts at once. In 2 small studies with 30 g a day, 13 of 60 people stopped because of the taste or nausea."
-    }
-   ],
-   "markDefs": [],
    "style": "normal"
   },
   {
@@ -927,6 +933,34 @@
      "_key": "k0126",
      "_type": "span",
      "marks": [],
+     "text": "What are the side effects of drinking olive oil?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0129",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0128",
+     "_type": "span",
+     "marks": [],
+     "text": "The most common side effects are nausea and loose stools, mostly after large amounts at once. In 2 small studies with 30 g a day, 13 of 60 people stopped because of the taste or nausea."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0131",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0130",
+     "_type": "span",
+     "marks": [],
      "text": "A few things help:"
     }
    ],
@@ -934,11 +968,11 @@
    "style": "normal"
   },
   {
-   "_key": "k0130",
+   "_key": "k0134",
    "_type": "block",
    "children": [
     {
-     "_key": "k0128",
+     "_key": "k0132",
      "_type": "span",
      "marks": [
       "strong"
@@ -946,7 +980,7 @@
      "text": "Smaller amounts"
     },
     {
-     "_key": "k0129",
+     "_key": "k0133",
      "_type": "span",
      "marks": [],
      "text": " — begin with a teaspoon and work up to a tablespoon over a week or 2."
@@ -958,11 +992,11 @@
    "level": 1
   },
   {
-   "_key": "k0133",
+   "_key": "k0137",
    "_type": "block",
    "children": [
     {
-     "_key": "k0131",
+     "_key": "k0135",
      "_type": "span",
      "marks": [
       "strong"
@@ -970,7 +1004,7 @@
      "text": "Food"
     },
     {
-     "_key": "k0132",
+     "_key": "k0136",
      "_type": "span",
      "marks": [],
      "text": " — a piece of bread or a few bites of breakfast settle your stomach."
@@ -982,11 +1016,11 @@
    "level": 1
   },
   {
-   "_key": "k0136",
+   "_key": "k0140",
    "_type": "block",
    "children": [
     {
-     "_key": "k0134",
+     "_key": "k0138",
      "_type": "span",
      "marks": [
       "strong"
@@ -994,7 +1028,7 @@
      "text": "2 moments"
     },
     {
-     "_key": "k0135",
+     "_key": "k0139",
      "_type": "span",
      "marks": [],
      "text": " — take half in the morning and half in the evening."
@@ -1006,34 +1040,6 @@
    "level": 1
   },
   {
-   "_key": "k0138",
-   "_type": "block",
-   "children": [
-    {
-     "_key": "k0137",
-     "_type": "span",
-     "marks": [],
-     "text": "Check with your doctor first if you have gallstones, take medication or manage a chronic condition."
-    }
-   ],
-   "markDefs": [],
-   "style": "normal"
-  },
-  {
-   "_key": "k0140",
-   "_type": "block",
-   "children": [
-    {
-     "_key": "k0139",
-     "_type": "span",
-     "marks": [],
-     "text": "Is drinking olive oil better than having it on food?"
-    }
-   ],
-   "markDefs": [],
-   "style": "h2"
-  },
-  {
    "_key": "k0142",
    "_type": "block",
    "children": [
@@ -1041,7 +1047,7 @@
      "_key": "k0141",
      "_type": "span",
      "marks": [],
-     "text": "No, olive oil on your food counts just as much. In the long studies, people had it with their meals: on salads, on bread and in cooking."
+     "text": "Check with your doctor first if you have gallstones, take medication or manage a chronic condition."
     }
    ],
    "markDefs": [],
@@ -1055,11 +1061,11 @@
      "_key": "k0143",
      "_type": "span",
      "marks": [],
-     "text": "@@drinking-olive-oil-tomato@@"
+     "text": "Is drinking olive oil better than having it on food?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h2"
   },
   {
    "_key": "k0146",
@@ -1069,7 +1075,7 @@
      "_key": "k0145",
      "_type": "span",
      "marks": [],
-     "text": "Drinking it has 2 practical advantages. You know how much you've had, which is hard to tell when you pour from the bottle. You also have it raw, so you get all the polyphenols that heat would partly break down."
+     "text": "No, olive oil on your food counts just as much. In the long studies, people had it with their meals: on salads, on bread and in cooking."
     }
    ],
    "markDefs": [],
@@ -1083,7 +1089,7 @@
      "_key": "k0147",
      "_type": "span",
      "marks": [],
-     "text": "On days when a spoonful doesn't appeal, pour the same tablespoon over warm vegetables, soup or a slice of bread."
+     "text": "@@drinking-olive-oil-focaccia@@"
     }
    ],
    "markDefs": [],
@@ -1097,11 +1103,11 @@
      "_key": "k0149",
      "_type": "span",
      "marks": [],
-     "text": "Which olive oil is best to drink?"
+     "text": "Drinking it has 2 practical advantages. You know how much you've had, which is hard to tell when you pour from the bottle. You also have it raw, so you get all the polyphenols that heat would partly break down."
     }
    ],
    "markDefs": [],
-   "style": "h2"
+   "style": "normal"
   },
   {
    "_key": "k0152",
@@ -1111,6 +1117,34 @@
      "_key": "k0151",
      "_type": "span",
      "marks": [],
+     "text": "On days when a spoonful doesn't appeal, pour the same tablespoon over warm vegetables, soup or a slice of bread."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0154",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0153",
+     "_type": "span",
+     "marks": [],
+     "text": "Which olive oil is best to drink?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h2"
+  },
+  {
+   "_key": "k0156",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0155",
+     "_type": "span",
+     "marks": [],
      "text": "The best olive oil to drink is a fresh extra virgin with a high polyphenol number. The calories are the same in every olive oil, while the polyphenols vary widely. An average supermarket extra virgin has about 2 mg per tablespoon. ATTIMO Coratina 26/27 has 15 mg."
     }
    ],
@@ -1118,11 +1152,11 @@
    "style": "normal"
   },
   {
-   "_key": "k0155",
+   "_key": "k0159",
    "_type": "block",
    "children": [
     {
-     "_key": "k0153",
+     "_key": "k0157",
      "_type": "span",
      "marks": [
       "strong"
@@ -1130,7 +1164,7 @@
      "text": "Harvest date"
     },
     {
-     "_key": "k0154",
+     "_key": "k0158",
      "_type": "span",
      "marks": [],
      "text": " — polyphenols fade with time, so choose the latest harvest."
@@ -1142,11 +1176,11 @@
    "level": 1
   },
   {
-   "_key": "k0161",
+   "_key": "k0165",
    "_type": "block",
    "children": [
     {
-     "_key": "k0157",
+     "_key": "k0161",
      "_type": "span",
      "marks": [
       "strong"
@@ -1154,21 +1188,21 @@
      "text": "Polyphenol number"
     },
     {
-     "_key": "k0158",
+     "_key": "k0162",
      "_type": "span",
      "marks": [],
      "text": " — given in mg/kg and backed by a lab report. The "
     },
     {
-     "_key": "k0159",
+     "_key": "k0163",
      "_type": "span",
      "marks": [
-      "k0156"
+      "k0160"
      ],
      "text": "Olive Oil Polyphenol Index"
     },
     {
-     "_key": "k0160",
+     "_key": "k0164",
      "_type": "span",
      "marks": [],
      "text": " lists brands that publish theirs."
@@ -1176,35 +1210,11 @@
    ],
    "markDefs": [
     {
-     "_key": "k0156",
+     "_key": "k0160",
      "_type": "link",
      "href": "/polyphenol-index"
     }
    ],
-   "style": "normal",
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_key": "k0164",
-   "_type": "block",
-   "children": [
-    {
-     "_key": "k0162",
-     "_type": "span",
-     "marks": [
-      "strong"
-     ],
-     "text": "Taste"
-    },
-    {
-     "_key": "k0163",
-     "_type": "span",
-     "marks": [],
-     "text": " — bitterness and a sting in the throat are signs that the polyphenols are there."
-    }
-   ],
-   "markDefs": [],
    "style": "normal",
    "listItem": "bullet",
    "level": 1
@@ -1217,25 +1227,21 @@
      "_key": "k0166",
      "_type": "span",
      "marks": [
-      "k0165"
+      "strong"
      ],
-     "text": "Olive oil shots"
+     "text": "Taste"
     },
     {
      "_key": "k0167",
      "_type": "span",
      "marks": [],
-     "text": " goes further into choosing one."
+     "text": " — bitterness and a sting in the throat are signs that the polyphenols are there."
     }
    ],
-   "markDefs": [
-    {
-     "_key": "k0165",
-     "_type": "link",
-     "href": "/blog/olive-oil-shot"
-    }
-   ],
-   "style": "normal"
+   "markDefs": [],
+   "style": "normal",
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_key": "k0170",
@@ -1245,21 +1251,7 @@
      "_key": "k0169",
      "_type": "span",
      "marks": [],
-     "text": "Start with a tablespoon a day for 4 weeks"
-    }
-   ],
-   "markDefs": [],
-   "style": "h2"
-  },
-  {
-   "_key": "k0172",
-   "_type": "block",
-   "children": [
-    {
-     "_key": "k0171",
-     "_type": "span",
-     "marks": [],
-     "text": "Four weeks is long enough to notice a difference in your digestion and to find out which moment suits you. Take 1 tablespoon a day at a fixed moment, such as when you make coffee. Let it replace butter or another fat."
+     "text": "@@drinking-olive-oil-bottle@@"
     }
    ],
    "markDefs": [],
@@ -1270,13 +1262,27 @@
    "_type": "block",
    "children": [
     {
+     "_key": "k0172",
+     "_type": "span",
+     "marks": [
+      "k0171"
+     ],
+     "text": "Olive oil shots"
+    },
+    {
      "_key": "k0173",
      "_type": "span",
      "marks": [],
-     "text": "After that, keep going in whichever way you enjoy most, from the spoon or on your food. The benefits for your heart come from the years that follow."
+     "text": " goes further into choosing one."
     }
    ],
-   "markDefs": [],
+   "markDefs": [
+    {
+     "_key": "k0171",
+     "_type": "link",
+     "href": "/blog/olive-oil-shot"
+    }
+   ],
    "style": "normal"
   },
   {
@@ -1287,7 +1293,7 @@
      "_key": "k0175",
      "_type": "span",
      "marks": [],
-     "text": "FAQ"
+     "text": "Start with a tablespoon a day for 4 weeks"
     }
    ],
    "markDefs": [],
@@ -1301,11 +1307,11 @@
      "_key": "k0177",
      "_type": "span",
      "marks": [],
-     "text": "Is it safe to drink olive oil every day?"
+     "text": "Four weeks is long enough to notice a difference in your digestion and to find out which moment suits you. Take 1 tablespoon a day at a fixed moment, such as when you make coffee. Let it replace butter or another fat."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0180",
@@ -1315,7 +1321,7 @@
      "_key": "k0179",
      "_type": "span",
      "marks": [],
-     "text": "Yes, 1 to 2 tablespoons a day is safe for most people. Count the calories as part of what you eat: about 120 per tablespoon."
+     "text": "After that, keep going in whichever way you enjoy most, from the spoon or on your food. The benefits for your heart come from the years that follow."
     }
    ],
    "markDefs": [],
@@ -1329,11 +1335,11 @@
      "_key": "k0181",
      "_type": "span",
      "marks": [],
-     "text": "Is drinking olive oil good for your skin?"
+     "text": "FAQ"
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "h2"
   },
   {
    "_key": "k0184",
@@ -1343,11 +1349,11 @@
      "_key": "k0183",
      "_type": "span",
      "marks": [],
-     "text": "It may be, but nobody has tested drinking it. In a study of 2,919 French adults, those who got more of their fat from olive oil had less sun damage to their face."
+     "text": "Is it safe to drink olive oil every day?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0186",
@@ -1357,11 +1363,11 @@
      "_key": "k0185",
      "_type": "span",
      "marks": [],
-     "text": "Does olive oil break a fast?"
+     "text": "Yes, 1 to 2 tablespoons a day is safe for most people. Count the calories as part of what you eat: about 120 per tablespoon."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0188",
@@ -1371,11 +1377,11 @@
      "_key": "k0187",
      "_type": "span",
      "marks": [],
-     "text": "Yes, a tablespoon has about 120 calories. It has no carbohydrates or protein."
+     "text": "Is drinking olive oil good for your skin?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0190",
@@ -1385,11 +1391,11 @@
      "_key": "k0189",
      "_type": "span",
      "marks": [],
-     "text": "Should you drink olive oil before alcohol?"
+     "text": "It may be, but nobody has tested drinking it. In a study of 2,919 French adults, those who got more of their fat from olive oil had less sun damage to their face."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0192",
@@ -1399,11 +1405,11 @@
      "_key": "k0191",
      "_type": "span",
      "marks": [],
-     "text": "Eat a meal instead. Food in your stomach lowers the peak of alcohol in your blood. A spoonful of olive oil on its own hasn't been tested."
+     "text": "Does olive oil break a fast?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0194",
@@ -1413,11 +1419,11 @@
      "_key": "k0193",
      "_type": "span",
      "marks": [],
-     "text": "Can you drink regular olive oil?"
+     "text": "Yes, a tablespoon has about 120 calories. It has no carbohydrates or protein."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0196",
@@ -1427,11 +1433,11 @@
      "_key": "k0195",
      "_type": "span",
      "marks": [],
-     "text": "Yes, but extra virgin is the better choice. Regular olive oil is mostly refined, which removes nearly all the polyphenols."
+     "text": "Should you drink olive oil before alcohol?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0198",
@@ -1441,11 +1447,11 @@
      "_key": "k0197",
      "_type": "span",
      "marks": [],
-     "text": "Why does olive oil make you cough?"
+     "text": "Eat a meal instead. Food in your stomach lowers the peak of alcohol in your blood. A spoonful of olive oil on its own hasn't been tested."
     }
    ],
    "markDefs": [],
-   "style": "h3"
+   "style": "normal"
   },
   {
    "_key": "k0200",
@@ -1455,11 +1461,11 @@
      "_key": "k0199",
      "_type": "span",
      "marks": [],
-     "text": "Oleocanthal, one of its polyphenols, stings a receptor in your throat. It's harmless and fades within a few minutes."
+     "text": "Can you drink regular olive oil?"
     }
    ],
    "markDefs": [],
-   "style": "normal"
+   "style": "h3"
   },
   {
    "_key": "k0202",
@@ -1469,6 +1475,48 @@
      "_key": "k0201",
      "_type": "span",
      "marks": [],
+     "text": "Yes, but extra virgin is the better choice. Regular olive oil is mostly refined, which removes nearly all the polyphenols."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0204",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0203",
+     "_type": "span",
+     "marks": [],
+     "text": "Why does olive oil make you cough?"
+    }
+   ],
+   "markDefs": [],
+   "style": "h3"
+  },
+  {
+   "_key": "k0206",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0205",
+     "_type": "span",
+     "marks": [],
+     "text": "Oleocanthal, one of its polyphenols, stings a receptor in your throat. It's harmless and fades within a few minutes."
+    }
+   ],
+   "markDefs": [],
+   "style": "normal"
+  },
+  {
+   "_key": "k0208",
+   "_type": "block",
+   "children": [
+    {
+     "_key": "k0207",
+     "_type": "span",
+     "marks": [],
      "text": "Sources"
     }
    ],
@@ -1476,27 +1524,27 @@
    "style": "h2"
   },
   {
-   "_key": "k0206",
+   "_key": "k0212",
    "_type": "block",
    "children": [
     {
-     "_key": "k0204",
+     "_key": "k0210",
      "_type": "span",
      "marks": [],
      "text": "Peyrot des Gachons C, et al. Unusual pungency from extra-virgin olive oil is attributable to restricted spatial expression of the receptor of oleocanthal. J Neurosci. 2011;31(3):999–1009. "
     },
     {
-     "_key": "k0205",
+     "_key": "k0211",
      "_type": "span",
      "marks": [
-      "k0203"
+      "k0209"
      ],
      "text": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0203",
+     "_key": "k0209",
      "_type": "link",
      "href": "https://doi.org/10.1523/JNEUROSCI.1374-10.2011"
     }
@@ -1506,27 +1554,27 @@
    "level": 1
   },
   {
-   "_key": "k0210",
+   "_key": "k0216",
    "_type": "block",
    "children": [
     {
-     "_key": "k0208",
+     "_key": "k0214",
      "_type": "span",
      "marks": [],
      "text": "Cicerale S, et al. Sensory characterization of the irritant properties of oleocanthal, a natural anti-inflammatory agent in extra virgin olive oils. Chem Senses. 2009;34:333–339. "
     },
     {
-     "_key": "k0209",
+     "_key": "k0215",
      "_type": "span",
      "marks": [
-      "k0207"
+      "k0213"
      ],
      "text": "https://doi.org/10.1093/chemse/bjp006"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0207",
+     "_key": "k0213",
      "_type": "link",
      "href": "https://doi.org/10.1093/chemse/bjp006"
     }
@@ -1536,27 +1584,27 @@
    "level": 1
   },
   {
-   "_key": "k0214",
+   "_key": "k0220",
    "_type": "block",
    "children": [
     {
-     "_key": "k0212",
+     "_key": "k0218",
      "_type": "span",
      "marks": [],
      "text": "Joukar F, et al. Comparative efficacy of extra virgin olive oil versus refined olive oil in the treatment of individuals suffering from constipation: a double-blind randomized clinical trial study. Caspian J Intern Med. 2025;16(4):674–685. "
     },
     {
-     "_key": "k0213",
+     "_key": "k0219",
      "_type": "span",
      "marks": [
-      "k0211"
+      "k0217"
      ],
      "text": "https://doi.org/10.22088/cjim.16.4.674"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0211",
+     "_key": "k0217",
      "_type": "link",
      "href": "https://doi.org/10.22088/cjim.16.4.674"
     }
@@ -1566,27 +1614,27 @@
    "level": 1
   },
   {
-   "_key": "k0218",
+   "_key": "k0224",
    "_type": "block",
    "children": [
     {
-     "_key": "k0216",
+     "_key": "k0222",
      "_type": "span",
      "marks": [],
      "text": "Al-Humadi A, et al. Laxative properties of microencapsulated oleic acid delivered to the distal small intestine in patients with constipation after bariatric surgery or treatment with glucagon-like-peptide 1 analogues. Obes Surg. 2024;34:3807–3812. "
     },
     {
-     "_key": "k0217",
+     "_key": "k0223",
      "_type": "span",
      "marks": [
-      "k0215"
+      "k0221"
      ],
      "text": "https://doi.org/10.1007/s11695-024-07492-y"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0215",
+     "_key": "k0221",
      "_type": "link",
      "href": "https://doi.org/10.1007/s11695-024-07492-y"
     }
@@ -1596,27 +1644,27 @@
    "level": 1
   },
   {
-   "_key": "k0222",
+   "_key": "k0228",
    "_type": "block",
    "children": [
     {
-     "_key": "k0220",
+     "_key": "k0226",
      "_type": "span",
      "marks": [],
      "text": "Covas MI, et al. The effect of polyphenols in olive oil on heart disease risk factors: a randomized trial. Ann Intern Med. 2006;145(5):333–341. "
     },
     {
-     "_key": "k0221",
+     "_key": "k0227",
      "_type": "span",
      "marks": [
-      "k0219"
+      "k0225"
      ],
      "text": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0219",
+     "_key": "k0225",
      "_type": "link",
      "href": "https://doi.org/10.7326/0003-4819-145-5-200609050-00006"
     }
@@ -1626,27 +1674,27 @@
    "level": 1
   },
   {
-   "_key": "k0226",
+   "_key": "k0232",
    "_type": "block",
    "children": [
     {
-     "_key": "k0224",
+     "_key": "k0230",
      "_type": "span",
      "marks": [],
      "text": "Moreno-Luna R, et al. Olive oil polyphenols decrease blood pressure and improve endothelial function in young women with mild hypertension. Am J Hypertens. 2012;25(12):1299–1304. "
     },
     {
-     "_key": "k0225",
+     "_key": "k0231",
      "_type": "span",
      "marks": [
-      "k0223"
+      "k0229"
      ],
      "text": "https://doi.org/10.1038/ajh.2012.128"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0223",
+     "_key": "k0229",
      "_type": "link",
      "href": "https://doi.org/10.1038/ajh.2012.128"
     }
@@ -1656,27 +1704,27 @@
    "level": 1
   },
   {
-   "_key": "k0230",
+   "_key": "k0236",
    "_type": "block",
    "children": [
     {
-     "_key": "k0228",
+     "_key": "k0234",
      "_type": "span",
      "marks": [],
      "text": "Guasch-Ferré M, et al. Consumption of olive oil and risk of total and cause-specific mortality among U.S. adults. J Am Coll Cardiol. 2022;79(2):101–112. "
     },
     {
-     "_key": "k0229",
+     "_key": "k0235",
      "_type": "span",
      "marks": [
-      "k0227"
+      "k0233"
      ],
      "text": "https://doi.org/10.1016/j.jacc.2021.10.041"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0227",
+     "_key": "k0233",
      "_type": "link",
      "href": "https://doi.org/10.1016/j.jacc.2021.10.041"
     }
@@ -1686,27 +1734,27 @@
    "level": 1
   },
   {
-   "_key": "k0234",
+   "_key": "k0240",
    "_type": "block",
    "children": [
     {
-     "_key": "k0232",
+     "_key": "k0238",
      "_type": "span",
      "marks": [],
      "text": "Xia M, et al. Olive oil consumption and risk of cardiovascular disease and all-cause mortality: a meta-analysis of prospective cohort studies. Front Nutr. 2022;9:1041203. "
     },
     {
-     "_key": "k0233",
+     "_key": "k0239",
      "_type": "span",
      "marks": [
-      "k0231"
+      "k0237"
      ],
      "text": "https://doi.org/10.3389/fnut.2022.1041203"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0231",
+     "_key": "k0237",
      "_type": "link",
      "href": "https://doi.org/10.3389/fnut.2022.1041203"
     }
@@ -1716,27 +1764,27 @@
    "level": 1
   },
   {
-   "_key": "k0238",
+   "_key": "k0244",
    "_type": "block",
    "children": [
     {
-     "_key": "k0236",
+     "_key": "k0242",
      "_type": "span",
      "marks": [],
      "text": "Gentilcore D, et al. Effects of fat on gastric emptying of and the glycemic, insulin, and incretin responses to a carbohydrate meal in type 2 diabetes. J Clin Endocrinol Metab. 2006;91(6):2062–2067. "
     },
     {
-     "_key": "k0237",
+     "_key": "k0243",
      "_type": "span",
      "marks": [
-      "k0235"
+      "k0241"
      ],
      "text": "https://doi.org/10.1210/jc.2005-2644"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0235",
+     "_key": "k0241",
      "_type": "link",
      "href": "https://doi.org/10.1210/jc.2005-2644"
     }
@@ -1746,27 +1794,27 @@
    "level": 1
   },
   {
-   "_key": "k0242",
+   "_key": "k0248",
    "_type": "block",
    "children": [
     {
-     "_key": "k0240",
+     "_key": "k0246",
      "_type": "span",
      "marks": [],
      "text": "Sies CW, Brooker J. Could these be gallstones? Lancet. 2005;365(9468):1388. "
     },
     {
-     "_key": "k0241",
+     "_key": "k0247",
      "_type": "span",
      "marks": [
-      "k0239"
+      "k0245"
      ],
      "text": "https://doi.org/10.1016/S0140-6736(05)66373-8"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0239",
+     "_key": "k0245",
      "_type": "link",
      "href": "https://doi.org/10.1016/S0140-6736(05)66373-8"
     }
@@ -1776,27 +1824,27 @@
    "level": 1
   },
   {
-   "_key": "k0246",
+   "_key": "k0252",
    "_type": "block",
    "children": [
     {
-     "_key": "k0244",
+     "_key": "k0250",
      "_type": "span",
      "marks": [],
      "text": "Marciani L, et al. Enhancement of intragastric acid stability of a fat emulsion meal delays gastric emptying and increases cholecystokinin release and gallbladder contraction. Am J Physiol Gastrointest Liver Physiol. 2007;292:G1607–G1613. "
     },
     {
-     "_key": "k0245",
+     "_key": "k0251",
      "_type": "span",
      "marks": [
-      "k0243"
+      "k0249"
      ],
      "text": "https://doi.org/10.1152/ajpgi.00452.2006"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0243",
+     "_key": "k0249",
      "_type": "link",
      "href": "https://doi.org/10.1152/ajpgi.00452.2006"
     }
@@ -1806,27 +1854,27 @@
    "level": 1
   },
   {
-   "_key": "k0250",
+   "_key": "k0256",
    "_type": "block",
    "children": [
     {
-     "_key": "k0248",
+     "_key": "k0254",
      "_type": "span",
      "marks": [],
      "text": "Castro M, et al. Assessment of Helicobacter pylori eradication by virgin olive oil. Helicobacter. 2012;17:305–311. "
     },
     {
-     "_key": "k0249",
+     "_key": "k0255",
      "_type": "span",
      "marks": [
-      "k0247"
+      "k0253"
      ],
      "text": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0247",
+     "_key": "k0253",
      "_type": "link",
      "href": "https://doi.org/10.1111/j.1523-5378.2012.00949.x"
     }
@@ -1836,27 +1884,27 @@
    "level": 1
   },
   {
-   "_key": "k0254",
+   "_key": "k0260",
    "_type": "block",
    "children": [
     {
-     "_key": "k0252",
+     "_key": "k0258",
      "_type": "span",
      "marks": [],
      "text": "Guasch-Ferré M, et al. Changes in olive oil consumption and long-term body weight changes in 3 United States prospective cohort studies. Am J Clin Nutr. 2025;121(5):1149–1156. "
     },
     {
-     "_key": "k0253",
+     "_key": "k0259",
      "_type": "span",
      "marks": [
-      "k0251"
+      "k0257"
      ],
      "text": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0251",
+     "_key": "k0257",
      "_type": "link",
      "href": "https://doi.org/10.1016/j.ajcnut.2025.02.012"
     }
@@ -1866,27 +1914,27 @@
    "level": 1
   },
   {
-   "_key": "k0258",
+   "_key": "k0264",
    "_type": "block",
    "children": [
     {
-     "_key": "k0256",
+     "_key": "k0262",
      "_type": "span",
      "marks": [],
      "text": "Latreille J, et al. Dietary monounsaturated fatty acids intake and risk of skin photoaging. PLoS One. 2012;7:e44490. "
     },
     {
-     "_key": "k0257",
+     "_key": "k0263",
      "_type": "span",
      "marks": [
-      "k0255"
+      "k0261"
      ],
      "text": "https://doi.org/10.1371/journal.pone.0044490"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0255",
+     "_key": "k0261",
      "_type": "link",
      "href": "https://doi.org/10.1371/journal.pone.0044490"
     }
@@ -1896,27 +1944,27 @@
    "level": 1
   },
   {
-   "_key": "k0262",
+   "_key": "k0268",
    "_type": "block",
    "children": [
     {
-     "_key": "k0260",
+     "_key": "k0266",
      "_type": "span",
      "marks": [],
      "text": "Jones AW, et al. Effect of high-fat, high-protein, and high-carbohydrate meals on the pharmacokinetics of a small dose of ethanol. Br J Clin Pharmacol. 1997;44:521–526. "
     },
     {
-     "_key": "k0261",
+     "_key": "k0267",
      "_type": "span",
      "marks": [
-      "k0259"
+      "k0265"
      ],
      "text": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0259",
+     "_key": "k0265",
      "_type": "link",
      "href": "https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x"
     }
@@ -1926,27 +1974,27 @@
    "level": 1
   },
   {
-   "_key": "k0266",
+   "_key": "k0272",
    "_type": "block",
    "children": [
     {
-     "_key": "k0264",
+     "_key": "k0270",
      "_type": "span",
      "marks": [],
      "text": "Da Ros A, et al. Complementary untargeted and targeted metabolomics for differentiation of extra virgin olive oils of different origin of purchase based on volatile and phenolic composition and sensory quality. Molecules. 2019;24(16):2896. "
     },
     {
-     "_key": "k0265",
+     "_key": "k0271",
      "_type": "span",
      "marks": [
-      "k0263"
+      "k0269"
      ],
      "text": "https://doi.org/10.3390/molecules24162896"
     }
    ],
    "markDefs": [
     {
-     "_key": "k0263",
+     "_key": "k0269",
      "_type": "link",
      "href": "https://doi.org/10.3390/molecules24162896"
     }
