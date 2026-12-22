@@ -79,7 +79,7 @@ const jsonLd = [
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} bodyStyle="background-color:var(--l-bg);" jsonLd={jsonLd} hreflangs={dataHreflangs()} htmlLang={lang} announceTier2={t.announce.freeShipping2} announceTier3={t.announce.freeShipping3}>
-  <div class="od lab-root">
+  <div class="od lab-root relative">
     <Header client:load locale={locale} darkNav />
     <main>
       <section class="od-head">
@@ -254,7 +254,7 @@ const jsonLd = [
   .od-aside p + h3 { margin-top: 24px; }
   .od-kicker { display: flex; gap: 14px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .15em; text-transform: uppercase; color: rgb(var(--l-ink-rgb) / .55); }
   .od-kicker a { color: var(--l-acc); text-decoration: none; }
-  .od-kicker a::after { content: "/"; margin-left: 14px; color: rgb(var(--l-ink-rgb) / .35); }
+  .od-kicker a::after { content: "/"; display: inline-block; margin-left: 14px; color: rgb(var(--l-ink-rgb) / .35); }
   .od h1 { max-width: 17ch; margin-top: 22px; font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(2.6rem, 5.4vw, 5.2rem); line-height: .95; text-transform: uppercase; letter-spacing: -.02em; }
   .od-lead { max-width: 62ch; margin-top: 26px; font-size: clamp(1.05rem, 1.25vw, 1.25rem); line-height: 1.55; color: rgb(var(--l-ink-rgb) / .8); }
   .od-stats { display: flex; flex-wrap: wrap; gap: 14px 56px; margin-top: 40px; }
