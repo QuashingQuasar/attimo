@@ -374,6 +374,9 @@ All colors MUST be HSL.
   }
 }
 
+/* Blog posts: long source links break onto the next line, so a post never runs wider than a phone. */
+.post-body { overflow-wrap: break-word; }
+
 /* Swipeable card rows on small screens (homepage): the cards sit side by side,
    the next one peeks in from the right, and the row snaps per card. Above the
    breakpoint the element keeps its own grid. */
