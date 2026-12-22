@@ -40,7 +40,9 @@ const components: PortableTextOptions["components"] = {
       if (ref && DARK_FIGURES.has(ref)) {
         return `<div class="my-8 rounded-xl overflow-hidden"><img src="${src}" alt="${alt}" class="fig-light w-full h-auto" loading="lazy" /><img src="${darkFigureSrc(ref)}" alt="${alt}" class="fig-dark w-full h-auto" loading="lazy" /></div>`;
       }
-      return `<div class="my-8 rounded-xl overflow-hidden"><img src="${src}" alt="${alt}" class="w-full h-auto" loading="lazy" /></div>`;
+      // Licensed photos carry their credit under the picture (required for CC BY).
+      const credit = value.credit ? `<p class="mt-2 mb-0 text-xs opacity-70">${escapeHtml(value.credit)}</p>` : "";
+      return `<div class="my-8 rounded-xl overflow-hidden"><img src="${src}" alt="${alt}" class="w-full h-auto" loading="lazy" />${credit}</div>`;
     },
     tweet: ({ value }) => {
       if (!value?.url) return "";
