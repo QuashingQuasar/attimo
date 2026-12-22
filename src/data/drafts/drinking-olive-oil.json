@@ -15,7 +15,7 @@
   "drinking-olive-oil-koroneiki": "Green Koroneiki olives on the tree in Sitia, Crete",
   "drinking-olive-oil-morning": "A shot glass of olive oil at breakfast, with espresso, bread and figs",
   "drinking-olive-oil-lemon": "A shot of olive oil with a slice of lemon next to a bottle of ATTIMO Picual",
-  "drinking-olive-oil-table": "ATTIMO Coratina 3L box on an outdoor table with salad, burrata and bread",
+  "drinking-olive-oil-soup": "White bean and black kale soup with raw olive oil on top",
   "drinking-olive-oil-bottle": "A bottle of ATTIMO Coratina on a pantry shelf"
  },
  "credits": {
@@ -1089,7 +1089,7 @@
      "_key": "k0147",
      "_type": "span",
      "marks": [],
-     "text": "@@drinking-olive-oil-table@@"
+     "text": "@@drinking-olive-oil-soup@@"
     }
    ],
    "markDefs": [],
