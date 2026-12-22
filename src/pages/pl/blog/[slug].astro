@@ -36,7 +36,7 @@ const hreflangs = await getBlogHreflangs(post.translationKey);
 
 const canonicalUrl = `https://attimo-oil.com/pl/blog/${slug}`;
 const baseSocialTitle = post.seoTitle || post.title;
-const pageTitle = `${baseSocialTitle} | ATTIMO Specialiteits-Olijfolie`;
+const pageTitle = `${baseSocialTitle} | ATTIMO Oliwa Specialty`;
 const pageDescription = post.seoDescription || post.excerpt || "";
 const ogImage = post.coverImage
   ? urlFor(post.coverImage).width(1200).auto("format").url()
@@ -101,9 +101,9 @@ const formatDateShort = (dateStr: string) =>
         <PostNav body={post.body} slug={slug} lang="pl" />
         <PostHero
           backHref="/pl/blog"
-          backLabel="Terug naar alle artikelen"
+          backLabel="Wróć do wszystkich artykułów"
           dateLabel={updatedAt && formatDate(updatedAt) !== formatDate(post.publishedAt)
-              ? `Laatst bijgewerkt: ${formatDate(updatedAt)}`
+              ? `Ostatnia aktualizacja: ${formatDate(updatedAt)}`
               : formatDate(post.publishedAt)}
           title={post.title}
           author={AUTHOR_NAME}
@@ -162,7 +162,7 @@ const formatDateShort = (dateStr: string) =>
                     />
                   ) : (
                     <div class="w-full h-full flex items-center justify-center" style="background-color: color-mix(in srgb, var(--on-lime) 13%, transparent);">
-                      <span style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 14px; color: color-mix(in srgb, var(--on-lime) 40%, transparent);">Geen afbeelding</span>
+                      <span style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 14px; color: color-mix(in srgb, var(--on-lime) 40%, transparent);">Brak zdjęcia</span>
                     </div>
                   )}
                 </div>
@@ -196,7 +196,7 @@ const formatDateShort = (dateStr: string) =>
             class="text-xl md:text-2xl leading-snug max-w-2xl font-semibold"
             style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--on-lime) 80%, transparent);"
           >
-            Ontvang ATTIMO-verhalen, kennis en updates in je inbox
+            Historie, wiedza i nowości od ATTIMO w Twojej skrzynce
           </p>
           <NewsletterForm />
         </div>

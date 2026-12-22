@@ -36,7 +36,7 @@ const hreflangs = await getBlogHreflangs(post.translationKey);
 
 const canonicalUrl = `https://attimo-oil.com/cz/blog/${slug}`;
 const baseSocialTitle = post.seoTitle || post.title;
-const pageTitle = `${baseSocialTitle} | ATTIMO Specialiteits-Olijfolie`;
+const pageTitle = `${baseSocialTitle} | ATTIMO Specialty olivový olej`;
 const pageDescription = post.seoDescription || post.excerpt || "";
 const ogImage = post.coverImage
   ? urlFor(post.coverImage).width(1200).auto("format").url()
@@ -101,9 +101,9 @@ const formatDateShort = (dateStr: string) =>
         <PostNav body={post.body} slug={slug} lang="cs" />
         <PostHero
           backHref="/cz/blog"
-          backLabel="Terug naar alle artikelen"
+          backLabel="Zpět na všechny články"
           dateLabel={updatedAt && formatDate(updatedAt) !== formatDate(post.publishedAt)
-              ? `Laatst bijgewerkt: ${formatDate(updatedAt)}`
+              ? `Naposledy aktualizováno: ${formatDate(updatedAt)}`
               : formatDate(post.publishedAt)}
           title={post.title}
           author={AUTHOR_NAME}
@@ -137,7 +137,7 @@ const formatDateShort = (dateStr: string) =>
             class="tracking-tight leading-[0.95]"
             style="font-family: 'Beverly Drive', cursive; font-size: clamp(2.7rem, 5.4vw, 6.3rem); color: var(--on-lime);"
           >
-            Czytaj dalej
+            Čti dál
           </h2>
           <a
             href="/cz/blog"
@@ -162,7 +162,7 @@ const formatDateShort = (dateStr: string) =>
                     />
                   ) : (
                     <div class="w-full h-full flex items-center justify-center" style="background-color: color-mix(in srgb, var(--on-lime) 13%, transparent);">
-                      <span style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 14px; color: color-mix(in srgb, var(--on-lime) 40%, transparent);">Geen afbeelding</span>
+                      <span style="font-family: 'UDC Working Man Sans', sans-serif; font-size: 14px; color: color-mix(in srgb, var(--on-lime) 40%, transparent);">Bez obrázku</span>
                     </div>
                   )}
                 </div>
@@ -196,7 +196,7 @@ const formatDateShort = (dateStr: string) =>
             class="text-xl md:text-2xl leading-snug max-w-2xl font-semibold"
             style="font-family: 'UDC Working Man Sans', sans-serif; color: color-mix(in srgb, var(--on-lime) 80%, transparent);"
           >
-            Ontvang ATTIMO-verhalen, kennis en updates in je inbox
+            Příběhy, poznatky a novinky od ATTIMO do tvé schránky
           </p>
           <NewsletterForm />
         </div>

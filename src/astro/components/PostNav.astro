@@ -32,7 +32,7 @@ const labels = map ? new Map(Object.entries(map).map(([h, l]) => [norm(h), l])) 
 
 // No labels yet (a new post): use the headings themselves, minus the
 // summary and source-list headings in every locale.
-const SKIP = /^(TL;DR|Kurz gefasst|Kurz gesagt|En bref|L'essentiel|In het kort|Kort fortalt|Kort sagt|I korthet|Sammanfattning|W skrócie|Sources|Quellen|Bronnen|Kilder|Källor|Références|Źródła)$/i;
+const SKIP = /^(TL;DR|Kurz gefasst|Kurz gesagt|En bref|L'essentiel|In het kort|Kort fortalt|Kort sagt|I korthet|Sammanfattning|W skrócie|Sources|Quellen|Bronnen|Kilder|Källor|Références|Źródła|Ve zkratce|Zdroje)$/i;
 const labelFor = (text: string): string | undefined =>
   labels ? labels.get(norm(text)) : SKIP.test(norm(text)) ? undefined : text;
 
