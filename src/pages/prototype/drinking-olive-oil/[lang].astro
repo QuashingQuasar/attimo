@@ -10,6 +10,7 @@ import DraftFigures from "@astro/components/DraftFigures.astro";
 import { AUTHOR_NAME } from "@/lib/blogSchema";
 import { blogPath } from "@/lib/sanity";
 import { SLUG_TO_LOCALE } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n/dictionaries";
 
 // Previews of the translated drafts (~/brain/Attimo/edits/drinking-olive-oil-translations) in the blog template. Not linked, noindex.
 const PREFIX: Record<string, string> = { de: "de", fr: "fr", sv: "se", da: "dk", nl: "nl", pl: "pl", cs: "cz" };
@@ -26,11 +27,12 @@ export function getStaticPaths() {
 const { draft } = Astro.props as { draft: any };
 const lang: string = draft.lang;
 const locale = SLUG_TO_LOCALE[PREFIX[lang]];
+const t = getDict(locale);
 const canonicalUrl = `https://attimo-oil.com${blogPath(draft.slug, lang)}`;
 const dateLabel = new Date("2026-12-22").toLocaleDateString(lang, { month: "long", year: "numeric" });
 ---
 
-<BaseLayout title={draft.seoTitle} ogTitle={draft.seoTitle} description={draft.seoDescription} canonical={canonicalUrl} ogType="article" noIndex={true} htmlLang={lang}>
+<BaseLayout title={draft.seoTitle} ogTitle={draft.seoTitle} description={draft.seoDescription} canonical={canonicalUrl} ogType="article" noIndex={true} htmlLang={lang} announceTier2={t.announce.freeShipping2} announceTier3={t.announce.freeShipping3}>
   <div class="relative min-h-screen flex flex-col theme-scope" style="background-color: var(--post-page);">
     <Header client:load forceScrolled themeToggle locale={locale} />
     <main class="flex-1 pb-20">
