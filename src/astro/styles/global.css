@@ -34,6 +34,13 @@
   -webkit-mask-size: contain;
 }
 
+/* Keyframes live here: Tailwind only outputs the ones in its config when some
+   file uses the matching animate-* class, and none does. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 .hero-ticker-marquee {
   animation: marquee 20s linear infinite;
 }
