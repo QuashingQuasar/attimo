@@ -26,6 +26,9 @@ const shopProducts = [
 
 // Bundles shown under the three singles in the Shop dropdown. Images are the
 // PDP hero shots in public/.
+// Hidden for now: the photos still show last season's bottles. Set to true once
+// the new ones are in.
+const SHOW_BUNDLES = false;
 const shopBundles = [
   { name: "Terzetto", handle: "trio", image: "/trio-collection.webp", sub: "3 × 500 ml" },
   { name: "Duetto", handle: "duo", image: "/duo-collection.webp", sub: "2 × 500 ml" },
@@ -265,7 +268,7 @@ export const Header = ({
             </div>
 
             {/* Bundles — vertical cards matching the single-unit cards above */}
-            <div className="mt-7 md:mt-8">
+            {SHOW_BUNDLES && <div className="mt-7 md:mt-8">
               <p className="uppercase mb-4 text-center md:text-left" style={{ fontFamily: 'UDC Working Man Sans, sans-serif', color: 'rgba(255,250,234,0.65)', fontSize: '1.1rem', letterSpacing: '0.14em' }}>
                 {t.bundle.sectionHeading}
               </p>
@@ -288,7 +291,7 @@ export const Header = ({
                   </Link>
                 ))}
               </div>
-            </div>
+            </div>}
           </div>
         </div>
       )}
