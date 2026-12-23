@@ -1,6 +1,8 @@
 # Transcribed from public/lab/Picual2026.pdf (Laboratorio Tello certificate of
 # analysis 61211161526 / M1/I, 2 pages, issued 11 December 2026). Every value
-# as printed; nothing estimated. Biophenols by HPLC per COI/T.20/Doc.29,
+# as printed, compounds rounded to whole numbers like every other certificate
+# (the report prints oleocanthal 38.8, oleacein 80.7, hydroxytyrosol 3.3,
+# tyrosol 4.4); nothing estimated. Biophenols by HPLC per COI/T.20/Doc.29,
 # expressed as tyrosol: IOC Method 1. No freshness figures on this report.
 id: picual-2627-hplc-2026-12
 oil: picual
@@ -48,10 +50,10 @@ phenolics:
   total_uncertainty: null
   total_expressed_as: tyrosol
   total_loq: null
-  oleocanthal: 38.8
-  oleacein: 80.7
-  hydroxytyrosol: 3.3
-  tyrosol: 4.4
+  oleocanthal: 39
+  oleacein: 81
+  hydroxytyrosol: 3
+  tyrosol: 4
   hydroxytyrosol_and_derivatives: null
   other: []
 

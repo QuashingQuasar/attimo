@@ -169,6 +169,7 @@ function standardise(readings: Reading[]) {
   return { compounds, oleocanthal, oleacein, total, primary: cr ?? tr ?? readings[0] };
 }
 
+const whole = (v: number | null) => (v === null ? null : Math.round(v));
 const sum = (a: number | null, b: number | null, printed: number | null) => (a !== null && b !== null ? (printed ?? a + b) : null);
 
 export async function getStandardIndex(): Promise<{ harvests: HarvestGroup[]; ranked: StdEntry[]; unranked: StdEntry[]; all: StdEntry[] }> {
@@ -221,10 +222,22 @@ export async function getStandardIndex(): Promise<{ harvests: HarvestGroup[]; ra
           method: readings.some((r) => r.method === "IOC-2") ? "ioc2" : readings.some((r) => r.method === "IOC-1" || r.method === "IOC") ? "ioc1" : "other",
         })
       : null;
+    // ATTIMO's own readings print in whole numbers, as everywhere on the site
+    // (39 + 81, never 38.8 + 80.7). The estimates and the score above are
+    // worked out from the lab's exact figures first.
+    const mine = d.mine || d.attimo_certificate !== null;
+    if (mine) {
+      for (const r of readings) {
+        r.oleocanthal = whole(r.oleocanthal);
+        r.oleacein = whole(r.oleacein);
+        r.compounds = r.compounds === null ? null : sum(r.oleocanthal, r.oleacein, null) ?? whole(r.compounds);
+      }
+    }
     return {
       ...d,
+      ...(mine ? { oleocanthal: whole(d.oleocanthal), oleacein: whole(d.oleacein) } : {}),
       lab,
-      mine: d.mine || d.attimo_certificate !== null,
+      mine,
       readings,
       primary,
       std,

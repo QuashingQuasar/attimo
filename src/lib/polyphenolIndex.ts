@@ -78,6 +78,8 @@ export async function getIndexEntries(opts: { latest?: boolean } = {}): Promise<
         report: { ...d.report, url: certificatePath(c.id) },
       };
     }
+    // ATTIMO's own figures in whole numbers, as everywhere on the site.
+    if (d.brand === "ATTIMO" && d.oleocanthal !== null && d.oleacein !== null) d = { ...d, oleocanthal: Math.round(d.oleocanthal), oleacein: Math.round(d.oleacein) };
     const compounds =
       d.oleocanthal !== null && d.oleacein !== null ? (d.compounds_printed ?? d.oleocanthal + d.oleacein) : null;
     return { ...d, compounds, ranked: compounds !== null, reportHref: d.report.url, ...valueOf({ ...d, compounds }) };

@@ -18,7 +18,7 @@ export function alpha(c: string, aa: string): string {
 const CREAM = "#FFFAEA";
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const hex = (c: number[]) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
-const mix = (a: string, b: string, t: number) => { const x = rgb(a), y = rgb(b); return hex(x.map((v, i) => v * (1 - t) + y[i] * t)); };
+export const mixHex = (a: string, b: string, t: number) => { const x = rgb(a), y = rgb(b); return hex(x.map((v, i) => v * (1 - t) + y[i] * t)); };
 /** "H S% L%" for Tailwind's hsl(var(--…)) colours. */
 function hslTriplet(h: string): string {
   const [r, g, b] = rgb(h).map((v) => v / 255);
@@ -52,7 +52,7 @@ export const T = {
 export function oilThemeCss(look: ProductLook): string {
   const d = darkTones(look);
   const light: Record<string, string> = {
-    page: CREAM, surface: mix(CREAM, look.field, 0.4), stage: look.field, band: look.field,
+    page: CREAM, surface: mixHex(CREAM, look.field, 0.4), stage: look.field, band: look.field,
     text: look.ink, accent: look.accent, "on-accent": look.ink, fill: look.ink, "on-fill": look.accent,
     column: look.ink, "blog-bg": look.accent, "blog-btn": look.ink, "blog-btn-text": look.accent,
     "review-band": look.ink, "review-card": "#FFFFFF", "faq-item": "#FFFFFF",
@@ -71,7 +71,7 @@ export function oilThemeCss(look: ProductLook): string {
   };
   const vars = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(";");
   const tw = (text: string, page: string, cream?: string) =>
-    `--olive-dark:${hslTriplet(text)};--olive-medium:${hslTriplet(mix(text, page, 0.15))};--olive-light:${hslTriplet(mix(text, page, 0.25))}` +
+    `--olive-dark:${hslTriplet(text)};--olive-medium:${hslTriplet(mixHex(text, page, 0.15))};--olive-light:${hslTriplet(mixHex(text, page, 0.25))}` +
     (cream ? `;--cream:${hslTriplet(cream)}` : "");
   const D = ':root[data-theme="dark"]';
   return [
@@ -102,7 +102,7 @@ export function oilThemeCss(look: ProductLook): string {
     // Cart drawer: portalled outside .pdp-theme, so in dark its Tailwind colours (titles, prices,
     // count line, quantity buttons) still pointed at the light greens on the dark drawer. Give it the
     // page's dark tones; chartreuse chips and the checkout button keep the oil's ink as in light.
-    `${D} .cart-drawer{${tw(d.text, d.bg)};--foreground:${hslTriplet(d.text)};--muted-foreground:${hslTriplet(mix(d.text, d.bg, 0.15))};--background:${hslTriplet(d.bg)};--border:135.8 17.1% 21.8%;--input:135.8 17.1% 21.8%;color:hsl(var(--foreground))}`,
+    `${D} .cart-drawer{${tw(d.text, d.bg)};--foreground:${hslTriplet(d.text)};--muted-foreground:${hslTriplet(mixHex(d.text, d.bg, 0.15))};--background:${hslTriplet(d.bg)};--border:135.8 17.1% 21.8%;--input:135.8 17.1% 21.8%;color:hsl(var(--foreground))}`,
     `${D} [style*="background-color: rgb(205, 219, 45)"]{--ink:${look.ink}}`,
     // Add to cart: the accent with its own text colour in both themes.
     `.pdp-theme #pdp-add-to-cart,.pdp-theme #pdp-add-to-cart *{color:var(--on-accent)!important}`,

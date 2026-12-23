@@ -9,8 +9,7 @@ import { TRIO_CONFIG } from "@/lib/trioBundle";
 import { DUO_CONFIG } from "@/lib/duoBundle";
 
 // Links to the products that are not a single bottle: Terzetto, Duetto and the
-// Coratina 3L. Shown under the homepage panels and under the oil cards on the
-// product pages. They are plain links in the served HTML on purpose: the Shop
+// Coratina 3L, under the oil cards on the product pages. They are plain links in the served HTML on purpose: the Shop
 // menu only renders on hover, so without this row no page links to them.
 //
 // Like the Shop menu entries, a card carries name and size only. Price and

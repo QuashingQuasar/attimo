@@ -5,6 +5,8 @@ import navbarLogo from "@/assets/navbar-logo-latest.svg?url";
 import emblemLogo from "@/assets/attimo-nav-logo.svg?url";
 import coratinaImage from "@/assets/bottle-coratina.webp?url";
 import picualImage from "@/assets/bottle-picual.webp?url";
+import peranzanaCutout from "@/assets/bottle-2627-peranzana.webp?url";
+import { OIL_COLOURS } from "@/lib/oilColours";
 import { CartDrawer } from "./CartDrawer";
 import { CurrencySelector } from "./CurrencySelector";
 import { DEFAULT_LOCALE, localizeHref, type Locale } from "@/lib/i18n/config";
@@ -15,9 +17,12 @@ import { DUO_CONFIG } from "@/lib/duoBundle";
 // Proper names + origins stay verbatim across locales; the flavour descriptor
 // is pulled from the shared dictionary so it translates once. `image` and
 // `handle` (used for the dictionary key) are locale-independent.
+// Peranzana has no photo yet: its cut-out stands on the oil's field colour, as
+// on the More Varieties cards.
 const shopProducts = [
-  { name: "Coratina d'Italia", handle: "coratina" as const, image: coratinaImage },
-  { name: "Picual de España", handle: "picual" as const, image: picualImage },
+  { name: "Coratina d'Italia", handle: "coratina" as const, image: coratinaImage, field: undefined },
+  { name: "Peranzana d'Italia", handle: "peranzana" as const, image: peranzanaCutout, field: OIL_COLOURS.peranzana.field },
+  { name: "Picual de España", handle: "picual" as const, image: picualImage, field: undefined },
 ];
 
 // Bundles shown under the three singles in the Shop dropdown. Images are the
@@ -245,8 +250,8 @@ export const Header = ({
             <div className="flex flex-col md:grid md:grid-cols-3 gap-3 md:gap-6">
               {shopProducts.map((product) => (
                 <Link key={product.handle} to={localizeHref(`/product/${product.handle}`, locale)} onClick={() => setShopOpen(false)} className="flex md:flex-col items-center gap-4 md:gap-5 group">
-                  <div className="w-28 h-28 md:w-full md:aspect-[6/7] md:h-auto rounded-xl md:rounded-2xl overflow-hidden flex-shrink-0" style={{ backgroundColor: 'rgba(255,250,234,0.06)' }}>
-                    <img src={product.image} alt={product.name} className="w-full h-full object-cover object-center transition-transform duration-500 scale-[1.05] group-hover:scale-[1.08]" />
+                  <div className="w-28 h-28 md:w-full md:aspect-[6/7] md:h-auto rounded-xl md:rounded-2xl overflow-hidden flex-shrink-0" style={{ backgroundColor: product.field ?? 'rgba(255,250,234,0.06)' }}>
+                    <img src={product.image} alt={product.name} className={`w-full h-full transition-transform duration-500 ${product.field ? "object-contain py-[7%] group-hover:scale-[1.03]" : "object-cover object-center scale-[1.05] group-hover:scale-[1.08]"}`} />
                   </div>
                   <div className="flex flex-col md:items-center gap-0.5 md:gap-1">
                     <span style={{ fontFamily: 'Beverly Drive, serif', color: '#FFFAEA', fontSize: 'clamp(0.9rem, 1.15vw, 1.1rem)', letterSpacing: '0.03em' }}>
@@ -318,8 +323,8 @@ export const Header = ({
                 <img
                   src={product.image}
                   alt={product.name}
-                  className="w-11 h-11 rounded-md object-cover flex-shrink-0"
-                  style={{ backgroundColor: 'rgba(255,250,234,0.06)' }}
+                  className={`w-11 h-11 rounded-md flex-shrink-0 ${product.field ? "object-contain py-[3px]" : "object-cover"}`}
+                  style={{ backgroundColor: product.field ?? 'rgba(255,250,234,0.06)' }}
                 />
                 <span className="flex flex-col">
                   <span style={{ fontFamily: 'Beverly Drive, serif', color: '#FFFAEA', fontSize: '1.3rem', letterSpacing: '0.02em' }}>

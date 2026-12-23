@@ -8,8 +8,7 @@
 import { buildPdpLab, type PdpLab } from "@/lib/certificates/pdpLab";
 
 const METHOD = "IOC Method 1";
-const FIG = { total: 389, oleocanthal: 38.8, oleacein: 80.7 };
-// Whole numbers on the page, as for every other oil (38.8 shows as 39).
+const FIG = { total: 389, oleocanthal: 39, oleacein: 81 }; // printed 38.8 and 80.7; whole numbers everywhere
 const fmt = (v: number) => String(Math.round(v));
 
 export async function picual2627Lab(): Promise<PdpLab> {

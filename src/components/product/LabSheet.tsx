@@ -23,7 +23,7 @@ const refColour = (p: PagePalette) => {
   return `rgb(${a.map((v, i) => Math.round(v * 0.8 + b[i] * 0.2)).join(",")})`;
 };
 
-function Figure({ value, unit, p, size }: { value: string; unit: string; p: PagePalette; size: "md" | "lg" }) {
+export function Figure({ value, unit, p, size }: { value: string; unit: string; p: PagePalette; size: "md" | "lg" }) {
   return (
     <p style={{ fontFamily: DISPLAY, color: p.ink, fontSize: size === "lg" ? "clamp(2.2rem, 2.8vw, 2.9rem)" : "clamp(1.9rem, 2.3vw, 2.4rem)", lineHeight: 1 }}>
       {value}
@@ -32,7 +32,7 @@ function Figure({ value, unit, p, size }: { value: string; unit: string; p: Page
   );
 }
 
-function CompoundCell({ c, p, size, refBar, bar }: { c: PdpCompound; p: PagePalette; size: "md" | "lg"; refBar: string; bar?: string }) {
+export function CompoundCell({ c, p, size, refBar, bar }: { c: PdpCompound; p: PagePalette; size: "md" | "lg"; refBar: string; bar?: string }) {
   const scale = Math.max(c.value, c.ref);
   return (
     <div className="p-5 md:p-6">
