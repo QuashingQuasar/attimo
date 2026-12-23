@@ -87,7 +87,6 @@ export const da: Dict = {
   quiz: {
     intro:
       "Svar på et par hurtige spørgsmål for at finde ud af, hvilken af vores tre enkeltsorts olier der passer bedst til dig.",
-    backToAttimo: "← Tilbage til ATTIMO",
     resultsLabel: "Resultater",
     back: "Tilbage",
     next: "Næste",

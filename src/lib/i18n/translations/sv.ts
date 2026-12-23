@@ -87,7 +87,6 @@ export const sv: Dict = {
   quiz: {
     intro:
       "Svara på några snabba frågor för att ta reda på vilken av våra tre sortrena oljor som passar dig bäst.",
-    backToAttimo: "← Tillbaka till ATTIMO",
     resultsLabel: "Resultat",
     back: "Tillbaka",
     next: "Nästa",

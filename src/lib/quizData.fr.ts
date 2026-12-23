@@ -130,8 +130,8 @@ export const quizQuestionsFr: Record<string, QuizTextQuestion> = {
 };
 
 export const oilSummariesFr: Record<string, string> = {
-  nocellara:
-    "Délicate, ronde et élégante. Une huile qui laisse les aliments respirer tout en apportant une touche discrètement belle.",
+  peranzana:
+    "Notes de fruits blancs, de laitue croquante et d'amande grillée, avec une finale douce et poivrée.",
   picual:
     "Vive, herbacée et polyvalente. À l'aise crue ou cuite, elle apporte du caractère méditerranéen sans s'imposer.",
   coratina:

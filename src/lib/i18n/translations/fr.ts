@@ -88,7 +88,6 @@ export const fr: Dict = {
   quiz: {
     intro:
       "Répondez à quelques questions rapides pour découvrir laquelle de nos trois huiles monovariétales vous correspond le mieux.", // REVIEW
-    backToAttimo: "← Retour à ATTIMO",
     resultsLabel: "Résultats",
     back: "Retour",
     next: "Suivant",

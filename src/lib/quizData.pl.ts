@@ -118,8 +118,8 @@ export const quizQuestionsPl: Record<string, QuizTextQuestion> = {
 };
 
 export const oilSummariesPl: Record<string, string> = {
-  nocellara:
-    "Delikatna, okrągła i elegancka. Oliwa, która nie przykrywa jedzenia i po cichu dodaje mu coś pięknego.",
+  peranzana:
+    "Nuty białych owoców, chrupiącej sałaty i prażonych migdałów, z delikatnie pieprznym finiszem.",
   picual:
     "Świeża, trawiasta i uniwersalna. Sprawdza się na surowo i na ciepło, wnosi śródziemnomorski charakter i nie dominuje dania.",
   coratina:

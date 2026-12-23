@@ -87,7 +87,6 @@ export const nl: Dict = {
   quiz: {
     intro:
       "Beantwoord een paar korte vragen en ontdek welke van onze drie monocultivar oliën het best bij je past.", // REVIEW
-    backToAttimo: "← Terug naar ATTIMO",
     resultsLabel: "Resultaten",
     back: "Terug",
     next: "Volgende",

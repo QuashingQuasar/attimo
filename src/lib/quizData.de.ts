@@ -121,8 +121,8 @@ export const quizQuestionsDe: Record<string, QuizTextQuestion> = {
 };
 
 export const oilSummariesDe: Record<string, string> = {
-  nocellara:
-    "Zart, rund und elegant. Ein Öl, das die Speisen atmen lässt und zugleich eine still schöne Note hinzufügt.",
+  peranzana:
+    "Noten von weißem Obst, knackigem Salat und gerösteten Mandeln, mit einem sanften, pfeffrigen Abgang.",
   picual:
     "Lebendig, grasig und vielseitig. Roh wie gekocht zu Hause, bringt es mediterranen Charakter, ohne sich aufzudrängen.",
   coratina:

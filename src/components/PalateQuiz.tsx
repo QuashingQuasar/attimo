@@ -1,163 +1,129 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { getQuizQuestions, calculateResults, type OilResult, type QuizQuestion } from "@/lib/quizData";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { Link } from "@/lib/router-stub";
+import { Header } from "@/components/Header";
 import { DEFAULT_LOCALE, localizeHref, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
+import { PRODUCT_LOOKS } from "@/lib/oilColours";
+import { OIL_SHEET_CSS } from "@/lib/oilSheet";
+import { alpha } from "@/lib/theme";
 
 type QuizDict = ReturnType<typeof getDict>["quiz"];
 
-import { OIL_COLOURS } from "@/lib/oilColours";
-import bottleCoratina from "@/assets/bottle-2627-coratina.webp?url";
-import bottlePicual from "@/assets/bottle-2627-picual.webp?url";
-import bottleNocellara from "@/assets/bottle-nocellara.webp?url";
+const UDC = "UDC Working Man Sans, sans-serif";
+const SG = "Space Grotesk, sans-serif";
+const SCRIPT = "Beverly Drive, serif";
 
-const bottleImages: Record<string, string> = {
-  coratina: bottleCoratina,
-  picual: bottlePicual,
-  nocellara: bottleNocellara,
-};
-// The 26/27 cut-outs stand on their label's field colour; Nocellara (25/26) is a photo that fills the tile.
-const bottleFields: Record<string, string> = { coratina: OIL_COLOURS.coratina.field, picual: OIL_COLOURS.picual.field };
+// The picked answer and the progress bar: ink in light, chartreuse in dark.
+const QUIZ_CSS =
+  `.qz{--qz-pick:#1B4229;--qz-on-pick:#FFFAEA}:root[data-theme="dark"] .theme-scope .qz{--qz-pick:#CDDB2D;--qz-on-pick:#1B4229}` +
+  `@media (hover:hover){.qz-option[aria-pressed="false"]:hover{background:${alpha("var(--ink)", "0f")}}}`;
+
+const eyebrow = { fontFamily: UDC, fontWeight: 700, fontSize: "1rem", letterSpacing: "0.15em", lineHeight: 1.2 } as const;
+const heading = { fontFamily: UDC, fontWeight: 300, letterSpacing: "-0.025em", lineHeight: 1.05 } as const;
+const button = { fontFamily: UDC, fontWeight: 700, fontSize: "1.2rem", letterSpacing: "0.05em", lineHeight: 1.2, borderRadius: 8 } as const;
+
+/** One bar on a faded track, as on the lab sheets. */
+function Bar({ value, fill, track }: { value: number; fill: string; track: string }) {
+  return (
+    <div aria-hidden="true" style={{ height: 6, borderRadius: 3, background: track, overflow: "hidden" }}>
+      <div className="transition-all duration-700 ease-out" style={{ width: `${value}%`, height: "100%", borderRadius: 3, background: fill }} />
+    </div>
+  );
+}
 
 // ── Question Step ────────────────────────────────────────────────────────
 
-function QuestionStep({
-  question,
-  selectedIndex,
-  onSelect
-
-
-
-
-}: {question: QuizQuestion;selectedIndex: number | undefined;onSelect: (idx: number) => void;}) {
+function QuestionStep({ question, selectedIndex, onSelect }: { question: QuizQuestion; selectedIndex: number | undefined; onSelect: (idx: number) => void }) {
   return (
     <div className="animate-in fade-in slide-in-from-right-4 duration-500">
-      <p className="text-sm font-working-man tracking-[0.25em] uppercase text-olive-medium mb-3">
-        {question.category}
-      </p>
-      <h2 className="font-sans text-3xl md:text-4xl font-light text-olive-dark leading-snug mb-8">
+      <h1 className="mb-7 md:mb-9" style={{ ...heading, color: "var(--ink)", fontSize: "clamp(2.1rem, 3.5vw, 3.2rem)" }}>
         {question.question}
-      </h2>
+      </h1>
 
-      <div className="flex flex-col gap-3">
+      {/* The answers as one sheet ruled by hairlines, like the lab sheets. */}
+      <div className="rounded-2xl overflow-hidden" style={{ background: "var(--surface)", border: `1px solid ${alpha("var(--ink)", "26")}` }}>
         {question.options.map((option, idx) => {
-          const isSelected = selectedIndex === idx;
+          const picked = selectedIndex === idx;
           return (
             <button
               key={idx}
+              type="button"
+              aria-pressed={picked}
               onClick={() => onSelect(idx)}
-              className={`
-                text-left px-5 py-4 rounded-lg border transition-all duration-300
-                ${
-              isSelected ?
-              "border-olive-dark bg-olive-dark text-primary-foreground shadow-md" :
-              "border-border bg-card hover:border-olive-medium hover:shadow-sm"}
-              `
-              }>
-              
-              <span className={`block font-sans font-medium text-lg ${isSelected ? "text-primary-foreground" : "text-olive-dark"}`}>
-                {option.label}
-              </span>
-              {option.description &&
-              <span className={`block text-base mt-0.5 ${isSelected ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
-                  {option.description}
-                </span>
-              }
-            </button>);
-
+              className="qz-option block w-full text-left px-5 md:px-6 py-4 md:py-5 transition-colors duration-200"
+              style={{
+                fontFamily: SG,
+                borderTop: idx ? `1px solid ${alpha("var(--ink)", "1f")}` : undefined,
+                ...(picked ? { background: "var(--qz-pick)", color: "var(--qz-on-pick)" } : { color: "var(--ink)" }),
+              }}
+            >
+              <span className="block font-medium text-lg md:text-xl leading-snug">{option.label}</span>
+              {option.description && <span className="block text-base mt-1" style={{ opacity: 0.8 }}>{option.description}</span>}
+            </button>
+          );
         })}
       </div>
-    </div>);
-
+    </div>
+  );
 }
 
 // ── Results Screen ───────────────────────────────────────────────────────
 
-function ResultsScreen({
-  results,
-  onRestart,
-  t,
-  locale,
-}: {results: OilResult[];onRestart: () => void;t: QuizDict;locale: Locale;}) {
-  const topMatch = results[0];
+function ResultsScreen({ results, onRestart, t, locale }: { results: OilResult[]; onRestart: () => void; t: QuizDict; locale: Locale }) {
+  const top = results[0];
+  const look = PRODUCT_LOOKS[top.key];
 
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-600">
-      {/* Title */}
-      <h2 className="font-sans text-3xl md:text-4xl font-light text-olive-dark leading-snug mb-8">
-        {t.yourMatchIs} <span className="font-beverly text-4xl md:text-[2.75rem]">{topMatch.name}</span>
-      </h2>
+    // The whole result in the matched oil's colours, as on its product page.
+    <div className={`hl-${top.key} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
+      <p className="uppercase mb-3" style={{ ...eyebrow, color: "var(--ink-muted)" }}>{t.yourMatchIs}</p>
+      <h1 className="uppercase mb-8 md:mb-10" style={{ ...heading, color: "var(--hl-text)", fontSize: "clamp(2.6rem, 5vw, 4.4rem)" }}>{top.name}</h1>
 
-      {/* Match bars */}
-      <div className="flex flex-col gap-5 mb-8">
-        {results.map((oil) =>
-        <div key={oil.key}>
-            <div className="flex items-baseline justify-between mb-1.5">
-              <span className="font-sans font-medium text-lg text-olive-dark">
-                {oil.name}
-              </span>
-              <span className="text-xl font-sans font-medium text-olive-dark tabular-nums">
-                {oil.percentage}%
-              </span>
-            </div>
-            <div className="h-2.5 w-full rounded-full bg-secondary overflow-hidden">
-              <div
-              className="h-full rounded-full bg-olive-dark transition-all duration-700 ease-out"
-              style={{ width: `${oil.percentage}%` }} />
+      <div className="grid gap-6 md:gap-8 md:grid-cols-2">
+        {/* On phones the two right-hand blocks sit either side of the bottle. */}
+        <div className="contents md:flex md:flex-col md:gap-8 md:order-2">
+          {/* Match per oil */}
+          <div className="order-1 rounded-2xl overflow-hidden" style={{ background: "color-mix(in srgb, var(--hl-accent) 9%, var(--hl-surface))", color: "var(--hl-text)" }}>
+            <p className="px-5 md:px-6 py-3 uppercase" style={{ ...eyebrow, background: "var(--hl-accent)", color: "var(--hl-on)" }}>{t.resultsLabel}</p>
+            {results.map((oil, i) => (
+              <div key={oil.key} className="px-5 md:px-6 py-4 md:py-5" style={{ borderTop: i ? `1px solid ${alpha("var(--hl-text)", "1f")}` : undefined }}>
+                <div className="flex items-baseline justify-between gap-4 mb-3">
+                  <span style={{ fontFamily: SCRIPT, fontSize: "1.65rem", letterSpacing: "0.03em", lineHeight: 1.1 }}>{oil.name}</span>
+                  <span className="tabular-nums" style={{ fontFamily: UDC, fontSize: "1.65rem", lineHeight: 1.1 }}>{oil.percentage}%</span>
+                </div>
+                <Bar value={oil.percentage} fill="var(--hl-bar)" track={alpha("var(--hl-text)", "26")} />
+              </div>
+            ))}
+          </div>
+
+          <div className="order-3">
+            <h2 className="mb-3" style={{ ...heading, color: "var(--hl-text)", fontSize: "clamp(1.7rem, 2.2vw, 2.2rem)" }}>{t.why(top.name)}</h2>
+            <p className="mb-7" style={{ fontFamily: SG, fontSize: "1.125rem", lineHeight: 1.6, color: "var(--ink-muted)" }}>{top.summary}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to={localizeHref(`/product/${top.key}`, locale)}
+                className="inline-flex items-center justify-center px-7 py-4 transition-opacity hover:opacity-90"
+                style={{ ...button, background: "var(--hl-accent)", color: "var(--hl-on)" }}
+              >
+                {t.shop(top.name)}
+              </Link>
+              <button type="button" onClick={onRestart} className="inline-flex items-center gap-2 sm:px-4 py-4 transition-opacity hover:opacity-70" style={{ ...button, color: "var(--hl-text)" }}>
+                <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                {t.retake}
+              </button>
             </div>
           </div>
-        )}
-      </div>
+        </div>
 
-      {/* Bottle image — matches homepage product card styling */}
-      <div className="flex justify-center mb-8">
-        <div
-          className="relative rounded-2xl overflow-hidden aspect-[3/4] w-full max-w-sm"
-          style={{ backgroundColor: bottleFields[topMatch.key] ?? "#1B4229" }}>
-          <div
-            className="absolute inset-0 opacity-[0.04] z-[1]"
-            style={{
-              backgroundImage:
-                "radial-gradient(ellipse at 30% 20%, #FFFAEA 0.5px, transparent 0.5px), radial-gradient(ellipse at 70% 80%, #FFFAEA 0.3px, transparent 0.3px)",
-              backgroundSize: "18px 18px, 14px 14px"
-            }} />
-          <img
-            src={bottleImages[topMatch.key]}
-            alt={topMatch.name}
-            className={`w-full h-full relative z-[2] ${bottleFields[topMatch.key] ? "object-contain py-[7%]" : "object-cover scale-[1.25]"}`} />
+        {/* The matched bottle on its field */}
+        <div className="rounded-2xl overflow-hidden aspect-[4/5] md:aspect-auto md:min-h-[560px] order-2 md:order-1 relative" style={{ backgroundColor: look.field }}>
+          <img src={look.cutout} alt={top.name} className="absolute inset-0 w-full h-full object-contain py-[7%]" />
         </div>
       </div>
-
-      {/* Top match summary */}
-      <div className="text-center mb-8">
-        <p className="text-sm font-working-man tracking-[0.25em] uppercase text-olive-medium mb-2">
-          {t.why(topMatch.name)}
-        </p>
-        <p className="text-base text-foreground/80 leading-relaxed max-w-md mx-auto">
-          {topMatch.summary}
-        </p>
-      </div>
-
-      {/* CTAs */}
-      <div className="flex flex-col sm:flex-row gap-3">
-        <Button asChild variant="hero" className="flex-1 rounded-md px-8 py-4 shadow-none hover:shadow-none hover:translate-y-0">
-          <Link to={localizeHref(`/product/${topMatch.key}`, locale)}>
-            {t.shop(topMatch.name)}
-          </Link>
-        </Button>
-        <Button
-          variant="outline"
-          onClick={onRestart}
-          className="gap-2 rounded-md px-8 py-4">
-          <RotateCcw className="w-4 h-4" />
-          {t.retake}
-        </Button>
-      </div>
-    </div>);
-
+    </div>
+  );
 }
 
 // ── Main Quiz Component ──────────────────────────────────────────────────
@@ -196,20 +162,15 @@ export function PalateQuiz({ locale = DEFAULT_LOCALE }: { locale?: Locale } = {}
       event: "quiz_complete",
       quiz_top_match: top.name,
       quiz_match_score: top.percentage,
-      quiz_scores: scores, // { coratina, picual, nocellara } → percentage
+      quiz_scores: scores, // { coratina, picual, peranzana } → percentage
     });
   }, [results]);
 
   const totalQuestions = quizQuestions.length;
   const currentQuestion = quizQuestions[currentStep];
-  const progressValue = results ?
-  100 :
-  currentStep / totalQuestions * 100;
 
   const handleSelect = useCallback(
-    (idx: number) => {
-      setAnswers((prev) => ({ ...prev, [currentQuestion.id]: idx }));
-    },
+    (idx: number) => setAnswers((prev) => ({ ...prev, [currentQuestion.id]: idx })),
     [currentQuestion]
   );
 
@@ -218,87 +179,72 @@ export function PalateQuiz({ locale = DEFAULT_LOCALE }: { locale?: Locale } = {}
       setCurrentStep((s) => s + 1);
     } else {
       setResults(calculateResults(answers, locale));
+      window.scrollTo({ top: 0 });
     }
-  }, [currentStep, totalQuestions, answers]);
+  }, [currentStep, totalQuestions, answers, locale]);
 
-  const goBack = useCallback(() => {
-    if (results) {
-      setResults(null);
-      return;
-    }
-    if (currentStep > 0) setCurrentStep((s) => s - 1);
-  }, [currentStep, results]);
+  const goBack = useCallback(() => setCurrentStep((s) => Math.max(0, s - 1)), []);
 
   const restart = useCallback(() => {
     setCurrentStep(0);
     setAnswers({});
     setResults(null);
+    window.scrollTo({ top: 0 });
   }, []);
 
   const canProceed = answers[currentQuestion?.id] !== undefined;
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--page)" }}>
-      {/* Header bar */}
-      <div className="w-full border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-10">
-        <div className="max-w-2xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link
-            to={localizeHref("/", locale)}
-            className="text-base text-muted-foreground hover:text-olive-dark transition-colors">
+    <div className="qz min-h-screen relative" style={{ backgroundColor: "var(--page)" }}>
+      <style dangerouslySetInnerHTML={{ __html: OIL_SHEET_CSS + QUIZ_CSS }} />
+      <Header darkNav locale={locale} />
 
-            {t.backToAttimo}
-          </Link>
-          <span className="text-sm font-working-man tracking-[0.2em] uppercase text-olive-medium">
-            {results ? t.resultsLabel : `${currentStep + 1} / ${totalQuestions}`}
-          </span>
-        </div>
-        <Progress value={progressValue} className="h-1 rounded-none" />
-      </div>
+      <main className="container mx-auto px-6 pt-28 md:pt-40 pb-16 md:pb-24">
+        {results ? (
+          <div className="max-w-5xl mx-auto">
+            <ResultsScreen results={results} onRestart={restart} t={t} locale={locale} />
+          </div>
+        ) : (
+          <div className="max-w-3xl mx-auto">
+            {currentStep === 0 && (
+              <p className="mb-8 md:mb-10" style={{ fontFamily: SG, fontSize: "1.2rem", lineHeight: 1.6, color: "var(--ink-muted)" }}>{t.intro}</p>
+            )}
 
-      {/* Body */}
-      <div className="flex-1 flex items-start justify-center px-6 py-12 md:py-20">
-        <div className="w-full max-w-xl">
-          {currentStep === 0 && !results &&
-          <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">{t.intro}
-          </p>
-          }
+            <div className="flex items-baseline justify-between gap-4 mb-3 uppercase" style={{ ...eyebrow, color: "var(--ink-muted)" }}>
+              <span>{currentQuestion.category}</span>
+              <span className="tabular-nums whitespace-nowrap">{currentStep + 1} / {totalQuestions}</span>
+            </div>
+            <div className="mb-8 md:mb-10">
+              <Bar value={((currentStep + 1) / totalQuestions) * 100} fill="var(--qz-pick)" track={alpha("var(--ink)", "26")} />
+            </div>
 
-          {results ?
-          <ResultsScreen results={results} onRestart={restart} t={t} locale={locale} /> :
+            <QuestionStep key={currentQuestion.id} question={currentQuestion} selectedIndex={answers[currentQuestion.id]} onSelect={handleSelect} />
 
-          <>
-              <QuestionStep
-              key={currentQuestion.id}
-              question={currentQuestion}
-              selectedIndex={answers[currentQuestion.id]}
-              onSelect={handleSelect} />
-            
-
-              {/* Navigation */}
-              <div className="flex items-center justify-between mt-10">
-                <Button
-                variant="ghost"
+            <div className="flex items-center justify-between mt-8 md:mt-10">
+              <button
+                type="button"
                 onClick={goBack}
                 disabled={currentStep === 0}
-                className="gap-1.5 text-muted-foreground">
-                
-                  <ArrowLeft className="w-4 h-4" />
-                  {t.back}
-                </Button>
-                <Button
-                variant="hero"
+                className="inline-flex items-center gap-2 py-3.5 pr-4 transition-opacity enabled:hover:opacity-70 disabled:invisible"
+                style={{ ...button, color: "var(--ink)" }}
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                {t.back}
+              </button>
+              <button
+                type="button"
                 onClick={goNext}
                 disabled={!canProceed}
-                className="gap-1.5">
-                
-                  {currentStep === totalQuestions - 1 ? t.seeResults : t.next}
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </div>
-            </>
-          }
-        </div>
-      </div>
-    </div>);
-
+                className="inline-flex items-center gap-2 px-7 py-3.5 transition-opacity enabled:hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
+                style={{ ...button, backgroundColor: "#CDDB2D", color: "#1B4229" }}
+              >
+                {currentStep === totalQuestions - 1 ? t.seeResults : t.next}
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
 }

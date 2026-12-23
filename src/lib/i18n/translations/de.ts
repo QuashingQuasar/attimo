@@ -94,7 +94,6 @@ export const de: Dict = {
   quiz: {
     intro:
       "Beantworten Sie ein paar kurze Fragen, um herauszufinden, welches unserer drei sortenreinen Öle am besten zu Ihnen passt.", // REVIEW
-    backToAttimo: "← Zurück zu ATTIMO",
     resultsLabel: "Ergebnisse",
     back: "Zurück",
     next: "Weiter",

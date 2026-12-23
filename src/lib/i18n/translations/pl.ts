@@ -97,7 +97,6 @@ export const pl: Dict = {
   quiz: {
     intro:
       "Odpowiedz na kilka krótkich pytań i sprawdź, która z naszych trzech jednoodmianowych oliw pasuje do ciebie najbardziej.",
-    backToAttimo: "← Wróć do ATTIMO",
     resultsLabel: "Wynik",
     back: "Wstecz",
     next: "Dalej",

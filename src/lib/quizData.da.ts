@@ -122,8 +122,8 @@ export const quizQuestionsDa: Record<string, QuizTextQuestion> = {
 };
 
 export const oilSummariesDa: Record<string, string> = {
-  nocellara:
-    "Sart, rund og elegant. En olie, der lader maden ånde og samtidig tilføjer noget stille smukt.",
+  peranzana:
+    "Noter af hvid frugt, sprød salat og ristede mandler, med en blød, peberagtig afslutning.",
   picual:
     "Frisk, græsagtig og alsidig. Hjemme både rå og i madlavningen bringer den middelhavskarakter uden at trænge sig på.",
   coratina:

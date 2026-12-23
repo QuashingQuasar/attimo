@@ -122,8 +122,8 @@ export const quizQuestionsNl: Record<string, QuizTextQuestion> = {
 };
 
 export const oilSummariesNl: Record<string, string> = {
-  nocellara:
-    "Delicaat, rond en elegant. Een olie die het eten laat ademen en er tegelijk iets stilzwijgend moois aan toevoegt.",
+  peranzana:
+    "Tonen van witte vruchten, knapperige sla en geroosterde amandel, met een zachte, peperige afdronk.",
   picual:
     "Fris, grassig en veelzijdig. Even goed rauw als in de keuken, brengt die mediterraan karakter zonder aandacht op te eisen.",
   coratina:

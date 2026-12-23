@@ -122,8 +122,8 @@ export const quizQuestionsSv: Record<string, QuizTextQuestion> = {
 };
 
 export const oilSummariesSv: Record<string, string> = {
-  nocellara:
-    "Delikat, rund och elegant. En olja som låter maten andas samtidigt som den tillför något stillsamt vackert.",
+  peranzana:
+    "Toner av vita frukter, krispig sallad och rostad mandel, med en mjuk, pepprig eftersmak.",
   picual:
     "Livlig, grässmakande och mångsidig. Lika hemma rå som tillagad, ger den medelhavskaraktär utan att kräva uppmärksamhet.",
   coratina:

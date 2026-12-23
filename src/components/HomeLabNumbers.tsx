@@ -2,8 +2,9 @@ import { Beaker } from "lucide-react";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 import type { HomeLabOil } from "@/lib/certificates/homeNumbers";
-import { PRODUCT_LOOKS, darkTones, pagePalette } from "@/lib/oilColours";
-import { mixHex, alpha } from "@/lib/theme";
+import { PRODUCT_LOOKS, pagePalette } from "@/lib/oilColours";
+import { OIL_SHEET_CSS } from "@/lib/oilSheet";
+import { alpha } from "@/lib/theme";
 import { CompoundCell, Figure } from "@/components/product/LabSheet";
 
 // The product page's lab sheet, once per oil, on the homepage: the band in the
@@ -17,13 +18,6 @@ interface HomeLabNumbersProps {
 const SG = "Space Grotesk, sans-serif";
 const UDC = "UDC Working Man Sans, sans-serif";
 
-// Each oil's sheet colours, light and dark, as its product page sets them
-// (oilThemeCss in theme.ts).
-const SHEET_VARS = Object.entries(PRODUCT_LOOKS).map(([k, look]) => {
-  const d = darkTones(look);
-  return `.hl-${k}{--hl-surface:${mixHex("#FFFAEA", look.field, 0.4)};--hl-text:${look.ink};--hl-accent:${look.accent};--hl-on:${look.ink};--hl-bar:${look.ink}}` +
-    `:root[data-theme="dark"] .theme-scope .hl-${k}{--hl-surface:${d.surface};--hl-text:${d.text};--hl-on:${d.bg};--hl-bar:${look.accent}}`;
-}).join("");
 const INK = "var(--hl-text)";
 const RULE = { borderTop: `1px solid ${alpha(INK, "1f")}` };
 const whole = (v: number) => Math.round(v).toLocaleString("en-US");
@@ -50,7 +44,7 @@ export const HomeLabNumbers = ({ oils, locale = DEFAULT_LOCALE }: HomeLabNumbers
 
           {/* Below lg the three oils sit in a swipeable row. */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-9 lg:gap-5 swipe-row-lg">
-            <style dangerouslySetInnerHTML={{ __html: SHEET_VARS }} />
+            <style dangerouslySetInnerHTML={{ __html: OIL_SHEET_CSS }} />
             {oils.map((o) => {
               const pair = o.oleocanthal !== null && o.oleacein !== null ? [Math.round(o.oleocanthal), Math.round(o.oleacein)] : null;
               const p = { ...pagePalette(PRODUCT_LOOKS[o.key]), ink: INK };

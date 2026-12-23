@@ -94,7 +94,6 @@ export const en = {
   quiz: {
     intro:
       "Answer a few quick questions to find out which of our three single-variety oils matches you best.", // REVIEW
-    backToAttimo: "← Back to ATTIMO",
     resultsLabel: "Results",
     back: "Back",
     next: "Next",

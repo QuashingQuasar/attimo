@@ -97,7 +97,6 @@ export const cs: Dict = {
   quiz: {
     intro:
       "Odpověz na pár rychlých otázek a zjisti, který z našich tří jednoodrůdových olejů ti sedne nejvíc.",
-    backToAttimo: "← Zpět na ATTIMO",
     resultsLabel: "Výsledek",
     back: "Zpět",
     next: "Další",

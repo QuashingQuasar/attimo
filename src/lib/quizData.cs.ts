@@ -118,8 +118,8 @@ export const quizQuestionsCs: Record<string, QuizTextQuestion> = {
 };
 
 export const oilSummariesCs: Record<string, string> = {
-  nocellara:
-    "Jemný, kulatý a elegantní. Olej, který nechá jídlo vyniknout a nenápadně mu přidá něco krásného.",
+  peranzana:
+    "Tóny bílého ovoce, křupavého hlávkového salátu a pražených mandlí, s jemně pepřovým závěrem.",
   picual:
     "Svěží, travnatý a univerzální. Hodí se za syrova i na vaření, má středomořský charakter a jídlo nepřebíjí.",
   coratina:
