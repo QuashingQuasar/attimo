@@ -1066,7 +1066,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
       {sp && lab && <OilComparison ink={sp.ink} tone={{ column: T.column, text: T.accent, mark: T.accent, markIcon: T.column }} columnHeading={content.polyphenolLabel} polyphenolDisplay={sheetLab!.polyphenolDisplay} note={ss.note(content.polyphenolLabel, lab.analysis.method)} locale={locale} />}
       {!sp && content.polyphenolValue > 0 && <OilComparison tone={(lp ?? pal) ? { column: (lp ?? pal)!.ink, text: (lp ?? pal)!.cream, mark: (lp ?? pal)!.accent, markIcon: (lp ?? pal)!.ink } : undefined} columnHeading={content.polyphenolLabel} polyphenolDisplay={lab ? `${lab.polyphenolDisplay}, IOC Method 2` : `${content.polyphenolValue} mg/kg`} locale={locale} />}
       <FAQ handle={handle} locale={locale} ink={sp?.ink} itemBg={th ? T.faqItem : undefined} />
-      <YouMightAlsoLike currentHandle={handle} accentColor={content.buttonColor} ink={sp?.ink} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />
+      <YouMightAlsoLike currentHandle={handle} currentSet={initialFormat === "box" ? "coratina-3l" : undefined} accentColor={content.buttonColor} ink={sp?.ink} locale={locale} products={products} forceAvailable={forcedState === "in-stock" || forcedState === "sale"} />
 
       <BlogSection initialPosts={initialBlogPosts} locale={locale} mobileCarousel ink={sp?.ink} bg={th ? T.blogBg : undefined} button={th ? { bg: T.blogBtn, text: T.blogBtnText } : undefined} solidText={th} />
 

@@ -1,5 +1,6 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { HarvestSignup } from "@/components/HarvestSignup";
+import { SetLinks } from "@/components/SetLinks";
 import { DEFAULT_LOCALE, localizeHref, type Locale } from "@/lib/i18n/config";
 import { nhHrefFor } from "@/lib/newHarvestContent";
 import { OIL_COLOURS, darkTones } from "@/lib/oilColours";
@@ -196,7 +197,7 @@ export const NextHarvest = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) =>
           <HarvestSignup locale={locale} line={null} button={u.button} tone="light" maxWidth={620} />
         </div>
       </div>
-      {/* Timeline between the form and the panels; the section ends on the panels. */}
+      {/* Timeline between the form and the panels; then the panels and the sets. */}
       <div className="px-4 md:px-6 pb-12 md:pb-16 mx-auto" style={{ maxWidth: 1190 }}>
         <Timeline locale={locale} />
         <p className="mt-5 md:mt-3 text-left md:text-center">
@@ -209,6 +210,9 @@ export const NextHarvest = ({ locale = DEFAULT_LOCALE }: { locale?: Locale }) =>
         </p>
       </div>
       <Panels locale={locale} />
+      <div className="px-4 md:px-6 py-10 md:py-14">
+        <SetLinks locale={locale} />
+      </div>
     </section>
   );
 };

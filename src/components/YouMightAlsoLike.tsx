@@ -11,6 +11,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { OilCardCta, SOLD_OUT_IMAGE_STYLE, addBottleFromCard } from "@/components/OilCardCta";
 import { resolveShopifyHandle, getProductContent } from "@/lib/productContent";
 import { usePriceLocale } from "@/lib/i18n/usePriceLocale";
+import { SetLinks } from "@/components/SetLinks";
 
 const oilDefs = [
   {
@@ -51,6 +52,8 @@ const oilDefs = [
 
 interface YouMightAlsoLikeProps {
   currentHandle?: string;
+  /** The set page we are on, when it differs from currentHandle (the 3L page is the Coratina page). */
+  currentSet?: string;
   accentColor?: string;
   /** Heading and card text colour (default brand green). */
   ink?: string;
@@ -81,7 +84,7 @@ const indexProducts = (products: ShopifyProduct[]) => {
   return { stock, byHandle };
 };
 
-export const YouMightAlsoLike = ({ currentHandle, accentColor, locale: baseLocale = DEFAULT_LOCALE, products, forceAvailable = false, ink }: YouMightAlsoLikeProps) => {
+export const YouMightAlsoLike = ({ currentHandle, currentSet, accentColor, locale: baseLocale = DEFAULT_LOCALE, products, forceAvailable = false, ink }: YouMightAlsoLikeProps) => {
   const locale = usePriceLocale(baseLocale);
   const t = getDict(locale);
   // EN keeps the component's own copy verbatim (no regression); FR pulls the
@@ -283,6 +286,9 @@ export const YouMightAlsoLike = ({ currentHandle, accentColor, locale: baseLocal
             </Link>
           );
           })}
+        </div>
+        <div className="mt-14 md:mt-20">
+          <SetLinks locale={baseLocale} current={currentSet ?? currentHandle} ink={textColor} />
         </div>
       </div>
     </section>);
