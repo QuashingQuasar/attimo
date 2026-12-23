@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Link } from "@/lib/router-stub";
-import coratinaImage from "@/assets/bottle-coratina.webp?url";
-import picualImage from "@/assets/bottle-picual.webp?url";
+import coratinaCutout from "@/assets/bottle-2627-coratina.webp?url";
+import picualCutout from "@/assets/bottle-2627-picual.webp?url";
 import peranzanaCutout from "@/assets/bottle-2627-peranzana.webp?url";
 import { OIL_COLOURS } from "@/lib/oilColours";
 import { DEFAULT_LOCALE, localizeHref, salePrice, shopifyContextForLocale, type Locale } from "@/lib/i18n/config";
@@ -16,6 +16,7 @@ import type { ShopifyProduct } from "@/lib/shopify";
 import { usePriceLocale } from "@/lib/i18n/usePriceLocale";
 
 // Nocellara 25/26 is sold out and does not return (Dec 2026): off the cards.
+// The 26/27 bottles, each on its label's field colour, as on the product pages.
 const oilDefs = [
   {
     name: "Coratina",
@@ -24,7 +25,8 @@ const oilDefs = [
     origin: "Puglia, Italy",
     flag: "🇮🇹",
     handle: "coratina" as const,
-    image: coratinaImage,
+    image: coratinaCutout,
+    cutoutBg: OIL_COLOURS.coratina.field,
     tagline: "A hit of healthy polyphenols",
   },
   {
@@ -34,8 +36,6 @@ const oilDefs = [
     origin: "Puglia, Italy",
     flag: "🇮🇹",
     handle: "peranzana" as const,
-    // No top-down photo of the 26/27 bottle yet: the label cut-out stands on
-    // the oil's field colour until one is supplied.
     image: peranzanaCutout,
     cutoutBg: OIL_COLOURS.peranzana.field,
     tagline: "Good on everything",
@@ -47,7 +47,8 @@ const oilDefs = [
     origin: "Jaén, Spain",
     flag: "🇪🇸",
     handle: "picual" as const,
-    image: picualImage,
+    image: picualCutout,
+    cutoutBg: OIL_COLOURS.picual.field,
     tagline: "All-round goodness",
   },
 ];
@@ -258,8 +259,8 @@ export const OilProductWidgets = ({
             className="group flex flex-col">
 
               <div
-              className={`relative rounded-2xl overflow-hidden aspect-[4/5] md:aspect-[3/4] mb-7 ${mobileCarousel ? "w-full" : "max-w-[85%]"} md:max-w-full mx-auto`}
-              style={{ backgroundColor: "cutoutBg" in oil ? oil.cutoutBg : "#1B4229" }}>
+              className={`relative rounded-2xl overflow-hidden aspect-[4/5] md:aspect-[3/4] mb-7 w-full ${mobileCarousel ? "" : "max-w-[85%]"} md:max-w-full mx-auto`}
+              style={{ backgroundColor: oil.cutoutBg }}>
 
                 <div
                 className="absolute inset-0 opacity-[0.04] z-[1]"
@@ -352,16 +353,10 @@ export const OilProductWidgets = ({
                       loading="lazy"
                       decoding="async"
                       alt={showBox ? `${oil.name} 3L bag-in-box` : `${oil.name} olive oil bottle`}
-                      // Both fill the tile with object-cover; the box gets a
-                      // lighter zoom than the bottle so the whole box stays in
-                      // frame while still reading large.
-                      className={"cutoutBg" in oil && !showBox
-                        ? "w-full h-full object-contain relative z-[2] pt-[16%] pb-[8%] transition-transform duration-700 group-hover:scale-[1.03]"
-                        : `w-full h-full object-cover relative z-[2] transition-transform duration-700 ${
-                        showBox
-                          ? "scale-[1.15] group-hover:scale-[1.18]"
-                          : "scale-[1.25] group-hover:scale-[1.28]"
-                      }`}
+                      // The box photo fills the tile; the bottle cut-out stands in it.
+                      className={showBox
+                        ? "w-full h-full object-cover relative z-[2] transition-transform duration-700 scale-[1.15] group-hover:scale-[1.18]"
+                        : "w-full h-full object-contain relative z-[2] pt-[16%] pb-[8%] transition-transform duration-700 group-hover:scale-[1.03]"}
                       // Sold out: desaturate and fade the bottle so the card
                       // reads as unavailable before the pill does. Label stays
                       // legible; nothing else on the card changes.

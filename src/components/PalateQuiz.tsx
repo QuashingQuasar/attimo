@@ -9,8 +9,9 @@ import { getDict } from "@/lib/i18n/dictionaries";
 
 type QuizDict = ReturnType<typeof getDict>["quiz"];
 
-import bottleCoratina from "@/assets/bottle-coratina.webp?url";
-import bottlePicual from "@/assets/bottle-picual.webp?url";
+import { OIL_COLOURS } from "@/lib/oilColours";
+import bottleCoratina from "@/assets/bottle-2627-coratina.webp?url";
+import bottlePicual from "@/assets/bottle-2627-picual.webp?url";
 import bottleNocellara from "@/assets/bottle-nocellara.webp?url";
 
 const bottleImages: Record<string, string> = {
@@ -18,6 +19,8 @@ const bottleImages: Record<string, string> = {
   picual: bottlePicual,
   nocellara: bottleNocellara,
 };
+// The 26/27 cut-outs stand on their label's field colour; Nocellara (25/26) is a photo that fills the tile.
+const bottleFields: Record<string, string> = { coratina: OIL_COLOURS.coratina.field, picual: OIL_COLOURS.picual.field };
 
 // ── Question Step ────────────────────────────────────────────────────────
 
@@ -113,7 +116,7 @@ function ResultsScreen({
       <div className="flex justify-center mb-8">
         <div
           className="relative rounded-2xl overflow-hidden aspect-[3/4] w-full max-w-sm"
-          style={{ backgroundColor: "#1B4229" }}>
+          style={{ backgroundColor: bottleFields[topMatch.key] ?? "#1B4229" }}>
           <div
             className="absolute inset-0 opacity-[0.04] z-[1]"
             style={{
@@ -124,7 +127,7 @@ function ResultsScreen({
           <img
             src={bottleImages[topMatch.key]}
             alt={topMatch.name}
-            className="w-full h-full object-cover relative z-[2] scale-[1.25]" />
+            className={`w-full h-full relative z-[2] ${bottleFields[topMatch.key] ? "object-contain py-[7%]" : "object-cover scale-[1.25]"}`} />
         </div>
       </div>
 

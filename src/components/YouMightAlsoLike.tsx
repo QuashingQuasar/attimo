@@ -1,7 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { Link } from "@/lib/router-stub";
-import coratinaImage from "@/assets/bottle-coratina.webp?url";
-import picualImage from "@/assets/bottle-picual.webp?url";
+import coratinaCutout from "@/assets/bottle-2627-coratina.webp?url";
+import picualCutout from "@/assets/bottle-2627-picual.webp?url";
 import peranzanaCutout from "@/assets/bottle-2627-peranzana.webp?url";
 import { OIL_COLOURS } from "@/lib/oilColours";
 import { DEFAULT_LOCALE, localizeHref, salePrice, shopifyContextForLocale, type Locale } from "@/lib/i18n/config";
@@ -13,6 +13,7 @@ import { resolveShopifyHandle, getProductContent } from "@/lib/productContent";
 import { usePriceLocale } from "@/lib/i18n/usePriceLocale";
 import { SetLinks } from "@/components/SetLinks";
 
+// The 26/27 bottles, each on its label's field colour, as on the product pages.
 const oilDefs = [
   {
     name: "Coratina",
@@ -21,7 +22,8 @@ const oilDefs = [
     origin: "Puglia, Italy",
     flag: "🇮🇹",
     handle: "coratina" as const,
-    image: coratinaImage,
+    image: coratinaCutout,
+    cutoutBg: OIL_COLOURS.coratina.field,
     tagline: "A hit of healthy polyphenols",
   },
   {
@@ -31,8 +33,6 @@ const oilDefs = [
     origin: "Puglia, Italy",
     flag: "🇮🇹",
     handle: "peranzana" as const,
-    // No top-down photo of the 26/27 bottle yet: the label cut-out stands on
-    // the oil's field colour until one is supplied.
     image: peranzanaCutout,
     cutoutBg: OIL_COLOURS.peranzana.field,
     tagline: "Good on everything",
@@ -44,7 +44,8 @@ const oilDefs = [
     origin: "Jaén, Spain",
     flag: "🇪🇸",
     handle: "picual" as const,
-    image: picualImage,
+    image: picualCutout,
+    cutoutBg: OIL_COLOURS.picual.field,
     tagline: "All-round goodness",
   },
 ];
@@ -179,7 +180,7 @@ export const YouMightAlsoLike = ({ currentHandle, currentSet, accentColor, local
             
               <div
               className="relative rounded-2xl overflow-hidden aspect-[4/5] mb-7 w-full md:max-w-[85%] mx-auto"
-              style={{ backgroundColor: "cutoutBg" in oil ? oil.cutoutBg : "#1B4229" }}>
+              style={{ backgroundColor: oil.cutoutBg }}>
               
                 <div
                 className="absolute inset-0 opacity-[0.04] z-[1]"
@@ -218,9 +219,7 @@ export const YouMightAlsoLike = ({ currentHandle, currentSet, accentColor, local
                 loading="lazy"
                 decoding="async"
                 alt={`${oil.name} olive oil bottle`}
-                className={"cutoutBg" in oil
-                  ? "w-full h-full object-contain relative z-[2] pt-[16%] pb-[8%] transition-transform duration-700 group-hover:scale-[1.03]"
-                  : "w-full h-full object-cover relative z-[2] transition-transform duration-700 scale-[1.25] group-hover:scale-[1.28]"}
+                className="w-full h-full object-contain relative z-[2] pt-[16%] pb-[8%] transition-transform duration-700 group-hover:scale-[1.03]"
                 style={soldOut ? SOLD_OUT_IMAGE_STYLE : undefined} />
               
               </div>
