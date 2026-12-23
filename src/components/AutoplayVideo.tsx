@@ -42,6 +42,93 @@ const forcePlay = (video: HTMLVideoElement | null) => {
   }
 };
 
+// A phone can stop a background video at any moment: a call or another app's
+// audio, scrolling away, a dropped connection, Low Power Mode. While the video
+// is on screen this starts it again; the tap listener covers Low Power Mode,
+// where iOS only allows play() inside a touch.
+const TICK_MS = 1000;
+const FIRST_RECOVERY_TICKS = 4;
+
+const keepPlaying = (video: HTMLVideoElement) => {
+  let timer: number | undefined;
+  let lastTime = -1;
+  let stuckTicks = 0;
+  let recoverAt = FIRST_RECOVERY_TICKS;
+  let recoveries = 0;
+
+  const resume = () => {
+    if (timer !== undefined && !document.hidden && video.paused) forcePlay(video);
+  };
+
+  // Playing according to the browser, yet the picture stands still. Seeking to
+  // the same spot makes the browser ask for the data again; if that did not
+  // help, the file is loaded afresh. Each attempt waits twice as long as the
+  // one before, so a slow connection gets time to catch up.
+  const recover = () => {
+    const at = video.currentTime;
+    recoveries += 1;
+    if (recoveries % 2 === 0) {
+      video.addEventListener("loadedmetadata", () => { video.currentTime = at; }, { once: true });
+      video.load();
+    } else {
+      video.currentTime = at;
+    }
+    forcePlay(video);
+  };
+
+  const tick = () => {
+    if (document.hidden) return;
+    if (video.paused) {
+      stuckTicks = 0;
+      forcePlay(video);
+      return;
+    }
+    if (video.currentTime !== lastTime) {
+      lastTime = video.currentTime;
+      stuckTicks = 0;
+      recoverAt = FIRST_RECOVERY_TICKS;
+      recoveries = 0;
+      return;
+    }
+    stuckTicks += 1;
+    if (stuckTicks >= recoverAt) {
+      stuckTicks = 0;
+      recoverAt = Math.min(recoverAt * 2, 32);
+      recover();
+    }
+  };
+
+  const start = () => {
+    if (timer !== undefined) return;
+    timer = window.setInterval(tick, TICK_MS);
+    resume();
+  };
+  const stop = () => {
+    window.clearInterval(timer);
+    timer = undefined;
+  };
+
+  let observer: IntersectionObserver | undefined;
+  if ("IntersectionObserver" in window) {
+    observer = new IntersectionObserver((entries) => {
+      if (entries[entries.length - 1].isIntersecting) start();
+      else stop();
+    });
+    observer.observe(video);
+  } else {
+    start();
+  }
+  window.addEventListener("touchend", resume, { passive: true });
+  window.addEventListener("click", resume);
+
+  return () => {
+    stop();
+    observer?.disconnect();
+    window.removeEventListener("touchend", resume);
+    window.removeEventListener("click", resume);
+  };
+};
+
 export const AutoplayVideo = ({ src, className, poster, style, priority = false, mobileSrc }: AutoplayVideoProps) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   // `active` = the video has its source and plays. A video inside a hidden
@@ -110,6 +197,7 @@ export const AutoplayVideo = ({ src, className, poster, style, priority = false,
     };
 
     forcePlay(video);
+    const stopKeeping = keepPlaying(video);
 
     video.addEventListener("canplay", handleCanPlay);
     video.addEventListener("loadeddata", handleLoadedData);
@@ -117,6 +205,7 @@ export const AutoplayVideo = ({ src, className, poster, style, priority = false,
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
+      stopKeeping();
       video.removeEventListener("canplay", handleCanPlay);
       video.removeEventListener("loadeddata", handleLoadedData);
       window.removeEventListener("pageshow", handlePageShow);
