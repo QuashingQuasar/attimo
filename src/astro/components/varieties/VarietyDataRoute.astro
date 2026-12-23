@@ -7,7 +7,7 @@ import BaseLayout from "@astro/layouts/BaseLayout.astro";
 import "@astro/components/lab/lab-theme.css";
 import { Header } from "@/components/Header";
 import Footer from "@astro/components/Footer.astro";
-import { DEFAULT_LOCALE, SLUG_TO_LOCALE } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, SLUG_TO_LOCALE, localizeHref } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n/dictionaries";
 import { VARIETIES, hubHrefFor, varietyHrefFor, dataHrefFor, dataHreflangs, type VarietyLang } from "@/lib/varieties/data";
 import { PUBLIC_FIGURES, STUDIES, TOTALS, DATASET, RULE_TEXT, RANGE_TEXT, LEFT_OUT_LABEL, METHOD_LABEL, evidenceFor, type PublicFigure, type LeftOut } from "@/lib/varieties/evidence/public";
@@ -63,6 +63,8 @@ const jsonLd = [
     version: DATA_VERSION,
     dateModified: DATA_VERSION,
     copyrightHolder: { "@type": "Organization", name: "ATTIMO", url: SITE },
+    // © ATTIMO, no open licence: the terms page says what may be reused.
+    license: `${SITE}${localizeHref("/terms", locale)}`,
     isAccessibleForFree: true,
     inLanguage: lang,
     keywords: ["olive oil", "polyphenols", "olive varieties", "cultivars", "Folin–Ciocalteu", "extra virgin olive oil", "total phenols"],

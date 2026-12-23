@@ -4,6 +4,7 @@
 import { tr } from "./dataI18n";
 import { INDEX_CONTENT, INDEX_SLUGS } from "./polyphenolIndexContent";
 import { SITE } from "./certificates";
+import { DEFAULT_LOCALE, LOCALES, localizeHref } from "./i18n/config";
 import { SCORE_WEIGHTS } from "./polyphenolScore";
 
 export const INDEX_COVER = "https://cdn.sanity.io/images/25tuybj3/production/3c74c939657a3112cfc7f7c35cc6d7bde550603f-1448x1086.jpg";
@@ -128,6 +129,8 @@ export async function buildBoardPage(lang: BoardLang = "en") {
       ],
       creator: { "@type": "Organization", name: "ATTIMO", url: SITE },
       copyrightHolder: { "@type": "Organization", name: "ATTIMO", url: SITE },
+      // © ATTIMO, no open licence: the terms page says what may be reused.
+      license: `${SITE}${localizeHref("/terms", LOCALES.find((l) => l.lang === lang) ?? DEFAULT_LOCALE)}`,
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
   ];
