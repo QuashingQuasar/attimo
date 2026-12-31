@@ -856,6 +856,43 @@ export const varieties: VarietyContent["varieties"] = {
     ],
   },
 
+  taggiasca: {
+    title: "Taggiasca-olivolja: polyfenoler, smak och ursprung",
+    description: "Taggiasca, olivsorten från Ligurien: den milda oljan med mandelsmak, polyfenolerna enligt publicerade studier och det DNA den delar med Frantoio.",
+    h1: "Taggiasca, olivsorten från Ligurien",
+    lead: "Taggiasca är den viktigaste olivsorten i västra Ligurien, kusten mellan Savona och den franska gränsen. Den ger både olja och bordsoliver. Oljan smakar färsk mandel, med lite gräs och kronärtskocka. Beskan och pepparn är lätta.",
+    region: "Västra Ligurien",
+    flavour: "Färsk mandel, med lite gräs och kronärtskocka; lätt beska och peppar",
+    notes: ["Färsk mandel", "Gräs", "Kronärtskocka"],
+    facts: [
+      { label: "Andel", text: "Omkring 90 % av olivträden i provinsen Imperia", source: "rellini2022" },
+      { label: "Mognad", text: "Sen och långsam; plockas från november till februari", source: "italia-taggiasca" },
+      { label: "Träd", text: "Höga, jämna skördar; pollinerar sig delvis själv", source: "oleadb-taggiasca" },
+      { label: "Klimat", text: "Känslig för frost", source: "pgi-taggiasche" },
+      { label: "Skadegörare", text: "Mottaglig för olivflugan, påfågelsöga och olivknöl", source: "liguria2006" },
+    ],
+    sections: [
+      {
+        h2: "Nästan all Riviera Ligure-olja kommer från Taggiasca",
+        blocks: [
+          { p: "Riviera Ligure är Liguriens skyddade olja. Ett genomsnittligt år pressas nästan all av Taggiasca ([Riviera Ligure PDO, 2023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2023.078.01.0014.01.ENG)). Odlarna där skördar av tradition till sent på säsongen, vilket gör oljan mildare." },
+          { ul: [{ k: "Rå", t: "pesto, sallader, ångad fisk." }, { k: "Matlagning och bakning", t: "grönsaker, marinader, kakor." }] },
+        ],
+      },
+      {
+        h2: "Taggiasca och Frantoio har samma DNA",
+        blocks: [
+          { p: "2 DNA-studier av italienska oliver kunde inte skilja Taggiasca från [Frantoio](/se/olivsorter/frantoio), Toscanas viktigaste oljeoliv ([Mousavi et al., 2017](https://doi.org/10.3389/fpls.2017.01283); [D’Agostino et al., 2018](https://doi.org/10.1038/s41598-018-34207-y)). I Ligurien har oliven fått sitt namn efter orten Taggia, där benediktinmunkar planterade de första träden på 900-talet ([Olive taggiasche liguri PGI, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." },
+        ],
+      },
+      {
+        h2: "Taggiascas bordsoliver har ett eget skyddat namn sedan 2025",
+        blocks: [
+          { p: "Olive taggiasche liguri är Taggiasca-oliver som odlas i Ligurien och lagras i saltlake i minst 45 dagar. De smakar sött med en lätt beska, och fruktköttet släpper lätt från kärnan ([Olive taggiasche liguri PGI, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." },
+        ],
+      },
+    ],
+  },
   carolea: {
     title: "Carolea-olivolja: polyfenoler, smak och ursprung",
     description: "Carolea, Kalabriens viktigaste olivsort: den gräsiga oljan, bordsoliverna och Lametia-oljan som görs nästan helt av den.",

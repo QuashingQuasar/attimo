@@ -1146,6 +1146,50 @@ export const varieties: VarietyContent["varieties"] = {
     ]
   },
 
+  taggiasca: {
+    "title": "Taggiasca Olive Oil: Polyphenols, Flavour And Origin",
+    "description": "Taggiasca, the olive of Liguria: its mild almond oil, its polyphenols from published studies and the DNA it shares with Frantoio.",
+    "h1": "Taggiasca, the olive of Liguria",
+    "lead": "Taggiasca is the main olive variety of western Liguria, the coast between Savona and the French border. It gives both oil and table olives. Its oil tastes of fresh almond, with a little grass and artichoke. Its bitterness and pepper are light.",
+    "region": "Western Liguria",
+    "flavour": "Fresh almond, with a little grass and artichoke; light bitterness and pepper",
+    "notes": [
+      "Fresh almond",
+      "Grass",
+      "Artichoke"
+    ],
+    "facts": [
+      { "label": "Share", "text": "About 90% of the olive trees in the province of Imperia", "source": "rellini2022" },
+      { "label": "Ripening", "text": "Late and slow; picked from November to February", "source": "italia-taggiasca" },
+      { "label": "Tree", "text": "High, regular crops; partly pollinates itself", "source": "oleadb-taggiasca" },
+      { "label": "Climate", "text": "Susceptible to frost", "source": "pgi-taggiasche" },
+      { "label": "Pests", "text": "Susceptible to the olive fruit fly, peacock spot and olive knot", "source": "liguria2006" }
+    ],
+    "sections": [
+      {
+        "h2": "Almost all Riviera Ligure oil comes from Taggiasca",
+        "blocks": [
+          { "p": "Riviera Ligure is the protected oil of Liguria. In an average year, almost all of it is pressed from Taggiasca ([Riviera Ligure PDO, 2023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2023.078.01.0014.01.ENG)). Growers there traditionally keep picking until late in the season, which makes the oil milder." },
+          { "ul": [
+            { "k": "Raw", "t": "pesto, salads, steamed fish." },
+            { "k": "Cooking and baking", "t": "vegetables, marinades, cakes." }
+          ] }
+        ]
+      },
+      {
+        "h2": "Taggiasca and Frantoio share the same DNA",
+        "blocks": [
+          { "p": "2 DNA studies of Italian olives could not tell Taggiasca from [Frantoio](/varieties/frantoio), the main oil olive of Tuscany ([Mousavi et al., 2017](https://doi.org/10.3389/fpls.2017.01283); [D’Agostino et al., 2018](https://doi.org/10.1038/s41598-018-34207-y)). In Liguria the olive is named after the town of Taggia, where Benedictine monks planted the first trees in the 10th century ([Olive taggiasche liguri PGI, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." }
+        ]
+      },
+      {
+        "h2": "Taggiasca table olives have had their own protected name since 2025",
+        "blocks": [
+          { "p": "Olive taggiasche liguri are Taggiasca olives grown in Liguria and cured in brine for at least 45 days. They taste sweet with a slight bitterness, and the flesh comes off the stone easily ([Olive taggiasche liguri PGI, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." }
+        ]
+      }
+    ]
+  },
   carolea: {
     "title": "Carolea Olive Oil: Polyphenols, Flavour And Origin",
     "description": "Carolea, the main olive of Calabria: its grassy oil, its table olives and the Lametia oil made almost entirely from it.",

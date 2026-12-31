@@ -29,8 +29,8 @@ export const fr: VarietyContent = {
   atlas: {
     stage: {
       eyebrow: "Atlas des olives",
-      h1: "26 variétés d'olives sur une carte",
-      lead: "Neuf pays, 26 variétés. Survolez une variété pour voir sa fiche, ou ouvrez-la pour son profil complet : son fruit, son goût et ses polyphénols selon des études publiées.",
+      h1: "27 variétés d'olives sur une carte",
+      lead: "Neuf pays, 27 variétés. Survolez une variété pour voir sa fiche, ou ouvrez-la pour son profil complet : son fruit, son goût et ses polyphénols selon des études publiées.",
       legend: "Chaque couleur correspond à un pays",
     },
     views: { map: "Carte", collection: "Collection", compare: "Comparer" },
@@ -56,7 +56,7 @@ export const fr: VarietyContent = {
       noFigure: "Aucun chiffre publié",
     },
     collection: {
-      h2: "Les 26 variétés",
+      h2: "Les 27 variétés",
       lead: "Filtrez par pays ou triez selon n'importe quel chiffre de la fiche.",
       all: "Toutes",
       sort: "Trier",
@@ -77,7 +77,7 @@ export const fr: VarietyContent = {
       back: "Atlas des olives",
       prev: "Variété précédente",
       next: "Variété suivante",
-      of: "sur 26",
+      of: "sur 27",
       vitals: {
         h2: "{variety} en chiffres",
         poly: "Polyphénols",
@@ -116,16 +116,16 @@ export const fr: VarietyContent = {
     },
   },
   hub: {
-    title: "26 variétés d'huile d'olive comparées | ATTIMO",
+    title: "27 variétés d'huile d'olive comparées | ATTIMO",
     description: "Coratina, Koroneiki, Picual, Arbequina et 22 autres variétés d'olives : où chacune pousse, le goût de son huile, sa fourchette de polyphénols selon des études publiées et les huiles de chaque variété dans l'Index des polyphénols.",
     eyebrow: "Atlas des variétés d'olives",
-    h1: "26 variétés d'huile d'olive comparées selon le goût et les polyphénols",
+    h1: "27 variétés d'huile d'olive comparées selon le goût et les polyphénols",
     lead: "La variété d'olive détermine l'essentiel du goût d'une huile et le niveau que peuvent atteindre ses polyphénols : les composés à l'origine de l'amertume, du piquant dans la gorge et de nombreux effets de l'huile d'olive sur la santé. Pour chaque variété, vous trouverez ici sa région d'origine, son goût, une fourchette de polyphénols tirée d'une étude publiée et les huiles qui en sont issues dans l'[Index des polyphénols](/fr/index-polyphenols-huile-olive), avec leurs chiffres d'analyse.",
     mapCaption: "Région d'origine de chaque variété de l'atlas",
     nav: { map: "Carte", table: "Tableau", compare: "Comparaison", how: "Ce qui les distingue" },
     table: {
-      eyebrow: "Les 26 variétés",
-      h2: "26 variétés d'olives par pays, goût et fourchette de polyphénols",
+      eyebrow: "Les 27 variétés",
+      h2: "27 variétés d'olives par pays, goût et fourchette de polyphénols",
       lead: "Chaque ligne donne le pays d'origine d'une variété, l'intensité du goût de son huile, son usage et une fourchette de polyphénols tirée de l'étude citée en dessous. Triez selon n'importe quelle colonne. Les fourchettes mesurées par des méthodes d'analyse différentes ne se comparent pas directement ; la section suivante compare huit variétés mesurées de la même façon. La colonne Index compte les huiles monovariétales de l'[Index des polyphénols]({href}), chacune avec ses propres chiffres d'analyse.",
       average: "moyenne {mean}",
       upTo: "jusqu'à {high} pour une seule huile",

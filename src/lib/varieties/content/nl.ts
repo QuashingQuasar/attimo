@@ -29,8 +29,8 @@ export const nl: VarietyContent = {
   atlas: {
     stage: {
       eyebrow: "Olijfatlas",
-      h1: "26 olijfvariëteiten op de kaart",
-      lead: "Negen landen, 26 variëteiten. Beweeg over een variëteit voor haar kaart, of open ze voor het volledige profiel: de vrucht, de smaak en de polyfenolen uit gepubliceerde studies.",
+      h1: "27 olijfvariëteiten op de kaart",
+      lead: "Negen landen, 27 variëteiten. Beweeg over een variëteit voor haar kaart, of open ze voor het volledige profiel: de vrucht, de smaak en de polyfenolen uit gepubliceerde studies.",
       legend: "Elke kleur is een land",
     },
     views: { map: "Kaart", collection: "Collectie", compare: "Vergelijken" },
@@ -56,7 +56,7 @@ export const nl: VarietyContent = {
       noFigure: "Geen gepubliceerd cijfer",
     },
     collection: {
-      h2: "Alle 26 variëteiten",
+      h2: "Alle 27 variëteiten",
       lead: "Filter op land of sorteer op elk cijfer op de kaart.",
       all: "Alle",
       sort: "Sorteren",
@@ -77,7 +77,7 @@ export const nl: VarietyContent = {
       back: "Olijfatlas",
       prev: "Vorige variëteit",
       next: "Volgende variëteit",
-      of: "van 26",
+      of: "van 27",
       vitals: {
         h2: "{variety} in cijfers",
         poly: "Polyfenolen",
@@ -116,16 +116,16 @@ export const nl: VarietyContent = {
     },
   },
   hub: {
-    title: "26 olijfsoorten voor olijfolie vergeleken | ATTIMO",
+    title: "27 olijfsoorten voor olijfolie vergeleken | ATTIMO",
     description: "Coratina, Koroneiki, Picual, Arbequina en 22 andere olijfvariëteiten: waar elke variëteit groeit, hoe de olie smaakt, het polyfenolbereik uit gepubliceerde studies en de oliën van elke variëteit in de Polyfenolindex.",
     eyebrow: "Atlas van olijfvariëteiten",
-    h1: "26 olijfvariëteiten vergeleken op smaak en polyfenolen",
+    h1: "27 olijfvariëteiten vergeleken op smaak en polyfenolen",
     lead: "De olijfvariëteit bepaalt het grootste deel van de smaak van een olie en hoe hoog de polyfenolen kunnen gaan: de stoffen achter de bitterheid, de peperige prikkel in de keel en veel van de gezondheidseffecten van olijfolie. Bij elke variëteit staan hier de thuisregio, de smaak, een polyfenolbereik uit een gepubliceerde studie en de oliën die ervan gemaakt worden in de [Polyfenolindex](/nl/olijfolie-polyfenolindex), met hun labcijfers.",
     mapCaption: "Thuisregio van elke variëteit in de atlas",
     nav: { map: "Kaart", table: "Tabel", compare: "Vergelijking", how: "Waarin ze verschillen" },
     table: {
-      eyebrow: "Alle 26 variëteiten",
-      h2: "26 olijfvariëteiten per land, smaak en polyfenolbereik",
+      eyebrow: "Alle 27 variëteiten",
+      h2: "27 olijfvariëteiten per land, smaak en polyfenolbereik",
       lead: "Elke rij geeft het thuisland van een variëteit, hoe sterk de olie smaakt, waarvoor ze gebruikt wordt en een polyfenolbereik uit de studie die eronder vermeld staat. Sorteer op elke kolom. Bereiken die met verschillende labmethoden gemeten zijn, zijn niet één op één vergelijkbaar; de volgende sectie vergelijkt acht variëteiten die op dezelfde manier gemeten zijn. De kolom Index telt de oliën van één variëteit in de [Polyfenolindex]({href}), elk met eigen labcijfers.",
       average: "gemiddeld {mean}",
       upTo: "afzonderlijke oliën tot {high}",

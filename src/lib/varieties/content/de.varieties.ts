@@ -856,6 +856,43 @@ export const varieties: VarietyContent["varieties"] = {
     ],
   },
 
+  taggiasca: {
+    title: "Taggiasca-Olivenöl: Polyphenole, Geschmack und Herkunft",
+    description: "Taggiasca, die Olive Liguriens: ihr mildes Öl mit Mandelnote, ihre Polyphenole aus veröffentlichten Studien und die DNA, die sie mit Frantoio teilt.",
+    h1: "Taggiasca, die Olive Liguriens",
+    lead: "Taggiasca ist die wichtigste Olivensorte Westliguriens, der Küste zwischen Savona und der französischen Grenze. Sie liefert Öl und Tafeloliven. Ihr Öl schmeckt nach frischer Mandel, mit etwas Gras und Artischocke. Bitterkeit und Pfeffer sind leicht.",
+    region: "Westligurien",
+    flavour: "Frische Mandel, mit etwas Gras und Artischocke; leichte Bitterkeit und leichter Pfeffer",
+    notes: ["Frische Mandel", "Gras", "Artischocke"],
+    facts: [
+      { label: "Anteil", text: "Rund 90 % der Olivenbäume in der Provinz Imperia", source: "rellini2022" },
+      { label: "Reife", text: "Spät und langsam; von November bis Februar geerntet", source: "italia-taggiasca" },
+      { label: "Baum", text: "Hohe, regelmäßige Erträge; bestäubt sich teilweise selbst", source: "oleadb-taggiasca" },
+      { label: "Klima", text: "Anfällig für Frost", source: "pgi-taggiasche" },
+      { label: "Schädlinge", text: "Anfällig für Olivenfruchtfliege, Pfauenaugenkrankheit und Olivenknotenkrankheit", source: "liguria2006" },
+    ],
+    sections: [
+      {
+        h2: "Fast das gesamte Riviera-Ligure-Öl stammt von Taggiasca",
+        blocks: [
+          { p: "Riviera Ligure ist das geschützte Öl Liguriens. In einem durchschnittlichen Jahr wird es fast vollständig aus Taggiasca gepresst ([Riviera Ligure PDO, 2023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2023.078.01.0014.01.ENG)). Die Erzeuger dort ernten traditionell bis spät in die Saison, was das Öl milder macht." },
+          { ul: [{ k: "Roh", t: "Pesto, Salate, gedämpfter Fisch." }, { k: "Kochen und Backen", t: "Gemüse, Marinaden, Kuchen." }] },
+        ],
+      },
+      {
+        h2: "Taggiasca und Frantoio haben dieselbe DNA",
+        blocks: [
+          { p: "2 DNA-Studien an italienischen Oliven konnten Taggiasca nicht von [Frantoio](/de/olivensorten/frantoio) unterscheiden, der wichtigsten Ölolive der Toskana ([Mousavi et al., 2017](https://doi.org/10.3389/fpls.2017.01283); [D’Agostino et al., 2018](https://doi.org/10.1038/s41598-018-34207-y)). In Ligurien ist die Olive nach dem Ort Taggia benannt, wo Benediktinermönche im 10. Jahrhundert die ersten Bäume pflanzten ([Olive taggiasche liguri PGI, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." },
+        ],
+      },
+      {
+        h2: "Taggiasca-Tafeloliven tragen seit 2025 einen eigenen geschützten Namen",
+        blocks: [
+          { p: "Olive taggiasche liguri sind Taggiasca-Oliven aus Ligurien, die mindestens 45 Tage in Salzlake reifen. Sie schmecken süß mit einer leichten Bitterkeit, und das Fruchtfleisch löst sich leicht vom Stein ([Olive taggiasche liguri PGI, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." },
+        ],
+      },
+    ],
+  },
   carolea: {
     title: "Carolea-Olivenöl: Polyphenole, Geschmack und Herkunft",
     description: "Carolea, die wichtigste Olive Kalabriens: ihr grasiges Öl, ihre Tafeloliven und das Lametia-Öl, das fast ganz aus ihr besteht.",

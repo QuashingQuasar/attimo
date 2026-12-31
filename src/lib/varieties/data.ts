@@ -11,7 +11,7 @@ export type VarietySlug =
   | "coratina" | "peranzana" | "frantoio" | "leccino" | "moraiolo" | "nocellara" | "picholine"
   | "koroneiki" | "manaki" | "kalamon" | "picual" | "arbequina" | "hojiblanca" | "chetoui" | "galega"
   | "bjelica" | "oblica" | "memecik" | "cornicabra" | "arbosana" | "picholine-marocaine" | "cobrancosa"
-  | "chemlali" | "tsounati" | "carolea" | "maurino";
+  | "chemlali" | "tsounati" | "carolea" | "maurino" | "taggiasca";
 
 export type CountryKey = "italy" | "greece" | "spain" | "france" | "tunisia" | "portugal" | "croatia" | "turkey" | "morocco";
 /** Bitterness and pungency of the early-harvest oil, on the IOC's three steps (delicate, medium, robust). */
@@ -262,6 +262,16 @@ export const SOURCES: Record<string, SourceRef> = {
   "ioc-heat": { cite: "IOC World Catalogue of Olive Varieties", title: "High temperatures: cultivar tolerance", venue: "International Olive Council, World Catalogue of Olive Varieties, module 2", url: "https://worldolivecatalogue.internationaloliveoil.org/en/document/module-2-variability/high-temperatures" },
   "ioc-frost": { cite: "IOC World Catalogue of Olive Varieties", title: "Frost: cultivar tolerance", venue: "International Olive Council, World Catalogue of Olive Varieties, module 2", url: "https://worldolivecatalogue.internationaloliveoil.org/en/document/module-2-variability/frost" },
   "olimono-carolea": OLIMONO("CAROLEA", "Carolea"),
+  // Taggiasca (31 Dec 2026; research in ~/brain/raw/attimo/2026-12-31-taggiasca)
+  "olimono-taggiasca": OLIMONO("TAGGIASCA", "Taggiasca"),
+  "pdo-riviera-ligure": { cite: "Riviera Ligure PDO, 2023", title: "Publication of an application for approval of an amendment to the product specification: Riviera Ligure (PDO-IT-1540-AM03)", venue: "Official Journal of the EU, C 78, 2.3.2023", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2023.078.01.0014.01.ENG" },
+  "pgi-taggiasche": { cite: "Olive taggiasche liguri PGI, 2025", title: "Single document: Olive taggiasche liguri (PGI-IT-03011), registered by Regulation (EU) 2025/1995", venue: "Official Journal of the EU, C/2025/3097, 6.6.2025", url: "https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng" },
+  "liguria2006": { cite: "Regione Liguria, 2006", title: "Le varietà di olivi liguri", venue: "Regione Liguria, Assessorato Agricoltura; read in OleaDB, record 01539", url: "https://www.oleadb.it/scheda/biblio/1539" },
+  "oleadb-taggiasca": { cite: "OleaDB", title: "Taggiasca (cultivar record compiled from published studies)", venue: "Olea Databases, Sesto Fiorentino", url: "https://www.oleadb.it/scheda/cultivars/158" },
+  "italia-taggiasca": { cite: "Italia.it", title: "Taggiasca: profile of an olive cultivar", venue: "Italy's national tourism website", url: "https://www.italia.it/en/liguria/things-to-do/taggiasca-profile-of-an-olive" },
+  rellini2022: { cite: "Rellini et al., 2022", title: "Evaluation of the environmental components of the Taggiasca “terroir” olive (Imperia, Italy)", venue: "Bulletin of Environmental and Life Sciences 4", url: "https://riviste.unige.it/index.php/bels/article/view/2107/2824" },
+  mousavi2017: { cite: "Mousavi et al., 2017", title: "The first molecular identification of an olive collection applying standard simple sequence repeats and novel expressed sequence tag markers", venue: "Frontiers in Plant Science 8:1283", url: "https://doi.org/10.3389/fpls.2017.01283" },
+  dagostino2018: { cite: "D’Agostino et al., 2018", title: "GBS-derived SNP catalogue unveiled wide genetic variability and geographical relationships of Italian olive cultivars", venue: "Scientific Reports 8:15877", url: "https://doi.org/10.1038/s41598-018-34207-y" },
   "olimono-maurino": OLIMONO("MAURINO", "Maurino"),
   "ioc-morocco2012": { cite: "International Olive Council, 2012", title: "Policies: Morocco", venue: "International Olive Council country profile", url: "https://www.internationaloliveoil.org/wp-content/uploads/2019/11/ENGLISH_POLICY_-MOROCCO-2012_OK.pdf" },
   "ioc-tunisia2012": { cite: "International Olive Council, 2012", title: "Policies: Tunisia", venue: "International Olive Council country profile", url: "https://www.internationaloliveoil.org/wp-content/uploads/2019/11/ENGLISH_POLICY_TUNISIA-2012_OK.pdf" },
@@ -357,6 +367,7 @@ export const VARIETIES: Variety[] = [
   { slug: "tsounati", name: "Tsounati", country: "greece", lon: 23.74, lat: 35.33, label: { dx: 0, dy: -26 }, intensity: 2, uses: ["allround", "table"], attimo: null, indexNames: ["Tsounati", "Athinolia", "Mastoidis"], indexBlends: [], polyphenols: null, factSources: [] },
   { slug: "carolea", name: "Carolea", country: "italy", lon: 16.31, lat: 38.97, label: { dx: 0, dy: -26 }, intensity: 2, uses: ["allround", "table"], attimo: null, indexNames: ["Carolea"], indexBlends: [], polyphenols: null, factSources: [] },
   { slug: "maurino", name: "Maurino", country: "italy", lon: 10.5, lat: 43.84, label: { dx: 0, dy: -26 }, intensity: 2, uses: ["allround"], attimo: null, indexNames: ["Maurino"], indexBlends: [], polyphenols: null, factSources: [] },
+  { slug: "taggiasca", name: "Taggiasca", country: "italy", lon: 7.85, lat: 43.86, label: { dx: 0, dy: -26 }, intensity: 1, uses: ["allround", "cooking", "table"], attimo: null, indexNames: ["Taggiasca"], indexBlends: [], polyphenols: null, factSources: [] },
 ];
 
 export const varietyBySlug = (slug: string) => VARIETIES.find((v) => v.slug === slug);

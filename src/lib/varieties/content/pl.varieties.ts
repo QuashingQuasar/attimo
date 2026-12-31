@@ -856,6 +856,43 @@ export const varieties: VarietyContent["varieties"] = {
     ],
   },
 
+  taggiasca: {
+    title: "Oliwa Taggiasca: polifenole, smak i pochodzenie",
+    description: "Taggiasca, oliwka Ligurii: jej łagodna, migdałowa oliwa, polifenole z opublikowanych badań i DNA wspólne z odmianą Frantoio.",
+    h1: "Taggiasca, oliwka Ligurii",
+    lead: "Taggiasca to główna odmiana oliwek w zachodniej Ligurii, na wybrzeżu między Savoną a granicą z Francją. Daje zarówno oliwę, jak i oliwki stołowe. Jej oliwa smakuje świeżym migdałem, z odrobiną trawy i karczocha. Jej gorycz i pieprzność są lekkie.",
+    region: "Zachodnia Liguria",
+    flavour: "Świeży migdał, z odrobiną trawy i karczocha; lekka gorycz i pieprzność",
+    notes: ["Świeży migdał", "Trawa", "Karczoch"],
+    facts: [
+      { label: "Udział", text: "Około 90% drzew oliwnych w prowincji Imperia", source: "rellini2022" },
+      { label: "Dojrzewanie", text: "Późne i powolne; zbierana od listopada do lutego", source: "italia-taggiasca" },
+      { label: "Drzewo", text: "Wysokie, regularne plony; częściowo zapyla się sama", source: "oleadb-taggiasca" },
+      { label: "Klimat", text: "Wrażliwa na mróz", source: "pgi-taggiasche" },
+      { label: "Szkodniki", text: "Podatna na muszkę oliwkową, pawie oczko i raka oliwki", source: "liguria2006" },
+    ],
+    sections: [
+      {
+        h2: "Prawie cała oliwa Riviera Ligure pochodzi z odmiany Taggiasca",
+        blocks: [
+          { p: "Riviera Ligure to oliwa z Ligurii z chronioną nazwą pochodzenia. W przeciętnym roku prawie całą tłoczy się z odmiany Taggiasca ([PDO Riviera Ligure, 2023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2023.078.01.0014.01.ENG)). Tamtejsi plantatorzy tradycyjnie zbierają oliwki do późna w sezonie, dzięki czemu oliwa jest łagodniejsza." },
+          { ul: [{ k: "Na surowo", t: "pesto, sałatki, ryba na parze." }, { k: "Gotowanie i pieczenie", t: "warzywa, marynaty, ciasta." }] },
+        ],
+      },
+      {
+        h2: "Taggiasca i Frantoio mają to samo DNA",
+        blocks: [
+          { p: "W 2 badaniach DNA włoskich oliwek nie udało się odróżnić odmiany Taggiasca od [Frantoio](/pl/odmiany-oliwek/frantoio), głównej odmiany oliwek na oliwę w Toskanii ([Mousavi et al., 2017](https://doi.org/10.3389/fpls.2017.01283); [D’Agostino et al., 2018](https://doi.org/10.1038/s41598-018-34207-y)). W Ligurii oliwka nosi nazwę od miasteczka Taggia, gdzie benedyktyni posadzili pierwsze drzewa w X wieku ([PGI Olive taggiasche liguri, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." },
+        ],
+      },
+      {
+        h2: "Oliwki stołowe Taggiasca mają od 2025 roku własną chronioną nazwę",
+        blocks: [
+          { p: "Olive taggiasche liguri to oliwki Taggiasca uprawiane w Ligurii i dojrzewające w solance co najmniej 45 dni. Są słodkie, z lekką goryczą, a miąższ łatwo odchodzi od pestki ([PGI Olive taggiasche liguri, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." },
+        ],
+      },
+    ],
+  },
   carolea: {
     title: "Oliwa Carolea: polifenole, smak i pochodzenie",
     description: "Carolea, główna oliwka Kalabrii: jej trawiasta oliwa, oliwki stołowe i oliwa Lametia, wytwarzana prawie w całości z tej odmiany.",

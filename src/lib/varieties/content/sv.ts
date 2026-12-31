@@ -29,8 +29,8 @@ export const sv: VarietyContent = {
   atlas: {
     stage: {
       eyebrow: "Olivatlas",
-      h1: "26 olivsorter, kartlagda",
-      lead: "Nio länder, 26 sorter. Håll pekaren över en sort för att se dess sortkort, eller öppna den för hela profilen: frukten, smaken och polyfenolerna enligt publicerade studier.",
+      h1: "27 olivsorter, kartlagda",
+      lead: "Nio länder, 27 sorter. Håll pekaren över en sort för att se dess sortkort, eller öppna den för hela profilen: frukten, smaken och polyfenolerna enligt publicerade studier.",
       legend: "Varje färg är ett land",
     },
     views: { map: "Karta", collection: "Samling", compare: "Jämför" },
@@ -56,7 +56,7 @@ export const sv: VarietyContent = {
       noFigure: "Ingen publicerad siffra",
     },
     collection: {
-      h2: "Alla 26 sorter",
+      h2: "Alla 27 sorter",
       lead: "Filtrera efter land eller sortera efter valfri siffra på kortet.",
       all: "Alla",
       sort: "Sortera",
@@ -77,7 +77,7 @@ export const sv: VarietyContent = {
       back: "Olivatlas",
       prev: "Föregående sort",
       next: "Nästa sort",
-      of: "av 26",
+      of: "av 27",
       vitals: {
         h2: "{variety} i siffror",
         poly: "Polyfenoler",
@@ -116,16 +116,16 @@ export const sv: VarietyContent = {
     },
   },
   hub: {
-    title: "26 olivsorter för olivolja jämförda | ATTIMO",
+    title: "27 olivsorter för olivolja jämförda | ATTIMO",
     description: "Coratina, Koroneiki, Picual, Arbequina och 22 andra olivsorter: var varje sort växer, hur oljan smakar, dess polyfenolintervall enligt publicerade studier och oljorna av varje sort i Polyfenolindex.",
     eyebrow: "Olivsortsatlas",
-    h1: "26 olivsorter jämförda på smak och polyfenoler",
+    h1: "27 olivsorter jämförda på smak och polyfenoler",
     lead: "Olivsorten avgör det mesta av en oljas smak och hur höga polyfenolerna kan bli: de föreningar som ger beskan, det peppriga sticket i halsen och många av olivoljans hälsoeffekter. Varje sort här visas med sin hemregion, sin smak, ett polyfenolintervall från en publicerad studie och oljorna gjorda av den i [Polyfenolindex](/se/olivolja-polyfenolindex), med sina laboratorievärden.",
     mapCaption: "Hemregion för varje sort i atlasen",
     nav: { map: "Karta", table: "Tabell", compare: "Jämförelse", how: "Så skiljer de sig" },
     table: {
-      eyebrow: "Alla 26 sorter",
-      h2: "26 olivsorter efter land, smak och polyfenolintervall",
+      eyebrow: "Alla 27 sorter",
+      h2: "27 olivsorter efter land, smak och polyfenolintervall",
       lead: "Varje rad visar en sorts hemland, hur stark oljan smakar, vad den används till och ett polyfenolintervall från studien som anges under siffran. Sortera efter valfri kolumn. Intervall som mätts med olika laboratoriemetoder går inte att jämföra rakt av; nästa avsnitt jämför åtta sorter som mätts på samma sätt. Kolumnen ”I indexet” räknar sortrena oljor i [Polyfenolindex]({href}), var och en med sina egna laboratorievärden.",
       average: "genomsnitt {mean}",
       upTo: "enskilda oljor upp till {high}",

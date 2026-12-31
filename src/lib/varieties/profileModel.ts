@@ -220,7 +220,7 @@ function trTile(lang: string, x: Tile): Tile {
     : x.vis.kind === "links" ? { ...x.vis, items: x.vis.items.map((it) => ({ ...it, t: T(it.t) })) }
     : x.vis.kind === "season" ? x.vis
     : x.vis;
-  return { ...x, label: T(x.label), question: T(x.question), value: x.value ? T(x.value) : x.value, sub: x.sub ? T(x.sub) : x.sub, vis };
+  return { ...x, label: T(x.label), question: T(x.question), value: x.value ? T(x.value) : x.value, unit: x.unit ? T(x.unit) : x.unit, sub: x.sub ? T(x.sub) : x.sub, vis };
 }
 
 /** Kilograms of olives per litre of oil, rounded to the half kilo: [at the low yield, at the high yield]. */

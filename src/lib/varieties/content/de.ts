@@ -29,8 +29,8 @@ export const de: VarietyContent = {
   atlas: {
     stage: {
       eyebrow: "Olivenatlas",
-      h1: "26 Olivensorten auf der Karte",
-      lead: "Neun Länder, 26 Sorten. Mit dem Mauszeiger über einer Sorte erscheint ihre Steckbriefkarte; das vollständige Profil zeigt Frucht, Geschmack und Polyphenole aus veröffentlichten Studien.",
+      h1: "27 Olivensorten auf der Karte",
+      lead: "Neun Länder, 27 Sorten. Mit dem Mauszeiger über einer Sorte erscheint ihre Steckbriefkarte; das vollständige Profil zeigt Frucht, Geschmack und Polyphenole aus veröffentlichten Studien.",
       legend: "Jede Farbe steht für ein Land",
     },
     views: { map: "Karte", collection: "Sammlung", compare: "Vergleich" },
@@ -56,7 +56,7 @@ export const de: VarietyContent = {
       noFigure: "Kein veröffentlichter Wert",
     },
     collection: {
-      h2: "Alle 26 Sorten",
+      h2: "Alle 27 Sorten",
       lead: "Nach Land filtern oder nach jedem Wert der Karte sortieren.",
       all: "Alle",
       sort: "Sortieren",
@@ -77,7 +77,7 @@ export const de: VarietyContent = {
       back: "Olivenatlas",
       prev: "Vorige Sorte",
       next: "Nächste Sorte",
-      of: "von 26",
+      of: "von 27",
       vitals: {
         h2: "{variety} in Zahlen",
         poly: "Polyphenole",
@@ -116,16 +116,16 @@ export const de: VarietyContent = {
     },
   },
   hub: {
-    title: "26 Olivenölsorten im Vergleich | ATTIMO",
+    title: "27 Olivenölsorten im Vergleich | ATTIMO",
     description: "Coratina, Koroneiki, Picual, Arbequina und 22 weitere Olivensorten: wo jede wächst, wie ihr Öl schmeckt, ihre Polyphenolspanne aus veröffentlichten Studien und die Öle jeder Sorte im Polyphenol-Index.",
     eyebrow: "Atlas der Olivensorten",
-    h1: "26 Olivenölsorten im Vergleich nach Geschmack und Polyphenolen",
+    h1: "27 Olivenölsorten im Vergleich nach Geschmack und Polyphenolen",
     lead: "Die Olivensorte bestimmt den Großteil des Geschmacks eines Öls und wie hoch seine Polyphenole steigen können: die Verbindungen hinter der Bitterkeit, dem pfeffrigen Kratzen im Hals und vielen gesundheitlichen Wirkungen von Olivenöl. Zu jeder Sorte stehen hier die Herkunftsregion, den Geschmack, eine Polyphenolspanne aus einer veröffentlichten Studie und die Öle aus dieser Sorte im [Polyphenol-Index](/de/olivenoel-polyphenol-index), mit ihren Laborwerten.",
     mapCaption: "Herkunftsregion jeder Sorte im Atlas",
     nav: { map: "Karte", table: "Tabelle", compare: "Vergleich", how: "Unterschiede" },
     table: {
-      eyebrow: "Alle 26 Sorten",
-      h2: "26 Olivensorten nach Land, Geschmack und Polyphenolspanne",
+      eyebrow: "Alle 27 Sorten",
+      h2: "27 Olivensorten nach Land, Geschmack und Polyphenolspanne",
       lead: "Jede Zeile nennt das Herkunftsland einer Sorte, wie kräftig ihr Öl schmeckt, wofür es verwendet wird und eine Polyphenolspanne aus der darunter genannten Studie. Jede Spalte lässt sich sortieren. Spannen aus verschiedenen Labormethoden lassen sich nicht eins zu eins vergleichen; der nächste Abschnitt vergleicht acht Sorten, die auf dieselbe Weise gemessen wurden. Die Index-Spalte zählt sortenreine Öle im [Polyphenol-Index]({href}), jedes mit eigenen Laborwerten.",
       average: "Durchschnitt {mean}",
       upTo: "einzelne Öle bis {high}",

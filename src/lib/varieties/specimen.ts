@@ -35,6 +35,7 @@ import chemlali from "@/assets/varieties/chemlali.webp?url";
 import tsounati from "@/assets/varieties/tsounati.webp?url";
 import carolea from "@/assets/varieties/carolea.webp?url";
 import maurino from "@/assets/varieties/maurino.webp?url";
+import taggiasca from "@/assets/varieties/taggiasca.webp?url";
 
 export interface SpecimenPhoto {
   src: string;
@@ -91,6 +92,7 @@ export const PHOTOS: Record<VarietySlug, SpecimenPhoto> = {
   tsounati: { src: tsounati, kind: "fruit", focal: "50% 35%", token: { at: "50% 14%", zoom: 2.4 }, author: "Jenny Smith, USDA-ARS", ...PD_US, page: GRIN(1003634) },
   carolea: { src: carolea, kind: "fruit", focal: "55% 55%", token: { at: "62% 40%", zoom: 1.6 }, author: "Timpanaro et al., Horticulturae 2023", ...BY4, page: "https://doi.org/10.3390/horticulturae9040496" },
   maurino: { src: maurino, kind: "fruit", focal: "50% 35%", token: { at: "50% 14%", zoom: 2.4 }, author: "Jenny Smith, USDA-ARS", ...PD_US, page: GRIN(1003487) },
+  taggiasca: { src: taggiasca, kind: "fruit", focal: "50% 60%", token: { at: "48% 66%", zoom: 1.7 }, author: "MerchantAdventurer", ...BYSA, page: COMMONS("Taggiasca at veraison.jpg") },
 };
 
 /**
@@ -102,7 +104,7 @@ export const FRUIT: Record<VarietySlug, 1 | 2 | 3 | null> = {
   koroneiki: 1, manaki: null, kalamon: 3, picual: 2, arbequina: 1, hojiblanca: 3, chetoui: 2, galega: 2,
   // Round 9 (IOC class, or grams from the r9 notes where IOC gives none).
   bjelica: 2, oblica: 3, memecik: 3, cornicabra: 2, arbosana: 1, "picholine-marocaine": 2, cobrancosa: 2,
-  chemlali: 1, tsounati: 2, carolea: 3, maurino: 2,
+  chemlali: 1, tsounati: 2, carolea: 3, maurino: 2, taggiasca: 2, // Regione Liguria 2006: medium
 };
 
 /**
@@ -115,7 +117,7 @@ export const RIPENING: Record<VarietySlug, [1 | 2 | 3, 1 | 2 | 3] | null> = {
   picholine: [3, 3], koroneiki: [1, 2], manaki: null, kalamon: [3, 3], picual: [1, 1], arbequina: null,
   hojiblanca: [3, 3], chetoui: [2, 2], galega: [1, 1],
   bjelica: [3, 3], oblica: [1, 1], memecik: null, cornicabra: [3, 3], arbosana: [3, 3], "picholine-marocaine": null,
-  cobrancosa: [2, 2], chemlali: [1, 1], tsounati: [3, 3], carolea: [3, 3], maurino: [1, 1],
+  cobrancosa: [2, 2], chemlali: [1, 1], tsounati: [3, 3], carolea: [3, 3], maurino: [1, 1], taggiasca: [3, 3],
 };
 
 /** One colour per country, used for its pins, its card mark and the map legend. */
@@ -133,7 +135,7 @@ export const COUNTRY_COLOUR: Record<CountryKey, string> = {
 
 /** Atlas order: the specimen number on each card, grouped by country. */
 export const ATLAS_ORDER: VarietySlug[] = [
-  "coratina", "peranzana", "frantoio", "leccino", "moraiolo", "maurino", "carolea", "nocellara",
+  "coratina", "peranzana", "frantoio", "leccino", "moraiolo", "maurino", "taggiasca", "carolea", "nocellara",
   "picholine",
   "bjelica", "oblica",
   "koroneiki", "manaki", "kalamon", "tsounati",
@@ -170,6 +172,7 @@ export const PINS: Record<VarietySlug, { x: number; y: number; side: "l" | "r" |
   bjelica: { x: 676, y: 28, side: "r" },
   oblica: { x: 760, y: 104, side: "r" },
   maurino: { x: 478, y: 132, side: "l" },
+  taggiasca: { x: 432, y: 24, side: "l" },
   carolea: { x: 700, y: 262, side: "r" },
   chemlali: { x: 548, y: 432, side: "r" },
   tsounati: { x: 880, y: 426, side: "r" },

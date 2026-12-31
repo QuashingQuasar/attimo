@@ -31,6 +31,7 @@ const EXTRA_RANGES: Partial<Record<VarietySlug, LabRange>> = {
   nocellara: { low: 140, high: 470, kind: "typical", min: 64, max: 581, n: 11, studies: 4 },
   carolea: { low: 230, high: 460, kind: "typical", min: 181, max: 716, n: 12, studies: 3 },
   maurino: { low: 259, high: 633, kind: "span", min: 259, max: 633, n: 4, studies: 2 },
+  taggiasca: { low: 230, high: 381, kind: "span", min: 230, max: 381, n: 4, studies: 2 },
   picholine: { low: 93, high: 370, kind: "span", min: 93, max: 370, n: 3, studies: 3 },
   "picholine-marocaine": { low: 260, high: 849, kind: "span", min: 260, max: 849, n: 6, studies: 5 },
   koroneiki: { low: 90, high: 500, kind: "typical", min: 39, max: 718, n: 38, studies: 18 },
@@ -83,6 +84,7 @@ export const RIPEN_MONTHS: Record<VarietySlug, [number, number] | null> = {
   bjelica: [10, 12], oblica: [9, 11], memecik: [11, 12], cornicabra: null, arbosana: null,
   "picholine-marocaine": [10, 12], cobrancosa: [10, 12], chemlali: [10, 12], tsounati: [12, 14],
   carolea: [11, 12], maurino: [10, 11],
+  taggiasca: [11, 14], // Italia.it, November to February
 };
 export const SEASON = [9, 10, 11, 12, 13, 14];
 export const MONTH_SHORT: Record<number, string> = { 9: "Sep", 10: "Oct", 11: "Nov", 12: "Dec", 13: "Jan", 14: "Feb" };

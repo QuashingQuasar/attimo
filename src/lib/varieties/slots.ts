@@ -315,6 +315,18 @@ export const SLOTS: Record<VarietySlug, Slots> = {
     alsoCalled: { v: "Mastoidis, Athinolia", src: s("ioc-tsounati") },
     nameOrigin: null,
   },
+  taggiasca: {
+    ripening: { v: "Late and slow; picked in stages, depending on altitude", src: s("pgi-taggiasche", "pdo-riviera-ligure") },
+    yield: null, // sources disagree: "high" in OleaDB, 9–11% in one 2020 mill trial in Imperia (Grillo 2022)
+    table: { v: "Grown for oil and for table olives, cured in brine", level: 2, src: s("pgi-taggiasche") },
+    tree: { v: "High, regular crops; partly pollinates itself", vigour: 2.5, src: s("oleadb-taggiasca") },
+    tolerates: null,
+    vulnerable: [{ t: "Frost", src: s("pgi-taggiasche") }, { t: "Olive fruit fly", src: s("liguria2006") }, { t: "Peacock spot", src: s("liguria2006") }, { t: "Olive knot", src: s("liguria2006") }],
+    area: { v: "About 90% of the olive trees in the province of Imperia", src: s("rellini2022") },
+    grownIn: { v: "Liguria, in the provinces of Imperia and Savona; also the United States", src: s("pdo-riviera-ligure", "nyiooc") },
+    alsoCalled: { v: "Gentile, Giuggiolina", src: s("pdo-riviera-ligure") },
+    nameOrigin: { v: "Taggia, the Ligurian town where Benedictine monks planted the first trees", src: s("pgi-taggiasche") },
+  },
   carolea: {
     ripening: { v: "Late; picked in November and December", src: s("ioc-carolea", "pdo-lametia") },
     yield: { v: "18–22% of the fruit's weight", pct: [18, 22], src: s("ioc-carolea") },

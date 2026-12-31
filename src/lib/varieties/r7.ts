@@ -50,6 +50,7 @@ export const BLEND: Partial<Record<VarietySlug, { partners: string[]; rule: stri
   cobrancosa: { partners: ["Galega", "Cordovil de Serpa", "Lentisca", "Verdeal Transmontana", "Madural"], rule: "Ribatejo oil, from Portugal, is at least 55% Galega with at most 45% Cobrançosa.", src: ["pdo-ribatejo"] },
   tsounati: { partners: ["Koroneiki", "Throumbolia"], rule: "Selino oil, from western Crete, is at least 60% Tsounati with at most 40% Koroneiki.", src: ["pdo-selino"] },
   carolea: { partners: [], rule: "Lametia oil, from Calabria, must be at least 90% Carolea.", src: ["pdo-lametia"] },
+  taggiasca: { partners: ["Lavagnina", "Razzola", "Pignola", "Frantoio", "Leccino"], rule: "Riviera Ligure oil can come from 28 local varieties, alone or together; almost all of it is Taggiasca.", src: ["pdo-riviera-ligure"] },
   maurino: { partners: ["Frantoio", "Leccino", "Moraiolo", "Correggiolo"], rule: "Terre di Siena oil, from Tuscany, allows up to 15% Maurino beside Frantoio, Correggiolo, Leccino and Moraiolo.", src: ["pdo-terre-di-siena"] },
 };
 
@@ -82,6 +83,7 @@ export const NAME_TRAP: Partial<Record<VarietySlug, { v: string; src: string[] }
   cobrancosa: { v: "Verdeal Cobrançosa is Cobrançosa; Verdeal Transmontana is a different variety", src: ["ioc-cobrancosa"] },
   tsounati: { v: "Sold as Athinolia in Laconia; no DNA study has compared the two yet", src: ["ioc-tsounati"] },
   carolea: { v: "Borgese is listed both as another name for Carolea and as a variety of its own", src: ["ioc-carolea", "muzzalupo2012"] },
+  taggiasca: { v: "Same DNA as Frantoio, the main oil olive of Tuscany, in 2 studies", src: ["mousavi2017", "dagostino2018"] },
   maurino: { v: "Corno maurino is another name for Razzola, a Ligurian variety", src: ["muzzalupo2012"] },
 };
 
@@ -104,6 +106,7 @@ export const GROVE: Partial<Record<VarietySlug, { v: string; src: string[] }>> =
   bjelica: { v: "Traditional terraced groves, which make machine harvesting hard", src: ["pdo-slovenska-istra"] },
   memecik: { v: "Traditional rain-fed groves, often on mountain slopes", src: ["ioc-memecik", "pdo-milas"] },
   cobrancosa: { v: "Traditional and irrigated groves; in a hedgerow trial since 2002 it gave as much fruit per tree as Arbequina", src: ["ferro2020", "bentodias2024"] },
+  taggiasca: { v: "Terraces held up by dry-stone walls, on slopes up to about 800 m above the sea", src: ["pdo-riviera-ligure", "pgi-taggiasche"] },
   carolea: { v: "Traditional groves; the Lametia rules allow new groves of up to 400 trees per hectare", src: ["pdo-lametia"] },
 };
 
@@ -121,4 +124,6 @@ export const AWARDS: Partial<Record<VarietySlug, { total: number; y2026: number;
   cornicabra: { total: 26, y2026: 0, gold: 77 }, arbosana: { total: 37, y2026: 2, gold: 54 }, cobrancosa: { total: 48, y2026: 8, gold: 60 },
   chemlali: { total: 48, y2026: 4, gold: 46 }, tsounati: { total: 29, y2026: 3, gold: 66 }, carolea: { total: 16, y2026: 2, gold: 31 },
   maurino: { total: 6, y2026: 1, gold: 100 },
+  // Read 31 Dec 2026, same feed; "Organic Blend" (listed with Taggiasca alone) is left out.
+  taggiasca: { total: 11, y2026: 1, gold: 45 },
 };

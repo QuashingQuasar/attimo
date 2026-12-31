@@ -29,8 +29,8 @@ export const pl: VarietyContent = {
   atlas: {
     stage: {
       eyebrow: "Atlas oliwek",
-      h1: "26 odmian oliwek na mapie",
-      lead: "Dziewięć krajów, 26 odmian. Najedź na odmianę, żeby zobaczyć jej kartę, albo otwórz pełny profil: owoc, smak i polifenole z opublikowanych badań.",
+      h1: "27 odmian oliwek na mapie",
+      lead: "Dziewięć krajów, 27 odmian. Najedź na odmianę, żeby zobaczyć jej kartę, albo otwórz pełny profil: owoc, smak i polifenole z opublikowanych badań.",
       legend: "Każdy kolor to inny kraj",
     },
     views: { map: "Mapa", collection: "Kolekcja", compare: "Porównanie" },
@@ -56,7 +56,7 @@ export const pl: VarietyContent = {
       noFigure: "Brak opublikowanych danych",
     },
     collection: {
-      h2: "Wszystkie 26 okazów",
+      h2: "Wszystkie 27 okazów",
       lead: "Filtruj według kraju albo sortuj według dowolnej wartości z karty.",
       all: "Wszystkie",
       sort: "Sortuj",
@@ -77,7 +77,7 @@ export const pl: VarietyContent = {
       back: "Atlas oliwek",
       prev: "Poprzednia odmiana",
       next: "Następna odmiana",
-      of: "z 26",
+      of: "z 27",
       vitals: {
         h2: "{variety} w liczbach",
         poly: "Polifenole",
@@ -116,16 +116,16 @@ export const pl: VarietyContent = {
     },
   },
   hub: {
-    title: "Odmiany oliwek: porównanie 26 odmian oliwy | ATTIMO",
+    title: "Odmiany oliwek: porównanie 27 odmian oliwy | ATTIMO",
     description: "Coratina, Koroneiki, Picual, Arbequina i 22 inne odmiany oliwek: gdzie rośnie każda z nich, jak smakuje jej oliwa, jej zakres polifenoli z opublikowanych badań i oliwy z każdej odmiany w Indeksie Polifenoli.",
     eyebrow: "Atlas odmian oliwek",
-    h1: "26 odmian oliwy porównanych pod względem smaku i polifenoli",
+    h1: "27 odmian oliwy porównanych pod względem smaku i polifenoli",
     lead: "Odmiana oliwki w dużej mierze decyduje o smaku oliwy i o tym, jak wysoko może sięgnąć zawartość jej polifenoli: związków odpowiedzialnych za gorycz, pieprzne drapanie w gardle i wiele prozdrowotnych efektów oliwy. Przy każdej odmianie podajemy jej region pochodzenia, smak, zakres polifenoli z opublikowanego badania i tłoczone z niej oliwy w [Indeksie Polifenoli](/pl/indeks-polifenoli-oliwy), z ich wynikami z laboratorium.",
     mapCaption: "Region pochodzenia każdej odmiany w atlasie",
     nav: { map: "Mapa", table: "Tabela", compare: "Porównanie", how: "Czym się różnią" },
     table: {
-      eyebrow: "Wszystkie 26 odmian",
-      h2: "26 odmian oliwek według kraju, smaku i zakresu polifenoli",
+      eyebrow: "Wszystkie 27 odmian",
+      h2: "27 odmian oliwek według kraju, smaku i zakresu polifenoli",
       lead: "Każdy wiersz podaje kraj pochodzenia odmiany, intensywność smaku jej oliwy, jej zastosowanie i zakres polifenoli z badania podanego pod wynikiem. Możesz sortować według dowolnej kolumny. Zakresów zmierzonych różnymi metodami laboratoryjnymi nie da się porównać jeden do jednego; następna sekcja porównuje osiem odmian zmierzonych w ten sam sposób. Kolumna Indeksu liczy jednoodmianowe oliwy w [Indeksie Polifenoli]({href}), każdą z własnymi wynikami z laboratorium.",
       average: "średnio {mean}",
       upTo: "pojedyncze oliwy do {high}",

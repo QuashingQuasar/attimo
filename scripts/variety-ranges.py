@@ -58,7 +58,7 @@ def compute():
         out[v].update(min=int(lo + .5), max=int(hi + .5), n=b["n"], studies=len(b["studies"]))
     return out
 
-ORDER = ["coratina", "peranzana", "frantoio", "leccino", "moraiolo", "nocellara", "carolea", "maurino", "picholine", "picholine-marocaine", "koroneiki", "picual", "arbequina", "arbosana", "hojiblanca", "cornicabra", "chetoui", "galega", "cobrancosa", "chemlali", "bjelica", "oblica", "memecik", "kalamon", "manaki", "tsounati"]
+ORDER = ["coratina", "peranzana", "frantoio", "leccino", "moraiolo", "nocellara", "carolea", "maurino", "taggiasca", "picholine", "picholine-marocaine", "koroneiki", "picual", "arbequina", "arbosana", "hojiblanca", "cornicabra", "chetoui", "galega", "cobrancosa", "chemlali", "bjelica", "oblica", "memecik", "kalamon", "manaki", "tsounati"]
 
 def block(r):
     lines = []

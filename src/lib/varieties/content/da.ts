@@ -29,8 +29,8 @@ export const da: VarietyContent = {
   atlas: {
     stage: {
       eyebrow: "Olivenatlas",
-      h1: "26 olivensorter på et kort",
-      lead: "Ni lande, 26 sorter. Hold musen over en sort for at se dens sortskort, eller åbn den for hele profilen: frugten, smagen og polyfenolerne fra offentliggjorte studier.",
+      h1: "27 olivensorter på et kort",
+      lead: "Ni lande, 27 sorter. Hold musen over en sort for at se dens sortskort, eller åbn den for hele profilen: frugten, smagen og polyfenolerne fra offentliggjorte studier.",
       legend: "Hver farve er et land",
     },
     views: { map: "Kort", collection: "Samling", compare: "Sammenlign" },
@@ -56,7 +56,7 @@ export const da: VarietyContent = {
       noFigure: "Intet offentliggjort tal",
     },
     collection: {
-      h2: "Alle 26 sorter",
+      h2: "Alle 27 sorter",
       lead: "Filtrér efter land, eller sortér efter et hvilket som helst tal på kortet.",
       all: "Alle",
       sort: "Sortér",
@@ -77,7 +77,7 @@ export const da: VarietyContent = {
       back: "Olivenatlas",
       prev: "Forrige sort",
       next: "Næste sort",
-      of: "af 26",
+      of: "af 27",
       vitals: {
         h2: "{variety} i tal",
         poly: "Polyfenoler",
@@ -116,16 +116,16 @@ export const da: VarietyContent = {
     },
   },
   hub: {
-    title: "26 olivensorter sammenlignet | ATTIMO",
+    title: "27 olivensorter sammenlignet | ATTIMO",
     description: "Coratina, Koroneiki, Picual, Arbequina og 22 andre olivensorter: hvor hver sort vokser, hvordan olien smager, polyfenolintervallet fra offentliggjorte studier og sortens olier i Polyfenolindekset.",
     eyebrow: "Atlas over olivensorter",
-    h1: "26 olivensorter sammenlignet på smag og polyfenoler",
+    h1: "27 olivensorter sammenlignet på smag og polyfenoler",
     lead: "Olivensorten bestemmer det meste af en olies smag, og hvor højt dens polyfenoler kan nå: de forbindelser, der står bag bitterheden, det peberagtige stik i halsen og mange af olivenoliens sundhedseffekter. Hver sort her har sin hjemegn, sin smag, et polyfenolinterval fra et offentliggjort studie og de olier, der er presset af den, i [Polyfenolindekset](/dk/olivenolie-polyfenolindeks), med deres laboratorietal.",
     mapCaption: "Hjemegn for hver sort i atlasset",
     nav: { map: "Kort", table: "Tabel", compare: "Sammenligning", how: "Forskelle" },
     table: {
-      eyebrow: "Alle 26 sorter",
-      h2: "26 olivensorter efter land, smag og polyfenolinterval",
+      eyebrow: "Alle 27 sorter",
+      h2: "27 olivensorter efter land, smag og polyfenolinterval",
       lead: "Hver række viser en sorts hjemland, hvor kraftigt olien smager, hvad den bruges til, og et polyfenolinterval fra det studie, der er nævnt under tallet. Sortér efter en hvilken som helst kolonne. Intervaller målt med forskellige laboratoriemetoder kan ikke sammenlignes én til én; næste afsnit sammenligner otte sorter målt på samme måde. Kolonnen ”I indekset” tæller enkeltsortsolier i [Polyfenolindekset]({href}), hver med sine egne laboratorietal.",
       average: "gennemsnit {mean}",
       upTo: "enkelte olier op til {high}",

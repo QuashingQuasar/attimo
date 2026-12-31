@@ -30,8 +30,8 @@ export const en: VarietyContent = {
   atlas: {
     stage: {
       eyebrow: "The olive atlas",
-      h1: "26 olive varieties, mapped",
-      lead: "Nine countries, 26 varieties. Hover a variety for its specimen card, or open it for the full profile: its fruit, its flavour and its polyphenols from published studies.",
+      h1: "27 olive varieties, mapped",
+      lead: "Nine countries, 27 varieties. Hover a variety for its specimen card, or open it for the full profile: its fruit, its flavour and its polyphenols from published studies.",
       legend: "Each colour is a country",
     },
     views: { map: "Map", collection: "Collection", compare: "Compare" },
@@ -57,7 +57,7 @@ export const en: VarietyContent = {
       noFigure: "No published figure",
     },
     collection: {
-      h2: "All 26 specimens",
+      h2: "All 27 specimens",
       lead: "Filter by country or sort by any figure on the card.",
       all: "All",
       sort: "Sort",
@@ -78,7 +78,7 @@ export const en: VarietyContent = {
       back: "Olive atlas",
       prev: "Previous variety",
       next: "Next variety",
-      of: "of 26",
+      of: "of 27",
       vitals: {
         h2: "{variety} in figures",
         poly: "Polyphenols",
@@ -117,16 +117,16 @@ export const en: VarietyContent = {
     },
   },
   hub: {
-    title: "26 Olive Oil Varieties Compared | ATTIMO",
+    title: "27 Olive Oil Varieties Compared | ATTIMO",
     description: "Coratina, Koroneiki, Picual, Arbequina and 22 more olive varieties: where each grows, how its oil tastes, its polyphenol range from published studies and the oils of each variety in the Polyphenol Index.",
     eyebrow: "Olive variety atlas",
-    h1: "26 olive oil varieties compared on flavour and polyphenols",
+    h1: "27 olive oil varieties compared on flavour and polyphenols",
     lead: "The variety of olive sets most of an oil's flavour and how high its polyphenols can go: the compounds behind the bitterness, the peppery catch in the throat and many of olive oil's health effects. Each variety here has its home region, its flavour, a polyphenol range from a published study and the oils made from it in the [Polyphenol Index](/polyphenol-index), with their lab figures.",
     mapCaption: "Home region of each variety in the atlas",
     nav: { map: "Map", table: "Table", compare: "Comparison", how: "How they differ" },
     table: {
-      eyebrow: "All 26 varieties",
-      h2: "26 olive varieties by country, flavour and polyphenol range",
+      eyebrow: "All 27 varieties",
+      h2: "27 olive varieties by country, flavour and polyphenol range",
       lead: "Each row gives a variety's home country, how strong its oil tastes, what it is used for and a polyphenol range from the study named under it. Sort by any column. Ranges measured by different lab methods do not compare one to one; the next section compares eight varieties measured the same way. The Index column counts single-variety oils in the [Polyphenol Index]({href}), each with its own lab figures.",
       average: "average {mean}",
       upTo: "single oils up to {high}",

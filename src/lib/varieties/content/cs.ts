@@ -29,8 +29,8 @@ export const cs: VarietyContent = {
   atlas: {
     stage: {
       eyebrow: "Atlas oliv",
-      h1: "26 odrůd oliv na mapě",
-      lead: "Devět zemí, 26 odrůd. Najeď myší na odrůdu a uvidíš její kartu, nebo ji otevři a přečti si celý profil: plod, chuť a polyfenoly podle publikovaných studií.",
+      h1: "27 odrůd oliv na mapě",
+      lead: "Devět zemí, 27 odrůd. Najeď myší na odrůdu a uvidíš její kartu, nebo ji otevři a přečti si celý profil: plod, chuť a polyfenoly podle publikovaných studií.",
       legend: "Každá barva je jedna země",
     },
     views: { map: "Mapa", collection: "Sbírka", compare: "Srovnání" },
@@ -56,7 +56,7 @@ export const cs: VarietyContent = {
       noFigure: "Žádná publikovaná hodnota",
     },
     collection: {
-      h2: "Všech 26 odrůd",
+      h2: "Všech 27 odrůd",
       lead: "Filtruj podle země nebo řaď podle kteréhokoli údaje na kartě.",
       all: "Vše",
       sort: "Řadit",
@@ -77,7 +77,7 @@ export const cs: VarietyContent = {
       back: "Atlas oliv",
       prev: "Předchozí odrůda",
       next: "Další odrůda",
-      of: "z 26",
+      of: "z 27",
       vitals: {
         h2: "{variety} v číslech",
         poly: "Polyfenoly",
@@ -116,16 +116,16 @@ export const cs: VarietyContent = {
     },
   },
   hub: {
-    title: "26 odrůd olivového oleje ve srovnání | ATTIMO",
+    title: "27 odrůd olivového oleje ve srovnání | ATTIMO",
     description: "Coratina, Koroneiki, Picual, Arbequina a 22 dalších odrůd oliv: kde která roste, jak chutná její olej, rozpětí polyfenolů z publikovaných studií a oleje každé odrůdy v Indexu polyfenolů.",
     eyebrow: "Atlas odrůd oliv",
-    h1: "26 odrůd olivového oleje ve srovnání chuti a polyfenolů",
+    h1: "27 odrůd olivového oleje ve srovnání chuti a polyfenolů",
     lead: "Odrůda olivy určuje většinu chuti oleje a to, jak vysoko můžou jít jeho polyfenoly: látky, které stojí za hořkostí, pepřovým škrábáním v krku a mnoha zdravotními účinky olivového oleje. U každé odrůdy tu najdeš domovský region, chuť, rozpětí polyfenolů z publikované studie a oleje z ní vyrobené v [Indexu polyfenolů](/cz/index-polyfenolu-olivoveho-oleje), s jejich laboratorními hodnotami.",
     mapCaption: "Domovský region každé odrůdy v atlasu",
     nav: { map: "Mapa", table: "Tabulka", compare: "Srovnání", how: "Čím se liší" },
     table: {
-      eyebrow: "Všech 26 odrůd",
-      h2: "26 odrůd oliv podle země, chuti a rozpětí polyfenolů",
+      eyebrow: "Všech 27 odrůd",
+      h2: "27 odrůd oliv podle země, chuti a rozpětí polyfenolů",
       lead: "Každý řádek uvádí domovskou zemi odrůdy, jak silně chutná její olej, k čemu se používá, a rozpětí polyfenolů ze studie uvedené pod ním. Řadit můžeš podle kteréhokoli sloupce. Rozpětí měřená různými laboratorními metodami nejde srovnávat jedna ku jedné; další sekce srovnává osm odrůd měřených stejně. Sloupec Index počítá jednoodrůdové oleje v [Indexu polyfenolů]({href}), každý s vlastními laboratorními hodnotami.",
       average: "průměr {mean}",
       upTo: "jednotlivé oleje až {high}",

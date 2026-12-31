@@ -856,6 +856,43 @@ export const varieties: VarietyContent["varieties"] = {
     ],
   },
 
+  taggiasca: {
+    title: "Olivový olej Taggiasca: polyfenoly, chuť a původ",
+    description: "Taggiasca, oliva Ligurie: její jemný mandlový olej, polyfenoly z publikovaných studií a DNA, kterou sdílí s odrůdou Frantoio.",
+    h1: "Taggiasca, oliva Ligurie",
+    lead: "Taggiasca je hlavní odrůda oliv v západní Ligurii, na pobřeží mezi Savonou a francouzskou hranicí. Dává olej i stolní olivy. Její olej chutná po čerstvé mandli, s trochou trávy a artyčoku. Hořkost a štiplavost má lehkou.",
+    region: "Západní Ligurie",
+    flavour: "Čerstvá mandle, s trochou trávy a artyčoku; lehká hořkost a štiplavost",
+    notes: ["Čerstvá mandle", "Tráva", "Artyčok"],
+    facts: [
+      { label: "Podíl", text: "Asi 90 % olivovníků v provincii Imperia", source: "rellini2022" },
+      { label: "Zrání", text: "Pozdní a pomalé; sklízí se od listopadu do února", source: "italia-taggiasca" },
+      { label: "Strom", text: "Vysoké, pravidelné sklizně; částečně se opyluje sám", source: "oleadb-taggiasca" },
+      { label: "Klima", text: "Náchylná k mrazu", source: "pgi-taggiasche" },
+      { label: "Choroby a škůdci", text: "Náchylná k vrtuli olivové, skvrnitosti listů a nádorovitosti", source: "liguria2006" },
+    ],
+    sections: [
+      {
+        h2: "Téměř všechen olej Riviera Ligure pochází z odrůdy Taggiasca",
+        blocks: [
+          { p: "Riviera Ligure je chráněný olej z Ligurie. V průměrném roce se téměř všechen lisuje z odrůdy Taggiasca ([Riviera Ligure PDO, 2023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2023.078.01.0014.01.ENG)). Tamní pěstitelé tradičně sklízejí až do pozdní sezóny, a olej je díky tomu jemnější." },
+          { ul: [{ k: "Za syrova", t: "pesto, saláty, ryba vařená v páře." }, { k: "Vaření a pečení", t: "zelenina, marinády, koláče." }] },
+        ],
+      },
+      {
+        h2: "Taggiasca a Frantoio mají stejnou DNA",
+        blocks: [
+          { p: "2 studie DNA italských oliv nedokázaly odlišit odrůdu Taggiasca od odrůdy [Frantoio](/cz/odrudy-oliv/frantoio), hlavní olejné olivy Toskánska ([Mousavi et al., 2017](https://doi.org/10.3389/fpls.2017.01283); [D’Agostino et al., 2018](https://doi.org/10.1038/s41598-018-34207-y)). V Ligurii nese oliva jméno po městečku Taggia, kde benediktinští mniši vysadili první stromy v 10. století ([Olive taggiasche liguri PGI, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." },
+        ],
+      },
+      {
+        h2: "Stolní olivy Taggiasca mají od roku 2025 vlastní chráněný název",
+        blocks: [
+          { p: "Olive taggiasche liguri jsou olivy Taggiasca pěstované v Ligurii, které zrají ve slaném nálevu nejméně 45 dní. Chutnají sladce s lehkou hořkostí a dužina jde snadno od pecky ([Olive taggiasche liguri PGI, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." },
+        ],
+      },
+    ],
+  },
   carolea: {
     title: "Olivový olej Carolea: polyfenoly, chuť a původ",
     description: "Carolea, hlavní oliva Kalábrie: její travnatý olej, stolní olivy a olej Lametia, vyráběný téměř celý z ní.",

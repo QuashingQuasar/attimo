@@ -857,6 +857,43 @@ export const varieties: VarietyContent["varieties"] = {
     ],
   },
 
+  taggiasca: {
+    title: "Taggiasca-olijfolie: polyfenolen, smaak en herkomst",
+    description: "Taggiasca, de olijf van Ligurië: de milde olie met amandel, de polyfenolen uit gepubliceerde studies en het DNA dat ze deelt met Frantoio.",
+    h1: "Taggiasca, de olijf van Ligurië",
+    lead: "Taggiasca is de belangrijkste olijfvariëteit van West-Ligurië, de kust tussen Savona en de Franse grens. Ze geeft zowel olie als tafelolijven. De olie smaakt naar verse amandel, met wat gras en artisjok. De bitterheid en de peper zijn licht.",
+    region: "West-Ligurië",
+    flavour: "Verse amandel, met wat gras en artisjok; lichte bitterheid en peper",
+    notes: ["Verse amandel", "Gras", "Artisjok"],
+    facts: [
+      { label: "Aandeel", text: "Ongeveer 90% van de olijfbomen in de provincie Imperia", source: "rellini2022" },
+      { label: "Rijping", text: "Laat en traag; geplukt van november tot februari", source: "italia-taggiasca" },
+      { label: "Boom", text: "Hoge, regelmatige oogsten; bestuift zichzelf gedeeltelijk", source: "oleadb-taggiasca" },
+      { label: "Klimaat", text: "Gevoelig voor vorst", source: "pgi-taggiasche" },
+      { label: "Ziekten en plagen", text: "Gevoelig voor de olijfvlieg, pauwenoog en olijfknobbel", source: "liguria2006" },
+    ],
+    sections: [
+      {
+        h2: "Bijna alle Riviera Ligure-olie komt van Taggiasca",
+        blocks: [
+          { p: "Riviera Ligure is de beschermde olie van Ligurië. In een gemiddeld jaar wordt ze bijna volledig van Taggiasca geperst ([Riviera Ligure PDO, 2023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2023.078.01.0014.01.ENG)). De telers plukken er van oudsher tot laat in het seizoen, wat de olie milder maakt." },
+          { ul: [{ k: "Rauw", t: "pesto, salades, gestoomde vis." }, { k: "Koken en bakken", t: "groenten, marinades, cake." }] },
+        ],
+      },
+      {
+        h2: "Taggiasca en Frantoio hebben hetzelfde DNA",
+        blocks: [
+          { p: "2 DNA-studies van Italiaanse olijven konden Taggiasca niet onderscheiden van [Frantoio](/nl/olijfsoorten/frantoio), de belangrijkste olie-olijf van Toscane ([Mousavi et al., 2017](https://doi.org/10.3389/fpls.2017.01283); [D’Agostino et al., 2018](https://doi.org/10.1038/s41598-018-34207-y)). In Ligurië is de olijf genoemd naar het stadje Taggia, waar benedictijner monniken in de 10e eeuw de eerste bomen plantten ([Olive taggiasche liguri PGI, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." },
+        ],
+      },
+      {
+        h2: "Tafelolijven van Taggiasca hebben sinds 2025 een eigen beschermde naam",
+        blocks: [
+          { p: "Olive taggiasche liguri zijn Taggiasca-olijven die in Ligurië groeien en minstens 45 dagen in pekel rijpen. Ze smaken zoet met een lichte bitterheid, en het vruchtvlees komt makkelijk los van de pit ([Olive taggiasche liguri PGI, 2025](https://eur-lex.europa.eu/eli/C/2025/3097/oj/eng))." },
+        ],
+      },
+    ],
+  },
   carolea: {
     title: "Carolea-olijfolie: polyfenolen, smaak en herkomst",
     description: "Carolea, de belangrijkste olijf van Calabrië: de grasachtige olie, de tafelolijven en de olie van Lametia die bijna volledig van haar gemaakt wordt.",
