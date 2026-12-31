@@ -26,7 +26,7 @@ export const productContentCsMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOAKTIVNÍ POLYFENOLY", value: "1 094", unit: "mg/kg", avg: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
       { key: "oleocanthal", label: "OLEOKANTAL", value: "120", unit: "mg/kg", avg: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
       { key: "oleacin", label: "OLEACEIN", value: "187", unit: "mg/kg", avg: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
-      { key: "acidity", label: "KYSELOST", value: "0.19", unit: "%", avg: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
+      { key: "acidity", label: "KYSELOST", value: "0.19", unit: "%", avg: "limit EU 0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
     ],
     tabs: {
       details: {
@@ -94,9 +94,9 @@ export const productContentCsMap: Record<string, ProductContent> = {
         { label: "Polyfenoly", value: "1 094", unit: "mg/kg", standard: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
         { label: "Oleokantal", value: "120", unit: "mg/kg", standard: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
         { label: "Oleacein", value: "187", unit: "mg/kg", standard: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
-        { label: "Kyselost", value: "0.19", unit: "%", standard: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
-        { label: "Peroxidové číslo", value: "7.2", unit: "meq/kg", standard: "prům. ~20 meq/kg", description: "Ukazuje, jak čerstvý je olej. Nízké peroxidové číslo = méně oxidace." },
-        { label: "K270", value: "0.15", unit: "", standard: "prům. ~0,22", description: "Měří postup oxidace v čase. Nižší hodnota znamená čerstvější, lépe uchovaný olej." },
+        { label: "Kyselost", value: "0.19", unit: "%", standard: "limit EU 0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
+        { label: "Peroxidové číslo", value: "7.2", unit: "meq/kg", standard: "limit EU 20 meq/kg", description: "Ukazuje, jak čerstvý je olej. Nízké peroxidové číslo = méně oxidace." },
+        { label: "K270", value: "0.15", unit: "", standard: "limit EU 0,22", description: "Měří postup oxidace v čase. Nižší hodnota znamená čerstvější, lépe uchovaný olej." },
       ],
     },
     polyphenolValue: 1094,
@@ -132,7 +132,7 @@ export const productContentCsMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOAKTIVNÍ POLYFENOLY", value: "400", unit: "mg/kg", avg: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
       { key: "oleocanthal", label: "OLEOKANTAL", value: "137", unit: "mg/kg", avg: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
       { key: "oleacin", label: "OLEACEIN", value: "209", unit: "mg/kg", avg: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný se zdravím srdce a dlouhověkostí." },
-      { key: "acidity", label: "KYSELOST", value: "0.21%", unit: "", avg: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
+      { key: "acidity", label: "KYSELOST", value: "0.21%", unit: "", avg: "limit EU 0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
     ],
     tabs: {
       details: {
@@ -200,9 +200,9 @@ export const productContentCsMap: Record<string, ProductContent> = {
         { label: "Polyfenoly", value: "400", unit: "mg/kg", standard: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
         { label: "Oleokantal", value: "137", unit: "mg/kg", standard: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
         { label: "Oleacein", value: "209", unit: "mg/kg", standard: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný se zdravím srdce a dlouhověkostí." },
-        { label: "Kyselost", value: "0.21", unit: "%", standard: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
-        { label: "Peroxidové číslo", value: "7.8", unit: "meq/kg", standard: "prům. ~20 meq/kg", description: "Ukazuje, jak čerstvý je olej. Nízké peroxidové číslo = méně oxidace." },
-        { label: "K270", value: "0.11", unit: "", standard: "prům. ~0,22", description: "Měří postup oxidace v čase. Nižší hodnota znamená čerstvější, lépe uchovaný olej." },
+        { label: "Kyselost", value: "0.21", unit: "%", standard: "limit EU 0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
+        { label: "Peroxidové číslo", value: "7.8", unit: "meq/kg", standard: "limit EU 20 meq/kg", description: "Ukazuje, jak čerstvý je olej. Nízké peroxidové číslo = méně oxidace." },
+        { label: "K270", value: "0.11", unit: "", standard: "limit EU 0,22", description: "Měří postup oxidace v čase. Nižší hodnota znamená čerstvější, lépe uchovaný olej." },
       ],
     },
     polyphenolValue: 400,
@@ -228,7 +228,7 @@ export const productContentCsMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "POLYFENOLY", value: "389", unit: "mg/kg", avg: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
       { key: "oleocanthal", label: "OLEOKANTAL", value: "—", unit: "mg/kg", avg: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
       { key: "oleacin", label: "OLEACEIN", value: "—", unit: "mg/kg", avg: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
-      { key: "acidity", label: "KYSELOST", value: "0.13", unit: "%", avg: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
+      { key: "acidity", label: "KYSELOST", value: "0.13", unit: "%", avg: "limit EU 0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
     ],
     tabs: {
       details: {
@@ -296,9 +296,9 @@ export const productContentCsMap: Record<string, ProductContent> = {
         { label: "Polyfenoly", value: "389", unit: "mg/kg", standard: "prům. ~150 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
         { label: "Oleokantal", value: "—", unit: "mg/kg", standard: "prům. ~45 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
         { label: "Oleacein", value: "—", unit: "mg/kg", standard: "prům. ~20 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
-        { label: "Kyselost", value: "0.13", unit: "%", standard: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
-        { label: "Peroxidové číslo", value: "5.7", unit: "meq/kg", standard: "prům. ~20 meq/kg", description: "Ukazuje, jak čerstvý je olej. Nízké peroxidové číslo = méně oxidace." },
-        { label: "K270", value: "—", unit: "", standard: "prům. ~0,22", description: "Měří postup oxidace v čase. Nižší hodnota znamená čerstvější, lépe uchovaný olej." },
+        { label: "Kyselost", value: "0.13", unit: "%", standard: "limit EU 0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
+        { label: "Peroxidové číslo", value: "5.7", unit: "meq/kg", standard: "limit EU 20 meq/kg", description: "Ukazuje, jak čerstvý je olej. Nízké peroxidové číslo = méně oxidace." },
+        { label: "K270", value: "—", unit: "", standard: "limit EU 0,22", description: "Měří postup oxidace v čase. Nižší hodnota znamená čerstvější, lépe uchovaný olej." },
       ],
     },
     polyphenolValue: 389,
@@ -338,7 +338,7 @@ productContentCsMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
     { key: "polyphenols", label: "BIOAKTIVNÍ POLYFENOLY", value: "—", unit: "mg/kg", avg: "prům. ~180 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
     { key: "oleocanthal", label: "OLEOKANTAL", value: "—", unit: "mg/kg", avg: "prům. 10–30 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
     { key: "oleacin", label: "OLEACEIN", value: "—", unit: "mg/kg", avg: "prům. 10–30 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
-    { key: "acidity", label: "KYSELOST", value: "—", unit: "%", avg: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
+    { key: "acidity", label: "KYSELOST", value: "—", unit: "%", avg: "limit EU 0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
   ],
   tabs: {
     details: {
@@ -384,7 +384,7 @@ productContentCsMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       { label: "Polyfenoly", value: "—", unit: "mg/kg", standard: "prům. ~180 mg/kg", description: "Přírodní antioxidanty, kterým olivový olej vděčí za své zdravotní přínosy." },
       { label: "Oleokantal", value: "—", unit: "mg/kg", standard: "prům. <10 mg/kg", description: "Silná protizánětlivá látka, která se vyskytuje jen v olivovém oleji." },
       { label: "Oleacein", value: "—", unit: "mg/kg", standard: "prům. <40 mg/kg", description: "Silný antioxidant spojovaný s ochranou srdce a cév." },
-      { label: "Kyselost", value: "—", unit: "%", standard: "prům. ~0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
+      { label: "Kyselost", value: "—", unit: "%", standard: "limit EU 0,8 %", description: "Nižší kyselost znamená čerstvější olivy a vyšší kvalitu." },
     ],
   },
   polyphenolValue: 0,

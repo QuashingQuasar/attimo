@@ -25,7 +25,7 @@ export const productContentDaMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOAKTIVE POLYFENOLER", value: "1.094", unit: "mg/kg", avg: "gns. ~150mg/kg", description: "Naturlige antioxidanter, der giver olivenolien dens sundhedsmæssige fordele." },
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "120", unit: "mg/kg", avg: "gns. ~45mg/kg", description: "En stærk antiinflammatorisk forbindelse, der kun findes i olivenolie." },
       { key: "oleacin", label: "OLEACEIN", value: "187", unit: "mg/kg", avg: "gns. ~20mg/kg", description: "En kraftfuld antioxidant, der forbindes med beskyttelse af hjerte-kar-systemet." },
-      { key: "acidity", label: "SYRE", value: "0.19", unit: "%", avg: "gns. ~0.8%", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
+      { key: "acidity", label: "SYRE", value: "0.19", unit: "%", avg: "EU-grænse 0,8 %", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
     ],
     tabs: {
       details: {
@@ -93,9 +93,9 @@ export const productContentDaMap: Record<string, ProductContent> = {
         { label: "Polyfenoler", value: "1.094", unit: "mg/kg", standard: "gns. ~150 mg/kg", description: "Naturlige antioxidanter, der giver olivenolien dens sundhedsmæssige fordele." },
         { label: "Oleocanthal", value: "120", unit: "mg/kg", standard: "gns. ~45 mg/kg", description: "En stærk antiinflammatorisk forbindelse, der kun findes i olivenolie." },
         { label: "Oleacein", value: "187", unit: "mg/kg", standard: "gns. ~20 mg/kg", description: "En kraftfuld antioxidant, der forbindes med beskyttelse af hjerte-kar-systemet." },
-        { label: "Syre", value: "0.19", unit: "%", standard: "gns. ~0.8%", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
-        { label: "Peroxider", value: "7.2", unit: "meq/kg", standard: "gns. ~20 meq/kg", description: "Viser, hvor frisk olien er. Lavt peroxidtal = mindre oxidation." },
-        { label: "K270", value: "0.15", unit: "", standard: "gns. ~0.22", description: "Måler oxidation over tid. Lavere værdier tyder på en friskere, bedre konserveret olie." },
+        { label: "Syre", value: "0.19", unit: "%", standard: "EU-grænse 0,8 %", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
+        { label: "Peroxider", value: "7.2", unit: "meq/kg", standard: "EU-grænse 20 meq/kg", description: "Viser, hvor frisk olien er. Lavt peroxidtal = mindre oxidation." },
+        { label: "K270", value: "0.15", unit: "", standard: "EU-grænse 0,22", description: "Måler oxidation over tid. Lavere værdier tyder på en friskere, bedre konserveret olie." },
       ],
     },
     polyphenolValue: 1094,
@@ -131,7 +131,7 @@ export const productContentDaMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOAKTIVE POLYFENOLER", value: "400", unit: "mg/kg", avg: "gns. ~150mg/kg", description: "Naturlige antioxidanter, der giver olivenolien dens sundhedsmæssige fordele." },
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "137", unit: "mg/kg", avg: "gns. ~45mg/kg", description: "En stærk antiinflammatorisk forbindelse, der kun findes i olivenolie." },
       { key: "oleacin", label: "OLEACEIN", value: "209", unit: "mg/kg", avg: "gns. ~20mg/kg", description: "en stærk antioxidant, der forbindes med hjertesundhed og længere levetid" },
-      { key: "acidity", label: "SYRE", value: "0.21%", unit: "", avg: "gns. ~0.8%", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
+      { key: "acidity", label: "SYRE", value: "0.21%", unit: "", avg: "EU-grænse 0,8 %", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
     ],
     tabs: {
       details: {
@@ -199,9 +199,9 @@ export const productContentDaMap: Record<string, ProductContent> = {
         { label: "Polyfenoler", value: "400", unit: "mg/kg", standard: "gns. ~150 mg/kg", description: "Naturlige antioxidanter, der giver olivenolien dens sundhedsmæssige fordele." },
         { label: "Oleocanthal", value: "137", unit: "mg/kg", standard: "gns. ~45 mg/kg", description: "En stærk antiinflammatorisk forbindelse, der kun findes i olivenolie." },
         { label: "Oleacein", value: "209", unit: "mg/kg", standard: "gns. ~20 mg/kg", description: "En stærk antioxidant, der forbindes med hjertesundhed og længere levetid." },
-        { label: "Syre", value: "0.21", unit: "%", standard: "gns. ~0.8%", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
-        { label: "Peroxider", value: "7.8", unit: "meq/kg", standard: "gns. ~20 meq/kg", description: "Viser, hvor frisk olien er. Lavt peroxidtal = mindre oxidation." },
-        { label: "K270", value: "0.11", unit: "", standard: "gns. ~0.22", description: "Måler oxidation over tid. Lavere værdier tyder på en friskere, bedre konserveret olie." },
+        { label: "Syre", value: "0.21", unit: "%", standard: "EU-grænse 0,8 %", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
+        { label: "Peroxider", value: "7.8", unit: "meq/kg", standard: "EU-grænse 20 meq/kg", description: "Viser, hvor frisk olien er. Lavt peroxidtal = mindre oxidation." },
+        { label: "K270", value: "0.11", unit: "", standard: "EU-grænse 0,22", description: "Måler oxidation over tid. Lavere værdier tyder på en friskere, bedre konserveret olie." },
       ],
     },
     polyphenolValue: 400,
@@ -227,7 +227,7 @@ export const productContentDaMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "POLYFENOLER", value: "389", unit: "mg/kg", avg: "gns. ~150mg/kg", description: "Naturlige antioxidanter, der giver olivenolien dens sundhedsmæssige fordele." },
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "—", unit: "mg/kg", avg: "gns. ~45mg/kg", description: "En stærk antiinflammatorisk forbindelse, der kun findes i olivenolie." },
       { key: "oleacin", label: "OLEACEIN", value: "—", unit: "mg/kg", avg: "gns. ~20mg/kg", description: "En kraftfuld antioxidant, der forbindes med beskyttelse af hjerte-kar-systemet." },
-      { key: "acidity", label: "SYRE", value: "0.13", unit: "%", avg: "gns. ~0.8%", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
+      { key: "acidity", label: "SYRE", value: "0.13", unit: "%", avg: "EU-grænse 0,8 %", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
     ],
     tabs: {
       details: {
@@ -295,9 +295,9 @@ export const productContentDaMap: Record<string, ProductContent> = {
         { label: "Polyfenoler", value: "389", unit: "mg/kg", standard: "gns. ~150 mg/kg", description: "Naturlige antioxidanter, der giver olivenolien dens sundhedsmæssige fordele." },
         { label: "Oleocanthal", value: "—", unit: "mg/kg", standard: "gns. ~45 mg/kg", description: "En stærk antiinflammatorisk forbindelse, der kun findes i olivenolie." },
         { label: "Oleacein", value: "—", unit: "mg/kg", standard: "gns. ~20 mg/kg", description: "En kraftfuld antioxidant, der forbindes med beskyttelse af hjerte-kar-systemet." },
-        { label: "Syre", value: "0.13", unit: "%", standard: "gns. ~0.8%", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
-        { label: "Peroxider", value: "5.7", unit: "meq/kg", standard: "gns. ~20 meq/kg", description: "Viser, hvor frisk olien er. Lavt peroxidtal = mindre oxidation." },
-        { label: "K270", value: "—", unit: "", standard: "gns. ~0.22", description: "Måler oxidation over tid. Lavere værdier tyder på en friskere, bedre konserveret olie." },
+        { label: "Syre", value: "0.13", unit: "%", standard: "EU-grænse 0,8 %", description: "Lavere syre betyder friskere oliven og højere kvalitet." },
+        { label: "Peroxider", value: "5.7", unit: "meq/kg", standard: "EU-grænse 20 meq/kg", description: "Viser, hvor frisk olien er. Lavt peroxidtal = mindre oxidation." },
+        { label: "K270", value: "—", unit: "", standard: "EU-grænse 0,22", description: "Måler oxidation over tid. Lavere værdier tyder på en friskere, bedre konserveret olie." },
       ],
     },
     polyphenolValue: 389,
@@ -362,7 +362,7 @@ productContentDaMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       "label": "SYRE",
       "value": "—",
       "unit": "%",
-      "avg": "gns. ~0.8%",
+      "avg": "EU-grænse 0,8 %",
       "description": "Lavere syre betyder friskere oliven og højere kvalitet."
     }
   ],
@@ -476,7 +476,7 @@ productContentDaMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
         "label": "Syre",
         "value": "—",
         "unit": "%",
-        "standard": "gns. ~0.8%",
+        "standard": "EU-grænse 0,8 %",
         "description": "Lavere syre betyder friskere oliven og højere kvalitet."
       }
     ]

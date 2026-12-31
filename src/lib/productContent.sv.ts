@@ -25,7 +25,7 @@ export const productContentSvMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOAKTIVA POLYFENOLER", value: "1 094", unit: "mg/kg", avg: "genomsn. ~150mg/kg", description: "Naturliga antioxidanter som ger olivoljan dess hälsofördelar." }, // REVIEW
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "120", unit: "mg/kg", avg: "genomsn. ~45mg/kg", description: "En kraftfull antiinflammatorisk förening som är unik för olivolja." }, // REVIEW
       { key: "oleacin", label: "OLEACEIN", value: "187", unit: "mg/kg", avg: "genomsn. ~20mg/kg", description: "En kraftfull antioxidant kopplad till skydd av hjärt-kärlsystemet." }, // REVIEW
-      { key: "acidity", label: "SYRA", value: "0.19", unit: "%", avg: "genomsn. ~0.8%", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
+      { key: "acidity", label: "SYRA", value: "0.19", unit: "%", avg: "EU-gräns 0,8 %", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
     ],
     tabs: {
       details: {
@@ -93,9 +93,9 @@ export const productContentSvMap: Record<string, ProductContent> = {
         { label: "Polyfenoler", value: "1 094", unit: "mg/kg", standard: "genomsn. ~150 mg/kg", description: "Naturliga antioxidanter som ger olivoljan dess hälsofördelar." }, // REVIEW
         { label: "Oleocanthal", value: "120", unit: "mg/kg", standard: "genomsn. ~45 mg/kg", description: "En kraftfull antiinflammatorisk förening som är unik för olivolja." }, // REVIEW
         { label: "Oleacein", value: "187", unit: "mg/kg", standard: "genomsn. ~20 mg/kg", description: "En kraftfull antioxidant kopplad till skydd av hjärt-kärlsystemet." }, // REVIEW
-        { label: "Syra", value: "0.19", unit: "%", standard: "genomsn. ~0.8%", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
-        { label: "Peroxider", value: "7.2", unit: "meq/kg", standard: "genomsn. ~20 meq/kg", description: "Visar hur färsk oljan är. Låg peroxidhalt = mindre oxidation." }, // REVIEW
-        { label: "K270", value: "0.15", unit: "", standard: "genomsn. ~0.22", description: "Mäter oxidation över tid. Lägre värden tyder på en färskare, bättre bevarad olja." }, // REVIEW
+        { label: "Syra", value: "0.19", unit: "%", standard: "EU-gräns 0,8 %", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
+        { label: "Peroxider", value: "7.2", unit: "meq/kg", standard: "EU-gräns 20 meq/kg", description: "Visar hur färsk oljan är. Låg peroxidhalt = mindre oxidation." }, // REVIEW
+        { label: "K270", value: "0.15", unit: "", standard: "EU-gräns 0,22", description: "Mäter oxidation över tid. Lägre värden tyder på en färskare, bättre bevarad olja." }, // REVIEW
       ],
     },
     polyphenolValue: 1094,
@@ -131,7 +131,7 @@ export const productContentSvMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOAKTIVA POLYFENOLER", value: "400", unit: "mg/kg", avg: "genomsn. ~150mg/kg", description: "Naturliga antioxidanter som ger olivoljan dess hälsofördelar." }, // REVIEW
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "137", unit: "mg/kg", avg: "genomsn. ~45mg/kg", description: "En kraftfull antiinflammatorisk förening som är unik för olivolja." }, // REVIEW
       { key: "oleacin", label: "OLEACEIN", value: "209", unit: "mg/kg", avg: "genomsn. ~20mg/kg", description: "en kraftfull antioxidant kopplad till hjärthälsa och lång livslängd" }, // REVIEW
-      { key: "acidity", label: "SYRA", value: "0.21%", unit: "", avg: "genomsn. ~0.8%", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
+      { key: "acidity", label: "SYRA", value: "0.21%", unit: "", avg: "EU-gräns 0,8 %", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
     ],
     tabs: {
       details: {
@@ -199,9 +199,9 @@ export const productContentSvMap: Record<string, ProductContent> = {
         { label: "Polyfenoler", value: "400", unit: "mg/kg", standard: "genomsn. ~150 mg/kg", description: "Naturliga antioxidanter som ger olivoljan dess hälsofördelar." }, // REVIEW
         { label: "Oleocanthal", value: "137", unit: "mg/kg", standard: "genomsn. ~45 mg/kg", description: "En kraftfull antiinflammatorisk förening som är unik för olivolja." }, // REVIEW
         { label: "Oleacein", value: "209", unit: "mg/kg", standard: "genomsn. ~20 mg/kg", description: "En kraftfull antioxidant kopplad till hjärthälsa och lång livslängd." }, // REVIEW
-        { label: "Syra", value: "0.21", unit: "%", standard: "genomsn. ~0.8%", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
-        { label: "Peroxider", value: "7.8", unit: "meq/kg", standard: "genomsn. ~20 meq/kg", description: "Visar hur färsk oljan är. Låg peroxidhalt = mindre oxidation." }, // REVIEW
-        { label: "K270", value: "0.11", unit: "", standard: "genomsn. ~0.22", description: "Mäter oxidation över tid. Lägre värden tyder på en färskare, bättre bevarad olja." }, // REVIEW
+        { label: "Syra", value: "0.21", unit: "%", standard: "EU-gräns 0,8 %", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
+        { label: "Peroxider", value: "7.8", unit: "meq/kg", standard: "EU-gräns 20 meq/kg", description: "Visar hur färsk oljan är. Låg peroxidhalt = mindre oxidation." }, // REVIEW
+        { label: "K270", value: "0.11", unit: "", standard: "EU-gräns 0,22", description: "Mäter oxidation över tid. Lägre värden tyder på en färskare, bättre bevarad olja." }, // REVIEW
       ],
     },
     polyphenolValue: 400,
@@ -227,7 +227,7 @@ export const productContentSvMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "POLYFENOLER", value: "389", unit: "mg/kg", avg: "genomsn. ~150mg/kg", description: "Naturliga antioxidanter som ger olivoljan dess hälsofördelar." }, // REVIEW
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "—", unit: "mg/kg", avg: "genomsn. ~45mg/kg", description: "En kraftfull antiinflammatorisk förening som är unik för olivolja." }, // REVIEW
       { key: "oleacin", label: "OLEACEIN", value: "—", unit: "mg/kg", avg: "genomsn. ~20mg/kg", description: "En kraftfull antioxidant kopplad till skydd av hjärt-kärlsystemet." }, // REVIEW
-      { key: "acidity", label: "SYRA", value: "0.13", unit: "%", avg: "genomsn. ~0.8%", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
+      { key: "acidity", label: "SYRA", value: "0.13", unit: "%", avg: "EU-gräns 0,8 %", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
     ],
     tabs: {
       details: {
@@ -295,9 +295,9 @@ export const productContentSvMap: Record<string, ProductContent> = {
         { label: "Polyfenoler", value: "389", unit: "mg/kg", standard: "genomsn. ~150 mg/kg", description: "Naturliga antioxidanter som ger olivoljan dess hälsofördelar." }, // REVIEW
         { label: "Oleocanthal", value: "—", unit: "mg/kg", standard: "genomsn. ~45 mg/kg", description: "En kraftfull antiinflammatorisk förening som är unik för olivolja." }, // REVIEW
         { label: "Oleacein", value: "—", unit: "mg/kg", standard: "genomsn. ~20 mg/kg", description: "En kraftfull antioxidant kopplad till skydd av hjärt-kärlsystemet." }, // REVIEW
-        { label: "Syra", value: "0.13", unit: "%", standard: "genomsn. ~0.8%", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
-        { label: "Peroxider", value: "5.7", unit: "meq/kg", standard: "genomsn. ~20 meq/kg", description: "Visar hur färsk oljan är. Låg peroxidhalt = mindre oxidation." }, // REVIEW
-        { label: "K270", value: "—", unit: "", standard: "genomsn. ~0.22", description: "Mäter oxidation över tid. Lägre värden tyder på en färskare, bättre bevarad olja." }, // REVIEW
+        { label: "Syra", value: "0.13", unit: "%", standard: "EU-gräns 0,8 %", description: "Lägre syra betyder färskare oliver och högre kvalitet." }, // REVIEW
+        { label: "Peroxider", value: "5.7", unit: "meq/kg", standard: "EU-gräns 20 meq/kg", description: "Visar hur färsk oljan är. Låg peroxidhalt = mindre oxidation." }, // REVIEW
+        { label: "K270", value: "—", unit: "", standard: "EU-gräns 0,22", description: "Mäter oxidation över tid. Lägre värden tyder på en färskare, bättre bevarad olja." }, // REVIEW
       ],
     },
     polyphenolValue: 389,
@@ -362,7 +362,7 @@ productContentSvMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       "label": "SYRA",
       "value": "—",
       "unit": "%",
-      "avg": "genomsn. ~0.8%",
+      "avg": "EU-gräns 0,8 %",
       "description": "Lägre syra betyder färskare oliver och högre kvalitet."
     }
   ],
@@ -476,7 +476,7 @@ productContentSvMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
         "label": "Syra",
         "value": "—",
         "unit": "%",
-        "standard": "genomsn. ~0.8%",
+        "standard": "EU-gräns 0,8 %",
         "description": "Lägre syra betyder färskare oliver och högre kvalitet."
       }
     ]

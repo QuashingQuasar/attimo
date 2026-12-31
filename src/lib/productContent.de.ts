@@ -25,7 +25,7 @@ export const productContentDeMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOAKTIVE POLYPHENOLE", value: "1.094", unit: "mg/kg", avg: "Durchschn. ~150mg/kg", description: "Natürliche Antioxidantien, die dem Olivenöl seine gesundheitlichen Vorteile verleihen." }, // REVIEW
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "120", unit: "mg/kg", avg: "Durchschn. ~45mg/kg", description: "Eine starke entzündungshemmende Verbindung, die nur in Olivenöl vorkommt." }, // REVIEW
       { key: "oleacin", label: "OLEACEIN", value: "187", unit: "mg/kg", avg: "Durchschn. ~20mg/kg", description: "Ein starkes Antioxidans, das mit dem Schutz des Herz-Kreislauf-Systems in Verbindung gebracht wird." }, // REVIEW
-      { key: "acidity", label: "SÄUREGRAD", value: "0.19", unit: "%", avg: "Durchschn. ~0.8%", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
+      { key: "acidity", label: "SÄUREGRAD", value: "0.19", unit: "%", avg: "EU-Grenzwert 0,8 %", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
     ],
     tabs: {
       details: {
@@ -93,9 +93,9 @@ export const productContentDeMap: Record<string, ProductContent> = {
         { label: "Polyphenole", value: "1.094", unit: "mg/kg", standard: "Durchschn. ~150 mg/kg", description: "Natürliche Antioxidantien, die dem Olivenöl seine gesundheitlichen Vorteile verleihen." }, // REVIEW
         { label: "Oleocanthal", value: "120", unit: "mg/kg", standard: "Durchschn. ~45 mg/kg", description: "Eine starke entzündungshemmende Verbindung, die nur in Olivenöl vorkommt." }, // REVIEW
         { label: "Oleacein", value: "187", unit: "mg/kg", standard: "Durchschn. ~20 mg/kg", description: "Ein starkes Antioxidans, das mit dem Schutz des Herz-Kreislauf-Systems in Verbindung gebracht wird." }, // REVIEW
-        { label: "Säuregrad", value: "0.19", unit: "%", standard: "Durchschn. ~0.8%", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
-        { label: "Peroxide", value: "7.2", unit: "meq/kg", standard: "Durchschn. ~20 meq/kg", description: "Zeigt, wie frisch das Öl ist. Niedriger Peroxidwert = weniger Oxidation." }, // REVIEW
-        { label: "K270", value: "0.15", unit: "", standard: "Durchschn. ~0.22", description: "Misst die Oxidation im Laufe der Zeit. Niedrigere Werte deuten auf ein frischeres, besser konserviertes Öl hin." }, // REVIEW
+        { label: "Säuregrad", value: "0.19", unit: "%", standard: "EU-Grenzwert 0,8 %", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
+        { label: "Peroxide", value: "7.2", unit: "meq/kg", standard: "EU-Grenzwert 20 meq/kg", description: "Zeigt, wie frisch das Öl ist. Niedriger Peroxidwert = weniger Oxidation." }, // REVIEW
+        { label: "K270", value: "0.15", unit: "", standard: "EU-Grenzwert 0,22", description: "Misst die Oxidation im Laufe der Zeit. Niedrigere Werte deuten auf ein frischeres, besser konserviertes Öl hin." }, // REVIEW
       ],
     },
     polyphenolValue: 1094,
@@ -131,7 +131,7 @@ export const productContentDeMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOAKTIVE POLYPHENOLE", value: "400", unit: "mg/kg", avg: "Durchschn. ~150mg/kg", description: "Natürliche Antioxidantien, die dem Olivenöl seine gesundheitlichen Vorteile verleihen." }, // REVIEW
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "137", unit: "mg/kg", avg: "Durchschn. ~45mg/kg", description: "Eine starke entzündungshemmende Verbindung, die nur in Olivenöl vorkommt." }, // REVIEW
       { key: "oleacin", label: "OLEACEIN", value: "209", unit: "mg/kg", avg: "Durchschn. ~20mg/kg", description: "ein starkes Antioxidans, das mit Herzgesundheit und Langlebigkeit in Verbindung gebracht wird" }, // REVIEW
-      { key: "acidity", label: "SÄUREGRAD", value: "0.21%", unit: "", avg: "Durchschn. ~0.8%", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
+      { key: "acidity", label: "SÄUREGRAD", value: "0.21%", unit: "", avg: "EU-Grenzwert 0,8 %", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
     ],
     tabs: {
       details: {
@@ -199,9 +199,9 @@ export const productContentDeMap: Record<string, ProductContent> = {
         { label: "Polyphenole", value: "400", unit: "mg/kg", standard: "Durchschn. ~150 mg/kg", description: "Natürliche Antioxidantien, die dem Olivenöl seine gesundheitlichen Vorteile verleihen." }, // REVIEW
         { label: "Oleocanthal", value: "137", unit: "mg/kg", standard: "Durchschn. ~45 mg/kg", description: "Eine starke entzündungshemmende Verbindung, die nur in Olivenöl vorkommt." }, // REVIEW
         { label: "Oleacein", value: "209", unit: "mg/kg", standard: "Durchschn. ~20 mg/kg", description: "Ein starkes Antioxidans, das mit Herzgesundheit und Langlebigkeit in Verbindung gebracht wird." }, // REVIEW
-        { label: "Säuregrad", value: "0.21", unit: "%", standard: "Durchschn. ~0.8%", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
-        { label: "Peroxide", value: "7.8", unit: "meq/kg", standard: "Durchschn. ~20 meq/kg", description: "Zeigt, wie frisch das Öl ist. Niedriger Peroxidwert = weniger Oxidation." }, // REVIEW
-        { label: "K270", value: "0.11", unit: "", standard: "Durchschn. ~0.22", description: "Misst die Oxidation im Laufe der Zeit. Niedrigere Werte deuten auf ein frischeres, besser konserviertes Öl hin." }, // REVIEW
+        { label: "Säuregrad", value: "0.21", unit: "%", standard: "EU-Grenzwert 0,8 %", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
+        { label: "Peroxide", value: "7.8", unit: "meq/kg", standard: "EU-Grenzwert 20 meq/kg", description: "Zeigt, wie frisch das Öl ist. Niedriger Peroxidwert = weniger Oxidation." }, // REVIEW
+        { label: "K270", value: "0.11", unit: "", standard: "EU-Grenzwert 0,22", description: "Misst die Oxidation im Laufe der Zeit. Niedrigere Werte deuten auf ein frischeres, besser konserviertes Öl hin." }, // REVIEW
       ],
     },
     polyphenolValue: 400,
@@ -227,7 +227,7 @@ export const productContentDeMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "POLYPHENOLE", value: "389", unit: "mg/kg", avg: "Durchschn. ~150mg/kg", description: "Natürliche Antioxidantien, die dem Olivenöl seine gesundheitlichen Vorteile verleihen." }, // REVIEW
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "—", unit: "mg/kg", avg: "Durchschn. ~45mg/kg", description: "Eine starke entzündungshemmende Verbindung, die nur in Olivenöl vorkommt." }, // REVIEW
       { key: "oleacin", label: "OLEACEIN", value: "—", unit: "mg/kg", avg: "Durchschn. ~20mg/kg", description: "Ein starkes Antioxidans, das mit dem Schutz des Herz-Kreislauf-Systems in Verbindung gebracht wird." }, // REVIEW
-      { key: "acidity", label: "SÄUREGRAD", value: "0.13", unit: "%", avg: "Durchschn. ~0.8%", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
+      { key: "acidity", label: "SÄUREGRAD", value: "0.13", unit: "%", avg: "EU-Grenzwert 0,8 %", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
     ],
     tabs: {
       details: {
@@ -295,9 +295,9 @@ export const productContentDeMap: Record<string, ProductContent> = {
         { label: "Polyphenole", value: "389", unit: "mg/kg", standard: "Durchschn. ~150 mg/kg", description: "Natürliche Antioxidantien, die dem Olivenöl seine gesundheitlichen Vorteile verleihen." }, // REVIEW
         { label: "Oleocanthal", value: "—", unit: "mg/kg", standard: "Durchschn. ~45 mg/kg", description: "Eine starke entzündungshemmende Verbindung, die nur in Olivenöl vorkommt." }, // REVIEW
         { label: "Oleacein", value: "—", unit: "mg/kg", standard: "Durchschn. ~20 mg/kg", description: "Ein starkes Antioxidans, das mit dem Schutz des Herz-Kreislauf-Systems in Verbindung gebracht wird." }, // REVIEW
-        { label: "Säuregrad", value: "0.13", unit: "%", standard: "Durchschn. ~0.8%", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
-        { label: "Peroxide", value: "5.7", unit: "meq/kg", standard: "Durchschn. ~20 meq/kg", description: "Zeigt, wie frisch das Öl ist. Niedriger Peroxidwert = weniger Oxidation." }, // REVIEW
-        { label: "K270", value: "—", unit: "", standard: "Durchschn. ~0.22", description: "Misst die Oxidation im Laufe der Zeit. Niedrigere Werte deuten auf ein frischeres, besser konserviertes Öl hin." }, // REVIEW
+        { label: "Säuregrad", value: "0.13", unit: "%", standard: "EU-Grenzwert 0,8 %", description: "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität." }, // REVIEW
+        { label: "Peroxide", value: "5.7", unit: "meq/kg", standard: "EU-Grenzwert 20 meq/kg", description: "Zeigt, wie frisch das Öl ist. Niedriger Peroxidwert = weniger Oxidation." }, // REVIEW
+        { label: "K270", value: "—", unit: "", standard: "EU-Grenzwert 0,22", description: "Misst die Oxidation im Laufe der Zeit. Niedrigere Werte deuten auf ein frischeres, besser konserviertes Öl hin." }, // REVIEW
       ],
     },
     polyphenolValue: 389,
@@ -362,7 +362,7 @@ productContentDeMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       "label": "SÄUREGRAD",
       "value": "—",
       "unit": "%",
-      "avg": "Durchschn. ~0.8%",
+      "avg": "EU-Grenzwert 0,8 %",
       "description": "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität."
     }
   ],
@@ -476,7 +476,7 @@ productContentDeMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
         "label": "Säuregrad",
         "value": "—",
         "unit": "%",
-        "standard": "Durchschn. ~0.8%",
+        "standard": "EU-Grenzwert 0,8 %",
         "description": "Ein niedrigerer Säuregrad bedeutet frischere Oliven und höhere Qualität."
       }
     ]

@@ -27,7 +27,7 @@ export const productContentNlMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOACTIEVE POLYFENOLEN", value: "1.094", unit: "mg/kg", avg: "gem. ~150mg/kg", description: "Natuurlijke antioxidanten die zorgen voor de gezondheidsvoordelen van olijfolie." }, // REVIEW
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "120", unit: "mg/kg", avg: "gem. ~45mg/kg", description: "Een krachtige ontstekingsremmende verbinding die uniek is voor olijfolie." }, // REVIEW
       { key: "oleacin", label: "OLEACEÏNE", value: "187", unit: "mg/kg", avg: "gem. ~20mg/kg", description: "Een krachtige antioxidant die in verband wordt gebracht met bescherming van hart en bloedvaten." }, // REVIEW
-      { key: "acidity", label: "ZUURGRAAD", value: "0.19", unit: "%", avg: "gem. ~0.8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
+      { key: "acidity", label: "ZUURGRAAD", value: "0.19", unit: "%", avg: "EU-limiet 0,8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
     ],
     tabs: {
       details: {
@@ -95,9 +95,9 @@ export const productContentNlMap: Record<string, ProductContent> = {
         { label: "Polyfenolen", value: "1.094", unit: "mg/kg", standard: "gem. ~150 mg/kg", description: "Natuurlijke antioxidanten die zorgen voor de gezondheidsvoordelen van olijfolie." }, // REVIEW
         { label: "Oleocanthal", value: "120", unit: "mg/kg", standard: "gem. ~45 mg/kg", description: "Een krachtige ontstekingsremmende verbinding die uniek is voor olijfolie." }, // REVIEW
         { label: "Oleaceïne", value: "187", unit: "mg/kg", standard: "gem. ~20 mg/kg", description: "Een krachtige antioxidant die in verband wordt gebracht met bescherming van hart en bloedvaten." }, // REVIEW
-        { label: "Zuurgraad", value: "0.19", unit: "%", standard: "gem. ~0.8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
-        { label: "Peroxiden", value: "7.2", unit: "meq/kg", standard: "gem. ~20 meq/kg", description: "Laat zien hoe vers de olie is. Lage peroxidewaarde = minder oxidatie." }, // REVIEW
-        { label: "K270", value: "0.15", unit: "", standard: "gem. ~0.22", description: "Meet oxidatie in de tijd. Lagere waarden wijzen op een versere, beter bewaarde olie." }, // REVIEW
+        { label: "Zuurgraad", value: "0.19", unit: "%", standard: "EU-limiet 0,8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
+        { label: "Peroxiden", value: "7.2", unit: "meq/kg", standard: "EU-limiet 20 meq/kg", description: "Laat zien hoe vers de olie is. Lage peroxidewaarde = minder oxidatie." }, // REVIEW
+        { label: "K270", value: "0.15", unit: "", standard: "EU-limiet 0,22", description: "Meet oxidatie in de tijd. Lagere waarden wijzen op een versere, beter bewaarde olie." }, // REVIEW
       ],
     },
     polyphenolValue: 1094,
@@ -133,7 +133,7 @@ export const productContentNlMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOACTIEVE POLYFENOLEN", value: "400", unit: "mg/kg", avg: "gem. ~150mg/kg", description: "Natuurlijke antioxidanten die zorgen voor de gezondheidsvoordelen van olijfolie." }, // REVIEW
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "137", unit: "mg/kg", avg: "gem. ~45mg/kg", description: "Een krachtige ontstekingsremmende verbinding die uniek is voor olijfolie." }, // REVIEW
       { key: "oleacin", label: "OLEACEÏNE", value: "209", unit: "mg/kg", avg: "gem. ~20mg/kg", description: "een krachtige antioxidant die in verband wordt gebracht met hartgezondheid en een lang leven" }, // REVIEW
-      { key: "acidity", label: "ZUURGRAAD", value: "0.21%", unit: "", avg: "gem. ~0.8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
+      { key: "acidity", label: "ZUURGRAAD", value: "0.21%", unit: "", avg: "EU-limiet 0,8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
     ],
     tabs: {
       details: {
@@ -201,9 +201,9 @@ export const productContentNlMap: Record<string, ProductContent> = {
         { label: "Polyfenolen", value: "400", unit: "mg/kg", standard: "gem. ~150 mg/kg", description: "Natuurlijke antioxidanten die zorgen voor de gezondheidsvoordelen van olijfolie." }, // REVIEW
         { label: "Oleocanthal", value: "137", unit: "mg/kg", standard: "gem. ~45 mg/kg", description: "Een krachtige ontstekingsremmende verbinding die uniek is voor olijfolie." }, // REVIEW
         { label: "Oleaceïne", value: "209", unit: "mg/kg", standard: "gem. ~20 mg/kg", description: "Een krachtige antioxidant die in verband wordt gebracht met hartgezondheid en een lang leven." }, // REVIEW
-        { label: "Zuurgraad", value: "0.21", unit: "%", standard: "gem. ~0.8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
-        { label: "Peroxiden", value: "7.8", unit: "meq/kg", standard: "gem. ~20 meq/kg", description: "Laat zien hoe vers de olie is. Lage peroxidewaarde = minder oxidatie." }, // REVIEW
-        { label: "K270", value: "0.11", unit: "", standard: "gem. ~0.22", description: "Meet oxidatie in de tijd. Lagere waarden wijzen op een versere, beter bewaarde olie." }, // REVIEW
+        { label: "Zuurgraad", value: "0.21", unit: "%", standard: "EU-limiet 0,8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
+        { label: "Peroxiden", value: "7.8", unit: "meq/kg", standard: "EU-limiet 20 meq/kg", description: "Laat zien hoe vers de olie is. Lage peroxidewaarde = minder oxidatie." }, // REVIEW
+        { label: "K270", value: "0.11", unit: "", standard: "EU-limiet 0,22", description: "Meet oxidatie in de tijd. Lagere waarden wijzen op een versere, beter bewaarde olie." }, // REVIEW
       ],
     },
     polyphenolValue: 400,
@@ -229,7 +229,7 @@ export const productContentNlMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "POLYFENOLEN", value: "389", unit: "mg/kg", avg: "gem. ~150mg/kg", description: "Natuurlijke antioxidanten die zorgen voor de gezondheidsvoordelen van olijfolie." }, // REVIEW
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "—", unit: "mg/kg", avg: "gem. ~45mg/kg", description: "Een krachtige ontstekingsremmende verbinding die uniek is voor olijfolie." }, // REVIEW
       { key: "oleacin", label: "OLEACEÏNE", value: "—", unit: "mg/kg", avg: "gem. ~20mg/kg", description: "Een krachtige antioxidant die in verband wordt gebracht met bescherming van hart en bloedvaten." }, // REVIEW
-      { key: "acidity", label: "ZUURGRAAD", value: "0.13", unit: "%", avg: "gem. ~0.8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
+      { key: "acidity", label: "ZUURGRAAD", value: "0.13", unit: "%", avg: "EU-limiet 0,8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
     ],
     tabs: {
       details: {
@@ -297,9 +297,9 @@ export const productContentNlMap: Record<string, ProductContent> = {
         { label: "Polyfenolen", value: "389", unit: "mg/kg", standard: "gem. ~150 mg/kg", description: "Natuurlijke antioxidanten die zorgen voor de gezondheidsvoordelen van olijfolie." }, // REVIEW
         { label: "Oleocanthal", value: "—", unit: "mg/kg", standard: "gem. ~45 mg/kg", description: "Een krachtige ontstekingsremmende verbinding die uniek is voor olijfolie." }, // REVIEW
         { label: "Oleaceïne", value: "—", unit: "mg/kg", standard: "gem. ~20 mg/kg", description: "Een krachtige antioxidant die in verband wordt gebracht met bescherming van hart en bloedvaten." }, // REVIEW
-        { label: "Zuurgraad", value: "0.13", unit: "%", standard: "gem. ~0.8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
-        { label: "Peroxiden", value: "5.7", unit: "meq/kg", standard: "gem. ~20 meq/kg", description: "Laat zien hoe vers de olie is. Lage peroxidewaarde = minder oxidatie." }, // REVIEW
-        { label: "K270", value: "—", unit: "", standard: "gem. ~0.22", description: "Meet oxidatie in de tijd. Lagere waarden wijzen op een versere, beter bewaarde olie." }, // REVIEW
+        { label: "Zuurgraad", value: "0.13", unit: "%", standard: "EU-limiet 0,8%", description: "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit." }, // REVIEW
+        { label: "Peroxiden", value: "5.7", unit: "meq/kg", standard: "EU-limiet 20 meq/kg", description: "Laat zien hoe vers de olie is. Lage peroxidewaarde = minder oxidatie." }, // REVIEW
+        { label: "K270", value: "—", unit: "", standard: "EU-limiet 0,22", description: "Meet oxidatie in de tijd. Lagere waarden wijzen op een versere, beter bewaarde olie." }, // REVIEW
       ],
     },
     polyphenolValue: 389,
@@ -364,7 +364,7 @@ productContentNlMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       "label": "ZUURGRAAD",
       "value": "—",
       "unit": "%",
-      "avg": "gem. ~0.8%",
+      "avg": "EU-limiet 0,8%",
       "description": "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit."
     }
   ],
@@ -478,7 +478,7 @@ productContentNlMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
         "label": "Zuurgraad",
         "value": "—",
         "unit": "%",
-        "standard": "gem. ~0.8%",
+        "standard": "EU-limiet 0,8%",
         "description": "Een lagere zuurgraad betekent versere olijven en hogere kwaliteit."
       }
     ]

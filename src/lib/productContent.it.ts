@@ -25,7 +25,7 @@ export const productContentItMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "POLIFENOLI BIOATTIVI", value: "1.094", unit: "mg/kg", avg: "media ~150 mg/kg", description: "Antiossidanti naturali che danno all'olio di oliva i suoi benefici per la salute." },
       { key: "oleocanthal", label: "OLEOCANTALE", value: "120", unit: "mg/kg", avg: "media ~45 mg/kg", description: "Un potente composto antinfiammatorio presente solo nell'olio di oliva." },
       { key: "oleacin", label: "OLEACEINA", value: "187", unit: "mg/kg", avg: "media ~20 mg/kg", description: "Un potente antiossidante associato alla protezione cardiovascolare." },
-      { key: "acidity", label: "ACIDITÀ", value: "0,19", unit: "%", avg: "limite 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
+      { key: "acidity", label: "ACIDITÀ", value: "0,19", unit: "%", avg: "limite UE 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
     ],
     tabs: {
       details: {
@@ -93,9 +93,9 @@ export const productContentItMap: Record<string, ProductContent> = {
         { label: "Polifenoli", value: "1.094", unit: "mg/kg", standard: "media ~150 mg/kg", description: "Antiossidanti naturali che danno all'olio di oliva i suoi benefici per la salute." },
         { label: "Oleocantale", value: "120", unit: "mg/kg", standard: "media ~45 mg/kg", description: "Un potente composto antinfiammatorio presente solo nell'olio di oliva." },
         { label: "Oleaceina", value: "187", unit: "mg/kg", standard: "media ~20 mg/kg", description: "Un potente antiossidante associato alla protezione cardiovascolare." },
-        { label: "Acidità", value: "0,19", unit: "%", standard: "limite 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
-        { label: "Perossidi", value: "7,2", unit: "meq/kg", standard: "limite 20 meq/kg", description: "Indica quanto è fresco l'olio. Meno perossidi = meno ossidazione." },
-        { label: "K270", value: "0,15", unit: "", standard: "limite 0,22", description: "Misura l'ossidazione nel tempo. Valori più bassi indicano un olio più fresco e meglio conservato." },
+        { label: "Acidità", value: "0,19", unit: "%", standard: "limite UE 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
+        { label: "Perossidi", value: "7,2", unit: "meq/kg", standard: "limite UE 20 meq/kg", description: "Indica quanto è fresco l'olio. Meno perossidi = meno ossidazione." },
+        { label: "K270", value: "0,15", unit: "", standard: "limite UE 0,22", description: "Misura l'ossidazione nel tempo. Valori più bassi indicano un olio più fresco e meglio conservato." },
       ],
     },
     polyphenolValue: 1094,
@@ -131,7 +131,7 @@ export const productContentItMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "POLIFENOLI BIOATTIVI", value: "400", unit: "mg/kg", avg: "media ~150 mg/kg", description: "Antiossidanti naturali che danno all'olio di oliva i suoi benefici per la salute." },
       { key: "oleocanthal", label: "OLEOCANTALE", value: "137", unit: "mg/kg", avg: "media ~45 mg/kg", description: "Un potente composto antinfiammatorio presente solo nell'olio di oliva." },
       { key: "oleacin", label: "OLEACEINA", value: "209", unit: "mg/kg", avg: "media ~20 mg/kg", description: "Un potente antiossidante associato alla salute del cuore e alla longevità." },
-      { key: "acidity", label: "ACIDITÀ", value: "0,21%", unit: "", avg: "limite 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
+      { key: "acidity", label: "ACIDITÀ", value: "0,21%", unit: "", avg: "limite UE 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
     ],
     tabs: {
       details: {
@@ -199,9 +199,9 @@ export const productContentItMap: Record<string, ProductContent> = {
         { label: "Polifenoli", value: "400", unit: "mg/kg", standard: "media ~150 mg/kg", description: "Antiossidanti naturali che danno all'olio di oliva i suoi benefici per la salute." },
         { label: "Oleocantale", value: "137", unit: "mg/kg", standard: "media ~45 mg/kg", description: "Un potente composto antinfiammatorio presente solo nell'olio di oliva." },
         { label: "Oleaceina", value: "209", unit: "mg/kg", standard: "media ~20 mg/kg", description: "Un potente antiossidante associato alla salute del cuore e alla longevità." },
-        { label: "Acidità", value: "0,21", unit: "%", standard: "limite 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
-        { label: "Perossidi", value: "7,8", unit: "meq/kg", standard: "limite 20 meq/kg", description: "Indica quanto è fresco l'olio. Meno perossidi = meno ossidazione." },
-        { label: "K270", value: "0,11", unit: "", standard: "limite 0,22", description: "Misura l'ossidazione nel tempo. Valori più bassi indicano un olio più fresco e meglio conservato." },
+        { label: "Acidità", value: "0,21", unit: "%", standard: "limite UE 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
+        { label: "Perossidi", value: "7,8", unit: "meq/kg", standard: "limite UE 20 meq/kg", description: "Indica quanto è fresco l'olio. Meno perossidi = meno ossidazione." },
+        { label: "K270", value: "0,11", unit: "", standard: "limite UE 0,22", description: "Misura l'ossidazione nel tempo. Valori più bassi indicano un olio più fresco e meglio conservato." },
       ],
     },
     polyphenolValue: 400,
@@ -227,7 +227,7 @@ export const productContentItMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "POLIFENOLI", value: "389", unit: "mg/kg", avg: "media ~150 mg/kg", description: "Antiossidanti naturali che danno all'olio di oliva i suoi benefici per la salute." },
       { key: "oleocanthal", label: "OLEOCANTALE", value: "—", unit: "mg/kg", avg: "media ~45 mg/kg", description: "Un potente composto antinfiammatorio presente solo nell'olio di oliva." },
       { key: "oleacin", label: "OLEACEINA", value: "—", unit: "mg/kg", avg: "media ~20 mg/kg", description: "Un potente antiossidante associato alla protezione cardiovascolare." },
-      { key: "acidity", label: "ACIDITÀ", value: "0,13", unit: "%", avg: "limite 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
+      { key: "acidity", label: "ACIDITÀ", value: "0,13", unit: "%", avg: "limite UE 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
     ],
     tabs: {
       details: {
@@ -295,9 +295,9 @@ export const productContentItMap: Record<string, ProductContent> = {
         { label: "Polifenoli", value: "389", unit: "mg/kg", standard: "media ~150 mg/kg", description: "Antiossidanti naturali che danno all'olio di oliva i suoi benefici per la salute." },
         { label: "Oleocantale", value: "—", unit: "mg/kg", standard: "media ~45 mg/kg", description: "Un potente composto antinfiammatorio presente solo nell'olio di oliva." },
         { label: "Oleaceina", value: "—", unit: "mg/kg", standard: "media ~20 mg/kg", description: "Un potente antiossidante associato alla protezione cardiovascolare." },
-        { label: "Acidità", value: "0,13", unit: "%", standard: "limite 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
-        { label: "Perossidi", value: "5,7", unit: "meq/kg", standard: "limite 20 meq/kg", description: "Indica quanto è fresco l'olio. Meno perossidi = meno ossidazione." },
-        { label: "K270", value: "—", unit: "", standard: "limite 0,22", description: "Misura l'ossidazione nel tempo. Valori più bassi indicano un olio più fresco e meglio conservato." },
+        { label: "Acidità", value: "0,13", unit: "%", standard: "limite UE 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
+        { label: "Perossidi", value: "5,7", unit: "meq/kg", standard: "limite UE 20 meq/kg", description: "Indica quanto è fresco l'olio. Meno perossidi = meno ossidazione." },
+        { label: "K270", value: "—", unit: "", standard: "limite UE 0,22", description: "Misura l'ossidazione nel tempo. Valori più bassi indicano un olio più fresco e meglio conservato." },
       ],
     },
     polyphenolValue: 389,
@@ -337,7 +337,7 @@ productContentItMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
     { key: "polyphenols", label: "POLIFENOLI BIOATTIVI", value: "—", unit: "mg/kg", avg: "media ~180 mg/kg", description: "Antiossidanti naturali che danno all'olio di oliva i suoi benefici per la salute." },
     { key: "oleocanthal", label: "OLEOCANTALE", value: "—", unit: "mg/kg", avg: "media 10–30 mg/kg", description: "Un potente composto antinfiammatorio presente solo nell'olio di oliva." },
     { key: "oleacin", label: "OLEACEINA", value: "—", unit: "mg/kg", avg: "media 10–30 mg/kg", description: "Un potente antiossidante associato alla protezione cardiovascolare." },
-    { key: "acidity", label: "ACIDITÀ", value: "—", unit: "%", avg: "limite 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
+    { key: "acidity", label: "ACIDITÀ", value: "—", unit: "%", avg: "limite UE 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
   ],
   tabs: {
     details: {
@@ -383,7 +383,7 @@ productContentItMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       { label: "Polifenoli", value: "—", unit: "mg/kg", standard: "media ~180 mg/kg", description: "Antiossidanti naturali che danno all'olio di oliva i suoi benefici per la salute." },
       { label: "Oleocantale", value: "—", unit: "mg/kg", standard: "media <10 mg/kg", description: "Un potente composto antinfiammatorio presente solo nell'olio di oliva." },
       { label: "Oleaceina", value: "—", unit: "mg/kg", standard: "media <40 mg/kg", description: "Un potente antiossidante associato alla protezione cardiovascolare." },
-      { label: "Acidità", value: "—", unit: "%", standard: "limite 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
+      { label: "Acidità", value: "—", unit: "%", standard: "limite UE 0,8%", description: "Un'acidità più bassa indica olive più fresche e una qualità superiore." },
     ],
   },
   polyphenolValue: 0,
