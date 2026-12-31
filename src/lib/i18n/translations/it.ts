@@ -146,7 +146,7 @@ export const it: Dict = {
     polyLabel: "Polifenoli",
     polyPending: "In attesa delle analisi",
     returning: "Di ritorno",
-    new: "Novità",
+    new: "Nuovo",
     origins: { coratina: "Puglia", peranzana: "Puglia", picual: "Andalusia" },
     oils: {
       coratina: "Deciso e intenso",
