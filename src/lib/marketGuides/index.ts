@@ -9,13 +9,14 @@ import { fr, FR_SHIPPING } from "./fr";
 import { europe, EUROPE_SHIPPING } from "./europe";
 import { pl, PL_SHIPPING } from "./pl";
 import { cs, CZ_SHIPPING } from "./cs";
+import { it, IT_SHIPPING } from "./it";
 import { at, AT_SHIPPING } from "./at";
 import type { MarketGuideContent, ShipEvidence, CriterionKey } from "./types";
 import { GUIDE_FOOTER_LINKS } from "./footerLinks";
 
 export type { MarketGuideContent, ShipEvidence, CriterionKey };
 
-export type GuideId = "nl" | "beNl" | "beFr" | "fr" | "de" | "da" | "sv" | "pl" | "cs" | "at" | "en" | "europe";
+export type GuideId = "nl" | "beNl" | "beFr" | "fr" | "de" | "da" | "sv" | "pl" | "cs" | "it" | "at" | "en" | "europe";
 
 export const MARKET_GUIDES: Record<GuideId, { content: MarketGuideContent; shipping: Record<string, ShipEvidence> }> = {
   nl: { content: nl, shipping: NL_SHIPPING },
@@ -27,6 +28,7 @@ export const MARKET_GUIDES: Record<GuideId, { content: MarketGuideContent; shipp
   fr: { content: fr, shipping: FR_SHIPPING },
   pl: { content: pl, shipping: PL_SHIPPING },
   cs: { content: cs, shipping: CZ_SHIPPING },
+  it: { content: it, shipping: IT_SHIPPING },
   at: { content: at, shipping: AT_SHIPPING },
   // English mother copy, rendered as a noindex prototype on the Netherlands data.
   en: { content: en, shipping: EN_NL_SHIPPING },
@@ -65,6 +67,9 @@ export const MARKET_GUIDE_LINKS: Record<string, GuideLink[]> = {
   ],
   cs: [
     { href: cs.slug, hub: "Průvodce nákupem: olivový olej s vysokým obsahem polyfenolů v Česku, s cenami a dopravou →", indexLabel: "Olivový olej s vysokým obsahem polyfenolů v Česku", indexBody: "Které z těchto olejů si objednáš do Česka, s cenou, cenou dopravy a dobou doručení u každé značky.", indexCta: "K průvodci →" },
+  ],
+  it: [
+    { href: it.slug, hub: "Guida all'acquisto: oli ricchi di polifenoli in Italia, con prezzi e costi di spedizione →", indexLabel: "Il miglior olio extravergine secondo le analisi di laboratorio", indexBody: "Quali di questi oli puoi ordinare in Italia, con prezzo, costo di spedizione e tempi di consegna per ogni marca.", indexCta: "Vai alla guida →" },
   ],
 };
 export const marketGuidesFor = (lang: string): GuideLink[] => MARKET_GUIDE_LINKS[lang] ?? [];

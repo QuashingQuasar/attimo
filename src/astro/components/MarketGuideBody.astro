@@ -17,7 +17,7 @@ import type { HomeLabOil } from "@/lib/certificates/homeNumbers";
 import { INDEX_SLUGS, INDEX_CONTENT } from "@/lib/polyphenolIndexContent";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
 import { certHrefFor } from "@/lib/certificatesContent";
-import { verifiedFor, isAttimo, attimoCertId, type IndexEntry } from "@/lib/polyphenolIndex";
+import { verifiedFor, isAttimo, attimoCertId, valueOf as priceValue, type IndexEntry } from "@/lib/polyphenolIndex";
 import type { MarketGuideContent, ShipEvidence, CriterionKey } from "@/lib/marketGuides";
 import OilCard from "@astro/components/OilCard.astro";
 import { tr } from "@/lib/dataI18n";
@@ -29,7 +29,15 @@ const t = getDict(locale);
 // Data strings (variety, origin, country, harvest) in the page language; "not stated" as the guide's own label.
 const stated = (v: string | null) => !!v && v !== c.glance.labels.notStated;
 const ns = (v: string | null) => (v === "not stated" ? c.glance.labels.notStated : tr(v, c.lang));
-const entries = rawEntries.map((e) => ({ ...e, variety: ns(e.variety), origin: tr(e.origin, c.lang), country: tr(e.country, c.lang), harvest: ns(e.harvest) })) as IndexEntry[];
+// A seller whose price has moved on from the Index entry (ShipEvidence.price) shows its current one.
+const currentPriceOf = (e: IndexEntry) => {
+  // Our own oil: the price this market pays, so its value figure matches the price shown.
+  const p = isAttimo(e) && e.oil === "Coratina" && locale.currency.code === "EUR" ? { eur: locale.prices.coratina, ml: 500 } : shipping[e.id]?.price;
+  if (!p) return {};
+  const own = { price_amount: p.eur, price_currency: "EUR" as const, price_ml: p.ml };
+  return { ...own, ...priceValue({ ...own, compounds: e.compounds }) };
+};
+const entries = rawEntries.map((e) => ({ ...e, ...currentPriceOf(e), variety: ns(e.variety), origin: ns(e.origin), country: tr(e.country, c.lang), harvest: ns(e.harvest) })) as IndexEntry[];
 const { tier, standard, freeFrom, days, freeFromWord, fill } = guideShipping(c, locale);
 const onCream = (a = 0.6) => `color-mix(in srgb, var(--ink) ${Math.round(a * 1000) / 10}%, transparent)`;
 const onGreen = (a = 0.6) => `rgba(255,250,234,${a})`;
@@ -133,7 +141,7 @@ const tips = tipsFor(c.lang);
 const tipLabel = tips?.label ?? "{x}";
 const tl = (x: string) => tipLabel.replace("{x}", x.toLowerCase());
 const PER500: Record<string, string> = { en: "per 500 ml", nl: "per 500 ml", fr: "les 500 ml", de: "pro 500 ml", da: "pr. 500 ml", sv: "per 500 ml", pl: "za 500 ml", cs: "za 500 ml", it: "per 500 ml" };
-const FOR: Record<string, string> = { en: "for", nl: "voor", fr: "pour", de: "für", da: "for", sv: "för", pl: "za", cs: "za", it: "a" };
+const FOR: Record<string, string> = { en: "for", nl: "voor", fr: "pour", de: "für", da: "for", sv: "för", pl: "za", cs: "za", it: "per" };
 const SYM: Record<string, string> = { EUR: "€", USD: "$", GBP: "£" };
 const dec = (v: number) => (c.lang === "en" ? v.toFixed(2) : v.toFixed(2).replace(".", ","));
 /** Units of local currency per euro (ECB, 16 Dec 2026; PLN 18 Dec 2026), for our own DK/SE/PL price. */
