@@ -657,7 +657,7 @@ const LENSES = [
     const items = [...dock.querySelectorAll<HTMLElement>(".lm-dock-item")];
     const jumps = [...document.querySelectorAll<HTMLButtonElement>(".lm-jump button")];
     const ease = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
-    let dockTarget: string | null = null; // the card a tap is scrolling to: swipes in between are ignored
+    let dockTarget: number | null = null; // where a tap is scrolling the cards to: stops on the way are ignored until it arrives or a finger takes over
     const focusPin = (slug: string, behavior: ScrollBehavior) => {
       const pin = pins.get(slug)!;
       select(slug);
@@ -671,7 +671,7 @@ const LENSES = [
     const leftOf = (el: HTMLElement) => el.offsetLeft - items[0].offsetLeft;
     const focusCard = (slug: string, behavior: ScrollBehavior) => {
       const left = Math.min(leftOf(items.find((d) => d.dataset.slug === slug)!), dock.scrollWidth - dock.clientWidth);
-      dockTarget = Math.abs(dock.scrollLeft - left) > 2 ? slug : null;
+      dockTarget = Math.abs(dock.scrollLeft - left) > 2 ? left : null;
       dock.scrollTo({ left, behavior });
       focusPin(slug, behavior);
     };
@@ -680,12 +680,13 @@ const LENSES = [
       if (!narrow.matches) return;
       clearTimeout(settle);
       settle = window.setTimeout(() => {
-        if (dockTarget) { dockTarget = null; return; }
+        if (dockTarget !== null) { if (Math.abs(dock.scrollLeft - dockTarget) <= 8) dockTarget = null; return; }
         const atEnd = dock.scrollLeft >= dock.scrollWidth - dock.clientWidth - 2;
         const near = atEnd ? items[items.length - 1] : items.reduce((a, b) => (Math.abs(leftOf(b) - dock.scrollLeft) < Math.abs(leftOf(a) - dock.scrollLeft) ? b : a));
         if (near.dataset.slug !== current) focusPin(near.dataset.slug!, ease());
       }, 110);
     }, { passive: true });
+    ["pointerdown", "touchstart", "wheel"].forEach((t) => dock.addEventListener(t, () => { dockTarget = null; }, { passive: true }));
     // A tap answers in the card, so bring the card on screen when it sits below the fold.
     const showDock = () => { const over = dock.getBoundingClientRect().bottom - innerHeight; if (over > 0) scrollBy({ top: over, behavior: ease() }); };
     // A keyboard click (detail 0) follows the link; a tap selects first.
