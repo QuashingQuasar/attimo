@@ -11,6 +11,8 @@ export type ShipEvidence = {
   days: string; // printed delivery window, or "not stated"
   cost?: string; // shipping cost to this market as printed, or "not stated"
   free_from?: string; // free-shipping threshold as printed
+  /** The seller's own price in this market, where it has moved on from the Index entry's. */
+  price?: { eur: number; ml: number };
   quote: string;
   source_url: string;
   checked: string; // YYYY-MM-DD

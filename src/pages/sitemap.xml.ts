@@ -57,6 +57,7 @@ const STATIC_URLS: { loc: string; changefreq: string; priority: string }[] = [
   { loc: "/se/kop-polyfenolrik-olivolja-i-sverige", changefreq: "monthly", priority: "0.7" },
   { loc: "/pl/oliwa-wysokopolifenolowa-gdzie-kupic", changefreq: "monthly", priority: "0.7" },
   { loc: "/cz/nejlepsi-olivovy-olej", changefreq: "monthly", priority: "0.7" },
+  { loc: "/it/miglior-olio-extravergine-di-oliva", changefreq: "monthly", priority: "0.7" },
   // Localised polyphenol hubs (translated slugs, not prefix variants — so they
   // sit here as standalone entries; the EN↔DE hreflang cluster is emitted in
   // each page's <head> via HUB_HREFLANGS).

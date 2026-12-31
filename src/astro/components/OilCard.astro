@@ -52,7 +52,7 @@ const hasDetails = !!detailsLabel && Astro.slots.has("default");
       <div class="flex flex-wrap gap-2 mt-3">
         {pills.map((p) => {
           const st = `${eyebrowSm} font-size:.7rem; line-height:1; letter-spacing:.08em; background-color:${p.accent ? ACCENT : GREEN}; color:${p.accent ? GREEN : CREAM};`;
-          return <span class="inline-flex items-center rounded-full px-3 py-1.5 whitespace-nowrap" style={st} data-tip={p.tip || undefined} tabindex={p.tip ? 0 : undefined}>{p.href ? <a href={p.href} class="hover:opacity-75 transition-opacity">{p.label}</a> : p.label}</span>;
+          return <span class="inline-flex items-center rounded-full px-3 py-1.5 sm:whitespace-nowrap" style={st} data-tip={p.tip || undefined} tabindex={p.tip ? 0 : undefined}>{p.href ? <a href={p.href} class="hover:opacity-75 transition-opacity">{p.label}</a> : p.label}</span>;
         })}
       </div>
     </div>
