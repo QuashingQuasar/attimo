@@ -102,7 +102,8 @@ const LENSES = [
           <div class="lm-hud">
             <div class="lm-title">
               <h1>{T("Olive atlas")}</h1>
-              <p class="lm-desc">{T("Hover over a variety to learn more")}</p>
+              <p class="lm-desc lm-desc-hover">{T("Hover over a variety to learn more")}</p>
+              <p class="lm-desc lm-desc-tap">{T("Tap a variety to learn more")}</p>
               <div class="lm-legend">
                 {countries.map((k) => <span style={`--cc:${COUNTRY_COLOUR[k]};`}><i></i>{c.countries[k]}</span>)}
               </div>
@@ -123,6 +124,12 @@ const LENSES = [
                 {SEASON.map((m) => <button type="button" class="lm-month" data-month={m} aria-pressed="false">{T(MONTH_SHORT[m])}</button>)}
               </div>
               {LENSES.filter((l) => l.note).map((l) => <p class="lm-lens-note" data-for={l.k}>{l.note}</p>)}
+            </div>
+          )}
+
+          {map === "c" && (
+            <div class="lm-jump" role="group" aria-label={T("Country")}>
+              {countries.map((k) => <button type="button" data-country={k} style={`--cc:${COUNTRY_COLOUR[k]};`}><i></i>{c.countries[k]}</button>)}
             </div>
           )}
 
@@ -150,7 +157,7 @@ const LENSES = [
               </svg>
 
               {pins.map((p) => (
-                <div class="lm-pin" style={`left:${(p.px / MAP_W) * 100}%; top:${((p.py - VB_Y) / VB_H) * 100}%; --cc:${COUNTRY_COLOUR[p.v.country]}; --ps:${p.polyScale}; --is:${0.7 + p.v.intensity * 0.22};`} data-slug={p.v.slug} data-months={p.months}>
+                <div class="lm-pin" style={`left:${(p.px / MAP_W) * 100}%; top:${((p.py - VB_Y) / VB_H) * 100}%; --cc:${COUNTRY_COLOUR[p.v.country]}; --ps:${p.polyScale}; --is:${0.7 + p.v.intensity * 0.22};`} data-slug={p.v.slug} data-country={p.v.country} data-months={p.months}>
                   <a class="lm-tok" href={profileHref(p.v.slug)} aria-label={p.v.name}>
                     <img src={PHOTOS[p.v.slug].src} alt="" loading="eager" style={tokStyle(p.v.slug)} />
                   </a>
@@ -203,9 +210,15 @@ const LENSES = [
                 <span class="lm-dock-text">
                   <b>{p.v.slug === "nocellara" ? "Nocellara" : p.v.name}</b>
                   <em data-for="country">{c.countries[p.v.country]}</em>
-                  <em data-for="poly">{p.range}{p.range !== "not published" && " mg/kg"}</em>
+                  <em data-for="poly">{p.range}{labRange(p.v.slug) && " mg/kg"}</em>
                   <em data-for="intensity">{c.intensity[p.v.intensity]}</em>
                   <em data-for="harvest">{p.monthText}</em>
+                </span>
+                <span class="lm-dock-go" aria-hidden="true">→</span>
+                <span class="lm-dock-facts">
+                  <span data-for="poly"><small>{T("Polyphenols")}, {T("mg/kg")}</small><b>{labRange(p.v.slug) ? p.range : "–"}</b></span>
+                  <span data-for="intensity"><small>{T("Intensity")}</small><b>{c.intensity[p.v.intensity]}</b></span>
+                  <span data-for="harvest"><small>{T("Harvest")}</small><b>{monthSpan(p.v.slug) ? p.monthText : "–"}</b></span>
                 </span>
               </a>
             ))}
@@ -311,7 +324,7 @@ const LENSES = [
   .lm-tok { position: absolute; left: 0; top: 0; width: var(--tk); aspect-ratio: 1; transform: translate(-50%, -50%) scale(var(--sc)); border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px var(--ccx), 0 0 0 5px var(--l-bg), 0 8px 18px var(--l-shadow); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
   .lm-tok img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .lm-pin:hover .lm-tok, .lm-pin.is-sel .lm-tok { box-shadow: 0 0 0 3px var(--l-acc), 0 0 0 6px var(--l-bg), 0 10px 24px var(--l-shadow); }
-  .lm-pin:hover { --sc: 1.18; }
+  @media (min-width: 901px) { .lm-pin:hover { --sc: 1.18; } }
   .lm-name { position: absolute; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; pointer-events: none; text-shadow: 0 1px 0 var(--l-bg), 0 0 6px var(--l-bg), 0 0 10px var(--l-bg); }
   .lm-name b { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(.72rem, 1.05cqw, 1rem); letter-spacing: .05em; text-transform: uppercase; }
   .lm-name em { display: none; font-family: 'Space Grotesk', sans-serif; font-style: normal; font-size: clamp(.7rem, .95cqw, .9rem); font-weight: 600; color: var(--l-acc); }
@@ -342,6 +355,9 @@ const LENSES = [
   .lm-legend span { display: inline-flex; align-items: center; gap: 7px; }
   .lm-legend i { width: 9px; height: 9px; border-radius: 999px; background: var(--ccx); }
   .lm--c:not([data-lens="country"]) .lm-legend { display: none; }
+
+  /* Phone-only parts (see the 900px block) */
+  .lm-desc-tap, .lm-jump, .lm-dock-go, .lm-dock-facts { display: none; }
 
   /* Map B: the specimen panel */
   .lm-panel { flex: none; width: clamp(360px, 28vw, 440px); height: 100%; padding: 6px 28px 18px 8px; display: flex; flex-direction: column; gap: 12px; }
@@ -440,11 +456,43 @@ const LENSES = [
 
   @media (max-width: 900px) {
     .lm-stage { height: auto; flex-direction: column; padding-top: 84px; }
-    .lm-hud { position: static; padding: 0 20px 10px; flex-direction: column; }
-    .lm-mapbox { container-type: inline-size; }
-    .lm-map { width: 100%; }
-    .lm-pin { display: none; }
-    .lm-lenses, .lm-legend { position: static; padding: 10px 20px; }
+    .lm-hud { position: static; padding: 0 20px 4px; flex-direction: column; gap: 14px; }
+    .lm-title .lm-desc { margin-top: 8px; }
+    /* The map keeps a readable size and pans sideways; the cards under it follow. */
+    .lm-mapbox { flex: none; display: block; place-items: start; container-type: normal; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+    .lm-mapbox::-webkit-scrollbar { display: none; }
+    .lm-map { width: max(100%, calc(clamp(380px, 50svh, 480px) * 1000 / 542)); }
+    .lm-pin { --tk: clamp(34px, 5cqw, 44px); }
+    .lm .lm-pin.is-sel .lm-tok { box-shadow: 0 0 0 4px var(--l-acc), 0 0 0 7px var(--l-bg), 0 10px 24px var(--l-shadow); }
+    .lm[data-lens="country"] .lm-pin.is-sel, .lm[data-lens="harvest"] .lm-pin.is-sel { --sc: 1.25; }
+    .lm-pin.is-sel .lm-name b { color: var(--l-acc); }
+    /* Figures sit in the cards; on the map only the selected variety keeps its own, and sizes vary less. */
+    .lm[data-lens] .lm-pin:not(.is-sel) .lm-name em[data-for] { display: none; }
+    .lm[data-lens="poly"] .lm-pin { --sc: calc(.5 + var(--ps) * .5); }
+    .lm[data-lens="intensity"] .lm-pin { --sc: calc(.5 + var(--is) * .5); }
+    .lm-desc-hover { display: none; }
+    .lm-desc-tap { display: block; }
+    .lm-title .lm-legend { display: none; }
+    .lm[data-lens="country"] .lm-jump { display: flex; }
+    .lm-jump { gap: 8px; overflow-x: auto; padding: 4px 20px 10px; scrollbar-width: none; }
+    .lm-jump::-webkit-scrollbar { display: none; }
+    .lm-jump button { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid rgb(var(--l-ink-rgb) / .2); border-radius: 999px; font-size: .88rem; font-weight: 500; color: rgb(var(--l-ink-rgb) / .85); }
+    .lm-jump button.is-on { border-color: var(--ccx); background: color-mix(in srgb, var(--ccx) 14%, transparent); }
+    .lm-jump i { width: 9px; height: 9px; border-radius: 999px; background: var(--ccx); }
+    .lm-dock { gap: 12px; padding: 14px 20px 18px; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+    .lm-dock::-webkit-scrollbar { display: none; }
+    .lm-dock-item { width: min(84vw, 380px); scroll-snap-align: start; display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 12px 14px; }
+    .lm-dock-tok { width: 56px; height: 56px; }
+    .lm-dock-text b { font-size: 1.15rem; }
+    .lm[data-lens] .lm-dock-text em[data-for] { display: none; }
+    .lm[data-lens] .lm-dock-text em[data-for="country"] { display: block; font-size: .88rem; color: var(--ccx); }
+    .lm-dock-go { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: var(--l-acc); color: var(--l-on-acc); font-size: 1.05rem; }
+    .lm-dock-facts { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 6px; padding-top: 10px; border-top: 1px solid rgb(var(--l-ink-rgb) / .12); }
+    .lm-dock-facts > span { min-width: 0; }
+    .lm-dock-facts small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .76rem; color: rgb(var(--l-ink-rgb) / .6); }
+    .lm-dock-facts b { font-size: .92rem; font-weight: 600; white-space: nowrap; }
+    .lm[data-lens="poly"] .lm-dock-facts [data-for="poly"] b, .lm[data-lens="intensity"] .lm-dock-facts [data-for="intensity"] b, .lm[data-lens="harvest"] .lm-dock-facts [data-for="harvest"] b { color: var(--l-acc); }
+    .lm-lenses { position: static; padding: 6px 20px 8px; }
     .lm-lens-btns, .lm-months { max-width: 100%; flex-wrap: wrap; border-radius: 22px; }
     .lm-lens, .lm-month { padding: 7px 8px; }
     .lm-panel { width: 100%; height: auto; padding: 10px 20px 24px; }
@@ -578,7 +626,9 @@ const LENSES = [
     const float = document.querySelector<HTMLElement>(".lm-float")!;
     const cards = new Map([...float.querySelectorAll<HTMLElement>(".lm-float-card")].map((c) => [c.dataset.slug!, c]));
     let hideT = 0;
+    const narrow = matchMedia("(max-width: 900px)");
     const showCard = (slug: string) => {
+      if (narrow.matches) return;
       clearTimeout(hideT);
       select(slug);
       const pin = pins.get(slug)!;
@@ -594,10 +644,56 @@ const LENSES = [
       card.style.left = `${Math.round(Math.min(Math.max(x, 12), box.width - w - 12))}px`;
       card.style.top = `${Math.round(y)}px`;
     };
-    const hide = () => { hideT = window.setTimeout(() => { cards.forEach((c) => (c.hidden = true)); pins.forEach((p) => p.classList.remove("is-sel")); document.querySelectorAll(".lm-dock-item").forEach((d) => d.classList.remove("is-sel")); }, 220); };
+    const hide = () => { if (narrow.matches) return; hideT = window.setTimeout(() => { cards.forEach((c) => (c.hidden = true)); pins.forEach((p) => p.classList.remove("is-sel")); document.querySelectorAll(".lm-dock-item").forEach((d) => d.classList.remove("is-sel")); }, 220); };
     pins.forEach((p, s) => { p.addEventListener("pointerenter", () => showCard(s)); p.addEventListener("pointerleave", hide); p.addEventListener("focusin", () => showCard(s)); });
     cards.forEach((c) => { c.addEventListener("pointerenter", () => clearTimeout(hideT)); c.addEventListener("pointerleave", hide); });
     document.querySelectorAll<HTMLElement>(".lm-dock-item").forEach((d) => { d.addEventListener("pointerenter", () => showCard(d.dataset.slug!)); d.addEventListener("pointerleave", hide); d.addEventListener("focusin", () => showCard(d.dataset.slug!)); });
+
+    // Phones: the map pans sideways and the cards under it snap. Tapping a photo
+    // brings up its card; swiping the cards moves the map; a country chip goes there.
+    const mapbox = document.querySelector<HTMLElement>(".lm-mapbox")!;
+    const mapEl = mapbox.querySelector<HTMLElement>(".lm-map")!;
+    const dock = document.querySelector<HTMLElement>(".lm-dock")!;
+    const items = [...dock.querySelectorAll<HTMLElement>(".lm-dock-item")];
+    const jumps = [...document.querySelectorAll<HTMLButtonElement>(".lm-jump button")];
+    const ease = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+    let dockTarget: string | null = null; // the card a tap is scrolling to: swipes in between are ignored
+    const focusPin = (slug: string, behavior: ScrollBehavior) => {
+      const pin = pins.get(slug)!;
+      select(slug);
+      jumps.forEach((b) => {
+        const on = b.dataset.country === pin.dataset.country;
+        b.classList.toggle("is-on", on);
+        if (on) b.parentElement!.scrollTo({ left: b.offsetLeft - 20, behavior });
+      });
+      mapbox.scrollTo({ left: (parseFloat(pin.style.left) / 100) * mapEl.offsetWidth - mapbox.clientWidth / 2, behavior });
+    };
+    const leftOf = (el: HTMLElement) => el.offsetLeft - items[0].offsetLeft;
+    const focusCard = (slug: string, behavior: ScrollBehavior) => {
+      const left = Math.min(leftOf(items.find((d) => d.dataset.slug === slug)!), dock.scrollWidth - dock.clientWidth);
+      dockTarget = Math.abs(dock.scrollLeft - left) > 2 ? slug : null;
+      dock.scrollTo({ left, behavior });
+      focusPin(slug, behavior);
+    };
+    let settle = 0;
+    dock.addEventListener("scroll", () => {
+      if (!narrow.matches) return;
+      clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        if (dockTarget) { dockTarget = null; return; }
+        const atEnd = dock.scrollLeft >= dock.scrollWidth - dock.clientWidth - 2;
+        const near = atEnd ? items[items.length - 1] : items.reduce((a, b) => (Math.abs(leftOf(b) - dock.scrollLeft) < Math.abs(leftOf(a) - dock.scrollLeft) ? b : a));
+        if (near.dataset.slug !== current) focusPin(near.dataset.slug!, ease());
+      }, 110);
+    }, { passive: true });
+    // A tap answers in the card, so bring the card on screen when it sits below the fold.
+    const showDock = () => { const over = dock.getBoundingClientRect().bottom - innerHeight; if (over > 0) scrollBy({ top: over, behavior: ease() }); };
+    // A keyboard click (detail 0) follows the link; a tap selects first.
+    pins.forEach((p, s) => p.querySelector("a")!.addEventListener("click", (e) => { if (!narrow.matches || e.detail === 0) return; e.preventDefault(); focusCard(s, ease()); showDock(); }));
+    jumps.forEach((b) => b.addEventListener("click", () => { focusCard(order.find((s) => pins.get(s)!.dataset.country === b.dataset.country)!, ease()); showDock(); }));
+    const enter = () => { if (narrow.matches) { cards.forEach((c) => (c.hidden = true)); focusCard(current, "auto"); } };
+    enter();
+    narrow.addEventListener("change", enter);
 
     let month = 0;
     const applyMonth = () => {
