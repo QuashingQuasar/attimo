@@ -4,6 +4,7 @@ import { Link } from "@/lib/router-stub";
 import { DEFAULT_LOCALE, localizeHref, type Locale } from "@/lib/i18n/config";
 import { getDict, type Dict } from "@/lib/i18n/dictionaries";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
+import { postHrefFor } from "@/lib/postLinks";
 import { fillShipping } from "@/lib/shippingZones";
 
 export interface FaqItem {
@@ -48,7 +49,7 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
         <>
           {t.a.polyphenolsText}{" "}
           <Link
-            to="/blog/polyphenols-in-olive-oil-explained"
+            to={postHrefFor("polyphenols", locale.lang)}
             className="underline hover:no-underline"
             style={{ color: "inherit" }}
           >
@@ -134,7 +135,7 @@ function getFaqs(handle: string | undefined, t: Dict["faq"], methodsHref: string
         <>
           {isVariety(h) ? t.use[h] : t.use.generic}{" "}
           <Link
-            to="/blog/should-you-cook-with-olive-oil"
+            to={postHrefFor("cooking", locale.lang)}
             className="underline hover:no-underline"
             style={{ color: "inherit" }}
           >

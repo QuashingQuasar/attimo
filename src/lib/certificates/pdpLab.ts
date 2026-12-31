@@ -2,7 +2,9 @@
 // Index entry, so the page states the same numbers as the certificate and the
 // Index: polyphenols on IOC Method 2, quality figures beside their EU limit.
 // Serialisable: built in Astro and handed to the React product page.
-import { getCertificates, certificatePath, qualityRows } from "./index";
+import { getCertificates, qualityRows } from "./index";
+import { certHrefFor } from "@/lib/certificatesContent";
+import { indexHrefFor } from "@/lib/polyphenolIndexContent";
 import { indexEntryFor, harvestKey } from "./standard";
 import { METHOD_NAME, type Est } from "@/lib/polyphenolStandard";
 
@@ -47,7 +49,8 @@ const n0 = (v: number) => Math.round(v).toLocaleString("en-US");
 const AVG = { total: "avg. ~150", oleocanthal: "avg. ~45", oleacein: "avg. ~20" };
 const withAvg = (avg: string, method: string) => (method ? `${avg} · ${method}` : avg);
 
-export async function buildPdpLab(certId: string): Promise<PdpLab> {
+/** `lang` picks the language of the certificate and Index links; the texts stay English (the page brings its own). */
+export async function buildPdpLab(certId: string, lang = "en"): Promise<PdpLab> {
   const c = (await getCertificates()).find((x) => x.id === certId);
   if (!c) throw new Error(`No certificate ${certId}`);
   const std = await indexEntryFor(c);
@@ -113,7 +116,7 @@ export async function buildPdpLab(certId: string): Promise<PdpLab> {
     reportIso: cert.report_date ?? undefined,
     // No Index figure: the certificate's own method (e.g. Folin-Ciocalteu).
     method: total ? (total.measured ? "IOC Method 2" : "IOC Method 2, estimated") : c.method.name,
-    reportUrl: certificatePath(c.id),
+    reportUrl: certHrefFor(lang, c.id),
     pdf: cert.pdf,
     compounds,
     quality,
@@ -123,12 +126,12 @@ export async function buildPdpLab(certId: string): Promise<PdpLab> {
     analysis,
     certId: c.id,
     harvest: harvestKey(c.harvest),
-    labReportUrl: certificatePath(c.id),
+    labReportUrl: certHrefFor(lang, c.id),
     polyphenolValue: Math.round(tv),
     polyphenolDisplay: `${til(total)}${n0(tv)} mg/kg`,
     headline: `${til(total)}${n0(tv)} mg/kg polyphenols on IOC Method 2`,
     labTiles,
     labTrustValues,
-    index: e?.score && e.rank && std ? { score: e.score.display, rank: e.rank, of: std.of, harvest: e.harvestKey ?? harvestKey(c.harvest), href: "/polyphenol-index" } : null,
+    index: e?.score && e.rank && std ? { score: e.score.display, rank: e.rank, of: std.of, harvest: e.harvestKey ?? harvestKey(c.harvest), href: indexHrefFor(lang) } : null,
   };
 }

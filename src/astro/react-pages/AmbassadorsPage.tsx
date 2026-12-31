@@ -294,14 +294,15 @@ const AmbassadorsPage = ({ locale = DEFAULT_LOCALE }: AmbassadorsPageProps = {})
       <WaitlistForm isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
 
       {/* Responsive overrides — the brief calls for 3-col → 1-col and 2-col → 1-col at 640px */}
-      <style>{`
+      {/* As raw HTML: React escapes the quotes in a text child on the server, and the browser's text then differs (hydration errors 425 and 423). */}
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 640px) {
           section[style*="80vh"] { min-height: 65vh !important; padding: 120px 0 60px !important; }
           [data-steps] { grid-template-columns: 1fr !important; }
           [data-deals] { grid-template-columns: 1fr !important; }
           [data-form-grid] { grid-template-columns: 1fr !important; }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 };

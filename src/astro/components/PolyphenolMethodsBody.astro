@@ -8,7 +8,7 @@ import { tr } from "@/lib/dataI18n";
 import { Header } from "@/components/Header";
 import { FAQ } from "@/components/FAQ";
 import Footer from "@astro/components/Footer.astro";
-import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, localizeHref, type Locale } from "@/lib/i18n/config";
 import type { MethodsContent } from "@/lib/polyphenolMethodsContent";
 import { labLine, type Certificate, type Oil } from "@/lib/certificates";
 import { indexHrefFor } from "@/lib/polyphenolIndexContent";
@@ -516,7 +516,7 @@ const doseRows = [
               {c.cta.body}
             </p>
             <a
-              href="https://attimo-oil.com"
+              href={localizeHref("/", locale)}
               class="inline-block px-9 py-4 rounded-lg"
               style={`background-color:${ACCENT}; color:${GREEN}; font-family:${UDC}; font-size:1rem; letter-spacing:.05em;`}
             >

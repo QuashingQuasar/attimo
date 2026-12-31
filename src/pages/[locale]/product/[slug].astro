@@ -151,10 +151,10 @@ import coratina2627Cutout from "@/assets/bottle-2627-coratina.webp?url";
 import picual2627Cutout from "@/assets/bottle-2627-picual.webp?url";
 import peranzana2627Cutout from "@/assets/bottle-2627-peranzana.webp?url";
 const LAB_BY_OIL = {
-  coratina: () => buildPdpLab("coratina-2627-hplc-2026-11"),
-  nocellara: () => buildPdpLab("nocellara-2526-hplc-2025-11"),
-  peranzana: () => buildPdpLab("peranzana-2627-hplc-2026-12"),
-  picual: () => picual2627Lab(),
+  coratina: () => buildPdpLab("coratina-2627-hplc-2026-11", locale.lang),
+  nocellara: () => buildPdpLab("nocellara-2526-hplc-2025-11", locale.lang),
+  peranzana: () => buildPdpLab("peranzana-2627-hplc-2026-12", locale.lang),
+  picual: () => picual2627Lab(locale.lang),
 } as const;
 const SEASON_BY_OIL: Partial<Record<Handle, { cutout: string; harvestBadge: string; harvestDate: string }>> = {
   coratina: { cutout: coratina2627Cutout, harvestBadge: "Harvest 26/27", harvestDate: "October 2026" },

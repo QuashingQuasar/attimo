@@ -29,6 +29,8 @@ export const pl: Dict = {
     blog: "Blog",
     quiz: "Quiz",
     merch: "Merch",
+    openMenu: "Otwórz menu",
+    closeMenu: "Zamknij menu",
   },
 
   announce: {
@@ -204,6 +206,8 @@ export const pl: Dict = {
     soldOut: "Chwilowo wyprzedane",
     quizPrompt: "Nie wiesz, która oliwa jest dla ciebie?",
     quizCta: "Znajdź swój smak →",
+    bottleAlt: "Butelka oliwy {name}",
+    bottleAltEarlyHarvest: "Butelka oliwy {name} z wczesnego zbioru",
   },
 
   industryProblem: {

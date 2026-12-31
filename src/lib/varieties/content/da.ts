@@ -117,7 +117,7 @@ export const da: VarietyContent = {
   },
   hub: {
     title: "27 olivensorter sammenlignet | ATTIMO",
-    description: "Coratina, Koroneiki, Picual, Arbequina og 22 andre olivensorter: hvor hver sort vokser, hvordan olien smager, polyfenolintervallet fra offentliggjorte studier og sortens olier i Polyfenolindekset.",
+    description: "Coratina, Koroneiki, Picual, Arbequina og 23 andre olivensorter: hvor hver sort vokser, hvordan olien smager, polyfenolintervallet fra offentliggjorte studier og sortens olier i Polyfenolindekset.",
     eyebrow: "Atlas over olivensorter",
     h1: "27 olivensorter sammenlignet på smag og polyfenoler",
     lead: "Olivensorten bestemmer det meste af en olies smag, og hvor højt dens polyfenoler kan nå: de forbindelser, der står bag bitterheden, det peberagtige stik i halsen og mange af olivenoliens sundhedseffekter. Hver sort her har sin hjemegn, sin smag, et polyfenolinterval fra et offentliggjort studie og de olier, der er presset af den, i [Polyfenolindekset](/dk/olivenolie-polyfenolindeks), med deres laboratorietal.",
@@ -212,7 +212,7 @@ export const da: VarietyContent = {
       mine: "ATTIMO",
       cta: "Se hele Polyfenolindekset",
     },
-    others: { h2: "Atlassets 25 andre sorter" },
+    others: { h2: "Atlassets 26 andre sorter" },
     sources: { h2: "Kilder", lead: "Polyfenolintervaller og fakta om træerne kommer fra studierne nedenfor. Laboratorietal for enkelte olier kommer fra hver producents egen rapport, samlet i [Polyfenolindekset]({href})." },
   },
   varieties,

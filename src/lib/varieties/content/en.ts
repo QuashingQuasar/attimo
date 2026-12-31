@@ -118,7 +118,7 @@ export const en: VarietyContent = {
   },
   hub: {
     title: "27 Olive Oil Varieties Compared | ATTIMO",
-    description: "Coratina, Koroneiki, Picual, Arbequina and 22 more olive varieties: where each grows, how its oil tastes, its polyphenol range from published studies and the oils of each variety in the Polyphenol Index.",
+    description: "Coratina, Koroneiki, Picual, Arbequina and 23 more olive varieties: where each grows, how its oil tastes, its polyphenol range from published studies and the oils of each variety in the Polyphenol Index.",
     eyebrow: "Olive variety atlas",
     h1: "27 olive oil varieties compared on flavour and polyphenols",
     lead: "The variety of olive sets most of an oil's flavour and how high its polyphenols can go: the compounds behind the bitterness, the peppery catch in the throat and many of olive oil's health effects. Each variety here has its home region, its flavour, a polyphenol range from a published study and the oils made from it in the [Polyphenol Index](/polyphenol-index), with their lab figures.",
@@ -213,7 +213,7 @@ export const en: VarietyContent = {
       mine: "ATTIMO",
       cta: "See the full Polyphenol Index",
     },
-    others: { h2: "The other 25 varieties in the atlas" },
+    others: { h2: "The other 26 varieties in the atlas" },
     sources: { h2: "Sources", lead: "Polyphenol ranges and tree facts come from the studies below. Lab figures for single oils come from each producer's own report, collected in the [Polyphenol Index]({href})." },
   },
   varieties,

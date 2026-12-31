@@ -17,6 +17,8 @@ export const en = {
     blog: "Blog",
     quiz: "Quiz",
     merch: "Merch",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
   },
 
   // Geo-targeted shipping announcement bar (BaseLayout). Shown by tier.
@@ -211,6 +213,8 @@ export const en = {
     soldOut: "Temporarily Sold Out",
     quizPrompt: "Not sure which olive oil is for you?",
     quizCta: "Find Your Flavour →",
+    bottleAlt: "{name} olive oil bottle",
+    bottleAltEarlyHarvest: "{name} early harvest olive oil bottle",
   },
 
   industryProblem: {

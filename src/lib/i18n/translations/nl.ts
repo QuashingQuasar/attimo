@@ -17,6 +17,8 @@ export const nl: Dict = {
     blog: "Blog",
     quiz: "Quiz",
     merch: "Merch",
+    openMenu: "Menu openen",
+    closeMenu: "Menu sluiten",
   },
 
   announce: {
@@ -194,6 +196,8 @@ export const nl: Dict = {
     soldOut: "Tijdelijk uitverkocht",
     quizPrompt: "Weet je niet welke olijfolie bij je past?",
     quizCta: "Vind jouw smaak →",
+    bottleAlt: "Fles {name}-olijfolie",
+    bottleAltEarlyHarvest: "Fles {name}-olijfolie uit vroege oogst",
   },
 
   industryProblem: {

@@ -3,7 +3,8 @@
 // and the language's BoardLocale.
 import { tr } from "./dataI18n";
 import { INDEX_CONTENT, INDEX_SLUGS } from "./polyphenolIndexContent";
-import { SITE } from "./certificates";
+import { SITE, certBuyHref } from "./certificates";
+import { certHrefFor } from "./certificatesContent";
 import { DEFAULT_LOCALE, LOCALES, formatPrice, localizeHref } from "./i18n/config";
 import { SCORE_WEIGHTS } from "./polyphenolScore";
 
@@ -35,6 +36,17 @@ function ownMarketPrice(id: string, lang: string): { text: string; eur: number; 
   if (!locale || !oil || locale.currency.code !== "EUR") return null;
   const eur = locale.prices[oil], base = DEFAULT_LOCALE.prices[oil];
   return eur === base ? null : { text: `${formatPrice(eur, locale)} / 500 ml`, eur, ratio: eur / base };
+}
+
+// ATTIMO's own entries point at its English pages (certificate, product, new
+// harvest): give each language its own version. Other brands' links stay as is.
+function ownLinks(e: StdEntry, lang: string): { reportHref: string; sourceUrl: string } {
+  const locale = LOCALES.find((l) => l.lang === lang) ?? DEFAULT_LOCALE;
+  const cert = e.reportHref.match(/^\/certificates\/([^/]+)$/)?.[1];
+  return {
+    reportHref: cert ? certHrefFor(lang, cert) : e.reportHref,
+    sourceUrl: e.source_url.startsWith(`${SITE}/`) ? `${SITE}${certBuyHref(e.source_url.slice(SITE.length), locale)}` : e.source_url,
+  };
 }
 
 export async function buildBoardPage(lang: BoardLang = "en") {
@@ -70,7 +82,7 @@ export async function buildBoardPage(lang: BoardLang = "en") {
       compounds: asPrinted ? { ...fig(e.std.compounds)!, v: cr!.oleocanthal! + cr!.oleacein!, est: false } : fig(e.std.compounds), oleocanthal: asPrinted ? cr!.oleocanthal : e.std.oleocanthal?.value ?? null, oleacein: asPrinted ? cr!.oleacein : e.std.oleacein?.value ?? null, total: fig(e.std.total),
       pCompounds: cr?.compounds ?? null, pOleocanthal: cr?.oleocanthal ?? null, pOleacein: cr?.oleacein ?? null, pTotal: tr0?.total ?? null, pTotalMethod: tr0 ? mName(tr0) : "",
       also: e.readings.filter((r) => !shown.has(r)).map(readingText),
-      harvestNote: tr(e.harvest_note, lang), reportHref: e.reportHref, reportStatus: e.report.status, sourceUrl: e.source_url,
+      harvestNote: tr(e.harvest_note, lang), ...ownLinks(e, lang), reportStatus: e.report.status,
       price: own?.text ?? tr(e.price, lang), priceEur500: own?.eur ?? e.price_eur_500ml, value: perMarket(e.value_per_100mg), valuePrinted: perMarket(valueOf({ ...e, compounds: cr?.compounds ?? null }).value_per_100mg),
       regions: e.regions, availability: tr(e.availability, lang), note: c.entryNotes[e.id] ?? legacyNotes[e.id] ?? tr(e.note, lang),
       rank: e.rank, of: harvests.find((h) => h.key === e.harvestKey)?.ranked.length ?? 0,

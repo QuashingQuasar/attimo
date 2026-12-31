@@ -22,6 +22,8 @@ export const de: Dict = {
     blog: "Blog",
     quiz: "Quiz",
     merch: "Merch",
+    openMenu: "Menü öffnen",
+    closeMenu: "Menü schließen",
   },
 
   announce: {
@@ -201,6 +203,8 @@ export const de: Dict = {
     soldOut: "Vorübergehend ausverkauft",
     quizPrompt: "Sie wissen nicht, welches Öl zu Ihnen passt?",
     quizCta: "Finden Sie Ihren Geschmack →",
+    bottleAlt: "Flasche {name}-Olivenöl",
+    bottleAltEarlyHarvest: "Flasche {name}-Olivenöl aus früher Ernte",
   },
 
   industryProblem: {

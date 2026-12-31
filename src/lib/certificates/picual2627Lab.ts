@@ -11,9 +11,9 @@ const METHOD = "IOC Method 1";
 const FIG = { total: 389, oleocanthal: 39, oleacein: 81 }; // printed 38.8 and 80.7; whole numbers everywhere
 const fmt = (v: number) => String(Math.round(v));
 
-export async function picual2627Lab(): Promise<PdpLab> {
+export async function picual2627Lab(lang = "en"): Promise<PdpLab> {
   // The 26/27 certificate record gives the shape, the links and the Index rank.
-  const base = await buildPdpLab("picual-2627-hplc-2026-12");
+  const base = await buildPdpLab("picual-2627-hplc-2026-12", lang);
   const avg = (a: string) => `${a} · ${METHOD}`;
   return {
     ...base,

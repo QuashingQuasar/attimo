@@ -29,6 +29,8 @@ export const cs: Dict = {
     blog: "Blog",
     quiz: "Kvíz",
     merch: "Merch",
+    openMenu: "Otevřít menu",
+    closeMenu: "Zavřít menu",
   },
 
   announce: {
@@ -204,6 +206,8 @@ export const cs: Dict = {
     soldOut: "Dočasně vyprodáno",
     quizPrompt: "Nevíš, který olivový olej je pro tebe?",
     quizCta: "Najdi svou chuť →",
+    bottleAlt: "Lahev olivového oleje {name}",
+    bottleAltEarlyHarvest: "Lahev olivového oleje {name} z rané sklizně",
   },
 
   industryProblem: {

@@ -329,7 +329,7 @@ productContentDeMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
     "Direkt von einem kleinen Familienhain in Apulien, Italien"
   ],
   "benefitTooltip": "Polyphenole sind natürliche Verbindungen im Olivenöl, die die Vorteile liefern, von denen Sie gehört haben: entzündungshemmende Eigenschaften, Unterstützung der Herzgesundheit und antioxidativer Schutz.",
-  "labReportUrl": "/certificates",
+  "labReportUrl": "/de/zertifikate",
   "sourceLine": "Direkt von einem kleinen Familienhain in Apulien, Italien",
   "labelDisclosure": "",
   "labTiles": [

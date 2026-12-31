@@ -112,7 +112,7 @@ export const productContentMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOACTIVE POLYPHENOLS", value: "1,094", unit: "mg/kg", avg: "avg. ~150mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "120", unit: "mg/kg", avg: "avg. ~45mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
       { key: "oleacin", label: "OLEACEIN", value: "187", unit: "mg/kg", avg: "avg. ~20mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
-      { key: "acidity", label: "ACIDITY", value: "0.19", unit: "%", avg: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
+      { key: "acidity", label: "ACIDITY", value: "0.19", unit: "%", avg: "EU limit 0.8%", description: "Lower acidity means fresher olives and higher quality." },
     ],
     tabs: {
       details: {
@@ -180,9 +180,9 @@ export const productContentMap: Record<string, ProductContent> = {
         { label: "Polyphenols", value: "1,094", unit: "mg/kg", standard: "avg. ~150 mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
         { label: "Oleocanthal", value: "120", unit: "mg/kg", standard: "avg. ~45 mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
         { label: "Oleacein", value: "187", unit: "mg/kg", standard: "avg. ~20 mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
-        { label: "Acidity", value: "0.19", unit: "%", standard: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
-        { label: "Peroxides", value: "7.2", unit: "meq/kg", standard: "avg. ~20 meq/kg", description: "Shows how fresh the oil is. Low peroxide = less oxidation." },
-        { label: "K270", value: "0.15", unit: "", standard: "avg. ~0.22", description: "Measures oxidation over time. Lower values indicate fresher, better-preserved oil." },
+        { label: "Acidity", value: "0.19", unit: "%", standard: "EU limit 0.8%", description: "Lower acidity means fresher olives and higher quality." },
+        { label: "Peroxides", value: "7.2", unit: "meq/kg", standard: "EU limit 20 meq/kg", description: "Shows how fresh the oil is. Low peroxide = less oxidation." },
+        { label: "K270", value: "0.15", unit: "", standard: "EU limit 0.22", description: "Measures oxidation over time. Lower values indicate fresher, better-preserved oil." },
       ],
     },
     polyphenolValue: 1094,
@@ -218,7 +218,7 @@ export const productContentMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "BIOACTIVE POLYPHENOLS", value: "400", unit: "mg/kg", avg: "avg. ~150mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "137", unit: "mg/kg", avg: "avg. ~45mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
       { key: "oleacin", label: "OLEACEIN", value: "209", unit: "mg/kg", avg: "avg. ~20mg/kg", description: "a potent antioxidant linked to heart health and longevity" },
-      { key: "acidity", label: "ACIDITY", value: "0.21%", unit: "", avg: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
+      { key: "acidity", label: "ACIDITY", value: "0.21%", unit: "", avg: "EU limit 0.8%", description: "Lower acidity means fresher olives and higher quality." },
     ],
     tabs: {
       details: {
@@ -286,9 +286,9 @@ export const productContentMap: Record<string, ProductContent> = {
         { label: "Polyphenols", value: "400", unit: "mg/kg", standard: "avg. ~150 mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
         { label: "Oleocanthal", value: "137", unit: "mg/kg", standard: "avg. ~45 mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
         { label: "Oleacein", value: "209", unit: "mg/kg", standard: "avg. ~20 mg/kg", description: "A potent antioxidant linked to heart health and longevity." },
-        { label: "Acidity", value: "0.21", unit: "%", standard: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
-        { label: "Peroxides", value: "7.8", unit: "meq/kg", standard: "avg. ~20 meq/kg", description: "Shows how fresh the oil is. Low peroxide = less oxidation." },
-        { label: "K270", value: "0.11", unit: "", standard: "avg. ~0.22", description: "Measures oxidation over time. Lower values indicate fresher, better-preserved oil." },
+        { label: "Acidity", value: "0.21", unit: "%", standard: "EU limit 0.8%", description: "Lower acidity means fresher olives and higher quality." },
+        { label: "Peroxides", value: "7.8", unit: "meq/kg", standard: "EU limit 20 meq/kg", description: "Shows how fresh the oil is. Low peroxide = less oxidation." },
+        { label: "K270", value: "0.11", unit: "", standard: "EU limit 0.22", description: "Measures oxidation over time. Lower values indicate fresher, better-preserved oil." },
       ],
     },
     polyphenolValue: 400,
@@ -314,7 +314,7 @@ export const productContentMap: Record<string, ProductContent> = {
       { key: "polyphenols", label: "POLYPHENOLS", value: "389", unit: "mg/kg", avg: "avg. ~150mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
       { key: "oleocanthal", label: "OLEOCANTHAL", value: "—", unit: "mg/kg", avg: "avg. ~45mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
       { key: "oleacin", label: "OLEACEIN", value: "—", unit: "mg/kg", avg: "avg. ~20mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
-      { key: "acidity", label: "ACIDITY", value: "0.13", unit: "%", avg: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
+      { key: "acidity", label: "ACIDITY", value: "0.13", unit: "%", avg: "EU limit 0.8%", description: "Lower acidity means fresher olives and higher quality." },
     ],
     tabs: {
       details: {
@@ -382,9 +382,9 @@ export const productContentMap: Record<string, ProductContent> = {
         { label: "Polyphenols", value: "389", unit: "mg/kg", standard: "avg. ~150 mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
         { label: "Oleocanthal", value: "—", unit: "mg/kg", standard: "avg. ~45 mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
         { label: "Oleacein", value: "—", unit: "mg/kg", standard: "avg. ~20 mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
-        { label: "Acidity", value: "0.13", unit: "%", standard: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
-        { label: "Peroxides", value: "5.7", unit: "meq/kg", standard: "avg. ~20 meq/kg", description: "Shows how fresh the oil is. Low peroxide = less oxidation." },
-        { label: "K270", value: "—", unit: "", standard: "avg. ~0.22", description: "Measures oxidation over time. Lower values indicate fresher, better-preserved oil." },
+        { label: "Acidity", value: "0.13", unit: "%", standard: "EU limit 0.8%", description: "Lower acidity means fresher olives and higher quality." },
+        { label: "Peroxides", value: "5.7", unit: "meq/kg", standard: "EU limit 20 meq/kg", description: "Shows how fresh the oil is. Low peroxide = less oxidation." },
+        { label: "K270", value: "—", unit: "", standard: "EU limit 0.22", description: "Measures oxidation over time. Lower values indicate fresher, better-preserved oil." },
       ],
     },
     polyphenolValue: 389,
@@ -428,7 +428,7 @@ productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
     { key: "polyphenols", label: "BIOACTIVE POLYPHENOLS", value: "—", unit: "mg/kg", avg: "avg. ~180mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
     { key: "oleocanthal", label: "OLEOCANTHAL", value: "—", unit: "mg/kg", avg: "avg. 10-30mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
     { key: "oleacin", label: "OLEACIN", value: "—", unit: "mg/kg", avg: "avg. 10-30mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
-    { key: "acidity", label: "ACIDITY", value: "—", unit: "%", avg: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
+    { key: "acidity", label: "ACIDITY", value: "—", unit: "%", avg: "EU limit 0.8%", description: "Lower acidity means fresher olives and higher quality." },
   ],
   tabs: {
     details: {
@@ -474,7 +474,7 @@ productContentMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
       { label: "Polyphenols", value: "—", unit: "mg/kg", standard: "avg. ~180 mg/kg", description: "Natural antioxidants that give olive oil its health benefits." },
       { label: "Oleocanthal", value: "—", unit: "mg/kg", standard: "avg. <10 mg/kg", description: "A potent anti-inflammatory compound unique to olive oil." },
       { label: "Oleacin", value: "—", unit: "mg/kg", standard: "avg. <40 mg/kg", description: "A powerful antioxidant linked to cardiovascular protection." },
-      { label: "Acidity", value: "—", unit: "%", standard: "avg. ~0.8%", description: "Lower acidity means fresher olives and higher quality." },
+      { label: "Acidity", value: "—", unit: "%", standard: "EU limit 0.8%", description: "Lower acidity means fresher olives and higher quality." },
     ],
   },
   polyphenolValue: 0,

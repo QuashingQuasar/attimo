@@ -117,7 +117,7 @@ export const nl: VarietyContent = {
   },
   hub: {
     title: "27 olijfsoorten voor olijfolie vergeleken | ATTIMO",
-    description: "Coratina, Koroneiki, Picual, Arbequina en 22 andere olijfvariëteiten: waar elke variëteit groeit, hoe de olie smaakt, het polyfenolbereik uit gepubliceerde studies en de oliën van elke variëteit in de Polyfenolindex.",
+    description: "Coratina, Koroneiki, Picual, Arbequina en 23 andere olijfvariëteiten: waar elke variëteit groeit, hoe de olie smaakt, het polyfenolbereik uit gepubliceerde studies en de oliën van elke variëteit in de Polyfenolindex.",
     eyebrow: "Atlas van olijfvariëteiten",
     h1: "27 olijfvariëteiten vergeleken op smaak en polyfenolen",
     lead: "De olijfvariëteit bepaalt het grootste deel van de smaak van een olie en hoe hoog de polyfenolen kunnen gaan: de stoffen achter de bitterheid, de peperige prikkel in de keel en veel van de gezondheidseffecten van olijfolie. Bij elke variëteit staan hier de thuisregio, de smaak, een polyfenolbereik uit een gepubliceerde studie en de oliën die ervan gemaakt worden in de [Polyfenolindex](/nl/olijfolie-polyfenolindex), met hun labcijfers.",
@@ -212,7 +212,7 @@ export const nl: VarietyContent = {
       mine: "ATTIMO",
       cta: "Bekijk de volledige Polyfenolindex",
     },
-    others: { h2: "De andere 25 variëteiten in de atlas" },
+    others: { h2: "De andere 26 variëteiten in de atlas" },
     sources: { h2: "Bronnen", lead: "Polyfenolbereiken en gegevens over de boom komen uit de studies hieronder. Labcijfers voor afzonderlijke oliën komen uit het eigen rapport van elke producent, verzameld in de [Polyfenolindex]({href})." },
   },
   varieties,

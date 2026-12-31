@@ -14,7 +14,7 @@ import { harvestKey, type Fig, type IndexReading, type MethodRow } from "@/lib/c
 import { METHOD_NAME } from "@/lib/polyphenolStandard";
 import { FRESHNESS } from "@/lib/polyphenolScore";
 import { stdCopyFor } from "@/lib/certificatesContent/standard";
-import { INDEX_PATH } from "@/lib/polyphenolIndex";
+import { indexHrefFor } from "@/lib/polyphenolIndexContent";
 
 const { cert: c, content: t, quality, locale = DEFAULT_LOCALE, std, readings = [] } = Astro.props as {
   cert: Certificate; content: CertContent;
@@ -171,7 +171,7 @@ const comp = p.total ? [
         <a href={buyHref} class="ci-btn ci-btn-line">{t.detail.buy}</a>
       </div>
       {sc && (
-        <a href={INDEX_PATH} class="ci-index">
+        <a href={indexHrefFor(t.lang)} class="ci-index">
           <span class="ci-index-l">{H.indexLabel}</span>
           <span class="ci-index-v">{sc.display}<i>/100</i></span>
           {rank && <span class="ci-index-r">{rank}</span>}

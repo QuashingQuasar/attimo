@@ -385,7 +385,7 @@ export default function BundleProductPage({
                     <div className="text-olive-medium leading-relaxed pt-1 pb-2" style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(0.875rem, 1.1vw, 1.125rem)" }}>
                       <p>{t.bundle.shippingPara}</p>
                       <p className="mt-3">
-                        <a href="/shipping" className="underline hover:no-underline text-olive-dark font-medium">{t.bundle.shippingLink}</a>
+                        <a href={localizeHref("/shipping", locale)} className="underline hover:no-underline text-olive-dark font-medium">{t.bundle.shippingLink}</a>
                       </p>
                     </div>
                   </AccordionContent>

@@ -117,7 +117,7 @@ export const de: VarietyContent = {
   },
   hub: {
     title: "27 Olivenölsorten im Vergleich | ATTIMO",
-    description: "Coratina, Koroneiki, Picual, Arbequina und 22 weitere Olivensorten: wo jede wächst, wie ihr Öl schmeckt, ihre Polyphenolspanne aus veröffentlichten Studien und die Öle jeder Sorte im Polyphenol-Index.",
+    description: "Coratina, Koroneiki, Picual, Arbequina und 23 weitere Olivensorten: wo jede wächst, wie ihr Öl schmeckt, ihre Polyphenolspanne aus veröffentlichten Studien und die Öle jeder Sorte im Polyphenol-Index.",
     eyebrow: "Atlas der Olivensorten",
     h1: "27 Olivenölsorten im Vergleich nach Geschmack und Polyphenolen",
     lead: "Die Olivensorte bestimmt den Großteil des Geschmacks eines Öls und wie hoch seine Polyphenole steigen können: die Verbindungen hinter der Bitterkeit, dem pfeffrigen Kratzen im Hals und vielen gesundheitlichen Wirkungen von Olivenöl. Zu jeder Sorte stehen hier die Herkunftsregion, den Geschmack, eine Polyphenolspanne aus einer veröffentlichten Studie und die Öle aus dieser Sorte im [Polyphenol-Index](/de/olivenoel-polyphenol-index), mit ihren Laborwerten.",
@@ -212,7 +212,7 @@ export const de: VarietyContent = {
       mine: "ATTIMO",
       cta: "Zum vollständigen Polyphenol-Index",
     },
-    others: { h2: "Die anderen 25 Sorten im Atlas" },
+    others: { h2: "Die anderen 26 Sorten im Atlas" },
     sources: { h2: "Quellen", lead: "Polyphenolspannen und Angaben zum Baum stammen aus den Studien unten. Laborwerte einzelner Öle stammen aus dem eigenen Bericht jedes Produzenten, gesammelt im [Polyphenol-Index]({href})." },
   },
   varieties,

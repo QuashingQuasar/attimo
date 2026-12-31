@@ -117,7 +117,7 @@ export const pl: VarietyContent = {
   },
   hub: {
     title: "Odmiany oliwek: porównanie 27 odmian oliwy | ATTIMO",
-    description: "Coratina, Koroneiki, Picual, Arbequina i 22 inne odmiany oliwek: gdzie rośnie każda z nich, jak smakuje jej oliwa, jej zakres polifenoli z opublikowanych badań i oliwy z każdej odmiany w Indeksie Polifenoli.",
+    description: "Coratina, Koroneiki, Picual, Arbequina i 23 inne odmiany oliwek: gdzie rośnie każda z nich, jak smakuje jej oliwa, jej zakres polifenoli z opublikowanych badań i oliwy z każdej odmiany w Indeksie Polifenoli.",
     eyebrow: "Atlas odmian oliwek",
     h1: "27 odmian oliwy porównanych pod względem smaku i polifenoli",
     lead: "Odmiana oliwki w dużej mierze decyduje o smaku oliwy i o tym, jak wysoko może sięgnąć zawartość jej polifenoli: związków odpowiedzialnych za gorycz, pieprzne drapanie w gardle i wiele prozdrowotnych efektów oliwy. Przy każdej odmianie podajemy jej region pochodzenia, smak, zakres polifenoli z opublikowanego badania i tłoczone z niej oliwy w [Indeksie Polifenoli](/pl/indeks-polifenoli-oliwy), z ich wynikami z laboratorium.",
@@ -212,7 +212,7 @@ export const pl: VarietyContent = {
       mine: "ATTIMO",
       cta: "Zobacz cały Indeks Polifenoli",
     },
-    others: { h2: "Pozostałe 25 odmian w atlasie" },
+    others: { h2: "Pozostałe 26 odmian w atlasie" },
     sources: { h2: "Źródła", lead: "Zakresy polifenoli i informacje o drzewach pochodzą z poniższych badań. Wyniki laboratoryjne pojedynczych oliw pochodzą z raportów samych producentów, zebranych w [Indeksie Polifenoli]({href})." },
   },
   varieties,

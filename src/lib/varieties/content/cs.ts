@@ -117,7 +117,7 @@ export const cs: VarietyContent = {
   },
   hub: {
     title: "27 odrůd olivového oleje ve srovnání | ATTIMO",
-    description: "Coratina, Koroneiki, Picual, Arbequina a 22 dalších odrůd oliv: kde která roste, jak chutná její olej, rozpětí polyfenolů z publikovaných studií a oleje každé odrůdy v Indexu polyfenolů.",
+    description: "Coratina, Koroneiki, Picual, Arbequina a 23 dalších odrůd oliv: kde která roste, jak chutná její olej, rozpětí polyfenolů z publikovaných studií a oleje každé odrůdy v Indexu polyfenolů.",
     eyebrow: "Atlas odrůd oliv",
     h1: "27 odrůd olivového oleje ve srovnání chuti a polyfenolů",
     lead: "Odrůda olivy určuje většinu chuti oleje a to, jak vysoko můžou jít jeho polyfenoly: látky, které stojí za hořkostí, pepřovým škrábáním v krku a mnoha zdravotními účinky olivového oleje. U každé odrůdy tu najdeš domovský region, chuť, rozpětí polyfenolů z publikované studie a oleje z ní vyrobené v [Indexu polyfenolů](/cz/index-polyfenolu-olivoveho-oleje), s jejich laboratorními hodnotami.",
@@ -212,7 +212,7 @@ export const cs: VarietyContent = {
       mine: "ATTIMO",
       cta: "Zobrazit celý Index polyfenolů",
     },
-    others: { h2: "Dalších 25 odrůd v atlasu" },
+    others: { h2: "Dalších 26 odrůd v atlasu" },
     sources: { h2: "Zdroje", lead: "Rozpětí polyfenolů a údaje o stromech pocházejí ze studií níže. Laboratorní hodnoty jednotlivých olejů pocházejí z rozborů samotných producentů, shromážděných v [Indexu polyfenolů]({href})." },
   },
   varieties,

@@ -352,7 +352,7 @@ export const OilProductWidgets = ({
                       src={showBox ? CORATINA_3L_IMAGE : oil.image}
                       loading="lazy"
                       decoding="async"
-                      alt={showBox ? `${oil.name} 3L bag-in-box` : `${oil.name} olive oil bottle`}
+                      alt={showBox ? `${oil.name} 3L bag-in-box` : t.oilCollection.bottleAlt.replace("{name}", oil.name)}
                       // The box photo fills the tile; the bottle cut-out stands in it.
                       className={showBox
                         ? "w-full h-full object-cover relative z-[2] transition-transform duration-700 scale-[1.15] group-hover:scale-[1.18]"

@@ -331,7 +331,7 @@ productContentNlMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
     "Rechtstreeks van een kleine familie-olijfgaard in Puglia, Italië"
   ],
   "benefitTooltip": "Polyfenolen zijn natuurlijke verbindingen in olijfolie die zorgen voor de gezondheidsvoordelen waar je over hebt gehoord: ontstekingsremmende eigenschappen, ondersteuning van de hartgezondheid en antioxidantbescherming.",
-  "labReportUrl": "/certificates",
+  "labReportUrl": "/nl/certificaten",
   "sourceLine": "Rechtstreeks van een kleine familie-olijfgaard in Puglia, Italië",
   "labelDisclosure": "",
   "labTiles": [

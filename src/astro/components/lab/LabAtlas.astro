@@ -101,7 +101,7 @@ const LENSES = [
         <div class="lm-mapcol">
           <div class="lm-hud">
             <div class="lm-title">
-              <h1 class:list={{ long: T("Olive atlas").length > 16 }}>{T("Olive atlas")}</h1>
+              <h1 class:list={{ long: T("Olive atlas").length > 15 }}>{T("Olive atlas")}</h1>
               <p class="lm-desc lm-desc-hover">{T("Hover over a variety to learn more")}</p>
               <p class="lm-desc lm-desc-tap">{T("Tap a variety to learn more")}</p>
               <div class="lm-legend">
@@ -306,7 +306,7 @@ const LENSES = [
   .lm-desc { margin-top: 12px; max-width: 46ch; font-size: .98rem; line-height: 1.5; color: rgb(var(--l-ink-rgb) / .78); text-shadow: 0 0 10px var(--l-bg); }
   .lm-eyebrow { font-size: .85rem; color: var(--l-acc); margin-bottom: 8px; }
   .lm-title h1 { font-family: 'UDC Working Man Sans', sans-serif; font-weight: 700; font-size: clamp(3rem, 5.6vw, 5.8rem); line-height: .86; text-transform: uppercase; max-width: 9.5em; text-shadow: 0 0 18px var(--l-bg), 0 0 6px var(--l-bg); }
-  /* A long title (Italian) stays clear of the Taggiasca marker. */
+  /* A long title (French, Italian) stays clear of the Taggiasca marker. */
   @media (min-width: 1024px) { .lm-title h1.long { font-size: clamp(2.4rem, 3.5vw, 3.6rem); max-width: none; } }
   .lm-views { display: inline-flex; padding: 4px; border-radius: 999px; background: rgb(var(--l-bg-rgb) / .8); border: 1px solid rgb(var(--l-ink-rgb) / .14); backdrop-filter: blur(6px); }
   .lm-view { font-weight: 600; font-size: .9rem; padding: 8px 18px; border-radius: 999px; color: rgb(var(--l-ink-rgb) / .75); }

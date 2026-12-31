@@ -117,7 +117,7 @@ export const fr: VarietyContent = {
   },
   hub: {
     title: "27 variétés d'huile d'olive comparées | ATTIMO",
-    description: "Coratina, Koroneiki, Picual, Arbequina et 22 autres variétés d'olives : où chacune pousse, le goût de son huile, sa fourchette de polyphénols selon des études publiées et les huiles de chaque variété dans l'Index des polyphénols.",
+    description: "Coratina, Koroneiki, Picual, Arbequina et 23 autres variétés d'olives : où chacune pousse, le goût de son huile, sa fourchette de polyphénols selon des études publiées et les huiles de chaque variété dans l'Index des polyphénols.",
     eyebrow: "Atlas des variétés d'olives",
     h1: "27 variétés d'huile d'olive comparées selon le goût et les polyphénols",
     lead: "La variété d'olive détermine l'essentiel du goût d'une huile et le niveau que peuvent atteindre ses polyphénols : les composés à l'origine de l'amertume, du piquant dans la gorge et de nombreux effets de l'huile d'olive sur la santé. Pour chaque variété, vous trouverez ici sa région d'origine, son goût, une fourchette de polyphénols tirée d'une étude publiée et les huiles qui en sont issues dans l'[Index des polyphénols](/fr/index-polyphenols-huile-olive), avec leurs chiffres d'analyse.",
@@ -212,7 +212,7 @@ export const fr: VarietyContent = {
       mine: "ATTIMO",
       cta: "Voir tout l'Index des polyphénols",
     },
-    others: { h2: "25 autres variétés de l'atlas" },
+    others: { h2: "26 autres variétés de l'atlas" },
     sources: { h2: "Sources", lead: "Les fourchettes de polyphénols et les données sur l'arbre viennent des études ci-dessous. Les chiffres d'analyse des huiles individuelles viennent du rapport propre à chaque producteur, réunis dans l'[Index des polyphénols]({href})." },
   },
   varieties,

@@ -17,6 +17,8 @@ export const fr: Dict = {
     blog: "Blog",
     quiz: "Quiz",
     merch: "Merch",
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
   },
 
   announce: {
@@ -195,6 +197,8 @@ export const fr: Dict = {
     soldOut: "Temporairement épuisé",
     quizPrompt: "Vous ne savez pas quelle huile est faite pour vous ?",
     quizCta: "Trouvez votre saveur →",
+    bottleAlt: "Bouteille d'huile d'olive {name}",
+    bottleAltEarlyHarvest: "Bouteille d'huile d'olive {name} de récolte précoce",
   },
 
   industryProblem: {

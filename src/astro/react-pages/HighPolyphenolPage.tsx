@@ -16,7 +16,7 @@ import { BlogSection } from "@/components/BlogSection";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { Footer } from "@/components/Footer";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, localizeHref, type Locale } from "@/lib/i18n/config";
 import { HUB_CONTENT, type HubContent } from "@/lib/highPolyphenolHubContent";
 import type { HubIndexData } from "@/lib/polyphenolIndexHub";
 import type { HomeLabOil } from "@/lib/certificates/homeNumbers";
@@ -66,7 +66,7 @@ function Hero({ hero, locale, labNumbers }: { hero: HubContent["hero"]; locale: 
   const bottles = HERO_BOTTLES.map((b) => ({
     ...b,
     polyphenols: formatMgKg(totals[b.handle] ?? b.polyphenols, locale.lang),
-    href: `/product/${b.handle}`,
+    href: localizeHref(`/product/${b.handle}`, locale),
   }));
   return (
     <section className="relative flex flex-col overflow-hidden" style={{ backgroundColor: GREEN }}>

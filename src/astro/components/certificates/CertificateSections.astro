@@ -5,6 +5,7 @@ import { tr } from "@/lib/dataI18n";
 import CertificateCaveats from "@astro/components/certificates/CertificateCaveats.astro";
 import SeriesChart from "@astro/components/certificates/SeriesChart.astro";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { indexHrefFor } from "@/lib/polyphenolIndexContent";
 import { certBuyHref, certificateJsonPath, certificateDate, formatDateFor, expressedAsFor, formatValue, labShort, oilTitle, RENDER_PRODUCER, type Certificate } from "@/lib/certificates";
 import { LIMIT_SOURCES } from "@/lib/certificates/evooLimits";
 import { certIndexHrefFor, fillT, type CertContent } from "@/lib/certificatesContent";
@@ -46,7 +47,7 @@ const proofRows = sc && e?.proof ? [
 const mine = readings.map((row) => ({ row, cell: row.cells[c.harvest] ?? null }));
 const MEAS = ["pair", "oleocanthal", "oleacein", "total"] as const;
 const fig = (f: Fig | null) => (f ? `${f.est ? "~" : ""}${n0(f.v)}` : "–");
-const indexHref = "/polyphenol-index";
+const indexHref = indexHrefFor(t.lang);
 const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
 const title = oilTitle(c);

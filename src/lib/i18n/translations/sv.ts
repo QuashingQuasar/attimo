@@ -18,6 +18,8 @@ export const sv: Dict = {
     blog: "Blogg",
     quiz: "Quiz",
     merch: "Merch",
+    openMenu: "Öppna menyn",
+    closeMenu: "Stäng menyn",
   },
 
   announce: {
@@ -194,6 +196,8 @@ export const sv: Dict = {
     soldOut: "Tillfälligt slutsåld",
     quizPrompt: "Osäker på vilken olivolja som passar dig?",
     quizCta: "Hitta din smak →",
+    bottleAlt: "Flaska med {name}-olivolja",
+    bottleAltEarlyHarvest: "Flaska med {name}-olivolja från tidig skörd",
   },
 
   industryProblem: {

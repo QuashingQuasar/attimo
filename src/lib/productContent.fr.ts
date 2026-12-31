@@ -329,7 +329,7 @@ productContentFrMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
     "Approvisionnée directement auprès d'un petit verger familial dans les Pouilles, en Italie"
   ],
   "benefitTooltip": "Les polyphénols sont des composés naturels de l'huile d'olive qui procurent les bienfaits dont vous avez entendu parler : propriétés anti-inflammatoires, soutien à la santé cardiaque et protection antioxydante.",
-  "labReportUrl": "/certificates",
+  "labReportUrl": "/fr/certificats",
   "sourceLine": "Approvisionnée directement auprès d'un petit verger familial dans les Pouilles, en Italie",
   "labelDisclosure": "",
   "labTiles": [

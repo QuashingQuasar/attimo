@@ -14,7 +14,8 @@ import { BlogSection } from "@/components/BlogSection";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { Footer } from "@/components/Footer";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, localizeHref, type Locale } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n/dictionaries";
 import { EH_CONTENT, type EHContent } from "@/lib/earlyHarvestHubContent";
 import { HUB_SLUGS } from "@/lib/highPolyphenolHubContent";
 import { certHrefFor } from "@/lib/certificatesContent";
@@ -90,13 +91,13 @@ function Hero({ hero, flavours, locale }: { hero: EHContent["hero"]; flavours: E
             {HERO_BOTTLES.map((b) => (
               <a
                 key={b.handle}
-                href={`/product/${b.handle}`}
+                href={localizeHref(`/product/${b.handle}`, locale)}
                 className="group flex flex-col items-center justify-end text-center"
                 aria-label={`${b.name} — ${flavours[b.handle]}`}
               >
                 <img
                   src={b.image}
-                  alt={`${b.name} early harvest olive oil bottle`}
+                  alt={getDict(locale).oilCollection.bottleAltEarlyHarvest.replace("{name}", b.name)}
                   className="w-auto object-contain transition-transform duration-300 group-hover:-translate-y-1.5"
                   style={{ height: `clamp(${118 * b.scale}px, ${30 * b.scale}vh, ${300 * b.scale}px)`, filter: "drop-shadow(0 16px 26px rgba(0,0,0,0.4))" }}
                 />

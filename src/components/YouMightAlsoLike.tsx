@@ -218,7 +218,7 @@ export const YouMightAlsoLike = ({ currentHandle, currentSet, accentColor, local
                 src={oil.image}
                 loading="lazy"
                 decoding="async"
-                alt={`${oil.name} olive oil bottle`}
+                alt={t.oilCollection.bottleAlt.replace("{name}", oil.name)}
                 className="w-full h-full object-contain relative z-[2] pt-[16%] pb-[8%] transition-transform duration-700 group-hover:scale-[1.03]"
                 style={soldOut ? SOLD_OUT_IMAGE_STYLE : undefined} />
               

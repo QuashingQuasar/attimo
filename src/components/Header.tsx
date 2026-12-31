@@ -178,7 +178,7 @@ export const Header = ({
       <button
         type="button"
         className="md:hidden flex items-center justify-center hover:opacity-80 transition-opacity"
-        aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+        aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
         aria-expanded={mobileOpen}
         onClick={() => setMobileOpen((o) => !o)}
         style={{ color: inkHex }}

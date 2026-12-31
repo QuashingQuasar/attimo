@@ -329,7 +329,7 @@ productContentSvMap["attimo-extra-virgin-olive-oil-peranzana-500ml"] = {
     "Direkt från en liten familjelund i Puglia, Italien"
   ],
   "benefitTooltip": "Polyfenoler är naturliga föreningar i olivolja som ger de hälsofördelar du har hört talas om: antiinflammatoriska egenskaper, stöd för hjärthälsan och antioxidativt skydd.",
-  "labReportUrl": "/certificates",
+  "labReportUrl": "/se/certifikat",
   "sourceLine": "Direkt från en liten familjelund i Puglia, Italien",
   "labelDisclosure": "",
   "labTiles": [

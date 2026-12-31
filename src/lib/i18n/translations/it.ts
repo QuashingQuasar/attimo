@@ -23,6 +23,8 @@ export const it: Dict = {
     blog: "Blog",
     quiz: "Quiz",
     merch: "Merch",
+    openMenu: "Apri il menu",
+    closeMenu: "Chiudi il menu",
   },
 
   announce: {
@@ -198,6 +200,8 @@ export const it: Dict = {
     soldOut: "Esaurito al momento",
     quizPrompt: "Non sai quale olio fa per te?",
     quizCta: "Trova il tuo gusto →",
+    bottleAlt: "Bottiglia di olio {name}",
+    bottleAltEarlyHarvest: "Bottiglia di olio {name} da raccolta anticipata",
   },
 
   industryProblem: {

@@ -10,6 +10,7 @@ import { ProductOriginStory } from "@/components/product/ProductOriginStory";
 import { ProductOriginRegion } from "@/components/product/ProductOriginRegion";
 import { ProductLabTrust } from "@/components/product/ProductLabTrust";
 import { METHODS_SLUGS } from "@/lib/polyphenolMethodsContent";
+import { postHrefFor } from "@/lib/postLinks";
 import { OilComparison } from "@/components/OilComparison";
 import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
@@ -283,7 +284,10 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
     });
     const num = (v: string) => parseFloat(v.replace(",", ".").replace("%", ""));
     const pending = (v: string) => !v || v.trim() === "—" || Number.isNaN(num(v));
-    const refOf = (std: string) => { const m = std.match(/(?:~|limite )\s*([0-9.,]+)/); return m ? num(m[1]) : 0; };
+    // The bar's reference is the first number in the text ("avg. ~150 mg/kg",
+    // "EU limit 0.8%"), whatever the page's language calls it. "avg. <10" gives
+    // no figure to draw against, so it stays 0.
+    const refOf = (std: string) => { const m = std.match(/(?:^|[^<\d.,])(\d[\d.,]*)/); return m ? num(m[1]) : 0; };
     const keys = ["total", "oleocanthal", "oleacein"], qkeys = ["acidity", "peroxides", "k270"];
     const labName = lab.analysis.lab.split(",")[0].replace(/\s*\(.*?\)/g, "").replace(/\s+S\.L\.U\.$|\s+S\.r\.l\.$/i, "");
     const month = lab.analysis.reportIso ? new Date(`${lab.analysis.reportIso}T00:00:00Z`).toLocaleDateString(locale.lang, { month: "long", year: "numeric", timeZone: "UTC" }) : "";
@@ -1004,7 +1008,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                   {t.viewLabResults}
                 </a>
                 <a
-                href="/blog/how-to-read-olive-oil-lab-analysis"
+                href={postHrefFor("labReport", locale.lang)}
                 className="inline-flex items-center gap-2 text-olive-dark hover:text-olive-medium transition-colors underline underline-offset-4 decoration-olive-dark/30"
                 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.85rem, 1vw, 1.05rem)' }}>
                   <Lightbulb size={18} />

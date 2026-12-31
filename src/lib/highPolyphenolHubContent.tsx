@@ -769,8 +769,8 @@ const pl: HubContent = {
       <>
         Próg oświadczenia zdrowotnego UE, 250 mg/kg, wynika z wymogu 5 mg hydroksytyrozolu i jego pochodnych na 20 g oliwy, zapisanego w{" "}
         <a href={EUR_LEX} target="_blank" rel="noopener noreferrer" style={refLink}>rozporządzeniu Komisji (UE) nr&nbsp;432/2012</a>. Próg 400 mg/kg to{" "}
-        <a href="/blog/bryan-johnson-olive-oil" style={refLink}>punkt odniesienia Blueprint, spopularyzowany przez Bryana Johnsona</a>. Więcej w naszym{" "}
-        <a href="/blog/polyphenols-olive-oil" style={refLink}>artykule o polifenolach</a>.
+        <a href="/pl/blog/bryan-johnson-oliwa" style={refLink}>punkt odniesienia Blueprint, spopularyzowany przez Bryana Johnsona</a>. Więcej w naszym{" "}
+        <a href="/pl/blog/polifenole-w-oliwie" style={refLink}>artykule o polifenolach</a>.
       </>
     ),
   },
@@ -796,7 +796,7 @@ const pl: HubContent = {
     leadIn: (
       <>
         „Polifenole” to nazwa zbiorcza. Za większość działania odpowiadają trzy związki, a przeciętna oliwa z supermarketu ma ich śladowe ilości. Pierwszy raz widzisz raport z laboratorium?{" "}
-        <a href="/blog/how-to-read-olive-oil-lab-analysis" style={{ ...refLink, color: "#ECA948" }}>Zobacz, jak go czytać</a>.
+        <a href="/pl/blog/jak-czytac-analize-laboratoryjna-oliwy" style={{ ...refLink, color: "#ECA948" }}>Zobacz, jak go czytać</a>.
       </>
     ),
     items: [
@@ -817,7 +817,7 @@ const pl: HubContent = {
     guideLink: (
       <>
         Chcesz pełnego obrazu?{" "}
-        <a href="/blog/high-polyphenol-olive-oil-guide" className="underline underline-offset-4 hover:opacity-70 transition-opacity" style={{ color: "var(--ink)", fontWeight: 600 }}>Przeczytaj nasz kompletny przewodnik po oliwie bogatej w polifenole</a>{" "}
+        <a href="/pl/blog/oliwa-bogata-w-polifenole-poradnik" className="underline underline-offset-4 hover:opacity-70 transition-opacity" style={{ color: "var(--ink)", fontWeight: 600 }}>Przeczytaj nasz kompletny przewodnik po oliwie bogatej w polifenole</a>{" "}
         <span aria-hidden="true">→</span>
       </>
     ),
