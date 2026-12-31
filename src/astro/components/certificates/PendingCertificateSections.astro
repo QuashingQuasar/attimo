@@ -1,4 +1,5 @@
 ---
+import { tr } from "@/lib/dataI18n";
 // The certificate sections for a harvest whose report is not in yet: the same
 // layout as CertificateSections, with every value left empty and marked as
 // waiting for lab results. Nothing here may carry a lab number.
@@ -17,7 +18,7 @@ const tiles = [
 ];
 const compounds = [
   { name: t.detail.tiles.total, note: t.compoundNotes.total },
-  ...(["oleocanthal", "oleacein", "hydroxytyrosol", "tyrosol"] as const).map((k) => ({ name: k[0].toUpperCase() + k.slice(1), note: t.compoundNotes[k] ?? "" })),
+  ...(["oleocanthal", "oleacein", "hydroxytyrosol", "tyrosol"] as const).map((k) => ({ name: tr(k[0].toUpperCase() + k.slice(1), t.lang), note: t.compoundNotes[k] ?? "" })),
 ];
 const timeline = [t.detail.timeline.received, t.detail.timeline.began, t.detail.timeline.completed, t.detail.timeline.issued];
 const qualityLabel = (key: string, fallback: string) =>

@@ -1,6 +1,6 @@
 ---
 import { getIndexCutouts } from "@/lib/indexCutouts";
-// The Polyphenol Index board, in any of its eight languages. One page per
+// The Polyphenol Index board, in any of its nine languages. One page per
 // address: the root, every harvest and every oil. Each is rendered on the
 // server with its own title, heading, sentence, cards, table and structured
 // data, so nothing depends on script to be read. In the browser the board
@@ -27,7 +27,7 @@ import type { BoardLang } from "@/lib/polyphenolIndexPage";
 interface Props { lang: BoardLang; path: string }
 const { lang, path } = Astro.props as Props;
 // The market each language version sits in (its URL prefix), for the header, footer and announce bar.
-const MARKET: Record<string, string> = { de: "de", fr: "fr", sv: "se", da: "dk", nl: "nl", pl: "pl", cs: "cz" };
+const MARKET: Record<string, string> = { de: "de", fr: "fr", sv: "se", da: "dk", nl: "nl", pl: "pl", cs: "cz", it: "it" };
 const BASE_PATH = INDEX_SLUGS[lang];
 const locale = lang === "en" ? DEFAULT_LOCALE : SLUG_TO_LOCALE[MARKET[lang]];
 const t = getDict(locale);
@@ -38,11 +38,11 @@ const P = c.page, U = c.ui, UP = U.page, legacy = { hero: c.hero };
 const boardUi = lang === "en" ? undefined : ({ ...U, build: undefined, page: undefined } as unknown as typeof U);
 const here = page.states.find((st) => st.path === path)!;
 const canonical = `https://attimo-oil.com${BASE_PATH}${here.path ? `/${here.path}` : ""}`;
-// Every address links to the same address in all eight languages (sub-paths are the same in each).
+// Every address links to the same address in all nine languages (sub-paths are the same in each).
 const ORIGIN = "https://attimo-oil.com";
 const sub = here.path ? `/${here.path}` : "";
 const hreflangs = [
-  ...(["en", "de", "fr", "sv", "da", "nl", "pl", "cs"] as const).map((l) => ({ hreflang: l, href: `${ORIGIN}${INDEX_SLUGS[l]}${sub}` })),
+  ...(["en", "de", "fr", "sv", "da", "nl", "pl", "cs", "it"] as const).map((l) => ({ hreflang: l, href: `${ORIGIN}${INDEX_SLUGS[l]}${sub}` })),
   { hreflang: "x-default", href: `${ORIGIN}${INDEX_SLUGS.en}${sub}` },
 ];
 const verified = verifiedFor(lang);
@@ -348,7 +348,8 @@ const mail = `mailto:hello@attimo-oil.com?subject=${encodeURIComponent(P.submit.
                   <p class="mt-3" style={`font-family:${SG}; font-size:.94rem; line-height:1.55; color:${ink(0.75)}; max-width:70ch;`}>{r.one ? P.methods.factorOne : fill(P.methods.factor, { f: fmtNum(r.f.mid, lang), low: fmtNum(r.f.low, lang), high: fmtNum(r.f.high, lang) })} {r.copy.basis}</p>
                   {i === rows.length - 1 && (
                     <div class="relative mt-4" style="height:38px;" aria-hidden="true">
-                      {ticks.map((tk) => <span class="absolute -translate-x-1/2" style={`left:${px(tk)}; font-family:${SG}; font-size:.8rem; color:${ink(0.6)}; font-variant-numeric:tabular-nums;`}>{n(tk)}</span>)}
+                      {/* The last tick ends at the axis end: centred, it ran 2 px past a 360 px screen. */}
+                      {ticks.map((tk, ti) => <span class={`absolute ${ti === ticks.length - 1 ? "-translate-x-full" : "-translate-x-1/2"}`} style={`left:${px(tk)}; font-family:${SG}; font-size:.8rem; color:${ink(0.6)}; font-variant-numeric:tabular-nums;`}>{n(tk)}</span>)}
                       <span class="absolute right-0" style={`top:1.4rem; font-family:${SG}; font-size:.8rem; color:${ink(0.6)};`}>{P.methods.axis}</span>
                     </div>
                   )}

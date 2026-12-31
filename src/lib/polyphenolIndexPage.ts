@@ -4,7 +4,7 @@
 import { tr } from "./dataI18n";
 import { INDEX_CONTENT, INDEX_SLUGS } from "./polyphenolIndexContent";
 import { SITE } from "./certificates";
-import { DEFAULT_LOCALE, LOCALES, localizeHref } from "./i18n/config";
+import { DEFAULT_LOCALE, LOCALES, formatPrice, localizeHref } from "./i18n/config";
 import { SCORE_WEIGHTS } from "./polyphenolScore";
 
 export const INDEX_COVER = "https://cdn.sanity.io/images/25tuybj3/production/3c74c939657a3112cfc7f7c35cc6d7bde550603f-1448x1086.jpg";
@@ -22,6 +22,20 @@ import { fmtInt, fill as fillT, plural } from "./indexFormat";
 import type { BoardOil, Fig } from "@/components/IndexGallery";
 
 export type BoardLang = keyof typeof INDEX_SLUGS;
+
+// ATTIMO's own 26/27 oils on a euro language version whose country has its own
+// price list (Italy): the price that country pays, so the Index, the product
+// pages and the checkout agree. Null everywhere else: the entry's own price.
+const OWN_OILS: Record<string, "coratina" | "peranzana" | "picual"> = {
+  "attimo-coratina-2627": "coratina", "attimo-peranzana-2627": "peranzana", "attimo-picual-2627": "picual",
+};
+function ownMarketPrice(id: string, lang: string): { text: string; eur: number; ratio: number } | null {
+  const locale = LOCALES.find((l) => l.lang === lang);
+  const oil = OWN_OILS[id];
+  if (!locale || !oil || locale.currency.code !== "EUR") return null;
+  const eur = locale.prices[oil], base = DEFAULT_LOCALE.prices[oil];
+  return eur === base ? null : { text: `${formatPrice(eur, locale)} / 500 ml`, eur, ratio: eur / base };
+}
 
 export async function buildBoardPage(lang: BoardLang = "en") {
   const L: BoardLocale = boardLocale(lang);
@@ -47,6 +61,8 @@ export async function buildBoardPage(lang: BoardLang = "en") {
     const cf = cr ? CONVERSION[cr.method] : null;
     const asPrinted = !!(cr && cf?.oleocanthal?.mid === 1 && cf?.oleacein?.mid === 1 && cr.oleocanthal !== null && cr.oleacein !== null && e.std.compounds && !e.std.compounds.measured);
     const variety = ns(e.variety), origin = ns(e.origin), country = ns(e.country);
+    const own = ownMarketPrice(e.id, lang);
+    const perMarket = (v: number | null) => (v !== null && own ? Math.round(v * own.ratio * 100) / 100 : v);
     return {
       id: e.id, slug: e.supersedes ?? e.id, harvest: e.harvestKey, brand: e.brand, oil: e.oil, sub: [variety, e.origin === "not stated" ? country : origin].filter(Boolean).join(" · "), country, variety,
       image: e.image, mine: e.mine,
@@ -55,7 +71,7 @@ export async function buildBoardPage(lang: BoardLang = "en") {
       pCompounds: cr?.compounds ?? null, pOleocanthal: cr?.oleocanthal ?? null, pOleacein: cr?.oleacein ?? null, pTotal: tr0?.total ?? null, pTotalMethod: tr0 ? mName(tr0) : "",
       also: e.readings.filter((r) => !shown.has(r)).map(readingText),
       harvestNote: tr(e.harvest_note, lang), reportHref: e.reportHref, reportStatus: e.report.status, sourceUrl: e.source_url,
-      price: tr(e.price, lang), priceEur500: e.price_eur_500ml, value: e.value_per_100mg, valuePrinted: valueOf({ ...e, compounds: cr?.compounds ?? null }).value_per_100mg,
+      price: own?.text ?? tr(e.price, lang), priceEur500: own?.eur ?? e.price_eur_500ml, value: perMarket(e.value_per_100mg), valuePrinted: perMarket(valueOf({ ...e, compounds: cr?.compounds ?? null }).value_per_100mg),
       regions: e.regions, availability: tr(e.availability, lang), note: c.entryNotes[e.id] ?? legacyNotes[e.id] ?? tr(e.note, lang),
       rank: e.rank, of: harvests.find((h) => h.key === e.harvestKey)?.ranked.length ?? 0,
       score: e.score,

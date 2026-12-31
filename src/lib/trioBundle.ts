@@ -264,5 +264,22 @@ export const TRIO_CONFIG: BundleConfig = {
       toastName: "Terzetto je v košíku",
       imageAlt: "Tři jednoodrůdové olivové oleje ATTIMO: Coratina, Picual a Peranzana",
     },
+    it: {
+      title: "Terzetto raccolta anticipata 26/27",
+      cardTitleLines: ["Raccolta anticipata 26/27", "Terzetto"],
+      subtitle: "Tre oliveti, una raccolta",
+      description:
+        "La selezione completa della nostra raccolta 26/27. Tre monocultivar ricchi di sapore e personalità: deciso, erbaceo e delicato.",
+      originHeadline:
+        "Tre monocultivar della stessa raccolta anticipata, estratti a freddo, analizzati in laboratorio e mai miscelati. Lo stesso standard in ogni bottiglia.",
+      singleVarietyText:
+        "Tre cultivar, tre bottiglie, nessun blend. Ogni olio è 100% di una sola varietà, estratto separatamente.",
+      whatsInside:
+        "Tre bottiglie da 500 ml, una per varietà: Coratina d'Italia, Picual de España e Peranzana d'Italia. In tutto un litro e mezzo di olio, fino all'ultima goccia dalla stessa raccolta anticipata.",
+      bestUses:
+        "Coratina a crudo e per il cucchiaio del mattino, Picual per la cucina di ogni giorno, Peranzana per la tavola. Con tutti e tre hai l'olio giusto dalla padella al piatto.",
+      toastName: "Terzetto aggiunto al carrello",
+      imageAlt: "I tre oli extravergini monocultivar ATTIMO: Coratina, Picual e Peranzana",
+    },
   },
 };

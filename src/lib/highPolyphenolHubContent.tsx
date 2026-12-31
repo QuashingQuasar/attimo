@@ -981,7 +981,129 @@ const cs: HubContent = {
   blogHeading: "Další články o polyfenolech",
 };
 
-export const HUB_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs", HubContent> = { en, de, fr, sv, da, nl, pl, cs };
+// ───────────────────────────── ITALIANO ─────────────────────────────
+// Translated from the English block. Terms: italian-glossary (brain vault).
+const it: HubContent = {
+  meta: {
+    title: "Olio EVO ricco di polifenoli | Analisi: 400–1.000+ mg/kg",
+    description:
+      "Acquista olio extravergine ricco di polifenoli, analizzato in laboratorio: 400–1.000+ mg/kg. Tre monocultivar in ordine di contenuto di polifenoli. Da €22.",
+  },
+  hero: {
+    eyebrow: "Categoria · Olio extravergine di oliva",
+    h1: "Olio extravergine di oliva ricco di polifenoli",
+    subPre: "Oli extravergini monocultivar di raccolta anticipata, classificati per ciò che conta di più: un profilo ",
+    subAccent: "ricco di polifenoli",
+    subPost: " che senti all'assaggio e puoi verificare di persona con analisi di laboratorio trasparenti.",
+    cta: "Scopri gli oli →",
+  },
+  range: {
+    heading: "Acquista la nuova raccolta",
+    subtitle:
+      "Tutti e tre sono ricchi di polifenoli. A cambiare sono il gusto e l'intensità. Scegli in base al gusto, oppure fai il quiz per trovare il tuo.",
+    quizPrompt: "Non sai quale scegliere?",
+  },
+  scale: {
+    heading: "Quanti polifenoli dovrebbe avere un olio di oliva?",
+    intro:
+      "La legge non fissa un minimo, ma esistono dei riferimenti. Qui sotto vedi dove si colloca una tipica bottiglia da supermercato, dove l'UE fissa la soglia per l'indicazione sulla salute, dove si trova il noto olio Blueprint e dove rientrano gli oli ATTIMO.",
+    cards: [
+      { content: "I polifenoli sono gli antiossidanti a cui l'olio di oliva deve la sua fama di alimento salutare.", content2: "Sono anche ciò che rende amaro e piccante un olio fresco: gusto e benefici hanno la stessa origine." },
+      { content: "Raggiungono il massimo nelle olive di raccolta anticipata e iniziano a calare appena l'olio è in bottiglia.", content2: "Calore, luce, tempo e blend ne abbassano il contenuto. Per questo la maggior parte delle bottiglie non arriva mai a un livello alto di polifenoli." },
+      { content: "Sopra i 250 mg/kg, l'UE consente al produttore di riportare un'indicazione sulla salute documentata.", content2: "Gli oli ATTIMO hanno 400–1.000+ mg/kg, quindi ogni bottiglia supera la soglia con ampio margine." },
+    ],
+    citation: (
+      <>
+        La soglia UE di 250 mg/kg per l'indicazione sulla salute deriva dal requisito di 5 mg di idrossitirosolo e derivati ogni 20 g di olio, fissato dal{" "}
+        <a href={EUR_LEX} target="_blank" rel="noopener noreferrer" style={refLink}>Regolamento (UE) n.&nbsp;432/2012 della Commissione</a>. I 400 mg/kg sono il{" "}
+        <a href="/it/blog/olio-bryan-johnson" style={refLink}>riferimento di Blueprint, reso popolare da Bryan Johnson</a>. Trovi altre informazioni nel nostro{" "}
+        <a href="/it/blog/polifenoli-olio-di-oliva" style={refLink}>articolo sui polifenoli</a>.
+      </>
+    ),
+  },
+  problem: {
+    heading: "Perché l'olio extravergine ricco di polifenoli è difficile da trovare",
+    intro: "La parola “extravergine” non dice nulla sui polifenoli e spesso non corrisponde nemmeno al contenuto della bottiglia. L'olio da supermercato ne ha così pochi per tre motivi.",
+    args: [
+      { title: "Un blend pensato per durare, a scapito dei polifenoli", text: "L'olio industriale unisce oli di paesi e raccolte diverse per ottenere, a basso costo, un gusto neutro e sempre uguale. Il blend e i grandi volumi diluiscono i polifenoli dell'olio appena estratto, quelli che lo rendono amaro, piccante e salutare." },
+      { title: "Raccolta tardiva, molitura lenta", text: "I polifenoli sono al massimo nelle olive giovani e verdi. I grandi produttori raccolgono tardi per avere una resa più alta e moliscono ore o giorni dopo, quando gran parte dei polifenoli è già andata persa." },
+      { title: "Vecchio prima ancora di aprirlo", text: "I polifenoli calano con il tempo, la luce e il calore. Una bottiglia che ha passato un anno tra trasporto e scaffale ne ha molti meno rispetto al giorno dell'estrazione, anche se all'inizio ne era ricca." },
+    ],
+    footnote: (
+      <p>
+        Sui numeri: il tasso di non conformità dell'80% circa viene da test indipendenti, molto citati, su oli “extravergini” da supermercato. Lo studio pubblico più rigoroso, condotto dall'<a href={UC_DAVIS} target="_blank" rel="noopener noreferrer" style={{ ...refLink, color: ACCENT }}>UC&nbsp;Davis Olive Center (2010–11)</a>, ha rilevato che il 69% degli oli importati analizzati non rispettava gli standard internazionali per l'extravergine. “Povero di polifenoli” si riferisce alla soglia UE di 250 mg/kg per l'indicazione sulla salute (
+        <a href={EUR_LEX} target="_blank" rel="noopener noreferrer" style={{ ...refLink, color: ACCENT }}>Reg.&nbsp;(UE)&nbsp;432/2012</a>).
+      </p>
+    ),
+  },
+  compounds: {
+    eyebrow: "Cosa contiene",
+    heading: "I tre composti che contano",
+    leadIn: (
+      <>
+        “Polifenoli” è un termine generale. Tre composti fanno gran parte del lavoro, e in un olio medio da supermercato si misurano appena. È la prima volta che leggi un'analisi di laboratorio?{" "}
+        <a href="/it/blog/come-leggere-analisi-olio-di-oliva" style={{ ...refLink, color: "#ECA948" }}>Ecco come si legge</a>.
+      </>
+    ),
+    items: [
+      { name: "Oleocantale", icon: ICON.mortar, does: "Un antinfiammatorio naturale, il cui effetto è stato paragonato a quello dell'ibuprofene. È la causa del pizzicore in gola.", proof: "120 mg/kg", sub: "nella nostra Coratina · media supermercato ~45" },
+      { name: "Oleaceina", icon: ICON.olive, does: "Un potente antiossidante, studiato per la regolazione della pressione sanguigna e la protezione cardiovascolare.", proof: "187 mg/kg", sub: "nella nostra Coratina · media supermercato ~20" },
+      { name: "Idrossitirosolo", icon: ICON.flask, does: "Uno degli antiossidanti dell'oliva più studiati. È il composto su cui l'UE ha costruito l'indicazione sulla salute per l'olio di oliva.", proof: "Base dell'indicazione UE", sub: "≥250 mg/kg di idrossitirosolo e derivati" },
+    ],
+  },
+  science: {
+    eyebrow: "Cosa dice la scienza",
+    heading: "Perché vale la pena cercare un olio ricco di polifenoli",
+    intro: "Un olio di oliva ricco di polifenoli vale il suo prezzo anche per ragioni che vanno oltre il gusto. Tre risultati, ciascuno da una fonte primaria.",
+    evidence: [
+      { claim: "Protegge il colesterolo dall'ossidazione", body: "Con 20 g al giorno, i polifenoli dell'olio di oliva contribuiscono alla protezione dei lipidi ematici (LDL) dallo stress ossidativo. È l'unico beneficio dell'olio di oliva per la salute approvato formalmente dall'UE, riservato agli oli con almeno 5 mg di idrossitirosolo ogni 20 g (≈250 mg/kg).", source: "Reg. (UE) 432/2012 (EFSA)", href: EUR_LEX },
+      { claim: "È antinfiammatorio, come una microdose di ibuprofene", body: "È stato dimostrato che l'oleocantale, il composto che fa pizzicare la gola, inibisce gli stessi enzimi COX-1 e COX-2 dell'ibuprofene. Circa 50 g di un olio ricco di oleocantale apportano più o meno un decimo di una dose di ibuprofene.", source: "Beauchamp et al., Nature (2005)", href: "https://www.nature.com/articles/437045a" },
+      { claim: "È alla base della dieta con più prove per la salute del cuore", body: "Nello studio PREDIMED, una dieta mediterranea ricca di olio extravergine di oliva (~50 ml al giorno) è stata associata a circa il 30% in meno di eventi cardiovascolari maggiori negli adulti ad alto rischio, rispetto a una dieta povera di grassi.", source: "Estruch et al., NEJM (2018)", href: "https://www.nejm.org/doi/full/10.1056/NEJMoa1800389" },
+    ],
+    guideLink: (
+      <>
+        Vuoi approfondire?{" "}
+        <a href="/it/blog/olio-ricco-di-polifenoli-guida" className="underline underline-offset-4 hover:opacity-70 transition-opacity" style={{ color: "var(--ink)", fontWeight: 600 }}>Leggi la nostra guida completa all'olio ricco di polifenoli</a>{" "}
+        <span aria-hidden="true">→</span>
+      </>
+    ),
+    disclaimer: "ATTIMO è un alimento. Il contenuto di polifenoli è misurato in laboratorio per ogni lotto. Le informazioni sulla salute qui sopra vengono dalle ricerche pubblicate, con il link accanto a ogni punto. Non sono un parere medico e i risultati variano da persona a persona.",
+  },
+  labReceipts: {
+    heading: "Non devi crederci sulla parola",
+    intro: "Ogni lotto va a un laboratorio indipendente. Qui trovi i certificati completi da cui vengono i numeri di questa pagina: scaricali e controlla di persona.",
+  },
+  index: {
+    eyebrow: "Indice dei polifenoli dell'olio di oliva",
+    heading: "Tutte le marche che pubblicano i loro valori, in classifica",
+    intro: "Abbiamo cercato in tutto il mondo i produttori di olio di oliva che pubblicano il contenuto di polifenoli del loro olio attuale e ne abbiamo trovati {total}. Nella classifica per i due composti documentati, oleocantale e oleaceina, la nostra Coratina è al numero {rank}.",
+    position: "ATTIMO Coratina, numero {rank} su {ranked}",
+    colBrand: "Marca · olio",
+    colCompounds: "Oleocantale + oleaceina",
+    colTotal: "Totale · metodo",
+    cta: "Vedi l'indice completo",
+    note: "mg/kg, come pubblicati da ciascun produttore. Ultima verifica: {verified}.",
+  },
+  kleia: {
+    heading: "Perché il nostro olio resta ricco di polifenoli",
+    intro: "I numeri alti sono il risultato di poche scelte precise: raccolta anticipata, una sola varietà, olio estratto e imbottigliato fresco. Sono le stesse scelte a cui l'olio industriale rinuncia per produrre su larga scala.",
+  },
+  nav: { shop: "Acquista", compounds: "Cosa contiene", science: "Perché conta", lab: "Analisi", index: "Indice", how: "Come lavoriamo" },
+  faq: {
+    heading: "Olio ricco di polifenoli: domande frequenti",
+    items: [
+      { question: "Che cos'è un olio di oliva ricco di polifenoli?", answer: "Un olio di oliva ricco di polifenoli è un olio extravergine con una concentrazione insolitamente alta di polifenoli, gli antiossidanti naturali prodotti dall'oliva. Non esiste un'unica soglia di legge, ma in genere si considerano ricchi di polifenoli gli oli sopra i 250 mg/kg, il livello dell'indicazione sulla salute dell'UE. Gli oli ATTIMO hanno 400–1.000+ mg/kg, contro i circa 150 mg/kg dell'extravergine medio da supermercato." },
+      { question: "Quanti polifenoli dovrebbe avere un olio di oliva?", answer: "L'extravergine medio da supermercato si aggira sui 150 mg/kg. L'UE consente un'indicazione sulla salute a partire da 250 mg/kg di idrossitirosolo e derivati (5 mg ogni 20 g di olio). Gli oli riconosciuti come ricchi di polifenoli partono da circa 400 mg/kg. Gli oli ATTIMO, analizzati in laboratorio, hanno 400–1.000+ mg/kg a seconda della varietà." },
+      { question: "Quale olio di oliva ha più polifenoli?", answer: "Tra i nostri oli, la Coratina d'Italia ha il valore più alto con 1.094 mg/kg, seguita dalla Peranzana d'Italia con 598 mg/kg e dalla Picual de España con 389 mg/kg. La Coratina è per natura una delle varietà di olive più ricche di polifenoli al mondo, e per questo la presentiamo come il vertice della gamma." },
+      { question: "I polifenoli influiscono sul gusto?", answer: "Sì, in modo diretto. I polifenoli danno all'olio fresco il piccante, l'amaro e la nota verde e pungente. Il pizzicore in gola viene in gran parte dall'oleocantale. Un olio ricco di polifenoli come la Coratina è deciso e amaro. Uno più delicato come la Peranzana è più morbido, ma resta ricco di polifenoli." },
+      { question: "Come si conserva un contenuto alto di polifenoli?", answer: "Con tre accorgimenti: raccolta anticipata (olive colte giovani e verdi, quando i polifenoli sono al massimo), molitura di una sola varietà entro poche ore dalla raccolta e imbottigliamento dell'olio fresco dell'ultima raccolta. I polifenoli si degradano con calore, luce, ossigeno e tempo, quindi estraiamo a freddo e spediamo poco dopo la raccolta. Tieni la bottiglia lontano da luce e calore e consumala entro pochi mesi dall'apertura." },
+      { question: "L'olio ricco di polifenoli è biologico?", answer: "La nostra Coratina e la nostra Peranzana sono certificate biologiche. Per gli altri oli la certificazione non è il criterio principale: diamo la precedenza a un'agricoltura a basso intervento, alla raccolta anticipata e alla qualità verificata in laboratorio. Ogni olio segue lo stesso standard, con o senza etichetta bio." },
+    ],
+  },
+  blogHeading: "Altri articoli sui polifenoli",
+};
+
+export const HUB_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs" | "it", HubContent> = { en, de, fr, sv, da, nl, pl, cs, it };
 
 // Canonical paths for each localised hub. Slugs are TRANSLATED (not just
 // prefixed) so each ranks its native keyword. Shared by the routes + the
@@ -996,6 +1118,7 @@ export const HUB_SLUGS = {
   nl: "/nl/polyfenolrijke-olijfolie",
   pl: "/pl/oliwa-bogata-w-polifenole",
   cs: "/cz/olivovy-olej-s-vysokym-obsahem-polyfenolu",
+  it: "/it/olio-extravergine-ricco-di-polifenoli",
 } as const;
 
 // hreflang cluster shared by every localised hub page. Only list a locale once
@@ -1009,5 +1132,6 @@ export const HUB_HREFLANGS = [
   { hreflang: "nl", href: HUB_ORIGIN + HUB_SLUGS.nl },
   { hreflang: "pl", href: HUB_ORIGIN + HUB_SLUGS.pl },
   { hreflang: "cs", href: HUB_ORIGIN + HUB_SLUGS.cs },
+  { hreflang: "it", href: HUB_ORIGIN + HUB_SLUGS.it },
   { hreflang: "x-default", href: HUB_ORIGIN + HUB_SLUGS.en },
 ];

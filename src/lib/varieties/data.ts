@@ -373,7 +373,7 @@ export const VARIETIES: Variety[] = [
 export const varietyBySlug = (slug: string) => VARIETIES.find((v) => v.slug === slug);
 
 // ── Addresses ──────────────────────────────────────────────────────────────
-export type VarietyLang = "en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs";
+export type VarietyLang = "en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs" | "it";
 export const VARIETY_HUB_SLUGS: Record<VarietyLang, string> = {
   en: "/varieties",
   de: "/de/olivensorten",
@@ -383,13 +383,14 @@ export const VARIETY_HUB_SLUGS: Record<VarietyLang, string> = {
   nl: "/nl/olijfsoorten",
   pl: "/pl/odmiany-oliwek",
   cs: "/cz/odrudy-oliv",
+  it: "/it/varieta-olive",
 };
-export const LIVE_LANGS: VarietyLang[] = ["en", "de", "fr", "sv", "da", "nl", "pl", "cs"];
+export const LIVE_LANGS: VarietyLang[] = ["en", "de", "fr", "sv", "da", "nl", "pl", "cs", "it"];
 const ORIGIN = "https://attimo-oil.com";
 export const hubHrefFor = (lang: string) => VARIETY_HUB_SLUGS[lang as VarietyLang] ?? VARIETY_HUB_SLUGS.en;
 export const varietyHrefFor = (lang: string, slug: VarietySlug) => `${hubHrefFor(lang)}/${slug}`;
 /** The evidence table behind the polyphenol ranges, under each hub. */
-export const DATA_SLUGS: Record<VarietyLang, string> = { en: "data", de: "daten", fr: "donnees", sv: "data", da: "data", nl: "gegevens", pl: "dane", cs: "data" };
+export const DATA_SLUGS: Record<VarietyLang, string> = { en: "data", de: "daten", fr: "donnees", sv: "data", da: "data", nl: "gegevens", pl: "dane", cs: "data", it: "dati" };
 export const dataHrefFor = (lang: string) => `${hubHrefFor(lang)}/${DATA_SLUGS[lang as VarietyLang] ?? DATA_SLUGS.en}`;
 export const dataHreflangs = () => [
   ...LIVE_LANGS.map((l) => ({ hreflang: l, href: ORIGIN + dataHrefFor(l) })),

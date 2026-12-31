@@ -122,6 +122,7 @@ const LANG_TO_PREFIX: Record<string, string> = {
   nl: "nl",
   pl: "pl",
   cs: "cz",
+  it: "it",
 };
 
 // Canonical path for a blog post in a given content language.

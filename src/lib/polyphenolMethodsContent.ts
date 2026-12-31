@@ -2136,6 +2136,258 @@ const cs: MethodsContent = {
   },
 };
 
+const it: MethodsContent = {
+  lang: "it",
+  meta: {
+    title: "Confrontare i polifenoli dell'olio: HPLC, NMR e Folin | ATTIMO",
+    description:
+      "I totali di polifenoli da HPLC, NMR e Folin non sono confrontabili, oleocantale più oleaceina sì. Come conta ogni test, come leggere un certificato, i valori dei nostri oli.",
+    headline:
+      "Come confrontare i polifenoli dell'olio di oliva tra HPLC, NMR e Folin-Ciocalteu",
+    imageCaption:
+      "Un olio di oliva Coratina, due metodi: {{coratina.total}} mg/kg con HPLC e 1.215 mg/kg con NMR.",
+  },
+  heroAlt: "Oliveto all'alba nella foschia calda del mattino",
+  hero: {
+    eyebrow: "Metodi di analisi dei polifenoli",
+    h1: "Lo stesso olio di oliva può avere {{coratina.total}} o 1.215 mg/kg di polifenoli, a seconda di come si misurano",
+    lead: "Metodi diversi danno totali di polifenoli diversi per lo stesso identico campione di olio.",
+    hplcSub: "Il metodo che pubblichiamo noi",
+    nmrSub: "Il metodo che pubblica la maggior parte dei concorrenti",
+    totalLabel: "Polifenoli totali",
+  },
+  strip: { testedBy: "Laboratorio", accreditation: "Accreditamento", method: "Metodo" },
+  tests: {
+    eyebrow: "Come si misurano i polifenoli",
+    h2: "HPLC, NMR e Folin-Ciocalteu a confronto",
+    lead: "L'olio di oliva contiene decine di polifenoli diversi. Ciascuno di questi tre test ne conta una selezione diversa, in unità diverse.",
+    cards: [
+      {
+        name: "HPLC",
+        verdict: "Misura ogni polifenolo bioattivo singolarmente",
+        reading: "Valori più bassi",
+        how: "Spinge l'olio in una colonna così compatta che i polifenoli ne escono uno alla volta. Ognuno viene misurato all'uscita.",
+        reports: "Ogni composto separatamente, più un totale",
+        blind: "Il totale è espresso in equivalenti di tirosolo, che secondo il COI possono dare valori bassi",
+        ioc: "Metodo ufficiale del COI: Doc. No 29",
+      },
+      {
+        name: "NMR",
+        verdict: "Misura i polifenoli in blocco, come un unico totale",
+        reading: "Valori più alti",
+        how: "Mette il campione in un forte campo magnetico, legge il segnale che ne ritorna e ricava quali strutture devono essere presenti per produrlo.",
+        reports: "Alcuni composti selezionati, più un totale costruito su un insieme diverso",
+        blind: "I suoi totali sono costruiti in modo diverso da quelli dell'HPLC, quindi sullo stesso olio risultano più alti",
+        ioc: "Molto usato, nessun metodo del COI",
+      },
+      {
+        name: "Folin-Ciocalteu",
+        verdict: "Stima un unico totale da una reazione colorimetrica",
+        reading: "Valori più alti di tutti",
+        how: "Aggiunge un reagente che i polifenoli colorano di blu. Più il blu è scuro, più alto è il numero. L'olio non viene mai separato nei suoi composti.",
+        reports: "Un solo numero, senza i singoli composti",
+        blind: "Tutto ciò che nell'olio riduce il reagente viene contato come polifenoli",
+        ioc: "Molto usato, nessun metodo del COI",
+      },
+    ],
+    rows: {
+      how: "Come funziona",
+      reports: "Che cosa riporta",
+      blind: "Punto debole",
+      ioc: "Stato ufficiale",
+    },
+    iocLabel: "Che cos'è il COI?",
+    iocBody:
+      "Il Consiglio oleicolo internazionale (COI, in inglese IOC) è l'organismo sostenuto dalle Nazioni Unite che scrive le regole dell'olio di oliva: le categorie, gli standard di assaggio e i metodi di laboratorio. Ha pubblicato una procedura ufficiale per misurare i polifenoli. Dei tre test, solo l'HPLC la segue.",
+  },
+  caseStudy: {
+    eyebrow: "Caso di studio: Coratina, raccolta 25/26",
+    h2: "Due Coratina: l'olio più povero di fenoli ha un totale più alto per via del metodo NMR",
+    lead: "L'HPLC misura ogni polifenolo bioattivo singolarmente. L'NMR li legge in blocco. Basta questa differenza per dare all'olio più povero il totale più alto, anche se contiene meno dei due fenoli con le prove più solide: oleocantale e oleaceina.",
+    mineName: "ATTIMO Coratina 25/26",
+    rivalName: "Coratina di un concorrente",
+    mineMethod: "IOC Doc. No 29",
+    rivalMethod: "Nessun metodo del COI",
+    totalLabel: "Polifenoli totali, come pubblicati",
+    notComparable: "Non confrontabile tra metodi diversi",
+    oleocanthal: "Oleocantale",
+    oleacein: "Oleaceina",
+    comparable: "Valore confrontabile",
+  },
+  compounds: {
+    eyebrow: "Valore da confrontare",
+    h2Lead: "Oleocantale e oleaceina",
+    h2Rest: "i valori principali da confrontare tra un test e l'altro",
+    lead: "I polifenoli sono una famiglia ampia e la maggior parte non ha prove solide alle spalle. Oleocantale e oleaceina sì. Entrambi sono singole molecole. I metodi che pesano la molecola stessa (IOC Method 2, NMR, spettrometria di massa) danno valori che concordano entro il 15% circa, quindi la loro somma si può confrontare tra questi metodi. I certificati HPLC meno recenti li esprimono come tirosolo e danno valori più bassi.",
+    oleocanthalBody:
+      "Il pizzicore in fondo alla gola che senti in un olio fresco. Blocca gli enzimi COX-1 e COX-2 nello stesso modo dell'ibuprofene, con circa un decimo della potenza a parità di peso.",
+    oleaceinBody:
+      "Uno degli antiossidanti più potenti trovati in un alimento, con prove specifiche in ambito cardiovascolare. La maggior parte degli oli ne contiene pochissima, quindi è un valore che li distingue nettamente.",
+    inLabel: "In ATTIMO Coratina 25/26",
+    sumLabel: "Oleocantale + oleaceina · ATTIMO Coratina 25/26",
+    glassesCaption:
+      "L'oleocantale è l'unico composto di questa pagina che puoi riconoscere senza laboratorio: è il colpo di tosse che un olio fresco provoca in fondo alla gola.",
+    glassesAlt:
+      "Sei bicchieri da assaggio blu cobalto con coperchio, pieni di olio verde, su un tavolo verde scuro",
+    doseH3:
+      "52 calorie di ATTIMO Coratina 25/26 contengono gli stessi polifenoli di 295 calorie di olio da supermercato",
+    doseLead: "Un olio di qualità superiore ti dà più polifenoli con meno calorie.",
+    doseAxis: "Calorie di olio di oliva necessarie per 5 mg di polifenoli",
+    doseRows: {
+      supermarket: "Olio da supermercato",
+      eu: "Olio di riferimento UE",
+      blueprint: "Blueprint",
+      attimo: "ATTIMO Coratina 25/26",
+    },
+    disclaimerPre: "Il meccanismo dell'oleocantale è stato",
+    disclaimerLink: "descritto per la prima volta su Nature nel 2005",
+    disclaimerPost:
+      ". Sono risultati di ricerca su composti isolati; l'olio di oliva è un alimento e nulla in questa pagina afferma che curi o prevenga malattie.",
+  },
+  whyHplc: {
+    eyebrow: "La nostra scelta",
+    h2: "L'HPLC è l'unico test che mostra di che cosa è fatto il totale",
+    lead: "Solo pochi, tra le decine di polifenoli dell'olio di oliva, hanno un meccanismo d'azione dimostrato nell'organismo. Un totale li conta tutti allo stesso modo, quindi un numero alto può essere gonfiato da composti che non ti danno alcun beneficio. L'HPLC li elenca uno per uno.",
+    cards: [
+      [
+        "Scompone il totale",
+        "Il Doc. No 29 assegna un valore a ogni composto che trova. Vedi di che cosa è fatto il numero, senza doverti fidare alla cieca.",
+      ],
+      [
+        "Chiunque può farci ripetere la prova",
+        "È il protocollo pubblicato dal Consiglio oleicolo internazionale. Manda ATTIMO Coratina 25/26 a un altro laboratorio accreditato, chiedi lo stesso metodo e dovresti ritrovare lo stesso numero.",
+      ],
+      [
+        "Riporta il margine di errore",
+        "Il nostro certificato indica {{coratina.total}} ±{{coratina.total_u}} mg/kg e specifica l'intervallo per cui il metodo è validato. Un numero senza margine è un numero che nessuno ha controllato.",
+      ],
+    ],
+    millCaption:
+      "Il campione del rapporto di prova {{coratina.report}} è stato prelevato in frantoio a novembre, a pochi giorni dall'estrazione.",
+    millAlt: "Olio di oliva verde appena estratto che scende da un beccuccio di acciaio in una vasca del frantoio",
+  },
+  checklist: {
+    eyebrow: "Lista di controllo",
+    h2: "Come valutare un olio di oliva che dichiara i suoi polifenoli",
+    lead: "La maggior parte delle bottiglie si ferma alla prima domanda. Un produttore che sa rispondere a tutte e sei ti ha dato qualcosa che puoi verificare.",
+    items: [
+      ["Quale test?", "HPLC, NMR o Folin. Senza questo dato il numero non ha un'unità leggibile."],
+      ["Quale laboratorio?", "Su un risultato senza laboratorio non si possono chiedere spiegazioni."],
+      ["Accreditato?", "La ISO/IEC 17025 riguarda la competenza nelle prove. La ISO 9001 no."],
+      ["Quale raccolta?", "I polifenoli sono al massimo con la raccolta anticipata e da lì calano."],
+      ["Data del campione?", "Il tempo tra l'estrazione e l'analisi fa parte del numero."],
+      [
+        "Composti elencati?",
+        "Oleocantale e oleaceina ciascuno sulla propria riga, separati dal totale.",
+      ],
+    ],
+    certCaption: "Il nostro certificato, annotato con le sei domande.",
+    certLink: "Apri il certificato completo →",
+    certAlt:
+      "Certificato di analisi di ATTIMO Coratina, raccolta 25/26, con annotazioni su metodo di analisi, laboratorio, accreditamento, data del campione e risultati per composto",
+  },
+  certificates: {
+    eyebrow: "Prove alla mano",
+    h2: "Ogni valore che pubblichiamo, con il certificato da cui proviene",
+    lead: "Entrambi gli oli sono analizzati da Chemiservice a Monopoli, un laboratorio ISO/IEC 17025 riconosciuto dal COI per le analisi avanzate. Ogni certificato si apre per intero.",
+    cols: {
+      oil: "Olio",
+      total: "Totale",
+      oleocanthal: "Oleocantale",
+      oleacein: "Oleaceina",
+      report: "Certificato",
+    },
+    footnote:
+      "Tutti i valori in mg/kg, raccolta 2025/26, HPLC secondo IOC Doc. 29, con oleocantale e oleaceina da un'analisi dedicata. Coratina campionata il 18 novembre 2025, Nocellara il 17 novembre 2025. Il Doc. 29 indica un intervallo di misura di 30–800 mg/kg, quindi il nostro {{coratina.total}} è appena sopra e a quel limite va letto come approssimativo. Media dei supermercati: circa 150 mg/kg di polifenoli totali, 45 mg/kg di oleocantale e 20 mg/kg di oleaceina (Da Ros et al., Molecules, 2019: 25 blend extravergini acquistati in supermercati italiani, misurati con HPLC).",
+    indexPre: "Tutte le marche che pubblicano i loro valori, classificate per gli stessi due composti:",
+    indexLink: "Indice dei polifenoli dell'olio di oliva",
+  },
+  faq: {
+    heading: "Domande sull'analisi dei polifenoli",
+    items: [
+      {
+        question: "Perché due laboratori indicano polifenoli diversi per lo stesso olio di oliva?",
+        answer:
+          "Perché i test contano composti diversi e li esprimono in unità diverse. Il metodo HPLC del COI (COI/T.20/Doc. No 29) quantifica tutto rispetto al tirosolo ed esprime il totale in equivalenti di tirosolo. I totali NMR pubblicati in questo settore sono di solito il valore di idrossitirosolo e derivati ricalcolato per chilogrammo, cioè un insieme più ristretto di composti su una base di massa diversa. Il test di Folin-Ciocalteu dà un unico valore di capacità riducente, in equivalenti di acido gallico o caffeico. Uno studio su 50 oli ha trovato che la somma dei composti misurati singolarmente dava totali da 1,9 a 3,0 volte più alti dei metodi a valore unico applicati agli stessi oli.",
+      },
+      {
+        question: "L'NMR dà valori più alti dell'HPLC?",
+        answer:
+          "Come strumento, no. Quando le due tecniche quantificano lo stesso composto rispetto a standard di riferimento, i risultati sono molto vicini: uno studio del 2021 che ha misurato l'oleocantale con NMR e con HPLC sugli stessi oli riporta 768 contro 789, 724 contro 739 e 283 contro 259 mg/kg. Le differenze tra i totali pubblicati vengono da che cosa si conta e in quali unità; nessuna delle due macchine gonfia i risultati. Considera marketing qualsiasi affermazione secondo cui l'NMR è generosa per natura, o l'HPLC è accurata per natura.",
+      },
+      {
+        question: "Perché il vostro totale è {{coratina.total}} se il metodo del COI è validato fino a 800 mg/kg?",
+        answer:
+          "Il documento COI/T.20/Doc. No 29 indica un intervallo di misura da 30 a 800 mg/kg, quindi il nostro {{coratina.total}} è appena sopra il limite superiore dell'intervallo validato e va letto come un valore approssimativo, al limite dell'intervallo. Il certificato riporta anche un'incertezza estesa di ±{{coratina.total_u}} mg/kg. Preferiamo segnalarlo noi, prima che lo scopra qualcun altro. È uno dei motivi per cui indichiamo oleocantale e oleaceina separatamente, da un'analisi dedicata, invece di affidarci a un totale.",
+      },
+      {
+        question: "Che cos'è il test di Folin-Ciocalteu, ed è accurato per l'olio di oliva?",
+        answer:
+          "È una reazione colorimetrica: i fenoli riducono il reagente e il colore che ne risulta si legge con uno spettrofotometro, che dà un solo numero. Risponde alla capacità riducente in generale più che ai fenoli in particolare, quindi rileva anche proteine, tioli, acido ascorbico e alcuni ioni metallici. Per questo l'EFSA lo considera inadatto agli alimenti in generale. Per l'olio di oliva lo stesso gruppo di esperti è arrivato nel 2025 a una conclusione diversa e lo ha giudicato appropriato, perché la matrice dell'olio di oliva non contiene quantità significative di quei composti interferenti. Il suo limite principale è un altro: dà un solo numero, senza i singoli composti.",
+      },
+      {
+        question: "Si possono confrontare i polifenoli di laboratori o test diversi?",
+        answer:
+          "I totali no, compresi i nostri con quelli di chiunque altro. I singoli composti si prestano molto meglio: l'oleocantale misurato in massa assoluta da un laboratorio si può ragionevolmente affiancare a quello misurato in massa assoluta da un altro, perché una molecola ha un solo peso molecolare, qualunque strumento la conti. Confronta analisi dello stesso tipo, oppure singoli composti, e considera privo di significato qualsiasi confronto di totali tra metodi diversi, anche quando ci favorisce.",
+      },
+      {
+        question: "Che cosa sono l'oleocantale e l'oleaceina?",
+        answer:
+          "Due composti fenolici specifici dell'olio di oliva. L'oleocantale dà il pizzicore in fondo alla gola e inibisce gli enzimi COX-1 e COX-2: lo stesso meccanismo dell'ibuprofene, con circa un decimo della potenza a parità di peso. È stato identificato proprio perché un ricercatore ha notato che l'olio di oliva fresco irritava la gola come l'ibuprofene liquido. L'oleaceina è una sua parente stretta, costruita sull'idrossitirosolo invece che sul tirosolo, ed è tra gli antiossidanti più potenti identificati negli alimenti. Entrambi sono molecole precise, con un peso molecolare e standard di riferimento, ed è questo che permette di confrontarli tra laboratori in un modo che un totale non consente.",
+      },
+      {
+        question: "Quanto in fretta si degradano i polifenoli nell'olio di oliva?",
+        answer:
+          "Calano di continuo a partire dall'estrazione, e più in fretta con calore, luce, ossigeno e tempo. Una bottiglia aperta li perde più rapidamente di una sigillata. Per questo un valore di polifenoli senza anno di raccolta e data del campione è incompleto: descrive l'olio nel momento in cui è stato analizzato, che può essere molto lontano dalla bottiglia che hai in cucina.",
+      },
+      {
+        question: "Che cosa deve riportare un certificato di analisi dell'olio di oliva?",
+        answer:
+          "Il metodo di analisi con il riferimento del documento, il nome del laboratorio, il suo accreditamento (la ISO/IEC 17025 riguarda la competenza nelle prove e il riconoscimento del COI riguarda in modo specifico l'olio di oliva; la ISO 9001 è una norma gestionale e non dice nulla dell'analisi), la data del campione e i risultati con le loro unità. Un buon certificato indica anche l'incertezza di misura e i limiti di quantificazione, e riporta oleocantale e oleaceina separatamente, oltre al totale.",
+      },
+      {
+        question: "E la LC-MS/MS?",
+        answer:
+          "La cromatografia liquida con spettrometria di massa tandem identifica i composti con la specificità più alta tra tutte queste tecniche ed è il riferimento rispetto al quale si giudicano le altre. Compare soprattutto nella ricerca; sui certificati commerciali è rara per via del costo.",
+      },
+    ],
+  },
+  details: {
+    methodsSummary: "Confronto completo dei tre metodi",
+    sourcesSummary: "Fonti e riferimenti completi",
+    rows: {
+      does: "Che cosa fa",
+      reports: "Che cosa riporta",
+      status: "Stato presso il COI",
+      limitation: "Limite noto",
+    },
+    table: {
+      does: [
+        "Separa la frazione fenolica e quantifica i composti uno alla volta",
+        "Legge uno spettro di risonanza magnetica e assegna i segnali alle strutture",
+        "Una reazione colorimetrica letta con uno spettrofotometro",
+      ],
+      reports: [
+        "Dettaglio composto per composto, più un totale in equivalenti di tirosolo",
+        "Un totale più alcuni singoli composti, in massa assoluta",
+        "Un solo totale, in equivalenti di acido gallico o caffeico",
+      ],
+      status: ["Riconosciuto: Doc. No 29", "Non riconosciuto", "Non riconosciuto"],
+      limitation: [
+        "I totali in equivalenti di tirosolo risultano bassi; lo dichiara il COI stesso",
+        "Conta un insieme più ristretto di composti su una base di massa diversa",
+        "Risponde alla capacità riducente in generale più che ai fenoli in particolare",
+      ],
+    },
+  },
+  cta: {
+    h2: "Acquista un olio di oliva con valori che puoi verificare",
+    body: "Ogni bottiglia ATTIMO riporta la raccolta, la data del campione e un certificato che puoi aprire prima di ordinare, con oleocantale e oleaceina su righe proprie.",
+    button: "Vedi gli oli e i loro certificati",
+    imageAlt: "Bottiglia di ATTIMO Coratina su una cassetta di legno in un oliveto al sole, accanto a olive appena raccolte",
+  },
+};
+
 export const METHODS_SLUGS = {
   en: "/polyphenol-methods",
   de: "/de/polyphenol-analysemethoden",
@@ -2145,6 +2397,7 @@ export const METHODS_SLUGS = {
   nl: "/nl/polyfenol-analysemethoden",
   pl: "/pl/metody-analizy-polifenoli",
   cs: "/cz/metody-mereni-polyfenolu",
+  it: "/it/metodi-analisi-polifenoli",
 } as const;
 
 const ORIGIN = "https://attimo-oil.com";
@@ -2158,10 +2411,11 @@ export const METHODS_HREFLANGS = [
   { hreflang: "nl", href: ORIGIN + METHODS_SLUGS.nl },
   { hreflang: "pl", href: ORIGIN + METHODS_SLUGS.pl },
   { hreflang: "cs", href: ORIGIN + METHODS_SLUGS.cs },
+  { hreflang: "it", href: ORIGIN + METHODS_SLUGS.it },
   { hreflang: "x-default", href: ORIGIN + METHODS_SLUGS.en },
 ];
 
 export const METHODS_CONTENT: Record<
-  "en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs",
+  "en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs" | "it",
   MethodsContent
-> = { en, de, fr, sv, da, nl, pl, cs };
+> = { en, de, fr, sv, da, nl, pl, cs, it };

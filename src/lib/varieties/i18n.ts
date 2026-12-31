@@ -12,8 +12,9 @@ import da from "./phrases/da.json";
 import nl from "./phrases/nl.json";
 import pl from "./phrases/pl.json";
 import cs from "./phrases/cs.json";
+import it from "./phrases/it.json";
 
-const PHRASES: Record<string, Record<string, string>> = { de, fr, sv, da, nl, pl, cs };
+const PHRASES: Record<string, Record<string, string>> = { de, fr, sv, da, nl, pl, cs, it };
 
 const COLLECT = process.env.VARIETY_COLLECT === "1";
 const seen = new Set<string>();
@@ -44,6 +45,7 @@ export function ordinal(lang: string, n: number): string {
   if (lang === "en") return `${n}${n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th"}`;
   if (lang === "fr") return n === 1 ? "1re" : `${n}e`;
   if (lang === "nl") return `${n}e`;
+  if (lang === "it") return `${n}ª`;
   if (lang === "sv") return `${n}:${n % 10 === 1 || n % 10 === 2 ? "a" : "e"}`;
   return `${n}.`;
 }

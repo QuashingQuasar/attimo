@@ -19,8 +19,8 @@ import { numFor } from "@/lib/varieties/inline";
 
 interface Props { lang: VarietyLang }
 const { lang } = Astro.props;
-const LOCALE_SLUG: Record<VarietyLang, string> = { en: "", de: "de", fr: "fr", sv: "se", da: "dk", nl: "nl", pl: "pl", cs: "cz" };
-const DATE_LOCALE: Record<VarietyLang, string> = { en: "en-GB", de: "de-DE", fr: "fr-FR", sv: "sv-SE", da: "da-DK", nl: "nl-NL", pl: "pl-PL", cs: "cs-CZ" };
+const LOCALE_SLUG: Record<VarietyLang, string> = { en: "", de: "de", fr: "fr", sv: "se", da: "dk", nl: "nl", pl: "pl", cs: "cz", it: "it" };
+const DATE_LOCALE: Record<VarietyLang, string> = { en: "en-GB", de: "de-DE", fr: "fr-FR", sv: "sv-SE", da: "da-DK", nl: "nl-NL", pl: "pl-PL", cs: "cs-CZ", it: "it-IT" };
 const locale = lang === "en" ? DEFAULT_LOCALE : SLUG_TO_LOCALE[LOCALE_SLUG[lang]];
 const t = getDict(locale);
 const T = (s: string) => tx(lang, s);

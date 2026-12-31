@@ -217,5 +217,22 @@ export const DUO_CONFIG: BundleConfig = {
       toastName: "Duetto je v košíku",
       imageAlt: "Jednoodrůdové olivové oleje ATTIMO Coratina a Peranzana",
     },
+    it: {
+      title: "Duetto raccolta anticipata 26/27",
+      cardTitleLines: ["Raccolta anticipata 26/27", "Duetto"],
+      subtitle: "Due oliveti, una raccolta",
+      description:
+        "La coppia italiana della nostra raccolta 26/27. Due monocultivar dal carattere opposto: uno deciso, l'altro delicato.",
+      originHeadline:
+        "Due monocultivar della stessa raccolta anticipata, estratti a freddo, analizzati in laboratorio e mai miscelati. Lo stesso standard in ogni bottiglia.",
+      singleVarietyText:
+        "Due cultivar, due bottiglie, nessun blend. Ogni olio è 100% di una sola varietà, estratto separatamente.",
+      whatsInside:
+        "Due bottiglie da 500 ml: Coratina d'Italia e Peranzana d'Italia. In tutto un litro di olio, dalla stessa raccolta anticipata.",
+      bestUses:
+        "Coratina a crudo e per il cucchiaio del mattino, Peranzana per la tavola di ogni giorno. Due oli che coprono i due estremi della gamma.",
+      toastName: "Duetto aggiunto al carrello",
+      imageAlt: "Oli extravergini monocultivar ATTIMO Coratina e Peranzana",
+    },
   },
 };

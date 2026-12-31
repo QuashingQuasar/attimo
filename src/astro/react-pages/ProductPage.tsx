@@ -277,13 +277,13 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
         if (!m) return x;
         const n = parseFloat(m[2].replace(/,/g, ""));
         const dec = (m[2].split(".")[1] ?? "").length;
-        return m[1] + new Intl.NumberFormat(locale.lang, { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n);
+        return m[1] + new Intl.NumberFormat(locale.lang, { minimumFractionDigits: dec, maximumFractionDigits: dec, ...(locale.lang === "it" && { useGrouping: "always" as const }) }).format(n);
       };
       return { ...v, value: lv ? lv.value.replace(/,/g, "") : "—", shown: lv ? loc(lv.value) : "—", label: i === 5 && lv ? lv.label : v.label };
     });
     const num = (v: string) => parseFloat(v.replace(",", ".").replace("%", ""));
     const pending = (v: string) => !v || v.trim() === "—" || Number.isNaN(num(v));
-    const refOf = (std: string) => { const m = std.match(/~\s*([0-9.,]+)/); return m ? num(m[1]) : 0; };
+    const refOf = (std: string) => { const m = std.match(/(?:~|limite )\s*([0-9.,]+)/); return m ? num(m[1]) : 0; };
     const keys = ["total", "oleocanthal", "oleacein"], qkeys = ["acidity", "peroxides", "k270"];
     const labName = lab.analysis.lab.split(",")[0].replace(/\s*\(.*?\)/g, "").replace(/\s+S\.L\.U\.$|\s+S\.r\.l\.$/i, "");
     const month = lab.analysis.reportIso ? new Date(`${lab.analysis.reportIso}T00:00:00Z`).toLocaleDateString(locale.lang, { month: "long", year: "numeric", timeZone: "UTC" }) : "";
@@ -1013,7 +1013,7 @@ const ProductPage = ({ handle: handleProp, initialProducts, initialSellingPlans,
                 {/* Internal link into the high-polyphenol category hub, in the
                     page's language. */}
                 <a
-                href={({ en: "/high-polyphenol-olive-oil", de: "/de/polyphenolreiches-olivenoel", fr: "/fr/huile-olive-riche-polyphenols", sv: "/se/polyfenolrik-olivolja", da: "/dk/polyfenolrig-olivenolie", nl: "/nl/polyfenolrijke-olijfolie", pl: "/pl/oliwa-bogata-w-polifenole", cs: "/cz/olivovy-olej-s-vysokym-obsahem-polyfenolu" } as Record<string, string>)[locale.lang] ?? "/high-polyphenol-olive-oil"}
+                href={({ en: "/high-polyphenol-olive-oil", de: "/de/polyphenolreiches-olivenoel", fr: "/fr/huile-olive-riche-polyphenols", sv: "/se/polyfenolrik-olivolja", da: "/dk/polyfenolrig-olivenolie", nl: "/nl/polyfenolrijke-olijfolie", pl: "/pl/oliwa-bogata-w-polifenole", cs: "/cz/olivovy-olej-s-vysokym-obsahem-polyfenolu", it: "/it/olio-extravergine-ricco-di-polifenoli" } as Record<string, string>)[locale.lang] ?? "/high-polyphenol-olive-oil"}
                 className="inline-flex items-center gap-2 text-olive-dark hover:text-olive-medium transition-colors underline underline-offset-4 decoration-olive-dark/30"
                 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(0.85rem, 1vw, 1.05rem)' }}>
                   <Sparkles size={18} />

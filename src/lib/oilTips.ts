@@ -196,6 +196,28 @@ export const OIL_TIPS: Record<string, OilTips> = {
       "not stated": "Výrobce neuvádí, jak hodnotu změřil.",
     },
   },
+  it: {
+    label: "Che cosa significa {x}?",
+    total:
+      "Tutti i polifenoli conteggiati dal laboratorio, in milligrammi per chilo di olio. Ogni metodo di analisi conteggia un insieme diverso di composti, quindi un totale si confronta solo con totali ottenuti con lo stesso metodo.",
+    compounds:
+      "Oleocantale e oleaceina sommati: i due polifenoli più studiati dell'olio di oliva. L'oleocantale provoca il pizzicore in gola. I metodi che pesano la molecola stessa (IOC Method 2, NMR, spettrometria di massa) danno per entrambi valori che differiscono tra loro di circa il 15% al massimo. I certificati HPLC meno recenti possono dare valori più bassi.",
+    value:
+      "Il prezzo della bottiglia diviso per i milligrammi di oleocantale e oleaceina che contiene. Più basso è il valore, più ottieni di questi due composti per quello che spendi.",
+    score:
+      "Punteggio su 10, in base a quattro verifiche su ciò che il produttore pubblica: {breakdown}.",
+    scoreLine: "{name} {got} su {max}",
+    scoreHead: "Punteggio su 10, in base a quattro verifiche su ciò che il produttore pubblica: analisi di laboratorio 3 punti, consegna 3, metodo di analisi 2, data di raccolta e varietà 2. Passa il cursore sul punteggio di un olio per vederne i punti.",
+    checks: { report: "Analisi di laboratorio", delivery: "Consegna", method: "Metodo di analisi", origin: "Data di raccolta e varietà" },
+    method: {
+      HPLC: "L'HPLC separa i componenti dell'olio e misura i composti uno per uno. Sullo stesso olio dà totali più bassi dell'NMR.",
+      COI: "Il metodo del Consiglio oleicolo internazionale, una forma di HPLC usata dai laboratori alimentari accreditati. Per come è costruito dà totali bassi.",
+      NMR: "L'NMR conteggia in una sola volta un lungo elenco di composti fenolici, compresi quelli pesanti. Sullo stesso olio dà totali più alti dell'HPLC.",
+      "LC-MS/MS": "Spettrometria di massa: identifica e misura ogni composto separatamente, come l'HPLC.",
+      "Folin-Ciocalteu": "Un test colorimetrico che stima tutti i composti fenolici insieme. Non distingue i singoli composti, quindi non dà valori per oleocantale e oleaceina.",
+      "not stated": "Il produttore non indica come è stato misurato il valore.",
+    },
+  },
 };
 
 export const tipsFor = (lang: string): OilTips | null => OIL_TIPS[lang] ?? null;

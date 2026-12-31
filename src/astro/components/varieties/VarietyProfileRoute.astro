@@ -12,7 +12,7 @@ import { SITE } from "@/lib/certificates";
 
 interface Props { lang: VarietyLang; variety: Variety }
 const { lang, variety } = Astro.props;
-const LOCALE_SLUG: Record<VarietyLang, string> = { en: "", de: "de", fr: "fr", sv: "se", da: "dk", nl: "nl", pl: "pl", cs: "cz" };
+const LOCALE_SLUG: Record<VarietyLang, string> = { en: "", de: "de", fr: "fr", sv: "se", da: "dk", nl: "nl", pl: "pl", cs: "cz", it: "it" };
 const locale = lang === "en" ? DEFAULT_LOCALE : SLUG_TO_LOCALE[LOCALE_SLUG[lang]];
 const t = getDict(locale);
 const c = VARIETY_CONTENT[lang]!;

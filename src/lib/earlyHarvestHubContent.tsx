@@ -1050,7 +1050,134 @@ const cs: EHContent = {
   blogHeading: "Další články o olivovém oleji z rané sklizně",
 };
 
-export const EH_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs", EHContent> = { en, de, fr, sv, da, nl, pl, cs };
+// ───────────────────────────── ITALIANO ─────────────────────────────
+// Translated from the English block. Glosses that explain "olio nuovo" to
+// foreign readers are adapted for readers who buy it every winter.
+const it: EHContent = {
+  meta: {
+    title: "Olio di raccolta anticipata | Verde, fresco, ricco di polifenoli",
+    description:
+      "Acquista olio di raccolta anticipata, estratto a freddo entro poche ore da olive verdi e giovani. Monocultivar, raccolta di quest'anno, ricco di polifenoli. Da €22.",
+  },
+  hero: {
+    eyebrow: "Categoria · Olio extravergine di oliva",
+    h1: "Olio di raccolta anticipata",
+    subPre: "Olive raccolte ",
+    subAccent: "giovani e ancora verdi",
+    subPost: ", molite entro poche ore. L'olio di oliva più fresco e intenso che ci sia. Monocultivar, raccolta di quest'anno.",
+    cta: "Acquista la raccolta di quest'anno →",
+  },
+  bottleFlavours: { coratina: "Deciso e intenso", picual: "Verde ed erbaceo", peranzana: "Delicato e fruttato" },
+  range: {
+    heading: "Raccolta di quest'anno",
+    subtitle:
+      "Tre oli monocultivar, tutti estratti da olive di questa stagione, raccolte presto e ancora verdi. Scegli in base al gusto, oppure fai il quiz per trovare il tuo.",
+    quizPrompt: "Non sai quale scegliere?",
+  },
+  ripeness: {
+    eyebrow: "Momento della raccolta",
+    heading: "Cosa significa “raccolta anticipata”",
+    intro:
+      "Maturando, l'oliva passa dal verde al viola e poi al nero, e con lei cambia l'olio. Se la cogli presto, quando è verde, ottieni meno olio ma molto più gusto, aroma e polifenoli. Se aspetti, ottieni più olio, ma più dolce e più piatto. Raccolta anticipata significa scegliere di cogliere le olive al loro apice, ancora verdi.",
+    scaleLeft: "← più gusto · più polifenoli · meno olio",
+    scaleRight: "più olio · più dolce · meno polifenoli →",
+    stages: [
+      { label: "Verdi", when: "inizio ottobre" },
+      { label: "Invaiate", when: "fine ottobre" },
+      { label: "Nere", when: "da novembre in poi" },
+    ],
+    markerLabel: "ATTIMO raccoglie qui",
+    markerSub: "presto, ancora verdi",
+  },
+  problem: {
+    heading: "Perché l'olio di raccolta anticipata è raro e costa di più",
+    intro:
+      "La raccolta anticipata è un sacrificio economico che la maggior parte dei produttori non è disposta a fare. Ecco i conti, e il motivo per cui l'industria raccoglie tardi.",
+    stat1: { value: "~½", text: "l'olio che danno le olive verdi di raccolta anticipata rispetto a quelle del tutto mature. Per riempire una bottiglia serve quindi circa il doppio delle olive." },
+    stat2: { value: "Ottobre", text: "la breve finestra in cui le olive sono ancora verdi e al loro apice. L'industria aspetta una resa più alta; noi raccogliamo in quelle settimane." },
+    args: [
+      { title: "Le olive verdi danno meno olio", text: "Le olive nere e mature sono cariche di olio, quelle verdi ne hanno meno. La raccolta anticipata rinuncia a una parte della resa in cambio della qualità: circa metà dell'olio per ogni chilo di olive. Per questo la bottiglia costa di più." },
+      { title: "Una finestra breve, molta cura", text: "La finestra verde dura poche settimane. Le olive, ancora sode, vanno raccolte e molite in fretta per evitare ammaccature e ossidazione. Più cura, meno olio, costi più alti: il contrario di come si produce l'olio di largo consumo." },
+      { title: "Su larga scala vince il volume", text: "I grandi produttori raccolgono tardi e a macchina, quando le olive sono cariche di olio. Poi preparano un blend dal gusto neutro e sempre uguale, a basso costo. La raccolta anticipata è la scelta consapevole di lavorare in un altro modo." },
+    ],
+    footnote:
+      "Sui conti: le olive verdi, raccolte presto, contengono meno olio di quelle del tutto mature, circa la metà. Per riempire una bottiglia serve quindi circa il doppio delle olive. Questa differenza di resa è la ragione principale del prezzo dell'olio di raccolta anticipata.",
+  },
+  taste: {
+    eyebrow: "Gusto",
+    heading: "Che gusto ha l'olio di raccolta anticipata",
+    introPre:
+      "Verde, erbaceo e aromatico, amaro sulla lingua e con un pizzicore in gola che a volte fa tossire. Quel piccante è un pregio: è il gusto di un olio fresco, appena estratto da olive verdi. Nelle prime settimane, non filtrato, è l'",
+    introEm: "olio nuovo",
+    introPost: ". I nostri tre oli hanno intensità diverse, ma tutti hanno questa freschezza verde.",
+    gentle: "DELICATO",
+    bold: "DECISO",
+    notes: { coratina: "Deciso e intenso", picual: "Verde ed erbaceo", peranzana: "Delicato e fruttato" },
+  },
+  harvest: {
+    heading: "Come raccogliamo",
+    intro:
+      "In ottobre raccogliamo olive ancora verdi, di una sola varietà, e ne estraiamo l'olio a freddo entro poche ore. Poi imbottigliamo l'olio fresco e lo spediamo finché è ancora l'olio di quest'anno.",
+  },
+  evidence: {
+    eyebrow: "Prove scientifiche",
+    heading: "Cosa mostra la ricerca",
+    intro: "Gli effetti della raccolta anticipata si possono misurare. Tre risultati, ciascuno da studi sull'oliva sottoposti a peer review.",
+    items: [
+      { claim: "I polifenoli sono al massimo nelle olive verdi e calano con la maturazione", body: "Il contenuto fenolico è più alto nelle olive giovani e verdi e scende in modo costante durante la maturazione, man mano che si degrada l'oleuropeina, il composto di partenza. Gli studi su cultivar spagnole, iraniane e italiane concordano: gli oli di olive raccolte presto hanno molti più polifenoli totali rispetto a quelli ottenuti dagli stessi alberi settimane dopo.", source: "Maturazione delle olive e polifenoli · Food Sci. & Nutrition (2023)", href: NATURE_HREF },
+      { claim: "Meno olio, più di ciò che conta: il compromesso che determina il prezzo", body: "Le olive più mature contengono più olio ma meno sostanze bioattive: i due valori si muovono in direzioni opposte. La raccolta anticipata sceglie di proposito il lato della curva con resa bassa e polifenoli alti, cioè circa metà dell'olio per ogni chilo di olive. Per questo la bottiglia costa di più.", source: "Accumulo di olio e conservazione dei composti bioattivi · Foods, MDPI (2026)", href: FOODS_HREF },
+      { claim: "È un prodotto deperibile: la freschezza è tutto", body: "Anche un ottimo olio di raccolta anticipata non si conserva a lungo. Alla luce, l'olio extravergine di oliva può scendere in circa tre mesi sotto il livello di polifenoli dell'indicazione sulla salute dell'UE. Anche al buio, in un anno perde una quota importante dei suoi fenoli, con il calo più rapido nei primi mesi dopo l'estrazione.", source: "Perdita di fenoli durante la conservazione · Food Chemistry (2021)", href: STORAGE_HREF },
+    ],
+    footnote:
+      "I risultati vengono dagli studi scientifici con il link accanto a ogni punto. I valori di laboratorio di ATTIMO, lotto per lotto, sono qui sotto. Sono informazioni di contesto e non costituiscono un parere medico.",
+  },
+  freshness: {
+    eyebrow: "Unica condizione",
+    heading: "Vale solo se è fresco",
+    body1:
+      "Tutto ciò che la raccolta anticipata dà all'olio (l'intensità verde, l'aroma, i polifenoli) comincia a svanire il giorno dell'imbottigliamento. Un ottimo olio di raccolta anticipata, dopo un anno tra trasporto e scaffale, è ormai un olio qualunque. Qui la freschezza è tutto.",
+    body2Pre: "Per questo seguiamo una regola: ",
+    body2Accent: "vendiamo sempre e solo l'ultima raccolta.",
+    body2Post: " Quando quella di quest'anno finisce, aspettiamo la prossima. L'olio dell'anno scorso, spacciato per fresco, da noi non lo trovi.",
+    chart: {
+      title: "I polifenoli calano dopo l'estrazione",
+      fresh: "Fresco, appena estratto",
+      euLine: "Soglia indicazione salute UE",
+      ordinary: "…olio qualunque",
+      pressed: "Estrazione",
+      oneYear: "~1 anno sullo scaffale",
+      caption: "Grafico illustrativo. Luce e calore accelerano il calo. Noi spediamo quando l'olio è all'estremità sinistra di questa curva.",
+    },
+  },
+  healthTieIn: {
+    heading: "Raccogliere presto dà anche l'olio più salutare",
+    body:
+      "I polifenoli, gli antiossidanti a cui l'olio di oliva deve la sua fama di alimento salutare, sono al massimo nelle olive verdi di raccolta anticipata. Il momento della raccolta e il beneficio per la salute dipendono dalla stessa scelta.",
+    cta: "Scopri i nostri oli ricchi di polifenoli →",
+  },
+  proof: {
+    heading: "Una freschezza che puoi verificare",
+    intro:
+      "Una raccolta anticipata fatta con cura si vede nei numeri: acidità bassa (olive integre, molite in fretta) e numero di perossidi basso (ossidazione minima). Ogni lotto è analizzato da un laboratorio indipendente. Qui trovi i certificati completi.",
+    reportSuffix: "· certificato di analisi",
+  },
+  faq: {
+    heading: "Olio di raccolta anticipata: domande frequenti",
+    items: [
+      { question: "Che cos'è l'olio di raccolta anticipata?", answer: "L'olio di raccolta anticipata, detto anche di raccolta precoce, è estratto da olive raccolte ancora verdi e acerbe, di solito in ottobre, senza aspettare che diventino viola o nere. Le olive verdi danno meno olio, ma molto più intenso, fresco e ricco di polifenoli. È la scelta che sta dietro a diciture come “raccolta anticipata” e “olive raccolte verdi”." },
+      { question: "Quando si raccolgono le olive per l'olio di raccolta anticipata?", answer: "Nell'emisfero nord la raccolta anticipata si fa in ottobre, all'inizio della stagione, quando le olive sono ancora verdi e sode. L'olio di raccolta tardiva viene da olive lasciate sull'albero fino a novembre e dicembre, quando sono mature e scure: la resa è più alta, ma l'olio è più dolce e con meno polifenoli." },
+      { question: "L'olio di raccolta anticipata ha un gusto diverso?", answer: "Sì, si riconosce subito. È verde, erbaceo e aromatico, con una nota amara sulla lingua e un pizzicore in gola. Quel piccante è un segno di freschezza e di polifenoli. Gli oli di raccolta tardiva sono più dolci e burrosi: più morbidi, ma più piatti." },
+      { question: "Perché l'olio di raccolta anticipata costa di più?", answer: "Perché le olive verdi danno circa metà dell'olio di quelle mature. Per riempire una bottiglia serve quindi circa il doppio delle olive, raccolte in una finestra breve e spesso a mano. Paghi una resa più bassa e una qualità più alta. Le olive per l'olio industriale si raccolgono tardi proprio per aumentare al massimo il volume e ridurre i costi." },
+      { question: "L'olio di raccolta anticipata è più salutare?", answer: "In genere sì. I polifenoli sono al massimo nelle olive verdi di raccolta anticipata, e sono i composti a cui l'olio di oliva deve la sua fama di alimento salutare. È questo il legame diretto tra il momento della raccolta e il beneficio per la salute. Trovi gli studi in dettaglio nella nostra pagina sull'olio extravergine ricco di polifenoli." },
+      { question: "Quanto deve essere fresco l'olio di raccolta anticipata?", answer: "Il più possibile. Gli oli di raccolta anticipata sono al loro apice subito dopo l'estrazione e calano nei mesi successivi. Cerca quindi l'olio della raccolta in corso ed evita le bottiglie che hanno passato un anno tra trasporto e scaffale. Per questo ATTIMO vende sempre e solo l'ultima raccolta." },
+      { question: "L'olio di raccolta anticipata e l'olio nuovo sono la stessa cosa?", answer: "In parte. Un olio di raccolta anticipata è olio nuovo nelle prime settimane dopo la molitura, quando è verde intenso, piccante e spesso non filtrato. Il nome “raccolta anticipata” dipende invece dal momento in cui si colgono le olive e vale anche nei mesi successivi. È quindi un termine più ampio, e l'olio nuovo ne è l'espressione più fresca e giovane." },
+    ],
+  },
+  nav: { shop: "Acquista", meaning: "Cosa significa", taste: "Gusto", harvest: "Come raccogliamo", evidence: "Studi", freshness: "Freschezza" },
+  blogHeading: "Altri articoli sull'olio di raccolta anticipata",
+};
+
+export const EH_CONTENT: Record<"en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs" | "it", EHContent> = { en, de, fr, sv, da, nl, pl, cs, it };
 
 const EH_ORIGIN = "https://attimo-oil.com";
 export const EH_SLUGS = {
@@ -1062,6 +1189,7 @@ export const EH_SLUGS = {
   nl: "/nl/vroege-oogst-olijfolie",
   pl: "/pl/oliwa-z-wczesnego-zbioru",
   cs: "/cz/olivovy-olej-z-rane-sklizne",
+  it: "/it/olio-raccolta-anticipata",
 } as const;
 
 // hreflang cluster shared by every localised early-harvest page. All five ship
@@ -1075,5 +1203,6 @@ export const EH_HREFLANGS = [
   { hreflang: "nl", href: EH_ORIGIN + EH_SLUGS.nl },
   { hreflang: "pl", href: EH_ORIGIN + EH_SLUGS.pl },
   { hreflang: "cs", href: EH_ORIGIN + EH_SLUGS.cs },
+  { hreflang: "it", href: EH_ORIGIN + EH_SLUGS.it },
   { hreflang: "x-default", href: EH_ORIGIN + EH_SLUGS.en },
 ];

@@ -12,6 +12,7 @@ import { da } from "./da";
 import { nl } from "./nl";
 import { pl } from "./pl";
 import { cs } from "./cs";
+import { it } from "./it";
 
 import { en, type IndexContent } from "./en";
 export { en, type IndexContent } from "./en";
@@ -19,7 +20,7 @@ export { en, type IndexContent } from "./en";
 /** Back-compat: the EN FAQ, used by the page's JSON-LD. */
 export const faqItems = en.faq.items;
 
-export const INDEX_CONTENT: Record<string, IndexContent> = { en, de, fr, sv, da, nl, pl, cs };
+export const INDEX_CONTENT: Record<string, IndexContent> = { en, de, fr, sv, da, nl, pl, cs, it };
 
 export const INDEX_SLUGS = {
   en: "/polyphenol-index",
@@ -30,6 +31,7 @@ export const INDEX_SLUGS = {
   nl: "/nl/olijfolie-polyfenolindex",
   pl: "/pl/indeks-polifenoli-oliwy",
   cs: "/cz/index-polyfenolu-olivoveho-oleje",
+  it: "/it/indice-polifenoli-olio",
 } as const;
 
 export const indexHrefFor = (lang: string) => INDEX_SLUGS[lang as keyof typeof INDEX_SLUGS] ?? INDEX_SLUGS.en;

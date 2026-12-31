@@ -1,4 +1,5 @@
 ---
+import { tr } from "@/lib/dataI18n";
 // Shared body for /polyphenol-methods and its five localised variants.
 // All copy arrives via `content`; every ATTIMO lab figure arrives via `certs`
 // (the certificates collection) so no number lives on this page itself.
@@ -61,13 +62,13 @@ const c = content;
 // Thousands separator by market. A comma is a DECIMAL separator in de/nl/da/sv/fr,
 // so printing "1,215 mg/kg" there reads as 1.215 — a thousandfold misread on a
 // page whose whole argument is that a figure means the same thing everywhere.
-const GROUP: Record<string, string> = { en: ",", de: ".", nl: ".", da: ".", sv: "\u202F", fr: "\u202F", pl: "\u202F", cs: "\u00a0" };
+const GROUP: Record<string, string> = { en: ",", de: ".", nl: ".", da: ".", sv: "\u202F", fr: "\u202F", pl: "\u202F", cs: "\u00a0", it: "." };
 const sep = GROUP[c.lang] ?? ",";
 const num = (n: number) =>
   n >= 1000 ? `${String(n).slice(0, -3)}${sep}${String(n).slice(-3)}` : String(n);
 const rival = [
-  { name: c.caseStudy.mineName, badge: cor.method.name, method: c.caseStudy.mineMethod, total: str(cor.phenolics.total), oleocanthal: str(cor.phenolics.oleocanthal), oleacein: str(cor.phenolics.oleacein), sum: str(cor.oleocanthal_plus_oleacein), source: `${cor.certificate.lab_name}, report ${cor.certificate.report_number}`, mine: true },
-  { name: c.caseStudy.rivalName, badge: "NMR", method: c.caseStudy.rivalMethod, total: num(1295), oleocanthal: "292", oleacein: "148", sum: "439", source: "World Olive Center, certificate C2526-00283", mine: false },
+  { name: c.caseStudy.mineName, badge: cor.method.name, method: c.caseStudy.mineMethod, total: str(cor.phenolics.total), oleocanthal: str(cor.phenolics.oleocanthal), oleacein: str(cor.phenolics.oleacein), sum: str(cor.oleocanthal_plus_oleacein), source: `${cor.certificate.lab_name}, ${tr("report", c.lang)} ${cor.certificate.report_number}`, mine: true },
+  { name: c.caseStudy.rivalName, badge: "NMR", method: c.caseStudy.rivalMethod, total: num(1295), oleocanthal: "292", oleacein: "148", sum: "439", source: `World Olive Center, ${tr("certificate", c.lang)} C2526-00283`, mine: false },
 ];
 const doseRows = [
   { name: c.compounds.doseRows.supermarket, grams: "33 g", kcal: 295, fill: "#A8B88F", udc: false },

@@ -7,7 +7,7 @@
 // (buildBoardPage, the route) and the board's client components.
 import type { Plural } from "./polyphenolIndexContent/ui.en";
 
-const GROUP: Record<string, string> = { en: ",", de: ".", nl: ".", da: ".", sv: " ", fr: " ", pl: " ", cs: " " };
+const GROUP: Record<string, string> = { en: ",", de: ".", nl: ".", da: ".", sv: " ", fr: " ", pl: " ", cs: " ", it: "." };
 
 /** A whole number with the language's thousands separator (rounded). */
 export function fmtInt(v: number, lang = "en"): string {

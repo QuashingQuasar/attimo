@@ -76,6 +76,18 @@ var klaroConfig = {
       acceptSelected: 'Přijmout vybrané',
       purposes: { analytics: 'Analytika', marketing: 'Marketing' },
     },
+    it: {
+      consentNotice: {
+        description: 'Usiamo qualche cookie per far funzionare bene il sito e capire che cosa ti piace. Puoi scegliere che cosa consentire in qualsiasi momento.',
+        learnMore: 'Scelgo io',
+      },
+      ok: 'Va bene',
+      decline: 'Rifiuto',
+      acceptAll: 'Va bene',
+      declineAll: 'Rifiuto',
+      acceptSelected: 'Accetta selezionati',
+      purposes: { analytics: 'Statistiche', marketing: 'Marketing' },
+    },
   },
   services: [
     {

@@ -8,6 +8,7 @@ import { privacyDa } from "./privacy.da";
 import { privacyNl } from "./privacy.nl";
 import { privacyPl } from "./privacy.pl";
 import { privacyCs } from "./privacy.cs";
+import { privacyIt } from "./privacy.it";
 import { termsDe } from "./terms.de";
 import { termsFr } from "./terms.fr";
 import { termsSv } from "./terms.sv";
@@ -15,7 +16,8 @@ import { termsDa } from "./terms.da";
 import { termsNl } from "./terms.nl";
 import { termsPl } from "./terms.pl";
 import { termsCs } from "./terms.cs";
+import { termsIt } from "./terms.it";
 export type { LegalDoc, LegalBlock, LegalSection } from "./types";
 
-export const PRIVACY: Record<string, LegalDoc> = { en: privacyEn, de: privacyDe, fr: privacyFr, sv: privacySv, da: privacyDa, nl: privacyNl, pl: privacyPl, cs: privacyCs };
-export const TERMS: Record<string, LegalDoc> = { en: termsEn, de: termsDe, fr: termsFr, sv: termsSv, da: termsDa, nl: termsNl, pl: termsPl, cs: termsCs };
+export const PRIVACY: Record<string, LegalDoc> = { en: privacyEn, de: privacyDe, fr: privacyFr, sv: privacySv, da: privacyDa, nl: privacyNl, pl: privacyPl, cs: privacyCs, it: privacyIt };
+export const TERMS: Record<string, LegalDoc> = { en: termsEn, de: termsDe, fr: termsFr, sv: termsSv, da: termsDa, nl: termsNl, pl: termsPl, cs: termsCs, it: termsIt };

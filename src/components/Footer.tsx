@@ -75,6 +75,11 @@ export const Footer = ({ locale = DEFAULT_LOCALE }: FooterProps = {}) => {
             { label: "Olivový olej s vysokým obsahem polyfenolů", href: "/cz/olivovy-olej-s-vysokym-obsahem-polyfenolu" },
             { label: "Olivový olej z rané sklizně", href: "/cz/olivovy-olej-z-rane-sklizne" },
           ]
+        : locale.lang === "it"
+        ? [
+            { label: "Olio ricco di polifenoli", href: "/it/olio-extravergine-ricco-di-polifenoli" },
+            { label: "Olio di raccolta anticipata", href: "/it/olio-raccolta-anticipata" },
+          ]
         : locale.lang === "en"
           ? [
               { label: "High-Polyphenol Olive Oil", href: "/high-polyphenol-olive-oil" },

@@ -744,7 +744,95 @@ const cs: NewHarvestContent = {
   },
 };
 
-export const NH_CONTENT: Record<string, NewHarvestContent> = { en, de, fr, nl, da, sv, pl, cs };
+const it: NewHarvestContent = {
+  lang: "it",
+  meta: {
+    title: "Olio nuovo 26/27: a che punto è e quando parte | ATTIMO",
+    description:
+      "A che punto è l'olio ATTIMO di raccolta anticipata 26/27: molitura da metà ottobre, analisi a metà novembre, spedizione da inizio gennaio. Coratina, Peranzana e Picual.",
+  },
+  nav: { status: "Stato", oils: "Oli", freshness: "Freschezza", faq: "FAQ" },
+  hero: {
+    eyebrow: "Raccolta 26/27",
+    h1: "Olio nuovo: estratto in ottobre, spedito da inizio gennaio",
+    lead: "Tre oli di oliva ricchi di polifenoli, da olive raccolte presto e molite entro poche ore. Segui ogni passaggio dal frantoio a casa tua e ricevili in anteprima.",
+    now: "Ora",
+    updated: "Ultimo aggiornamento: {date}",
+  },
+  status: {
+    eyebrow: "Stato",
+    h2: "A che punto è oggi la raccolta 26/27",
+    states: { done: "Fatto", now: "Ora", next: "In arrivo" },
+    details: [
+      "Le olive si raccolgono ancora verdi e si moliscono entro poche ore. Le olive verdi danno meno olio e più polifenoli.",
+      "Prima dell'imbottigliamento, un campione di ogni olio va a un laboratorio indipendente. La Coratina della scorsa stagione è stata analizzata con HPLC da un laboratorio ISO 17025 riconosciuto dal Consiglio oleicolo internazionale.",
+      "Ogni olio va in bottiglia quando è arrivato il suo risultato di laboratorio.",
+      "Chi è in lista riceve un'email il giorno in cui aprono gli ordini.",
+      "Spediamo gli ordini man mano che arrivano.",
+    ],
+  },
+  oils: {
+    eyebrow: "Oli",
+    h2: "Tre oli in questa raccolta, di cui uno nuovo",
+    lead: "Tornano la Coratina e la Picual. La Peranzana è nuova e prende il posto di olio delicato e fruttato che la scorsa stagione era della Nocellara.",
+    table: {
+      caption: "Polifenoli, scorsa stagione e questa stagione",
+      cols: { oil: "Olio", origin: "Origine", taste: "Gusto", last: "Polifenoli 25/26", method: "Metodo 25/26", now: "Polifenoli 26/27" },
+      newOil: "Novità di questa raccolta",
+      note: "I totali misurati con metodi diversi non sono direttamente confrontabili. La Coratina 25/26 è stata misurata con IOC Method 1, la Coratina 26/27 con IOC Method 2, il metodo attuale del Consiglio oleicolo internazionale.",
+      certificates: "Certificati di analisi",
+      methods: "Come si misurano i polifenoli",
+    },
+  },
+  freshness: {
+    eyebrow: "Freschezza",
+    h2: "Perché aspettiamo la nuova raccolta",
+    body1: "I polifenoli iniziano a calare il giorno in cui l'olio viene estratto. Luce, calore e aria accelerano il calo, e nulla lo ferma.",
+    body2: "Per questo vendiamo solo l'ultima raccolta. L'olio 26/27 parte da inizio gennaio.",
+    chart: {
+      title: "I polifenoli calano dopo l'estrazione",
+      fresh: "Appena estratto",
+      pressed: "Estrazione",
+      oneYear: "un anno sullo scaffale",
+      caption: "Grafico illustrativo. La velocità del calo dipende dall'olio e da come lo si conserva.",
+    },
+  },
+  faq: {
+    heading: "Olio nuovo: domande frequenti",
+    items: [
+      {
+        question: "Quando viene spedita la raccolta 26/27?",
+        answer: "Da inizio gennaio 2027. La molitura è iniziata a metà ottobre, le analisi di laboratorio seguono a metà novembre e gli ordini aprono a fine dicembre. Sono stime, e aggiorniamo questa pagina a ogni passaggio dell'olio.",
+      },
+      {
+        question: "Quali oli fanno parte della raccolta 26/27?",
+        answer: "Tre oli monocultivar: Coratina dalla Puglia (deciso e intenso), Peranzana dalla Puglia (delicato e fruttato, novità di questa raccolta) e Picual dall'Andalusia (verde ed erbaceo).",
+      },
+      {
+        question: "Quando posso ordinare la nuova raccolta?",
+        answer: "Gli ordini aprono a fine dicembre. Lascia la tua email in questa pagina e ti scriviamo il giorno dell'apertura.",
+      },
+      {
+        question: "Ci sarà una nuova Nocellara per la prossima raccolta?",
+        answer: "No. Nella raccolta 26/27 la Peranzana prende il posto della Nocellara come olio delicato e fruttato.",
+      },
+      {
+        question: "Pubblicherete il contenuto di polifenoli?",
+        answer: "Sì. Ogni olio è analizzato in laboratorio prima dell'imbottigliamento. Pubblichiamo i risultati in questa pagina e nelle pagine dei certificati, con il nome del laboratorio e il metodo. La Coratina della scorsa stagione aveva 847 mg/kg di polifenoli totali, misurati con HPLC.",
+      },
+      {
+        question: "Perché aspettare la nuova raccolta invece di comprare adesso?",
+        answer: "I polifenoli calano dal giorno in cui l'olio viene estratto. Un olio di raccolta anticipata è al suo apice nei mesi dopo l'estrazione, e per questo ATTIMO vende solo l'ultima raccolta.",
+      },
+    ],
+  },
+  closing: {
+    h2: "Ricevi in anteprima la raccolta 26/27",
+    lead: "Ti scriviamo il giorno in cui aprono gli ordini.",
+  },
+};
+
+export const NH_CONTENT: Record<string, NewHarvestContent> = { en, de, fr, nl, da, sv, pl, cs, it };
 
 // Per-locale paths. Slugs are ASCII (ø → oe, ö → o), as on the other hubs.
 export const NH_SLUGS = {
@@ -756,11 +844,12 @@ export const NH_SLUGS = {
   nl: "/nl/nieuwe-oogst-olijfolie",
   pl: "/pl/nowy-zbior-oliwy",
   cs: "/cz/nova-sklizen-olivoveho-oleje",
+  it: "/it/olio-nuovo",
 } as const;
 export const nhHrefFor = (lang: string) => NH_SLUGS[lang as keyof typeof NH_SLUGS] ?? NH_SLUGS.en;
 
 const NH_ORIGIN = "https://attimo-oil.com";
 export const NH_HREFLANGS = [
-  ...(["en", "de", "fr", "sv", "da", "nl", "pl", "cs"] as const).map((l) => ({ hreflang: l, href: NH_ORIGIN + NH_SLUGS[l] })),
+  ...(["en", "de", "fr", "sv", "da", "nl", "pl", "cs", "it"] as const).map((l) => ({ hreflang: l, href: NH_ORIGIN + NH_SLUGS[l] })),
   { hreflang: "x-default", href: NH_ORIGIN + NH_SLUGS.en },
 ];

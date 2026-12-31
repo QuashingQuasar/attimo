@@ -963,5 +963,160 @@ export const POST_NAV_LABELS: Record<string, Record<string, string>> = {
     "Vad bulkolivolja optimerar för": "Bulkolja",
     "ATTIMO mot den här definitionen": "ATTIMO",
     "FAQ": "FAQ"
+  },
+  "it/bere-olio-di-oliva": {
+    "Che cosa succede subito dopo aver bevuto olio di oliva?": "Primi minuti",
+    "Che cosa cambia dopo qualche settimana?": "Settimane",
+    "Che effetto ha l'olio di oliva nel corso degli anni?": "Anni",
+    "Qual è il momento migliore per bere olio di oliva?": "Momento migliore",
+    "Con il succo di limone l'olio di oliva funziona meglio?": "Limone",
+    "Quanto olio di oliva bere al giorno?": "Quantità",
+    "Quali effetti collaterali ha bere olio di oliva?": "Effetti collaterali",
+    "Bere l'olio di oliva è meglio che metterlo sul cibo?": "Sul cibo",
+    "Quale olio di oliva è il migliore da bere?": "Olio migliore",
+    "Domande frequenti": "FAQ"
+  },
+  "it/colore-olive-invaiatura-polifenoli": {
+    "Il colore delle olive indica il grado di maturazione": "Colore",
+    "Biologia della maturazione: polifenoli, grassi e zuccheri": "Maturazione",
+    "Economia della raccolta: produrre olio di raccolta anticipata costa di più": "Costo",
+    "La maggior parte delle etichette non dice quando sono state raccolte le olive": "Etichette",
+    "ATTIMO e i polifenoli": "ATTIMO",
+    "Domande frequenti": "FAQ"
+  },
+  "it/come-leggere-analisi-olio-di-oliva": {
+    "Acidità (acidi grassi liberi, FFA)": "Categoria",
+    "Acido oleico": "Grassi",
+    "Polifenoli totali (biofenoli totali)": "Polifenoli",
+    "DAG (diacilgliceroli)": "Freschezza",
+    "I totali alti di polifenoli dipendono dal metodo usato": "Metodi",
+    "Come leggere i valori insieme": "Sintesi",
+    "Perché pubblichiamo le nostre analisi": "ATTIMO",
+    "Domande frequenti": "FAQ"
+  },
+  "it/cucinare-friggere-con-olio-extravergine": {
+    "Tipo di grassi e antiossidanti decidono quanto un olio è stabile al calore": "Stabilità",
+    "L'ossidazione comincia ben prima del punto di fumo": "Ossidazione",
+    "I polifenoli proteggono l'olio di oliva dal calore e nel farlo si consumano": "Polifenoli",
+    "Gli oli di raccolta anticipata sono quelli che perdono di più in padella": "Raccolta anticipata",
+    "La cottura è una scala, dal filo a crudo alla padella rovente": "Temperature",
+    "Gli oli ATTIMO in cottura": "ATTIMO",
+    "Domande frequenti": "FAQ"
+  },
+  "it/indice-polifenoli-olio-di-oliva": {
+    "Regole di inclusione": "Regole",
+    "Come funziona la classifica": "Punteggio",
+    "L'indice, in ordine di composti documentati": "Classifica",
+    "Solo totali dichiarati, fuori classifica": "Totali dichiarati",
+    "Indice completo, settembre 2026": "Indice completo",
+    "NMR, HPLC e Folin contano cose diverse, quindi i totali non coincidono": "Metodi",
+    "La maggior parte dei produttori non pubblica nulla perché la maggior parte degli oli darebbe valori bassi": "Non pubblicati",
+    "Segnala un olio": "Segnala",
+    "Domande frequenti": "FAQ"
+  },
+  "it/miti-olio-di-oliva": {
+    "Giudicare dall'aspetto": "Aspetto",
+    "Che cosa significano le etichette": "Etichette",
+    "Freschezza e conservazione": "Freschezza",
+    "Cottura e calore": "Cottura",
+    "Salute": "Salute",
+    "Vero e falso": "Vero o falso",
+    "Domande frequenti": "FAQ"
+  },
+  "it/olio-bryan-johnson": {
+    "Perché Bryan Johnson beve olio di oliva": "Perché olio",
+    "I criteri di Bryan Johnson per l'olio di oliva": "Criteri",
+    "Che cos'è l'olio di oliva Blueprint": "Blueprint",
+    "Quanto costa l'olio di oliva Blueprint a chi compra in Europa?": "Costo",
+    "ATTIMO Coratina rispetto ai criteri di Johnson": "ATTIMO",
+    "Che cosa guardare se cerchi un'alternativa a Blueprint": "Alternative",
+    "L'olio di oliva Blueprint vale il suo prezzo?": "Verdetto",
+    "Domande frequenti": "FAQ"
+  },
+  "it/olio-di-oliva-ozempic-naturale": {
+    "Come funziona Ozempic": "Ozempic",
+    "L'olio di oliva aumenta il GLP-1?": "GLP-1",
+    "Gli altri “Ozempic della natura”": "Alternative",
+    "Come aumentare il GLP-1 in modo naturale": "Aumentare GLP-1",
+    "Che cosa è dimostrato per l'olio di oliva": "Effetti dimostrati",
+    "Domande frequenti": "FAQ"
+  },
+  "it/olio-di-oliva-va-a-male": {
+    "L'olio di oliva supera il suo momento migliore molto prima di andare a male": "Invecchiamento",
+    "I polifenoli proteggono l'olio e nel farlo si consumano": "Polifenoli",
+    "Quanto dura l'olio di oliva": "Durata",
+    "Come capire se l'olio di oliva è andato a male": "Segnali",
+    "Come conservare l'olio di oliva": "Conservazione",
+    "Perché vendiamo una sola raccolta alla volta": "Una raccolta",
+    "Domande frequenti": "FAQ"
+  },
+  "it/olio-in-bottiglia-squeeze": {
+    "Problema 1: la plastica lascia passare l'ossigeno": "Ossigeno",
+    "Problema 2: la plastica trasparente lascia entrare la luce": "Luce",
+    "Problema 3: i composti della plastica migrano nell'olio": "Plastica",
+    "Perché le bottiglie squeeze sono il caso peggiore": "Caso peggiore",
+    "Perché usiamo il vetro scuro": "Vetro scuro",
+    "Domande frequenti": "FAQ"
+  },
+  "it/olio-non-filtrato": {
+    "Che cosa significa “non filtrato”": "Definizione",
+    "L'olio non filtrato va a male prima perché il suo sedimento fermenta": "Deterioramento",
+    "Olio nuovo: olio non filtrato, appena uscito dal frantoio": "Olio nuovo",
+    "Perché gli oli ATTIMO sono filtrati": "ATTIMO",
+    "Data di raccolta e polifenoli dicono più della torbidità": "Segnali migliori",
+    "Domande frequenti": "FAQ"
+  },
+  "it/olio-ricco-di-polifenoli-guida": {
+    "Che cos'è un olio ricco di polifenoli?": "Definizione",
+    "Oleocantale, oleaceina e idrossitirosolo fanno la maggior parte del lavoro": "Composti",
+    "Quanti polifenoli dovrebbe avere un olio di oliva?": "Livelli",
+    "Come si misurano i polifenoli (e perché i numeri non sono sempre confrontabili)": "Misura",
+    "Quali sono i benefici per la salute di un olio ricco di polifenoli?": "Benefici",
+    "Come i polifenoli cambiano il gusto": "Gusto",
+    "Come comprare un olio ricco di polifenoli": "Acquisto",
+    "Domande frequenti": "FAQ",
+    "Gli oli ATTIMO ricchi di polifenoli": "ATTIMO"
+  },
+  "it/olio-specialty": {
+    "Che cos'è l'olio di oliva specialty?": "Definizione",
+    "Polifenoli e aromi portano sia il sapore sia i benefici per la salute": "Polifenoli",
+    "Dimensione 1: la varietà, come monocultivar o blend intenzionale": "Cinque dimensioni",
+    "Specialty è diverso da premium, biologico, DOP, “a freddo” o premiato": "Termini simili",
+    "A che cosa punta l'olio di largo consumo": "Largo consumo",
+    "ATTIMO alla prova di questa definizione": "ATTIMO",
+    "Domande frequenti": "FAQ"
+  },
+  "it/polifenoli-olio-di-oliva": {
+    "Che cosa sono i polifenoli": "Definizione",
+    "I principali polifenoli dell'olio di oliva": "Composti",
+    "Come i polifenoli determinano il sapore": "Sapore",
+    "Come si misurano i polifenoli": "Misura",
+    "Che cosa distrugge i polifenoli": "Perdite",
+    "Momento della raccolta e contenuto di polifenoli": "Raccolta",
+    "Biodisponibilità: quanto assorbe il corpo": "Assorbimento",
+    "Ricerca su longevità e salute": "Salute",
+    "Gli oli ATTIMO analizzati in laboratorio": "ATTIMO",
+    "Domande frequenti": "FAQ"
+  },
+  "it/quanto-olio-al-giorno": {
+    "Calorie dell'olio di oliva per cucchiaio": "Calorie",
+    "Quanto olio di oliva beve Bryan Johnson?": "Bryan Johnson",
+    "Che cosa sostengono le prove": "Prove",
+    "Si può bere troppo olio di oliva?": "Troppo olio",
+    "Quanto olio ricco di polifenoli al giorno?": "Dose giornaliera",
+    "Sostituisci invece di aggiungere": "Sostituzione",
+    "Bisogna per forza berlo?": "Come prenderlo",
+    "Dove si colloca ATTIMO": "ATTIMO",
+    "Domande frequenti": "FAQ"
+  },
+  "it/shot-di-olio-di-oliva": {
+    "Che cos'è lo shot di olio di oliva?": "Definizione",
+    "La fama dell'olio di oliva viene dai polifenoli": "Polifenoli",
+    "Perché uno shot invece di usarlo in cucina?": "Perché berlo",
+    "Il miglior olio di oliva per uno shot": "Olio migliore",
+    "I benefici, secondo la ricerca": "Benefici",
+    "ATTIMO: un olio da shot": "ATTIMO",
+    "Quanti polifenoli ti dà uno shot": "Per shot",
+    "Domande frequenti": "FAQ"
   }
 };

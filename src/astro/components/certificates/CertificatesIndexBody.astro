@@ -26,7 +26,9 @@ import noc2526 from "@/assets/bottle-2526-nocellara-site.webp?url";
 
 const { certs, content: t, locale = DEFAULT_LOCALE } = Astro.props as { certs: Certificate[]; content: CertContent; locale?: Locale };
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
-const nf = (v: number) => Math.round(v).toLocaleString(t.dateLocale);
+// Italian writes 1.094; the browser default leaves four digits ungrouped.
+const grouping = t.lang === "it" ? { useGrouping: "always" as const } : {};
+const nf = (v: number) => Math.round(v).toLocaleString(t.dateLocale, grouping);
 const S = stdCopyFor(t.lang);
 const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
 const M = S.readings.measures;

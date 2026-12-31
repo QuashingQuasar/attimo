@@ -6,6 +6,7 @@ import { productContentDaMap } from "./productContent.da";
 import { productContentNlMap } from "./productContent.nl";
 import { productContentPlMap } from "./productContent.pl";
 import { productContentCsMap } from "./productContent.cs";
+import { productContentItMap } from "./productContent.it";
 
 export interface ProductContent {
   // Hero section
@@ -528,7 +529,7 @@ export function urlSlugForShopifyHandle(
 // map is somehow missing.
 export function getProductContent(
   handle: string | undefined,
-  locale?: { lang: "en" | "fr" | "de" | "sv" | "da" | "nl" | "pl" | "cs" },
+  locale?: { lang: "en" | "fr" | "de" | "sv" | "da" | "nl" | "pl" | "cs" | "it" },
 ): ProductContent {
   const map =
     locale?.lang === "fr" ? productContentFrMap
@@ -538,6 +539,7 @@ export function getProductContent(
     : locale?.lang === "nl" ? productContentNlMap
     : locale?.lang === "pl" ? productContentPlMap
     : locale?.lang === "cs" ? productContentCsMap
+    : locale?.lang === "it" ? productContentItMap
     : productContentMap;
   if (!handle) return map["nocellara"] || productContentMap["nocellara"];
 

@@ -12,7 +12,7 @@
 import { getDict } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 
-type Lang = "en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs";
+type Lang = "en" | "de" | "fr" | "sv" | "da" | "nl" | "pl" | "cs" | "it";
 type Text = { title: string | null; body: string };
 
 /** Original language of reviews not written in English. */
@@ -28,6 +28,7 @@ const TRANSLATED_FROM: Record<Lang, Partial<Record<Lang, string>>> = {
   nl: { en: "Vertaald uit het Engels", de: "Vertaald uit het Duits" },
   pl: { en: "Przetłumaczono z angielskiego", de: "Przetłumaczono z niemieckiego", nl: "Przetłumaczono z niderlandzkiego" },
   cs: { en: "Přeloženo z angličtiny", de: "Přeloženo z němčiny", nl: "Přeloženo z nizozemštiny" },
+  it: { en: "Tradotto dall'inglese", de: "Tradotto dal tedesco", nl: "Tradotto dall'olandese" },
 };
 
 /** Seeded store reviews: Junip id -> index in testimonials.reviews. */
@@ -43,6 +44,7 @@ const LOVE_IT: Partial<Record<Lang, Text>> = {
   nl: { title: "Ik ben er dol op", body: "Het verzendbedrijf zette het pakket op geleverd nog voor het verstuurd was. Toen ik de klantenservice contacteerde, reageerden ze en losten ze het heel snel op, en ze waren ontzettend vriendelijk. En de olijfolie zelf is ook geweldig: superhoge kwaliteit en elke cent waard!" },
   pl: { title: "Uwielbiam ją", body: "Firma kurierska oznaczyła paczkę jako doręczoną, zanim w ogóle ją nadano. Obsługa klienta odpowiedziała na moją wiadomość i bardzo szybko wszystko naprawiła, a do tego była przemiła. Sama oliwa też jest świetna: bardzo wysokiej jakości i warta każdej złotówki!" },
   cs: { title: "Zbožňuju ho", body: "Přepravní společnost označila zásilku jako doručenou dřív, než ji vůbec odeslali. Zákaznická podpora mi odpověděla, všechno hodně rychle vyřešila a byla moc milá. A samotný olivový olej je taky skvělý: super kvalita a stojí za každou korunu!" },
+  it: { title: "Lo adoro", body: "Il corriere lo dava per consegnato prima ancora che fosse spedito. Quando ho contattato il servizio clienti mi hanno risposto e hanno risolto in fretta, e sono stati gentilissimi dall'inizio alla fine. E anche l'olio di oliva è ottimo: qualità altissima, vale ogni centesimo!" },
 };
 
 const FAST_DELIVERY: Partial<Record<Lang, Text>> = {
@@ -53,6 +55,7 @@ const FAST_DELIVERY: Partial<Record<Lang, Text>> = {
   nl: { title: "Snelle levering, goed product!", body: "Snelle levering, goed product!" },
   pl: { title: "Szybka dostawa, dobry produkt!", body: "Szybka dostawa, dobry produkt!" },
   cs: { title: "Rychlé doručení, dobrý produkt!", body: "Rychlé doručení, dobrý produkt!" },
+  it: { title: "Consegna veloce, buon prodotto!", body: "Consegna veloce, buon prodotto!" },
 };
 
 const T: Record<number, Partial<Record<Lang, Text>>> = {
@@ -64,6 +67,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Kwaliteit!", body: "Heerlijke smaak, mooi \"peperig\". Voelt als kwaliteit!" },
     pl: { title: "Jakość!", body: "Świetny smak, przyjemnie „pieprzna”. Czuć jakość!" },
     cs: { title: "Kvalita!", body: "Skvělá chuť, příjemná „pepřovost“. Je cítit kvalita!" },
+    it: { title: "Qualità!", body: "Ottimo gusto, bel “piccante”. Si sente la qualità!" },
   },
   16346480: {
     en: { title: "Excellent quality", body: "Excellent quality" },
@@ -73,6 +77,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Uitstekende kwaliteit", body: "Uitstekende kwaliteit" },
     pl: { title: "Doskonała jakość", body: "Doskonała jakość" },
     cs: { title: "Vynikající kvalita", body: "Vynikající kvalita" },
+    it: { title: "Qualità eccellente", body: "Qualità eccellente" },
   },
   15238005: {
     de: { title: "Tolles Olivenöl", body: "Schmeckt nach hochwertigem Olivenöl" },
@@ -82,6 +87,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Geweldige olijfolie", body: "Proef olijfolie van hoge kwaliteit" },
     pl: { title: "Świetna oliwa", body: "W smaku czuć oliwę wysokiej jakości" },
     cs: { title: "Skvělý olivový olej", body: "Chutná jako kvalitní olivový olej" },
+    it: { title: "Ottimo olio di oliva", body: "Sa di olio di oliva di alta qualità" },
   },
   14857642: {
     de: { title: "Perfekt!", body: "Perfekt!" },
@@ -91,6 +97,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Perfect!", body: "Perfect!" },
     pl: { title: "Idealna!", body: "Idealna!" },
     cs: { title: "Perfektní!", body: "Perfektní!" },
+    it: { title: "Perfetto!", body: "Perfetto!" },
   },
   14853033: {
     de: { title: "Herrlicher Geschmack!", body: "Perfekter Geschmack, einzigartiges Aroma. Ich verwende es gern im Tomatensalat oder in Salsa." },
@@ -100,6 +107,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Heerlijke smaak!", body: "Perfecte smaak, uniek aroma. Gebruik hem graag in tomatensalade of salsa." },
     pl: { title: "Cudowny smak!", body: "Idealny smak, wyjątkowy aromat. Uwielbiam ją do sałatki z pomidorów albo salsy." },
     cs: { title: "Nádherná chuť!", body: "Dokonalá chuť, jedinečné aroma. Nejradši ho dávám do rajčatového salátu nebo do salsy." },
+    it: { title: "Che buon sapore!", body: "Gusto perfetto, sapore unico. Lo adoro nell'insalata di pomodori o nella salsa." },
   },
   14853019: {
     de: { title: "Herrlich", body: "Ich liebe diesen Geschmack!" },
@@ -109,6 +117,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Heerlijk", body: "Ik ben dol op deze smaak!" },
     pl: { title: "Cudowna", body: "Uwielbiam ten smak!" },
     cs: { title: "Lahodný", body: "Zbožňuju tuhle chuť!" },
+    it: { title: "Buonissimo", body: "Adoro questo gusto!" },
   },
   14851455: FAST_DELIVERY,
   14786286: {
@@ -119,6 +128,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Geweldige olijfolie. Ik bestel...", body: "Geweldige olijfolie. Ik bestel snel opnieuw!" },
     pl: { title: "Świetna oliwa. Zamówię...", body: "Świetna oliwa. Wkrótce zamówię znowu!" },
     cs: { title: "Skvělý olivový olej. Objednám...", body: "Skvělý olivový olej. Brzy objednám znovu!" },
+    it: { title: "Ottimo olio di oliva. Lo riordino...", body: "Ottimo olio di oliva. Lo riordino presto!" },
   },
   14608258: LOVE_IT,
   14608257: LOVE_IT,
@@ -131,6 +141,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Goed", body: "Goed" },
     pl: { title: "Dobra", body: "Dobra" },
     cs: { title: "Dobrý", body: "Dobrý" },
+    it: { title: "Buono", body: "Buono" },
   },
   14087931: {
     de: { title: "Lecker. Schöner extra Kick....", body: "Lecker. Schöner extra Kick. Ich liebe es!" },
@@ -140,6 +151,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Lekker. Mooie extra punch....", body: "Lekker. Mooie extra punch. Ik ben er dol op!" },
     pl: { title: "Smaczna. Fajny dodatkowy pazur....", body: "Smaczna. Fajny dodatkowy pazur. Uwielbiam!" },
     cs: { title: "Chutný. Příjemný říz navíc....", body: "Chutný. Příjemný říz navíc. Zbožňuju ho!" },
+    it: { title: "Gustoso. Ha una marcia in più....", body: "Gustoso. Ha una marcia in più. Lo adoro!" },
   },
   13977899: {
     de: { title: "Hervorragend", body: "Ein richtig gutes Öl mit wunderbarem Geschmack." },
@@ -149,6 +161,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Super", body: "Een echt goede olie met een heerlijke smaak." },
     pl: { title: "Znakomita", body: "Naprawdę dobra oliwa o wspaniałym smaku." },
     cs: { title: "Výborný", body: "Opravdu dobrý olej s nádhernou chutí." },
+    it: { title: "È superbo", body: "È un olio molto buono, dal gusto meraviglioso." },
   },
   13868475: {
     de: { title: "Außergewöhnliche Qualität mit einem kräftigen, charakteristischen Kick!", body: "Dieses Olivenöl ist absolut herausragend. Wer ein authentisches Premium-Öl sucht, ist hier richtig. Es hat ein bemerkenswert reiches Geschmacksprofil, das perfekt zu hochwertigem Handwerksbrot passt. Am meisten sticht das besondere Sinneserlebnis hervor: ein perfekt getimter, verzögerter „Kick“ von Schärfe im hinteren Rachen. Dieser pfeffrige Abgang ist deutlich und kräftig und ein klares Zeichen für die ausgezeichneten chemischen Werte und die Reinheit. Ein Spitzenprodukt, das einen festen Platz in der Küche verdient. Sehr empfehlenswert!" },
@@ -158,6 +171,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Uitzonderlijke kwaliteit met een krachtige, karakteristieke kick!", body: "Deze olijfolie is werkelijk uitstekend. Zoek je een authentieke premium olie, dan is dit hem. Hij heeft een opmerkelijk rijk smaakprofiel dat perfect past bij kwaliteitsvol ambachtelijk brood. Wat het meest opvalt, is de zintuiglijke ervaring: een perfect getimede, vertraagde \"kick\" van pittigheid achter in de keel. Die peperige afdronk is uitgesproken en krachtig, en een duidelijk teken van uitstekende chemische waarden en zuiverheid. Een topproduct dat een vaste plek in de keuken verdient. Een aanrader!" },
     pl: { title: "Wyjątkowa jakość z mocnym, charakterystycznym pazurem!", body: "Ta oliwa jest absolutnie wybitna. Jeśli szukasz autentycznej oliwy klasy premium, to właśnie ta. Ma niezwykle bogaty profil smakowy, który idealnie pasuje do dobrego rzemieślniczego pieczywa. Najbardziej wyróżnia się wrażenie sensoryczne: idealnie wyczuty, opóźniony „kopniak” ostrości z tyłu gardła. Ten pieprzny finisz jest wyraźny i mocny, a przy tym jasno świadczy o doskonałych parametrach chemicznych i czystości. Produkt z najwyższej półki, który zasługuje na stałe miejsce w kuchni. Gorąco polecam!" },
     cs: { title: "Výjimečná kvalita se silným, charakteristickým řízem!", body: "Tenhle olivový olej je naprosto vynikající. Pokud hledáš autentický prémiový olej, tohle je ten pravý. Má pozoruhodně bohatý chuťový profil, který se skvěle hodí ke kvalitnímu řemeslnému chlebu. Nejvíc vyniká smyslový zážitek: dokonale načasované, opožděné „kopnutí“ pálivosti vzadu v krku. Tenhle pepřový dozvuk je výrazný a silný. Jasně ukazuje na vynikající chemické hodnoty a čistotu. Špičkový produkt, který si zaslouží stálé místo v kuchyni. Vřele doporučuju!" },
+    it: { title: "Qualità eccezionale, con un piccante potente e caratteristico!", body: "Questo olio di oliva è assolutamente straordinario. Se cerchi un olio autentico e di alta gamma, è questo. Ha un profilo di gusto notevolmente ricco, che si abbina alla perfezione con un buon pane artigianale. Quello che colpisce di più è l'esperienza sensoriale: una “botta” di piccante ritardata, con un tempismo perfetto, in fondo alla gola. Questo finale pepato è marcato e potente, segno chiaro di valori chimici eccellenti e di purezza. Un prodotto di prima classe, che merita un posto fisso in cucina. Consigliatissimo!" },
   },
   13691141: {
     de: { title: "Pure Qualität!", body: "Ein herrlich leicht scharfes Öl, mein Favorit!" },
@@ -167,6 +181,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Pure kwaliteit!", body: "Een heerlijk pittige olie, mijn favoriet!" },
     pl: { title: "Czysta jakość!", body: "Przyjemnie pikantna oliwa, moja ulubiona!" },
     cs: { title: "Čistá kvalita!", body: "Příjemně pikantní olej, můj oblíbený!" },
+    it: { title: "Qualità pura!", body: "Un olio piacevolmente piccante, il mio preferito!" },
   },
   13691139: {
     de: { title: "Köstlich!", body: "Absolut köstlich und ein hervorragendes Preis-Leistungs-Verhältnis!" },
@@ -176,6 +191,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Heerlijk!", body: "Echt heerlijk en een uitstekende prijs-kwaliteitverhouding!" },
     pl: { title: "Pyszna!", body: "Absolutnie pyszna i świetny stosunek jakości do ceny!" },
     cs: { title: "Lahodný!", body: "Naprosto lahodný a vynikající poměr ceny a kvality!" },
+    it: { title: "Delizioso!", body: "Assolutamente delizioso e con un ottimo rapporto qualità-prezzo!" },
   },
   // Lorenzo: masculine forms where the language needs them.
   13563283: {
@@ -186,6 +202,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: null, body: "Zelfs als Italiaan was ik letterlijk omver geblazen door de Nocellara. Deze keer koos ik voor een fruitige smaak, en deze olie was veruit een van de lekkerste die ik ooit geproefd heb. Ik nam er zelfs wat van mee naar mijn familie, en tijdens het diner waren mijn vader en mijn oom allebei enorm onder de indruk van de smaak en de kwaliteit. Ik koop hier zeker meer van." },
     pl: { title: null, body: "Nawet jako Włoch byłem dosłownie zachwycony Nocellarą. Tym razem wybierałem pod kątem owocowego smaku i ta oliwa była zdecydowanie jedną z najsmaczniejszych, jakich kiedykolwiek próbowałem. Zawiozłem nawet trochę rodzinie i przy kolacji zarówno mój tata, jak i wujek byli pod ogromnym wrażeniem smaku i jakości. Na pewno kupię więcej." },
     cs: { title: null, body: "I mě jako Itala Nocellara doslova ohromila. Tentokrát jsem vybíral podle ovocné chuti a tenhle olej byl jednoznačně jeden z nejchutnějších, jaké jsem kdy ochutnal. Dokonce jsem trochu přivezl rodině a u večeře byli táta i strýc chutí a kvalitou nadšení. Určitě koupím další." },
+    it: { title: null, body: "Sono italiano, eppure la Nocellara mi ha letteralmente lasciato a bocca aperta. Questa volta ho scelto puntando sul fruttato, e questo olio è di gran lunga uno dei più buoni che abbia mai assaggiato. Ne ho portato un po' anche alla mia famiglia e a cena sia mio padre che mio zio sono rimasti colpitissimi dal gusto e dalla qualità del prodotto. Ne comprerò sicuramente ancora." },
   },
   13519735: {
     de: { title: "Lecker!", body: "Ich liebe diesen Geschmack! Solides Olivenöl <3" },
@@ -195,6 +212,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Njam!", body: "Dol op deze smaak! Degelijke olijfolie <3" },
     pl: { title: "Mniam!", body: "Uwielbiam ten smak! Solidna oliwa <3" },
     cs: { title: "Mňam!", body: "Zbožňuju tuhle chuť! Poctivý olivový olej <3" },
+    it: { title: "Gnam!", body: "Adoro questo gusto! Un olio di oliva serio <3" },
   },
   13509636: {
     de: { title: "Richtig gut", body: "Wunderbarer Geschmack!" },
@@ -204,6 +222,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Echt goed", body: "Prachtige smaak!" },
     pl: { title: "Naprawdę dobra", body: "Piękny smak!" },
     cs: { title: "Opravdu dobrý", body: "Krásná chuť!" },
+    it: { title: "Proprio buono", body: "Gusto meraviglioso!" },
   },
   13486174: {
     en: { title: "A very happy customer!", body: "Super tasty olive oil for cold dishes. And a handy pourer that makes it easy to dose." },
@@ -213,6 +232,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     da: { title: "En meget tilfreds kunde!", body: "Superlækker olivenolie til kolde retter. Og en praktisk hældetud, der gør det let at dosere." },
     pl: { title: "Bardzo zadowolony klient!", body: "Przepyszna oliwa do zimnych dań. I wygodny dzióbek, który ułatwia dozowanie." },
     cs: { title: "Velmi spokojený zákazník!", body: "Výborný olivový olej ke studeným jídlům. A šikovná nalévací hubička, se kterou se snadno dávkuje." },
+    it: { title: "Cliente molto felice!", body: "Olio di oliva buonissimo per i piatti freddi. E un comodo beccuccio che aiuta a dosarlo." },
   },
   13467332: {
     de: { title: "tolles, leckeres Olivenöl...", body: "tolles, leckeres Olivenöl" },
@@ -222,6 +242,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "geweldige, lekkere olijfolie...", body: "geweldige, lekkere olijfolie" },
     pl: { title: "świetna, smaczna oliwa...", body: "świetna, smaczna oliwa" },
     cs: { title: "skvělý, chutný olivový olej...", body: "skvělý, chutný olivový olej" },
+    it: { title: "ottimo olio di oliva, gustoso...", body: "ottimo olio di oliva, gustoso" },
   },
   // Store reviews (about the shop).
   15238007: {
@@ -232,6 +253,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Geweldige winkelervaring", body: "Geweldige winkelervaring" },
     pl: { title: "Świetne zakupy", body: "Świetne zakupy" },
     cs: { title: "Skvělý nákup", body: "Skvělý nákup" },
+    it: { title: "Ottima esperienza d'acquisto", body: "Ottima esperienza d'acquisto" },
   },
   14853045: {
     de: { title: "Gute Qualität", body: "Ich liebe dieses kleine Unternehmen mit seiner guten Qualität." },
@@ -241,6 +263,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Goede kwaliteit", body: "Ik hou van dit kleine bedrijf met goede kwaliteit." },
     pl: { title: "Dobra jakość", body: "Uwielbiam tę małą firmę i jej dobrą jakość." },
     cs: { title: "Dobrá kvalita", body: "Zbožňuju tuhle malou firmu a její dobrou kvalitu." },
+    it: { title: "Buona qualità", body: "Adoro questa piccola azienda e la sua buona qualità." },
   },
   13977901: {
     de: { title: "Hervorragend", body: "Gutes Öl und schneller Versand, ich bestelle mehr" },
@@ -250,6 +273,7 @@ const T: Record<number, Partial<Record<Lang, Text>>> = {
     nl: { title: "Super", body: "Goede olie en snelle verzending, ik ga er meer kopen" },
     pl: { title: "Znakomicie", body: "Dobra oliwa i szybka wysyłka, kupię więcej" },
     cs: { title: "Výborné", body: "Dobrý olej a rychlé doručení, koupím další" },
+    it: { title: "È superbo", body: "Buon olio e spedizione veloce, ne comprerò ancora" },
   },
 };
 

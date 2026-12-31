@@ -6,6 +6,7 @@ import { quizQuestionsDa, oilSummariesDa } from "@/lib/quizData.da";
 import { quizQuestionsNl, oilSummariesNl } from "@/lib/quizData.nl";
 import { quizQuestionsPl, oilSummariesPl } from "@/lib/quizData.pl";
 import { quizQuestionsCs, oilSummariesCs } from "@/lib/quizData.cs";
+import { quizQuestionsIt, oilSummariesIt } from "@/lib/quizData.it";
 
 export interface QuizOption {
   label: string;
@@ -193,6 +194,7 @@ export function getQuizQuestions(locale?: Pick<Locale, "lang">): QuizQuestion[] 
     : locale?.lang === "nl" ? quizQuestionsNl
     : locale?.lang === "pl" ? quizQuestionsPl
     : locale?.lang === "cs" ? quizQuestionsCs
+    : locale?.lang === "it" ? quizQuestionsIt
     : null;
   if (!overlay) return quizQuestions;
   return quizQuestions.map((q) => {
@@ -223,6 +225,7 @@ export function calculateResults(
     : locale?.lang === "nl" ? oilSummariesNl
     : locale?.lang === "pl" ? oilSummariesPl
     : locale?.lang === "cs" ? oilSummariesCs
+    : locale?.lang === "it" ? oilSummariesIt
     : oilSummaries;
   const totals: OilScores = { coratina: 0, picual: 0, peranzana: 0 };
 

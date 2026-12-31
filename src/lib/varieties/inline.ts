@@ -15,7 +15,7 @@ export const fill = (s: string, vars: Record<string, string | number>) =>
   Object.entries(vars).reduce((acc, [k, v]) => acc.split(`{${k}}`).join(String(v)), s);
 
 /** Thousands separator per language: a comma in English, a point or a space elsewhere. */
-const SEP: Record<string, string> = { en: ",", de: ".", nl: ".", da: ".", sv: " ", fr: " ", pl: " ", cs: " " };
+const SEP: Record<string, string> = { en: ",", de: ".", nl: ".", da: ".", sv: " ", fr: " ", pl: " ", cs: " ", it: "." };
 export const numFor = (lang: string) => (x: number) => {
   const n = Math.round(x);
   return n >= 1000 ? `${String(n).slice(0, -3)}${SEP[lang] ?? ","}${String(n).slice(-3)}` : String(n);

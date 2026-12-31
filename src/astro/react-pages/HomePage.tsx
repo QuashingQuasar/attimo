@@ -56,7 +56,7 @@ function HomePageInner({ initialPosts, labNumbers, locale = DEFAULT_LOCALE, revi
       <PolyphenolComparison
         locale={locale}
         wide
-        relatedLink={{ href: HUB_SLUGS[locale.lang as keyof typeof HUB_SLUGS] ?? "/high-polyphenol-olive-oil", label: ({ de: "Das ganze polyphenolreiche Sortiment, nach Gehalt geordnet", fr: "Toute la gamme riche en polyphénols, classée", sv: "Hela det polyfenolrika sortimentet, rangordnat", da: "Hele det polyfenolrige sortiment, rangeret", nl: "Het hele polyfenolrijke assortiment, gerangschikt", pl: "Cała gama oliw bogatych w polifenole, w rankingu", cs: "Celá nabídka olejů s vysokým obsahem polyfenolů, seřazená" } as Record<string, string>)[locale.lang] ?? "See the full high-polyphenol range, ranked" }}
+        relatedLink={{ href: HUB_SLUGS[locale.lang as keyof typeof HUB_SLUGS] ?? "/high-polyphenol-olive-oil", label: ({ de: "Das ganze polyphenolreiche Sortiment, nach Gehalt geordnet", fr: "Toute la gamme riche en polyphénols, classée", sv: "Hela det polyfenolrika sortimentet, rangordnat", da: "Hele det polyfenolrige sortiment, rangeret", nl: "Het hele polyfenolrijke assortiment, gerangschikt", pl: "Cała gama oliw bogatych w polifenole, w rankingu", cs: "Celá nabídka olejů s vysokým obsahem polyfenolů, seřazená", it: "Tutta la gamma ricca di polifenoli, in ordine di contenuto" } as Record<string, string>)[locale.lang] ?? "See the full high-polyphenol range, ranked" }}
       />
       {labNumbers && labNumbers.length > 0 && <HomeLabNumbers oils={labNumbers} locale={locale} />}
       <FAQ locale={locale} />

@@ -265,8 +265,8 @@ const fillS = (s: string, vars: Record<string, string | number | null | undefine
 export const expressedAsFor = (x: string | null, lang: string): string | null => {
   if (!x) return x;
   const m: Record<string, Record<string, string>> = {
-    "caffeic acid": { de: "Kaffeesäure", fr: "acide caféique", sv: "kaffesyra", da: "kaffesyre", nl: "koffiezuur", pl: "kwas kawowy", cs: "kyselina kávová" },
-    tyrosol: { de: "Tyrosol", fr: "tyrosol", sv: "tyrosol", da: "tyrosol", nl: "tyrosol", pl: "tyrozol", cs: "tyrosol" },
+    "caffeic acid": { de: "Kaffeesäure", fr: "acide caféique", sv: "kaffesyra", da: "kaffesyre", nl: "koffiezuur", pl: "kwas kawowy", cs: "kyselina kávová", it: "acido caffeico" },
+    tyrosol: { de: "Tyrosol", fr: "tyrosol", sv: "tyrosol", da: "tyrosol", nl: "tyrosol", pl: "tyrozol", cs: "tyrosol", it: "tirosolo" },
   };
   return m[x]?.[lang] ?? x;
 };

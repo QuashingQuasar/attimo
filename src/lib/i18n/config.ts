@@ -6,7 +6,7 @@ export type Locale = {
   // served (see src/lib/i18n/translations) and the <html lang> attribute.
   // The default (EUR) market stays "en"; France "fr", Germany "de", Sweden
   // "sv", Denmark "da".
-  lang: "en" | "fr" | "de" | "sv" | "da" | "nl" | "pl" | "cs";
+  lang: "en" | "fr" | "de" | "sv" | "da" | "nl" | "pl" | "cs" | "it";
   // BCP-47 value emitted in the hreflang alternate link. Single source of
   // truth so getHreflangs stays a pure lookup. English-currency variants use
   // "en" / "en-DK" / "en-SE"; the French-language market uses "fr".
@@ -14,7 +14,7 @@ export type Locale = {
   // Shopify Storefront @inContext language code (LanguageCode enum). Most
   // markets present English; France presents French. Country comes from
   // `country` above.
-  shopifyLanguage: "EN" | "FR" | "DE" | "SV" | "DA" | "PL" | "CS";
+  shopifyLanguage: "EN" | "FR" | "DE" | "SV" | "DA" | "PL" | "CS" | "IT";
   // Label shown in the footer locale switcher next to the flag. Defaults to
   // the currency code (EUR/DKK/SEK). France shares EUR with the default market,
   // so it overrides this to a country code ("FRA") to stay distinguishable.
@@ -65,7 +65,7 @@ export type Locale = {
   // ISO-style code for the flat SVG flag shown in the locale selector
   // (country-flag-icons). The default market shows the EU flag, not Belgium's,
   // so this is tracked separately from `country`.
-  flagCode: "EU" | "DK" | "SE" | "FR" | "DE" | "NL" | "PL" | "CZ";
+  flagCode: "EU" | "DK" | "SE" | "FR" | "DE" | "NL" | "PL" | "CZ" | "IT";
   // Set only on a locale returned by localeForCountry(): the visitor's
   // country whose own Shopify price list replaced this locale's prices.
   priceCountry?: string;
@@ -343,6 +343,36 @@ export const LOCALES: Locale[] = [
     flag: "🇨🇿",
     flagCode: "CZ",
   },
+  {
+    // Italy: a LANGUAGE market in EUR with its own price list. Prices mirror
+    // the Shopify "Italy and Spain" market and IT_ES below (Gilles, 21 Dec
+    // 2026): change all three together. Italian visitors geo-redirect here
+    // despite the euro, as France does (Gilles, 31 Dec 2026).
+    slug: "it",
+    country: "IT",
+    countryName: "Italia",
+    lang: "it",
+    hreflang: "it",
+    shopifyLanguage: "IT",
+    selectorLabel: "ITA",
+    currency: {
+      code: "EUR",
+      symbol: "€",
+      symbolPosition: "before",
+      decimals: 0,
+    },
+    prices: {
+      coratina: 25,
+      nocellara: 22,
+      picual: 22,
+      peranzana: 24,
+      coratina3L: 90,
+      trio: 60,
+      duo: 43,
+    },
+    flag: "🇮🇹",
+    flagCode: "IT",
+  },
 ];
 
 // Geo-redirect policy (Gilles, 2026-08-22): two rules.
@@ -351,14 +381,15 @@ export const LOCALES: Locale[] = [
 //    currency is why currency markets exist (today: DK → DKK, SE → SEK).
 //    Any future non-EUR market inherits this automatically.
 // 2. LANGUAGE EXCEPTION: France redirects despite using EUR — French
-//    visitors are far less inclined towards English.
+//    visitors are far less inclined towards English. Italy joined it on
+//    31 Dec 2026 (Gilles), for the same reason.
 // Everyone else (NL, BE, DE, …) lands on the default EN/EUR site: ATTIMO
 // communicates in English by default as an international European brand,
 // and the language locales exist for search capture (Google, the locale
 // selector, and direct /xx links still reach them).
 export const COUNTRY_TO_LOCALE: Record<string, Locale> = Object.fromEntries(
   LOCALES.filter(
-    (l) => l.slug && (l.currency.code !== "EUR" || l.country === "FR"),
+    (l) => l.slug && (l.currency.code !== "EUR" || l.country === "FR" || l.country === "IT"),
   ).map((l) => [l.country, l])
 );
 
@@ -434,6 +465,10 @@ export function formatPrice(
   if (locale.lang === "pl" || locale.lang === "cs" || locale.currency.code === "HUF") {
     const [int, frac] = formatted.split(".");
     formatted = int.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + (frac ? "," + frac : "");
+  } else if (locale.lang === "it") {
+    // Italian: decimal comma, a point between thousands (€1.250, €5,20).
+    const [int, frac] = formatted.split(".");
+    formatted = int.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (frac ? "," + frac : "");
   }
   return symbolPosition === "before"
     ? `${symbol}${formatted}`

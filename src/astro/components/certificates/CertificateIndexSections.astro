@@ -27,9 +27,11 @@ const hk = harvestKey(c.harvest);
 const title = oilTitle(c).replace(` ${c.harvest}`, "");
 const S = stdCopyFor(t.lang);
 // Numbers in the reader's own notation: 1,094 / 1.094 / 1 094; 0.26 / 0,26.
-const n0 = (v: number) => Math.round(v).toLocaleString(t.dateLocale);
+// Italian writes 1.094; the browser default leaves four digits ungrouped.
+const grouping = t.lang === "it" ? { useGrouping: "always" as const } : {};
+const n0 = (v: number) => Math.round(v).toLocaleString(t.dateLocale, grouping);
 const nf = (v: number, dec: number) => v.toLocaleString(t.dateLocale, { minimumFractionDigits: dec, maximumFractionDigits: dec });
-const nv = (v: number) => v.toLocaleString(t.dateLocale, { maximumFractionDigits: 3 });
+const nv = (v: number) => v.toLocaleString(t.dateLocale, { maximumFractionDigits: 3, ...grouping });
 const country = (c2: string | null) => (c2 ? S.countries[c2] ?? c2 : c2);
 const d = (iso: string | null | undefined) => formatDateFor(iso, t.dateLocale);
 const methodsHref = METHODS_SLUGS[t.lang as keyof typeof METHODS_SLUGS] ?? METHODS_SLUGS.en;
@@ -49,18 +51,18 @@ const primaryRows: Row[] = [
   p.total !== null && { key: "total", name: S.facts.total, sub: p.total_expressed_as ? `${t.detail.whatsIn.asPrefix} ${expressedAsFor(p.total_expressed_as, t.lang)}` : null, value: p.total, note: t.compoundNotes.total },
   ...(["hydroxytyrosol", "tyrosol", "oleocanthal", "oleacein"] as const)
     .filter((k) => c.method.applies_to.includes(k) && p[k] !== null)
-    .map((k) => ({ key: k, name: k[0].toUpperCase() + k.slice(1), sub: k === "hydroxytyrosol" ? "3,4-DHPEA" : k === "tyrosol" ? "p-HPEA" : null, value: p[k], note: t.compoundNotes[k] })),
-  ...p.other.map((o) => ({ key: o.abbreviation ?? o.name, name: o.name, sub: o.abbreviation, value: o.value, note: t.compoundNotes[o.abbreviation ?? o.name] ?? "" })),
+    .map((k) => ({ key: k, name: tr(k[0].toUpperCase() + k.slice(1), t.lang), sub: k === "hydroxytyrosol" ? "3,4-DHPEA" : k === "tyrosol" ? "p-HPEA" : null, value: p[k], note: t.compoundNotes[k] })),
+  ...p.other.map((o) => ({ key: o.abbreviation ?? o.name, name: tr(o.name, t.lang), sub: o.abbreviation, value: o.value, note: t.compoundNotes[o.abbreviation ?? o.name] ?? "" })),
 ].filter(Boolean) as Row[];
 const secondaryRows: Row[] = c.secondary_method
   ? (["oleocanthal", "oleacein"] as const)
       .filter((k) => c.secondary_method!.applies_to.includes(k) && p[k] !== null)
-      .map((k) => ({ key: k, name: k[0].toUpperCase() + k.slice(1), sub: null, value: p[k], note: t.compoundNotes[k] }))
+      .map((k) => ({ key: k, name: tr(k[0].toUpperCase() + k.slice(1), t.lang), sub: null, value: p[k], note: t.compoundNotes[k] }))
   : [];
 const scale = p.total ?? Math.max(...[...primaryRows, ...secondaryRows].map((r) => numeric(r.value) ?? 0), 1);
 const pct = (v: number | string | null) => { const x = numeric(v); return x === null ? 0 : Math.max((x / scale) * 100, 0.8); };
 const groups = [
-  { title: `${primaryMethod}${c.method.reference ? `, ${c.method.reference.replace(/ \(Method \d\)$/, "")}` : ""}`, rows: primaryRows },
+  { title: `${primaryMethod}${c.method.reference ? `, ${tr(c.method.reference, t.lang).replace(/ \(Method \d\)$/, "")}` : ""}`, rows: primaryRows },
   ...(c.secondary_method && secondaryRows.length ? [{ title: c.secondary_method.name, rows: secondaryRows }] : []),
 ];
 
@@ -75,13 +77,13 @@ const steps = [
   [t.detail.timeline.issued, c.certificate.report_date],
 ].filter((x): x is [string, string] => Boolean(x[1]));
 const labLines: [string, string][] = [
-  [t.detail.tested.method, `${primaryMethod}${c.method.reference ? `, ${c.method.reference}` : ""}`],
+  [t.detail.tested.method, `${primaryMethod}${c.method.reference ? `, ${tr(c.method.reference, t.lang)}` : ""}`],
   ...(c.secondary_method ? [[S.cert.secondary, c.secondary_method.name] as [string, string]] : []),
-  [t.detail.tested.laboratory, [c.certificate.lab_name, c.certificate.lab_city, country(c.certificate.lab_country)].filter(Boolean).join(", ")],
+  [t.detail.tested.laboratory, [tr(c.certificate.lab_name, t.lang), c.certificate.lab_city, country(c.certificate.lab_country)].filter(Boolean).join(", ")],
   [t.detail.tested.iso, c.certificate.iso_17025 === null ? t.detail.tested.isoNotStated : c.certificate.iso_17025 ? t.detail.tested.isoYes : t.detail.tested.isoNo],
   [t.detail.tested.report, `${c.certificate.report_number}${c.certificate.report_type ? `, ${tr(c.certificate.report_type, t.lang)}` : ""}`],
   ...(c.certificate.sample_reference ? [[S.cert.sample, c.certificate.sample_reference] as [string, string]] : []),
-  ...(c.certificate.signed_by ? [[t.detail.tested.signed, c.certificate.signed_by] as [string, string]] : []),
+  ...(c.certificate.signed_by ? [[t.detail.tested.signed, tr(c.certificate.signed_by, t.lang)] as [string, string]] : []),
 ];
 const buyHref = certBuyHref(c.product_url, locale);
 

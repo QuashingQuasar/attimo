@@ -9,7 +9,7 @@ import { stdCopyFor } from "./certificatesContent/standard";
 /** Sentence and title on the Index's standard (IOC Method 2), in the page's language. */
 function standardLines(c: Certificate, std: IndexReading, lang: CertLang) {
   const L = stdCopyFor(lang).lines;
-  const n0 = (v: number) => Math.round(v).toLocaleString(CERT_CONTENT[lang].dateLocale);
+  const n0 = (v: number) => Math.round(v).toLocaleString(CERT_CONTENT[lang].dateLocale, lang === "it" ? { useGrouping: "always" } : {});
   const e = std.entry, t = e.std.total, k = e.std.compounds, title = oilTitle(c);
   const totalPart = t ? (t.measured ? fillT(L.totalMeasured, { v: n0(t.value) }) : fillT(L.totalEstimated, { v: n0(t.value), from: n0(t.from.total!), m: METHOD_NAME[t.from.method] })) : null;
   const pairPart = k ? fillT(k.measured ? L.pairMeasured : L.pairEstimated, { v: n0(k.value) }) : null;

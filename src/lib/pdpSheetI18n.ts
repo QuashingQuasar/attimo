@@ -22,5 +22,7 @@ const S: Record<string, SheetStrings> = {
     rank: (r, n, h) => `Miejsce ${r} z ${n}, zbiór ${h}`, note: (o, m) => `${o}: polifenole zmierzone metodą ${m}.` },
   cs: { indexHref: "/cz/index-polyfenolu-olivoveho-oleje", polyphenols: "Polyfenoly", labValues: "Laboratorní hodnoty", freshness: "Čerstvost a kvalita", indexName: "Index polyfenolů",
     rank: (r, n, h) => `${r}. místo z ${n}, sklizeň ${h}`, note: (o, m) => `${o}: polyfenoly změřené metodou ${m}.` },
+  it: { indexHref: "/it/indice-polifenoli-olio", polyphenols: "Polifenoli", labValues: "Valori di laboratorio", freshness: "Freschezza e qualità", indexName: "Indice dei polifenoli",
+    rank: (r, n, h) => `Posizione ${r} su ${n}, raccolta ${h}`, note: (o, m) => `${o}: polifenoli misurati con ${m}.` },
 };
 export const sheetStrings = (lang: string): SheetStrings => S[lang] ?? S.en;

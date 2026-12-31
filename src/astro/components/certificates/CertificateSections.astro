@@ -63,7 +63,7 @@ const labBadge = c.certificate.iso_17025
 const tiles = [
   p.total !== null && { value: whole(p.total), unit: p.unit, label: `${t.detail.tiles.total}${p.total_uncertainty !== null ? ` · ±${p.total_uncertainty}` : ""}` },
   c.oleocanthal_plus_oleacein !== null && { value: whole(c.oleocanthal_plus_oleacein), unit: p.unit, label: t.detail.tiles.sum },
-  { value: c.method.name, unit: "", label: `${t.detail.tiles.method}${c.method.reference ? ` · ${c.method.reference}` : ""}` },
+  { value: c.method.name, unit: "", label: `${t.detail.tiles.method}${c.method.reference ? ` · ${tr(c.method.reference, t.lang)}` : ""}` },
   { value: labBadge, unit: "", label: `${t.detail.tiles.lab} · ${labShort(c)}` },
 ].filter(Boolean) as { value: string; unit: string; label: string }[];
 
@@ -72,18 +72,18 @@ const primaryRows: Row[] = [
   p.total !== null && { key: "total", name: t.detail.tiles.total, sub: p.total_expressed_as ? `${t.detail.whatsIn.asPrefix} ${expressedAsFor(p.total_expressed_as, t.lang)}` : null, value: p.total, loq: p.total_loq, note: t.compoundNotes.total },
   ...(["hydroxytyrosol", "tyrosol", "oleocanthal", "oleacein"] as const)
     .filter((k) => c.method.applies_to.includes(k) && p[k] !== null)
-    .map((k) => ({ key: k, name: k[0].toUpperCase() + k.slice(1), sub: k === "hydroxytyrosol" ? "3,4-DHPEA" : k === "tyrosol" ? "p-HPEA" : null, value: p[k], loq: null, note: t.compoundNotes[k] })),
-  ...p.other.map((o) => ({ key: o.abbreviation ?? o.name, name: o.name, sub: o.abbreviation, value: o.value, loq: o.loq, note: t.compoundNotes[o.abbreviation ?? o.name] ?? "" })),
+    .map((k) => ({ key: k, name: tr(k[0].toUpperCase() + k.slice(1), t.lang), sub: k === "hydroxytyrosol" ? "3,4-DHPEA" : k === "tyrosol" ? "p-HPEA" : null, value: p[k], loq: null, note: t.compoundNotes[k] })),
+  ...p.other.map((o) => ({ key: o.abbreviation ?? o.name, name: tr(o.name, t.lang), sub: o.abbreviation, value: o.value, loq: o.loq, note: t.compoundNotes[o.abbreviation ?? o.name] ?? "" })),
 ].filter(Boolean) as Row[];
 const secondaryRows: Row[] = c.secondary_method
   ? (["oleocanthal", "oleacein"] as const)
       .filter((k) => c.secondary_method!.applies_to.includes(k) && p[k] !== null)
-      .map((k) => ({ key: k, name: k[0].toUpperCase() + k.slice(1), sub: null, value: p[k], loq: null, note: t.compoundNotes[k] }))
+      .map((k) => ({ key: k, name: tr(k[0].toUpperCase() + k.slice(1), t.lang), sub: null, value: p[k], loq: null, note: t.compoundNotes[k] }))
   : [];
 const scale = p.total ?? Math.max(...[...primaryRows, ...secondaryRows].map((r) => numeric(r.value) ?? 0), 1);
 const pct = (v: number | string | null) => { const n = numeric(v); return n === null ? 0 : Math.max((n / scale) * 100, 0.6); };
 const groups = [
-  { title: `${primaryMethod}${c.method.reference ? ` · ${c.method.reference.replace(/ \(Method \d\)$/, "")}` : ""}`, rows: primaryRows },
+  { title: `${primaryMethod}${c.method.reference ? ` · ${tr(c.method.reference, t.lang).replace(/ \(Method \d\)$/, "")}` : ""}`, rows: primaryRows },
   ...(c.secondary_method && secondaryRows.length ? [{ title: `${c.secondary_method.name}${c.secondary_method.technique ? ` · ${c.secondary_method.technique}` : ""}`, rows: secondaryRows }] : []),
 ];
 const timeline = [
@@ -263,13 +263,13 @@ const seriesPoints = c.series
 <section class="py-20 md:py-24 px-4 md:px-8" style="background-color:color-mix(in srgb, var(--ink) 5%, transparent);">
   <div class="mx-auto max-w-[1240px]">
     <p class="mb-5" style={`${eyebrow} color:color-mix(in srgb, var(--ink) 55%, transparent);`}>{t.detail.tested.eyebrow}</p>
-    <h2 class="mb-10" style={`${h2} color:var(--ink);`}>{fillT(t.detail.tested.h2, { method: primaryMethod, lab: labShort(c), place: c.certificate.lab_city ?? c.certificate.lab_country })}</h2>
+    <h2 class="mb-10" style={`${h2} color:var(--ink);`}>{fillT(t.detail.tested.h2, { method: primaryMethod, lab: labShort(c), place: c.certificate.lab_city ?? tr(c.certificate.lab_country, t.lang) })}</h2>
 
     <div class="grid md:grid-cols-2 gap-5 mb-10">
       <div class="p-7" style={cardOnCream}>
         <p class="mb-2" style={`${eyebrowSm} color:color-mix(in srgb, var(--ink) 55%, transparent);`}>{t.detail.tested.method}</p>
         <h3 class="mb-3" style={`font-family:${UDC}; font-weight:700; font-size:1.5rem; color:var(--ink);`}>{primaryMethod}</h3>
-        {c.method.reference && <p class="mb-3" style={`${small} color:color-mix(in srgb, var(--ink) 70%, transparent);`}>{c.method.reference}</p>}
+        {c.method.reference && <p class="mb-3" style={`${small} color:color-mix(in srgb, var(--ink) 70%, transparent);`}>{tr(c.method.reference, t.lang)}</p>}
         <p class="mb-4" style={`${body} font-size:1rem; color:color-mix(in srgb, var(--ink) 82%, transparent);`}>{t.methodNotes[c.method.name]}.</p>
         {c.secondary_method && (
           <p class="mb-4" style={`${body} font-size:1rem; color:color-mix(in srgb, var(--ink) 82%, transparent);`}>
@@ -281,15 +281,15 @@ const seriesPoints = c.series
 
       <div class="p-7" style={cardOnCream}>
         <p class="mb-2" style={`${eyebrowSm} color:color-mix(in srgb, var(--ink) 55%, transparent);`}>{t.detail.tested.laboratory}</p>
-        <h3 class="mb-3" style={`font-family:${UDC}; font-weight:700; font-size:1.5rem; color:var(--ink);`}>{c.certificate.lab_name}</h3>
-        <p class="mb-4" style={`${small} color:color-mix(in srgb, var(--ink) 70%, transparent);`}>{[c.certificate.lab_city, c.certificate.lab_country].filter(Boolean).join(", ")}</p>
+        <h3 class="mb-3" style={`font-family:${UDC}; font-weight:700; font-size:1.5rem; color:var(--ink);`}>{tr(c.certificate.lab_name, t.lang)}</h3>
+        <p class="mb-4" style={`${small} color:color-mix(in srgb, var(--ink) 70%, transparent);`}>{[c.certificate.lab_city, tr(c.certificate.lab_country, t.lang)].filter(Boolean).join(", ")}</p>
         <dl style={`${small} color:color-mix(in srgb, var(--ink) 85%, transparent);`} class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
           <dt style={`font-family:${UDC}; font-weight:700;`}>{t.detail.tested.iso}</dt>
           <dd>{c.certificate.iso_17025 === null ? t.detail.tested.isoNotStated : c.certificate.iso_17025 ? t.detail.tested.isoYes : t.detail.tested.isoNo}</dd>
           {c.certificate.accreditation_body && (<><dt style={`font-family:${UDC}; font-weight:700;`}>{t.detail.tested.accreditation}</dt><dd>{c.certificate.accreditation_body}{c.certificate.accreditation_number ? ` · ${c.certificate.accreditation_number}` : ""}</dd></>)}
           <dt style={`font-family:${UDC}; font-weight:700;`}>{t.detail.tested.report}</dt>
           <dd>{c.certificate.report_number}{c.certificate.report_type ? ` · ${tr(c.certificate.report_type, t.lang)}` : ""}</dd>
-          {c.certificate.signed_by && (<><dt style={`font-family:${UDC}; font-weight:700;`}>{t.detail.tested.signed}</dt><dd>{c.certificate.signed_by}</dd></>)}
+          {c.certificate.signed_by && (<><dt style={`font-family:${UDC}; font-weight:700;`}>{t.detail.tested.signed}</dt><dd>{tr(c.certificate.signed_by, t.lang)}</dd></>)}
           {RENDER_PRODUCER && c.commissioned_by && (<><dt style={`font-family:${UDC}; font-weight:700;`}>{t.detail.tested.commissioned}</dt><dd>{c.commissioned_by}</dd></>)}
         </dl>
         {c.certificate.recognitions.length > 0 && (
